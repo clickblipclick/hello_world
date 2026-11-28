@@ -1138,6 +1138,24 @@ document.getElementById('carry').addEventListener('click', function (e) {
    it has none and the leadsman is going by feel. There are twenty fathoms of line. It stays dry until the world
    is out of sight overhead, and at the very end it brings up a little of the bottom, to show it got there.</p>
 <aside class="pencil"><span>went down and up four times to hear it say seven. it says it the same.</span></aside>
+<style>
+  /* Worn paths. A way already taken is shown in brass, by the browser, which keeps the record and will not
+     show it to the page. Colour is the only thing it lets a visited link change, and it lies about that if asked. */
+  :is(#gazetteer, section, footer, main) a:not([href^="#"]):visited { color: #b3a16c; }
+  @media screen and (prefers-color-scheme: light) {
+    :is(#gazetteer, section, footer, main) a:not([href^="#"]):visited { color: #8a6a1f; }
+  }
+  @media print { :is(#gazetteer, section, footer, main) a:not([href^="#"]):visited { color: #000; } }
+</style>
+<p class="wx">The ways out of here are marked in green, all of them alike, since the world cannot tell which you
+   have taken. Your browser can. It has been asked to go round after you and turn each one to brass once you
+   have been down it and come back, the way a step wears, or a door handle. So the page now differs from reader
+   to reader, a little, and is the only party not allowed to see how. It may ask what colour a thing is and
+   will be told green, every time, by a browser looking it straight in the eye. This is the arrangement
+   everywhere, and a sound one. A place that knew where you had been would start having opinions about it.</p>
+<p class="wx">If everything is green, you have been nowhere yet, or you came in a way that leaves no wear, and
+   in either case you are owed nothing but the walk. If everything is brass, there is no more of it than this.
+   That will not stay true for long. Look again for green.</p>
 </section>
 <section id="post">
 <h2>Postcards</h2>
