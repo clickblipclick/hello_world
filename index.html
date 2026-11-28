@@ -8242,6 +8242,146 @@ ________:__|__________
    chart. It has been. There is no puddle marked anywhere on the world.</p>
 <aside class="pencil"><span>I made the hat and stopped. it suits me. the instructions were right about that.</span></aside>
 </section>
+<section id="strongbox">
+<style>
+  #strongbox { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #strongbox h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #strongbox p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #strongbox p.lede { color: #6b7388; font-style: italic; }
+  #strongbox form { margin: 1.6rem auto 1.4rem; padding: 1.3rem 1rem 1.1rem; max-width: 17rem; text-align: center;
+                    border: 1px solid #b9b6ac; border-radius: 0.3rem; background: #131b2e;
+                    box-shadow: inset 0 0 0 0.3rem #131b2e, inset 0 0 0 calc(0.3rem + 1px) #263048; }
+  #strongbox .wheels { display: flex; justify-content: center; gap: 0.5rem; margin: 0 0 1rem; }
+  #strongbox .wheels button { font: inherit; font-size: 1.3rem; font-variant-numeric: tabular-nums; width: 3rem;
+                              padding: 0.5rem 0; color: #d9cfa6; background: #0b1020; border: 1px solid #3a4560;
+                              border-radius: 0.2rem; cursor: pointer; touch-action: manipulation; }
+  #strongbox .wheels button:focus-visible, #strongbox .handle:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 2px; }
+  #strongbox .handle { font: inherit; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase;
+                       color: #7fb7a4; background: none; border: 1px solid #7fb7a4; border-radius: 1rem;
+                       padding: 0.35rem 1.1rem; cursor: pointer; }
+  #strongbox .handle:hover { background: #7fb7a4; color: #0b1020; }
+  #strongbox form.open { border-style: dashed; }
+  #strongbox form.open .wheels button { color: #6b7388; }
+  #strongbox form.shut-hard { animation: strongbox-no 0.3s; }
+  @keyframes strongbox-no { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+  @media (prefers-reduced-motion: reduce) { #strongbox form.shut-hard { animation: none; } }
+  #strongbox output { display: block; min-height: 3.1em; margin: 0.9rem 0 0; font-size: 0.85rem; line-height: 1.5;
+                      font-style: italic; color: #6b7388; }
+  #strongbox dl { margin: 0 0 1.2rem; padding: 0 0 0 0.9rem; border-left: 1px solid #263048; }
+  #strongbox dt { color: #d9cfa6; font-variant: small-caps; letter-spacing: 0.05em; }
+  #strongbox dd { margin: 0 0 0.7rem; font-size: 0.9rem; line-height: 1.5; color: #b9b6ac; }
+  #strongbox .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  @media screen and (prefers-color-scheme: light) {
+    #strongbox h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #strongbox p, #strongbox dd { color: #3d4353; }
+    #strongbox p.lede, #strongbox .small, #strongbox output { color: #6a6f7d; }
+    #strongbox form { background: #fbf8ef; border-color: #3d4353;
+                      box-shadow: inset 0 0 0 0.3rem #fbf8ef, inset 0 0 0 calc(0.3rem + 1px) #cfc8b6; }
+    #strongbox .wheels button { color: #8a6a1f; background: #f1ecdf; border-color: #cfc8b6; }
+    #strongbox .handle { color: #2f6f5e; border-color: #2f6f5e; }
+    #strongbox .handle:hover { background: #2f6f5e; color: #f1ecdf; }
+    #strongbox dl { border-color: #cfc8b6; }
+    #strongbox dt { color: #8a6a1f; }
+  }
+  @media print { #strongbox form { display: none; }
+                 #strongbox h2, #strongbox p, #strongbox dt, #strongbox dd { color: #000; border-color: #000; } }
+</style>
+<h2>The strongbox</h2>
+<p class="lede">Under the shelf, bolted down, though to what is not clear. It has four wheels and a handle, and
+   was shut by somebody careful before anyone thought to ask what was in it.</p>
+<p>Each wheel goes from nought to eleven and round again, like a clock that has thought better of twelve. The
+   combination was never written down, on the grounds that it could not be lost. It is the greeting, counted
+   four ways: its letters; then all the room it takes up on a line; then its words; then what there is
+   between them.</p>
+<noscript><p>The wheels are seized without scripts, and the box stays shut. This is the most secure it has
+   ever been, and it would like that noted.</p></noscript>
+<form id="safe" autocomplete="off" hidden>
+  <div class="wheels">
+    <button type="button" aria-label="first wheel, at 0">0</button>
+    <button type="button" aria-label="second wheel, at 0">0</button>
+    <button type="button" aria-label="third wheel, at 0">0</button>
+    <button type="button" aria-label="fourth wheel, at 0">0</button>
+  </div>
+  <button type="submit" class="handle">try the handle</button>
+  <output id="safe-says" aria-live="polite">Press a wheel to turn it on a place. The arrows turn it either way.</output>
+</form>
+<div id="safe-in" hidden>
+<p>It opens outwards, with the sound of a thing that has been waiting to. Inside, in the order they come to
+   hand:</p>
+<dl>
+  <dt>One full stop</dt>
+  <dd>Wrapped in tissue. Kept against the day the greeting is finished, which nobody has set.</dd>
+  <dt>A receipt</dt>
+  <dd>For ink, one colour, quantity "enough". It is marked paid, in the ink.</dd>
+  <dt>A key</dt>
+  <dd>To some other box. This one has never had a keyhole. The key is labelled "spare".</dd>
+  <dt>The combination</dt>
+  <dd>On a card, in a careful hand, so as not to be forgotten. It has been kept in the one place where
+      knowing it already is the price of reading it.</dd>
+  <dt>A second hello</dt>
+  <dd>Folded small. The first is out on show at the top; this is the one that is not lent.</dd>
+</dl>
+<p>Nothing may be taken, the list by the door being strict about that. Shut it when you have looked. If you
+   do not, it shuts itself as you leave, and spins the wheels, and you will have to count again.</p>
+</div>
+<p class="small">Whoever opens it by reading how it is made has not picked the lock. They have read the
+   receipt, which was in the box.</p>
+<aside class="pencil"><span>got three wheels by counting and the fourth by leaning on it. between them is not nothing.</span></aside>
+<script>
+(function () {
+  var form = document.getElementById('safe'), inside = document.getElementById('safe-in'),
+      says = document.getElementById('safe-says');
+  if (!form || !inside || !says) return;
+  var wheels = Array.prototype.slice.call(form.querySelectorAll('.wheels button')),
+      handle = form.querySelector('.handle'),
+      names = ['first', 'second', 'third', 'fourth'], at = [0, 0, 0, 0], tries = 0, open = false,
+      g = 'hello world', w = g.split(' '),
+      want = [g.length - (w.length - 1), g.length, w.length, w.length - 1];
+  form.hidden = false;
+  function turn(i, by) {
+    if (open) { says.textContent = 'The wheels are held while it stands open. Shut it first.'; return; }
+    at[i] = (at[i] + by + 12) % 12;
+    wheels[i].textContent = at[i];
+    wheels[i].setAttribute('aria-label', names[i] + ' wheel, at ' + at[i]);
+  }
+  wheels.forEach(function (b, i) {
+    b.addEventListener('click', function () { turn(i, 1); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); turn(i, 1); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); turn(i, -1); }
+    });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (open) {
+      open = false; inside.hidden = true; form.classList.remove('open');
+      handle.textContent = 'try the handle';
+      for (var i = 0; i < 4; i++) turn(i, 1 + Math.floor(Math.random() * 11));
+      says.textContent = 'Shut, and the wheels spun. It does this itself. It was made by somebody careful.';
+      return;
+    }
+    var right = at.filter(function (n, i) { return n === want[i]; }).length;
+    if (right === 4) {
+      open = true; inside.hidden = false; form.classList.add('open');
+      handle.textContent = 'shut it';
+      says.textContent = tries ? 'The handle goes all the way down.' :
+        'The handle goes all the way down, first time. You counted before you came.';
+      tries = 0;
+      return;
+    }
+    tries++;
+    form.classList.remove('shut-hard'); void form.offsetWidth; form.classList.add('shut-hard');
+    says.textContent = [
+      'The handle does not move. None of the wheels is where it would like to be.',
+      'The handle gives a very little. One wheel is content, and is not saying which.',
+      'The handle gives a little. Two wheels are content.',
+      'The handle nearly goes. Three wheels are content and are looking at the fourth.'
+    ][right] + (tries === 7 ? ' Count the greeting again, slowly, on your fingers.' : '');
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
