@@ -1,0 +1,125 @@
+# world.crontab -- the world, as a list of things to be done and when.
+#
+# Everything else here is the world, or a picture of it, or the means of
+# making one. This is only its hours: the sheet a machine keeps by the clock,
+# so that when a minute comes round it knows whether anything was wanted.
+# Mostly nothing was. The machine looks anyway, every minute, and is not
+# put out.
+#
+# To have a machine of your own keep the world's hours:
+#
+#   crontab world.crontab
+#
+# Be advised that this takes away whatever hours it was keeping before, and
+# that it says nothing while doing so. Look first, with  crontab -l , and if
+# there is anything there, leave this on the page, where it keeps perfectly
+# well. Nothing below does anything. Each line is the shell's colon, which is
+# the command for doing nothing, followed by what is not being done. The
+# clock is real. The work is taken as read.
+#
+# Every line from a hash to its end is passed over. In this world the hash is
+# high ground in full sun, so the sheet is mostly hills, as the robots were
+# told of theirs. The work is all in the valleys.
+#
+# Five places come before each task, and say when:
+#
+#   the minute   the hour   the day of the month   the month   the day of the week
+#
+# Four of the world's marks are spoken for in them, and mean what the clock
+# says they mean, not what the gazetteer does:
+#
+#   *   is every one there is. Elsewhere it is ice. Here it is always, which
+#       ice was the nearest thing to. A task under five of them is done every
+#       minute until the machine is taken away.
+#   ,   is and. The Commas wait at the bottom for the sentence to go on, and
+#       in this sheet it does: one hour, and then, after the comma, another.
+#   -   is from this to that with nothing left out, like the Flats, which are
+#       the sea with nothing left in.
+#   @   stands before a word and makes it a time. It is the moon in every
+#       other place, and it is nearly the moon here: the thing that says when.
+#
+# And one in the tasks themselves:
+#
+#   %   ends the line early. Whatever comes after it is not said to the
+#       command but handed to it, quietly, to read if it wants. It is a
+#       bottle. It was a bottle before anybody looked this up.
+
+SHELL=/bin/sh
+
+# A machine that does something on a schedule expects to write and say so.
+# This is where it would write. It is two marks with nothing between them.
+MAILTO=""
+
+# --- at the start -----------------------------------------------------------
+
+# Once, when the machine wakes, and never again until it has slept.
+@reboot         : say hello. it is said first and it is said to whoever is there.
+
+# --- always -----------------------------------------------------------------
+
+# Every minute of every hour of every day. It is the only task the world has
+# never been late for, having no way to stop.
+* * * * *       : turn
+
+# The same minutes, the other duty. There is a watch kept on the Caret and it
+# changes when the land does.
+* * * * *       : sight land. turn away. enter it as a route.
+
+# --- by the hour ------------------------------------------------------------
+
+# On the hour. The sandglass does not know this is being done for it.
+0 * * * *       : turn the glass
+
+# At half past. The dittos come over from the west in rows and somebody has
+# to send the next row.
+30 * * * *      : more of the same, from the west
+
+# --- by the day -------------------------------------------------------------
+
+# Twice, a little over six hours after the At and a little over six before.
+# The clock will not take a little over. The post is wetted on the hour and
+# the sea makes up the difference.
+0 0,12 * * *    : high water. wet the post to the seventh mark.
+0 6,18 * * *    : low water. the commas may draw breath. one each.
+
+# Dusk has to be somewhere every minute, but it is only written up once.
+0 18 * * *      : light the lamp. it is an apostrophe. it will not be thanked.
+0 6 * * *       : put it out. leave the tower. the tower was the point.
+
+# Midnight. Nine at most; the tenth has already seen to the first.
+0 0 * * *       : count the flags
+
+# One minute to. This is the last thing done in a day and the day has never
+# once waited for it.
+59 23 * * *     : look for whoever is in charge. ring if not found.
+
+# --- by the week ------------------------------------------------------------
+
+# Monday to Friday, at nine. The ice is the same size afterwards.
+0 9 * * 1-5     : measure the caps. write down the same number.
+
+# Sunday. Nothing. It is entered so that the machine can be seen not doing it.
+0 0 * * 0       : rest. the turning is excepted, having no off.
+
+# --- by the month -----------------------------------------------------------
+
+# The first, early, before there are visitors.
+0 4 1 * *       : dust the far side of the at. report that it has one side.
+
+# The thirtieth of February, at noon. The form takes it without a murmur. It
+# has been in the sheet from the beginning and the machine has it down as
+# pending.
+0 12 30 2 *     : go to elsewhere. come back with a list.
+
+# --- the bottle -------------------------------------------------------------
+
+# Thrown in on the first of the year. The command takes whatever is handed to
+# it and puts it where the sentences end. What is handed to it is everything
+# after the percent.
+0 0 1 1 *       cat > /dev/null % hello world
+
+# --- at the end -------------------------------------------------------------
+
+# There is no word for when the machine stops. The form has @reboot and
+# nothing opposite. So the world is told when it starts and is never told it
+# has finished, and goes on the understanding that it has not.
