@@ -826,6 +826,7 @@ a world that will be exactly where they left it.</p>
 <small class="claim" id="stick" role="status" hidden></small>
 <small class="claim" id="helm" role="status" hidden></small>
 <small class="claim" id="said-so" role="status" hidden></small>
+<small class="claim" id="tongue" hidden></small>
 <output id="fix" for="globe" aria-live="off">point at it and it will tell you where you are pointing.</output>
 </main>
 <aside id="consent" aria-label="a notice about cookies">
@@ -11002,6 +11003,48 @@ ________:__|__________
   window.addEventListener('scroll', function () { shut(false); }, { passive: true });
   window.addEventListener('resize', function () { shut(false); });
   window.addEventListener('blur', function () { shut(false); });
+})();
+</script>
+<script>
+// The interpreter. The world has one greeting and it is in English, which is nobody's fault. But the visitor's
+// machine lets slip, to anyone who asks, which languages its owner reads, and so the greeting is said once more
+// underneath, in the first of those the interpreter has. To those who arrive in English, nothing is added:
+// they have been greeted already, and saying it twice would be shouting.
+(function () {
+  var line = document.getElementById('tongue');
+  if (!line) return;
+  var has = {
+    af: 'hallo w\u00eareld', ar: '\u0645\u0631\u062d\u0628\u0627 \u0628\u0627\u0644\u0639\u0627\u0644\u0645',
+    bg: '\u0437\u0434\u0440\u0430\u0432\u0435\u0439, \u0441\u0432\u044f\u0442', ca: 'hola m\u00f3n',
+    cs: 'ahoj sv\u011bte', cy: 'helo byd', da: 'hej verden', de: 'hallo Welt',
+    el: '\u03b3\u03b5\u03b9\u03b1 \u03c3\u03bf\u03c5 \u03ba\u03cc\u03c3\u03bc\u03b5', eo: 'saluton mondo',
+    es: 'hola mundo', et: 'tere maailm', eu: 'kaixo mundua', fa: '\u0633\u0644\u0627\u0645 \u062f\u0646\u06cc\u0627',
+    fi: 'hei maailma', fr: 'bonjour le monde', gl: 'ola mundo', he: '\u05e9\u05dc\u05d5\u05dd \u05e2\u05d5\u05dc\u05dd',
+    hi: '\u0928\u092e\u0938\u094d\u0924\u0947 \u0926\u0941\u0928\u093f\u092f\u093e', hr: 'pozdrav svijete',
+    hu: 'hell\u00f3 vil\u00e1g', id: 'halo dunia', is: 'hall\u00f3 heimur', it: 'ciao mondo',
+    ja: '\u3053\u3093\u306b\u3061\u306f\u4e16\u754c', ko: '\uc548\ub155 \uc138\uc0c1', la: 'salve munde',
+    lt: 'labas pasauli', lv: 'sveika pasaule', ms: 'helo dunia', nb: 'hei verden', nn: 'hei verda', no: 'hei verden',
+    nl: 'hallo wereld', pl: 'witaj \u015bwiecie', pt: 'ol\u00e1 mundo', ro: 'salut lume',
+    ru: '\u043f\u0440\u0438\u0432\u0435\u0442, \u043c\u0438\u0440', sk: 'ahoj svet', sl: 'pozdravljen svet',
+    sr: '\u0437\u0434\u0440\u0430\u0432\u043e \u0441\u0432\u0435\u0442\u0435', sv: 'hej v\u00e4rlden',
+    th: '\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e0a\u0e32\u0e27\u0e42\u0e25\u0e01', tr: 'merhaba d\u00fcnya',
+    uk: '\u043f\u0440\u0438\u0432\u0456\u0442, \u0441\u0432\u0456\u0442\u0435',
+    vi: 'xin ch\u00e0o th\u1ebf gi\u1edbi', zh: '\u4f60\u597d\uff0c\u4e16\u754c'
+  };
+  var asked = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  for (var i = 0; i < asked.length; i++) {
+    var tag = String(asked[i] || ''), code = tag.toLowerCase().split('-')[0];
+    if (!has.hasOwnProperty(code)) continue;
+    // The phrase is marked as what it is, so that a machine reading aloud changes its accent for it and back again.
+    var said = document.createElement('span');
+    said.lang = tag; said.dir = 'auto'; said.textContent = has[code];
+    line.appendChild(said);
+    line.appendChild(document.createTextNode(i === 0
+      ? ' \u2014 it was told you would sooner have it that way. it has been practising.'
+      : ' \u2014 it was told you would know that one too. it has been practising.'));
+    line.hidden = false;
+    return;
+  }
 })();
 </script>
 </body>
