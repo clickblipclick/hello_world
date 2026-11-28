@@ -827,6 +827,7 @@ a world that will be exactly where they left it.</p>
 <small class="claim" id="helm" role="status" hidden></small>
 <small class="claim" id="said-so" role="status" hidden></small>
 <small class="claim" id="tongue" hidden></small>
+<small class="claim" id="door" hidden></small>
 <output id="fix" for="globe" aria-live="off">point at it and it will tell you where you are pointing.</output>
 </main>
 <aside id="consent" aria-label="a notice about cookies">
@@ -11045,6 +11046,56 @@ ________:__|__________
     line.hidden = false;
     return;
   }
+})();
+</script>
+<script>
+// The door. Every arrival comes with a word, from the visitor's own machine, about how it was made: sent from
+// somewhere, or come back, or asked for again. The world has a doorkeeper for that and the doorkeeper says
+// what was seen, once, under the greeting. Those who simply arrive, from nowhere, by typing or by habit, are
+// let in without remark: that is the ordinary way and remarking on it would be staring. Nothing is kept.
+(function () {
+  var line = document.getElementById('door');
+  if (!line) return;
+  var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var how = nav && nav.type, from = '', host = '', page = '';
+  try { from = new URL(document.referrer); host = from.hostname.replace(/^www\./, ''); } catch (err) { from = null; }
+  var rooms = {
+    'ashore.html': 'back from the shore. you were very small there and have been let out to your proper size.',
+    'below.html': 'back up from underneath. there was nothing there, and you have brought some of it in with you.',
+    'customs.html': 'back from the customs house. whatever you declared, it has been believed.',
+    'departures.html': 'back from the board. you did not sail. nobody does; the ship is only ever about to.',
+    'depth.html': 'back from looking through. your eyes will come back to the front in a moment.',
+    'exam.html': 'back from the examination. the paper has not been marked and will not be. you may put the pen down.',
+    'forecast.html': 'back from the forecast. it is the same weather in here, which is none.',
+    'inland.html': 'back from inland. you found the way through, or the way back, which is as good.',
+    'kept.html': 'back from the cloakroom. whatever you left there is still yours, and whatever you took was yours before.',
+    'phrasebook.html': 'back from the phrasebook. say it if you like. nobody here will correct you.',
+    'results.html': 'back from the engine. it found the world for you, and here it is, where it was.',
+    'round.html': 'back from going once round. the crumbs have been put back under the desk.',
+    'search.html': 'back from the search. it turned up, then. it is just above this line.',
+    'shanty.html': 'back from the singing. you may go on humming; it does not carry in here.',
+    'trial.html': 'back from the trial. the world was let off, as you can see, and has gone straight back to work.',
+    'yours.html': 'back from making your own. this one is not jealous. it had the light first.',
+    'assembly.html': 'back from the instruction sheet. this one came ready assembled. there were no pieces left over.'
+  };
+  var seekers = /(^|\.)(google|bing|duckduckgo|yahoo|ecosia|qwant|startpage|brave|kagi|yandex|baidu|naver|mojeek)\./;
+  var say = '';
+  if (how === 'reload') {
+    say = 'you asked for the world again, just now. this is the same one. it was not gone; it was fetched anyway.';
+  } else if (how === 'back_forward') {
+    say = 'you came in backwards, by the arrow. the door opens that way too. the world was kept turning for you, or one very like it.';
+  } else if (from && host && host === location.hostname.replace(/^www\./, '')) {
+    page = from.pathname.split('/').pop();
+    if (page && page !== 'index.html')
+      say = rooms.hasOwnProperty(page) ? rooms[page] : 'back from another room of the same world. it is all one house. this is the hall.';
+  } else if (from && host) {
+    say = seekers.test(host)
+      ? 'you came by way of a search. whatever it was you asked for, this is what there was.'
+      : 'you were sent here from ' + host + '. the world does not know them, but it is obliged, and has not written to say so.';
+  }
+  if (!say) return;
+  line.textContent = say;
+  line.hidden = false;
 })();
 </script>
 </body>
