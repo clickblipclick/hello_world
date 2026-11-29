@@ -9635,6 +9635,70 @@ would not try either.</p>
 })();
 </script>
 </section>
+<section id="maquette">
+<style>
+  /* The model. The whole of the page again, at a quarter of the size, in a case with a dust sheet over it. */
+  #maquette { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #maquette h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #maquette p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #maquette p.lede, #maquette p.small { color: #6b7388; font-style: italic; }
+  #maquette p.small { font-size: 0.85rem; }
+  #maquette details { margin: 1.6rem 0 1.8rem; }
+  #maquette summary { cursor: pointer; width: 300px; max-width: 100%; margin: 0 auto; padding: 0.7rem 0; box-sizing: border-box;
+                   text-align: center; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase;
+                   color: #7fb7a4; border: 1px dashed #3a4664; list-style: none; }
+  #maquette summary::-webkit-details-marker { display: none; }
+  #maquette summary:hover, #maquette summary:focus-visible { border-style: solid; border-color: #7fb7a4; outline: none; }
+  #maquette details[open] summary { border-bottom: 0; color: #6b7388; }
+  /* The case is 300 by 400. What stands in it is 1200 by 1600 and has been told to look smaller. */
+  #maquette .case { width: 300px; height: 400px; margin: 0 auto; overflow: hidden; border: 1px solid #3a4664;
+                 background: #0d1321; box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.45); }
+  #maquette iframe { display: block; width: 1200px; height: 1600px; border: 0;
+                  transform: scale(0.25); transform-origin: 0 0; }
+  @media screen and (prefers-color-scheme: light) {
+    #maquette h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #maquette p { color: #3d4353; }
+    #maquette p.lede, #maquette p.small, #maquette details[open] summary { color: #6a6f7d; }
+    #maquette summary { color: #2f6f5e; border-color: #cfc8b6; }
+    #maquette summary:hover, #maquette summary:focus-visible { border-color: #2f6f5e; }
+    #maquette .case { border-color: #cfc8b6; background: #f1ecdf; box-shadow: 0 0.3rem 0.8rem rgba(0, 0, 0, 0.18); }
+  }
+  @media print { #maquette { display: none; } }
+</style>
+<h2>The model</h2>
+<p class="lede">Every place of any size has a model of itself somewhere, in a glass case, made by a retired man
+   over eleven winters. This is the world's. It is kept under a sheet, because it is the whole of the thing
+   again and takes some fetching.</p>
+<details>
+  <summary>lift the dust sheet</summary>
+  <div class="case">
+    <iframe src="./?model" loading="lazy" title="a model of this page, the whole of it, at a quarter of the size"></iframe>
+  </div>
+</details>
+<p>It is to scale, one to four, and nothing has been left off: the world turns in it, the tide comes in, the
+   doors are all there with their numbers. It can be scrolled with a fingertip, the way a visitor leans over
+   the rope. Anything that works up here works down there, only smaller, and for nobody in particular.</p>
+<p>A proper model includes the case it stands in, and so this one does. Go down far enough inside it and
+   there is the heading again, and the sheet, and under the sheet a case with nothing in it. That is not an
+   omission. A model with its own model in it wants another inside that, and so on down, and somebody has
+   to stop. The retired man stopped there. He says he ran out of winters.</p>
+<p class="small">While the sheet is off, the world may notice the model and take it for company. It is not
+   wrong to. Put the sheet back and the small world is not stopped, only covered, and goes on turning in
+   the dark at a quarter of the size.</p>
+<script>
+// The model's own case is left empty. A page that finds itself standing inside another takes the model out
+// of its case before anyone lifts the sheet, so that the fetching happens once and not all the way down.
+(function () {
+  var inside = false;
+  try { inside = window.self !== window.top; } catch (e) { inside = true; }
+  if (!inside) return;
+  var small = document.querySelector('#maquette iframe');
+  if (small && small.parentNode) small.parentNode.removeChild(small);
+})();
+</script>
+<aside class="pencil"><span>waved at the little one. somebody very small waved back, a moment after. did not like it.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
