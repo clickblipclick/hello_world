@@ -8784,6 +8784,87 @@ sentence it would have typed is at the top of this page, done by hand.</p></nosc
 })();
 </script>
 </section>
+<section id="lancet">
+<style>
+  #lancet { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #lancet h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #lancet p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #lancet p.lede { color: #6b7388; font-style: italic; }
+  #lancet .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #lancet svg { display: block; width: 100%; max-width: 20rem; height: auto; margin: 1.6rem auto 1.4rem;
+                background: #05070d; border-radius: 50%; }
+  #lancet svg path, #lancet svg circle { stroke: #05070d; stroke-width: 2.2; stroke-linejoin: round; }
+  #lancet svg .came { fill: none; stroke-width: 3; }
+  #lancet svg text { font: 22px Georgia, serif; text-anchor: middle; fill: #0b0e17; fill-opacity: 0.82; pointer-events: none; }
+  #lancet svg .pane { animation: lncloud 26s ease-in-out infinite; animation-delay: calc(var(--i) * -1.9s); }
+  #lancet svg .pane:hover { animation: none; filter: brightness(1.45) saturate(1.15); }
+  #lancet svg .rim { opacity: 0.8; }
+  @keyframes lncloud { 0%, 55%, 100% { filter: brightness(1.12); } 70%, 85% { filter: brightness(0.62); } }
+  @media (prefers-reduced-motion: reduce) { #lancet svg .pane { animation: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #lancet h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #lancet p { color: #3d4353; }
+    #lancet p.lede, #lancet .small { color: #6a6f7d; }
+  }
+  @media print {
+    #lancet h2, #lancet p { color: #000; border-color: #000; }
+    #lancet svg .pane { animation: none; }
+  }
+</style>
+<h2>The window</h2>
+<p class="lede">In the north wall, high up. It faces nothing in particular and gets the light anyway.</p>
+<p>Eleven lights round a boss, read clockwise from the top, like a clock with only the one time to tell.
+Ten were painted with a letter each and fired. The eleventh, between the o and the w, was left clear on the
+glazier's advice: a gap has to be glazed like anything else or the weather gets in, and through that one, on
+a good day, you can see out.</p>
+<svg viewBox="-110 -110 220 220" role="img" aria-label="A round window of leaded glass. Eleven coloured lights in a ring spell hello world clockwise from the top, the eleventh left clear, round a small world in the middle.">
+<circle r="95" fill="#1b2a4a"/>
+<path class="rim" fill="#8a7a3a" d="M0.0 -104.0 A104 104 0 0 1 29.3 -99.8 L26.8 -91.2 A95 95 0 0 0 0.0 -95.0Z"/>
+<path class="rim" fill="#39507a" d="M29.3 -99.8 A104 104 0 0 1 56.2 -87.5 L51.4 -79.9 A95 95 0 0 0 26.8 -91.2Z"/>
+<path class="rim" fill="#8a7a3a" d="M56.2 -87.5 A104 104 0 0 1 78.6 -68.1 L71.8 -62.2 A95 95 0 0 0 51.4 -79.9Z"/>
+<path class="rim" fill="#39507a" d="M78.6 -68.1 A104 104 0 0 1 94.6 -43.2 L86.4 -39.5 A95 95 0 0 0 71.8 -62.2Z"/>
+<path class="rim" fill="#8a7a3a" d="M94.6 -43.2 A104 104 0 0 1 102.9 -14.8 L94.0 -13.5 A95 95 0 0 0 86.4 -39.5Z"/>
+<path class="rim" fill="#39507a" d="M102.9 -14.8 A104 104 0 0 1 102.9 14.8 L94.0 13.5 A95 95 0 0 0 94.0 -13.5Z"/>
+<path class="rim" fill="#8a7a3a" d="M102.9 14.8 A104 104 0 0 1 94.6 43.2 L86.4 39.5 A95 95 0 0 0 94.0 13.5Z"/>
+<path class="rim" fill="#39507a" d="M94.6 43.2 A104 104 0 0 1 78.6 68.1 L71.8 62.2 A95 95 0 0 0 86.4 39.5Z"/>
+<path class="rim" fill="#8a7a3a" d="M78.6 68.1 A104 104 0 0 1 56.2 87.5 L51.4 79.9 A95 95 0 0 0 71.8 62.2Z"/>
+<path class="rim" fill="#39507a" d="M56.2 87.5 A104 104 0 0 1 29.3 99.8 L26.8 91.2 A95 95 0 0 0 51.4 79.9Z"/>
+<path class="rim" fill="#8a7a3a" d="M29.3 99.8 A104 104 0 0 1 0.0 104.0 L0.0 95.0 A95 95 0 0 0 26.8 91.2Z"/>
+<path class="rim" fill="#39507a" d="M0.0 104.0 A104 104 0 0 1 -29.3 99.8 L-26.8 91.2 A95 95 0 0 0 0.0 95.0Z"/>
+<path class="rim" fill="#8a7a3a" d="M-29.3 99.8 A104 104 0 0 1 -56.2 87.5 L-51.4 79.9 A95 95 0 0 0 -26.8 91.2Z"/>
+<path class="rim" fill="#39507a" d="M-56.2 87.5 A104 104 0 0 1 -78.6 68.1 L-71.8 62.2 A95 95 0 0 0 -51.4 79.9Z"/>
+<path class="rim" fill="#8a7a3a" d="M-78.6 68.1 A104 104 0 0 1 -94.6 43.2 L-86.4 39.5 A95 95 0 0 0 -71.8 62.2Z"/>
+<path class="rim" fill="#39507a" d="M-94.6 43.2 A104 104 0 0 1 -102.9 14.8 L-94.0 13.5 A95 95 0 0 0 -86.4 39.5Z"/>
+<path class="rim" fill="#8a7a3a" d="M-102.9 14.8 A104 104 0 0 1 -102.9 -14.8 L-94.0 -13.5 A95 95 0 0 0 -94.0 13.5Z"/>
+<path class="rim" fill="#39507a" d="M-102.9 -14.8 A104 104 0 0 1 -94.6 -43.2 L-86.4 -39.5 A95 95 0 0 0 -94.0 -13.5Z"/>
+<path class="rim" fill="#8a7a3a" d="M-94.6 -43.2 A104 104 0 0 1 -78.6 -68.1 L-71.8 -62.2 A95 95 0 0 0 -86.4 -39.5Z"/>
+<path class="rim" fill="#39507a" d="M-78.6 -68.1 A104 104 0 0 1 -56.2 -87.5 L-51.4 -79.9 A95 95 0 0 0 -71.8 -62.2Z"/>
+<path class="rim" fill="#8a7a3a" d="M-56.2 -87.5 A104 104 0 0 1 -29.3 -99.8 L-26.8 -91.2 A95 95 0 0 0 -51.4 -79.9Z"/>
+<path class="rim" fill="#39507a" d="M-29.3 -99.8 A104 104 0 0 1 -0.0 -104.0 L-0.0 -95.0 A95 95 0 0 0 -26.8 -91.2Z"/>
+<g class="pane" style="--i:0"><title>the letter h, in ruby</title><path fill="#a8323f" d="M-10.1 -34.5 L-22.5 -76.8 Q0.0 -101.0 22.5 -76.8 L10.1 -34.5 A36 36 0 0 0 -10.1 -34.5Z"/><text x="0.0" y="-57.0">h</text></g>
+<g class="pane" style="--i:1"><title>the letter e, in amber</title><path fill="#d0932f" d="M10.1 -34.5 L22.5 -76.8 Q54.6 -85.0 60.5 -52.4 L27.2 -23.6 A36 36 0 0 0 10.1 -34.5Z"/><text x="34.6" y="-46.8">e</text></g>
+<g class="pane" style="--i:2"><title>the letter l, in green</title><path fill="#2f8a64" d="M27.2 -23.6 L60.5 -52.4 Q91.9 -42.0 79.2 -11.4 L35.6 -5.1 A36 36 0 0 0 27.2 -23.6Z"/><text x="58.2" y="-19.6">l</text></g>
+<g class="pane" style="--i:3"><title>the letter l, in blue</title><path fill="#2f62a8" d="M35.6 -5.1 L79.2 -11.4 Q100.0 14.4 72.8 33.2 L32.7 15.0 A36 36 0 0 0 35.6 -5.1Z"/><text x="63.3" y="16.1">l</text></g>
+<g class="pane" style="--i:4"><title>the letter o, in violet</title><path fill="#7445a0" d="M32.7 15.0 L72.8 33.2 Q76.3 66.1 43.3 67.3 L19.5 30.3 A36 36 0 0 0 32.7 15.0Z"/><text x="48.4" y="48.9">o</text></g>
+<g class="pane" style="--i:5"><title>the space, in clear glass. You can see out</title><path fill="#d5dcdc" d="M19.5 30.3 L43.3 67.3 Q28.5 96.9 0.0 80.0 L0.0 36.0 A36 36 0 0 0 19.5 30.3Z"/></g>
+<g class="pane" style="--i:6"><title>the letter w, in ruby</title><path fill="#a8323f" d="M0.0 36.0 L0.0 80.0 Q-28.5 96.9 -43.3 67.3 L-19.5 30.3 A36 36 0 0 0 0.0 36.0Z"/><text x="-18.0" y="68.4">w</text></g>
+<g class="pane" style="--i:7"><title>the letter o, in amber</title><path fill="#d0932f" d="M-19.5 30.3 L-43.3 67.3 Q-76.3 66.1 -72.8 33.2 L-32.7 15.0 A36 36 0 0 0 -19.5 30.3Z"/><text x="-48.4" y="48.9">o</text></g>
+<g class="pane" style="--i:8"><title>the letter r, in green</title><path fill="#2f8a64" d="M-32.7 15.0 L-72.8 33.2 Q-100.0 14.4 -79.2 -11.4 L-35.6 -5.1 A36 36 0 0 0 -32.7 15.0Z"/><text x="-63.3" y="16.1">r</text></g>
+<g class="pane" style="--i:9"><title>the letter l, in a greener blue</title><path fill="#2f8f9f" d="M-35.6 -5.1 L-79.2 -11.4 Q-91.9 -42.0 -60.5 -52.4 L-27.2 -23.6 A36 36 0 0 0 -35.6 -5.1Z"/><text x="-58.2" y="-19.6">l</text></g>
+<g class="pane" style="--i:10"><title>the letter d, in violet</title><path fill="#7445a0" d="M-27.2 -23.6 L-60.5 -52.4 Q-54.6 -85.0 -22.5 -76.8 L-10.1 -34.5 A36 36 0 0 0 -27.2 -23.6Z"/><text x="-34.6" y="-46.8">d</text></g>
+<g class="pane boss" style="--i:5"><title>the world, in two greens and a blue. It does not turn</title><circle r="30" fill="#2f62a8"/><path fill="#2f8a64" d="M-21 -12 Q-12 -24 0 -19 Q6 -10 -3 -4 Q-6 6 -15 3 Q-24 -2 -21 -12Z"/><path fill="#4f9a55" d="M6 2 Q17 -4 22 6 Q20 18 10 21 Q2 16 6 2Z"/></g>
+<circle class="came" r="33"/><circle class="came" r="94.5"/><circle class="came" r="104.5"/>
+</svg>
+<p>The glazier charged for eleven all the same. The clear one took as much lead as the others, and more
+nerve.</p>
+<p>The three l's are three colours. The glass came from different lots and it was thought better to make a
+feature of it than to apologise. Clouds go over, on the far side, a light at a time. If you hold the pointer
+to a light it is held up to the sun for you, for as long as you care to stand there.</p>
+<p class="small">The boss in the middle is the world, done in two greens and a blue. It is the only one on
+this page that keeps still. It was put up high so that nobody would try to turn it, and leaded in so that it
+would not try either.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
