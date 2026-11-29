@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a first book of the world · hello world</title>
+<meta name="description" content="The world, for younger readers. Twelve thick pages, one flap, and not many words.">
+<style>
+  /* A board book. The one room in the house with the big light on: flat colours, thick pages, round corners,
+     and nothing a reader could cut a finger on. Each page is as tall as the window and stops there when turned. */
+  html { scroll-snap-type: y mandatory; }
+  body { margin: 0; background: #2a2118; color: #1f2a44;
+         font-family: ui-rounded, "Arial Rounded MT Bold", "Nunito", "Trebuchet MS", system-ui, sans-serif; }
+  section { min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 1.1rem;
+            display: grid; scroll-snap-align: start; }
+  .leaf { border-radius: 2.2rem; background: var(--paper, #fff3d6); color: var(--ink, #1f2a44);
+          box-shadow: inset 0 -0.7rem 0 rgba(0, 0, 0, 0.13), inset 0 0 0 0.35rem rgba(255, 255, 255, 0.35);
+          display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center;
+          padding: 1.5rem 1.2rem 2.6rem; text-align: center; overflow: hidden; position: relative; }
+  .pic { font: bold clamp(4rem, 22vmin, 11rem)/1 ui-monospace, Menlo, Consolas, monospace; margin: 0;
+         color: var(--pic, #1f2a44); white-space: pre; user-select: none; }
+  .pic small { font-size: 0.45em; display: block; }
+  p { font-size: clamp(1.5rem, 5.2vmin, 2.7rem); line-height: 1.25; font-weight: bold; margin: 0.5rem auto 0; max-width: 16em; }
+  p.ask { font-size: clamp(1.1rem, 3.6vmin, 1.8rem); font-weight: normal; margin-top: 0.9rem; text-wrap: balance; opacity: 0.85; }
+  h1 { font-size: clamp(2.6rem, 11vmin, 6rem); line-height: 1; margin: 0; letter-spacing: 0.02em; }
+  a { color: inherit; }
+
+  /* The world itself, drawn the way it is drawn for people who have not yet met a tilde. */
+  .ball { width: clamp(9rem, 44vmin, 19rem); aspect-ratio: 1; border-radius: 50%; background: #3f95d6;
+          position: relative; overflow: hidden; box-shadow: inset -1.2rem -1rem 0 rgba(20, 30, 70, 0.22); }
+  .ball::before, .ball::after { content: ""; position: absolute; left: 12%; right: 12%; height: 16%;
+          background: #fff; border-radius: 50%; z-index: 2; }
+  .ball::before { top: -8%; }
+  .ball::after { bottom: -8%; }
+  .ball i { position: absolute; top: 24%; left: 0; width: 200%; height: 52%; display: block;
+          background:
+            radial-gradient(closest-side, #62bd5c 98%, transparent) 4% 40% / 26% 80% no-repeat,
+            radial-gradient(closest-side, #62bd5c 98%, transparent) 16% 85% / 14% 50% no-repeat,
+            radial-gradient(closest-side, #62bd5c 98%, transparent) 54% 40% / 26% 80% no-repeat,
+            radial-gradient(closest-side, #62bd5c 98%, transparent) 66% 85% / 14% 50% no-repeat; }
+  .turns i { animation: round 9s linear infinite; }
+  @keyframes round { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .bob { display: inline-block; animation: bob 2.4s ease-in-out infinite; }
+  .bob + .bob { animation-delay: -0.8s; }
+  .bob + .bob + .bob { animation-delay: -1.6s; }
+  @keyframes bob { 0%, 100% { transform: translateY(-6%); } 50% { transform: translateY(6%); } }
+  .sails { display: inline-block; animation: sails 7s ease-in-out infinite alternate; }
+  @keyframes sails { from { transform: translateX(-1.2em); } to { transform: translateX(1.2em); } }
+
+  /* The flap. It is hinged along the top, like all the best ones, and it stays up once lifted until it is put down. */
+  details { width: clamp(9rem, 44vmin, 19rem); aspect-ratio: 1; position: relative; perspective: 60rem; }
+  summary { position: absolute; inset: 0; z-index: 3; list-style: none; cursor: pointer; border-radius: 1.4rem;
+            background: #f2b84b; color: #1f2a44; display: grid; place-content: center; gap: 0.4rem;
+            font-size: clamp(1rem, 3.4vmin, 1.5rem); font-weight: bold; transform-origin: top center;
+            box-shadow: inset 0 -0.5rem 0 rgba(0, 0, 0, 0.14); transition: transform 0.7s ease, opacity 0.7s ease; }
+  summary::-webkit-details-marker { display: none; }
+  summary b { font: bold 3em/1 ui-monospace, Menlo, Consolas, monospace; }
+  summary:focus-visible { outline: 0.3rem solid #1f2a44; outline-offset: 0.2rem; }
+  details[open] summary { transform: rotateX(118deg); opacity: 0.55; }
+  details .under { position: absolute; inset: 0; border-radius: 1.4rem; background: #1f2a44; color: #f6e7a8;
+            display: grid; place-content: center; font: bold clamp(5rem, 26vmin, 12rem)/1 ui-monospace, Menlo, Consolas, monospace; }
+
+  .cover { --paper: #e8533f; --ink: #fff3d6; grid-template-rows: auto 1fr auto; }
+  .cover p { font-weight: normal; font-size: clamp(1rem, 3.4vmin, 1.5rem); }
+  .sea { --paper: #9bd6ee; --pic: #1c6fb0; }
+  .land { --paper: #cdeaa4; --pic: #2f8a3a; }
+  .ice { --paper: #dff1fb; --pic: #ffffff; }
+  .ice .pic { text-shadow: 0 0.06em 0 #9cc4dc; }
+  .moon { --paper: #c9b8ec; }
+  .ship { --paper: #ffd98a; --pic: #b23a2a; }
+  .ship .pic small { color: #1c6fb0; }
+  .flag { --paper: #f7b3a8; --pic: #b23a2a; }
+  .flag .pic small { color: #2f8a3a; }
+  .commas { --paper: #8fd3c4; --pic: #1c6fb0; }
+  .commas .pic small { color: #7a4a1d; font-size: 0.7em; }
+  .night { --paper: #16203a; --ink: #d9d4c2; --pic: #6f7ba0; }
+  .night .ball { background: #22305a; }
+  .night .ball::before, .night .ball::after { background: #8089a6; }
+  .night .ball i { filter: brightness(0.35) saturate(0.4); }
+  .back { --paper: #fff3d6; }
+  .back p { font-weight: normal; font-size: clamp(1rem, 3.4vmin, 1.5rem); }
+  .back p.end { font-weight: bold; font-size: clamp(2rem, 8vmin, 4rem); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-snap-type: none; }
+    .turns i, .bob, .sails { animation: none; }
+    summary { transition: none; }
+  }
+  @media print {
+    body { background: none; }
+    section { min-height: 0; page-break-inside: avoid; padding: 0.5rem; }
+    .leaf { box-shadow: none; border: 2px solid #999; }
+    summary { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section><div class="leaf cover">
+  <p>a first book of</p>
+  <h1>hello<br>world</h1>
+  <p>For readers of three and up, and for anybody who has come a long way down a long page and would like it said simply. Turn the pages by pushing them up.</p>
+</div></section>
+
+<section><div class="leaf">
+  <div class="ball" role="img" aria-label="a round blue world with green land and white ice at the top and the bottom"><i></i></div>
+  <div>
+    <p>This is the world.</p>
+    <p>It is round.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf">
+  <div class="ball turns" role="img" aria-label="the same world, going round"><i></i></div>
+  <div>
+    <p>The world goes round and round.</p>
+    <p>It does not get dizzy.</p>
+    <p class="ask">Can you go round and round? Not too many times.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf sea">
+  <div class="pic" role="img" aria-label="three wavy lines"><span class="bob">~</span> <span class="bob">~</span> <span class="bob">~</span></div>
+  <div>
+    <p>This is the sea.</p>
+    <p>The sea is wavy.</p>
+    <p class="ask">Can you draw a wave with your finger? All the waves here are that one.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf land">
+  <div class="pic" role="img" aria-label="three hash signs"># # #</div>
+  <div>
+    <p>This is the land.</p>
+    <p>Nobody lives on the land.</p>
+    <p class="ask">Can you see nobody? Well done. That was all of them.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf ice">
+  <div class="pic" role="img" aria-label="an asterisk, with a smaller one underneath">*<small>*</small></div>
+  <div>
+    <p>This is the ice.</p>
+    <p>There is ice at the top.<br>There is ice at the bottom.</p>
+    <p class="ask">Brrr.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf moon">
+  <details>
+    <summary><b>?</b><span>lift the flap</span></summary>
+    <div class="under" role="img" aria-label="an at sign">@</div>
+  </details>
+  <div>
+    <p>This is the moon.</p>
+    <p>The moon has gone behind the world.</p>
+    <p class="ask">Where is the moon? Is it under here? &hellip; There it is! It was only round the back.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf ship">
+  <div class="pic" role="img" aria-label="a small pointed ship on a wavy sea"><span class="sails">^</span><small>~ ~ ~ ~ ~</small></div>
+  <div>
+    <p>This is the ship.</p>
+    <p>There is one ship.</p>
+    <p class="ask">Say hello to the ship. The ship did not say hello back. The ship is busy.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf flag">
+  <div class="pic" role="img" aria-label="an exclamation mark standing on the land">!<small># # #</small></div>
+  <div>
+    <p>This is a flag.</p>
+    <p>Somebody put it there.</p>
+    <p class="ask">Was it you? It is all right if it was.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf commas">
+  <div class="pic" role="img" aria-label="a wavy sea with three small curled things at the bottom of it">~ ~ ~<small>, ; ,</small></div>
+  <div>
+    <p>These are the commas.</p>
+    <p>They live at the bottom of the sea.</p>
+    <p class="ask">The commas are waiting. Can you wait? &hellip; Good waiting.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf night">
+  <div class="ball turns" role="img" aria-label="the world at night, still going round"><i></i></div>
+  <div>
+    <p>Now it is night.</p>
+    <p>The sea is asleep.<br>The land is asleep.</p>
+    <p class="ask">The world is going round in its sleep. It is allowed.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf night">
+  <div class="pic" role="img" aria-label="three full stops">. . .</div>
+  <div>
+    <p>Goodnight, world.</p>
+    <p class="ask">Hello again in the morning.</p>
+  </div>
+</div></section>
+
+<section><div class="leaf back">
+  <p class="end">The End</p>
+  <div>
+    <p>There is <a href="index.html">a longer book</a> about the same world.<br>It has more words in it, and the pictures are made of the words.</p>
+    <p>This book may be chewed. The longer one should not be.</p>
+  </div>
+</div></section>
+
+</main>
+</body>
+</html>
