@@ -9706,6 +9706,111 @@ would not try either.</p>
 </script>
 <aside class="pencil"><span>waved at the little one. somebody very small waved back, a moment after. did not like it.</span></aside>
 </section>
+<section id="queue">
+<style>
+  #queue { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #queue h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #queue p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #queue p.lede, #queue p.small { color: #6b7388; font-style: italic; }
+  #queue p.small { font-size: 0.85rem; }
+  #queue .sign { margin: 1.6rem 0 1.2rem; padding: 0.9rem 1rem; background: #05080f; border: 1px solid #263048;
+                 font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.25em; text-transform: uppercase;
+                 color: #6b7388; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  #queue .sign b { font-weight: normal; font-size: 2rem; letter-spacing: 0.15em; color: #e0563b;
+                   text-shadow: 0 0 0.5rem rgba(224, 86, 59, 0.6); font-variant-numeric: tabular-nums; }
+  #queue button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #queue button:hover, #queue button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #queue .stub { width: 9rem; margin: 1.6rem auto 1.4rem; padding: 0.9rem 0.8rem 1.1rem; background: #ece8dc; color: #2b2d36;
+                 text-align: center; font: 0.62rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.14em;
+                 text-transform: uppercase; transform: rotate(-1.4deg); box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.4);
+                 border-top: 2px dotted #0d1321; }
+  #queue .stub b { display: block; font-size: 2.4rem; line-height: 1.2; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+  #queue .stub.torn { animation: tear 0.35s ease-out; }
+  @keyframes tear { from { opacity: 0; transform: translateY(-1.2rem) rotate(-1.4deg); } to { opacity: 1; transform: rotate(-1.4deg); } }
+  @media (prefers-reduced-motion: reduce) { #queue .stub.torn { animation: none; } }
+  #queue output { display: block; min-height: 3.2em; color: #d9cfa6; line-height: 1.55; font-variant-numeric: tabular-nums;
+                  border-left: 1px solid #263048; padding-left: 0.9rem; margin: 0 0 1.2rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #queue h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #queue p { color: #3d4353; }
+    #queue p.lede, #queue p.small { color: #6a6f7d; }
+    #queue button { color: #2f6f5e; border-color: #2f6f5e; }
+    #queue button:hover, #queue button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+    #queue .stub { border-top-color: #f4f1e8; box-shadow: 0 0.3rem 0.8rem rgba(0, 0, 0, 0.18); }
+    #queue output { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print { #queue h2, #queue p, #queue output { color: #000; border-color: #000; }
+                 #queue button { display: none; }
+                 #queue .sign { background: none; border-color: #000; color: #000; }
+                 #queue .sign b { color: #000; text-shadow: none; }
+                 #queue .stub { box-shadow: none; transform: none; border: 1px solid #000; } }
+</style>
+<h2>The queue</h2>
+<p class="lede">There is one, as there is anywhere with a counter. It forms here, near the bottom, where the
+   page has always put the things that take patience. Take a number and stand where you like.</p>
+<div class="sign" role="img" aria-label="a lit sign over the counter: now serving number 001">
+  <span>Now serving</span><b>001</b>
+</div>
+<p><button type="button" id="dispenser">take a number</button></p>
+<div class="stub" id="stub" hidden>
+  <span>hello world</span>
+  <b id="stubno">002</b>
+  <span>please wait<br>to be said hello to</span>
+</div>
+<output id="waiting" for="dispenser">The dispenser is worked by the page's own machinery, which is not running. The queue
+  is there all the same, and you are in it, unnumbered, which is how most queueing has been done.</output>
+<p>Number 001 is the world. It got to the counter first, a long time before the sign was put up, and
+   began with a greeting. It has not finished. Nobody behind the counter has liked to hurry it, since
+   it is not clear that anything comes after the greeting, and a customer who is still on the hello cannot
+   fairly be said to be taking too long over the rest.</p>
+<p>The wait given above is an honest one. It is worked out the only way any such figure can be, from how
+   long the one in front has taken so far, and so it is always exactly as long as you have already stood
+   there. Other queues use the same sum and round it down to twenty minutes.</p>
+<p>A second number may be taken, and a third. The dispenser does not mind. Each new one is further back
+   than the last, and the one given up is not handed on to anybody, because there is nobody. That is the
+   queue: the world at the front, you, and then a quantity of numbers that were yours.</p>
+<p class="small">Numbers are not kept when the page is closed. Come back and you will be 002 again, behind
+   the same customer, who will not have noticed you were gone.</p>
+<script>
+// The queue. One customer at the counter, who is never finished, and a roll of tickets that starts at two.
+(function () {
+  var button = document.getElementById('dispenser');
+  var stub = document.getElementById('stub');
+  var no = document.getElementById('stubno');
+  var out = document.getElementById('waiting');
+  if (!button || !stub || !no || !out) return;
+  var held = 1, taken = 0, given = 0;
+  function pad(n) { return n < 1000 ? ('00' + n).slice(-3) : String(n); }
+  function clock(ms) {
+    var s = Math.floor(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60);
+    s %= 60; m %= 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function tell() {
+    if (!taken) return;
+    var ahead = held - 1;
+    out.textContent = 'You hold ' + pad(held) + '. Ahead of you: ' + (ahead === 1 ? 'one, the world' :
+      'the world, and ' + (ahead - 1) + (ahead === 2 ? ' number' : ' numbers') + ' you gave up') +
+      '. Estimated wait: ' + clock(Date.now() - taken) + ', going by the one in front.';
+  }
+  out.textContent = 'Nobody is waiting. The roll in the dispenser begins at 002.';
+  button.addEventListener('click', function () {
+    held += 1; given += 1;
+    if (!taken) taken = Date.now();
+    no.textContent = pad(held);
+    stub.hidden = false;
+    stub.classList.remove('torn'); void stub.offsetWidth; stub.classList.add('torn');
+    button.textContent = given === 1 ? 'take another' : 'take another still';
+    tell();
+  });
+  // The estimate is brought up to date once a second, and only while somebody could be reading it.
+  setInterval(function () { if (!document.hidden) tell(); }, 1000);
+})();
+</script>
+<aside class="pencil"><span>stood here eleven minutes. was told eleven minutes. cannot fault it.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
