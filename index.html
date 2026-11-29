@@ -8639,6 +8639,150 @@ machine, unread. That is its usual condition and no harm is done.</p></noscript>
 })();
 </script>
 </section>
+<section id="typewriter">
+<style>
+  #typewriter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #typewriter h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                   color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #typewriter p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #typewriter p.lede { color: #6b7388; font-style: italic; }
+  #typewriter .sheet { background: #ece6d4; color: #2a2a33; margin: 1.4rem 0 0.6rem; padding: 1.4rem 0 1.1rem;
+                       border-radius: 2px 2px 0 0; cursor: text; outline: none; overflow: hidden;
+                       box-shadow: 0 0 0 1px #263048; transition: transform 0.06s; }
+  #typewriter .sheet:focus-visible { box-shadow: 0 0 0 2px #7fb7a4; }
+  #typewriter .sheet.thud { transform: translateY(1px); }
+  #typewriter .sheet pre { margin: 0 auto; width: 24ch; min-height: 9.6em; white-space: pre;
+                           font: 1rem/1.6 "Courier New", Courier, ui-monospace, monospace; }
+  #typewriter .sheet pre b { font-weight: normal; text-shadow: 0.5px 0 0 currentColor, -0.3px 0.3px 0 currentColor; }
+  #typewriter .sheet pre b.twice { text-shadow: 0.9px 0 0 currentColor, -0.6px 0.4px 0 currentColor, 0 0.7px 0 currentColor; }
+  #typewriter .sheet pre i { font-style: normal; background: #7fb7a4; opacity: 0.55; }
+  #typewriter .sheet:not(:focus) pre i { background: none; box-shadow: inset 0 -2px 0 #9a947f; }
+  #typewriter .keys { display: flex; gap: 0.6rem; margin: 0 0 0.9rem; }
+  #typewriter button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                       background: none; border: 1px solid #263048; border-radius: 1rem; padding: 0.35rem 0.9rem; cursor: pointer; }
+  #typewriter button:hover, #typewriter button:focus-visible { border-color: #7fb7a4; }
+  #typewriter .said { min-height: 3.1em; color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #typewriter .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #typewriter .sheet { transition: none; } #typewriter .sheet.thud { transform: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #typewriter h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #typewriter p { color: #3d4353; }
+    #typewriter p.lede, #typewriter .small { color: #6a6f7d; }
+    #typewriter .sheet { background: #fffdf6; box-shadow: 0 0 0 1px #cfc8b6; }
+    #typewriter .sheet:focus-visible { box-shadow: 0 0 0 2px #2f6f5e; }
+    #typewriter button { color: #2f6f5e; border-color: #cfc8b6; }
+    #typewriter .said { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #typewriter h2, #typewriter p, #typewriter .said { color: #000; border-color: #000; }
+    #typewriter .sheet { background: none; box-shadow: 0 0 0 1px #000; } #typewriter .keys { display: none; }
+  }
+</style>
+<h2>The typewriter</h2>
+<p class="lede">Second-hand, and heavy. It has all its keys. They are all the same key.</p>
+<p>It was bought to write other things on. The first owner found that whatever was struck, the next letter
+of one sentence came up, and after a week of complaints to the shop stopped complaining and used it for
+that. Put the carriage where you like and press anything. Shift gives capitals, which is the only say you
+get. The lever on the left is the Enter key.</p>
+<div class="sheet" id="twsheet" tabindex="0" role="group" aria-label="A sheet of paper in the typewriter. Press any key to type.">
+<pre id="twpaper" aria-hidden="true"></pre>
+</div>
+<div class="keys">
+  <button type="button" id="twkey">any key</button>
+  <button type="button" id="twret">return</button>
+  <button type="button" id="twback">back one</button>
+</div>
+<p class="said" id="twsaid" aria-live="polite">The sheet is in and straight. Nothing has been struck.</p>
+<p class="small">There is no rubber. Backing up and striking again puts the same letter on top of itself,
+which is not a correction but does look more certain. When the sheet is full it winds on, and the top line goes
+over the back of the roller, where the moon is.</p>
+<noscript><p>The ribbon is a script, and scripts are off here, so the keys go down and nothing comes up. The
+sentence it would have typed is at the top of this page, done by hand.</p></noscript>
+<script>
+// The typewriter. Every key strikes the next letter of the one sentence; which key was pressed is noted and
+// makes no difference. The carriage stops at the right margin, as carriages do, and rings a few places before.
+// Nothing typed is kept anywhere but on the sheet, and the sheet is gone when the page is.
+(function () {
+  var sheet = document.getElementById('twsheet'), paper = document.getElementById('twpaper'),
+      said = document.getElementById('twsaid');
+  if (!sheet || !paper || !said) return;
+  var text = 'hello world ', WIDE = 24, TALL = 6, BELL = 19;
+  var lines = [[]], col = 0, at = 0, struck = 0, right = 0, wound = 0, jams = 0;
+  function esc(c) { return c === '<' ? '&lt;' : c === '&' ? '&amp;' : c; }
+  function draw() {
+    var out = [];
+    for (var y = 0; y < lines.length; y++) {
+      var row = '', last = y === lines.length - 1;
+      for (var x = 0; x < WIDE; x++) {
+        var cell = lines[y][x], ch = cell ? esc(cell.c) : ' ';
+        if (cell && cell.n > 1) ch = '<b' + (cell.n > 2 ? ' class="twice"' : '') + '>' + ch + '</b>';
+        row += last && x === col ? '<i>' + ch + '</i>' : ch;
+      }
+      out.push(row);
+    }
+    paper.innerHTML = out.join('\n');
+  }
+  function thud() {
+    sheet.classList.add('thud');
+    setTimeout(function () { sheet.classList.remove('thud'); }, 60);
+  }
+  function tally() {
+    return struck + (struck === 1 ? ' key struck. ' : ' keys struck. ') + (right === 0
+      ? 'none of them was the letter that came up.'
+      : right === struck ? 'every one was the letter that came up. you did not need the machine.'
+      : right + (right === 1 ? ' was' : ' were') + ' the letter that came up. it was not listening.');
+  }
+  function strike(pressed, upper) {
+    if (col >= WIDE) {
+      jams++;
+      said.textContent = jams > 3 ? 'still the margin. the lever. on the left.'
+        : 'the carriage is at the margin and the keys have locked. it wants the lever.';
+      return;
+    }
+    var line = lines[lines.length - 1], c = text.charAt(at % text.length);
+    at++;
+    if (upper) c = c.toUpperCase();
+    if (c !== ' ') {
+      if (line[col] && line[col].c !== ' ') { if (line[col].c.toLowerCase() !== c.toLowerCase()) line[col].c = c; line[col].n++; }
+      else line[col] = { c: c, n: 1 };
+      thud();
+    } else if (!line[col]) line[col] = { c: ' ', n: 1 };
+    struck++;
+    if (pressed && pressed.toLowerCase() === c.toLowerCase()) right++;
+    col++;
+    said.textContent = col === BELL ? 'ting. five places left on this line.' : tally();
+    draw();
+  }
+  function ret() {
+    jams = 0; col = 0;
+    lines.push([]);
+    if (lines.length > TALL) { lines.shift(); wound++; }
+    said.textContent = wound === 0 ? 'carriage back, one line up. the sentence carries on from where it was, not from the start.'
+      : wound + (wound === 1 ? ' line has' : ' lines have') + ' gone over the roller. ' + (wound === 1 ? 'it is' : 'they are') + ' not lost, only round the back.';
+    draw();
+  }
+  function back() {
+    if (col === 0) { said.textContent = 'that is the left margin. there is nothing further back than the start of a line.'; return; }
+    col--; jams = 0;
+    at = (at + text.length - 1) % text.length;
+    said.textContent = 'back one. the sentence backs up with it, so what lands here next is what is here already.';
+    draw();
+  }
+  sheet.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Enter') { e.preventDefault(); ret(); }
+    else if (e.key === 'Backspace') { e.preventDefault(); back(); }
+    else if (e.key && e.key.length === 1) { e.preventDefault(); strike(e.key, e.shiftKey || e.key !== e.key.toLowerCase()); }
+  });
+  sheet.addEventListener('focus', draw);
+  sheet.addEventListener('blur', draw);
+  document.getElementById('twkey').addEventListener('click', function () { strike('', false); });
+  document.getElementById('twret').addEventListener('click', ret);
+  document.getElementById('twback').addEventListener('click', back);
+  draw();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
