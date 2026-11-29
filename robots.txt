@@ -88,3 +88,6 @@ Allow: /
 #
 # You have now read further into this file than any person has. Thank you.
 # Mind the hills on your way out.
+#
+# There is a file for the people as well, next door, called humans.txt. You
+# may read that too. Somebody should.

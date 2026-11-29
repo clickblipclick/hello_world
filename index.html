@@ -350,6 +350,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <!-- For a browser that keeps a list of engines: the world may be added to it, at the small end. -->
 <link rel="search" type="application/opensearchdescription+xml" title="hello world" href="opensearch.xml">
+<!-- For the people, by the custom that gives them a file too: who was in, and whom to thank. -->
+<link rel="author" type="text/plain" href="humans.txt">
 <meta name="apple-mobile-web-app-title" content="world">
 <style>
   /* The telegraph. A mast, two arms, and the same sorts as everything else. */
@@ -1392,6 +1394,9 @@ document.getElementById('carry').addEventListener('click', function (e) {
   #glyph h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
   #glyph p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #6b7388; font-style: italic; }
+  #glyph p a { color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) { #glyph p a { color: #2f6f5e; } }
+  @media print { #glyph p a { color: #000; } }
   #glyph figure { margin: 1.8rem 0; text-align: center; }
   #glyph svg { width: 11rem; height: 11rem; background: #e6dfc9; color: #0d1321; }
   #glyph figcaption { margin-top: 0.7rem; font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
@@ -1456,6 +1461,10 @@ document.getElementById('carry').addEventListener('click', function (e) {
 <p>It is kept on pale paper whatever the hour, the machine being particular about that. It does not turn,
    and the machine has not asked it to. It is the one part of the page that is not for you, and the one
    part that works as well printed out and pinned to a door.</p>
+<p>The machines that come without a camera have a letter of their own, left where they look first:
+   <a href="robots.txt">a file of hills</a>, every line of it read, daily, by something. Next to it, by the
+   same custom, is <a href="humans.txt">the one for people</a>, which says who was in and whom to thank.
+   Nothing has ever fetched it twice.</p>
 <aside class="pencil"><span>I tried it. the telephone offered to look it up for me.</span></aside>
 <aside class="pencil left ink"><span>and found, I expect, a great many. not this one.</span></aside>
 </section>

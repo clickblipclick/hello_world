@@ -1,0 +1,59 @@
+/* Addressed to the humans, who are the least regular visitors and do not
+   read this. A file of this name is where the people behind a page sign
+   it. The robots have had theirs for some time and have read every line. */
+
+
+/* TEAM */
+
+    World: nobody. It was two words, and then somebody left the door open.
+    Site: a small sea, a continent, an island or two, ice at either end
+    Contact: hello [at] world. It has not answered. It is still saying the first thing.
+    From: the middle of the page, slightly above the fold
+
+    Compositor: whoever set the Hash in full sun and went home
+    Contact: none left. The sorts were already in your case.
+    From: your side of the glass
+
+    Crew of the ship: not listed. Nobody has been near enough to count.
+    Contact: by flag, in daylight
+    From: wherever it is by now
+
+    Moon: self-employed
+    Contact: wait
+    From: round the back, as a rule
+
+
+/* THANKS */
+
+    The Commas, for hanging below the line when it would have been easier not to.
+    The space, twelve rows of nothing, without which the two words would be one.
+    The robots, who come every day and have never once asked what it is for.
+    The reader who printed the square and pinned it to a door.
+    Whoever handed in the things at Lost property. They are still there.
+    You, for opening a plain text file on purpose. That is rarer than it sounds.
+
+
+/* SITE */
+
+    Language: English, lower case, and punctuation used as geography
+    Doctype: the short one
+    Standards: a sphere, as near as twelve pixels to the body will allow
+    Components: a tilde, a hash, a full stop, some others, and the order they go in
+    Software: none that you did not bring with you
+    Hands: two per visitor, as a rule. One is enough to turn it.
+    Made of: what was in the case
+    Finished: no
+
+
+/* A NOTE ON THE NAME */
+
+    The file is called humans, in the plural, which was optimistic. It is
+    read by one at a time, when it is read, and each one supposes the
+    others. There may not have been others. If you are the first, the
+    thanks above were written before there was anyone to thank, and have
+    been waiting, and are now yours in full. If you are not the first, they
+    are yours anyway. They do not divide.
+
+    Nothing here is required of you. The robots were told where they might
+    go; you are only told who was in. Mind the hills on your way out. They
+    are next door, in robots.txt, and are steeper than they look.
