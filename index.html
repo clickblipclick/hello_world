@@ -9403,6 +9403,138 @@ would not try either.</p>
    with scissors want <a href="kit.svg">the kit</a>, where cutting is the idea.</p>
 <aside class="pencil"><span>looked for mine. it says the same, but the fourth one is worn off. I have been ironing.</span></aside>
 </section>
+<section id="doors">
+<style>
+  #doors { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #doors h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #doors p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #doors p.lede, #doors p.small { color: #6b7388; font-style: italic; }
+  #doors p.small { font-size: 0.85rem; }
+  #doors ol { list-style: none; margin: 1.6rem 0 1rem; padding: 0.6rem; display: grid; gap: 0.5rem;
+              grid-template-columns: repeat(6, 1fr); background: #111a2e; border: 1px solid #263048; }
+  #doors button { display: block; position: relative; width: 100%; aspect-ratio: 1; margin: 0; padding: 0;
+                  background: #0d1321; color: #6b7388; border: 1px dashed #3a4560; border-radius: 0; cursor: pointer;
+                  font: 0.7rem ui-monospace, Menlo, Consolas, monospace; }
+  #doors button:hover, #doors button:focus-visible { border-color: #7fb7a4; color: #7fb7a4; outline: none; }
+  #doors button i { position: absolute; left: 0.3rem; top: 0.25rem; font-style: normal; }
+  #doors button b { display: none; font-weight: normal; color: #d9cfa6; font-size: 1.5rem; line-height: 1; white-space: pre; }
+  #doors button.wide b { font-size: 0.6rem; white-space: normal; }
+  #doors button.open { border-style: solid; border-color: #263048; background: #18233c; cursor: default; }
+  #doors button.open b { display: block; animation: ajar 0.5s ease-out; }
+  #doors button.no { animation: rattle 0.3s linear; }
+  @keyframes ajar { from { opacity: 0; transform: scaleX(0.2); } to { opacity: 1; transform: none; } }
+  @keyframes rattle { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+  @media (prefers-reduced-motion: reduce) { #doors button.open b, #doors button.no { animation: none; } }
+  #doors output { display: block; min-height: 3.2em; color: #d9cfa6; line-height: 1.55;
+                  border-left: 1px solid #263048; padding-left: 0.9rem; margin: 0 0 1.2rem; }
+  @media (max-width: 24rem) { #doors ol { grid-template-columns: repeat(4, 1fr); } }
+  @media screen and (prefers-color-scheme: light) {
+    #doors h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #doors p { color: #3d4353; }
+    #doors p.lede, #doors p.small { color: #6a6f7d; }
+    #doors ol { background: #e9e4d6; border-color: #cfc8b6; }
+    #doors button { background: #f4f1e8; color: #6a6f7d; border-color: #b5ad98; }
+    #doors button:hover, #doors button:focus-visible { border-color: #2f6f5e; color: #2f6f5e; }
+    #doors button.open { background: #fbf9f3; border-color: #cfc8b6; }
+    #doors button b, #doors output { color: #8a6a1f; }
+    #doors output { border-color: #cfc8b6; }
+  }
+  @media print { #doors h2, #doors p, #doors output { color: #000; border-color: #000; }
+                 #doors ol, #doors button { background: none; color: #000; border-color: #000; } }
+</style>
+<h2>The doors</h2>
+<p class="lede">Twenty-four of them, in a card, with a number on each. They are for December and open one a day,
+   by your calendar and not the world's, whose days are over too quickly to hang a door on.</p>
+<ol id="card24" aria-label="a card of twenty-four small numbered doors, not in order"></ol>
+<output id="behind" for="card24" aria-live="polite">The doors are drawn by the page's own machinery, which is not running. They are shut in any case.</output>
+<p>The rule is the usual one. A door opens on its own day or any day after it, and not before, however it
+   is knocked at. Nothing behind any of them is new. Each is something the world already had lying about,
+   taken out of its place for a moment and put behind cardboard so that it could be found.</p>
+<p>The numbers are scattered on purpose. A card with its doors in order is a list, and nobody looks forward
+   to a list. The hunting is most of what is given, and on most days it is the larger part.</p>
+<p class="small">There is no twenty-fifth door. On that day the card is finished with and you are expected to look
+   at the thing itself, which is at the top, where it was left. In January the doors are found shut again.
+   Nobody is seen doing it.</p>
+<aside class="pencil left"><span>held it up to the light to see the eleventh early. it is printed on both sides. they thought of that.</span></aside>
+<script>
+// The doors: an advent card. A door will open if it is December where the visitor is and the day of the month
+// has reached the door's number. From the twenty-fifth to the end of the year all twenty-four will. In any
+// other month none will, and the card says so. Nothing is remembered between visits; they are only cardboard.
+(function () {
+  var card = document.getElementById('card24'), out = document.getElementById('behind');
+  if (!card || !out) return;
+  var ORDER = [17, 4, 22, 9, 1, 14, 20, 7, 12, 24, 3, 18, 10, 23, 6, 15, 2, 19, 13, 5, 21, 8, 16, 11];
+  var NAMES = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth',
+    'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth',
+    'nineteenth', 'twentieth', 'twenty-first', 'twenty-second', 'twenty-third', 'twenty-fourth'];
+  var KEPT = [null,
+    ['~', 'one wave. the rest are behind it, in the order they came.'],
+    ['.', 'a full stop, unused. the world has not finished its sentence.'],
+    ['#', 'a piece of land, about enough to stand on. nobody is.'],
+    ['\'', 'a light, seen from far enough off to be punctuation.'],
+    ['*', 'one flake of the ice. the pole will not miss it until the next count.'],
+    ['o', 'a bubble, or the o out of hello. they are kept in the same drawer.'],
+    [',', 'a comma. spend it on a pause.'],
+    ['@', 'the At, small, as it looks from the far end of its month.'],
+    ['-', 'the horizon, cut to length.'],
+    [' ', 'nothing. it is the same nothing the world turns in, and there was plenty to spare.'],
+    [':', 'two lights, one above the other. a ship, or a colon. at night there is no telling.'],
+    ['h', 'the first letter. the others came after it and have had the credit.'],
+    ['!', 'an exclamation mark, left out of the greeting on purpose. it has been kept here in case.'],
+    ['+', 'a star with its corners still on.'],
+    ['w', 'the w out of world. on the far side it is worn the other way up, as an m.'],
+    ['"', 'two lights close together. somebody has company.'],
+    ['l', 'an l. there are three and they are identical. this is whichever one you like.'],
+    ['?', 'a question. nobody has asked it. it is in good condition.'],
+    ['_', 'the floor of the sea, a sample.'],
+    ['d', 'the last letter, which has been at the end since the beginning and does not complain.'],
+    ['|', 'the axis, taken out for the day and leaned against the wall. this is about when it leans furthest.'],
+    ['e', 'the e. there is only the one. it will be wanted back.'],
+    ['r', 'the r. also the only one, and quieter about it.'],
+    ['hello world', 'the whole of it, which you had already. it was the first thing given, and here it is given again.']];
+  function reached() {
+    var now = new Date();
+    return now.getMonth() === 11 ? Math.min(now.getDate(), 24) : 0;
+  }
+  function open(door, n, quiet) {
+    door.className = n === 24 ? 'open wide' : 'open';
+    door.setAttribute('aria-label', 'the ' + NAMES[n] + ' door, open: ' + KEPT[n][1]);
+    door.setAttribute('aria-disabled', 'true');
+    if (!quiet) out.textContent = 'Behind the ' + NAMES[n] + ': ' + KEPT[n][1];
+  }
+  function knock(door, n) {
+    if (door.className.indexOf('open') === 0) { out.textContent = 'Behind the ' + NAMES[n] + ': ' + KEPT[n][1]; return; }
+    var day = reached(), month = new Date().getMonth();
+    if (day >= n) { open(door, n); return; }
+    door.className = '';
+    void door.offsetWidth;
+    door.className = 'no';
+    out.textContent = month !== 11
+      ? 'It is not December where you are. Until it is, the doors are only drawn on.'
+      : n - day === 1 ? 'That is tomorrow\'s. It can hear you. It will not be hurried.'
+      : 'That is the ' + NAMES[n] + ', and it is only the ' + NAMES[day] + '. The door has been told.';
+  }
+  ORDER.forEach(function (n) {
+    var li = document.createElement('li'), door = document.createElement('button');
+    var num = document.createElement('i'), thing = document.createElement('b');
+    door.type = 'button';
+    door.setAttribute('aria-label', 'the ' + NAMES[n] + ' door, shut');
+    num.textContent = n;
+    thing.textContent = KEPT[n][0];
+    door.appendChild(num);
+    door.appendChild(thing);
+    door.addEventListener('click', function () { knock(door, n); });
+    li.appendChild(door);
+    card.appendChild(li);
+  });
+  var day = reached(), month = new Date().getMonth(), date = new Date().getDate();
+  out.textContent = month !== 11 ? 'All shut. It is not December where you are. Try one, if you want to hear it not open.'
+    : date > 24 ? 'The card is finished with. Every door will open now, in any order. They have stopped minding.'
+    : 'It is the ' + NAMES[day] + '. ' + (day === 1 ? 'One door' : NAMES[day].charAt(0).toUpperCase() + NAMES[day].slice(1) + ' and all before it') + ' will open. The rest will not.';
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
