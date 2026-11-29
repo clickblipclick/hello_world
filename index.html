@@ -9048,6 +9048,134 @@ would not try either.</p>
 })();
 </script>
 </section>
+<section id="lock">
+<style>
+  #lock { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #lock h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #lock p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #lock p.lede, #lock p.small { color: #6b7388; font-style: italic; }
+  #lock p.small { font-size: 0.85rem; }
+  #lock pre { margin: 1.6rem 0 1rem; overflow-x: auto; color: #7fb7a4;
+              font: 0.8rem/1.25 ui-monospace, Menlo, Consolas, monospace; }
+  #lock pre b { font-weight: normal; color: #d9cfa6; }
+  #lock pre i { font-style: normal; color: #6b7388; }
+  #lock button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #7fb7a4;
+                 background: none; border: 1px solid #263048; padding: 0.4rem 0.9rem; cursor: pointer; }
+  #lock button:hover, #lock button:focus-visible { border-color: #7fb7a4; outline: none; }
+  #lock button:disabled { color: #6b7388; cursor: default; border-color: #263048; }
+  #lock .keeper { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; font-style: normal; color: #7fb7a4;
+                  letter-spacing: 0.05em; min-height: 2.6em; margin-top: 0.9rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #lock h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #lock p { color: #3d4353; }
+    #lock p.lede, #lock p.small, #lock pre i, #lock button:disabled { color: #6a6f7d; }
+    #lock pre, #lock button, #lock .keeper { color: #2f6f5e; }
+    #lock pre b { color: #8a6a1f; }
+    #lock button { border-color: #cfc8b6; }
+    #lock button:hover, #lock button:focus-visible { border-color: #2f6f5e; }
+  }
+  @media print { #lock button, #lock .keeper { display: none; }
+                 #lock h2, #lock p, #lock pre, #lock pre b, #lock pre i { color: #000; border-color: #000; } }
+</style>
+<h2>The lock</h2>
+<p class="lede">The world above is all at one level, being mostly sea, and the sea does not hold with steps.
+   The page is another matter. It runs downhill the whole way, and anything afloat at the top of it would
+   be at the bottom by now if nothing had been built across.</p>
+<p>So something was built across. It is a chamber with a pair of gates at each end, cut to the length of
+   the phrase, which is eleven counting the gap, and the gap must be counted, since it displaces water like
+   the rest. The phrase is brought in at one level, shut in, and let out at the other. Nothing lifts it. The
+   water is let in from the high side and the phrase goes up because it has no opinion in the matter.</p>
+<pre id="lockcut" role="img" aria-label="a lock, with hello world waiting in the lower pound"></pre>
+<p><button type="button" id="lockgo">bring it in</button></p>
+<p class="keeper" id="lockkeeper" aria-live="polite">The lower gates stand open. The upper pound is three rows of
+   type higher, which is not much, and is uphill all the same.</p>
+<p>The gates can only be opened when the water is the same on both sides of them. This is not a rule
+   anybody made. A gate with three rows of sea leaning on it is simply not interested, and the keeper,
+   who is not here, would tell you to wait for the level and not to push.</p>
+<p class="small">A lockful is spent each time, uphill or down: it comes out of the upper pound and is never
+   seen there again. It is made up at the top of the page, where there is plenty.</p>
+<script>
+// The Lock: one chamber, two pairs of gates, three rows of rise. The phrase is the only traffic.
+(function () {
+  var cut = document.getElementById('lockcut'), go = document.getElementById('lockgo'),
+      keeper = document.getElementById('lockkeeper');
+  if (!cut || !go || !keeper) return;
+  var W = 44, H = 8, LOW = 6, HIGH = 3, G1 = 14, G2 = 29, WORDS = 'hello world';
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // x is where the phrase begins; level is the row the chamber's surface lies on; the gates are shut or not.
+  var s = { x: 1, level: LOW, lower: false, upper: true }, step = 0, passes = 0, timer = 0;
+  function esc(c) { return c === '<' ? '&lt;' : c === '&' ? '&amp;' : c; }
+  function draw() {
+    var out = [], r, c, ch, surf, kind;
+    for (r = 0; r < H; r++) {
+      var line = '';
+      for (c = 0; c < W; c++) {
+        surf = c < G1 ? LOW : c > G2 ? HIGH : s.level; kind = '';
+        if (c === G1 && s.lower) { ch = r >= HIGH - 1 && r < H - 1 ? '|' : r === H - 1 ? '#' : ' '; kind = 'i'; }
+        else if (c === G2 && s.upper) { ch = r >= HIGH - 1 && r < HIGH + 2 ? '|' : r >= HIGH + 2 ? '#' : ' '; kind = 'i'; }
+        else if (r === H - 1 || (c >= G2 && r >= HIGH + 2)) ch = '#';
+        else if (r === surf - 1 && c >= s.x && c < s.x + WORDS.length) { ch = WORDS.charAt(c - s.x); kind = 'b'; }
+        else if (r === surf) ch = '~';
+        else if (r > surf) ch = ':';
+        else ch = ' ';
+        line += kind && ch !== ' ' && ch !== '#' ? '<' + kind + '>' + esc(ch) + '</' + kind + '>' : esc(ch);
+      }
+      out.push(line);
+    }
+    cut.innerHTML = out.join('\n');
+  }
+  // Each move is a thing the keeper does, what it is called on the button, and what is said when it is done.
+  var UP = [
+    { to: { x: 16 }, say: 'In, with a character to spare at either end. It was measured for this.', next: 'shut the lower gates' },
+    { to: { lower: true }, say: 'Shut. The phrase is now in a box of water with no way on and no way back.', next: 'draw the paddles' },
+    { to: { level: HIGH }, say: 'Level with the upper pound. The gates there will move now, having nothing to lean against.', next: 'open the upper gates' },
+    { to: { upper: false }, say: 'Open. The way is clear, and three rows higher than it was.', next: 'take it out' },
+    { to: { x: 32 }, say: 'Out, and uphill, and no drier. A lockful has gone down the page to pay for it.', next: 'bring it back in' }
+  ];
+  var DOWN = [
+    { to: { x: 16 }, say: 'In again, facing the way it came. A phrase has no bow, so it is hard to be sure.', next: 'shut the upper gates' },
+    { to: { upper: true }, say: 'Shut behind it. The upper pound goes back to being nobody’s business.', next: 'let the water out' },
+    { to: { level: LOW }, say: 'Down. The walls stand over it, wet for three rows, and drying.', next: 'open the lower gates' },
+    { to: { lower: false }, say: 'Open. The lower pound, which is where it started.', next: 'take it out' },
+    { to: { x: 1 }, say: 'Out at the bottom. Nothing has been gained but the going, which is what a lock is for.', next: 'bring it in' }
+  ];
+  function label() {
+    var where = s.x < G1 ? 'waiting in the lower pound' : s.x > G2 ? 'in the upper pound' :
+                'in the chamber, ' + (s.level === HIGH ? 'at the upper level' : s.level === LOW ? 'at the lower level' : 'on the way');
+    cut.setAttribute('aria-label', 'a lock, with hello world ' + where);
+  }
+  function done(move) {
+    go.disabled = false; go.textContent = move.next;
+    step = (step + 1) % 10;
+    if (step === 0 || step === 5) passes++;
+    keeper.textContent = move.say + (passes > 1 && (step === 0 || step === 5)
+      ? ' That is ' + passes + ' lockfuls spent. The keeper would have started charging.' : '');
+    label();
+  }
+  function work() {
+    var move = (step < 5 ? UP : DOWN)[step % 5], to = move.to;
+    if ('lower' in to) s.lower = to.lower;
+    if ('upper' in to) s.upper = to.upper;
+    if (still || !('x' in to || 'level' in to)) {
+      if ('x' in to) s.x = to.x;
+      if ('level' in to) s.level = to.level;
+      draw(); done(move); return;
+    }
+    go.disabled = true;
+    keeper.textContent = 'level' in to ? (to.level === HIGH ? 'Filling. It comes up a row at a time.' : 'Emptying. It goes down the way it came up.') : 'Under way.';
+    timer = setInterval(function () {
+      if ('x' in to && s.x !== to.x) s.x += s.x < to.x ? 1 : -1;
+      else if ('level' in to && s.level !== to.level) s.level += s.level < to.level ? 1 : -1;
+      draw();
+      if (('x' in to ? s.x === to.x : true) && ('level' in to ? s.level === to.level : true)) { clearInterval(timer); done(move); }
+    }, 'level' in to ? 700 : 70);
+  }
+  go.addEventListener('click', function () { if (!go.disabled) work(); });
+  draw();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
