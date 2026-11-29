@@ -1,0 +1,233 @@
+%PDF-1.4
+% world.pdf
+%
+% Written out by hand, more or less, and left uncompressed so that it can be
+% read from this side as well. A line beginning with a percent is a remark,
+% and the machine passes over it. In the world the Percent is a bottle. So
+% these are bottles, and you have opened one.
+
+% The catalogue. A document of this kind is a heap of numbered things and a
+% note at the very end saying where each one lies, counted in bytes from the
+% top. Readers begin at the bottom. This suits the world, which is also
+% usually approached from the wrong end.
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+
+% The pages. Two. A4, upright, which is 595 points by 842 and does not
+% depend on who is looking. Nothing else here can say as much.
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 /MediaBox [0 0 595 842] >>
+endobj
+
+% The type. Courier, three ways. It is not carried in the file. Every machine
+% is supposed to have had it in the case already, as with the world.
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Oblique >>
+endobj
+
+% The first page. What follows is the paper itself, a line at a time, each line
+% in brackets with the instruction to show it and go down one. A bracket in
+% the text has a stroke put before it so it is not taken for the end.
+6 0 obj
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /R 3 0 R /B 4 0 R /O 5 0 R >> >> /Contents 7 0 R >>
+endobj
+
+7 0 obj
+<< /Length 3474 >>
+stream
+BT
+11 TL
+72 760 Td
+/O 10 Tf
+(TRANSACTIONS OF THE SOCIETY FOR ELSEWHERE               n.s., no vol., p. 1) Tj T*
+T*
+/B 10 Tf
+(                A PRELIMINARY SURVEY OF A WORLD OF TWO WORDS) Tj T*
+T*
+/R 10 Tf
+(                            Nobody in Particular) Tj T*
+/O 10 Tf
+(                              Behind the Glass) Tj T*
+T*
+(          Received just now. Accepted; it had not been submitted.) Tj T*
+T*
+/R 10 Tf
+(     ABSTRACT. A world is described. It is round, forty-four) Tj T*
+(     characters across at the widest, and made wholly of punctuation.) Tj T*
+(     It turns once in about nine seconds. The survey was made from) Tj T*
+(     outside, through glass, in one sitting. Its extent, composition) Tj T*
+(     and habits are reported. It was found to say hello. This is) Tj T*
+(     believed to be addressed to the reader, though the possibility) Tj T*
+(     that it is addressed to the world, by something standing where) Tj T*
+(     the reader stands, could not be excluded and is left for later) Tj T*
+(     work.) Tj T*
+T*
+/B 10 Tf
+(1. INTRODUCTION) Tj T*
+T*
+/R 10 Tf
+(The world has been looked at a good deal and written about hardly at all,) Tj T*
+(unless the world itself is counted, which is mostly writing. What follows) Tj T*
+(is the first account of it set down on paper. The paper is 210 millimetres) Tj T*
+(by 297 and will be so on every machine, which makes this the only part of) Tj T*
+(the world that is the same size for everybody. It also does not turn.) Tj T*
+(Readers who miss the turning may rotate the page by hand, and will find the) Tj T*
+(survey holds at any angle.) Tj T*
+T*
+/B 10 Tf
+(2. METHOD) Tj T*
+T*
+/R 10 Tf
+(Looking. One observer was used, seated, at arm's length, for as long as it) Tj T*
+(took. No instrument came between the observer and the world except the) Tj T*
+(glass, which was there already and could not be moved. The world was not) Tj T*
+(touched. It may be turned by dragging, but a dragged world is a different) Tj T*
+(world from the one that was going to happen, and the survey wanted that) Tj T*
+(one.) Tj T*
+T*
+(A plate was taken \(fig. 1\). It shows one face. There are others, and by the) Tj T*
+(time the plate was dry the face shown had gone round the back.) Tj T*
+T*
+(                               #~~~~~~~~ooo) Tj T*
+(                           ~~~~~~~~~~~~~~~~ooo:) Tj T*
+(                         ~~~~~~~~~~~~~~~~~~~-ooo:) Tj T*
+(                       ~~~~~~~#####~~~~~~~~~~--oo::) Tj T*
+(                     ~~~~~~~########~~~~~~~~~~----...) Tj T*
+(                    ~~~~~~~#########~~~~~~~~~~-----...) Tj T*
+(                    ~~~~~###########~~~~~~~~~~-----...) Tj T*
+(                   ~~~~~###########~~~~~~~~~~------....) Tj T*
+(                   ~~~############~~~~~~~~~~------.....) Tj T*
+(                   ~~###########~~~~~~~~~~~-------.....) Tj T*
+(                   ~~##########~~~~~~~~~~~-------......) Tj T*
+(                    ~#########~~~~~~~~~~--------......) Tj T*
+(                    -~########~~~~~~~~--------........) Tj T*
+(                     --oo####~~~~~~----------.......:) Tj T*
+(                       --ooo---------------.......:) Tj T*
+(                         --------------.::::....:) Tj T*
+(                           ...----....:::::...:) Tj T*
+(                               ......:::..:) Tj T*
+T*
+/O 10 Tf
+(       Fig. 1. The world, held still and somewhat reduced. It did not) Tj T*
+(                   consent to either and resumed at once.) Tj T*
+ET
+endstream
+endobj
+
+% The second page. Table 1 is in here. The Commas are in the table and
+% nowhere in the plate, having been under water at the time.
+8 0 obj
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /R 3 0 R /B 4 0 R /O 5 0 R >> >> /Contents 9 0 R >>
+endobj
+
+9 0 obj
+<< /Length 2901 >>
+stream
+BT
+11 TL
+72 760 Td
+/O 10 Tf
+(A WORLD OF TWO WORDS                                                   p. 2) Tj T*
+T*
+T*
+/B 10 Tf
+(3. RESULTS) Tj T*
+T*
+/R 10 Tf
+(The world is composed of the marks in table 1 and of nothing else. Counts) Tj T*
+(are not given. Every count made was correct for less than a second.) Tj T*
+T*
+/O 10 Tf
+(     Mark   Name                  Finding) Tj T*
+/R 10 Tf
+(     ----------------------------------------------------------) Tj T*
+(      #     the Hash              high ground in full sun) Tj T*
+(      o     Oland                 middle country, in rows) Tj T*
+(      :     the Colons            land at dusk) Tj T*
+(      ~     the Tilde Sea         open water, one wavelength) Tj T*
+(      -     the Flats             the same sea, later) Tj T*
+(      .     Full Stop Deep        the night ocean) Tj T*
+(      *     the Asterisk Caps     ice, each flake a footnote) Tj T*
+(      +     the same, by night    the only arithmetic) Tj T*
+(      ^     the Caret             a ship; not in fig. 1; see below) Tj T*
+(      @     the At                the moon; was round the back) Tj T*
+(      ,     the Commas            life, unconfirmed) Tj T*
+(     ----------------------------------------------------------) Tj T*
+T*
+/O 10 Tf
+(       Table 1. Composition. The space is omitted, being everywhere.) Tj T*
+T*
+/R 10 Tf
+(The Caret was sought for the whole of the sitting and seen twice, both) Tj T*
+(times leaving. It is entered in the table on the strength of those two) Tj T*
+(sightings and of the world's own word, which has been reliable in) Tj T*
+(everything else it has said, that being one thing.) Tj T*
+T*
+/B 10 Tf
+(4. DISCUSSION) Tj T*
+T*
+/R 10 Tf
+(The principal finding is the two words. They stand in front of the world,) Tj T*
+(in lower case, and do not turn with it. No reply to them is on record. It) Tj T*
+(will be objected that the survey could have supplied one, and it could. The) Tj T*
+(observer said hello back, aloud, at the end of the sitting. The world gave) Tj T*
+(no sign, and went on saying the first thing. This is consistent with its) Tj T*
+(not having heard and equally with its having heard and considering the) Tj T*
+(matter settled.) Tj T*
+T*
+(The survey has limits. It was made from one side, by one observer, of a) Tj T*
+(world that is added to by the hour; some of what is reported here was true) Tj T*
+(and some of what is true is not reported here, in proportions that cannot) Tj T*
+(now be recovered. A second survey is recommended. It should be made by) Tj T*
+(somebody else, and should not read this one first.) Tj T*
+T*
+/B 10 Tf
+(REFERENCES) Tj T*
+T*
+/R 10 Tf
+([1] Nobody in particular \(n.d.\) hello world. Behind the glass: no) Tj T*
+(    publisher.) Tj T*
+([2] Ibid., further round.) Tj T*
+([3] At, the \(n.d.\) Pers. comm., in passing. It passed.) Tj T*
+([4] The present paper. Cited here so that it has been cited once.) Tj T*
+ET
+endstream
+endobj
+
+% The particulars. There is a place here for the date of making. It has been
+% left out, the world having been asked the date and having given several.
+10 0 obj
+<< /Title (A Preliminary Survey of a World of Two Words) /Author (nobody in particular)
+   /Subject (hello world) /Keywords (world, hello, punctuation, round) >>
+endobj
+
+% The note at the end: where each thing lies. If a line has been added above
+% by a later hand, every figure below is wrong, and a careful reader will go
+% and find the things for itself, as a careful reader would have anyway.
+xref
+0 11
+0000000000 65535 f 
+0000000564 00000 n 
+0000000748 00000 n 
+0000000983 00000 n 
+0000001052 00000 n 
+0000001126 00000 n 
+0000001429 00000 n 
+0000001549 00000 n 
+0000005207 00000 n 
+0000005327 00000 n 
+0000008432 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 10 0 R >>
+startxref
+8838
+%%EOF
