@@ -834,6 +834,7 @@ a world that will be exactly where they left it.</p>
 <small>it turns on its own. drag it if you are impatient.</small>
 <small class="claim">double-click to plant a flag. it will not make the place yours, but it will stay.</small>
 <small class="keys" id="keys">or take it by the keys: tab to it, then the arrows turn it, space holds it still, enter plants a flag dead centre.</small>
+<small class="claim" id="strait" hidden>and look up, at the address. the line of sea going by after the name is the equator, let out through the top of the page.</small>
 <small class="claim" id="thumb" role="status" hidden></small>
 <small class="claim" id="helm" role="status" hidden></small>
 <small class="claim" id="said-so" role="status" hidden></small>
@@ -11496,6 +11497,45 @@ sentence it would have typed is at the top of this page, done by hand.</p></nosc
   if (!say) return;
   line.textContent = say;
   line.hidden = false;
+})();
+</script>
+<script>
+// The Strait: the equator, let out into the address bar. Two dozen characters of whatever is passing under
+// the middle of the world are written after the name, once a second, in place of nothing. No history is
+// made by it: the same entry is written over each time, so the back arrow goes where it always went.
+// An address that already says something (a bottle, a note, a place in the book) is left saying it.
+(function () {
+  var globe = document.getElementById('globe'), told = document.getElementById('strait');
+  var MINE = /^#[#~\-.o:!*+']{24}$/, ROW = 11, WIDE = 24;
+  if (!globe || !window.history || !history.replaceState) return;
+  function bare() { return location.pathname + location.search; }
+  // Somebody may have been handed an address with a piece of sea still stuck to it. It was never a place.
+  // It is taken off at the door, so that nothing further down mistakes it for directions.
+  if (MINE.test(location.hash)) { try { history.replaceState(history.state, '', bare()); } catch (e) {} }
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var timer = 0;
+  function stop() { clearInterval(timer); timer = 0; }
+  function pass() {
+    if (document.hidden) return;
+    if (location.hash && !MINE.test(location.hash)) { stop(); return; }
+    var row = globe.textContent.split('\n')[ROW] || '';
+    if (row.length < WIDE) return;
+    var from = Math.floor((row.length - WIDE) / 2);
+    var sea = row.substr(from, WIDE).replace(/"/g, "'").replace(/[^#~\-.o:!*+']/g, '~');
+    // Browsers ration how often an address may be rewritten, and say so by throwing. Then it is left alone.
+    try { history.replaceState(history.state, '', bare() + '#' + sea); } catch (e) { stop(); return; }
+    if (told && told.hidden) told.hidden = false;
+  }
+  timer = setInterval(pass, 1000);
+  // A real fragment arriving later (a footnote followed, a bottle washed in) ends it for this visit.
+  window.addEventListener('hashchange', function () {
+    if (location.hash && !MINE.test(location.hash)) stop();
+  });
+  // Leaving, the sea is taken down again, so that the page is filed under its own name and no other.
+  window.addEventListener('pagehide', function () {
+    stop();
+    if (MINE.test(location.hash)) { try { history.replaceState(history.state, '', bare()); } catch (e) {} }
+  });
 })();
 </script>
 </body>
