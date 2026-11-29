@@ -8522,6 +8522,123 @@ cipher  <i>a b c d e f g h i j k l m n o p q r s t u v w x y z</i></pre>
 })();
 </script>
 </section>
+<section id="stowaway">
+<style>
+  #stowaway { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #stowaway h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #stowaway p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #stowaway p.lede { color: #6b7388; font-style: italic; }
+  #stowaway .own { font-size: 1.9rem; letter-spacing: 0.04em; color: #d9cfa6; text-align: center; margin: 1.6rem 0 0.2rem; }
+  #stowaway .whose { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: center; margin: 0 0 1.6rem; }
+  #stowaway dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1.2rem; margin: 0 0 1.4rem; }
+  #stowaway dt { font-size: 0.85rem; color: #6b7388; text-align: right; align-self: baseline; }
+  #stowaway dd { margin: 0; font-size: 1.05rem; color: #e8e6df; overflow-wrap: anywhere; }
+  #stowaway dl.edge dt { font: 0.75rem/1.9 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; }
+  #stowaway dl.edge dd { font-size: 1rem; color: #b9b6ac; }
+  #stowaway .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  @media (prefers-color-scheme: light) {
+    #stowaway h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #stowaway p, #stowaway dl.edge dd { color: #3d4353; }
+    #stowaway p.lede, #stowaway .whose, #stowaway dt, #stowaway .small { color: #6a6f7d; }
+    #stowaway .own { color: #8a6a1f; }
+    #stowaway dd { color: #1d2433; }
+    #stowaway dl.edge dt { color: #2f6f5e; }
+  }
+  @media print { #stowaway h2, #stowaway p, #stowaway dt, #stowaway dd, #stowaway .own { color: #000; border-color: #000; } }
+</style>
+<h2>The stowaway</h2>
+<p class="lede">Nothing on this page was sent for what follows. It was aboard before you came.</p>
+<p>Every machine that can show a page is issued, at the factory, with a list of the names of places, so that
+it can fill in forms. The list has the countries in it, and the continents, and at the very top, numbered 001
+and ahead of everything else, one entry for the lot. Nobody is ever asked to choose it from a menu. It is
+kept anyway, translated into every language the machine was taught, in case.</p>
+<p>So the second word of this page had already been delivered to you, many times over, and has been sitting
+in the dark under the keyboard ever since. It is asked for here, perhaps for the first time.</p>
+<p class="own" id="stowown" hidden></p>
+<p class="whose" id="stowwhose" hidden></p>
+<p id="stowstruck" hidden>That is not it. Your machine was issued with the list, but whoever packed it was short
+of room, and entry 001 was left on the quay with a few others nobody was expected to miss. So it can name
+France, and Antarctica, and has no word at all for the whole. What it does have, and kept in every tongue it
+was taught, is the entry at the other end of the list: the name for a place it cannot identify. The world is
+filed under that for the time being.</p>
+<dl id="stowlist" hidden></dl>
+<p id="stowmore" hidden>The same list has edges, which were also filled in, by someone conscientious, against the
+day a form asked for them. These are what your machine holds for the places and tongues and monies that are
+not any in particular:</p>
+<dl class="edge" id="stowedge" hidden></dl>
+<p class="small" id="stowcount" hidden></p>
+<p id="stownone" hidden>Your machine was asked and did not answer. Either it was not issued with the list, or
+it does not give it out to pages. The word is still under there. It has waited this long.</p>
+<noscript><p>The asking is done by a script, and scripts are off here, so the list stays where it was: in the
+machine, unread. That is its usual condition and no harm is done.</p></noscript>
+<script>
+// The stowaway. The browser's own table of names (Intl.DisplayNames) holds a word for region 001, the world,
+// in each language it knows. Nothing is fetched: every word shown comes out of the visitor's machine, and a
+// different machine may show a different list, or a longer one, or spell things otherwise. That is the point.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var none = $('stownone');
+  if (!window.Intl || !Intl.DisplayNames) { if (none) none.hidden = false; return; }
+  function name(locale, type, code) {
+    try {
+      if (!Intl.DisplayNames.supportedLocalesOf([locale]).length) return '';
+      return new Intl.DisplayNames([locale], { type: type, fallback: 'none' }).of(code) || '';
+    } catch (err) { return ''; }
+  }
+  function row(list, label, value, lang) {
+    var dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label; dd.textContent = value;
+    if (lang) { dd.lang = lang; dd.dir = 'auto'; }
+    list.appendChild(dt); list.appendChild(dd);
+  }
+  var mine = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+  var word = name(mine, 'region', '001');
+  // Some browsers ship a trimmed table with 001 cut out. They still have ZZ, the unknown region, and that is shown instead.
+  var entry = word ? '001' : 'ZZ';
+  if (!word) word = name(mine, 'region', 'ZZ');
+  if (!word) { mine = 'en'; word = name(mine, 'region', 'ZZ'); }
+  if (!word) { none.hidden = false; return; }
+  var own = $('stowown'), whose = $('stowwhose');
+  own.textContent = word; own.lang = mine; own.dir = 'auto'; own.hidden = false;
+  var tongue = name(mine, 'language', mine) || mine;
+  whose.textContent = 'entry ' + entry + ', as your machine keeps it for you (' + tongue + ')';
+  whose.hidden = false;
+  if (entry === 'ZZ') $('stowstruck').hidden = false;
+  // The other drawers of the same cabinet. Each tongue is named in the visitor's language, and answers in its own.
+  var asked = ('af am ar az be bg bn bs ca cs cy da de el eo es et eu fa fi fil fr ga gd gl gu he hi hr hu hy id is it ' +
+               'ja ka kk km kn ko ky lo lt lv mk ml mn mr ms mt my nb ne nl pa pl ps pt ro ru si sk sl so sq sr sv sw ta ' +
+               'te th tk tr uk ur uz vi yo zh zu').split(' ');
+  var list = $('stowlist'), base = mine.toLowerCase().split('-')[0], found = 0;
+  for (var i = 0; i < asked.length; i++) {
+    if (asked[i] === base) continue;
+    var w = name(asked[i], 'region', entry);
+    if (!w || w === word || w === 'Unknown Region') continue; // an answer in the wrong tongue is no answer
+    row(list, name(mine, 'language', asked[i]) || asked[i], w, asked[i]);
+    found++;
+  }
+  if (found) list.hidden = false;
+  // The edges: codes that stand for no place, no tongue, no script and no money, and were given names regardless.
+  var edges = [['region', 'ZZ'], ['region', 'QO'], ['region', 'AQ'], ['language', 'und'], ['language', 'zxx'],
+               ['language', 'mul'], ['language', 'mis'], ['script', 'Zzzz'], ['script', 'Zyyy'], ['script', 'Zsym'],
+               ['currency', 'XXX'], ['currency', 'XTS'], ['currency', 'XAU']];
+  var edge = $('stowedge'), kept = 0;
+  for (var j = 0; j < edges.length; j++) {
+    var e = edges[j][1] === entry ? '' : name(mine, edges[j][0], edges[j][1]);
+    if (!e) continue;
+    row(edge, edges[j][0] + ' ' + edges[j][1], e, mine);
+    kept++;
+  }
+  if (kept) { $('stowmore').hidden = false; edge.hidden = false; }
+  var count = $('stowcount');
+  count.textContent = found
+    ? 'Asked in ' + (asked.length - (asked.indexOf(base) < 0 ? 0 : 1)) + ' other tongues; your machine answered in ' +
+      found + '. It was carrying all of that, and you were not charged for the weight.'
+    : 'Asked in other tongues, your machine kept its counsel. One word for it is enough to be going on with.';
+  count.hidden = false;
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
