@@ -8402,6 +8402,100 @@ ________:__|__________
 })();
 </script>
 </section>
+<section id="disc">
+<style>
+  #disc { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #disc h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #disc p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #disc p.lede { color: #6b7388; font-style: italic; }
+  #rings { font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin: 1.6rem 0 0.6rem;
+           overflow-x: auto; white-space: pre; }
+  #rings b { font-weight: normal; color: #e8e6df; }
+  #rings i { font-style: normal; color: #d9cfa6; }
+  #discturn { display: block; width: 100%; margin: 0 0 0.4rem; accent-color: #7fb7a4; }
+  #setting { display: block; min-height: 1.2em; margin: 0 0 1.4rem; color: #6b7388; font-style: italic; }
+  #disc .out { font: 1.1rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #d9cfa6;
+               text-align: center; margin: 0 0 1.4rem; overflow-wrap: anywhere; }
+  #discown { width: 100%; box-sizing: border-box; font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #e8e6df;
+         background: none; border: 0; border-bottom: 1px solid #263048; padding: 0.4em 0; margin: 0 0 0.6rem; }
+  #discown:focus-visible { outline: none; border-bottom-color: #7fb7a4; }
+  #discslip { font: 0.85rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; border-left: 1px solid #263048;
+           padding-left: 0.9rem; overflow-wrap: anywhere; }
+  #disc .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  @media screen and (prefers-color-scheme: light) {
+    #disc h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #disc p { color: #3d4353; }
+    #disc p.lede, #disc .small, #rings, #setting { color: #6a6f7d; }
+    #rings b, #discown { color: #1d2433; }
+    #rings i, #disc .out { color: #8a6a1f; }
+    #discturn { accent-color: #2f6f5e; }
+    #discown, #discslip { border-color: #cfc8b6; }
+    #discslip { color: #2f6f5e; }
+  }
+  @media print { #disc h2, #disc p, #rings, #rings b, #rings i, #disc .out, #discslip { color: #000; border-color: #000; }
+                 #discturn, #discown { display: none; } }
+</style>
+<h2>The cipher disc</h2>
+<p class="lede">Two rings of card on a brass pin, one inside the other, for saying hello to the world without
+   the world's neighbours finding out. It has no neighbours. The disc was issued all the same.</p>
+<pre id="rings" role="img" aria-label="two alphabets, one above the other. The lower one can be turned against the upper.">plain   <b>a b c d e f g h i j k l m n o p q r s t u v w x y z</b>
+cipher  <i>a b c d e f g h i j k l m n o p q r s t u v w x y z</i></pre>
+<input id="discturn" type="range" min="0" max="25" value="0" step="1" aria-label="turn the inner ring, in letters" aria-describedby="setting">
+<small id="setting" role="status">The rings are level. Anything said through them comes out as it went in, which is one way to keep a secret.</small>
+<p class="out" id="secret" aria-live="polite">hello world</p>
+<p>Turn the inner ring and the greeting at the top goes into cipher. It is the oldest method there is and was
+   broken a long time ago by everyone. There are twenty-five settings and a patient enemy tries them all before
+   the kettle boils. A world this small is not thought to have enemies, patient or otherwise, and the disc is
+   kept for the practice.</p>
+<p>It will be seen that the two <i>l</i>s stay together whatever is done to them, and the <i>o</i> in the
+   first word goes on matching the <i>o</i> in the second. A cipher of this kind hides what the letters are
+   and nothing about how they stand to one another. Anyone who knew the greeting already could read it at any
+   setting, and everyone knows the greeting already.</p>
+<input id="discown" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="something of your own, in clear" aria-label="a message of your own, to be put into cipher at the present setting">
+<p class="out" id="yours" aria-live="polite">&nbsp;</p>
+<p>Something else was found when the disc was first lifted off its pin: a slip of paper, underneath, in a hand
+   that is not the usual one, and not in clear. Nobody wrote the setting on it. It is read below through the
+   disc as the disc now stands, so that turning the ring is the whole of the work.</p>
+<p id="discslip" data-slip="te hld czfyo lww lwzyr. epww yz zyp, zc epww pgpcjzyp; te nzxpd ez esp dlxp.">te hld czfyo lww lwzyr. epww yz zyp, zc epww pgpcjzyp; te nzxpd ez esp dlxp.</p>
+<p class="small">Punctuation is let through as it is, there being no ring for it. The spaces are also let
+   through, which is poor practice and gives the word lengths away. Eleven characters, one of them a gap, has
+   only ever meant one thing here.</p>
+<aside class="pencil"><span>tried all 25 on the slip. kettle had not boiled. felt like an enemy.</span></aside>
+<script>
+(function () {
+  var turn = document.getElementById('discturn'), rings = document.getElementById('rings');
+  var setting = document.getElementById('setting'), secret = document.getElementById('secret');
+  var own = document.getElementById('discown'), yours = document.getElementById('yours');
+  var found = document.getElementById('discslip');
+  if (!turn || !rings || !found) return;
+  var abc = 'abcdefghijklmnopqrstuvwxyz', slip = found.getAttribute('data-slip');
+  function shift(text, by) {
+    return text.toLowerCase().replace(/[a-z]/g, function (c) {
+      return abc.charAt((abc.indexOf(c) + by + 26) % 26);
+    });
+  }
+  function draw() {
+    var k = +turn.value;
+    rings.lastElementChild.textContent = shift(abc, k).split('').join(' ');
+    secret.textContent = shift('hello world', k);
+    yours.textContent = own.value ? shift(own.value, k) : ' ';
+    found.textContent = shift(slip, -k);
+    setting.textContent =
+      k === 0 ? 'The rings are level. Anything said through them comes out as it went in, which is one way to keep a secret.' :
+      k === 1 ? 'One letter round. The least that can be done, and done by schoolchildren.' :
+      k === 3 ? 'Three letters round. The setting a Roman general is said to have used, on the understanding that his enemies could not read in the first place.' :
+      k === 11 ? 'Eleven letters round, one for each character of the greeting, gap included. Somebody thought that was clever. See the slip.' :
+      k === 13 ? 'Thirteen letters round, which is half way. The same turn again brings it home, so one disc does for sending and receiving.' :
+      k === 25 ? 'Twenty-five letters round, or one letter back, depending on how the journey is regarded.' :
+      k + ' letters round. Nothing is recorded against this setting.';
+  }
+  turn.addEventListener('input', draw);
+  own.addEventListener('input', draw);
+  draw();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
