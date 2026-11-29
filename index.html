@@ -366,7 +366,7 @@
                    background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
   #signal button:hover, #signal button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
   #arms2 { font: 14px/1.1 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; margin: 1.6rem 0 0; }
-  #spelt { display: block; min-height: 1.3em; margin-top: 0.9rem; color: #d9cfa6; font-style: normal;
+  #spelled { display: block; min-height: 1.3em; margin-top: 0.9rem; color: #d9cfa6; font-style: normal;
            font: 0.85rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.3em; overflow-wrap: anywhere; }
   #reply { display: block; min-height: 1.2em; margin-top: 0.6rem; }
   @media screen and (prefers-color-scheme: light) {
@@ -377,7 +377,7 @@
     #signal input:focus { border-bottom-color: #2f6f5e; }
     #signal button { color: #2f6f5e; border-color: #2f6f5e; }
     #signal button:hover, #signal button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
-    #spelt { color: #8a6a1f; }
+    #spelled { color: #8a6a1f; }
   }
   @media print { #signal { display: none; } }
 </style>
@@ -733,6 +733,17 @@
   }
   @media print { #hoist p, #hoist ol, #hoist li b, #hoist li.mute { color: #000; } }
 </style>
+<style>
+  /* The narrow glass. The page is one column and the column is the width of the glass, whatever is in it.
+     Before this the widest thing on the page set the width for all of it, and a phone was shown the left
+     four fifths of a world with the rest round a corner that was not the world's. */
+  body { grid-template-columns: minmax(0, 1fr); }
+  #gazetteer { width: 100%; box-sizing: border-box; }
+  /* From above, the wheel is wider than the smallest margin allows, so there it borrows the margin. */
+  @media (max-width: 23rem) { #plan { margin-left: -1.45rem; margin-right: -1.45rem; } }
+  /* Two things may not answer to one name. The stick waits to be handed out before it shows. */
+  #stick[hidden] { display: none; }
+</style>
 </head>
 <body>
 <!--
@@ -823,7 +834,7 @@ a world that will be exactly where they left it.</p>
 <small>it turns on its own. drag it if you are impatient.</small>
 <small class="claim">double-click to plant a flag. it will not make the place yours, but it will stay.</small>
 <small class="keys" id="keys">or take it by the keys: tab to it, then the arrows turn it, space holds it still, enter plants a flag dead centre.</small>
-<small class="claim" id="stick" role="status" hidden></small>
+<small class="claim" id="thumb" role="status" hidden></small>
 <small class="claim" id="helm" role="status" hidden></small>
 <small class="claim" id="said-so" role="status" hidden></small>
 <small class="claim" id="tongue" hidden></small>
@@ -1457,7 +1468,7 @@ document.getElementById('carry').addEventListener('click', function (e) {
 <input id="wire" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ahoy">
 <button id="wave" type="button">make the signal</button>
 <pre id="arms2" aria-label="a mast with two arms, which move to spell the message one letter at a time"></pre>
-<output id="spelt" for="wire" aria-live="off"></output>
+<output id="spelled" for="wire" aria-live="off"></output>
 <small id="reply" aria-live="polite"></small>
 <p>Nobody stands at the foot of the mast; the arms are worked from where you are sitting, by a long wire. The
    code is the real one. A visitor who learns it here may use it on their own world, where it was invented, and
@@ -4076,10 +4087,10 @@ change .............. none due
   #problem h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
   #problem p { font-size: 1rem; letter-spacing: 0; color: #6b7388; font-style: italic; }
-  #board { font: 1rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin: 1.6rem 0 0.4rem;
+  #mate { font: 1rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin: 1.6rem 0 0.4rem;
            text-align: center; }
-  #board b { font-weight: normal; color: #e8e6df; }
-  #board i { font-style: normal; color: #d9cfa6; }
+  #mate b { font-weight: normal; color: #e8e6df; }
+  #mate i { font-style: normal; color: #d9cfa6; }
   #problem .stip { text-align: center; font-style: normal; font-variant: small-caps; letter-spacing: 0.08em;
                    color: #b9b6ac; margin: 0 0 1.6rem; }
   #problem summary { cursor: pointer; color: #7fb7a4; font-style: italic; }
@@ -4088,18 +4099,18 @@ change .............. none due
   @media screen and (prefers-color-scheme: light) {
     #problem h2, #problem summary { color: #2f6f5e; }
     #problem h2 { border-color: #cfc8b6; }
-    #problem p, #board { color: #6a6f7d; }
-    #board b, #problem details p b { color: #1d2433; }
-    #board i { color: #8a6a1f; }
+    #problem p, #mate { color: #6a6f7d; }
+    #mate b, #problem details p b { color: #1d2433; }
+    #mate i { color: #8a6a1f; }
     #problem .stip { color: #4a4f5c; }
   }
-  @media print { #problem h2 { color: #000; border-color: #000; } #problem p, #board, #board b, #board i { color: #000; } }
+  @media print { #problem h2 { color: #000; border-color: #000; } #problem p, #mate, #mate b, #mate i { color: #000; } }
 </style>
 <h2>The problem</h2>
 <p>Any paper of standing keeps one of these in a corner, below the weather, for whoever has a train to sit
    through. This one is set on the usual sixty-four squares and drawn, like everything else here, in characters.
    Capitals are white. The small letter is black, and is all that black has.</p>
-<pre id="board" role="img" aria-label="a chessboard drawn in characters. The black king is on h8, in the top right corner. The white king is on g6 and a white rook is on a1, in the bottom left corner. Every other square is empty.">
+<pre id="mate" role="img" aria-label="a chessboard drawn in characters. The black king is on h8, in the top right corner. The white king is on g6 and a white rook is on a1, in the bottom left corner. Every other square is empty.">
 8  . . . . . . . <i>k</i>
 7  . . . . . . . .
 6  . . . . . . <b>K</b> .
@@ -4826,6 +4837,16 @@ change .............. none due
       The desk asked it of itself. The title stands, the desk having been looked into and found to be nobody.</li>
   <li><b>This slip, again.</b> For <del>seven</del> read <ins>nine</ins>. The slip was right when printed. It
       has asked that this be the last, and understands that asking makes it worse.</li>
+  <li><b>The telegraph, and the box of letters.</b> For <del>two outputs, each called spelt</del> read
+      <ins>one called spelt and one called spelled</ins>. The page, asked for either, fetched the first it came
+      to. So the box, when shaken, read its findings out at the foot of the mast, and the mast was then told
+      to keep quiet on the box's account. Neither was heard. Both now are. The mast took the longer name
+      without complaint, having the arms for it.</li>
+  <li><b>The problem.</b> For <del>board</del> read <ins>mate</ins>. There were two boards, and the game
+      upstairs had been wearing the chessboard's type. It has given it back and says it never liked it.</li>
+  <li><b>The narrow glass.</b> For <del>as wide as the widest thing in it</del> read <ins>as wide as the
+      glass</ins>. On a small screen the world stood a little to the right of where it was looked for, and
+      could be pushed sideways off the edge, which is not a direction it has. It is in the middle again.</li>
 </ul>
 <p class="tip">Tipped in loose. If it has fallen out, it was here.</p>
 </div>
@@ -8992,7 +9013,7 @@ cipher  <i>a b c d e f g h i j k l m n o p q r s t u v w x y z</i></pre>
   el.addEventListener('pointercancel', function () { dragging = false; });
   // The pad: for visitors who come holding one. Nothing is said about it until one is plugged in,
   // and most machines will not admit to a pad until a button on it has been pressed.
-  var stick = document.getElementById('stick'), padHeld = false, padWas = false, padSeen = false, padTurned = false;
+  var stick = document.getElementById('thumb'), padHeld = false, padWas = false, padSeen = false, padTurned = false;
   function thumbs() {
     var pads, g = null, i;
     try { pads = navigator.getGamepads ? navigator.getGamepads() : []; } catch (e) { return; }
@@ -9701,7 +9722,7 @@ cipher  <i>a b c d e f g h i j k l m n o p q r s t u v w x y z</i></pre>
 // and for each letter the two directions it wants. The mast knows the alphabet and nothing else about the world.
 (function () {
   var mast = document.getElementById('arms2'), wire = document.getElementById('wire'), wave = document.getElementById('wave'),
-      spelt = document.getElementById('spelt'), reply = document.getElementById('reply');
+      spelt = document.getElementById('spelled'), reply = document.getElementById('reply');
   if (!mast || !wire || !wave || !spelt || !reply) return;
   var code = { A: '10', B: '20', C: '30', D: '40', E: '05', F: '06', G: '07', H: '21', I: '13', J: '46', K: '14',
                L: '15', M: '16', N: '17', O: '23', P: '24', Q: '25', R: '26', S: '27', T: '34', U: '35', V: '47',
