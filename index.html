@@ -8932,6 +8932,145 @@ would not try either.</p>
    here because it is needed, and for no longer than it takes.</p>
 <p>Hello.</p>
 </section>
+<section id="dish">
+<style>
+  #dish { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #dish h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #dish p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #dish p.lede, #dish p.small { color: #6b7388; font-style: italic; }
+  #dish p.small { font-size: 0.85rem; }
+  #dish pre { margin: 1.6rem auto 0.8rem; padding: 0.5rem 0; width: 51ch; height: 21em; overflow: hidden;
+              font: 14px/1 ui-monospace, Menlo, Consolas, monospace; font-size: min(14px, calc((100vw - 3rem) / 31));
+              letter-spacing: 0; color: #d9cfa6; border-top: 1px solid #263048; border-bottom: 1px solid #263048; }
+  #dish .count { font-variant-numeric: tabular-nums; color: #d9cfa6; text-align: center; font-size: 0.85rem; }
+  #dish .bench { text-align: center; margin: 0 0 1.4rem; }
+  #dish button { font: inherit; font-size: 0.85rem; letter-spacing: 0.1em; color: #7fb7a4; background: none;
+                 border: 1px solid #7fb7a4; border-radius: 0; padding: 0.35rem 0.8rem; margin: 0 0.2rem 0.5rem; cursor: pointer; }
+  #dish button:hover, #dish button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #dish h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #dish p { color: #3d4353; }
+    #dish p.lede, #dish p.small { color: #6a6f7d; }
+    #dish pre { color: #8a6a1f; border-color: #cfc8b6; }
+    #dish .count { color: #8a6a1f; }
+    #dish button { color: #2f6f5e; border-color: #2f6f5e; }
+    #dish button:hover, #dish button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+  }
+  @media print {
+    #dish h2, #dish p, #dish pre { color: #000; border-color: #000; }
+    #dish .bench { display: none; }
+  }
+</style>
+<h2>A culture</h2>
+<p class="lede">The two words were written out in a dish, small, a cell to the dot, and the dish was put by the
+   window with the lid on. Nobody has been there, and it was wondered whether anybody might be grown.</p>
+<p>A dish has one rule, and it was not written with writing in mind. A cell with two neighbours, or three,
+   goes on to the next count. An empty place with exactly three round it is filled. Everything else has
+   either too much company or too little, and is not there when the count is taken again. Neighbours are
+   reckoned on all eight sides. The glass is not a neighbour.</p>
+<pre id="agar" role="img" aria-label="a shallow dish, fifty-one cells by twenty-one, with hello world written across the middle of it in living cells">
+
+
+
+
+
+
+
+
+    o    o   o   o          o o          o    o
+    o   o o  o   o   o      o o  o  o o  o    o
+    oo  ooo  o   o  o o     o o o o oo   o  ooo
+    o o o    o   o  o o     ooo o o o    o  o o
+    o o  oo  o   o   o      o o  o  o    o  ooo
+</pre>
+<p class="count" id="dishcount">Count 0. Seventy-one alive, all of them letters.</p>
+<p class="bench" id="bench" hidden>
+  <button type="button" id="grow">take the lid off</button>
+  <button type="button" id="once">one count</button>
+  <button type="button" id="again">write it again</button>
+</p>
+<p>The greeting does not survive the first count. Nothing has gone wrong; there are ten more alive than before. It
+   is only that the rule cannot read, and a letter l, to the rule, is a row of five that ought to be a row of
+   three the other way. From there it is very busy for a while, and at no point in the business does it say
+   anything.</p>
+<p id="settled" role="status"></p>
+<noscript><p class="small">You have come without scripts, so the lid stays on, and this is the one dish
+   in which the greeting keeps. It is a specimen, then, and not a culture. It is labelled the same.</p></noscript>
+<p class="small">It is the same every time. The dish has no weather and the rule has no moods, and what the two
+   words come to was settled when they were written, by the shape of the handwriting. A different hand would
+   have grown a different thing. This one was not chosen for what it grows.</p>
+<aside class="pencil"><span>watched it to the end. it does stop. I won't say at what.</span></aside>
+<script>
+// The dish. One rule, a wall of glass all round, and the two words for a seed.
+(function () {
+  var agar = document.getElementById('agar'), tally = document.getElementById("dishcount");
+  var bench = document.getElementById('bench'), grow = document.getElementById('grow');
+  var once = document.getElementById('once'), again = document.getElementById('again');
+  var settled = document.getElementById('settled');
+  if (!agar || !tally || !bench || !grow || !once || !again || !settled) return;
+  var W = 51, H = 21, LEFT = 4, TOP = 8;
+  var HAND = { h: '#..#..##.#.##.#', e: '.#.#.#####...##', l: '.#..#..#..#..#.', o: '....#.#.##.#.#.',
+               w: '#.##.##.#####.#', r: '...#.###.#..#..', d: '..#..#####.####' };
+  var cells, before, count, timer = 0, done = false;
+  var slow = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function write() {
+    var s = 'hello world', i, k, g;
+    cells = []; before = '';
+    for (i = 0; i < W * H; i++) cells.push(0);
+    for (i = 0; i < s.length; i++) {
+      g = HAND[s.charAt(i)];
+      if (!g) continue;
+      for (k = 0; k < 15; k++) if (g.charAt(k) === '#') cells[(TOP + Math.floor(k / 3)) * W + LEFT + i * 4 + k % 3] = 1;
+    }
+    count = 0; done = false; settled.textContent = '';
+  }
+  function alive() { var n = 0, i; for (i = 0; i < cells.length; i++) n += cells[i]; return n; }
+  function show() {
+    var out = '', x, y;
+    for (y = 0; y < H; y++) { for (x = 0; x < W; x++) out += cells[y * W + x] ? 'o' : ' '; out += '\n'; }
+    agar.textContent = out;
+    tally.textContent = count ? 'Count ' + count + '. ' + alive() + ' alive, none of them letters.'
+                              : 'Count 0. Seventy-one alive, all of them letters.';
+  }
+  function step() {
+    var next = [], x, y, dx, dy, xx, yy, n, was = cells.join('');
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      n = 0;
+      for (dy = -1; dy <= 1; dy++) for (dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        xx = x + dx; yy = y + dy;
+        if (xx >= 0 && xx < W && yy >= 0 && yy < H) n += cells[yy * W + xx];
+      }
+      next.push(n === 3 || (n === 2 && cells[y * W + x]) ? 1 : 0);
+    }
+    cells = next; count++;
+    // What it is now is what it was two counts ago: it has finished, and is only keeping time.
+    if (!done && cells.join('') === before) {
+      done = true; hold();
+      settled.textContent = 'There. At count ' + (count - 2) + ' it ran out of things to try, and it has been ' +
+        'the same two pictures since, turn and turn about. ' + alive() + ' alive: five blocks of four, which ' +
+        'will sit as they are for as long as the dish is kept; one hive of six, the same; and three short rows ' +
+        'that lie down on one count and stand up on the next and will never settle which. Not one cell is ' +
+        'where a letter was. Nobody was grown. But something in there is still moving, three somethings, ' +
+        'and on a world where nobody has been that is the nearest thing to a population yet recorded.';
+    }
+    before = was;
+    show();
+  }
+  function hold() { clearInterval(timer); timer = 0; grow.textContent = 'take the lid off'; }
+  grow.addEventListener('click', function () {
+    if (timer) { hold(); return; }
+    timer = setInterval(function () { if (!document.hidden) step(); }, slow ? 600 : 90);
+    grow.textContent = 'put the lid on';
+  });
+  once.addEventListener('click', function () { hold(); step(); });
+  again.addEventListener('click', function () { hold(); write(); show(); });
+  write(); show();
+  bench.hidden = false;
+})();
+</script>
+</section>
 <section id="echo">
 <style>
   #echo { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
