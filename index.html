@@ -1407,6 +1407,88 @@ document.getElementById('carry').addEventListener('click', function (e) {
    said for the one you are looking at.</p>
 <p>It does not turn. It is, on the other hand, the only copy of the world with any height to it: about half
    a millimetre, all told, and the Hash has the most of it.</p>
+<style>
+  #touch button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #touch button:hover, #touch button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #knock { display: block; min-height: 1.3em; margin-top: 0.9rem; white-space: pre-wrap; color: #d9cfa6;
+           font: 0.85rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; }
+  #knocked { display: block; min-height: 1.2em; margin-top: 0.5rem; color: #6b7388; font-style: italic; font-size: 0.8rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #touch button { color: #2f6f5e; border-color: #2f6f5e; }
+    #touch button:hover, #touch button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    #knock { color: #7a5c1e; }
+    #knocked { color: #6a6f7d; }
+  }
+  @media print { #touch button, #knock, #knocked { display: none; } }
+</style>
+<p>For those with neither an embosser nor the patience to send away for one, there is a second edition for the
+   hand, and it is already in it. Most things a visitor carries about have a small weight inside that can be
+   made to shake. It was put there to announce other people. It can be borrowed to say the two words instead,
+   in longs and shorts, against the palm: the code is the old one, from the wire, and takes about nine seconds.
+   Hold the thing loosely. A thing lying on a table will say it to the table, which will pass it on louder.</p>
+<button id="rap" type="button">say it into my hand</button>
+<output id="knock" for="rap" aria-live="off"></output>
+<small id="knocked" role="status"></small>
+<noscript><p>Without scripts nothing can be made to shake. Knock on the desk yourself: four short; one short;
+   short, long, short, short, and that again; three long. Then the other word. It is the same to the desk.</p></noscript>
+<script>
+// The edition for the palm. Hello world, in the code from the wire, let out through whatever
+// motor the visitor happens to be holding. Nothing is kept and nothing is asked for.
+(function () {
+  var rap = document.getElementById('rap'), knock = document.getElementById('knock'),
+      told = document.getElementById('knocked');
+  if (!rap || !knock || !told) return;
+  var CODE = { h: '....', e: '.', l: '.-..', o: '---', w: '.--', r: '.-.', d: '-..' };
+  var WORDS = 'hello world', UNIT = 85, timers = [];
+  function quiet() { while (timers.length) clearTimeout(timers.pop()); }
+  if (typeof navigator.vibrate !== 'function') {
+    rap.hidden = true;
+    told.textContent = 'What you are reading this on has no way of shaking, or has been forbidden to. ' +
+      'It may be knocked on a desk by hand: a short is a knock, a long is a knock and a wait.';
+    knock.textContent = WORDS.split('').map(function (c) { return c === ' ' ? ' / ' : CODE[c]; }).join(' ').replace(/  +/g, ' ');
+    return;
+  }
+  rap.addEventListener('click', function () {
+    quiet();
+    var pattern = [], marks = [], at = 0, i, j, c, sym;
+    function gap(n) {
+      if (!pattern.length) return;
+      if (pattern.length % 2) pattern.push(n * UNIT); else pattern[pattern.length - 1] += n * UNIT;
+      at += n * UNIT;
+    }
+    for (i = 0; i < WORDS.length; i++) {
+      c = WORDS.charAt(i);
+      if (c === ' ') { gap(4); marks.push([at, ' / ']); continue; }
+      sym = CODE[c];
+      if (i && WORDS.charAt(i - 1) !== ' ') { gap(2); marks.push([at, ' ']); }
+      for (j = 0; j < sym.length; j++) {
+        if (j) gap(1);
+        marks.push([at, sym.charAt(j)]);
+        pattern.push((sym.charAt(j) === '-' ? 3 : 1) * UNIT);
+        at += (sym.charAt(j) === '-' ? 3 : 1) * UNIT;
+      }
+    }
+    var went = false;
+    try { went = navigator.vibrate(pattern); } catch (e) {}
+    knock.textContent = '';
+    told.textContent = '';
+    marks.forEach(function (m) {
+      timers.push(setTimeout(function () { knock.textContent += m[1]; }, m[0]));
+    });
+    timers.push(setTimeout(function () {
+      told.textContent = went
+        ? 'That was all of it. If you felt nothing, the weight is missing or has been told to keep still, ' +
+          'and the marks above are what it would have said. They can be knocked on a desk.'
+        : 'It was refused. The marks above are what was meant. They can be knocked on a desk.';
+    }, at + 400));
+  });
+  // Leaving the page mid-word stops the hand, so that nothing goes on shaking in a pocket.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { quiet(); try { navigator.vibrate(0); } catch (e) {} }
+  });
+})();
+</script>
 </section>
 <section id="glyph">
 <style>
