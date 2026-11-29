@@ -8932,6 +8932,122 @@ would not try either.</p>
    here because it is needed, and for no longer than it takes.</p>
 <p>Hello.</p>
 </section>
+<section id="echo">
+<style>
+  #echo { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #echo h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #echo p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #echo p.lede, #echo p.small { color: #6b7388; font-style: italic; }
+  #echo p.small { font-size: 0.85rem; }
+  #echo form { display: flex; gap: 0.8rem; align-items: baseline; margin: 1.6rem 0 1.2rem; }
+  #echo input { flex: 1; min-width: 0; padding: 0.3rem 0; font: 1rem Georgia, serif; color: #e8e6df; background: none;
+                border: 0; border-bottom: 1px solid #263048; border-radius: 0; }
+  #echo input:focus { outline: none; border-color: #7fb7a4; }
+  #echo button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #7fb7a4;
+                 background: none; border: 1px solid #263048; padding: 0.4rem 0.9rem; cursor: pointer; }
+  #echo button:hover, #echo button:focus-visible { border-color: #7fb7a4; outline: none; }
+  #echo button:disabled { color: #6b7388; cursor: default; border-color: #263048; }
+  #echo ol { list-style: none; margin: 0 0 1.2rem; padding: 0; min-height: 9.5rem;
+             font: 1.1rem/1.7 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; white-space: pre; overflow: hidden; }
+  #echo ol li.other { color: #7fb7a4; margin-top: 0.6rem; }
+  #echo .range { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; font-style: normal; color: #7fb7a4;
+                 letter-spacing: 0.05em; min-height: 1.3em; }
+  @media screen and (prefers-color-scheme: light) {
+    #echo h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #echo p { color: #3d4353; }
+    #echo p.lede, #echo p.small { color: #6a6f7d; }
+    #echo input { color: #1c2030; border-color: #cfc8b6; }
+    #echo input:focus, #echo button:hover, #echo button:focus-visible { border-color: #2f6f5e; }
+    #echo button, #echo .range, #echo ol li.other { color: #2f6f5e; }
+    #echo button { border-color: #cfc8b6; }
+    #echo ol { color: #8a6a1f; }
+  }
+  @media print { #echo form, #echo ol, #echo .range { display: none; }
+                 #echo h2, #echo p { color: #000; border-color: #000; } }
+</style>
+<h2>The echo</h2>
+<p class="lede">It has been said, higher up and on foot, that there is no echo here, an echo needing something
+   to come back from. That was true of the world, which is round and lets everything past. It is not true of
+   the page. The page has a bottom.</p>
+<p>Say something from here and it goes down the rest of the page, past the list at the door and the printer's
+   remarks, strikes the last line, and comes back up. It does not come back whole. Each time it makes the
+   journey the front of it is worn off, the front being the part that set out first and has gone furthest;
+   and it is fainter, and it stands a little further off. In the end there is a letter, and then there is
+   the page as it was.</p>
+<form id="call" autocomplete="off">
+  <input id="said" type="text" maxlength="24" aria-label="something to call down the page" placeholder="call something" spellcheck="false">
+  <button type="submit">call</button>
+</form>
+<ol id="back" aria-live="polite" aria-label="what comes back"></ol>
+<p class="range" id="range" role="status"></p>
+<p>Sound on a page goes at the pace of a reader in a hurry, which has been fixed at three thousand four
+   hundred pixels in the second: ten times what it manages through air in metres, the page being the thinner
+   medium. So the wait is honest. It is the distance from where you are standing to the last line and back,
+   measured at the moment of calling, and it gets longer every time something is added underneath. Call again
+   some other day and you will hear how much.</p>
+<aside class="pencil"><span>called my own name. it came back shorter, as at school.</span></aside>
+<p class="small">Nothing called is kept, or sent anywhere but down. One word is known to come back with something
+   that was not sent. It is not a difficult word, and it is the first one on the page.</p>
+<script>
+// The echo. What is called goes to the bottom of the document and back at 3400 px a second, the distance
+// being measured for real each time. Every return loses its front and some of its ink. Nothing is stored.
+(function () {
+  var form = document.getElementById('call'), said = document.getElementById('said');
+  var back = document.getElementById('back'), range = document.getElementById('range');
+  if (!form || !said || !back || !range) return;
+  var SPEED = 3400, timers = [], button = form.querySelector('button');
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function line(text, depth, total, other) {
+    var li = document.createElement('li');
+    li.textContent = new Array(depth * 2 + 1).join(' ') + text;
+    if (other) li.className = 'other';
+    else li.style.opacity = String(Math.max(0.18, 1 - depth / (total + 0.5)));
+    back.appendChild(li);
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    while (timers.length) clearTimeout(timers.pop());
+    back.textContent = '';
+    var word = said.value.replace(/\s+/g, ' ').replace(/^ | $/g, '');
+    var here = form.getBoundingClientRect().bottom + (window.pageYOffset || 0);
+    var far = Math.max(0, Math.round(document.documentElement.scrollHeight - here));
+    var trip = Math.min(4000, Math.max(450, 2 * far / SPEED * 1000));
+    if (!word) {
+      range.textContent = 'you called nothing. it came back whole. nothing is the only thing that does.';
+      return;
+    }
+    // The front wears off: a fifth of what set out, each way, and never less than a letter.
+    var parts = [], w = word, step = Math.max(1, Math.ceil(word.length / 5));
+    while (w.length) { parts.push(w); w = w.slice(step).replace(/^ /, ''); }
+    button.disabled = true;
+    range.textContent = 'gone down. ' + far.toLocaleString('en') + ' px to the last line.';
+    parts.forEach(function (part, i) {
+      later(function () {
+        line(part, i, parts.length, false);
+        if (i === 0) range.textContent = 'back in ' + (trip / 1000).toFixed(2) + ' s. it struck the bottom ' +
+          far.toLocaleString('en') + ' px down.';
+      }, trip * (i + 1));
+    });
+    var done = trip * (parts.length + 1);
+    if (/^hello[\s!.,?]*$/i.test(word)) {
+      // Not an echo. An echo is never longer than what was sent, and never a different word.
+      later(function () { line('world', 0, 1, true); }, done + 1800);
+      later(function () {
+        range.textContent = 'that last one was not yours. nobody is down there. it has been looked into.';
+        button.disabled = false;
+      }, done + 3200);
+    } else {
+      later(function () {
+        range.textContent = 'that is all of it. the page is as it was, less ' + word.length +
+          (word.length === 1 ? ' character' : ' characters') + ' of quiet.';
+        button.disabled = false;
+      }, done);
+    }
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
