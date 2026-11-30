@@ -10455,6 +10455,189 @@ would not try either.</p>
 </script>
 <aside class="pencil"><span>found the last sheet. it was on my sleeve.</span></aside>
 </section>
+<section id="pierglass">
+<style>
+  /* The looking glass. The one place on the page where the world looks back, and only if it is let. */
+  #pierglass { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #pierglass h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #pierglass p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #pierglass p.lede, #pierglass p.small { color: #6b7388; font-style: italic; }
+  #pierglass p.small { font-size: 0.85rem; }
+  #pierglass .frame { margin: 1.4rem auto 0.9rem; width: max-content; max-width: 100%; box-sizing: border-box;
+                  padding: 0.7rem; border: 1px solid #263048; outline: 1px solid #263048; outline-offset: 3px;
+                  overflow: hidden; }
+  #silvering { font: 12px/1 ui-monospace, Menlo, Consolas, monospace; margin: 0; color: #6b7388;
+               user-select: none; overflow: hidden; }
+  #pierglass.open #silvering { color: #d9cfa6; }
+  #pierglass button { display: block; margin: 0 auto 1.1rem; padding: 0.4rem 1rem; font: inherit; font-size: 0.95rem;
+                  color: #7fb7a4; background: none; border: 1px solid #263048; border-radius: 0; cursor: pointer; }
+  #pierglass button:hover, #pierglass button:focus-visible { border-color: #7fb7a4; outline: none; }
+  #pierglass output { display: block; min-height: 3.1em; font-size: 0.95rem; line-height: 1.55; font-style: italic;
+                  color: #d9cfa6; margin: 0 0 0.9rem; text-align: center; }
+  @media (max-width: 22rem) { #silvering { font-size: 10px; } }
+  @media screen and (prefers-color-scheme: light) {
+    #pierglass h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #pierglass p { color: #3d4353; }
+    #pierglass p.lede, #pierglass p.small { color: #6a6f7d; }
+    #pierglass .frame { border-color: #cfc8b6; outline-color: #cfc8b6; }
+    #silvering { color: #6a6f7d; }
+    #pierglass.open #silvering { color: #1b2233; }
+    #pierglass button { color: #2f6f5e; border-color: #cfc8b6; }
+    #pierglass button:hover, #pierglass button:focus-visible { border-color: #2f6f5e; }
+    #pierglass output { color: #8a6a1f; }
+  }
+  @media print { #pierglass h2, #pierglass p, #silvering, #pierglass.open #silvering { color: #000; border-color: #000; }
+                 #pierglass .frame { border-color: #000; outline-color: #000; }
+                 #pierglass button, #pierglass output { display: none; } }
+</style>
+<h2>The looking glass</h2>
+<p class="lede">At the end of the hall, a glass with a cloth over it. The world has been looked at all the way
+   down the page and has not once looked back. This is where it could, if it were let. It has only its own
+   eighteen marks to do it with, and has never tried a face.</p>
+<div class="frame">
+<pre id="silvering" role="img" aria-label="a looking glass with a cloth hung over it">~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' 
+ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~
+~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' 
+ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~
+~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' 
+ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~
+~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' 
+ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~
+~ ' ~ ' ~ ' ~ '  a cloth  ' ~ ' ~ ' ~ ' 
+ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~
+~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' 
+ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~
+~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' 
+ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~
+~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' 
+ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~
+~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' 
+ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~ ' ~</pre>
+</div>
+<button id="unveil" type="button" hidden>Take the cloth off</button>
+<output id="glassnote" for="unveil"></output>
+<noscript><p class="small">The cloth is lifted by the page's machinery, which is not running. The glass
+   stays covered. It is a perfectly good cloth, and many visitors have preferred it.</p></noscript>
+<p>To look back, the world has to borrow the eye your machine keeps above its screen, and your machine will
+   ask you first, as it should. Say no and nothing happens, and nothing is thought of you. Say yes and you
+   are set in type: the bright parts of you in hashes and at signs, the dim parts in tildes and full stops,
+   the dark in nothing at all. You will be the wrong way round, as in any glass.</p>
+<p>It is the first thing the world has seen that was not itself. It makes no remark. It has no mark for
+   surprise that it was not already using for ice.</p>
+<p class="small">Nothing the glass sees is kept, sent or remembered. It goes no further than the frame, and
+   it is gone from there before the next of it arrives. Put the cloth back, or look away to some other
+   window, and the eye is handed back shut.</p>
+<script>
+// The looking glass. The camera, if it is lent, read forty marks across and eighteen down and set in the
+// world's own sorts, lightest to heaviest. Nothing is recorded and nothing leaves: each frame is drawn small,
+// read once, and written over. Covering the glass, hiding the page or leaving it gives the camera back.
+(function () {
+  var room = document.getElementById("pierglass"), pre = document.getElementById('silvering');
+  var btn = document.getElementById("unveil"), note = document.getElementById('glassnote');
+  if (!room || !pre || !btn || !note) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    note.textContent = 'This machine has no eye to lend, or will not say that it has. The glass stays covered.';
+    return;
+  }
+  var COLS = 40, ROWS = 18, RAMP = " .'`-~:;+!*o?^%@#";
+  var cloth = pre.textContent, covered = pre.getAttribute('aria-label');
+  var stream = null, video = null, timer = 0, lo = 0, hi = 255, frames = 0;
+  var canvas = document.createElement('canvas'), ctx;
+  canvas.width = COLS; canvas.height = ROWS;
+  try { ctx = canvas.getContext('2d', { willReadFrequently: true }); } catch (e) { ctx = canvas.getContext('2d'); }
+  if (!ctx) return;
+  var slow = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btn.hidden = false;
+
+  function cover(say) {
+    clearInterval(timer); timer = 0;
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    if (video) { video.srcObject = null; video = null; }
+    stream = null; frames = 0;
+    pre.textContent = cloth;
+    pre.setAttribute('aria-label', covered);
+    room.classList.remove('open');
+    btn.textContent = 'Take the cloth off';
+    btn.disabled = false;
+    note.textContent = say || '';
+  }
+
+  function look() {
+    if (!video || video.readyState < 2 || !video.videoWidth) return;
+    // The frame is cut to the shape of the glass rather than squeezed into it, and turned left for right.
+    var vw = video.videoWidth, vh = video.videoHeight, want = (COLS * 0.6) / ROWS, sw = vw, sh = vh;
+    if (vw / vh > want) sw = vh * want; else sh = vw / want;
+    ctx.setTransform(-1, 0, 0, 1, COLS, 0);
+    ctx.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, COLS, ROWS);
+    var px;
+    try { px = ctx.getImageData(0, 0, COLS, ROWS).data; } catch (e) { cover('The glass has clouded over. It happens to glasses.'); return; }
+    var lum = [], min = 255, max = 0, i, v;
+    for (i = 0; i < px.length; i += 4) {
+      v = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+      lum.push(v); if (v < min) min = v; if (v > max) max = v;
+    }
+    // The room's own light is taken as the measure, and followed slowly, so that the face does not flicker.
+    lo += (min - lo) * 0.2; hi += (max - hi) * 0.2;
+    var span = Math.max(hi - lo, 24), light = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches;
+    var out = '', x, y, t;
+    for (y = 0; y < ROWS; y++) {
+      for (x = 0; x < COLS; x++) {
+        t = Math.min(1, Math.max(0, (lum[y * COLS + x] - lo) / span));
+        if (light) t = 1 - t;   // on paper it is the ink that is dark, so the heavy sorts go to the shadows
+        out += RAMP.charAt(Math.round(t * (RAMP.length - 1)));
+      }
+      if (y < ROWS - 1) out += '\n';
+    }
+    pre.textContent = out;
+    frames++;
+    if (frames === 1) {
+      pre.setAttribute('aria-label', 'a looking glass, uncovered. whatever is in front of your machine is in it, set in punctuation, the wrong way round.');
+      note.textContent = 'There you are. The world had assumed you were larger.';
+    }
+  }
+
+  function uncover() {
+    btn.disabled = true;
+    note.textContent = 'Your machine is asking you. The world is waiting, and has not turned round to do it.';
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } }, audio: false })
+      .then(function (s) {
+        stream = s;
+        video = document.createElement('video');
+        video.muted = true; video.playsInline = true; video.setAttribute('playsinline', '');
+        video.srcObject = s;
+        var going = video.play();
+        if (going && going.catch) going.catch(function () {});
+        s.getTracks().forEach(function (t) {
+          t.addEventListener('ended', function () { if (stream === s) cover('The eye was taken back. The cloth has gone on by itself.'); });
+        });
+        room.classList.add('open');
+        btn.textContent = 'Put the cloth back';
+        btn.disabled = false;
+        timer = setInterval(look, slow ? 500 : 90);
+      })
+      .catch(function (err) {
+        var name = err && err.name;
+        cover(name === 'NotAllowedError' || name === 'SecurityError'
+          ? 'You would rather not. The cloth stays where it is. The world was told nothing and has not asked twice.'
+          : name === 'NotFoundError' || name === 'OverconstrainedError'
+            ? 'There is no eye on this machine. The world will go on taking you on trust, as it has so far.'
+            : 'The eye is busy elsewhere, or would not open. The cloth stays on. Try it again when it is free.');
+      });
+  }
+
+  btn.addEventListener('click', function () {
+    if (stream) cover('Covered. The world has gone back to not knowing what you look like, and has kept nothing to go by.');
+    else uncover();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && stream) cover('You looked away, so it did. The cloth is back on.');
+  });
+  window.addEventListener('pagehide', function () { if (stream) cover(''); });
+})();
+</script>
+<aside class="pencil"><span>it was only me in there. I had hoped for someone else.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
