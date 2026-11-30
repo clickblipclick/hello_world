@@ -11028,6 +11028,85 @@ d    C---------------g
 })();
 </script>
 </section>
+<section id="spy">
+<style>
+  #spy { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #spy h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #spy p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #spy p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.6rem; }
+  #spy p.small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #spy fieldset { border: 0; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+  #spy legend { padding: 0; margin: 0 0 0.4rem; font-size: 0.85rem; font-style: italic; color: #6b7388; }
+  #spy label { color: #b9b6ac; cursor: pointer; white-space: nowrap; }
+  #spy input { accent-color: #7fb7a4; margin: 0 0.35rem 0 0; cursor: pointer; }
+  /* The tube. It is as long as it is wide, a spyglass seen from the side, and the corner is the end to pull.
+     What can be seen through it depends on its length and on nothing else; the buttons only set the length. */
+  #spy .tube { container-type: inline-size; box-sizing: border-box; width: 5rem; min-width: 5rem; max-width: 100%;
+               height: 7.5rem; resize: horizontal; overflow: hidden; margin: 0 0 1.2rem;
+               border: 1px solid #d9cfa6; border-radius: 3px 0.9rem 0.9rem 3px;
+               background: linear-gradient(#3a4560, #3a4560) 5rem 0 / 1px 0.6rem no-repeat,
+                           linear-gradient(#3a4560, #3a4560) 9rem 0 / 1px 0.6rem no-repeat,
+                           linear-gradient(#3a4560, #3a4560) 13rem 0 / 1px 0.6rem no-repeat, #0a0f1a; }
+  #spy:has(#spy1:checked) .tube { width: 9rem; }
+  #spy:has(#spy2:checked) .tube { width: 13rem; }
+  #spy:has(#spy3:checked) .tube { width: 17rem; }
+  #spy .tube div { display: none; height: 100%; box-sizing: border-box; padding: 0.6rem 0.7rem;
+                   align-content: center; justify-items: center; gap: 0.5rem; }
+  #spy .tube .shut { display: grid; }
+  #spy .tube pre { font: 12px/1 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; margin: 0; }
+  #spy .tube span { font-size: 0.8rem; font-style: italic; color: #6b7388; text-align: center; line-height: 1.3; }
+  #spy .tube b { font-weight: normal; color: #d9cfa6; }
+  @container (min-width: 8rem)  { #spy .tube .shut { display: none; } #spy .tube .one { display: grid; } }
+  @container (min-width: 12rem) { #spy .tube .one  { display: none; } #spy .tube .two { display: grid; } }
+  @container (min-width: 16rem) { #spy .tube .two  { display: none; } #spy .tube .three { display: grid; } }
+  @media screen and (prefers-color-scheme: light) {
+    #spy h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #spy p, #spy label { color: #3d4353; }
+    #spy p.lede, #spy p.small, #spy legend { color: #6a6f7d; }
+    #spy input { accent-color: #2f6f5e; }
+  }
+  @media print {
+    #spy h2, #spy p, #spy label, #spy legend, #spy .tube pre, #spy .tube span, #spy .tube b { color: #000; border-color: #000; }
+    #spy .tube { background: none; border-color: #000; resize: none; }
+  }
+</style>
+<h2>The spyglass</h2>
+<p class="lede">By now the world is a long way up. It has not been moved; you have come down, heading by
+   heading, and it has got small behind you the way a town does. A glass is kept here for looking back at it.
+   It is of the ordinary kind, three brass draws and a cap, and it is pointed the right way already.</p>
+<fieldset>
+  <legend>How far it is pulled out</legend>
+  <label><input type="radio" name="spy" id="spy0" checked>shut</label>
+  <label><input type="radio" name="spy" id="spy1">one draw</label>
+  <label><input type="radio" name="spy" id="spy2">two draws</label>
+  <label><input type="radio" name="spy" id="spy3">three draws</label>
+</fieldset>
+<div class="tube" role="img" aria-label="A spyglass seen from the side, with the view through it drawn inside. Shut, it shows the inside of its cap. At one draw, a speck. At two draws, a small round world. At three draws, the world with the words hello world beside it, and a note that the moon is not in.">
+  <div class="shut"><span>the cap</span></div>
+  <div class="one"><pre>.</pre><span>a speck</span></div>
+  <div class="two"><pre>
+ .-~-.
+( #~~ )
+ `-~-'</pre><span>round, at any rate</span></div>
+  <div class="three"><pre>
+  .-~~~-.
+ / ##~~~ \
+( ~###~~~ )   <b>hello world</b>
+ \ ~~#~~ /
+  `-~~~-'</pre><span>the moon is not in. it is round the back.</span></div>
+</div>
+<p>Shut, it shows the inside of the cap, which is the one thing a spyglass can be relied on to show clearly.
+   At one draw there is a speck, and a person could be forgiven for cleaning the lens. At two it is plainly
+   round and plainly a world, though it does not yet say whose. At three it can be read. It says what it said
+   when you were standing under it, in the same size of letter, which is the disappointment of every
+   instrument: brought close enough, the thing is only itself.</p>
+<p>There is no fourth draw. One was asked for. The maker's answer was that at four draws the glass would be
+   longer than the distance, and the visitor would be poking the world with it.</p>
+<p class="small">Where the machine allows, the glass can also be taken by its bottom corner, the eyepiece end,
+   and drawn out by hand to any length between. A glass that has once been pulled by hand does not afterwards
+   answer to the buttons. It has found out what it is for.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
