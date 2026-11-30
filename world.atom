@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The news, for those who take it by wire.
+
+  A reader that has been given this address will call for it every hour or
+  so, as a boy was once sent down to the quay to ask whether anything had
+  come in. Nothing has. The boy is to be told so civilly, each time, and
+  not kept waiting.
+
+  There is one item. It is the only one there has been. It is dated to the
+  first second the machines agree on, that being the last time anybody can
+  swear nothing had happened yet.
+-->
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>hello world</title>
+  <subtitle>No news, kept current.</subtitle>
+  <id>https://helloworldandthen.com/world.atom</id>
+  <link rel="self" type="application/atom+xml" href="https://helloworldandthen.com/world.atom"/>
+  <link rel="alternate" type="text/html" href="https://helloworldandthen.com/"/>
+  <icon>https://helloworldandthen.com/icon-192.png</icon>
+  <updated>1970-01-01T00:00:00Z</updated>
+  <author>
+    <name>Nobody, who is in charge</name>
+  </author>
+  <rights>None reserved. News that has not happened belongs to whoever hears it first.</rights>
+  <entry>
+    <title>Nothing to report</title>
+    <id>https://helloworldandthen.com/#smalls</id>
+    <link rel="alternate" type="text/html" href="https://helloworldandthen.com/#smalls"/>
+    <updated>1970-01-01T00:00:00Z</updated>
+    <summary>The world is turning. It was turning before. That is all, and it is the whole of it.</summary>
+    <content type="xhtml">
+      <div xmlns="http://www.w3.org/1999/xhtml">
+        <p>The world is turning. It was turning before.</p>
+        <p>The ship has not come in, having nowhere to come in to. The moon went round the back at the
+           usual hour and came out again at the usual hour, and declined to say what was there. The sea
+           is the same length it was. North remains up.</p>
+        <p>No shipping was lost, there being none. No shipping was found, for the same reason, though a
+           watch was briefly thought to have been.</p>
+        <p>Weather: none, as forecast.</p>
+        <p>This is the only number of the paper. Your reader will show it as new exactly once. After
+           that it will go on asking, and will be given this again, and will know it for the same one
+           and say nothing to you about it. That silence is the service. You are subscribed to it now,
+           and it will be delivered without fail.</p>
+        <p>Should anything ever happen, it will not be printed here. It will be on the world, where
+           things happen, and you would have to come and look.</p>
+      </div>
+    </content>
+  </entry>
+</feed>
