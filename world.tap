@@ -1,0 +1,99 @@
+TAP version 13
+# world.tap -- the world, as the results of going over it.
+#
+# Everything else here is the world, or a picture of it, or its hours, or its
+# name. This is whether it works. Nobody had asked. It was gone over anyway,
+# one thing at a time, by a machine that says ok when a thing is so and
+# not ok when it is not, and has no third word.
+#
+# The form is the one programs use to tell each other how the testing went.
+# Any harness will read it. To have one read this:
+#
+#   prove -e cat world.tap
+#
+# It will say the world has passed. It has been arranged that it does, and
+# the arrangements are set out below, beside the things they were made for.
+#
+# Three of the world's marks are spoken for in this form, and mean what the
+# harness says they mean, not what the gazetteer does:
+#
+#   #   is a remark, and is passed over, unless it comes after a result,
+#       where it is an excuse, and is accepted. Elsewhere the hash is high
+#       ground in full sun. So this sheet begins, like the others, in the
+#       hills, and every excuse in it is made from a height.
+#   .   comes in twos, between the first number and the last, and means all
+#       the way from one to the other. It is the Deep, a short stretch of it,
+#       and it is what lies between the start of any counting and the end.
+#   !   ends the two words that stop everything. They are written at the
+#       bottom, among the remarks, where they do not count. It is a flag. It
+#       was always the mark for somebody having been here and said so.
+
+# What is to be gone through, said first, so that the harness can tell a
+# world that passed from one that stopped early and kept quiet.
+1..24
+
+# --- that there is one ------------------------------------------------------
+
+ok 1 - there is a world
+ok 2 - it says hello
+ok 3 - it says it to whoever is there
+ok 4 - the saying is eleven letters, counting the gap, which is counted
+
+# --- that it is round -------------------------------------------------------
+
+ok 5 - it is round
+ok 6 - it turns
+ok 7 - what goes off one side comes back on the other
+ok 8 - it is the same thing that comes back
+# The machine watched one hill go round and took its word for it afterwards.
+
+# --- the gazetteer ----------------------------------------------------------
+
+ok 9 - the Hash is high
+ok 10 - Oland is rolling
+ok 11 - the Tilde Sea is wet # SKIP no way was found of telling from here
+ok 12 - the Flats are flat
+ok 13 - the Deep is deep, as far as the lead has got
+not ok 14 - the caps are a different size from last time # TODO measured on weekdays. the same number.
+ok 15 - the Commas are waiting
+
+# --- overhead ---------------------------------------------------------------
+
+ok 16 - there is a moon
+not ok 17 - the moon has another side # TODO dusted on the first of the month. one side found.
+ok 18 - the stars number what they numbered
+# One had left. The count was not affected. This is as the gazetteer has it,
+# and the machine has put it down as passing on the gazetteer's authority.
+
+# --- at sea -----------------------------------------------------------------
+
+ok 19 - there is a ship
+not ok 20 - there is a port # TODO
+# The excuse for 20 has been left empty. Nothing is being done about it, and
+# the form does not ask what. It asks only that the word be there.
+ok 21 - a bottle put in comes out # SKIP it has not come out yet. this is not the same as not.
+
+# --- the visitor ------------------------------------------------------------
+
+ok 22 - no more than nine flags
+ok 23 - somebody is in charge # SKIP looked for at one minute to midnight. rang.
+ok 24 - it goes on when nobody is looking # SKIP
+
+# The last cannot be gone over, since going over it is looking. It was
+# skipped, and a skipped test is counted with the passes. So that the one
+# thing nobody can know about the world is down in the results as fine.
+#
+# Twenty-four asked. Seventeen so. Four let off unseen. Three not so and
+# excused: the ice, the far side, the port. An excused failure is not held
+# against anyone. If one of the three should ever come right, the harness
+# will say so, and call it unexpected, and it will be.
+#
+# There is a way, in this form, of stopping in the middle. It is two words
+# and a flag, alone at the start of a line, and then the reason. After it
+# nothing further is read and nothing before it is believed. It is written
+# here once, behind a hash, on high ground, where it cannot go off:
+#
+#   Bail out! the world was not there.
+#
+# It has not been needed. It is kept at the bottom, like the Commas, in case
+# the sentence turns out to go on.
