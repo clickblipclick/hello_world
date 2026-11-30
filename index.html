@@ -11665,6 +11665,172 @@ d  . . . . . . . . . . <i>o</i>
 })();
 </script>
 </section>
+<section id="watch">
+<style>
+  /* The night watchman. He reads the greeting and nothing else, and puts it right when it is wrong. He has
+     no way of telling who altered it or with what, and has never asked. */
+  #watch { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #watch h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #watch p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #watch p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.6rem; }
+  #watch p.small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #watch button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #watch button:hover, #watch button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #watch output { display: block; min-height: 2.6em; margin: 0.8rem 0 1.2rem; font-size: 0.85rem;
+                  font-style: italic; color: #6b7388; line-height: 1.5; }
+  #watch ol { list-style: none; margin: 0 0 1.4rem; padding: 0.7rem 1rem; border: 1px solid #263048;
+              border-left: 3px double #d9cfa6; }
+  #watch ol li { font: 0.8rem/1.55 ui-monospace, Menlo, Consolas, monospace; color: #b9b6ac; }
+  #watch ol li + li { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dotted #263048; }
+  #watch ol li.none { color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #watch h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #watch p, #watch ol li { color: #3d4353; }
+    #watch p.lede, #watch p.small, #watch output, #watch ol li.none { color: #6a6f7d; }
+    #watch ol { border-color: #cfc8b6; border-left-color: #8a6a1f; }
+    #watch ol li + li { border-top-color: #cfc8b6; }
+    #watch button { color: #2f6f5e; border-color: #2f6f5e; }
+    #watch button:hover, #watch button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+  }
+  @media print {
+    #watch h2, #watch p, #watch ol, #watch ol li, #watch output { color: #000; border-color: #000; }
+    #watch button { display: none; }
+  }
+</style>
+<h2>The night watchman</h2>
+<p class="lede">There are two words at the top of this page and one man employed to see that they are still
+   the same two. He does not go round. There is nothing else he was asked to mind.</p>
+<p>Anybody may alter the greeting. It is not locked; it is only written down, and every browser comes with
+   the means of opening a page up and writing something else in. Those who know where that is kept may go
+   and do it now. He will not stop them. He was not hired to stop anything. He was hired to notice, which is
+   cheaper, and he is very good at it.</p>
+<p>What he does on noticing is nothing, for nine seconds. This is thought to be manners. Whoever went to
+   the trouble is allowed to stand back and look at it. Then he puts the two words back as they were,
+   without remark, and writes it up.</p>
+<ol id="watchbook" aria-label="the watchman's book, for this visit" aria-live="polite">
+  <li class="none">Nothing to report. The greeting has read the same since you came in.</li>
+</ol>
+<p>For visitors without the tools, or the nerve, an arrangement has been made.</p>
+<button id="watchhand" type="button">have it altered for me</button>
+<output id="watchsaid" for="watchhand" aria-live="polite"></output>
+<noscript><p class="small">The watchman is not on tonight; this machine would not have him. The greeting is
+   unguarded. It has stayed the same anyway, so far as anyone can tell, which is no one.</p></noscript>
+<p>He reads; he does not look. Paint the greeting red, set it in a larger size, stand it on its head, and he
+   will tell you it says hello world, which it does. A greeting that has been carried into another language
+   by a machine for the purpose he leaves exactly as he finds it, having been told that this is not
+   tampering but travel.</p>
+<p class="small">The book is kept for the length of a visit and no longer. He begins each one with a clean
+   page and no suspicions, and has never once recognised anybody.</p>
+<script>
+(function () {
+  var hello = document.querySelector('main > p');
+  var book = document.getElementById('watchbook');
+  var hand = document.getElementById('watchhand');
+  var said = document.getElementById('watchsaid');
+  if (!hello || !book || !hand || !said || !window.MutationObserver) {
+    if (said) said.textContent = 'The watchman is not on tonight; this machine would not have him.';
+    if (hand) hand.disabled = true;
+    return;
+  }
+  var TRUE = 'hello world', WAIT = 9000, KEEP = 6;
+  var home = hello.parentNode, root = document.documentElement, tongue = root.lang;
+  var due = 0, found = '', when = '', excused = false, mine = false, next = 0;
+  // The hired hand's repertoire. Each is one slip away from the truth, as a forger's work should be.
+  var SLIPS = ['jello world', 'hello word', 'hullo world', 'hello wold', 'help world', 'hello whirled', 'hello worlds'];
+  function clock() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  function enter(text) {
+    var none = book.querySelector('.none'), li = document.createElement('li');
+    if (none) book.removeChild(none);
+    li.textContent = text;
+    book.appendChild(li);
+    while (book.children.length > KEEP) book.removeChild(book.firstElementChild);
+  }
+  function quote(s) {
+    s = s.replace(/\s+/g, ' ').replace(/^ | $/g, '');
+    if (!s) return 'nothing at all';
+    return '“' + (s.length > 40 ? s.slice(0, 40) + '…' : s) + '”';
+  }
+  function present() { return home.contains(hello); }
+  // Translators wrap what they translate, or mark the whole page as done. Either is taken as a passport.
+  function abroad() {
+    return hello.children.length > 0 || /translated/.test(root.className) || root.lang !== tongue;
+  }
+  function remark(s) {
+    var flat = s.replace(/\s+/g, ' ').replace(/^ | $/g, '');
+    if (flat === 'hello, world') return ' The comma was returned to where it is kept.';
+    if (flat.toLowerCase() === TRUE) return ' The words were right and the height was wrong; they were let down again.';
+    if (flat.split('').reverse().join('') === TRUE) return ' It had been turned round. The looking glass has been spoken to.';
+    if (/goodbye|farewell/i.test(flat)) return ' Nobody had left.';
+    if (/watchman/i.test(flat)) return ' He saw his name. He put it right regardless.';
+    if (flat.length > 40) return ' The rest of it was not read.';
+    return '';
+  }
+  function restore() {
+    due = 0;
+    if (!present()) {
+      var mark = document.getElementById('withcomma');
+      home.insertBefore(hello, mark && mark.parentNode === home ? mark : home.firstChild);
+      if (!abroad()) hello.textContent = TRUE;
+      enter(when + '. The greeting was found missing altogether. It was not looked for. Nine seconds were ' +
+            'allowed for it to come back by itself, and then it was stood up again where it had been.');
+    } else if (abroad()) {
+      return;
+    } else if (hello.textContent !== TRUE) {
+      hello.textContent = TRUE;
+      enter(when + '. The greeting was found reading ' + quote(found) + '. It was let stand nine seconds and put right.' +
+            (mine ? ' The hand was the one kept on the premises, and has been paid.' : remark(found)));
+    }
+    if (mine) said.textContent = 'Put right. It is in the book.';
+    mine = false;
+    hand.disabled = false;
+  }
+  function look() {
+    if (!present()) {
+      if (!due) { when = clock(); found = ''; due = setTimeout(restore, WAIT); }
+      return;
+    }
+    if (abroad()) {
+      if (!excused) {
+        excused = true;
+        enter(clock() + '. The greeting was found in another language, with papers. Let through.');
+      }
+      return;
+    }
+    var now = hello.textContent;
+    if (now === TRUE) {
+      if (due) {
+        clearTimeout(due); due = 0; mine = false; hand.disabled = false;
+        enter(when + '. The greeting was found reading ' + quote(found) + ', and before anything could be done ' +
+              'about it, was found not to. Whoever it was tidied up after themselves. Entered all the same.');
+      }
+      return;
+    }
+    found = now;
+    if (!due) { when = clock(); due = setTimeout(restore, WAIT); }
+  }
+  var eye = new MutationObserver(look);
+  eye.observe(hello, { childList: true, characterData: true, subtree: true });
+  eye.observe(home, { childList: true });
+  hand.addEventListener('click', function () {
+    if (due || !present() || abroad()) {
+      said.textContent = 'Not just now. It is already something other than it was, and one thing at a time.';
+      return;
+    }
+    var slip = SLIPS[next++ % SLIPS.length];
+    mine = true;
+    hand.disabled = true;
+    hello.textContent = slip;
+    said.textContent = 'Done. At the top of the page it now reads “' + slip + '”. You have nine seconds ' +
+      'to go up and see it, and it is a long way. He has noticed already.';
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
