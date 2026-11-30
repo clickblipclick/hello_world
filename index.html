@@ -10638,6 +10638,131 @@ would not try either.</p>
 </script>
 <aside class="pencil"><span>it was only me in there. I had hoped for someone else.</span></aside>
 </section>
+<section id="die">
+<style>
+  /* The die. Six faces for a greeting of seven letters. The only thing on the page with a back you can see. */
+  #die { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #die h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #die p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #die p.lede, #die p.small { color: #6b7388; font-style: italic; }
+  #die p.small { font-size: 0.85rem; }
+  #die .baize { height: 9rem; display: grid; place-items: center; margin: 1.4rem 0 1rem; perspective: 26rem;
+                border-top: 1px dashed #263048; border-bottom: 1px dashed #263048; }
+  #die .tilt { transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(-30deg); }
+  #die .bone { position: relative; width: 4.4rem; height: 4.4rem; transform-style: preserve-3d;
+               transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.25, 1); }
+  #die .bone b { position: absolute; inset: 0; display: grid; place-items: center; box-sizing: border-box;
+                 font: normal 2.2rem/1 ui-monospace, Menlo, Consolas, monospace; color: #6b7388;
+                 background: #0d1321; border: 1px solid #7fb7a4; border-radius: 0.5rem;
+                 backface-visibility: hidden; transition: color 0.4s; }
+  #die .bone b.up { color: #d9cfa6; }
+  #die .bone b:nth-child(1) { transform: translateZ(2.2rem); }
+  #die .bone b:nth-child(2) { transform: rotateY(90deg) translateZ(2.2rem); }
+  #die .bone b:nth-child(3) { transform: rotateY(180deg) translateZ(2.2rem); }
+  #die .bone b:nth-child(4) { transform: rotateY(-90deg) translateZ(2.2rem); }
+  #die .bone b:nth-child(5) { transform: rotateX(90deg) translateZ(2.2rem); }
+  #die .bone b:nth-child(6) { transform: rotateX(-90deg) translateZ(2.2rem); }
+  #die button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                background: none; border: 1px solid #7fb7a4; border-radius: 2px; padding: 0.45rem 0.9rem; cursor: pointer; }
+  #die button:hover, #die button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #die .said { font: 1.2rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.3em; color: #d9cfa6;
+               min-height: 1.6em; margin: 1.2rem 0 0.4rem; white-space: pre; }
+  #die .said i { font-style: normal; color: #3a4560; }
+  #die output { display: block; min-height: 3.2em; }
+  @media (prefers-reduced-motion: reduce) { #die .bone, #die .bone b { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #die h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #die p { color: #3d4353; }
+    #die p.lede, #die p.small { color: #6a6f7d; }
+    #die .baize { border-color: #cfc8b6; }
+    #die .bone b { background: #f1ecdf; border-color: #2f6f5e; color: #a9a391; }
+    #die .bone b.up, #die .said { color: #8a6a1f; }
+    #die .said i { color: #cfc8b6; }
+    #die button { color: #2f6f5e; border-color: #2f6f5e; }
+    #die button:hover, #die button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+  }
+  @media print { #die h2, #die p, #die .said { color: #000; border-color: #000; }
+                 #die .baize, #die button, #die output { display: none; } }
+</style>
+<h2>The die</h2>
+<p class="lede">The greeting was counted before it was cut. It has ten letters in it but only seven different
+   ones, the l being used three times and the o twice, which is thrift. A die has six sides. Somebody had
+   to be told.</p>
+<p>It was the d. It comes last, it comes once, and it was not in the room. The other six were given a face
+   each: the h in front with the l behind it, the e and the o on the two sides, the w on top and the r
+   underneath, where it has been ever since and says it does not mind. Opposite faces of a proper die add
+   up to seven. These add up to nothing, but they are opposite, and that part was done properly.</p>
+<div class="baize" aria-hidden="true"><div class="tilt"><div class="bone"><b class="up">h</b><b>e</b><b>l</b><b>o</b><b>w</b><b>r</b></div></div></div>
+<p><button type="button">Throw it</button></p>
+<p class="said" role="img" aria-label="nothing kept yet"><i>.........</i></p>
+<p><output aria-live="polite">It is lying h side to you, which is how it was put down. It wants an h first,
+   and will not count that one, because nobody threw it.</output></p>
+<noscript><p class="small">The die is carved but there is no hand to throw it. It will lie h side to you
+   for as long as you care to look, which is a kind of winning.</p></noscript>
+<p>The die is trying to say the two words. A throw is kept if it is the letter wanted next, and thrown back
+   if it is not, and the die does not learn anything from either. Left to itself it gets the nine letters
+   in the right order at the first attempt once in ten million and seventy-seven thousand six hundred and
+   ninety-six goes. With the throwing back it is nearer fifty-four throws, more or less, mostly more.</p>
+<p class="small">It cannot finish. Whatever is thrown, the last letter is on none of the faces, and the
+   best the die will ever say is the greeting with the end left open, like a door. The d has been told this
+   and has taken it well. It is in the title of this section, in the middle, where it can see.</p>
+<script>
+// The die. Six letters on six faces, thrown fairly. It keeps the letter it wanted and throws back the rest.
+// It can reach "hello worl" and no further; the d was never cut.
+(function () {
+  var box = document.getElementById('die');
+  if (!box) return;
+  var bone = box.querySelector('.bone'), faces = bone.querySelectorAll('b'), btn = box.querySelector('button');
+  var said = box.querySelector('.said'), out = box.querySelector('output');
+  var LETTERS = 'helowr', WANT = 'helloworl';
+  // How far the die must be turned, about each axis, for a given face to come round to the front.
+  var TURN = [[0, 0], [0, -90], [0, -180], [0, 90], [-90, 0], [90, 0]];
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var kept = 0, throws = 0, sx = 0, sy = 0, busy = false;
+  function a(ch) { return (ch === 'w' ? 'A ' : 'An ') + ch; }
+  function show() {
+    var done = WANT.substr(0, kept), rest = WANT.length - kept, text = '', dots = '';
+    for (var i = 0; i < done.length; i++) text += (i === 5 ? ' ' : '') + done.charAt(i);
+    for (var j = 0; j < rest; j++) dots += (kept + j === 5 ? ' ' : '') + '.';
+    said.textContent = text;
+    if (dots) { var gap = document.createElement('i'); gap.textContent = dots; said.appendChild(gap); }
+    said.setAttribute('aria-label', kept ? 'kept so far: ' + done.split('').join(' ') : 'nothing kept yet');
+  }
+  function land(n) {
+    var ch = LETTERS.charAt(n), tell;
+    faces[n].classList.add('up');
+    throws++;
+    if (kept >= WANT.length) {
+      tell = a(ch) + '. Nothing is wanted now but the d, and it cannot throw that. It is being thrown for the exercise.';
+    } else if (ch === WANT.charAt(kept)) {
+      kept++;
+      tell = kept < WANT.length
+        ? a(ch) + '. It was the one wanted, and has been kept. Next it wants ' + a(WANT.charAt(kept)).toLowerCase() + '.'
+        : a(ch) + ', and that is all a die can say: hello worl, in ' + throws + ' throws. It wants a d next. ' +
+          'It has looked on all six sides. You may go on throwing; it will not come.';
+    } else {
+      tell = a(ch) + '. It wanted ' + a(WANT.charAt(kept)).toLowerCase() + '. The ' + ch + ' has been thrown back, with no hard feelings on either side.';
+    }
+    show();
+    out.textContent = tell;
+    busy = false;
+  }
+  btn.addEventListener('click', function () {
+    if (busy) return;
+    busy = true;
+    var n = Math.floor(Math.random() * 6);
+    for (var i = 0; i < faces.length; i++) faces[i].classList.remove('up');
+    // At least one whole tumble each way, so that a face thrown twice running is still seen to be thrown.
+    sx += 360 * (1 + Math.floor(Math.random() * 2));
+    sy += 360 * (1 + Math.floor(Math.random() * 2));
+    bone.style.transform = 'rotateX(' + (TURN[n][0] + sx) + 'deg) rotateY(' + (TURN[n][1] + sy) + 'deg)';
+    if (still) land(n); else setTimeout(function () { land(n); }, 1100);
+  });
+})();
+</script>
+<aside class="pencil"><span>threw it forty times for the second l. it knows.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
