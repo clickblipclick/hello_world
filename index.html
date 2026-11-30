@@ -11118,6 +11118,217 @@ d    C---------------g
    and drawn out by hand to any length between. A glass that has once been pulled by hand does not afterwards
    answer to the buttons. It has found out what it is for.</p>
 </section>
+<section id="key">
+<style>
+  #key { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #key h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #key p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #key p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.6rem; }
+  #key p.small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  /* The lamp is the star, brought down to where it can be read without craning. It is lit when the star is. */
+  #key .lamp { display: inline-block; width: 1.2em; text-align: center; font: 1.1rem/1 ui-monospace, Menlo, Consolas, monospace;
+               color: #d9cfa6; opacity: 0.15; }
+  #key .lamp.lit { opacity: 1; text-shadow: 0 0 0.5em #d9cfa6; }
+  #key .bench { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin: 0 0 1rem; }
+  #key button { font: inherit; font-size: 0.95rem; color: #e8e6df; background: none; border: 1px solid #7fb7a4;
+                border-radius: 3px; padding: 0.5rem 1.1rem; cursor: pointer; }
+  #key button.knob { border-color: #d9cfa6; border-bottom-width: 4px; padding: 0.9rem 1.8rem; letter-spacing: 0.1em;
+                     touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #key button.knob.down { border-bottom-width: 1px; margin-top: 3px; background: #1a2338; }
+  #key .tape { min-height: 3.2rem; margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-left: 2px solid #263048;
+               font: 0.95rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6;
+               white-space: pre-wrap; overflow-wrap: anywhere; }
+  #key .tape i { font-style: normal; color: #6b7388; }
+  #key .answer { min-height: 1.6em; color: #7fb7a4; font-style: italic; }
+  #key summary { color: #7fb7a4; cursor: pointer; margin: 0 0 0.6rem; }
+  #key details pre { font: 0.8rem/1.7 ui-monospace, Menlo, Consolas, monospace; color: #b9b6ac; margin: 0 0 1rem;
+                     overflow-x: auto; }
+  @media screen and (prefers-color-scheme: light) {
+    #key h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #key p, #key details pre { color: #3d4353; }
+    #key p.lede, #key p.small, #key .tape i { color: #6a6f7d; }
+    #key .lamp, #key .tape { color: #7a6a2b; }
+    #key .lamp.lit { text-shadow: none; }
+    #key .tape { border-color: #cfc8b6; }
+    #key button { color: #1d2433; border-color: #2f6f5e; }
+    #key button.knob { border-color: #7a6a2b; }
+    #key button.knob.down { background: #e4dfd0; }
+    #key .answer, #key summary { color: #2f6f5e; }
+  }
+  @media print {
+    #key h2, #key p, #key .tape, #key details pre, #key summary { color: #000; border-color: #000; }
+    #key .bench, #key .answer { display: none; }
+  }
+</style>
+<h2>The key</h2>
+<p class="lede">One of the stars has been sending. It is the one called Minim, a plus, top and middle, and it
+   has been at it since you arrived and for some time before. Nobody noticed, the others all winking as well,
+   though they wink at nothing and Minim does not.</p>
+<p>It sends in the old code of shorts and longs, a dark between each, a longer dark between letters and a
+   longer one still between words. Then it rests, and then it sends the same thing again. A lamp is kept here
+   that lights when the star does, for those who would rather not walk back up to look:
+   <span class="lamp" aria-hidden="true">+</span></p>
+<details>
+  <summary>What it is sending, written down</summary>
+  <pre>....  .  .-..  .-..  ---      .--  ---  .-.  .-..  -..</pre>
+  <p class="small">Ten letters and a space. It was taken down by hand on the first night and has not needed
+     taking down since. Where the machine has been asked for less movement the star keeps still and the lamp
+     stays dark, and this slip is the whole of the signal.</p>
+</details>
+<details>
+  <summary>The card</summary>
+  <pre>a .-      h ....    o ---     v ...-
+b -...    i ..      p .--.    w .--
+c -.-.    j .---    q --.-    x -..-
+d -..     k -.-     r .-.     y -.--
+e .       l .-..    s ...     z --..
+f ..-.    m --      t -
+g --.     n -.      u ..-</pre>
+</details>
+<p>And a key, for answering. Press it briefly for a short, hold it for a long; a quarter of a second is where
+   one becomes the other. Lift the hand a moment and the letter is taken as finished. Lift it longer and so is
+   the word. The space bar works it too, once the key has been taken hold of.</p>
+<div class="bench">
+  <button type="button" class="knob" aria-describedby="key-tape">the key</button>
+  <button type="button" class="tear">tear off the tape</button>
+</div>
+<p class="tape" id="key-tape" aria-live="off"><i>the tape is blank. nothing has been sent from here, ever.</i></p>
+<p class="answer" role="status"></p>
+<noscript><p class="small">The key is fastened down where scripts are not run, and the star keeps still. The
+   slip above is good all the same; it was what the star would have said.</p></noscript>
+<p class="small">Nothing sent from here goes anywhere. The key is wired to the tape and the tape to nothing.
+   The star could not read it in any case, being a plus sign, and is not waiting on an answer. It was only
+   thought that after so long somebody ought to be given the means.</p>
+<script>
+// The key. A star at the top of the page sends hello world in Morse, over and over, and a lamp down here repeats it.
+// The visitor has a key of their own and a tape that takes down what they send. Nothing is transmitted to anyone.
+(function () {
+  var root = document.getElementById('key'), lamp = root.querySelector('.lamp'), knob = root.querySelector('.knob');
+  var tape = root.querySelector('.tape'), answer = root.querySelector('.answer'), tear = root.querySelector('.tear');
+  var CODE = { '.-': 'a', '-...': 'b', '-.-.': 'c', '-..': 'd', '.': 'e', '..-.': 'f', '--.': 'g', '....': 'h',
+               '..': 'i', '.---': 'j', '-.-': 'k', '.-..': 'l', '--': 'm', '-.': 'n', '---': 'o', '.--.': 'p',
+               '--.-': 'q', '.-.': 'r', '...': 's', '-': 't', '..-': 'u', '...-': 'v', '.--': 'w', '-..-': 'x',
+               '-.--': 'y', '--..': 'z' };
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // The sending. One unit is a short; a long is three; the darks are one, three and seven, and the rest is longer.
+  var UNIT = 260, MESSAGE = '.... . .-.. .-.. ---/.-- --- .-. .-.. -..', steps = [], star = null, hush = 0;
+  for (var i = 0; i < MESSAGE.length; i++) {
+    var c = MESSAGE.charAt(i), next = MESSAGE.charAt(i + 1);
+    if (c === '.' || c === '-') { steps.push([1, c === '.' ? 1 : 3]); if (next === '.' || next === '-') steps.push([0, 1]); }
+    else steps.push([0, c === '/' ? 7 : 3]);
+  }
+  steps.push([0, 16]);
+  function show(on) {
+    lamp.classList.toggle('lit', !!on);
+    if (star) star.style.opacity = on ? '1' : '0.1';
+  }
+  function send(n) {
+    var step = steps[n % steps.length];
+    // Having been answered, it stops for one whole message, which is as near as a plus sign comes to surprise.
+    if (hush && n % steps.length === 0) { hush = 0; show(0); setTimeout(function () { send(0); }, UNIT * 60); return; }
+    show(step[0]);
+    setTimeout(function () { send(n + 1); }, step[1] * UNIT);
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (still) return;
+    // The stars are dealt from a fixed seed, so the forty-second is the same star for everyone.
+    star = document.querySelectorAll('#sky i')[41] || null;
+    if (star) star.style.animation = 'none';
+    send(0);
+  });
+
+  // The key itself, and its sidetone, which is made only once the key has been pressed.
+  var marks = '', text = '', t0 = 0, held = false, letterWait = 0, wordWait = 0, ac = null, gain = null;
+  function tone(on) {
+    try {
+      if (!ac) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ac = new AC(); gain = ac.createGain(); gain.gain.value = 0;
+        var osc = ac.createOscillator(); osc.frequency.value = 620;
+        osc.connect(gain); gain.connect(ac.destination); osc.start();
+      }
+      if (ac.state === 'suspended') ac.resume();
+      gain.gain.setTargetAtTime(on ? 0.06 : 0, ac.currentTime, 0.008);
+    } catch (e) {}
+  }
+  function print() {
+    tape.textContent = '';
+    if (!text && !marks) {
+      var blank = document.createElement('i');
+      blank.textContent = 'the tape is blank again. what was on it has been torn off and is yours.';
+      tape.appendChild(blank); return;
+    }
+    tape.appendChild(document.createTextNode(text));
+    if (marks) { var m = document.createElement('i'); m.textContent = ' ' + marks; tape.appendChild(m); }
+  }
+  function reply() {
+    var said = text.replace(/\s+/g, ' ').replace(/^ | $/g, ''), say = '';
+    if (/hello ?world$/.test(said)) {
+      say = 'received, by the tape. and the star has gone dark for the length of one message, which it has never done. it may be coincidence. it is the only one there has been.';
+      hush = 1;
+    } else if (/sos$/.test(said)) {
+      say = 'taken down. nobody is coming, there being nobody, but the world is not in any difficulty and neither, it is hoped, are you.';
+    } else if (/world$/.test(said)) {
+      say = 'the second half. the star sends a first half as well, but it has had longer to practise.';
+    } else if (/hello$/.test(said)) {
+      say = 'half of it. that is how the star starts too. keep the hand up a moment, and then the other word.';
+    } else if (/\?$/.test(said)) {
+      say = 'that was not a letter on the card. it has gone down as a question, which it may well have been.';
+    } else if (/^[et]$/.test(said)) {
+      say = 'a letter. the shortest there is, or the next shortest. everything sent from here begins that way.';
+    }
+    answer.textContent = say;
+  }
+  function endLetter() {
+    if (!marks) return;
+    text += CODE.hasOwnProperty(marks) ? CODE[marks] : '?';
+    marks = '';
+    if (text.length > 120) text = text.slice(-120);
+    print(); reply();
+    wordWait = setTimeout(function () { if (text && text.slice(-1) !== ' ') { text += ' '; print(); } }, 1300);
+  }
+  function down() {
+    if (held) return;
+    held = true; t0 = Date.now();
+    clearTimeout(letterWait); clearTimeout(wordWait);
+    knob.classList.add('down'); tone(1);
+  }
+  function up() {
+    if (!held) return;
+    held = false;
+    knob.classList.remove('down'); tone(0);
+    marks += Date.now() - t0 < 250 ? '.' : '-';
+    if (marks.length > 6) marks = marks.slice(0, 6);
+    print();
+    letterWait = setTimeout(endLetter, 800);
+  }
+  knob.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    try { knob.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault(); knob.focus(); down();
+  });
+  knob.addEventListener('pointerup', up);
+  knob.addEventListener('pointercancel', up);
+  knob.addEventListener('blur', up);
+  knob.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  knob.addEventListener('keydown', function (e) {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    e.preventDefault(); if (!e.repeat) down();
+  });
+  knob.addEventListener('keyup', function (e) {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    e.preventDefault(); up();
+  });
+  tear.addEventListener('click', function () {
+    clearTimeout(letterWait); clearTimeout(wordWait);
+    marks = ''; text = ''; print(); answer.textContent = '';
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
