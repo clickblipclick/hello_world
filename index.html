@@ -12035,6 +12035,15 @@ d  . . . . . . . . . . <i>o</i>
          placeholder="hello" aria-describedby="gaps">
   <output id="pull" for="set" aria-hidden="true"></output>
   <small id="gaps" role="status"></small></label>
+<p>Some readers bring their own ink: a short list of colours, settled on their side of the glass for reasons
+   that are theirs, with word that everything is to be printed in those and no others. The world is set in
+   whatever they say. A few things here had been made of colour and nothing else, with no line round them, and
+   for those readers they were not there at all: the beads in the counting house, the ribbon in the corner,
+   the trail behind the snail, the edge of every sheet of paper. They have been drawn in again in outline, in
+   the reader's ink. The bead above the bar is left hollow, so that it can be told from the ones below without
+   being a different colour from them. Wherever the reader is standing, a line now goes round it. The darkroom
+   and the stamps keep their own colours, being pictures; a photograph asked to come up in two inks comes up
+   finished at once, and nobody learns anything.</p>
 <p class="end">Printed nowhere. Published wherever it is looked at. This copy is yours and is the only one
    that turned exactly like this.<span aria-hidden="true">~ ^ ~</span></p>
 <aside class="pencil"><span>it was mine first. I have rubbed out what I could. look after it.</span></aside>
@@ -14587,5 +14596,32 @@ d  . . . . . . . . . . <i>o</i>
   });
 })();
 </script>
+<style>
+  /* For the reader who brings their own ink. Under forced colours a browser throws out every background and
+     shadow the page chose and keeps only text and borders, so whatever was drawn with a background alone is
+     gone. This comes last on the page so that nothing further up can overrule it. Only the system's own
+     colour names are used: they mean whatever the reader has said they mean. */
+  @media (forced-colors: active) {
+    /* The counting house. The frame is a drawing, so it is taken out of the browser's hands and redrawn. */
+    #frame { forced-color-adjust: none; border-color: CanvasText; }
+    #frame .rod { background: linear-gradient(CanvasText, CanvasText) center / 2px 100% no-repeat; }
+    #frame .rod::after { background: CanvasText; }
+    #frame button { background: CanvasText; border: 1px solid Canvas; }
+    #frame button.sky { background: Canvas; border: 2px solid CanvasText; }
+    #frame button:focus-visible { outline-color: Highlight; }
+    /* The ribbon, the snail's trail, and a rule that was a background one pixel high. */
+    #ribbon::before { forced-color-adjust: none; background: Highlight; }
+    .slime i, #rightly li.rule { forced-color-adjust: none; background: CanvasText; }
+    /* Paper was a paler rectangle. Now it is the same colour as the desk, so it is given an edge. */
+    #slip div, #sight ol, #typewriter #twsheet, #care .tag { outline: 1px solid CanvasText; }
+    /* Books on the shelf had a top and a bottom and a colour between. The colour has gone; they get sides. */
+    #shelf .row button { border-left: 1px solid ButtonText; border-right: 1px solid ButtonText; }
+    /* Pictures are left as they were made. */
+    #tray, #stamps .stamp { forced-color-adjust: none; }
+    /* Several things here showed where the reader was by a glow, and a glow is a shadow. A line instead,
+       everywhere, and important, because the rules that took the line away were more particular than this. */
+    :focus-visible { outline: 2px solid Highlight !important; outline-offset: 2px; }
+  }
+</style>
 </body>
 </html>
