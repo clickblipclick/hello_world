@@ -4146,6 +4146,102 @@ change .............. none due
 })();
 </script>
 </section>
+<section id="elements">
+<style>
+  #elements { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #elements h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #elements p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #elements p.lede, #elements p.small { color: #6b7388; font-style: italic; }
+  #elements p.small { font-size: 0.85rem; }
+  #elements table { border-collapse: separate; border-spacing: 0.3rem; margin: 1.6rem auto 0.4rem; table-layout: fixed; }
+  #elements caption { caption-side: bottom; padding-top: 0.6rem; text-align: left;
+                      font: 0.75rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #elements th { font: 0.7rem ui-monospace, Menlo, Consolas, monospace; font-weight: normal; letter-spacing: 0.08em;
+                 text-transform: uppercase; color: #6b7388; padding: 0 0.2rem 0.2rem; }
+  #elements th[scope="row"] { text-align: right; padding: 0 0.4rem 0 0; }
+  #elements td { width: 4.4rem; height: 4.6rem; padding: 0.25rem 0.3rem; box-sizing: border-box; vertical-align: top;
+                 border: 1px solid #263048; font: 0.65rem/1.2 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #elements td b { display: block; font-size: 1.7rem; line-height: 1.25; font-weight: normal; text-align: center; color: #7fb7a4; }
+  #elements td i { display: block; font-style: normal; text-align: center; white-space: nowrap; color: #b9b6ac; }
+  #elements td.none { border-color: transparent; }
+  #elements td.made { border-color: #b0776a; }
+  #elements td.made b { color: #d9cfa6; }
+  #elements td.gap { border-style: dashed; }
+  #elements td.gap b { color: #3a4560; }
+  #elements td.gap i { color: #6b7388; font-style: italic; }
+  #elements td.sep { height: 0.6rem; border: 0; padding: 0; }
+  #elements dl { margin: 1.4rem 0 1.2rem; }
+  #elements dt { font-variant: small-caps; letter-spacing: 0.06em; color: #d9cfa6; margin-top: 0.8rem; }
+  #elements dt code { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; font-variant: normal; color: #6b7388; margin-left: 0.5em; }
+  #elements dd { margin: 0.2rem 0 0; line-height: 1.5; color: #b9b6ac; }
+  @media (max-width: 26rem) { #elements td { width: 3.6rem; font-size: 0.55rem; } #elements th[scope="row"] { font-size: 0.55rem; } }
+  @media screen and (prefers-color-scheme: light) {
+    #elements h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #elements p, #elements dd, #elements td i { color: #3d4353; }
+    #elements p.lede, #elements p.small, #elements caption, #elements th, #elements td, #elements dt code,
+    #elements td.gap i { color: #6a6f7d; }
+    #elements td { border-color: #cfc8b6; }
+    #elements td b { color: #2f6f5e; }
+    #elements td.none { border-color: transparent; }
+    #elements td.made { border-color: #9a3b2e; }
+    #elements td.made b, #elements dt { color: #8a6a1f; }
+    #elements td.gap b { color: #cfc8b6; }
+  }
+  @media print { #elements h2, #elements p, #elements dt, #elements dd, #elements caption, #elements th, #elements td,
+                 #elements td b, #elements td i, #elements dt code { color: #000; border-color: #000; }
+                 #elements td.none { border-color: transparent; } }
+</style>
+<h2>The elements</h2>
+<p class="lede">Everything on the world is made of something, and there turned out not to be much something.
+   It has been sorted. Each kind has the number it was issued long before the world wanted it, by a
+   committee that was numbering everything and had no idea; the numbers are theirs and have not been
+   improved on.</p>
+<table>
+<caption>Read across for what a thing is, down for how much light is on it. Broken boxes are owed.</caption>
+<thead>
+<tr><td class="sep"></td><th scope="col">land</th><th scope="col">sea</th><th scope="col">ice</th><th scope="col">air</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">noon</th>
+    <td>35<b>#</b><i>hash</i></td><td>126<b>~</b><i>tilde</i></td><td>42<b>*</b><i>asterisk</i></td><td>34<b>&quot;</b><i>ditto</i></td></tr>
+<tr><th scope="row">after</th>
+    <td>111<b>o</b><i>o</i></td><td>45<b>-</b><i>dash</i></td><td class="none"></td><td class="none"></td></tr>
+<tr><th scope="row">dark</th>
+    <td>58<b>:</b><i>colon</i></td><td>46<b>.</b><i>stop</i></td><td>43<b>+</b><i>plus</i></td><td class="none"></td></tr>
+<tr><td class="sep" colspan="5"></td></tr>
+<tr><th scope="row">made</th>
+    <td class="made">94<b>^</b><i>caret</i></td><td class="made">64<b>@</b><i>at</i></td><td class="made">33<b>!</b><i>bang</i></td><td class="none"></td></tr>
+<tr><th scope="row">owed</th>
+    <td class="gap">44<b>,</b><i>not found</i></td><td class="gap">63<b>?</b><i>elsewhere</i></td><td class="none"></td><td class="none"></td></tr>
+</tbody>
+</table>
+<p>That is twelve, and the whole of it. The nine in the upper part are really three, seen at three times of
+   day: land, sea and ice do not change into anything, they are only lit differently, and the table has
+   written each of them down again every time the light moved, as a careful person would and a sensible one
+   would not. Ice has no afternoon. Nobody removed it. The ice is at the top and the bottom, where the light
+   comes in flat or does not come, and there was nothing to put in the box.</p>
+<dl>
+<dt>Ditto <code>34</code></dt>
+<dd>The only gas. It lies over land and sea without preference, combines with neither, and is seen by day
+    alone. It may be there at night. There is no instrument for it, the instrument being daylight.</dd>
+<dt>Caret, At, Bang <code>94, 64, 33</code></dt>
+<dd>The made ones, kept in a row of their own below the rest. They do not occur. Each was put: one ship, one
+    moon, and flags to the number of nine, after which the oldest is given up. None of them keeps to its
+    column, and the moon will not stay on the table at all.</dd>
+<dt>The gap at 44</dt>
+<dd>Between the plus, 43, and the dash, 45, there is a number with nothing against it. From its place
+    something can be said: it is lighter than the afternoon sea and heavier than dim frost, sits low on the
+    line, and has a tail. It was looked for where it ought to be, between the two words at the top, and the
+    place is empty. The box is kept.</dd>
+<dt>The gap at 63</dt>
+<dd>One short of the moon. Its properties are not predicted. It is the element that would be needed in order
+    to ask.</dd>
+</dl>
+<p class="small">The heaviest thing here is the bright sea, at 126, and one more would be the end of the
+   numbers that print. The lightest is a flag. This is the wrong way round for a world, and it floats anyway.</p>
+<aside class="pencil left"><span>the space isn't in. 32. there is more of it than of all the rest and it was not counted.</span></aside>
+</section>
 <section id="hand">
 <style>
   #hand { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
