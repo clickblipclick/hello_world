@@ -24,6 +24,8 @@
   #song .all { font-style: italic; color: #7fb7a4; padding-left: 1.2rem; }
   #song b { font-weight: normal; transition: color 0.5s; }
   #song b.now { color: #d9cfa6; transition: none; }
+  #song b.then { text-decoration: underline; text-decoration-color: #6b7388; text-underline-offset: 0.25em; }
+  #round { margin-left: 0.6rem; border-color: #263048; }
   #tune { margin: 1rem 0 0; padding: 0.9rem 0.8rem; background: #070b14; border: 1px solid #263048; overflow-x: auto;
           font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; user-select: all; }
   footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
@@ -41,6 +43,7 @@
 <p>The plain lines belong to the shantyman, a post that has never been filled. The lines set in from the
    margin belong to everybody else, and those are sung with some force.</p>
 <button id="strike" type="button" aria-pressed="false">strike it up</button>
+<button id="round" type="button">as a round</button>
 <small id="said" aria-live="polite"></small>
 <ol id="song">
 <li><span>We left from no&shy;where, as you do,</span>
@@ -82,10 +85,21 @@
 </ol>
 <p>There is no tenth verse. After the ninth the song is started again from the first, the route being
    what it is. Verses have been proposed about arriving, and were voted down as speculative.</p>
+<p>The song is called Round We Go, and for a long time nobody took that as an instruction. It can be
+   sung as a round. The starboard watch begin, and the larboard watch come in one line behind them, an
+   octave down, on the grounds that they were asleep. From then on every line is sung over the one
+   before it, so the shantyman's lines land on the crew's and the crew's on the shantyman's, and for
+   the length of the song nobody aboard is sure which they are. The tune agrees with itself in most
+   places. In four it does not, and the two watches lean on those notes until one gives way, which
+   is how the ship settles everything else.</p>
+<p>The larboard watch finish a line late and alone. It is the line about turning round. They sing it
+   to a deck on which everybody else has already stopped, and it has been observed that this is the
+   only time the ship is told to turn by half the people it takes to turn it. It turns anyway.</p>
 <p>For anyone with a whistle, a squeezebox, or a program that reads this sort of thing, the tune, written
    out the way tunes are when there is no stave to hand:</p>
 <pre id="tune" aria-label="the tune, in ABC notation">X:1
 T:Round We Go
+N:as a round, the second watch enter at the second line, an octave below
 C:the crew of the Caret, who deny it
 M:6/8
 L:1/8
@@ -146,7 +160,27 @@ c | d2 A c2 A | G2 E D2 z |]</pre>
     btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'strike it up';
     said.textContent = why;
   }
+  // As a round: the same song again, one line late and an octave down, in a squarer voice
+  // so that it can be told from the first watch. Its syllables are underlined as they go, not lit.
+  var LINE = 12 * Q, both = false, other = document.getElementById('round');
+  function low(f, at, dur) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'square'; o.frequency.value = f / 2;
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(0.03, at + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, at + dur * 0.95);
+    o.connect(g); g.connect(ac.destination); o.start(at); o.stop(at + dur);
+  }
+  function trail(b, ms, last) {
+    timers.push(setTimeout(function () {
+      b.classList.add('then');
+      setTimeout(function () { b.classList.remove('then'); }, 260);
+      if (last) stop('the larboard watch finish on their own, and look round to see who heard.');
+    }, ms));
+  }
+  other.addEventListener('click', function () { both = !ac; btn.click(); });
   btn.addEventListener('click', function () {
+    var round = both; both = false;
     if (ac) { stop('belayed. the crew finish the line under their breath.'); return; }
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) { said.textContent = 'this browser cannot carry a tune. the words still work.'; return; }
@@ -158,12 +192,17 @@ c | d2 A c2 A | G2 E D2 z |]</pre>
         var f = hz[tune.charAt(s)], dur = lens[s] * Q;
         note(f, t, dur * 1.1, false);
         if (crew) { note(f / 2, t, dur * 1.1, true); note(f * 1.006, t, dur * 1.1, true); }
-        light(sung[l][s], (t - t0) * 1000 + 150, l === sung.length - 1 && s === 7);
+        light(sung[l][s], (t - t0) * 1000 + 150, !round && l === sung.length - 1 && s === 7);
+        if (round) {
+          low(f, t + LINE, dur * 1.1);
+          trail(sung[l][s], (t - t0 + LINE) * 1000 + 150, l === sung.length - 1 && s === 7);
+        }
         t += dur;
       }
     }
     btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'belay that';
     said.textContent = 'nine verses, a little over a minute. the crew come in on every other line.';
+    if (round) said.textContent = 'nine verses, twice, a line apart. the watch that started will finish first, and wait.';
   });
 })();
 </script>
