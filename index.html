@@ -11428,6 +11428,155 @@ g --.     n -.      u ..-</pre>
 })();
 </script>
 </section>
+<section id="comb">
+<style>
+  /* The musical box. A strip of pins, a comb of seven teeth, and a spring that is wound by the turn and runs
+     down when it likes. It keeps its place when it stops, as the real ones do. */
+  #comb { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #comb h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #comb p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #comb p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.6rem; }
+  #comb p.small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #comb pre { font: 13px/1.35 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin: 0 0 1.2rem;
+              padding: 0.8rem 1rem; border: 1px solid #263048; border-left: 3px double #d9cfa6;
+              width: max-content; max-width: 100%; box-sizing: border-box; overflow-x: auto; }
+  #comb pre i { font-style: normal; color: #d9cfa6; }
+  #comb pre b { font-weight: normal; color: #e8e6df; background: #263048; }
+  #comb pre b i { color: #7fb7a4; }
+  #comb button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #comb button:hover, #comb button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #comb output { display: block; min-height: 2.6em; margin: 0.8rem 0 1.2rem; font-size: 0.85rem;
+                 font-style: italic; color: #6b7388; line-height: 1.5; }
+  @media screen and (prefers-color-scheme: light) {
+    #comb h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #comb p { color: #3d4353; }
+    #comb p.lede, #comb p.small, #comb output, #comb pre { color: #6a6f7d; }
+    #comb pre { border-color: #cfc8b6; border-left-color: #8a6a1f; }
+    #comb pre i { color: #8a6a1f; }
+    #comb pre b { color: #1c2030; background: #e4dfd0; }
+    #comb pre b i { color: #2f6f5e; }
+    #comb button { color: #2f6f5e; border-color: #2f6f5e; }
+    #comb button:hover, #comb button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+  }
+  @media print {
+    #comb h2, #comb p, #comb pre, #comb pre i, #comb pre b, #comb output { color: #000; border-color: #000; background: none; }
+    #comb button { display: none; }
+  }
+</style>
+<h2>The musical box</h2>
+<p class="lede">A small one, of the kind given to children and taken away again. It has a comb of seven
+   teeth, because the greeting has seven different letters in it and nobody saw a reason to pay for more. Each
+   letter was given a tooth, the teeth were put in order of the alphabet, and the alphabet, which has never
+   been consulted about music, turned out to have a tune in it.</p>
+<pre id="combstrip" role="img" aria-label="A strip of eleven columns and seven rows, one row for each tooth of the comb: w, r, o, l, h, e and d from the top. Each column has one pin, in the row of its letter, spelling hello world. The sixth column has no pin.">w  . . . . . . <i>o</i> . . . .
+r  . . . . . . . . <i>o</i> . .
+o  . . . . <i>o</i> . . <i>o</i> . . .
+l  . . <i>o</i> <i>o</i> . . . . . <i>o</i> .
+h  <i>o</i> . . . . . . . . . .
+e  . <i>o</i> . . . . . . . . .
+d  . . . . . . . . . . <i>o</i>
+
+   h e l l o   w o r l d</pre>
+<button id="combkey" type="button">give the key a turn</button>
+<output id="combsaid" for="combkey" aria-live="polite"></output>
+<noscript><p class="small">The key is seized on this machine. The strip can still be read by eye, left to
+   right, a pin at a time, which is how the comb does it and no slower.</p></noscript>
+<p>The strip goes past the comb from left to right, and where there is a pin the tooth above it is lifted and
+   let go. The sixth column has no pin. That is the space, and the comb says nothing there for exactly as
+   long as it says anything else, which makes it the only place on this page where the space is given its
+   full time and not merely its width.</p>
+<p>The <i>l</i> is asked for three times, and twice running. A tooth that has just been let go is still
+   busy, and a proper maker cuts two of any note wanted twice in a hurry. This one did not. The second
+   <i>l</i> is therefore the first one again, caught before it had finished, and comes out a little short of
+   breath. It has been called a fault. It is the only part of the tune anyone remembers.</p>
+<p>A turn of the key is worth eight pins and the tune is eleven, the spring having been bought before the
+   tune was chosen. So one turn does not get to the end of it, and the box stops where it stops, usually on
+   the second <i>o</i>, and waits there with its mouth open. It keeps its place. Whoever winds it next gets
+   the <i>r</i>, the <i>l</i> and the <i>d</i> first, with no notion of what they are the end of, and then
+   the beginning, as if nothing had been said.</p>
+<p class="small">It takes three turns and will not take a fourth. Towards the end of the spring it slows,
+   and the last few notes arrive one at a time, like guests who were told a different hour.</p>
+<script>
+(function () {
+  var strip = document.getElementById('combstrip');
+  var key = document.getElementById('combkey');
+  var said = document.getElementById('combsaid');
+  if (!strip || !key || !said) return;
+  var TUNE = 'hello world', TEETH = 'wrolhed', TURN = 8, FULL = 24;
+  // Seven teeth, low to high in the order of the alphabet: d e h l o r w.
+  var PITCH = { d: 523.25, e: 587.33, h: 659.25, l: 783.99, o: 880, r: 1046.5, w: 1174.66 };
+  var at = 0, spring = 0, timer = 0, ctx = null, last = '';
+  function draw(col) {
+    var out = [];
+    for (var t = 0; t < TEETH.length; t++) {
+      var row = TEETH[t] + ' ';
+      for (var c = 0; c < TUNE.length; c++) {
+        var cell = TUNE[c] === TEETH[t] ? '<i>o</i>' : '.';
+        row += ' ' + (c === col ? '<b>' + cell + '</b>' : cell);
+      }
+      out.push(row);
+    }
+    var words = '  ';
+    for (var k = 0; k < TUNE.length; k++) words += ' ' + (k === col ? '<b>' + TUNE[k] + '</b>' : TUNE[k]);
+    strip.innerHTML = out.join('\n') + '\n\n' + words;
+  }
+  function pluck(letter) {
+    if (!ctx || !PITCH[letter]) return;
+    var now = ctx.currentTime, loud = letter === last ? 0.07 : 0.16;
+    var gain = ctx.createGain();
+    gain.gain.setValueAtTime(loud, now);
+    gain.gain.exponentialRampToValueAtTime(0.0005, now + (letter === last ? 0.7 : 1.4));
+    gain.connect(ctx.destination);
+    [1, 2, 3.01].forEach(function (mult, n) {
+      var osc = ctx.createOscillator(), part = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = PITCH[letter] * mult;
+      part.gain.value = [1, 0.35, 0.12][n];
+      osc.connect(part); part.connect(gain);
+      osc.start(now); osc.stop(now + 1.5);
+    });
+  }
+  function rest() {
+    timer = 0;
+    if (spring > 0) { step(); return; }
+    draw(-1);
+    if (at === 0) { said.textContent = 'Run down, and at the end of the tune, which is luck and not design.'; return; }
+    var left = TUNE.length - at, was = TUNE[at - 1];
+    said.textContent = 'Run down after the ' + (was === ' ' ? 'gap' : was) + ', with ' +
+      (left === 1 ? 'one pin' : left + ' pins') + ' still to come. ' +
+      (left === 1 ? 'It will keep.' : 'They will keep.');
+  }
+  function step() {
+    var letter = TUNE[at];
+    draw(at);
+    pluck(letter);
+    last = letter;
+    at = (at + 1) % TUNE.length;
+    spring--;
+    if (spring <= 0) { timer = setTimeout(rest, 900); return; }
+    timer = setTimeout(step, spring > 6 ? 240 : 240 + (7 - spring) * 85);
+  }
+  key.addEventListener('click', function () {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { try { ctx = new AC(); } catch (e) { ctx = null; } }
+    }
+    if (ctx && ctx.state === 'suspended' && ctx.resume) ctx.resume();
+    if (spring > FULL - TURN) {
+      said.textContent = 'It will not take another turn. A spring knows how much it can be asked.';
+      return;
+    }
+    spring += TURN;
+    var turns = Math.ceil(spring / TURN);
+    said.textContent = (ctx ? '' : 'This machine has nothing to sound it with; the pins go by all the same. ') +
+      'Wound, ' + (turns === 1 ? 'one turn' : turns === 2 ? 'two turns' : 'three turns, which is all it holds') + '.';
+    if (!timer) step();
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
