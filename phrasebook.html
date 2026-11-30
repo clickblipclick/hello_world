@@ -28,6 +28,9 @@
   #back { display: block; min-height: 1.6em; margin-top: 0.4rem; font-size: 1.25rem; line-height: 1.5; color: #e8e6df; }
   #back i { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
   #doubt { color: #6b7388; font-style: italic; min-height: 3em; line-height: 1.55; }
+  td.v { width: auto; padding-right: 0; word-break: normal; font-size: 1.05rem; line-height: 1.9; }
+  .tr { color: #b9b6ac; line-height: 1.6; margin: 0 0 1rem; }
+  .tr b { display: block; font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #6b7388; }
   a { color: #7fb7a4; }
   footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; line-height: 1.55; }
 </style>
@@ -79,6 +82,34 @@ difficult about these. There is one word, and you have brought two meanings to i
 again further along the coast. A question is the same sentence said facing inland. There is no word for
 &ldquo;no&rdquo; that is not also the word for &ldquo;on&rdquo;, and so refusals are taken as directions, and
 most people end up going.</p>
+
+<h2>The literature</h2>
+<p class="lede">There is one poem. It is three lines long and is given here whole, which is also how it is
+given everywhere else. Nobody wrote it. It was found, lying along a coast, by someone who had taken it for
+the coast.</p>
+<table>
+  <tr><td class="g v">-:~  #o~-  #o~-  oo</td></tr>
+  <tr><td class="g v">.-  .-  ~~~  o~-~~</td></tr>
+  <tr><td class="g v">~o#  oo  ~o#</td></tr>
+</table>
+<p class="lede">It has been put into English three times: by a sailor, by a critic, and by somebody who was
+only passing. Each version has been held up against the original, character by character, and each is exact.
+They do not agree in a single line.</p>
+<p class="tr"><b>The sailor&rsquo;s</b>The boat goes on.<br>
+   It is all water,<br>
+   and no end.</p>
+<p class="tr"><b>The critic&rsquo;s</b>The goat goes on.<br>
+   It is all metre,<br>
+   and on, and.</p>
+<p class="tr"><b>The passer-by&rsquo;s</b>She does. Goes on.<br>
+   Is it all never?<br>
+   End on end.</p>
+<p class="lede">The critic&rsquo;s is thought the least likely, there being no goat. The critic answers that
+there is no boat either, only a Caret, and that the poem has had every chance to say so and has not. The
+passer-by has not been found to ask. The sailor says it is about the sea, and has said nothing since, and
+is at sea.</p>
+<p class="lede">A fourth version is wanted, to settle it. Say any line of any of the three into the box below,
+and a local will supply one. It will not settle it.</p>
 
 <h2>Say something</h2>
 <label for="say">Type it here and it will be put into the local language. Getting it back out is another matter.</label>
@@ -147,7 +178,8 @@ only heard it said, by visitors, over water.</p>
     'from slow door gone has hat deep keep light right long look mind wind moon noon most must never water no on ' +
     'not out now own of us fair sail same true sand send side tide snow soon four some was wet want went mile will ' +
     'wish with word work yes yet back deck boat gulf cold hold dark glad bell dear eye lie full sure half hers ' +
-    'kind king leaf reef lose love low run mean warm mine nine pass past pole pull seem seen').split(' ');
+    'kind king leaf reef lose love low run mean warm mine nine pass past pole pull seem seen ' +
+    'goat goes does bolt metre meter log rod ear era').split(' ');
   var lex = {};
   for (var h = 0; h < heard.length; h++) {
     var key = put(heard[h]).glyphs;
