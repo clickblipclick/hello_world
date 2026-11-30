@@ -799,6 +799,28 @@
 <main>
 <div id="sky" aria-hidden="true"></div>
 <p>hello world</p>
+<div id="withcomma" hidden="until-found">
+<style>
+  /* The other greeting. It is not on the page. It is in the page, which is a different thing, and it takes up
+     no room there. The only way to it is to ask the browser to find it (find in page: "hello, world", comma
+     and all), and then the browser, which is honest, has to produce it. Nothing here is scripted. A browser
+     that does not know this trick keeps it hidden for good, and has the page everyone thought they had. */
+  #withcomma { max-width: 26rem; padding: 0 1.5rem; text-align: center; box-sizing: border-box; }
+  #withcomma[hidden] { margin: 0; padding: 0; }
+  #withcomma:not([hidden]) { margin: -0.4rem 0 1.4rem; }
+  #withcomma p { color: #d9cfa6; margin: 0 0 0.5rem; }
+  #withcomma span { display: block; font-size: 0.8rem; font-style: italic; line-height: 1.5; color: #6b7388; }
+  #withcomma span + span { margin-top: 0.5rem; }
+  @media screen and (prefers-color-scheme: light) { #withcomma p { color: #8a6a1f; } #withcomma span { color: #6a6f7d; } }
+  @media print { #withcomma { display: none; } }
+</style>
+<p>hello, world</p>
+<span>so you went looking for it with the comma in. there was one copy, kept folded under the other, and
+   you have had it out. it was not on the page until you asked for it, and nobody who only reads will ever
+   see it; it is given to those who search, as the answer to exactly that question and no other.</span>
+<span>it stays out now for as long as you do. the one above is still the greeting. this is only what it
+   would have said if it had stopped for breath.</span>
+</div>
 <pre id="globe" tabindex="0" aria-label="a small turning world, drawn in characters" aria-describedby="keys"></pre>
 <noscript>
 <pre id="still" aria-label="the world, not turning, drawn in characters">
@@ -2744,6 +2766,9 @@ VI    VIII  X     XII   II    IV    VI
 <p class="lede">The greeting is by custom given with a comma in the middle and an exclamation mark on the end.
    This one arrived with neither. The comma was accounted for long ago, hung low among the fixed stars. The
    exclamation mark has now been found as well, and it is not coming down.</p>
+<p>There is said to be one more comma than that, kept in the greeting itself and never shown. It cannot be
+   come upon. It can only be asked for: have the page searched for the greeting as it is properly written,
+   comma and all, and see what the search is obliged to turn up.</p>
 <p>It goes round a long way out, on its side, point first, and every seventy-six minutes it comes back past
    the world, crosses the top of the sky from right to left in about two, and is gone. For those two minutes
    the two words very nearly have it. It does not stop. A greeting that has got this far without raising its
