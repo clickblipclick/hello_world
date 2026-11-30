@@ -9706,6 +9706,209 @@ would not try either.</p>
 </script>
 <aside class="pencil"><span>waved at the little one. somebody very small waved back, a moment after. did not like it.</span></aside>
 </section>
+<section id="orrery">
+<style>
+  /* The orrery. Brass on a dark table: the world in the middle, where this page has always kept it. */
+  #orrery { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #orrery h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #orrery p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #orrery p.lede { color: #6b7388; font-style: italic; }
+  #orrery svg { display: block; width: 100%; max-width: 22rem; height: auto; margin: 1.6rem auto 1.2rem; overflow: visible; }
+  #orrery .ring { fill: none; stroke: #263048; stroke-width: 1; }
+  #orrery .tick { stroke: #3a4560; stroke-width: 1; }
+  #orrery .tick.jan { stroke: #d9cfa6; }
+  #orrery .arm { stroke: #8f8763; stroke-width: 1.2; stroke-linecap: round; }
+  #orrery .pin { fill: #8f8763; }
+  #orrery .sun { fill: #d9cfa6; }
+  #orrery .ray { stroke: #d9cfa6; stroke-width: 1; stroke-linecap: round; }
+  #orrery .dark { fill: #1a2236; stroke: #3a4560; stroke-width: 0.6; }
+  #orrery .day { fill: #7fb7a4; }
+  #orrery .lit { fill: #e8e6df; }
+  #orrery .turn { animation: orrery-round linear infinite; }
+  #orrery .turn.y { animation-duration: 240s; }
+  #orrery .turn.m { animation-duration: 17.952s; }
+  #orrery .turn.back { animation-duration: 17.952s; animation-direction: reverse; }
+  @keyframes orrery-round { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+  @media (prefers-reduced-motion: reduce) { #orrery:not(.cranked) .turn { animation-play-state: paused; } }
+  #orrery .crank { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 0.9rem; align-items: center; margin: 0 0 1.2rem; }
+  #orrery .crank[hidden] { display: none; }
+  #orrery .crank label { font-variant: small-caps; letter-spacing: 0.06em; color: #b9b6ac; }
+  #orrery .crank input { width: 100%; margin: 0; accent-color: #d9cfa6; cursor: ew-resize; }
+  #orrery .crank output { grid-column: 1 / -1; color: #6b7388; font-style: italic; font-size: 0.9rem; min-height: 1.4em; }
+  #orrery .reads { font-variant-numeric: tabular-nums; color: #d9cfa6; border-left: 1px solid #263048;
+                   padding-left: 0.9rem; min-height: 3.1em; }
+  #orrery .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #orrery h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #orrery p, #orrery .crank label { color: #3d4353; }
+    #orrery p.lede, #orrery .small, #orrery .crank output { color: #6a6f7d; }
+    #orrery .ring { stroke: #cfc8b6; }
+    #orrery .tick { stroke: #b5ad98; }
+    #orrery .tick.jan, #orrery .ray { stroke: #8a6a1f; }
+    #orrery .arm { stroke: #8a6a1f; }
+    #orrery .pin, #orrery .sun { fill: #8a6a1f; }
+    #orrery .dark { fill: #4a5166; stroke: #4a5166; }
+    #orrery .day { fill: #2f6f5e; }
+    #orrery .lit { fill: #fffdf6; stroke: #b5ad98; stroke-width: 0.4; }
+    #orrery .crank input { accent-color: #8a6a1f; }
+    #orrery .reads { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #orrery h2, #orrery p, #orrery .reads { color: #000; border-color: #000; }
+    #orrery .crank { display: none; }
+    #orrery .ring, #orrery .tick, #orrery .arm, #orrery .ray { stroke: #000; }
+    #orrery .pin, #orrery .sun, #orrery .dark { fill: #000; stroke: #000; }
+    #orrery .day, #orrery .lit { fill: #fff; stroke: #000; stroke-width: 0.5; }
+  }
+</style>
+<h2>The orrery</h2>
+<p class="lede">A table model, in brass, of everything that matters and how it goes round. It was built on the
+   old plan, with the world in the middle. The maker was shown the newer plan and said it was very interesting,
+   and that the world had been in the middle of this page since the first hour and he was not going to be the
+   one to move it.</p>
+<svg viewBox="-150 -150 300 300" role="img" aria-labelledby="orrery-says">
+  <title id="orrery-says">An orrery. The world sits still at the centre. A long arm carries the sun round it once
+    a year and a short arm carries the moon round it once a month. The half of the world and the half of the
+    moon that face the sun are lit.</title>
+  <circle class="ring" r="120"/>
+  <circle class="ring" r="34"/>
+  <g>
+    <line class="tick jan" x1="126" x2="140"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-30)"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-60)"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-90)"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-120)"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-150)"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-180)"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-210)"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-240)"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-270)"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-300)"/>
+    <line class="tick" x1="128" x2="136" transform="rotate(-330)"/>
+  </g>
+  <g class="turn y">
+    <line class="arm" x1="0" x2="108"/>
+    <g transform="translate(120 0)">
+      <line class="ray" x1="14" x2="19"/>
+      <line class="ray" x1="14" x2="19" transform="rotate(45)"/>
+      <line class="ray" x1="14" x2="19" transform="rotate(90)"/>
+      <line class="ray" x1="14" x2="19" transform="rotate(135)"/>
+      <line class="ray" x1="14" x2="19" transform="rotate(180)"/>
+      <line class="ray" x1="14" x2="19" transform="rotate(225)"/>
+      <line class="ray" x1="14" x2="19" transform="rotate(270)"/>
+      <line class="ray" x1="14" x2="19" transform="rotate(315)"/>
+      <circle class="sun" r="10"/>
+    </g>
+  </g>
+  <g id="orrery-set">
+    <g class="turn m">
+      <line class="arm" x1="0" x2="29"/>
+      <g transform="translate(34 0)">
+        <g class="turn back">
+          <g id="orrery-unset">
+            <g class="turn y">
+              <circle class="dark" r="5"/>
+              <path class="lit" d="M0,-5 A5,5 0 0 1 0,5 Z"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <circle class="dark" r="10"/>
+  <g class="turn y"><path class="day" d="M0,-10 A10,10 0 0 1 0,10 Z"/></g>
+  <circle class="pin" r="1.6"/>
+</svg>
+<div class="crank" hidden>
+  <label for="orrery-crank">The crank</label>
+  <input id="orrery-crank" type="range" min="0" max="5" step="1" value="2" aria-describedby="orrery-gear">
+  <output id="orrery-gear" for="orrery-crank"></output>
+</div>
+<p class="reads" role="status" aria-live="off"></p>
+<p>The gearing is honest. The short arm goes round thirteen times and a bit for each once of the long arm,
+   which is what the moon does, and the bit is why no month has ever come out even. Lit halves face the lamp.
+   Watch the small one and it will go through every shape the real one has, in order, without being asked.</p>
+<p>Wound to the first notch it keeps true time: one turn of the long arm in a year, no faster. It is the only
+   setting at which the model is correct and the only one at which nobody has ever stayed to watch it.</p>
+<p class="small">Left alone, it starts from today. Cranked on, it runs ahead into days that have not been had
+   yet, and reports them calmly. They are estimates. The world in the middle is not affected and is still
+   turning at the top of the page at its own rate, which the maker was not consulted about either.</p>
+<script>
+// The orrery's crank. The arms are turned by the stylesheet; this only sets them to today, changes the gear,
+// and reads the dials off. Without it they go round anyway, from nowhere in particular, a year in four minutes.
+(function () {
+  var sec = document.getElementById('orrery');
+  if (!sec || !sec.getAnimations) return;
+  var crank = sec.querySelector('.crank'), knob = document.getElementById('orrery-crank');
+  var gear = document.getElementById('orrery-gear'), reads = sec.querySelector('.reads');
+  var set = document.getElementById('orrery-set'), unset = document.getElementById('orrery-unset');
+  var YEAR = 240000, MONTH = 17952, DAYS = 365.25, LUNE = 29.530588;
+  var GEARS = [
+    [0, 'stopped. the brass does not mind. the real ones carry on without it.'],
+    [YEAR / (DAYS * 864e5), 'true time. one turn a year. it is moving; take that on trust.'],
+    [1, 'a year in four minutes.'],
+    [4, 'a year a minute.'],
+    [16, 'a year in a quarter of a minute. the moon has stopped being careful.'],
+    [60, 'a year in four seconds. this is how it looks from far enough away.']
+  ];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+                'October', 'November', 'December'];
+  var LENGTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var SHAPES = ['new', 'a waxing crescent', 'at first quarter', 'waxing gibbous', 'full', 'waning gibbous',
+                'at last quarter', 'a waning crescent'];
+  function all() {
+    var out = [];
+    Array.prototype.forEach.call(sec.querySelectorAll('.turn'), function (el) {
+      out = out.concat(el.getAnimations());
+    });
+    return out;
+  }
+  var anims = all();
+  if (!anims.length) return;
+  // Set to today: the sun to the day of the year, the moon to the age it actually is.
+  var now = new Date(), y = now.getUTCFullYear();
+  var doy = (now.getTime() - Date.UTC(y, 0, 1)) / 864e5;
+  var age = ((now.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % LUNE;
+  var t0 = doy / DAYS * YEAR;
+  var lead = (age / LUNE * 360 - (360 * t0 / MONTH - 360 * t0 / YEAR)) % 360;
+  set.setAttribute('transform', 'rotate(' + (-lead).toFixed(3) + ')');
+  unset.setAttribute('transform', 'rotate(' + lead.toFixed(3) + ')');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sec.classList.add('cranked');
+  anims.forEach(function (a) { try { a.currentTime = t0; } catch (e) {} });
+  function ordinal(n) {
+    var t = n % 100;
+    return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  }
+  function read() {
+    var t = Number(anims[0].currentTime) || 0;
+    var days = t / YEAR * DAYS, d = Math.floor(days % 365), m = 0;
+    while (m < 11 && d >= LENGTHS[m]) { d -= LENGTHS[m]; m++; }
+    var e = ((360 * t / MONTH - 360 * t / YEAR + lead) % 360 + 360) % 360;
+    var old = e / 360 * LUNE, shape = SHAPES[Math.round(e / 45) % 8];
+    var on = Math.floor((days - doy) / DAYS + 1e-9);
+    var say = 'By the model it is the ' + ordinal(d + 1) + ' of ' + MONTHS[m] + '. The moon is ' + shape +
+              ', ' + Math.floor(old) + (Math.floor(old) === 1 ? ' day' : ' days') + ' old.';
+    if (on === 1) say += ' That is a year on from when you came.';
+    else if (on > 1) say += ' That is ' + on + ' years on from when you came.';
+    if (reads.textContent !== say) reads.textContent = say;
+  }
+  function shift() {
+    var g = GEARS[Number(knob.value)] || GEARS[2];
+    anims.forEach(function (a) { try { a.playbackRate = g[0]; } catch (e) {} });
+    gear.textContent = g[1];
+    read();
+  }
+  if (still) knob.value = '0';
+  crank.hidden = false;
+  shift();
+  knob.addEventListener('input', shift);
+  knob.addEventListener('keydown', function (e) { e.stopPropagation(); });
+  setInterval(function () { if (!document.hidden) read(); }, 250);
+})();
+</script>
+</section>
 <section id="queue">
 <style>
   #queue { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
