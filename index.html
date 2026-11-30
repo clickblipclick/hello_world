@@ -10358,6 +10358,96 @@ would not try either.</p>
    box to come down. Do it slowly. The other side has the blood.</p>
 <aside class="pencil"><span>turned the page over to read it. the pencil fell off the string.</span></aside>
 </section>
+<section id="drawer">
+<style>
+  #drawer { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #drawer h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #drawer p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #drawer p.lede, #drawer p.small { color: #6b7388; font-style: italic; }
+  #drawer p.small { font-size: 0.85rem; }
+  #drawer .sheet { --size: 44px; height: 9rem; margin: 1.4rem 0 0; border: 1px solid #263048; overflow: hidden;
+                   display: grid; place-items: center; position: relative; background: #0a0f1a; }
+  #drawer .sheet b { font: var(--size)/1 Georgia, serif; font-weight: normal; color: #e8e6df;
+                     white-space: nowrap; letter-spacing: 0.04em; }
+  #drawer .sheet i { position: absolute; right: 0.5rem; bottom: 0.4rem; font: 0.7rem ui-monospace, Menlo, Consolas, monospace;
+                     font-style: normal; color: #d9cfa6; font-variant-numeric: tabular-nums; letter-spacing: 0.05em; }
+  #drawer .sheet::before, #drawer .sheet::after { content: ""; position: absolute; left: 0.5rem; bottom: 0.55rem;
+                     width: 3rem; border-bottom: 1px solid #6b7388; }
+  #drawer .sheet::after { height: 0.3rem; border-left: 1px solid #6b7388; border-right: 1px solid #6b7388; }
+  #drawer label { display: block; margin: 0.7rem 0 0.9rem; font-size: 0.85rem; font-style: italic; color: #6b7388; }
+  #drawer input { display: block; width: 100%; margin: 0.4rem 0 0; accent-color: #7fb7a4; cursor: ew-resize; }
+  #drawer output { display: block; min-height: 6.4em; margin: 0 0 1.2rem; padding-left: 0.9rem;
+                   border-left: 1px solid #263048; line-height: 1.55; color: #d9cfa6; }
+  @media screen and (prefers-color-scheme: light) {
+    #drawer h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #drawer p { color: #3d4353; }
+    #drawer p.lede, #drawer p.small, #drawer label { color: #6a6f7d; }
+    #drawer .sheet { background: #fbf8ef; border-color: #cfc8b6; }
+    #drawer .sheet b { color: #1c2230; }
+    #drawer .sheet i, #drawer output { color: #8a6a1f; }
+    #drawer output { border-color: #cfc8b6; }
+    #drawer input { accent-color: #2f6f5e; }
+  }
+  @media print { #drawer h2, #drawer p, #drawer label, #drawer output, #drawer .sheet b, #drawer .sheet i { color: #000; border-color: #000; }
+                 #drawer .sheet { background: none; border-color: #000; }
+                 #drawer input { display: none; } }
+</style>
+<h2>The map drawer</h2>
+<p class="lede">The world has been surveyed once and drawn many times, each time smaller, and the sheets are
+   kept flat in one long drawer in order of size. Pull it out as far as you like. The handle is underneath.</p>
+<div class="sheet" id="mapsheet">
+  <b id="sheetmap">hello world</b>
+  <i id="sheetscale">1 : 5</i>
+</div>
+<label for="mappull">The drawer. Left for the large sheets, right for the small.
+  <input id="mappull" type="range" min="0" max="100" value="30" step="1"></label>
+<output id="sheetnote" for="mappull">The drawer is drawn by the page's machinery, which is not running, and has stuck at the
+  sheet most people ask for. It is a good sheet. Both words are on it, and neither has to be taken on trust.</output>
+<p>The survey was done at one to one, there being at the time no agreement about what else to do it at.
+   That sheet is on the left. It is correct in every particular and is the only map here that has never
+   been wrong about a distance, since it does not so much give distances as have them.</p>
+<p>Every sheet after it was made by a clerk copying the one before at a little under the size, which is
+   quicker than going out again. Nothing was left off at any stage. This is a point of pride in the map
+   room. The far end of the drawer holds the whole world, both words, the space between, entire and
+   unabridged, in a mark that a second clerk once brushed off the sheet in the belief that it was a crumb.</p>
+<p>The bar in the corner of each sheet is the same length on all of them. It was meant to show how far a
+   mile is. Nobody wrote down which sheet it was true for, and it has been left on the rest for company.</p>
+<p class="small">The sheets may not be taken out of the drawer. The first would not go through the door, and
+   the last was taken out once and is still being looked for, on the floor, by the clerk who dropped it.</p>
+<script>
+// The map drawer. One greeting at every size from as-surveyed down to a single dot, and a note on each sheet.
+(function () {
+  var sheet = document.getElementById("mapsheet");
+  var pull = document.getElementById("mappull");
+  var scale = document.getElementById('sheetscale');
+  var note = document.getElementById('sheetnote');
+  if (!sheet || !pull || !scale || !note) return;
+  var FULL = 224; // the survey sheet, in pixels to the letter; the last sheet is one.
+  var NOTES = [
+    [1.15, 'Sheet 1, as surveyed. What you have in front of you is the near corner. The rest continues past the edges of the drawer, the cabinet and the room, and may be consulted by walking.'],
+    [3, 'A walking sheet. Too large to see both words at once, which suits a walker, who is only ever in one letter at a time and wants to know about that one.'],
+    [9, 'The sheet most people ask for. Both words are on it, and neither has to be taken on trust. It folds to fit a pocket and is never folded back the same way.'],
+    [30, 'A school sheet. The world entire, small enough to be pinned to a wall and pointed at with a stick. The space between the words is still marked, and is the first thing to go.'],
+    [110, 'An atlas sheet. It may be told that there are two of something. Which two is by now a matter for the index, and the index has been drawn to the same scale.'],
+    [Infinity, 'The last sheet. One dot, placed with great care in the exact middle. It is the world as it is drawn on maps of everything else, and it is thought to be the only sheet with no mistakes that anybody has found.']
+  ];
+  function draw() {
+    var n = Math.pow(FULL, pull.value / 100);
+    sheet.style.setProperty('--size', (FULL / n).toFixed(2) + 'px');
+    var ratio = '1 : ' + (n < 10 ? (Math.round(n * 10) / 10) : Math.round(n));
+    scale.textContent = ratio;
+    pull.setAttribute('aria-valuetext', 'scale ' + ratio.replace(' : ', ' to '));
+    for (var i = 0; i < NOTES.length; i++) {
+      if (n < NOTES[i][0]) { if (note.textContent !== NOTES[i][1]) note.textContent = NOTES[i][1]; break; }
+    }
+  }
+  pull.addEventListener('input', draw);
+  draw();
+})();
+</script>
+<aside class="pencil"><span>found the last sheet. it was on my sleeve.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
