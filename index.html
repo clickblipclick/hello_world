@@ -860,6 +860,8 @@ a world that will be exactly where they left it.</p>
 <small>it turns on its own. drag it if you are impatient.</small>
 <small class="claim">double-click to plant a flag. it will not make the place yours, but it will stay.</small>
 <small class="keys" id="keys">or take it by the keys: tab to it, then the arrows turn it, space holds it still, enter plants a flag dead centre.</small>
+<small class="claim" id="alone" hidden><button type="button" id="room">give it the room.</button> <span id="alone-says" role="status">everything else on the page will wait outside.</span></small>
+<small id="enough" aria-hidden="true">esc, when you have had enough of it. it will not have had enough of you.</small>
 <small class="claim" id="strait" hidden>and look up, at the address. the line of sea going by after the name is the equator, let out through the top of the page.</small>
 <small class="claim" id="thumb" role="status" hidden></small>
 <small class="claim" id="helm" role="status" hidden></small>
@@ -14594,6 +14596,73 @@ d  . . . . . . . . . . <i>o</i>
     stop();
     if (MINE.test(location.hash)) { try { history.replaceState(history.state, '', bare()); } catch (e) {} }
   });
+})();
+</script>
+<style>
+  /* The room. The world is the smallest thing on a very long page, and has never complained. Asked, the
+     browser will clear the screen of everything that is not it: the page, the address, the clock, the other
+     tabs. What is left is a greeting, a sea, and the dark it was drawn against, at the size the screen allows. */
+  #room { font: inherit; color: #7fb7a4; background: none; border: 0; padding: 0; cursor: pointer;
+          text-decoration: underline; text-underline-offset: 0.2em; }
+  #room:focus-visible { outline: 1px dotted #7fb7a4; outline-offset: 0.3rem; }
+  #enough { display: none; }
+  main.alone { background: #0d1321; width: 100vw; height: 100vh; min-height: 0; }
+  main.alone small, main.alone #withcomma { display: none; }
+  main.alone #globe, main.alone #moon, main.alone #sky { font-size: min(3.3vw, 3.3vh); }
+  main.alone > p { font-size: min(5vw, 5vh); margin-bottom: 4vh; }
+  main.alone #fix { margin-top: 4vh; font-size: max(0.8rem, 1.6vh); }
+  main.alone #enough { display: block; position: absolute; left: 0; right: 0; bottom: 3vh; margin: 0;
+                       text-align: center; font-size: 0.75rem; animation: enough 9s ease-in forwards; }
+  @keyframes enough { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+  @media screen and (prefers-color-scheme: light) { #room { color: #2f6f5e; } main.alone { background: #f1ecdf; } }
+  @media (prefers-reduced-motion: reduce) { main.alone #enough { animation: none; } }
+  @media print { #alone, #enough { display: none; } }
+</style>
+<script>
+// The room. One button, and the letter f while the world has the keys. The browser does the clearing out and
+// the letting back in (escape is its own arrangement, not ours); all that is done here is to notice which
+// state things are in, mark the hall accordingly, and say one thing afterwards. Where a screen cannot be
+// given over (some telephones will not), the offer is never made.
+(function () {
+  var hall = document.querySelector('main'), globe = document.getElementById('globe');
+  var line = document.getElementById('alone'), room = document.getElementById('room'), says = document.getElementById('alone-says');
+  if (!hall || !globe || !line || !room || !says) return;
+  var ask = hall.requestFullscreen || hall.webkitRequestFullscreen;
+  if (!ask || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+  line.hidden = false;
+  var visits = 0;
+  var after = [
+    'it is back among the furniture. it was the same size the whole time; you were nearer.',
+    'twice, now. it has begun to think of the screen as its own and the page as a place it is kept.',
+    'it went back in without a word. it does everything without a word, except the two.'
+  ];
+  function inside() { return (document.fullscreenElement || document.webkitFullscreenElement) === hall; }
+  function enter() {
+    if (inside()) return;
+    try {
+      var went = ask.call(hall);
+      if (went && went.catch) went.catch(function () { says.textContent = 'the room was asked for and refused. it will manage where it is.'; });
+    } catch (e) {}
+  }
+  function changed() {
+    var now = inside();
+    if (now === hall.classList.contains('alone')) return;
+    hall.classList.toggle('alone', now);
+    // The stars were hung for a hall of another size; they are told the walls have moved.
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    if (now) { globe.focus({ preventScroll: true }); return; }
+    says.textContent = after[Math.min(visits, after.length - 1)];
+    visits++;
+    room.textContent = visits > 1 ? 'give it the room once more.' : 'give it the room again.';
+    hall.scrollIntoView();
+  }
+  room.addEventListener('click', enter);
+  globe.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'f' || e.key === 'F') enter();
+  });
+  document.addEventListener('fullscreenchange', changed);
+  document.addEventListener('webkitfullscreenchange', changed);
 })();
 </script>
 <style>
