@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aboard · hello world</title>
+<meta name="description" content="The only ship on a small world made of punctuation, from the deck. Type what you would do. There is one thing to do.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  #told { border-top: 1px solid #263048; margin-top: 2rem; padding-top: 1.2rem; }
+  #told p { margin: 0 0 0.9rem; }
+  #told p.said { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; margin-top: 1.6rem; }
+  #told p.place { font-variant: small-caps; font-size: 1.15rem; letter-spacing: 0.06em; color: #e8e6df; margin-bottom: 0.3rem; }
+  #told p.end { color: #7fb7a4; font: 0.85rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+  form { display: flex; align-items: baseline; gap: 0.6em; margin-top: 1.6rem;
+         font: 0.95rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  form input { flex: 1; min-width: 0; font: inherit; color: inherit; background: none; border: 0;
+               border-bottom: 1px solid #263048; padding: 0.3em 0; caret-color: #7fb7a4; }
+  form input:focus { outline: none; border-bottom-color: #7fb7a4; }
+  footer { margin-top: 4rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+  footer p { color: inherit; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f4f1e8; color: #1d2433; }
+    p { color: #4a4f5c; } a, h1 { color: #2f6f5e; }
+    #told p.said, form { color: #6b5a1e; } #told p.place { color: #1d2433; } #told p.end { color: #2f6f5e; }
+    #told, form input { border-color: #cfc9b8; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Aboard</h1>
+<p class="lede">There is no gangway, no ticket office, and no way aboard. You are aboard.</p>
+<p>The Caret is one character long and you are on it, which settles the question of how big you are. It is worked
+   in the old manner: you say what you would do, in a word or two, and are told what came of it. The ship
+   understands a small number of words and is not embarrassed about the rest. <code>help</code> is one of them.</p>
+<noscript><p>The ship is worked by scripts and you have come without any, so it has sailed, as it would have
+   anyway. You are standing on the Tilde Sea, which is not recommended, and which is fine.</p></noscript>
+<div id="told" role="log" aria-live="polite"></div>
+<form id="say" autocomplete="off">
+  <label for="word">&gt;</label>
+  <input id="word" type="text" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false"
+         aria-label="what you would do" enterkeyhint="go">
+</form>
+<footer>
+<p>Nothing done here is kept. Leave, and the ship is as it was, with the match in the locker and the page of
+   the log blank where you were. <a href="./">The world is over the side</a>, where it has been the whole time.</p>
+</footer>
+</main>
+<script>
+// The Caret, from the deck. Six places, four things, one job. A day is twenty-four moves.
+(function () {
+  var told = document.getElementById('told'), form = document.getElementById('say'), word = document.getElementById('word');
+  if (!told || !form) return;
+  var at = 'deck', turn = 0, lit = false, done = false, own = [], pages = [];
+  var lies = { match: 'bow', lamp: 'cabin', pencil: 'cabin' };
+
+  function hour() { return turn % 24; }
+  function shade() { var t = turn % 48; return t >= 28 && t <= 33; }
+  function night() { var h = hour(); return h >= 14 && h <= 21; }
+  function sea() {
+    if (shade()) return 'A small round night is crossing the day. The colour has gone out of the water and the sea is as quiet as the Deep.';
+    var h = hour();
+    if (h < 12) return 'The Tilde Sea, in full sun, all one wavelength.';
+    if (h < 14) return 'The Flats. The sea has given up on waves for the afternoon.';
+    if (h < 22) return 'Full Stop Deep. It is night, and there is a long pause in every direction.';
+    return 'Morning is coming up over the bow, as it has to, the ship going the same way as the water.';
+  }
+  function land() { var h = hour(); return h === 6 || h === 7; }
+
+  var rooms = {
+    deck: { name: 'Amidships', go: { fore: 'bow', aft: 'stern', up: 'mast', down: 'hold' }, see: function () {
+      return 'The deck, such as it is: two strokes meeting overhead, and you between them. The bow is fore, the stern is aft, ' +
+        'the point of the ship is up and the hold is down. ' + sea(); } },
+    bow: { name: 'The bow', go: { aft: 'deck' }, see: function () {
+      return 'The front, which is whichever end is going first. There is a locker here with no lid, lids being a refinement. ' +
+        (lies.match === 'bow' ? 'In it is a match. One. ' : 'It is empty now, and looks more like the rest of the ship. ') +
+        'The deck is aft.'; } },
+    stern: { name: 'The stern', go: { fore: 'deck', down: 'cabin', 'in': 'cabin' }, see: function () {
+      return 'The back. There is a wheel, and nobody at it, and it is turning a little to and fro as if somebody were. ' +
+        'A hatch goes down to the cabin. The deck is fore. Behind the ship the wake closes at once; the sea keeps no track.'; } },
+    cabin: { name: 'The cabin', go: { up: 'stern', out: 'stern' }, see: function () {
+      return 'Low, and lit by whatever comes down the hatch. A table, and on it the log, open' +
+        (lies.pencil === 'cabin' ? ', with a pencil in the fold' : '') + '. ' +
+        (lies.lamp === 'cabin' ? 'A lamp hangs from a hook, unlit. ' : 'An empty hook swings from the beam. ') +
+        'There is one bunk. It has not been slept in, or it has been made very well. The hatch is up.'; } },
+    hold: { name: 'The hold', go: { up: 'deck' }, see: function () {
+      return 'There is no cargo, there being nothing to want. The hold is full of it. It has been stowed carefully and ' +
+        'none of it has shifted. The ladder goes up.'; } },
+    mast: { name: 'The point', go: { down: 'deck' }, see: function () {
+      var far = shade() ? 'Overhead the At has come out in front and is standing in the light. It is the only time it looks like something in the way.'
+        : night() ? 'The Apostrophes are out, all seventy, though you cannot see the ones behind the world and do not try to count.'
+        : land() ? 'And there, ahead, a line of hashes, very bright. Land.'
+        : 'There is no land in sight, which is the condition the ship prefers.';
+      return 'The very top of the Caret, where the two strokes meet. It is the highest place afloat and is one character up. ' +
+        sea() + ' ' + far + ' The way is down.'; } }
+  };
+
+  function say(text, kind) {
+    var p = document.createElement('p');
+    if (kind) p.className = kind;
+    p.textContent = text;
+    told.appendChild(p);
+    return p;
+  }
+  function look() { say(rooms[at].name, 'place'); say(rooms[at].see()); }
+  function has(what) { return own.indexOf(what) >= 0; }
+  function here(what) { return lies[what] === at; }
+
+  // What the world does while you are doing something else.
+  function pass() {
+    var was = shade(), dark = night(), seen = land();
+    turn += 1;
+    if (!was && shade()) say('The light goes, all at once and without getting any later. The Shade is over the ship.');
+    else if (was && !shade()) say(lit ? 'The Shade moves off east. The lamp is still burning, in full sun, and may as well.'
+      : 'The Shade moves off east and the colour comes back. Nothing was lit. There will be another; the At is punctual.');
+    if (!dark && night()) say('Night. The sea has put in its full stops.');
+    if (dark && !night()) say('The stops thin out. It is nearly day.');
+    if (!seen && land()) say('Somebody who is not you says something that is not quite a word, from above. Land has been seen.');
+    if (seen && !land()) say('The ship leans, and the wheel goes round by itself, and the land is behind you. This is regarded as a route.');
+  }
+
+  function log() {
+    say('It is in pencil, in several hands, or one hand on several days. Every entry is the same length.');
+    say('“Sea. Then land, so turned. Sea.” This is written a great many times.');
+    say('“The Shade comes on the second day and on every second day after, at the fourth move of the forenoon, ' +
+        'and stays for six. The lamp is to be lit for it. Nobody can see it from the world. Light it.”');
+    say('“One match was issued. Do not practise.”');
+    if (pages.length) say('Below that, in your own hand: “' + pages.join('” “') + '”');
+    else say('The rest of the page is blank, and ruled.');
+  }
+
+  function light() {
+    if (lit) return say('It is lit. It cannot be lit further.');
+    if (!has('lamp') && !here('lamp')) return say('There is no lamp here to light.');
+    if (!has('match')) return say('You have nothing to light it with. Somebody was issued a match.');
+    if (!shade()) return say(night()
+      ? 'At night the Apostrophes do that work, and do not need the help. You have one match. You keep it.'
+      : 'In full sun? You have one match, and the log is firm about what it is for. You keep it.');
+    lit = true; own.splice(own.indexOf('match'), 1); lies.match = 'spent';
+    say('The match takes. The lamp takes from the match. For the length of the Shade there is a light on the Caret, ' +
+        'one character wide, in the middle of a round small night.');
+    say(at === 'mast' ? 'You hold it up at the highest place afloat. From the world there is nothing to see: a caret, where a caret was.'
+      : 'From the world there is nothing to see: a caret, where a caret was.');
+    say('It was lit all the same. You were there and saw it, which until now nobody had.');
+    if (!done) { done = true; say('*** The lamp is lit. That was the one thing. You have 1 of a possible 1, in ' + (turn + 1) +
+      ' moves, and the rank of Crew. You may stay aboard; the ship does not end. ***', 'end'); }
+  }
+
+  var WAYS = { f: 'fore', fore: 'fore', forward: 'fore', bow: 'fore', a: 'aft', aft: 'aft', back: 'aft', stern: 'aft',
+               u: 'up', up: 'up', climb: 'up', d: 'down', down: 'down', below: 'down', 'in': 'in', cabin: 'in', out: 'out' };
+  var THINGS = ['match', 'lamp', 'pencil'];
+
+  function act(line) {
+    var w = line.toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim().split(' ');
+    // The small words are thrown overboard, except in front, where one of them is a direction.
+    w = w.filter(function (x, n) { return n === 0 || !/^(the|a|an|to|at|my|with|of|on|into)$/.test(x); });
+    var v = w[0], o = w[1] || '';
+    if (v === 'go' || v === 'walk') { v = o; o = w[2] || ''; }
+    if (!v) return say('The ship waits for a word. It is good at this.'), false;
+    if (v === 'help' || v === 'h') {
+      say('Places: fore, aft, up, down, in, out. Things: look, take, drop, read, write, light, turn, sing, wait, have, score. ' +
+          'One letter will often do. There is one thing to be done aboard and the log says what.');
+      return false;
+    }
+    if (v === 'l' || v === 'look') { look(); return false; }
+    if (v === 'i' || v === 'have' || v === 'inventory') {
+      say(own.length ? 'You have: ' + own.join(', ').replace('lamp', lit ? 'lamp, lit' : 'lamp') + '.' : 'You have nothing, and it is no weight at all.');
+      return false;
+    }
+    if (v === 'score') { say('You have ' + (done ? 1 : 0) + ' of a possible 1, in ' + turn + ' moves.'); return false; }
+    if (/^(n|s|e|w|north|south|east|west)$/.test(v)) {
+      say('A ship has a fore and an aft. East is where the water is going and it is taking you; the other three are not available on foot.');
+      return false;
+    }
+    if (WAYS[v] && !(v === 'climb' && o && !WAYS[o])) {
+      var way = WAYS[v === 'climb' && o ? o : v], to = rooms[at].go[way];
+      if (!to && way === 'out' && at !== 'cabin') return say('Out is the sea. See under swimming.'), false;
+      if (!to) return say('The ship does not go that way from here. It is one character long and you have found an edge of it.'), false;
+      at = to; look(); return true;
+    }
+    if (v === 'take' || v === 'get') {
+      if (o === 'log') return say('It is fastened to the table by a short chain, in the manner of anything people are meant to read.'), false;
+      if (o === 'nothing' && at === 'hold') return say('You take some. The hold is as full as before.'), true;
+      if (THINGS.indexOf(o) < 0 || !here(o)) return say(has(o) ? 'You have it already.' : 'There is none of that here to take.'), false;
+      lies[o] = 'you'; own.push(o);
+      return say(o === 'match' ? 'Taken. It weighs nothing and is the most important thing aboard.' : 'Taken.'), true;
+    }
+    if (v === 'drop' || v === 'leave') {
+      if (!has(o)) return say('You are not carrying that.'), false;
+      own.splice(own.indexOf(o), 1); lies[o] = at === 'mast' ? 'deck' : at;
+      return say(at === 'mast' ? 'It goes down to the deck, which is not far.' : 'Left here.'), true;
+    }
+    if (v === 'read' || ((v === 'x' || v === 'examine') && o === 'log')) {
+      if (at !== 'cabin') return say('There is nothing written here. The log is in the cabin.'), false;
+      log(); return true;
+    }
+    if (v === 'write') {
+      if (at !== 'cabin') return say('The log is in the cabin, and nothing else aboard is ruled.'), false;
+      if (!has('pencil')) return say('Not with a finger. There is a pencil.'), false;
+      var entry = line.replace(/^\s*write\s*/i, '').trim().slice(0, 48) || 'Sea.';
+      pages.push(entry);
+      return say('You write: “' + entry + '” It looks no different from the other entries, which is the highest thing that can be said of an entry.'), true;
+    }
+    if (v === 'light') { var was = lit; light(); return lit !== was; }
+    if (v === 'turn' || v === 'steer' || v === 'wheel') {
+      if (at !== 'stern') return say('The wheel is at the stern.'), false;
+      return say('It turns for you, quite easily, as far as you like. The ship goes on as before. It turns when it sees land and not when asked.'), true;
+    }
+    if (v === 'sing') return say('You take the odd lines. Somebody takes the even ones. You do not look round.'), true;
+    if (v === 'wait' || v === 'z') return say(shade() ? 'You wait, in the dark that is not night.' : 'You wait. The ship goes on, which is what it was doing.'), true;
+    if (v === 'swim' || v === 'jump' || v === 'dive') return say('The sea has never been tasted and it would be a pity to start guessing.'), false;
+    if (v === 'sleep') return say('The bunk has been made very well. You leave it.'), false;
+    if (v === 'hello' || v === 'hi') return say('“World,” says nobody, from the other end of the ship.'), false;
+    if (v === 'xyzzy' || v === 'plugh') return say('Nothing happens. It happens the way it does on every ship.'), false;
+    if (v === 'x' || v === 'examine') return say(o === 'wheel' ? 'Spokes. A good many, for a ship one character long.'
+      : has(o) || here(o) ? { match: 'One, unstruck.', lamp: lit ? 'Lit.' : 'Trimmed, filled, and never lit where anyone could see.', pencil: 'Short. It has been sharpened with something that was not a knife.' }[o]
+      : 'You see nothing about that which the ship thinks worth saying.'), false;
+    if (v === 'quit' || v === 'q') return say('There is no gangway. The page has a way out, at the bottom.'), false;
+    say('The ship does not know “' + v + '”. It knows very few words and has got a long way on them.');
+    return false;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var line = word.value;
+    word.value = '';
+    var first = say('> ' + line, 'said');
+    if (act(line)) pass();
+    if (first.scrollIntoView) first.scrollIntoView({ block: 'nearest' });
+    word.scrollIntoView({ block: 'nearest' });
+  });
+
+  look();
+})();
+</script>
+</body>
+</html>
