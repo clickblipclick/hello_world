@@ -12919,6 +12919,140 @@ were only two of them.
 })();
 </script>
 </section>
+<section id="stump">
+<style>
+  /* The stump. One ring for each thing on the page, drawn from the page itself each time it is opened. */
+  #stump { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #stump h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #stump p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #stump p.lede { color: #6b7388; font-style: italic; }
+  #stump svg { display: block; width: 100%; height: auto; margin: 1.4rem 0 1rem; color: #b99a6b; touch-action: none; }
+  #stump svg path { fill: none; stroke: currentColor; stroke-width: 0.55; }
+  #stump svg path.bark { stroke-width: 3; stroke: #5d4a33; }
+  #stump svg path.shake { stroke-width: 0.8; stroke: #0d1321; }
+  #stump svg path.mark { stroke-width: 1.6; stroke: #7fb7a4; }
+  #stump svg circle { fill: currentColor; }
+  #stump label { display: block; font-size: 0.9rem; font-style: italic; color: #6b7388; }
+  #stump input { display: block; width: 100%; margin: 0.5rem 0 0.9rem; accent-color: #7fb7a4; }
+  #stump output { display: block; min-height: 3.1em; margin: 0 0 0.9rem; padding-left: 0.9rem; line-height: 1.55;
+                  border-left: 1px solid #263048; color: #d9cfa6; }
+  #stump a { color: #7fb7a4; }
+  #stump [hidden] { display: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #stump h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #stump p { color: #3d4353; }
+    #stump p.lede, #stump label { color: #6a6f7d; }
+    #stump svg { color: #8a6a3a; }
+    #stump svg path.bark { stroke: #5a4326; }
+    #stump svg path.shake { stroke: #f1ecdf; }
+    #stump svg path.mark { stroke: #2f6f5e; }
+    #stump output { color: #8a6a1f; border-color: #cfc8b6; }
+    #stump a { color: #2f6f5e; }
+    #stump input { accent-color: #2f6f5e; }
+  }
+  @media print {
+    #stump h2, #stump p, #stump output { color: #000; border-color: #000; }
+    #stump svg { color: #000; max-width: 110mm; }
+    #stump svg path.bark { stroke: #000; }
+    #stump svg path.shake { stroke: #fff; }
+    #stump label, #stump input, #stump svg path.mark { display: none; }
+  }
+  @media (forced-colors: active) {
+    #stump svg { color: CanvasText; }
+    #stump svg path.bark { stroke: CanvasText; }
+    #stump svg path.shake { stroke: Canvas; }
+    #stump svg path.mark { stroke: Highlight; }
+  }
+</style>
+<h2>The stump</h2>
+<p class="lede">The page was sawn through a little above the ground, level, and the cut face planed and wetted so
+   that it would show. Nothing was harmed. It is still standing everywhere else.</p>
+<p>A thing that grows by putting more on the outside keeps a record without meaning to. There is a ring here
+   for everything on the page, the oldest at the middle, where the greeting is, a dot of pith no wider than
+   its own full stop would be if it had one. A long piece laid down a broad ring and a short one a narrow
+   ring, and nobody reading across can tell a good year from a talkative one.</p>
+<svg id="stumpface" viewBox="0 0 320 320" role="img" aria-labelledby="stumptitle" hidden>
+  <title id="stumptitle">The page in cross-section: rings about a centre, slightly out of round, with one crack running to the bark</title>
+</svg>
+<label id="stumplabel" for="stumpring" hidden>Lay a pin on a ring, counting outward from the pith</label>
+<input id="stumpring" type="range" min="1" max="1" value="1" hidden>
+<output id="stumpsaid" for="stumpring" aria-live="polite">The rings cannot be counted without the page's machinery, which is the saw. Uncut, it may be assumed to have as many as it has things in it.</output>
+<p>It is not quite round, having leaned a little toward the light, which on a page comes from the top. The
+   crack is a drying shake and opened after the cut; it goes with the grain and means nothing. This account
+   is in there too, close under the bark, and what comes after it will bury it.</p>
+<script>
+// The stump. The rings are the page's own sections in the order they stand, each as wide as the square root
+// of what it says. Every ring is the same shape at a different size, so no two can cross.
+(function () {
+  var svg = document.getElementById('stumpface'), pin = document.getElementById('stumpring'),
+      out = document.getElementById('stumpsaid'), label = document.getElementById('stumplabel');
+  if (!svg || !pin || !out || !svg.createSVGPoint) return;
+  var NS = 'http://www.w3.org/2000/svg', C = 160, PITH = 3, OUT = 136, STEPS = 90;
+  function lean(a) { return 1 + 0.04 * Math.sin(a + 0.6) + 0.022 * Math.sin(2 * a + 2.1) + 0.012 * Math.sin(5 * a + 4); }
+  function ring(r, cls) {
+    var d = '', i, a, k;
+    for (i = 0; i < STEPS; i++) {
+      a = i / STEPS * 2 * Math.PI; k = r * lean(a);
+      d += (i ? 'L' : 'M') + (C + k * Math.cos(a)).toFixed(1) + ' ' + (C + k * Math.sin(a)).toFixed(1);
+    }
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d + 'Z');
+    if (cls) p.setAttribute('class', cls);
+    svg.appendChild(p);
+    return p;
+  }
+  var years = [].map.call(document.querySelectorAll('body > section[id]'), function (s) {
+    var h = s.querySelector('h2');
+    return { id: s.id, name: h ? h.textContent.replace(/\s+/g, ' ').trim() : '', w: Math.sqrt((s.textContent || '').length + 400) };
+  });
+  if (years.length < 3) return;
+  var sum = years.reduce(function (t, y) { return t + y.w; }, 0), mean = sum / years.length, r = PITH;
+  years.forEach(function (y, i) {
+    y.inner = r; r += y.w / sum * (OUT - PITH); y.outer = r;
+    ring(r).setAttribute('stroke-opacity', (0.35 + 0.5 * ((i * 7) % 5) / 4).toFixed(2));
+  });
+  var dot = document.createElementNS(NS, 'circle');
+  dot.setAttribute('cx', C); dot.setAttribute('cy', C); dot.setAttribute('r', 1.4);
+  svg.appendChild(dot);
+  ring(OUT + 2.5, 'bark');
+  var shake = document.createElementNS(NS, 'path'), sa = 2.45;
+  shake.setAttribute('class', 'shake');
+  shake.setAttribute('d', 'M' + (C + 38 * Math.cos(sa)).toFixed(1) + ' ' + (C + 38 * Math.sin(sa)).toFixed(1)
+    + 'L' + (C + 90 * Math.cos(sa + 0.02)).toFixed(1) + ' ' + (C + 90 * Math.sin(sa + 0.02)).toFixed(1)
+    + 'L' + (C + (OUT + 4) * lean(sa) * Math.cos(sa - 0.01)).toFixed(1) + ' ' + (C + (OUT + 4) * lean(sa) * Math.sin(sa - 0.01)).toFixed(1));
+  svg.appendChild(shake);
+  var mark = ring(years[0].outer, 'mark');
+  function say(n) {
+    var y = years[n - 1], broad = y.w / mean;
+    mark.setAttribute('d', ring(y.outer, 'mark').getAttribute('d'));
+    svg.removeChild(svg.lastChild);
+    out.textContent = 'Ring ' + n + ' of ' + years.length + (n === 1 ? ', next the pith' : n === years.length ? ', under the bark' : '') + ': ';
+    var a = document.createElement('a');
+    a.href = '#' + y.id; a.textContent = y.name || y.id;
+    out.appendChild(a);
+    out.appendChild(document.createTextNode(y.id === 'stump' ? '. This one. It is still green.'
+      : broad > 1.35 ? '. A broad ring; it had a great deal to say.'
+      : broad < 0.75 ? '. A narrow ring, and close-grained.'
+      : '. A middling ring.'));
+  }
+  function at(e) {
+    var p = svg.createSVGPoint(), m = svg.getScreenCTM();
+    if (!m) return;
+    p.x = e.clientX; p.y = e.clientY; p = p.matrixTransform(m.inverse());
+    var dx = p.x - C, dy = p.y - C, k = Math.sqrt(dx * dx + dy * dy) / lean(Math.atan2(dy, dx)), n = years.length;
+    for (var i = 0; i < years.length; i++) if (k <= years[i].outer) { n = i + 1; break; }
+    pin.value = n; say(n);
+  }
+  svg.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons) at(e); });
+  svg.addEventListener('pointerdown', at);
+  pin.max = years.length;
+  pin.addEventListener('input', function () { say(+pin.value); });
+  svg.removeAttribute('hidden'); pin.hidden = label.hidden = false;
+  out.textContent = 'There are ' + years.length + ' rings, counted twice and agreeing. Lay a pin on one, or run a finger across the face.';
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
