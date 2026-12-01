@@ -1,0 +1,197 @@
+# world.po -- the world, put into the local language, a phrase at a time.
+#
+# Everything else here says the world in the visitor's words. This is the
+# sheet a program keeps so that it can say the same things in somebody
+# else's: on the left what was written, on the right what is to be shown
+# in its place. Translators fill in the right. The program never reads the
+# left again once it has the right, which is how a greeting gets lost.
+#
+# The language is the one in the phrasebook: eight marks for twenty-six
+# letters. Going in is exact, and every line below may be checked against
+# the phrasebook by hand. Coming back out is a matter of opinion, and no
+# form exists for that.
+#
+# To have a machine take it:
+#
+#   msgfmt --check --statistics -o world.mo world.po
+#
+# It will say how many were done, how many are doubtful, and how many were
+# left. The numbers are given at the foot, so that the machine may be
+# checked as well.
+#
+# In this form a line that begins with a hash is a remark and is passed
+# over. In the world the hash is high ground. The translator worked in the
+# valleys, as the hours were kept, and looked up a good deal.
+#
+# Translators:
+#   A local, by ear, over water.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hello world 1\n"
+"Report-Msgid-Bugs-To: nobody@elsewhere.invalid\n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: A local <nobody@elsewhere.invalid>\n"
+"Language-Team: The inhabitants, of whom there are none\n"
+"Language: en@world\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The greeting. It is the first thing on the page and the only thing the
+#. page has ever said without being asked. Do not improve it.
+#: index.html
+msgid "hello world"
+msgstr ":~~~o  oo~~#"
+
+#. The customary way. Somebody sent it in as a correction. The language has
+#. no mark for a comma, the Commas being under water at the time, so the
+#. comma was left where it was found and the machine has been told that the
+#. translator is not sure. The machine will not use an entry marked like
+#. this. It says the plain one instead. That is the fourth reason.
+#: comma.patch
+#, fuzzy
+#| msgid "hello world"
+msgid "hello, world!"
+msgstr ":~~~o,  oo~~#!"
+
+#. The form insists on asking what to say when there is more than one.
+#. The phrasebook is clear: the plural is made by saying the word again
+#. further along the coast. The second line has never been shown to anyone.
+#: index.html
+#, c-format
+msgid "%d world"
+msgid_plural "%d worlds"
+msgstr[0] "%d  oo~~#"
+msgstr[1] "%d  oo~~#  oo~~#"
+
+#. Refusal.
+#: phrasebook.html
+msgctxt "said facing the visitor"
+msgid "no"
+msgstr "oo"
+
+#. Direction. It is the same word, and the form will not take the same
+#. word twice unless it is told that the circumstances differ. They do
+#. not. Most people end up going.
+#: phrasebook.html
+msgctxt "said facing the boat"
+msgid "on"
+msgstr "oo"
+
+#. And twice over it is two more things. Ask a local the time in the middle
+#. of the day and you are shown the sky. Nobody has minded.
+#: index.html
+msgctxt "overhead, at night"
+msgid "moon"
+msgstr "oooo"
+
+#: world.crontab
+msgctxt "overhead, by day"
+msgid "noon"
+msgstr "oooo"
+
+#. A coincidence. The inhabitants have asked that it not be brought up. The
+#. form requires that it be brought up, once each.
+#: phrasebook.html
+msgctxt "where you are"
+msgid "here"
+msgstr ":~~~"
+
+#: phrasebook.html
+msgctxt "where you are not"
+msgid "hell"
+msgstr ":~~~"
+
+#. The translator stopped at this one for some time. Note that every greeting
+#. in the language begins by saying it.
+#: index.html
+msgid "hello"
+msgstr ":~~~o"
+
+#: forecast.html
+msgid "sea"
+msgstr "-~~"
+
+#. The critic has written in about this entry. The letter is on file.
+#: phrasebook.html
+msgid "boat"
+msgstr "#o~-"
+
+#. The letter was about this entry.
+#: phrasebook.html
+msgid "goat"
+msgstr "#o~-"
+
+#: index.html
+msgid "flag"
+msgstr "-~~#"
+
+#: index.html
+msgid "it turns"
+msgstr ".-  -o~o-"
+
+#: phrasebook.html
+msgid "the sea is that way"
+msgstr "-:~  -~~  .-  -:~-  o~."
+
+#: phrasebook.html
+msgid "it is also that way"
+msgstr ".-  .-  ~~-o  -:~-  o~."
+
+#. Said on being given directions. See above, twice.
+#: phrasebook.html
+msgid "thank you"
+msgstr "-:~o#  .oo"
+
+#: kept.html
+msgid "nobody"
+msgstr "oo#o#."
+
+#. The language has no word for this, though it has a character for it.
+#. The character is not one of the eight. The marks could be set down
+#. letter for letter, like anything, and a local was asked to. The local
+#. looked at the request, and then at the sea, and the right-hand side is
+#. as it was handed back. The machine counts this as not done. Where the
+#. right is empty the program shows the left, so the word turns up in the
+#. middle of the local language in the visitor's spelling, exactly as
+#. foreign as it is.
+#: index.html
+msgid "Elsewhere"
+msgstr ""
+
+# What follows was translated once and is no longer asked for. The form
+# does not throw such things away. It keeps them at the bottom behind a
+# hash and a tilde, which is to say on the coast, at the water's edge,
+# in case they are wanted again.
+#
+# There are no tenses, a map showing everything at once. These two were
+# wanted for a single afternoon, by a visitor who was leaving.
+
+#~ msgid "it was"
+#~ msgstr ".-  o~-"
+
+#~ msgid "it will be"
+#~ msgstr ".-  o.~~  #~"
+
+#~ msgid "port"
+#~ msgstr "*o~-"
+
+#~ msgid "goodbye"
+#~ msgstr "#oo##.~"
+
+# At the foot, as promised. Not counting the sheet's own particulars at
+# the head, which the machine counts and nobody else would:
+#
+#   18 translated messages, 1 fuzzy translation, 1 untranslated message.
+#
+# Eighteen were done: the greeting, the two worlds as one, and sixteen
+# others. One is doubtful and has a comma in it. One was handed back. Four
+# are no longer asked for and are not in the count, the count being of
+# what is wanted.
+#
+# A machine that reports 19 has counted the head. It is not wrong.
+#
+# Getting the world back out of world.mo is another matter.
