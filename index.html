@@ -877,6 +877,71 @@ a world that will be exactly where they left it.</p>
 <small class="claim" id="door" hidden></small>
 <output id="fix" for="globe" aria-live="off">point at it and it will tell you where you are pointing.</output>
 </main>
+<style>
+  /* The lights. Not weather, not stars: strokes hung from the top of the first screen, some nights and not others. */
+  #borealis { position: absolute; left: 0; top: 0; margin: 0; z-index: -1; pointer-events: none; overflow: hidden;
+            font: 12px/1 ui-monospace, Menlo, Consolas, monospace; white-space: pre; color: #6fcf97; opacity: 0;
+            transition: opacity 4s linear; user-select: none; }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    #borealis { background: linear-gradient(#8f7fd0, #5fd79a 30%, #a5f0bd); -webkit-background-clip: text;
+              background-clip: text; color: transparent; }
+  }
+  @media (prefers-color-scheme: light), print, (forced-colors: active) { #borealis { display: none; } }
+</style>
+<script>
+// The lights. Whether tonight is a night for them is settled by the date on the visitor's own clock, so that
+// everyone under the same evening gets the same answer, and nobody can have them by asking.
+(function () {
+  var main = document.querySelector('main');
+  if (!main || !Math.imul) return;
+  var now = new Date(), hour = now.getHours();
+  if (hour < 21 && hour >= 4) return;
+  // A night runs past midnight and is still the same night, so it is named for the day it began on.
+  var eve = new Date(now.getTime() - 12 * 3600 * 1000),
+      key = eve.getFullYear() * 372 + eve.getMonth() * 31 + eve.getDate();
+  key = Math.imul(key ^ (key >>> 15), 0x2C1B3C6D); key = Math.imul(key ^ (key >>> 12), 0x297A2D39);
+  key = ((key ^ (key >>> 15)) >>> 0) % 3000;
+  if (key % 3) return;
+  var pre = document.createElement('pre'), probe = document.createElement('span');
+  pre.id = 'borealis'; pre.setAttribute('aria-hidden', 'true');
+  probe.textContent = '||||||||||';
+  pre.appendChild(probe);
+  main.insertBefore(pre, main.firstChild);
+  var cw = probe.getBoundingClientRect().width / 10 || 7.2, INK = ' .::!!||||',
+      still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw() {
+    var t = Date.now() / 1000, cols = Math.min(400, Math.floor(main.clientWidth / cw)),
+        rows = Math.max(8, Math.min(40, Math.floor(main.clientHeight * 0.3 / 12))), out = [], x, y;
+    var edge = [], ray = [];
+    for (x = 0; x < cols; x++) {
+      // Where the curtain's hem hangs in this column, and how bright this fold of it is.
+      edge[x] = rows * (0.62 + 0.2 * Math.sin(x * 0.045 + t * 0.07) + 0.13 * Math.sin(x * 0.13 - t * 0.11 + key));
+      ray[x] = (0.55 + 0.45 * Math.sin(x * 0.8 + 3 * Math.sin(x * 0.09 + t * 0.23)))
+             * (0.6 + 0.4 * Math.sin(x * 0.021 - t * 0.05 + key * 0.7));
+    }
+    for (y = 0; y < rows; y++) {
+      var line = '';
+      for (x = 0; x < cols; x++) {
+        var up = edge[x] - y, b = up < 0 ? 0 : ray[x] * Math.exp(-up / (rows * 0.5));
+        line += b <= 0.12 ? ' ' : INK.charAt(Math.min(9, Math.floor(b * 11)));
+      }
+      out.push(line);
+    }
+    pre.textContent = out.join('\n');
+    // The whole of it swells and fails over some minutes, and is at times not there at all.
+    var swell = 0.5 + 0.45 * Math.sin(t / 173 + key) + 0.3 * Math.sin(t / 61);
+    pre.style.opacity = (0.75 * Math.max(0, Math.min(1, swell))).toFixed(2);
+  }
+  draw();
+  if (still) return;
+  setInterval(function () {
+    if (document.hidden || main.getBoundingClientRect().bottom < 0) return;
+    var h = new Date().getHours();
+    if (h < 21 && h >= 4) { pre.style.opacity = 0; return; }
+    draw();
+  }, 220);
+})();
+</script>
 <aside id="consent" aria-label="a notice about cookies">
 <style>
   #consent { max-width: 30rem; width: 100%; box-sizing: border-box; margin: 0 0 4rem; padding: 1rem 1.2rem 1.1rem;
@@ -1151,6 +1216,12 @@ which is more than anyone has seen. A map has no time of day. North is up, by a 
    on the night side, which gets no other weather. It falls to the bottom, that being what the bottom of a globe
    is for, and lies along it a while, and is gone. The caps are found to be the same size afterwards. Nobody has
    explained this, and the ice has not been asked.</p>
+<p class="wx">The Asterisk Caps have a second weather, which is not theirs and does not come down. About one night
+   in three, by your clock and not the world's, something hangs from the top of the page for a while: green, mostly,
+   and drawn in strokes, like rain that has thought better of it. It is only there after nine and before four. It is
+   not in the paper edition, which has no night to hang it in, and it cannot be sent for. It comes and goes while you
+   watch, and a visitor who arrives on the wrong night is told what such visitors are always told, that it was
+   better yesterday.</p>
 <p class="wx">The world cannot leave, but its address can, and when the address is handed on somewhere that shows
    pictures, <a href="card.png">a likeness</a> goes ahead of it. It was taken once, on a clear afternoon, and does not turn.
    The At is in it. The Caret is not, having been asked to hold still. People who have seen only the likeness
