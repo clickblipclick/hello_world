@@ -992,7 +992,15 @@ which is more than anyone has seen. A map has no time of day. North is up, by a 
   <dd>Small, curled, and fastened to the bottom, where they wait for the sentence to go on. They are under
       water nearly always and are uncovered only at the lowest of the ebb, for about as long as it takes
       to draw breath, which is what they are for. The only life so far reported. They have not confirmed it.</dd>
+  <dt>The Equals <span>=</span></dt>
+  <dd>Not a place, and entered here under protest. Something has been seen in open water: two short lines,
+      one above the other, lying level for about as long as it takes to say what they are, and then not there.
+      It comes up on the side that is looked at, by day or in the dark, and never twice in the same sea. The
+      bestiary has had a drawing of it for years and maintains that no animal has been observed, which was
+      true when it was written and is now a matter between the bestiary and whoever was watching. There is
+      no sort for it in the fount. Set it and it leaves a gap, which is the usual view of it.</dd>
 </dl>
+<aside class="pencil left"><span>THERE. no. gone. it was there, though. write that it was there.</span></aside>
 <p class="wx">The seas, having names, now also have <a href="forecast.html">a forecast</a>.</p>
 <p class="wx">The inhabitants, having none, nevertheless have a language, and it has <a href="phrasebook.html">a phrasebook</a>.</p>
 <p class="wx">Nobody has been there. For a visitor prepared to be very small, that <a href="ashore.html">can be arranged</a>.</p>
@@ -13136,7 +13144,7 @@ were only two of them.
       }
       out += '\n';
     }
-    el.textContent = bob(sail(plant(out)));
+    el.textContent = rise(bob(sail(plant(out))));
   }
   // The Dittos: weather. Cloud is a second, thinner set of waves laid over the first and let slip eastward,
   // so that it crosses land and sea alike and never sits over the same place twice in quite the same shape.
@@ -13203,6 +13211,26 @@ were only two of them.
     if (under !== '~' && under !== '-' && under !== '.') return out;
     return out.slice(0, at) + '^' + out.slice(at + 1);
   }
+  // The Equals: two eels, out of the bestiary, where they were drawn by somebody who had not seen them. They come
+  // up now and then in open water on the side that is facing, lie level for a few seconds, and go down again.
+  // Nothing sends for them and nothing is told when they have been. Under cloud they come up all the same.
+  var eels = null, due = Date.now() + 20000 + Math.random() * 40000;
+  function rise(out) {
+    var now = Date.now();
+    if (!eels && now > due) {
+      var p = [(Math.random() - 0.5) * 1.6, spin + (Math.random() - 0.5) * 2.2];
+      if (land(p[0], p[1])) return out;
+      eels = { at: p, till: now + 5000 + Math.random() * 3000 };
+    }
+    if (!eels) return out;
+    if (now > eels.till) { eels = null; due = now + 50000 + Math.random() * 100000; return out; }
+    var l = eels.at[1] - spin, c = Math.cos(eels.at[0]);
+    if (c * Math.cos(l) <= 0) return out;
+    var x = Math.floor((c * Math.sin(l) + 1) / 2 * W), y = Math.floor((Math.sin(eels.at[0]) + 1) / 2 * H);
+    var at = y * (W + 1) + x, under = out.charAt(at);
+    if (under !== '~' && under !== '-' && under !== '.') return out;
+    return out.slice(0, at) + '=' + out.slice(at + 1);
+  }
   // Where the pointer rests, the world reports itself: a position, and the gazetteer's name for it.
   var fix = document.getElementById('fix'), hx = -1, hy = -1;
   var names = { '#': 'The Hash', 'o': 'Oland', ':': 'The Colons', '~': 'The Tilde Sea',
@@ -13210,6 +13238,7 @@ were only two of them.
   names['!'] = 'The Exclamations. somebody was here; possibly you.';
   names['^'] = 'The Caret. the ship. it has seen you and is pretending it has not.';
   names['"'] = 'The Dittos. cloud. whatever is under it is having weather.';
+  names['='] = 'The Equals. two eels, level. you are seeing this, and will not be believed.';
   function point(e) {
     var r = el.getBoundingClientRect();
     hx = Math.floor((e.clientX - r.left) / r.width * W);
