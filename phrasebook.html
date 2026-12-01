@@ -31,6 +31,9 @@
   td.v { width: auto; padding-right: 0; word-break: normal; font-size: 1.05rem; line-height: 1.9; }
   .tr { color: #b9b6ac; line-height: 1.6; margin: 0 0 1rem; }
   .tr b { display: block; font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #6b7388; }
+  #talk td { padding: 0.5rem 0; }
+  #talk b { display: block; font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #6b7388; }
+  #talk small { display: block; font-size: 0.85rem; font-style: italic; color: #6b7388; margin-top: 0.15rem; }
   a { color: #7fb7a4; }
   footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; line-height: 1.55; }
 </style>
@@ -82,6 +85,15 @@ difficult about these. There is one word, and you have brought two meanings to i
 again further along the coast. A question is the same sentence said facing inland. There is no word for
 &ldquo;no&rdquo; that is not also the word for &ldquo;on&rdquo;, and so refusals are taken as directions, and
 most people end up going.</p>
+
+<h2>A conversation</h2>
+<p class="lede">For practice. It takes place on the quay, between a visitor and a local, and should be read
+aloud by two people standing some way apart. Where a line can be taken more than one way, the other ways are
+given underneath. The learner is advised to mean all of them.</p>
+<table id="talk"></table>
+<p class="lede">The visitor is now aboard, having declined. This is the usual outcome and the lesson is
+considered to have gone well. More advanced learners may repeat it from the other end of the quay, taking
+the other part, and will find that they board just the same.</p>
 
 <h2>The literature</h2>
 <p class="lede">There is one poem. It is three lines long and is given here whole, which is also how it is
@@ -153,6 +165,30 @@ only heard it said, by visitors, over water.</p>
     var tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
     a.className = 'g'; a.textContent = put(phrases[p]).glyphs; b.textContent = phrases[p];
     tr.appendChild(a); tr.appendChild(b); table.appendChild(tr);
+  }
+  // The conversation. Who speaks, what is said, and what else was said by saying it.
+  var lines = [['Visitor', 'good morning', ''],
+               ['Local', 'good morning', 'Or: good evening is elsewhere. Both are true at any hour.'],
+               ['Visitor', 'is this the ferry', ''],
+               ['Local', 'it is free', 'Or: it is a tree. Or: it is the fare. The local has answered three questions and been asked one.'],
+               ['Visitor', 'how much is the fare', 'Also: how much is free. Put that way it needs no answer, but one is given, out of politeness.'],
+               ['Local', 'it is 4', 'Or any other figure. Pay what you have. Change is given in the same amount.'],
+               ['Visitor', 'when does it come', 'Also: when does it home. The ferry does both at once and so is never away.'],
+               ['Local', 'at noon', 'Or: at moon. Be on the quay for both.'],
+               ['Visitor', 'is it far', ''],
+               ['Local', 'it is sea', 'It is far. It is also tea, and a cup is handed over at this point. Take it.'],
+               ['Visitor', 'no thank you', 'A mistake, though the standard one. See under grammar.'],
+               ['Local', 'on you go', 'Said kindly, with a hand at the elbow.'],
+               ['Visitor', 'i am on the boat', 'Also: i am no the boat. The visitor has become a refusal and is carried anyway.'],
+               ['Local', 'so is everyone', '']];
+  var talk = document.getElementById('talk');
+  for (var t = 0; t < lines.length; t++) {
+    var row = document.createElement('tr'), g = document.createElement('td'), e = document.createElement('td'),
+        who = document.createElement('b'), note = document.createElement('small');
+    g.className = 'g'; g.textContent = put(lines[t][1]).glyphs;
+    who.textContent = lines[t][0]; e.appendChild(who); e.appendChild(document.createTextNode(lines[t][1]));
+    if (lines[t][2]) { note.textContent = lines[t][2]; e.appendChild(note); }
+    row.appendChild(g); row.appendChild(e); talk.appendChild(row);
   }
   var say = document.getElementById('say'), said = document.getElementById('said'), loss = document.getElementById('loss');
   function count(ways) {
