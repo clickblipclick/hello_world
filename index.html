@@ -12067,6 +12067,88 @@ were only two of them.
    sea either side is not there to be selected.</p>
 <p class="small">Read aloud it is not round at all. It is about a minute long.</p>
 </section>
+<section id="pie">
+<style>
+  /* The pie. The greeting, cut by letter. It is one background and no drawing: a gradient that goes round
+     instead of across, with every colour stopped hard where the next begins. Each of the eleven characters
+     is a turn of 360/11 degrees. The space has a slice like the others, and its colour is none, so that
+     the page shows through it. A hair of nothing is left between slices, which is the knife. */
+  #pie { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box;
+         --l: #7fb7a4; --o: #d9cfa6; --h: #b9b6ac; --e: #6b7388; --w: #4f8f7c; --r: #a89a63; --d: #8d94a8;
+         --t: calc(360deg / 11); --k: 0.5deg; }
+  #pie h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #pie p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #pie p.lede { color: #6b7388; font-style: italic; margin-bottom: 2rem; }
+  #pie .dish { width: min(15rem, 70vw); aspect-ratio: 1; margin: 0 auto 2rem; border-radius: 50%;
+               outline: 1px solid #263048; outline-offset: 0.5rem;
+               forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+               background: conic-gradient(
+                 var(--l) 0 calc(3 * var(--t) - var(--k)), transparent 0 calc(3 * var(--t)),
+                 var(--o) 0 calc(5 * var(--t) - var(--k)), transparent 0 calc(5 * var(--t)),
+                 var(--h) 0 calc(6 * var(--t) - var(--k)), transparent 0 calc(6 * var(--t)),
+                 var(--e) 0 calc(7 * var(--t) - var(--k)), transparent 0 calc(7 * var(--t)),
+                 var(--w) 0 calc(8 * var(--t) - var(--k)), transparent 0 calc(8 * var(--t)),
+                 var(--r) 0 calc(9 * var(--t) - var(--k)), transparent 0 calc(9 * var(--t)),
+                 var(--d) 0 calc(10 * var(--t) - var(--k)), transparent 0); }
+  #pie table { width: 100%; border-collapse: collapse; margin: 0 0 1.4rem; font-variant-numeric: tabular-nums; }
+  #pie caption { caption-side: bottom; text-align: left; padding-top: 0.7rem; font-size: 0.85rem;
+                 font-style: italic; color: #6b7388; }
+  #pie th, #pie td { padding: 0.35rem 0.4rem; text-align: left; font-weight: normal; color: #b9b6ac;
+                     border-bottom: 1px dotted #263048; }
+  #pie thead th { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7388;
+                  border-bottom-style: solid; }
+  #pie td.n, #pie th.n { text-align: right; }
+  #pie tbody th { font: 1rem ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; white-space: nowrap; }
+  #pie tbody th i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.6rem; vertical-align: -0.05rem;
+                    border: 1px solid #6b7388; box-sizing: border-box; background: var(--c, none);
+                    forced-color-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #pie tfoot td, #pie tfoot th { border-bottom: 0; border-top: 1px solid #263048; color: #d9cfa6; }
+  #pie .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #pie { --l: #2f6f5e; --o: #c9a646; --h: #8c8a80; --e: #3d4353; --w: #7fb7a4; --r: #8a6a1f; --d: #9aa3bd; }
+    #pie h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #pie p, #pie th, #pie td { color: #3d4353; }
+    #pie p.lede, #pie .small, #pie caption, #pie thead th { color: #6a6f7d; }
+    #pie tbody th { color: #14171f; }
+    #pie .dish { outline-color: #cfc8b6; }
+    #pie th, #pie td, #pie tfoot td, #pie tfoot th { border-color: #cfc8b6; }
+    #pie tfoot td, #pie tfoot th { color: #8a6a1f; }
+  }
+  @media print {
+    #pie h2, #pie p, #pie th, #pie td, #pie caption, #pie tbody th { color: #000; border-color: #000; }
+    #pie .dish { outline-color: #000; }
+  }
+</style>
+<h2>The pie</h2>
+<p class="lede">Nearly everything here has been counted, and the count was always given in a sentence. Somebody
+   asked whether it could not, just once, be shown round and in colours, as is done at meetings.</p>
+<div class="dish" role="img" aria-label="a pie chart of the eleven characters in hello world. The l has three slices' worth, a little over a quarter. The o has two. The h, e, w, r and d have one each. The last slice, between the d and the top, is the space, and has no colour: the page shows through it."></div>
+<table>
+  <caption>Read clockwise from the top. The order is by helping, and then by arrival.</caption>
+  <thead>
+    <tr><th scope="col">Sort</th><th scope="col" class="n">Times</th><th scope="col" class="n">Share</th><th scope="col">Remarks</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row"><i style="--c: var(--l)"></i>l</th><td class="n">3</td><td class="n">27.3%</td><td>Twice running, and then once more abroad.</td></tr>
+    <tr><th scope="row"><i style="--c: var(--o)"></i>o</th><td class="n">2</td><td class="n">18.2%</td><td>One to a word. The fair-minded letter.</td></tr>
+    <tr><th scope="row"><i style="--c: var(--h)"></i>h</th><td class="n">1</td><td class="n">9.1%</td><td>Went first. Was not paid extra for it.</td></tr>
+    <tr><th scope="row"><i style="--c: var(--e)"></i>e</th><td class="n">1</td><td class="n">9.1%</td><td>Commonest letter in the language. Not here.</td></tr>
+    <tr><th scope="row"><i style="--c: var(--w)"></i>w</th><td class="n">1</td><td class="n">9.1%</td><td>Widest. Gets the same slice regardless.</td></tr>
+    <tr><th scope="row"><i style="--c: var(--r)"></i>r</th><td class="n">1</td><td class="n">9.1%</td><td>No complaints on file.</td></tr>
+    <tr><th scope="row"><i style="--c: var(--d)"></i>d</th><td class="n">1</td><td class="n">9.1%</td><td>Last, and so served last.</td></tr>
+    <tr><th scope="row"><i></i><span aria-label="the space">&nbsp;</span></th><td class="n">1</td><td class="n">9.1%</td><td>The space. Its slice was cut and left on the plate.</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">All</th><td class="n">11</td><td class="n">100.1%</td><td>The odd tenth is rounding, eight times over.</td></tr>
+  </tfoot>
+</table>
+<p>The slice with nothing in it is not missing. It is exactly as big as the h's, and was measured with the same
+   knife. Take it away and the pie closes up into ten, and the greeting into one long word that nobody says.</p>
+<p>Seven letters share ten places, which is why it could be said so early by so many machines. A pie of the
+   whole alphabet would have nineteen slices like the space's, all of them for letters that were not asked.</p>
+<p class="small">No crust was shown, the chart having been drawn by someone who had only heard pies described.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
