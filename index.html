@@ -12467,6 +12467,142 @@ were only two of them.
 <p class="small">No check digit. The pattern allows one and nobody insisted. If the scanner says anything other
    than HELLO WORLD, it is the scanner.</p>
 </section>
+<section id="baro">
+<style>
+  /* The barometer. An aneroid one, the kind that hangs in a hall and is tapped on the way out. The needle
+     sticks, as they all do, and shows the pressure of a while ago until somebody knocks on the glass. */
+  #baro { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #baro h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #baro p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #baro p.lede { color: #6b7388; font-style: italic; }
+  #baro .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #baroglass { display: block; width: 15rem; max-width: 100%; margin: 1.6rem auto 0.6rem; padding: 0;
+               background: none; border: 0; border-radius: 50%; cursor: pointer; }
+  #baroglass:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 4px; }
+  #baro svg { display: block; width: 100%; height: auto; }
+  #baro .case { fill: #141b2d; stroke: #8a7a4a; stroke-width: 3; }
+  #baro .ticks { fill: none; stroke: #b9b6ac; stroke-width: 6; stroke-dasharray: 0.8 11.766; }
+  #baro .inches { fill: none; stroke: #b9b6ac; stroke-width: 10; stroke-dasharray: 1.2 124.464; }
+  #baro text { font: 8px Georgia, serif; fill: #b9b6ac; text-anchor: middle; letter-spacing: 0.08em; }
+  #baro text.num { font: 9px ui-monospace, Menlo, Consolas, monospace; fill: #6b7388; letter-spacing: 0; }
+  #baro text.maker { font-size: 5.5px; font-style: italic; fill: #6b7388; }
+  #baroneedle, #baromark { transform-origin: 100px 100px; transition: transform 0.9s cubic-bezier(0.3, 2.2, 0.5, 1); }
+  #baroneedle { stroke: #e8e6df; stroke-width: 1.6; stroke-linecap: round; }
+  #baromark { stroke: #c9a94e; stroke-width: 1; }
+  #baromark circle { fill: #c9a94e; stroke: none; }
+  #baro .boss { fill: #8a7a4a; }
+  #barosays { display: block; min-height: 3.2em; text-align: center; color: #d9cfa6;
+              font: 0.85rem/1.6 ui-monospace, Menlo, Consolas, monospace; margin: 0 0 0.8rem; }
+  #baroset { display: block; margin: 0 auto 1.6rem; font: 0.8rem ui-monospace, Menlo, Consolas, monospace;
+             letter-spacing: 0.05em; color: #7fb7a4; background: none; border: 1px solid #7fb7a4;
+             padding: 0.5em 1em; cursor: pointer; }
+  #baroset:hover, #baroset:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  @media (prefers-reduced-motion: reduce) { #baroneedle, #baromark { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #baro h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #baro p { color: #3d4353; }
+    #baro p.lede, #baro .small { color: #6a6f7d; }
+    #baro .case { fill: #fbf8ee; stroke: #8a6a1f; }
+    #baro .ticks, #baro .inches { stroke: #3d4353; }
+    #baro text { fill: #3d4353; }
+    #baro text.num, #baro text.maker { fill: #6a6f7d; }
+    #baroneedle { stroke: #1d2433; }
+    #baromark { stroke: #8a6a1f; }
+    #baromark circle, #baro .boss { fill: #8a6a1f; }
+    #barosays { color: #8a6a1f; }
+    #baroset { color: #2f6f5e; border-color: #2f6f5e; }
+    #baroset:hover, #baroset:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    #baroglass:focus-visible { outline-color: #2f6f5e; }
+  }
+  @media print { #baro h2, #baro p, #baro .small { color: #000; border-color: #000; } #baroset { display: none; } }
+  @media (forced-colors: active) { #baro svg { forced-color-adjust: none; } }
+</style>
+<h2>The barometer</h2>
+<p class="lede">Hung by the door, where they are always hung, so that it can be consulted by people who have
+   already decided to go out.</p>
+<button type="button" id="baroglass" aria-describedby="barosays">
+<svg viewBox="0 0 200 200" role="img" aria-label="a barometer dial, marked from stormy to very dry; tap the glass">
+  <circle class="case" cx="100" cy="100" r="97"/>
+  <path class="ticks" d="M43.43 156.57 A80 80 0 1 1 156.57 156.57 l-0.6 0.6"/>
+  <path class="inches" d="M43.43 156.57 A80 80 0 1 1 156.57 156.57 l-0.9 0.9"/>
+  <path id="baroarc" fill="none" d="M58.99 141.01 A58 58 0 1 1 141.01 141.01"/>
+  <text><textPath href="#baroarc" startOffset="8%">Stormy</textPath></text>
+  <text><textPath href="#baroarc" startOffset="30%">Rain</textPath></text>
+  <text><textPath href="#baroarc" startOffset="50%">Change</textPath></text>
+  <text><textPath href="#baroarc" startOffset="70%">Fair</textPath></text>
+  <text><textPath href="#baroarc" startOffset="91%">Very dry</textPath></text>
+  <text class="num" x="70" y="136">28</text><text class="num" x="70" y="73">29</text>
+  <text class="num" x="130" y="73">30</text><text class="num" x="130" y="136">31</text>
+  <text class="maker" x="100" y="150">Compensated</text>
+  <text class="maker" x="100" y="158">for nothing</text>
+  <g id="baromark" style="transform: rotate(9deg)"><line x1="100" y1="100" x2="100" y2="24"/><circle cx="100" cy="24" r="2.2"/></g>
+  <line id="baroneedle" x1="100" y1="114" x2="100" y2="30" style="transform: rotate(9deg)"/>
+  <circle class="boss" cx="100" cy="100" r="4.5"/>
+</svg>
+</button>
+<output id="barosays">Tap the glass.</output>
+<button type="button" id="baroset">Set the marker</button>
+<p>The long hand is the pressure. It is not to be believed until the glass has been knocked, because the
+   works inside are a sealed tin with most of the air taken out, a spring, and a length of chain, and none
+   of the three is in any hurry. Left alone the hand shows the weather of some hours back. Knocked, it lets
+   go and swings to where it ought to have been, and the direction it swings in is the whole forecast:
+   up is better, down is worse, and no movement means the knock was wasted and the weather is the same.</p>
+<p>The brass hand does nothing by itself. It is turned from the front to lie over the long one and then left,
+   so that whoever comes next can see how far the weather has got without them. This one keeps its place
+   between visits, on your side of the glass and nowhere else. Set it, go away, and come back to be told
+   what you missed.</p>
+<p class="small">The scale is in inches of mercury. There is no mercury. The words round the dial were
+   settled long ago by someone who had not seen this weather, and <i>Very dry</i> has never yet been reached,
+   there being nothing here to dry.</p>
+<script>
+  (function () {
+    var glass = document.getElementById('baroglass'), needle = document.getElementById('baroneedle'),
+        mark = document.getElementById('baromark'), says = document.getElementById('barosays'),
+        set = document.getElementById('baroset');
+    if (!glass || !needle || !mark || !says || !set) return;
+    // The weather: three slow swells of different lengths laid over one another, read off the clock, so that
+    // everyone who looks at the same moment is under the same sky. Hours in, inches out.
+    function pressure(h) {
+      return 29.6 + 0.6 * Math.sin(h / 19) + 0.35 * Math.sin(h / 5.3 + 1.7) + 0.12 * Math.sin(h / 1.3 + 0.4);
+    }
+    function now() { return Date.now() / 3600000; }
+    function turn(el, p) { el.style.transform = 'rotate(' + ((Math.min(31, Math.max(28, p)) - 28) * 90 - 135).toFixed(1) + 'deg)'; }
+    function word(p) { return p < 28.6 ? 'Stormy' : p < 29.2 ? 'Rain' : p < 29.8 ? 'Change' : p < 30.4 ? 'Fair' : 'Very dry'; }
+    function drift(d) { return d > 0.02 ? 'rising' : d < -0.02 ? 'falling' : 'steady'; }
+    var shown = pressure(now() - 3), kept = null, knocked = false;
+    try { kept = parseFloat(localStorage.getItem('hw-baro-mark')); } catch (e) {}
+    if (!(kept >= 28 && kept <= 31)) kept = null;
+    turn(needle, shown);
+    turn(mark, kept === null ? shown : kept);
+    glass.addEventListener('click', function () {
+      var p = pressure(now()), was = shown, line;
+      if (knocked && Math.abs(p - was) < 0.005) {
+        // Nothing new to say. The hand shivers and comes back, which is all a second knock ever gets.
+        turn(needle, p + 0.04);
+        setTimeout(function () { turn(needle, p); }, 160);
+        says.textContent = p.toFixed(2) + '. ' + word(p) + '. It has said what it knows.';
+        return;
+      }
+      turn(needle, p);
+      line = p.toFixed(2) + ' and ' + drift(p - was) + '. ' + word(p) + '.';
+      if (kept !== null && !knocked) {
+        line += Math.abs(p - kept) < 0.02 ? ' Just where you left the marker.'
+              : ' You left the marker at ' + kept.toFixed(2) + ': ' + (p > kept ? 'it has come up' : 'it has gone down') + ' since.';
+      }
+      says.textContent = line;
+      shown = p; knocked = true;
+    });
+    set.addEventListener('click', function () {
+      kept = shown;
+      turn(mark, kept);
+      try { localStorage.setItem('hw-baro-mark', kept.toFixed(2)); } catch (e) {}
+      says.textContent = knocked ? 'Marker set at ' + kept.toFixed(2) + '.'
+                                 : 'Marker set at ' + kept.toFixed(2) + ', over a hand that has not been knocked.';
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
