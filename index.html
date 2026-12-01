@@ -12761,6 +12761,164 @@ were only two of them.
   })();
 </script>
 </section>
+<section id="gaps">
+<style>
+  /* The gaps. What grows in them is laid over the page, not put into it, so that nothing already here has to move. */
+  #gaps { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #gaps h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #gaps p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #gaps p.lede { color: #6b7388; font-style: italic; }
+  #gaps output { display: block; min-height: 1.55em; margin: 0 0 0.9rem; padding-left: 0.9rem; line-height: 1.55;
+                 border-left: 1px solid #263048; color: #d9cfa6; }
+  #gaps button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #gaps button:hover, #gaps button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #gaps button[hidden] { display: none; }
+  #weeds { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+  #weeds i { position: absolute; width: 1.4rem; margin-left: -0.7rem; text-align: center; cursor: pointer;
+             font: normal 1.05rem/1 Georgia, serif; color: #3f6f63; user-select: none; -webkit-user-select: none;
+             transform-origin: 50% 100%; transition: opacity 0.4s, transform 0.4s; }
+  #weeds i.out { opacity: 0; transform: translateY(-0.5rem) rotate(14deg); }
+  #weeds i.up { color: #5c9a86; }
+  #weeds i.up::before { content: "*"; position: absolute; left: 0; right: 0; bottom: 88%; font-size: 0.7em; color: #d9cfa6; }
+  @media screen and (prefers-color-scheme: light) {
+    #gaps h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #gaps p { color: #3d4353; }
+    #gaps p.lede { color: #6a6f7d; }
+    #gaps output { color: #8a6a1f; border-color: #cfc8b6; }
+    #gaps button { color: #2f6f5e; border-color: #2f6f5e; }
+    #gaps button:hover, #gaps button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    #weeds i { color: #8fb3a8; }
+    #weeds i.up { color: #4f8a78; }
+    #weeds i.up::before { color: #8a6a1f; }
+  }
+  @media (prefers-reduced-motion: reduce) { #weeds i { transition: none; } }
+  @media print {
+    #gaps h2, #gaps p, #gaps output { color: #000; border-color: #000; }
+    #gaps button, #weeds { display: none; }
+  }
+</style>
+<h2>The gaps</h2>
+<p class="lede">Between each thing on this page and the next there is a strip of nothing, six lines deep, put there
+   so that the things would not touch. Nobody was asked to look after it.</p>
+<p>It turns out that nothing, left alone, does not stay nothing. While the page is open and no one is doing
+   anything to it, something comes up in the gaps: a full stop first, which is a seed, then a comma, which is
+   a seed that has made up its mind, and after that it goes on upward through whatever letters are most like
+   a stalk. Left long enough it flowers, with an asterisk, there being no other flower in the case.</p>
+<p>They also come up while you are away, more slowly, the page being shut and the light poor. A visitor back
+   after a week will find it has been a week. They are not counted against anyone.</p>
+<output id="weedcount" aria-live="polite">The gaps cannot be inspected without the page's machinery, and without it nothing grows in them either. They are clear.</output>
+<p>A weed is pulled by pressing on it. It comes out whole. For those who would sooner not go round on their
+   knees, or cannot, there is a hoe.</p>
+<button id="hoe" type="button" hidden>hoe the gaps</button>
+<script>
+// The gaps. Weeds are kept in one layer laid over the whole page and placed by measuring the section each
+// one belongs to, so that no section gains a child and no gap changes size. What is growing is remembered
+// on the reader's own machine, with the hour it was last looked at, and the absence is grown on return.
+(function () {
+  var out = document.getElementById('weedcount'), hoe = document.getElementById('hoe');
+  if (!out || !hoe || !document.body.getBoundingClientRect) return;
+  var STAGES = ['.', ',', 'ı', 'r', 'γ', 'Y', 'ψ'], FULL = STAGES.length, MOST = 36;
+  var TICK = 25000, AWAY = 3600000, IDLE = 20000;
+  var layer = document.createElement('div');
+  layer.id = 'weeds'; layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+  var weeds = [], touched = Date.now(), said = -1;
+  function beds() {
+    return [].filter.call(document.querySelectorAll('body > section[id]'), function (s) {
+      return s.offsetHeight > 0 && parseFloat(getComputedStyle(s).paddingBottom) >= 56;
+    });
+  }
+  function keep() {
+    try {
+      localStorage.setItem('weeds', JSON.stringify({ at: Date.now(), w: weeds.map(function (w) { return [w.bed, w.x, w.y, w.s]; }) }));
+    } catch (err) {}
+  }
+  function draw(w) {
+    w.el.textContent = STAGES[Math.min(w.s, FULL - 1)];
+    w.el.className = (w.s >= FULL ? 'up' : '') + (w.fresh ? ' out' : '');
+  }
+  function place() {
+    weeds.forEach(function (w) {
+      var s = document.getElementById(w.bed);
+      if (!s || !s.offsetHeight) { w.el.style.display = 'none'; return; }
+      var r = s.getBoundingClientRect(), pad = parseFloat(getComputedStyle(s).paddingBottom) || 0;
+      w.el.style.display = '';
+      w.el.style.left = (r.left + window.pageXOffset + r.width * w.x) + 'px';
+      w.el.style.top = (r.bottom + window.pageYOffset - pad * w.y - 17) + 'px';
+    });
+  }
+  function say() {
+    var n = weeds.length, up = weeds.filter(function (w) { return w.s >= FULL; }).length;
+    hoe.hidden = !n;
+    if (n === said) return;
+    said = n;
+    out.textContent = !n ? 'The gaps are clear. This is not expected to last.'
+      : (n === 1 ? 'There is one thing growing in the gaps' : 'There are ' + n + ' things growing in the gaps')
+        + (up ? ', and ' + (up === n ? (n === 1 ? 'it is' : 'all of them are') : up + ' of them ' + (up === 1 ? 'is' : 'are')) + ' in flower.' : '.')
+        + (n >= MOST ? ' That is all the gaps will hold.' : '');
+  }
+  function plant(w, fresh) {
+    w.el = document.createElement('i');
+    w.fresh = fresh;
+    w.el.addEventListener('click', function () { pull(w); });
+    draw(w);
+    layer.appendChild(w.el);
+    weeds.push(w);
+    if (fresh) setTimeout(function () { w.fresh = false; draw(w); }, 60);
+  }
+  function pull(w) {
+    var i = weeds.indexOf(w);
+    if (i < 0) return;
+    weeds.splice(i, 1);
+    w.el.className += ' out';
+    setTimeout(function () { if (w.el.parentNode) layer.removeChild(w.el); }, 450);
+    touched = Date.now(); said = -1; say(); keep();
+  }
+  // One turn of the season: either something new comes up, or something already up gets on with it.
+  function grow(quiet) {
+    var young = weeds.filter(function (w) { return w.s < FULL; });
+    if (weeds.length < MOST && (!young.length || Math.random() < 0.45)) {
+      var b = beds();
+      if (!b.length) return;
+      plant({ bed: b[Math.floor(Math.random() * b.length)].id, x: 0.06 + Math.random() * 0.88,
+              y: 0.2 + Math.random() * 0.5, s: 0 }, !quiet);
+    } else if (young.length) {
+      var w = young[Math.floor(Math.random() * young.length)];
+      w.s++; draw(w);
+    }
+  }
+  var away = 0;
+  try {
+    var k = JSON.parse(localStorage.getItem('weeds') || 'null');
+    if (k && k.w) {
+      k.w.slice(0, MOST).forEach(function (a) {
+        if (typeof a[0] === 'string' && a[1] >= 0 && a[1] <= 1 && a[2] >= 0 && a[2] <= 1)
+          plant({ bed: a[0], x: +a[1], y: +a[2], s: Math.max(0, Math.min(FULL, a[3] | 0)) }, false);
+      });
+      away = Math.min(120, Math.floor((Date.now() - k.at) / AWAY));
+    }
+  } catch (err) {}
+  while (away-- > 0) grow(true);
+  place(); say(); keep();
+  ['scroll', 'pointerdown', 'keydown', 'wheel'].forEach(function (e) {
+    window.addEventListener(e, function () { touched = Date.now(); }, { passive: true });
+  });
+  setInterval(function () {
+    if (document.hidden || Date.now() - touched < IDLE) return;
+    grow(false); place(); said = -1; say(); keep();
+  }, TICK);
+  hoe.addEventListener('click', function () {
+    weeds.slice().forEach(pull);
+    out.textContent = 'Hoed. The gaps are clear, and have been told so, and have taken no notice.';
+  });
+  window.addEventListener('resize', place);
+  window.addEventListener('load', place);
+  if (window.ResizeObserver) new ResizeObserver(place).observe(document.body);
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
