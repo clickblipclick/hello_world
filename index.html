@@ -13053,6 +13053,111 @@ were only two of them.
 })();
 </script>
 </section>
+<section id="well">
+<style>
+  /* The well. The page is as deep as it is long, and a stone takes as long to reach the bottom as a stone would. */
+  #well { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #well h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #well p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #well p.lede { color: #6b7388; font-style: italic; }
+  #well .shaft { position: relative; width: 2.6rem; height: 11rem; margin: 1.4rem auto 1.2rem; overflow: hidden;
+                 border: 1px solid #3a4560; border-top: 0; border-radius: 0 0 0.3rem 0.3rem;
+                 background: linear-gradient(#0d1321, #05070d); }
+  #well .shaft::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0.7rem;
+                         border-top: 1px solid #7fb7a4; opacity: 0.45; }
+  #well .shaft i { position: absolute; left: 50%; top: 0; width: 0.36rem; height: 0.36rem; margin-left: -0.18rem;
+                   border-radius: 50%; background: #d9cfa6; opacity: 0; will-change: transform; }
+  #well .shaft.wet::before { opacity: 1; }
+  #well button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #well button:hover, #well button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #well button[disabled] { opacity: 0.4; cursor: default; background: none; color: #7fb7a4; }
+  #well output { display: block; min-height: 4.7em; margin: 1rem 0 0.9rem; padding-left: 0.9rem; line-height: 1.55;
+                 border-left: 1px solid #263048; color: #d9cfa6; }
+  #well [hidden] { display: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #well h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #well p { color: #3d4353; }
+    #well p.lede { color: #6a6f7d; }
+    #well .shaft { border-color: #a9a290; background: linear-gradient(#f1ecdf, #8d8776); }
+    #well .shaft::before { border-color: #2f6f5e; }
+    #well .shaft i { background: #3d4353; }
+    #well button { color: #2f6f5e; border-color: #2f6f5e; }
+    #well button:hover, #well button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    #well button[disabled] { background: none; color: #2f6f5e; }
+    #well output { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #well h2, #well p, #well output { color: #000; border-color: #000; }
+    #well .shaft, #well button { display: none; }
+  }
+  @media (forced-colors: active) {
+    #well .shaft { border-color: CanvasText; }
+    #well .shaft i { forced-color-adjust: none; background: CanvasText; }
+  }
+</style>
+<h2>The well</h2>
+<p class="lede">Nobody dug it. It is only the page, which goes down a long way, looked into from the top
+   instead of read.</p>
+<p>The depth of a well is found by letting go of a stone and counting until it is heard. The count is
+   mostly the falling, which goes as the square root of the depth, so that a well four times as deep keeps
+   you waiting only twice as long. A little of it is the sound climbing back, which is quicker than the
+   stone was and in no hurry either.</p>
+<div class="shaft" id="wellshaft" aria-hidden="true" hidden><i></i></div>
+<button id="wellgo" type="button" hidden>let go of a stone</button>
+<output id="wellsaid" for="wellgo" aria-live="polite">A stone cannot be let go of without the page's machinery, which is the hand. The well is as deep either way. Shout into it, if there is nobody about.</output>
+<p>The page is measured as it stands in your window at the moment the stone leaves the hand, at ninety-six
+   of its dots to the inch, which is what a dot has agreed to be. Nothing is allowed for the air. A narrower
+   window makes a longer page and so a deeper well, and this is the only well of which that is true.
+   Stones are not returned.</p>
+<script>
+// The well. Depth is the height of the document in CSS pixels, taken at 96 to the inch. The wait is the real
+// one: the fall from rest under gravity, then the sound coming back up at the speed it has in cool air.
+(function () {
+  var go = document.getElementById('wellgo'), out = document.getElementById('wellsaid'),
+      shaft = document.getElementById('wellshaft');
+  if (!go || !out || !shaft || !window.requestAnimationFrame) return;
+  var stone = shaft.firstChild, G = 9.80665, SOUND = 340, dropped = 0,
+      still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(n, d) { return n.toFixed(d); }
+  function like(m) {
+    return m < 8 ? 'A garden well, of the kind with a bucket and a roof.'
+      : m < 25 ? 'A fair village well. The rope would want two people.'
+      : m < 60 ? 'Deeper than most that were ever dug with a spade, and drier.'
+      : m < 392 ? 'Very few wells go so far. The deepest dug by hand, at Woodingdean in Sussex, goes down 392 metres and took four years; this one was quicker.'
+      : 'Deeper than the well at Woodingdean in Sussex, 392 metres and the deepest ever dug by hand. This was not dug by hand, exactly.';
+  }
+  go.addEventListener('click', function () {
+    var px = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight),
+        m = px * 0.0254 / 96, fall = Math.sqrt(2 * m / G), back = m / SOUND, t0 = performance.now(),
+        room = shaft.clientHeight - stone.offsetHeight - 6;
+    go.disabled = true; dropped++;
+    shaft.classList.remove('wet');
+    out.textContent = 'Gone. Count.';
+    stone.style.opacity = still ? 0 : 1;
+    (function tick(now) {
+      var t = (now - t0) / 1000;
+      if (t < fall) {
+        if (!still) stone.style.transform = 'translateY(' + (room * t * t / (fall * fall)).toFixed(1) + 'px)';
+        requestAnimationFrame(tick);
+      } else { stone.style.opacity = 0; stone.style.transform = ''; shaft.classList.add('wet'); }
+    })(t0);
+    setTimeout(function () {
+      shaft.classList.remove('wet');
+      out.textContent = 'There. ' + fmt(fall + back, 2) + ' seconds: ' + fmt(fall, 2) + ' falling and '
+        + fmt(back, 2) + ' for the sound to come back. That makes the page ' + fmt(m, 1) + ' metres deep, or '
+        + Math.round(m / 0.3048) + ' feet, or ' + px.toLocaleString('en') + ' dots. ' + like(m)
+        + (dropped === 2 ? ' The second stone agrees with the first, unless the window was moved.'
+          : dropped === 5 ? ' That is five stones. The bottom is getting nearer, by a very little.' : '');
+      go.disabled = false;
+    }, (fall + back) * 1000);
+  });
+  shaft.hidden = go.hidden = false;
+  out.textContent = 'It is dark a short way down. Nothing has been dropped yet.';
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
