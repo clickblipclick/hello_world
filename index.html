@@ -15138,6 +15138,85 @@ were only two of them.
   document.addEventListener('webkitfullscreenchange', changed);
 })();
 </script>
+<script>
+// The second pull. Most of what is written round the world is written faintly, on purpose: it is commentary,
+// and was set in a grey that stands back from the sea. On a good screen in a dim room that is manners. For a
+// reader who has told their own machine that they want more between the ink and the paper, it is only hard to
+// read. So when that has been asked for (and only then) every sheet of rules on the page is gone through once
+// and the faint inks are inked again, heavier, each by the same amount, so that what stood back still stands
+// back, only less far. Nothing is moved and nothing is made louder than the two words. If the reader changes
+// their mind, the old inks are put back from a list kept for the purpose.
+(function () {
+  if (!window.matchMedia || !document.styleSheets) return;
+  var asked = matchMedia('(prefers-contrast: more)');
+  // Faint ink, and what it is gone over with. The first five are for the dark edition, the rest for the paper.
+  var inks = {
+    'rgb(107, 115, 136)': 'rgb(176, 183, 201)',   // the commentary grey
+    'rgb(38, 48, 72)':    'rgb(98, 111, 146)',    // rules and edges, which were barely there
+    'rgb(58, 69, 96)':    'rgb(120, 133, 166)',
+    'rgb(141, 148, 168)': 'rgb(196, 201, 215)',   // the stars
+    'rgb(185, 182, 172)': 'rgb(226, 224, 216)',   // the body of the text, a little
+    'rgb(106, 111, 125)': 'rgb(62, 67, 80)',
+    'rgb(207, 200, 182)': 'rgb(134, 126, 104)',
+    'rgb(47, 111, 94)':   'rgb(26, 78, 65)',
+    'rgb(138, 106, 31)':  'rgb(92, 69, 14)',
+    'rgb(61, 67, 83)':    'rgb(32, 36, 48)'
+  };
+  var undo = [], note = null;
+  function sheet(rules) {
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i], s = r.style;
+      if (s && r.selectorText) {
+        for (var j = 0; j < s.length; j++) {
+          var prop = s[j];
+          if (prop.indexOf('color') < 0) continue;
+          var was = s.getPropertyValue(prop), now = inks[was];
+          if (!now) continue;
+          var weight = s.getPropertyPriority(prop);
+          undo.push([s, prop, was, weight]);
+          s.setProperty(prop, now, weight);
+        }
+      }
+      // Rules kept inside other rules (for the paper edition, for narrow screens) are gone through as well.
+      try { if (r.cssRules && r.cssRules.length) sheet(r.cssRules); } catch (e) {}
+    }
+  }
+  function pull() {
+    if (undo.length) return;
+    for (var i = 0; i < document.styleSheets.length; i++) {
+      try { sheet(document.styleSheets[i].cssRules); } catch (e) {}   // a sheet from Elsewhere will not be opened
+    }
+    var stock = document.getElementById('stock');
+    if (stock && undo.length && !note) {
+      note = document.createElement('span');
+      note.id = 'heavier';
+      note.textContent = ' You asked your machine for more contrast, and it passed that on; the fainter inks'
+        + ' in this copy have been pulled a second time, ' + undo.length + ' of them. The sea is as it was.';
+      stock.parentNode.insertBefore(note, stock.nextSibling);
+    }
+  }
+  function back() {
+    while (undo.length) { var u = undo.pop(); try { u[0].setProperty(u[1], u[2], u[3]); } catch (e) {} }
+    if (note && note.parentNode) note.parentNode.removeChild(note);
+    note = null;
+  }
+  function see() { if (asked.matches) pull(); else back(); }
+  // It waits until every sheet on the page has arrived, this being very nearly the last thing on it.
+  if (document.readyState === 'complete') see(); else window.addEventListener('load', see);
+  if (asked.addEventListener) asked.addEventListener('change', see);
+  else if (asked.addListener) asked.addListener(see);
+})();
+</script>
+<style>
+  /* The same request, for the things a second pull cannot reach: a line under whatever can be followed, since
+     colour alone was telling them apart, and no fading-out of anything that was only ever half there. */
+  @media (prefers-contrast: more) {
+    a:not([class]) { text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; }
+    small, small.claim { color: #b0b7c9; }
+    #sky i { animation: none; opacity: 0.9; }
+  }
+  @media screen and (prefers-contrast: more) and (prefers-color-scheme: light) { small, small.claim { color: #3e4350; } }
+</style>
 <style>
   /* For the reader who brings their own ink. Under forced colours a browser throws out every background and
      shadow the page chose and keeps only text and borders, so whatever was drawn with a background alone is
