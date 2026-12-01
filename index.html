@@ -12255,6 +12255,134 @@ were only two of them.
 })();
 </script>
 </section>
+<section id="bed">
+<style>
+  /* The window box. Nothing in it is drawn in advance: each plant is worked out from the letter it was
+     sown as, so the same letter always comes up the same plant, and they come up while you are here. */
+  #bed { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #bed h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #bed p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #bed p.lede { color: #6b7388; font-style: italic; }
+  #bed svg { display: block; width: 100%; height: auto; margin: 0 0 0.6rem; overflow: visible; }
+  #bed svg path { fill: none; stroke: #7fb7a4; stroke-width: 0.7; stroke-linecap: round; }
+  #bed svg circle { fill: #d9cfa6; }
+  #bed svg rect { fill: none; stroke: #6b7388; stroke-width: 0.8; }
+  #bed svg line { stroke: #263048; stroke-width: 0.8; stroke-dasharray: 1 2; }
+  #bed svg text { font: 6px ui-monospace, Menlo, Consolas, monospace; fill: #6b7388; text-anchor: middle; }
+  #bed .small { font-size: 0.85rem; color: #6b7388; font-style: italic; min-height: 1.3em; }
+  @media screen and (prefers-color-scheme: light) {
+    #bed h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #bed p { color: #3d4353; }
+    #bed p.lede, #bed .small { color: #6a6f7d; }
+    #bed svg path { stroke: #2f6f5e; }
+    #bed svg circle { fill: #8a6a1f; }
+    #bed svg rect { stroke: #6a6f7d; }
+    #bed svg line { stroke: #cfc8b6; }
+    #bed svg text { fill: #6a6f7d; }
+  }
+  @media print {
+    #bed h2, #bed p, #bed .small { color: #000; border-color: #000; }
+    #bed svg path, #bed svg rect, #bed svg line { stroke: #000; }
+    #bed svg circle, #bed svg text { fill: #000; }
+  }
+</style>
+<h2>The window box</h2>
+<p class="lede">Eleven places in a row of soil, each sown with one character and labelled, as seed should be,
+   before anything shows.</p>
+<svg id="plot" viewBox="0 0 300 150" role="img" aria-labelledby="sown">
+  <g id="up"></g>
+  <line x1="6" y1="124" x2="294" y2="124"/>
+  <rect x="4" y="120" width="292" height="26" rx="1.5"/>
+  <g id="tags"></g>
+</svg>
+<p class="small" id="sown" role="status">Nothing is up yet. That is usual. The box needs a script to rain on it,
+   and without one it stays as it is now, which is labelled, and hopeful.</p>
+<p>Nobody chose what these look like. A letter goes in and its number decides the rest: how tall, how many
+   times it forks, which way it leans. So the three that were sown as <i>l</i> are the same plant three times
+   over, and the two <i>o</i>s could not tell you which of them is which. Gardeners call this coming true.</p>
+<p>The sixth place was sown with a space. It has come up. You are looking at it.</p>
+<p class="small">They grow only while watched, and take about two minutes over it. Leave and come back and the
+   box is bare soil and eleven labels again. Nothing has died. It is a very short season, held often.</p>
+<script>
+// The window box. Each plant is a small forking of lines, decided entirely by one character code, and
+// drawn as far as the season has got. The season is the time this section has spent on the screen.
+(function () {
+  var up = document.getElementById('up'), tags = document.getElementById('tags'),
+      said = document.getElementById('sown');
+  if (!up || !tags || !said || !document.createElementNS) return;
+  var NS = 'http://www.w3.org/2000/svg', word = 'hello world', SEASON = 120, DEPTH = 5;
+  var step = 290 / word.length, age = 0, last = 0, seen = false, stage = -1;
+  function dice(n) {            // the same letter, the same throws, in the same order
+    return function () {
+      n = (n + 0x6D2B79F5) | 0;
+      var t = Math.imul(n ^ (n >>> 15), 1 | n);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function plant(ch, x, g) {
+    if (ch === ' ') return ['', ''];
+    var r = dice(ch.charCodeAt(0) * 7919), d = '', buds = '';
+    var tall = 20 + r() * 10, fork = 0.2 + r() * 0.25, lean = (r() - 0.5) * 0.2, shrink = 0.56 + r() * 0.12;
+    (function limb(x, y, a, len, depth) {
+      var kids = depth < 2 || r() < 0.75 ? 2 + (r() < 0.25 ? 1 : 0) : 1, turn = [], i;
+      for (i = 0; i < kids; i++) turn.push((i - (kids - 1) / 2) * fork * 2 + (r() - 0.5) * 0.3);
+      var part = Math.min(1, Math.max(0, g * (DEPTH + 1) - depth));   // every throw is made, shown or not
+      if (part > 0) {
+        var x2 = x + Math.sin(a) * len * part, y2 = y - Math.cos(a) * len * part;
+        d += 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+        if (depth === DEPTH && part === 1)
+          buds += '<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="1"/>';
+      }
+      if (depth < DEPTH) for (i = 0; i < kids; i++)
+        limb(x + Math.sin(a) * len, y - Math.cos(a) * len, a + turn[i], len * shrink, depth + 1);
+    })(x, 124, lean, tall, 0);
+    return [d, buds];
+  }
+  function draw() {
+    var g = Math.min(1, age / SEASON), out = '', i, p;
+    for (i = 0; i < word.length; i++) {
+      p = plant(word.charAt(i), 5 + step * (i + 0.5), g);
+      if (p[0]) out += '<path d="' + p[0] + '"/>' + p[1];
+    }
+    up.innerHTML = out;
+    var now = g === 0 ? 0 : g < 0.2 ? 1 : g < 0.85 ? 2 : g < 1 ? 3 : 4;
+    if (now !== stage) {
+      stage = now;
+      said.textContent = ['Sown and watered. Nothing is up yet, which is what the first day looks like.',
+        'Ten green threads. It is too early to tell them apart, and they have not yet tried.',
+        'Forking. Each is now recognisably itself, to anyone who knew what that was going to be.',
+        'Nearly full height. The buds are a matter of waiting, and you are doing it.',
+        'In flower, all ten, and the space as well, in its way. This is as tall as hello world gets.'][now];
+    }
+  }
+  for (var i = 0; i < word.length; i++) {
+    var t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', (5 + step * (i + 0.5)).toFixed(1));
+    t.setAttribute('y', '138');
+    t.textContent = word.charAt(i) === ' ' ? '␣' : word.charAt(i);
+    tags.appendChild(t);
+  }
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !window.IntersectionObserver || !window.requestAnimationFrame) { age = SEASON; draw(); return; }
+  function tick(t) {
+    if (!seen) return;
+    if (last) age += Math.min(0.5, (t - last) / 1000);
+    last = t;
+    draw();
+    if (age < SEASON) requestAnimationFrame(tick);
+  }
+  new IntersectionObserver(function (es) {
+    seen = es[es.length - 1].isIntersecting;
+    last = 0;
+    if (seen && age < SEASON) requestAnimationFrame(tick);
+  }).observe(document.getElementById('plot'));
+  window.addEventListener('beforeprint', function () { age = SEASON; draw(); });
+  draw();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
