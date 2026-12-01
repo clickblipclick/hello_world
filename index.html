@@ -12603,6 +12603,148 @@ were only two of them.
   })();
 </script>
 </section>
+<section id="quincunx">
+<style>
+  #quincunx { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #quincunx h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #quincunx p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #quincunx p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.4rem; }
+  #quincunx .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #quincunx svg { display: block; width: 100%; max-width: 22rem; margin: 0 auto 0.8rem; }
+  #quincunx .pin { fill: #6b7388; }
+  #quincunx .wall { stroke: #263048; stroke-width: 0.6; }
+  #quincunx .heap { fill: #7fb7a4; }
+  #quincunx .shot { fill: #d9cfa6; }
+  #quincunx text { font: 9px ui-monospace, Menlo, Consolas, monospace; fill: #b9b6ac; text-anchor: middle; }
+  #quincunx text.n { font-size: 5.5px; fill: #6b7388; }
+  #qxsays { display: block; min-height: 3.1em; margin: 0 0 0.9rem; text-align: center; color: #d9cfa6;
+            font: 0.8rem/1.55 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em; }
+  #quincunx .hopper { text-align: center; margin: 0 0 1.4rem; }
+  #quincunx button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; cursor: pointer;
+                     background: none; color: #7fb7a4; border: 1px solid #7fb7a4; padding: 0.35rem 0.8rem; margin: 0 0.2rem 0.4rem; }
+  #quincunx button:hover, #quincunx button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #quincunx h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #quincunx p, #quincunx text { color: #3d4353; fill: #3d4353; }
+    #quincunx p.lede, #quincunx .small { color: #6a6f7d; }
+    #quincunx .pin, #quincunx text.n { fill: #6a6f7d; }
+    #quincunx .wall { stroke: #cfc8b6; }
+    #quincunx .heap { fill: #2f6f5e; }
+    #quincunx .shot, #qxsays { fill: #8a6a1f; color: #8a6a1f; }
+    #quincunx button { color: #2f6f5e; border-color: #2f6f5e; }
+    #quincunx button:hover, #quincunx button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+  }
+  @media print { #quincunx h2, #quincunx p, #quincunx .small, #qxsays { color: #000; border-color: #000; }
+                 #quincunx .hopper { display: none; } }
+  @media (forced-colors: active) { #quincunx svg { forced-color-adjust: none; } }
+</style>
+<h2>The quincunx</h2>
+<p class="lede">A board of pins with a hopper at the top and eleven stalls at the bottom. Eleven, because that
+   is how many places there are in hello world, if the gap is given a place, and here it is.</p>
+<svg viewBox="0 0 220 232" role="img" aria-label="ten rows of pins above eleven stalls, one for each character of hello world">
+  <g id="qxpins"></g>
+  <g id="qxwalls"></g>
+  <g id="qxheaps"></g>
+  <g id="qxshot"></g>
+  <g id="qxfeet"></g>
+</svg>
+<output id="qxsays">The hopper is full. Nothing has fallen.</output>
+<p class="hopper">
+  <button type="button" id="qxone">Let one go</button>
+  <button type="button" id="qxmany">Let a hundred go</button>
+  <button type="button" id="qxnone">Sweep it out</button>
+</p>
+<p>Each ball meets ten pins on the way down, one in every row, and at each of them goes left or right for no
+   reason at all. Nobody steers it. To reach the <i>h</i> it must go left ten times running, and to reach the
+   <i>d</i> right ten times, and either happens once in a thousand and twenty-four. To reach the middle it need
+   only fail to make up its mind, which it can do two hundred and fifty-two ways.</p>
+<p>So the heap that grows tallest is over the space: the one place in the greeting where nothing is said. The
+   <i>o</i> and the <i>w</i> beside it do well, being near it. The ends are for the stubborn. Let enough go and
+   the heaps settle into the shape of a bell, the same bell every time, made out of balls that each did
+   something different.</p>
+<p class="small">The balls are not kept. Leave and the stalls are empty again, and the next bell will be the same
+   bell. Whether a hundred is enough to see an <i>h</i> is a question the board answers about one time in ten.</p>
+<script>
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg', word = 'hello world', gap = 18, mid = 110, top = 22, drop = 11,
+        floor = 212, room = 74;
+    var pins = document.getElementById('qxpins'), walls = document.getElementById('qxwalls'),
+        heaps = document.getElementById('qxheaps'), shot = document.getElementById('qxshot'),
+        feet = document.getElementById('qxfeet'), says = document.getElementById('qxsays'),
+        one = document.getElementById('qxone'), many = document.getElementById('qxmany'),
+        none = document.getElementById('qxnone');
+    if (!pins || !walls || !heaps || !shot || !feet || !says || !one || !many || !none) return;
+    function make(name, attrs, into) {
+      var el = document.createElementNS(NS, name), k;
+      for (k in attrs) el.setAttribute(k, attrs[k]);
+      into.appendChild(el);
+      return el;
+    }
+    var r, k, b, count = [], bars = [], nums = [], total = 0, due = 0, age = 0;
+    for (r = 0; r < 10; r++) for (k = 0; k <= r; k++)
+      make('circle', { 'class': 'pin', cx: mid + (k - r / 2) * gap, cy: top + r * drop, r: 1.3 }, pins);
+    for (b = 0; b <= 11; b++)
+      make('line', { 'class': 'wall', x1: mid + (b - 5.5) * gap, x2: mid + (b - 5.5) * gap, y1: floor - room, y2: floor }, walls);
+    for (b = 0; b < 11; b++) {
+      count[b] = 0;
+      bars[b] = make('rect', { 'class': 'heap', x: mid + (b - 5) * gap - 7, width: 14, y: floor, height: 0 }, heaps);
+      make('text', { x: mid + (b - 5) * gap, y: floor + 10 }, feet).textContent = word.charAt(b) === ' ' ? '␣' : word.charAt(b);
+      nums[b] = make('text', { 'class': 'n', x: mid + (b - 5) * gap, y: floor + 18 }, feet);
+    }
+    function name(b) { return b === 5 ? 'the space' : 'the ' + ['h', 'e', 'first l', 'second l', 'first o', '', 'w', 'second o', 'r', 'third l', 'd'][b]; }
+    function redraw(last) {
+      var tall = Math.max.apply(null, count), unit = Math.min(2, room / Math.max(1, tall)), best = count.indexOf(tall), line;
+      for (b = 0; b < 11; b++) {
+        bars[b].setAttribute('height', (count[b] * unit).toFixed(2));
+        bars[b].setAttribute('y', (floor - count[b] * unit).toFixed(2));
+        nums[b].textContent = count[b] || '';
+      }
+      if (!total) { says.textContent = 'The hopper is full. Nothing has fallen.'; return; }
+      line = total + (total === 1 ? ' has' : ' have') + ' fallen. ';
+      if (last === 0 || last === 10) line += 'One has just reached ' + name(last) + ', which was not likely. ';
+      else if (total === 1) line += 'It went to ' + name(last) + '. ';
+      else line += 'Tallest is ' + name(best) + ', with ' + tall + '. ';
+      line += count[0] + count[10] ? 'The ends have ' + (count[0] + count[10]) + ' between them.' : 'The ends have had nothing.';
+      says.textContent = line;
+    }
+    function land(b) { count[b]++; total++; redraw(b); }
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function release(born) {
+      var rights = 0, path = [[mid, top - 12]], i;
+      for (i = 0; i < 10; i++) {
+        if (Math.random() < 0.5) rights++;
+        path.push([mid + (rights - (i + 1) / 2) * gap, top + i * drop + drop / 2]);
+      }
+      if (still || !window.requestAnimationFrame) { if (born === age) land(rights); return; }
+      var ball = make('circle', { 'class': 'shot', r: 2.2, cx: mid, cy: top - 12 }, shot), began = null;
+      function step(t) {
+        if (born !== age) { if (ball.parentNode) shot.removeChild(ball); return; }
+        if (began === null) began = t;
+        var at = (t - began) / 75, leg = Math.floor(at), part = at - leg, a, c, hop;
+        if (leg >= 10) { shot.removeChild(ball); land(rights); return; }
+        a = path[leg]; c = path[leg + 1]; hop = Math.sin(part * Math.PI) * 2.5;
+        ball.setAttribute('cx', (a[0] + (c[0] - a[0]) * part).toFixed(2));
+        ball.setAttribute('cy', (a[1] + (c[1] - a[1]) * part * part - hop * (1 - part)).toFixed(2));
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    one.addEventListener('click', function () { release(age); });
+    many.addEventListener('click', function () {
+      var born = age, i;
+      if (still) { for (i = 0; i < 100; i++) release(born); return; }
+      for (i = 0; i < 100; i++) setTimeout(function () { release(born); }, i * 45);
+    });
+    none.addEventListener('click', function () {
+      age++; total = 0;
+      for (b = 0; b < 11; b++) count[b] = 0;
+      while (shot.firstChild) shot.removeChild(shot.firstChild);
+      redraw(-1);
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
