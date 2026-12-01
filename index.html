@@ -606,6 +606,13 @@
     88.8%, 100% { opacity: 0.12; }
   }
   @media (prefers-reduced-motion: reduce) { #tower b { animation: none; } }
+  /* The moth. It is drawn with its own instructions inside it and asks nothing of the scripts. */
+  #tower { position: relative; }
+  #moth { position: absolute; left: 7.5ch; top: 0.4em; width: 1px; height: 1px; overflow: visible;
+          pointer-events: none; color: #b9b6ac; }
+  #moth .sat { display: none; }
+  @media (prefers-reduced-motion: reduce) { #moth .fly { display: none; } #moth .sat { display: inline; } }
+  @media screen and (prefers-color-scheme: light) { #moth { color: #6a6f7d; } }
   @media screen and (prefers-color-scheme: light) {
     #beacon h2, #tower { color: #2f6f5e; }
     #beacon h2 { border-color: #cfc8b6; }
@@ -1771,7 +1778,21 @@ document.getElementById('carry').addEventListener('click', function (e) {
       |=|
      /   \
 <i>~~~~~~~~~~~~~~~~~</i>
-</pre>
+<svg id="moth" aria-hidden="true" focusable="false">
+  <g class="fly" fill="currentColor">
+    <animateMotion dur="7.3s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines="0.4 0.1 0.6 0.9"
+      path="M16,0 C16,-12 6,-20 -4,-17 C-16,-13 -20,2 -12,9 C-4,16 4,6 10,10 C18,15 22,8 16,0 Z"/>
+    <ellipse rx="2.3" ry="0.7"/>
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 0.2;1 1" dur="0.13s" repeatCount="indefinite"/>
+      <path d="M0.8,0 L-2.6,-4.2 L1.8,-3 Z M0.8,0 L-2.6,4.2 L1.8,3 Z" opacity="0.8"/>
+    </g>
+  </g>
+  <g class="sat" fill="currentColor" transform="translate(10.5,47) rotate(-78)">
+    <ellipse rx="2.3" ry="0.7"/>
+    <path d="M1.2,0 L-3.4,-1.7 L-3.4,1.7 Z" opacity="0.8"/>
+  </g>
+</svg></pre>
 <p>It is not on the world. Anywhere on the world is round the back for half of every day, and a light that is
    out of sight four and a half seconds in nine is no help to shipping. So it stands in the margin, on nothing,
    which has held. It has one message and has never been given another. The flashes are short and long, in the
@@ -1788,6 +1809,13 @@ document.getElementById('carry').addEventListener('click', function (e) {
    stopped, the tide post and the mast put away, and this still going, saying the two words to a sea that is not
    moving. Those who have asked their own machine for less motion get it lit and steady, which is how it prefers
    to be seen, and may read the card instead.</p>
+<p>Lately it has company. A moth, which is the one thing here that came on its own account, goes round the
+   lamp and has not been seen to stop. It cannot read the code. When the lamp goes dark it carries on round the
+   place where the lamp was, on trust, and has so far been right every time. It is not on the current either.
+   It was drawn with its instructions folded inside it, the way a moth is, and wants no script to go. Those
+   who have asked for less motion will find it sat on the wall of the tower with its wings shut, facing up,
+   and it will let you believe that was its own idea.</p>
+<aside class="pencil left"><span>four days to say two words and the moth has heard all of it. nobody else has.</span></aside>
 <aside class="pencil"><span>timed it against my watch. it is saying it. I do not know why that upset me.</span></aside>
 <aside class="pencil left ink"><span>because it started before you came and did not stop to see who it was.</span></aside>
 </section>
