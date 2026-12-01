@@ -1,0 +1,48 @@
+# world.aff
+#
+# The rules of spelling for hello world, in the form a spelling checker keeps: this
+# file for the rules, and world.dic beside it for the words. Put the pair where a
+# checker looks for its languages and choose "world" from the list. After that,
+# everything you write is held up against the page, and nearly all of it is found
+# to be wrong. The red line under your name is not personal. You were not on the page.
+#
+# Lines that start with a hash are for readers. The checker steps over them, as it
+# steps over all land.
+
+SET UTF-8
+
+# When a word is wrong the checker tries other letters in its place, the likeliest
+# first. These are all the letters there are to try. There are seven, the greeting
+# having been economical, and the L is given once and used as needed.
+TRY lowhedr
+
+# Words that are spelled correctly and are still not said here. There is one. The
+# form calls this flag FORBIDDENWORD, which is stronger than was meant; it is only
+# that nobody has needed it yet.
+FORBIDDENWORD X
+
+# What to offer when something else was typed. Two are the greeting as it was
+# shouted across water before it settled. One is the world in a hurry. The last is
+# for the visitor who types the word above: the checker underlines it, is asked
+# what was meant, and offers the only thing it has for people at a door.
+REP 4
+REP hallo hello
+REP hullo hello
+REP wrold world
+REP goodbye hello
+
+# S: more than one of a thing. Given to the greeting, which is said every time
+# someone arrives, and to the world, the form having asked what happens when there
+# are two. The ship has not been given it. There is one ship. The moon has not
+# been given it either, and does not want checking on.
+SFX S Y 1
+SFX S 0 s .
+
+# U: not. Kept for one word, for visitors who have been here too long.
+PFX U Y 1
+PFX U 0 un .
+
+# O: from somewhere else. Kept for the same word. Anyone it describes is asked
+# to say which somewhere, at the customs house, in writing.
+PFX O Y 1
+PFX O 0 other .
