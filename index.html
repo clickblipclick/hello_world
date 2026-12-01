@@ -11937,6 +11937,62 @@ d  . . . . . . . . . . <i>o</i>
 })();
 </script>
 </section>
+<section id="orb">
+<style>
+  /* A paragraph set in the round. Two empty floats stand either side of it, each cut to the outside of half a
+     circle, and the words are left to settle into what room remains. Nothing here is drawn: it is all text,
+     and its edge is wherever the lines happened to end. The type is sized from the width so that the same
+     words fill the same circle on a narrow screen as on a wide one. */
+  #orb { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; --d: min(26rem, calc(100vw - 3rem)); }
+  #orb h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #orb p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #orb p.lede { color: #6b7388; font-style: italic; margin-bottom: 2rem; }
+  #orb .round { width: var(--d); min-height: var(--d); margin: 0 auto 2rem; }
+  #orb .round::after { content: ""; display: block; clear: both; }
+  #orb .round i { display: block; width: calc(var(--d) / 2); height: var(--d); }
+  #orb .round i.w { float: left;
+    shape-outside: polygon(0 0, 100% 0, 100% 0%, 60% 4.2%, 44.7% 8.3%, 33.9% 12.5%, 25.5% 16.7%, 18.8% 20.8%, 13.4% 25%, 9.1% 29.2%, 5.7% 33.3%, 3.2% 37.5%, 1.4% 41.7%, 0.3% 45.8%, 0% 50%, 0.3% 54.2%, 1.4% 58.3%, 3.2% 62.5%, 5.7% 66.7%, 9.1% 70.8%, 13.4% 75%, 18.8% 79.2%, 25.5% 83.3%, 33.9% 87.5%, 44.7% 91.7%, 60% 95.8%, 100% 100%, 100% 100%, 0 100%); }
+  #orb .round i.e { float: right;
+    shape-outside: polygon(100% 0, 0 0, 0% 0%, 40% 4.2%, 55.3% 8.3%, 66.1% 12.5%, 74.5% 16.7%, 81.2% 20.8%, 86.6% 25%, 90.9% 29.2%, 94.3% 33.3%, 96.8% 37.5%, 98.6% 41.7%, 99.7% 45.8%, 100% 50%, 99.7% 54.2%, 98.6% 58.3%, 96.8% 62.5%, 94.3% 66.7%, 90.9% 70.8%, 86.6% 75%, 81.2% 79.2%, 74.5% 83.3%, 66.1% 87.5%, 55.3% 91.7%, 40% 95.8%, 0% 100%, 0 100%, 100% 100%); }
+  #orb .round p { font-size: calc(var(--d) / 30.5); line-height: 1.5; margin: 0; color: #7fb7a4;
+                  text-align: justify; text-align-last: center; hyphens: auto; -webkit-hyphens: auto; }
+  #orb .round p b { font-weight: normal; color: #e8e6df; }
+  #orb .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #orb h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #orb p { color: #3d4353; }
+    #orb p.lede, #orb .small { color: #6a6f7d; }
+    #orb .round p { color: #2f6f5e; }
+    #orb .round p b { color: #14171f; }
+  }
+  @media print { #orb h2, #orb p, #orb .round p, #orb .round p b { color: #000; border-color: #000; } }
+</style>
+<h2>The round paragraph</h2>
+<p class="lede">Everything else on this page that is round was drawn round. This was only written, and then
+   told where it could not go.</p>
+<div class="round"><i class="w"></i><i class="e"></i>
+<p>A world
+of this size has
+room for a little over two hundred words, and these are
+they. The first of them went in at the top, where there is hardly space for anything, and found
+it cold. Nobody stays long at a pole. There is one word to a line there and the next line is already
+waiting, so the early ones were chosen for being short and said very little. The lines grow longer as they come south, because the world lets them, and for a while it seems that
+they will go on growing. This is the widest part. A sentence may stretch out here and say what it
+likes without touching either side, and most of the page was written by people who believed they were
+standing about here. They were not wrong, only early. Below the middle the edges begin to come in
+again, a little at a time, so that nobody notices which line was the first short one. Things are said
+more briefly. Some are left out. It is not a sad business, the
+south, only a tidy one. The words that are kept are the ones that were
+always going to be kept, and it turns out there
+were only two of them.
+<b>hello world</b></p>
+</div>
+<p>It has no outline. The edge is where each line gave up, and a line gives up at a different place on every
+   screen, so the coast is not quite the same for any two visitors. Select some of it and you will find the
+   sea either side is not there to be selected.</p>
+<p class="small">Read aloud it is not round at all. It is about a minute long.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
