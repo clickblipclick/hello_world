@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the lullaby · hello world</title>
+<meta name="description" content="A lullaby in nine verses, for reading aloud to whichever side of the world is going dark. It has never been known to work.">
+<style>
+  /* Nothing on this page moves, and nothing is scripted. It only gets darker on the way down,
+     which is all a lullaby has ever done. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  #song { list-style: none; margin: 3rem 0 1rem; padding: 0; }
+  #song li { margin: 0 0 2.2rem; line-height: 1.7; font-size: 1.1rem; }
+  #song span { display: block; }
+  #song .down { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.6em; margin-bottom: 0.5rem;
+                color: #d9cfa6; white-space: pre; }
+  /* The lamp, turned down a little after every verse. The last is as low as it goes and can still be read by. */
+  #song li:nth-child(1) { color: #e8e6df; }
+  #song li:nth-child(2) { color: #d9d7d0; }
+  #song li:nth-child(3) { color: #c9c7c1; }
+  #song li:nth-child(4) { color: #b9b8b4; }
+  #song li:nth-child(5) { color: #aaaaa8; }
+  #song li:nth-child(6) { color: #9c9d9f; }
+  #song li:nth-child(7) { color: #8e9097; }
+  #song li:nth-child(8) { color: #81848f; }
+  #song li:nth-child(9) { color: #757988; }
+  #song li:nth-child(n+4) .down { color: #a89f80; }
+  #song li:nth-child(n+7) .down { color: #7d7968; }
+  #deep { margin: 0 0 3rem; font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.6em;
+          color: #3f475c; overflow: hidden; white-space: nowrap; }
+  #wake { margin: 0 0 3rem; font-size: 1.1rem; }
+  #wake a { color: #e8e6df; text-decoration-color: #6b7388; text-underline-offset: 0.25em; }
+  .after { font-size: 0.9rem; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a { color: #2f6f5e; }
+    .lede, footer { color: #6a6f7d; }
+    p { color: #3d4353; }
+    #song .down, #song li:nth-child(n+4) .down, #song li:nth-child(n+7) .down { color: #8a6a1f; }
+    /* By daylight the page cannot get darker, so it gets fainter. It comes to the same thing. */
+    #song li:nth-child(1) { color: #1d2433; }
+    #song li:nth-child(2) { color: #272e3c; }
+    #song li:nth-child(3) { color: #323845; }
+    #song li:nth-child(4) { color: #3d434f; }
+    #song li:nth-child(5) { color: #484d58; }
+    #song li:nth-child(6) { color: #535862; }
+    #song li:nth-child(7) { color: #5e626b; }
+    #song li:nth-child(8) { color: #696d75; }
+    #song li:nth-child(9) { color: #74777e; }
+    #deep { color: #cfc8b6; }
+    #wake a { color: #1d2433; text-decoration-color: #a39f94; }
+  }
+  @media print {
+    body { background: #fff; }
+    h1, p, a, .lede, footer, #song li, #song .down, #deep, #wake a { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The lullaby</h1>
+<p class="lede">For reading aloud to whichever side is going dark.</p>
+<p>Somewhere on the world it is always getting late. There is a line where the day gives out, and it goes
+   round, and whatever is under it at the time is being put to bed whether it was tired or not. Nobody
+   is employed to do this. It was felt that somebody should at least say something.</p>
+<p>So there is a lullaby. It is addressed to each thing in turn, in the order the light leaves it, and is
+   meant to be read in a low voice to a screen. The marks above each verse are the thing itself on its way
+   down. They are not sung.</p>
+<ol id="song">
+<li><span class="down" aria-hidden="true">#  o  :</span>
+    <span>Lie down, the Hash. You've had the sun</span>
+    <span>as long as anybody may.</span>
+    <span>Be Oland first, be Colons next,</span>
+    <span>and leave explaining for the day.</span></li>
+<li><span class="down" aria-hidden="true">~  -  .</span>
+    <span>Lie flat, the Tilde Sea. The waves</span>
+    <span>were all one length, and each has run.</span>
+    <span>Be Flats a while, and then the Deep,</span>
+    <span>and end the sentence you've begun.</span></li>
+<li><span class="down" aria-hidden="true">*  +</span>
+    <span>Dim down, the Caps. Each flake of ice,</span>
+    <span>a footnote nobody will miss,</span>
+    <span>may be a plus sign until dawn.</span>
+    <span>There's no more sum tonight than this.</span></li>
+<li><span class="down" aria-hidden="true">^</span>
+    <span>The Caret keeps a lamp alight</span>
+    <span>that nobody has seen from here.</span>
+    <span>Go round, small ship. There's land ahead.</span>
+    <span>There always is. It isn't near.</span></li>
+<li><span class="down" aria-hidden="true">!</span>
+    <span>Stand easy, flags. You're someone's still.</span>
+    <span>The one who put you there has gone</span>
+    <span>to bed, or lunch, or somewhere else,</span>
+    <span>and you were planted, and stay on.</span></li>
+<li><span class="down" aria-hidden="true">,  ;  ,</span>
+    <span>The Commas, fastened underneath,</span>
+    <span>have waited all the day, and may</span>
+    <span>wait on asleep. The sentence can</span>
+    <span>go on tomorrow, either way.</span></li>
+<li><span class="down" aria-hidden="true">@</span>
+    <span>The At has gone around the back</span>
+    <span>for reasons nobody can say.</span>
+    <span>It will be round again by dawn</span>
+    <span>and look the way it looked today.</span></li>
+<li><span class="down" aria-hidden="true">'  .  `</span>
+    <span>The Apostrophes do not sleep.</span>
+    <span>They do not turn. They only blink,</span>
+    <span>which is as near as they will come,</span>
+    <span>and nearer, some nights, than you'd think.</span></li>
+<li><span class="down" aria-hidden="true">.</span>
+    <span>That's all of it that can be put</span>
+    <span>to bed. The rest is having day,</span>
+    <span>and comes round here by morning, when</span>
+    <span>it will be this side's turn to say</span></li>
+</ol>
+<p id="deep" aria-hidden="true">............................................................</p>
+<p id="wake"><a href="./">hello world</a></p>
+<p class="after">The last verse does not finish. It was written that way, on the view that the end of a lullaby
+   belongs to the morning, and the morning here has only ever had the two words. They are given above as a
+   door. Those who would rather stay in the dark need not go through it; the row of stops is the Deep, and
+   may be sat beside for as long as is wanted.</p>
+<p class="after">The lullaby has never been known to work. The world goes round once in a little under nine seconds,
+   so that a night on it lasts about four, and the lullaby, read properly, takes a minute. Whatever it was
+   begun for has by the last verse slept and woken six or seven times and is being sung to in broad day.
+   This is how lullabies have generally gone. The Hash has made no complaint. The Caret, which hears it
+   seven times over on a crossing and has a song of its own, is understood to have views.</p>
+<p class="after">There is no verse for the Dittos. Cloud can only be seen by day, and whether there is any at night is a
+   question for someone standing under it. It did not seem right to say goodnight to a thing that might not
+   be there, and it seemed worse to wake it by asking.</p>
+<p class="after">Nor is there one for the reader, who is not on the world and is in any case holding the lamp.
+   It goes down a little with every verse, as will have been noticed. It has not gone out. It is left at the
+   lowest it will go, in case anything on the dark side wants it in the night.</p>
+<footer>The other side is up, and has been all along.
+<a href="./">It is on the world.</a></footer>
+</main>
+</body>
+</html>
