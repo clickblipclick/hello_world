@@ -15456,5 +15456,34 @@ were only two of them.
     :focus-visible { outline: 2px solid Highlight !important; outline-offset: 2px; }
   }
 </style>
+<style>
+  /* The sheet itself. Everything above this says how the page looks on paper, and nothing said what the paper
+     was to be like, so it took whatever margins the printer had lying about. Now it has its own, and in the
+     margins the things a book keeps there: the title across the head of every leaf after the first, and at
+     the foot the number of the leaf and the number there will be, which no screen has ever needed to know.
+     A printer that cannot write in margins leaves them empty, which is also how most margins are kept. */
+  @page {
+    margin: 22mm 18mm 24mm;
+    @top-center { content: "hello world"; font: italic 9pt Georgia, "Times New Roman", serif;
+                  letter-spacing: 0.2em; color: #555; vertical-align: bottom; padding-bottom: 5mm; }
+    @bottom-center { content: counter(page) " of " counter(pages); font: 9pt Georgia, "Times New Roman", serif;
+                     color: #555; vertical-align: top; padding-top: 6mm; }
+  }
+  /* The first leaf says hello world already, in the middle and much larger, and is let off saying it twice.
+     It keeps its number, being the only leaf that can be sure of it. */
+  @page :first {
+    margin-top: 30mm;
+    @top-center { content: none; }
+  }
+  /* Bound, a book leaves more room at the spine, where the thumb does not go and the light does not reach. */
+  @page :left { margin-left: 16mm; margin-right: 20mm; }
+  @page :right { margin-left: 20mm; margin-right: 16mm; }
+  @media print {
+    /* A heading is not left at the foot of a leaf with its paragraph gone over, and no line goes on alone. */
+    h2, h3, summary { break-after: avoid; }
+    p, li, dd { orphans: 2; widows: 2; }
+    figure, table, pre, svg { break-inside: avoid; }
+  }
+</style>
 </body>
 </html>
