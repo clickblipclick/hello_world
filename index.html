@@ -12211,6 +12211,57 @@ were only two of them.
 <p class="small">Anything set down on the way out is another matter. Paste at the page, at nothing in particular,
    the way a pocket is emptied onto a hall table, and whatever it was is handed straight back. This is no
    reflection on the article. The sixth item has to be true of somebody.</p>
+<p class="small" id="word" hidden>The fifth item has one exception, and it is the address. There is more than one
+   of that; there is one for everybody, and taking yours leaves the pile the same height.
+   <button type="button" id="take">take the address with you</button>
+   <span id="took" role="status"></span></p>
+<style>
+  #take { display: block; margin: 0.6rem 0 0.5rem auto; font: 0.8rem ui-monospace, Menlo, Consolas, monospace;
+          font-style: normal; letter-spacing: 0.05em; color: #7fb7a4; background: none;
+          border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #take:hover, #take:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #took { display: block; min-height: 1.3em; }
+  @media screen and (prefers-color-scheme: light) {
+    #take { color: #2f6f5e; border-color: #2f6f5e; }
+    #take:hover, #take:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+  }
+  @media print { #take { display: none; } }
+</style>
+<script>
+// The address, handed over at the door. Where the machine has a way of passing things to other people it
+// is passed that way, and who it goes to is the reader's business. Where it has not, it is put in the
+// pocket, which is the clipboard. Where there is neither, the offer is never made.
+(function () {
+  var line = document.getElementById('word'), btn = document.getElementById('take'), took = document.getElementById('took');
+  if (!line || !btn || !took) return;
+  var WHERE = 'https://helloworldandthen.com/';
+  var hand = typeof navigator.share === 'function';
+  var pocket = !!(navigator.clipboard && navigator.clipboard.writeText);
+  if (!hand && !pocket) return;
+  line.hidden = false;
+  var times = 0;
+  function pocketed() {
+    navigator.clipboard.writeText(WHERE).then(function () {
+      times++;
+      took.textContent = times === 1 ? 'It is in your pocket. Put it down wherever you would like somebody to find a world.'
+        : times === 2 ? 'Again. It was still in your pocket from before; they are not used up by being given.'
+        : 'You have ' + times + ' now, all the same one. The pile is the same height.';
+    }, function () { took.textContent = 'Your pocket would not open. It is written at the top of the window; copy it from there.'; });
+  }
+  btn.addEventListener('click', function () {
+    if (!hand) { pocketed(); return; }
+    var going;
+    try { going = navigator.share({ title: 'hello world', text: 'hello world', url: WHERE }); }
+    catch (e) { if (pocket) pocketed(); return; }
+    going.then(function () {
+      took.textContent = 'Handed on. Whoever has it will be said hello to, and will not know by whom.';
+    }, function (e) {
+      if (e && e.name === 'AbortError') took.textContent = 'You thought better of it. The address is still here, and so is the pile.';
+      else if (pocket) pocketed();
+    });
+  });
+})();
+</script>
 <aside class="pencil"><span>I ticked all eight and am still here. the list did not say when.</span></aside>
 <p class="small">The sixth item expects pencil, and it seemed hard to expect it and not supply it. One has been
    tied to the list on a string: out in the other margin where the page is wide, in between the lines where it
