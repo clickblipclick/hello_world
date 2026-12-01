@@ -12149,6 +12149,112 @@ were only two of them.
    whole alphabet would have nineteen slices like the space's, all of them for letters that were not asked.</p>
 <p class="small">No crust was shown, the chart having been drawn by someone who had only heard pies described.</p>
 </section>
+<section id="wasm">
+<style>
+  /* Sixty-three bytes. The listing below is not a picture of the program. It is the program: the script
+     reads the hexadecimal off the page, in the order printed, and hands that to the browser to run. What
+     the remarks down the right say is commentary and is not consulted. */
+  #wasm { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #wasm h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #wasm p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #wasm p.lede { color: #6b7388; font-style: italic; margin-bottom: 2rem; }
+  #wasm ol { list-style: none; margin: 0 0 1.4rem; padding: 0; border-top: 1px solid #263048; }
+  #wasm li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0 0.6rem; padding: 0.45rem 0;
+             border-bottom: 1px dotted #263048; }
+  #wasm li b { font: 0.75rem/1.7 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; font-weight: normal; }
+  #wasm li code, #wasm input { font: 0.85rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #e8e6df;
+                               letter-spacing: 0.02em; word-spacing: 0.15em; }
+  #wasm li span { grid-column: 2; font-size: 0.85rem; line-height: 1.45; font-style: italic; color: #6b7388; }
+  #wasm input { grid-column: 2; width: 100%; box-sizing: border-box; padding: 0.2rem 0.3rem; margin: 0.15rem 0;
+                background: none; border: 1px solid #263048; border-radius: 2px; color: #d9cfa6; }
+  #wasm input:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 1px; }
+  #wasm output { display: block; min-height: 1.6em; margin: 0 0 0.3rem; color: #7fb7a4;
+                 font: 1.2rem ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  #wasm .small { font-size: 0.85rem; color: #6b7388; font-style: italic; min-height: 1.3em; }
+  @media screen and (prefers-color-scheme: light) {
+    #wasm h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #wasm p { color: #3d4353; }
+    #wasm p.lede, #wasm .small, #wasm li span, #wasm li b { color: #6a6f7d; }
+    #wasm ol, #wasm li, #wasm input { border-color: #cfc8b6; }
+    #wasm li code { color: #14171f; }
+    #wasm input { color: #8a6a1f; }
+    #wasm output { color: #2f6f5e; }
+  }
+  @media print {
+    #wasm h2, #wasm p, #wasm li b, #wasm li code, #wasm li span, #wasm input, #wasm output { color: #000; border-color: #000; }
+  }
+</style>
+<h2>Sixty-three bytes</h2>
+<p class="lede">Everything else on this page is written out in words for a browser to interpret at its leisure.
+   This part is not. It is a machine, complete, in the form machines are sent in, and it is run as you arrive.</p>
+<ol id="wasm-bytes">
+  <li><b>00</b><code>00 61 73 6d</code><span>A nothing, and then the letters a, s, m. This is how it says what it is.</span></li>
+  <li><b>04</b><code>01 00 00 00</code><span>Version one. There has not been another.</span></li>
+  <li><b>08</b><code>01 06 01 60 01 7f 01 7f</code><span>One shape of question exists: a number goes in, a number comes out.</span></li>
+  <li><b>10</b><code>03 02 01 00</code><span>One thing here can be asked, and it is of that shape.</span></li>
+  <li><b>14</b><code>05 03 01 00 01</code><span>It is to be given one page of memory. A page is 65,536 places. It will use eleven.</span></li>
+  <li><b>19</b><code>07 06 01 02 61 74 00 00</code><span>The question may be put from outside, under the name <i>at</i>.</span></li>
+  <li><b>21</b><code>0a 09 01 07 00 20 00 2d 00 00 0b</code><span>What it does when asked: takes the number, goes to that place in memory, and says what is kept there. Six bytes of doing, and an end.</span></li>
+  <li><b>2c</b><code>0b 11 01 00 41 00 0b 0b</code><span>Before any of that, put the following eleven things in memory, starting from nought.</span></li>
+  <li><b>34</b><label for="wasm-data" hidden>the eleven bytes kept in memory, in hexadecimal</label><input id="wasm-data" value="68 65 6c 6c 6f 20 77 6f 72 6c 64" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="off"><span>These are yours to alter. There must be eleven, the machine having been told eleven.</span></li>
+</ol>
+<output id="wasm-out" for="wasm-data" aria-live="polite"></output>
+<p class="small" id="wasm-says"><noscript>Without scripts nobody hands it to the browser, and it stays a list of numbers. Read down the last row with a table of codes and it says the same.</noscript></p>
+<p>It was asked <i>at</i> nought, then <i>at</i> one, and so on until it answered nought, which is what an empty
+   place holds. Nobody told it where the greeting ends. The other 65,525 places are all noughts, and it will
+   read any of them out as readily. Ask one place past the last and it stops altogether, which is the only
+   opinion it has.</p>
+<p>It does not know these are letters. It keeps eleven numbers and returns them one at a time to whoever
+   asks, and the asking, the counting and the turning of 68 into an h are all done out here. The same is true
+   of every machine that ever said it, though few are small enough to be seen not knowing.</p>
+<script>
+// The bytes are gathered from the page itself, so that the listing cannot say one thing and the machine do another.
+(function () {
+  var list = document.getElementById('wasm-bytes'), data = document.getElementById('wasm-data');
+  var out = document.getElementById('wasm-out'), says = document.getElementById('wasm-says');
+  if (!list || !data || !out || !says) return;
+  if (typeof WebAssembly !== 'object' || !WebAssembly.Module) {
+    says.textContent = 'This browser does not take machines in this form. The numbers are still the numbers.';
+    return;
+  }
+  function hex(text) {
+    var parts = text.trim().split(/[\s,]+/), bytes = [];
+    for (var i = 0; i < parts.length; i++) {
+      if (!/^[0-9a-fA-F]{1,2}$/.test(parts[i])) return null;
+      bytes.push(parseInt(parts[i], 16));
+    }
+    return bytes;
+  }
+  function run() {
+    var kept = hex(data.value);
+    if (!kept) { out.textContent = ''; says.textContent = 'One of those is not a number between 00 and ff. It was not sent in.'; return; }
+    if (kept.length !== 11) {
+      out.textContent = '';
+      says.textContent = 'That is ' + kept.length + ', and the row above promises eleven. The browser would refuse it at the door, so it was not sent.';
+      return;
+    }
+    var all = [], rows = list.querySelectorAll('code');
+    for (var r = 0; r < rows.length; r++) all = all.concat(hex(rows[r].textContent) || []);
+    all = all.concat(kept);
+    try {
+      var at = new WebAssembly.Instance(new WebAssembly.Module(new Uint8Array(all))).exports.at;
+      var word = '', asked = 0, n;
+      while (asked < 64 && (n = at(asked)) !== 0) { word += String.fromCharCode(n); asked++; }
+      out.textContent = word;
+      says.textContent = all.length + ' bytes sent in. Asked ' + (asked + 1) + ' times; answered ' + asked +
+        (asked === 1 ? ' time' : ' times') + ' and then nought.' +
+        (asked < 11 ? ' There was a nought among the eleven, and it took that for the end.' : '');
+    } catch (e) {
+      out.textContent = '';
+      says.textContent = 'The browser looked it over and would not run it.';
+    }
+  }
+  data.addEventListener('input', run);
+  run();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
