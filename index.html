@@ -5338,6 +5338,80 @@ change .............. none due
 <aside class="pencil"><span>I was the judge, it turns out. nobody stood up when I came in.</span></aside>
 <aside class="pencil left ink"><span>the Mast did. it had been standing since before you were appointed.</span></aside>
 </section>
+<section id="seat" aria-label="a place to sit">
+<style>
+  #seat { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; text-align: center; }
+  #seat pre { display: inline-block; margin: 0 0 1.4rem; padding-top: 2rem; text-align: left;
+              font: 12px/1 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; }
+  #seat pre b { font-weight: normal; color: #d9cfa6; }
+  #seat p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #seat p.small { font-size: 0.85rem; color: #6b7388; font-style: italic; min-height: 1.55em; }
+  @media screen and (prefers-color-scheme: light) {
+    #seat pre { color: #2f6f5e; }
+    #seat pre b { color: #8a6a1f; }
+    #seat p { color: #3d4353; }
+    #seat p.small { color: #6a6f7d; }
+  }
+  @media print { #seat { display: none; } }
+</style>
+<pre aria-hidden="true">
+    <b>.</b>                       <b>*</b>
+  ___________________________
+ |___________________________|
+ |___________________________|
+  _|_|___________________|_|_
+ |___________________________|
+   | |                   | |
+ ,,|,|,,,.,,,,,,,,,.,,,,,|,|,,
+</pre>
+<p>This is not one of the things. It has no heading because it is not an exhibit, and no button because it
+   does nothing. The page is long, and about here is where the legs go. Sit.</p>
+<p>It faces back the way you came. From it you can see nearly everything you have already read, getting
+   smaller, and nothing at all of what is left, which is the right way round for a view.</p>
+<p class="small" id="sat" role="status">Nobody has timed you, and nobody will, without the means to.</p>
+<p class="small">There is room for two. The other end is kept for whoever is reading this at the same moment
+   somewhere else, and they have left it for you.</p>
+<script>
+// The bench. It knows only whether it is in view, and takes that for being sat on. It keeps no record:
+// stand up, and the next sitting starts from nothing, as a rest ought to.
+(function () {
+  var seat = document.getElementById('seat'), sat = document.getElementById('sat');
+  if (!seat || !sat || !('IntersectionObserver' in window)) return;
+  var since = 0, timer = 0, longest = 0;
+  var words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  function say() {
+    var s = Math.floor((Date.now() - since) / 1000), m = Math.floor(s / 60);
+    longest = Math.max(longest, s);
+    sat.textContent =
+      s < 5 ? 'You have only just sat down.' :
+      s < 20 ? 'That is better.' :
+      s < 60 ? 'Nobody is waiting. The next thing is on foot, and will keep.' :
+      m <= 10 ? 'You have been here ' + words[m] + (m === 1 ? ' minute' : ' minutes') + '. The world has gone on turning without being watched, as it does.' :
+      'You have been here some while. The bench has stopped counting, out of tact.';
+  }
+  function up() {
+    if (!timer) return;
+    clearInterval(timer); timer = 0;
+    sat.textContent = longest < 5 ? 'You walked straight past. It is there on the way back.' :
+      'You got up. The seat is still warm, and will be let go cold before anyone is told.';
+  }
+  function down() {
+    if (timer || document.hidden) return;
+    since = Date.now(); say();
+    timer = setInterval(say, 5000);
+  }
+  var seen = false;
+  new IntersectionObserver(function (entries) {
+    seen = entries[entries.length - 1].intersectionRatio >= 0.6;
+    if (seen) down(); else up();
+  }, { threshold: 0.6 }).observe(seat);
+  // Looking at another window is getting up.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) up(); else if (seen) down();
+  });
+})();
+</script>
+</section>
 <section id="afoot">
 <style>
   #afoot { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
