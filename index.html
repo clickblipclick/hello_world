@@ -958,6 +958,43 @@ a world that will be exactly where they left it.</p>
   }, 220);
 })();
 </script>
+<aside id="shelved" aria-label="a note for a visitor who has taken the world home">
+<style>
+  /* Off the shelf. A browser will offer, somewhere in its menus, to take this page out of the window and stand
+     it among the visitor's own things, with an icon, and no address written over it. Nothing on the page ever
+     said what happens then. This is what happens: one note, which is on every copy and which only the copies
+     that were taken home can read. In a window it is not there, and the window is not told. */
+  #shelved { display: none; max-width: 30rem; width: 100%; box-sizing: border-box; margin: 0 0 4rem;
+             padding: 1.1rem 1.3rem 1.2rem; border: 1px solid #263048; border-left: 3px double #7fb7a4; }
+  #shelved h2 { font-size: 0.8rem; font-weight: normal; letter-spacing: 0.3em; text-transform: uppercase;
+                color: #7fb7a4; margin: 0 0 0.8rem; }
+  #shelved p { font-size: 0.95rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.7rem; }
+  #shelved p.fine { font-size: 0.8rem; color: #6b7388; font-style: italic; margin: 0; }
+  @media (display-mode: standalone), (display-mode: minimal-ui), (display-mode: window-controls-overlay) {
+    #shelved { display: block; }
+    /* It was asked at the door and has no need to be asked again in the hall. */
+    #consent { display: none; }
+  }
+  /* Taken home and then stretched over the whole of the glass, it is nobody's ornament any more. No note. */
+  @media (display-mode: fullscreen) { #shelved, #consent { display: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #shelved { border-color: #cfc8b6; border-left-color: #2f6f5e; }
+    #shelved h2 { color: #2f6f5e; }
+    #shelved p { color: #3d4353; }
+    #shelved p.fine { color: #6a6f7d; }
+  }
+  @media print { #shelved { display: none; } }
+</style>
+<h2>Care of a world kept at home</h2>
+<p>You have taken it out of the window. It is the same world, and it has noticed only that the writing along
+   the top has gone, the part that said where it was. It is taking that to mean it is somewhere now.</p>
+<p>It wants no feeding and very little light. It should be looked at now and then, as it is still added to
+   on the hour, and a world kept shut goes on being the one you remember, which is a smaller one. When the
+   line is down it will show you what it had last, and will not mention the difference.</p>
+<p>Do not stand it next to a clock. They get on, and neither does any work.</p>
+<p class="fine">Should you tire of it, it goes back by being put away, and does not take it personally. The
+   window is still where you left it, with the world in it, turning, as if nobody had ever picked it up.</p>
+</aside>
 <aside id="consent" aria-label="a notice about cookies">
 <style>
   #consent { max-width: 30rem; width: 100%; box-sizing: border-box; margin: 0 0 4rem; padding: 1rem 1.2rem 1.1rem;
