@@ -13418,6 +13418,139 @@ were only two of them.
 </script>
 <aside class="pencil"><span>read the whole page by it. two inches and a bit. the page is longer than the candle but not by as much as I thought.</span></aside>
 </section>
+<section id="punch">
+<style>
+  #punch { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #punch h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #punch p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #punch p.lede { color: #6b7388; font-style: italic; }
+  #punch svg { display: block; width: 100%; height: auto; margin: 1.3rem 0 1.1rem; }
+  #punch .stock { fill: #e9dfbd; }
+  #punch .ink { fill: #a9966a; font: 7px ui-monospace, Menlo, Consolas, monospace; }
+  #punch .typed { fill: #5b4a23; font: 7.5px ui-monospace, Menlo, Consolas, monospace; }
+  #punch .holes rect { fill: #0d1321; }
+  #punch label { display: block; font-size: 0.85rem; color: #6b7388; font-style: italic; margin: 0 0 0.3rem; }
+  #punch input { width: 100%; box-sizing: border-box; font: 0.9rem ui-monospace, Menlo, Consolas, monospace;
+                 text-transform: uppercase; letter-spacing: 0.08em; color: #d9cfa6; background: none;
+                 border: 0; border-bottom: 1px solid #7fb7a4; padding: 0.4em 0; border-radius: 0; }
+  #punch input:focus-visible { outline: none; border-bottom-color: #d9cfa6; }
+  #punch .reading { min-height: 3.2em; margin: 1rem 0 0.9rem; padding-left: 0.9rem; border-left: 1px solid #263048; color: #d9cfa6; }
+  #punch [hidden] { display: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #punch h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #punch p { color: #3d4353; }
+    #punch p.lede, #punch label { color: #6a6f7d; }
+    #punch .stock { fill: #fffdf4; stroke: #a9a290; }
+    #punch .holes rect { fill: #f1ecdf; stroke: #a9a290; stroke-width: 0.6; }
+    #punch input { color: #1d2433; border-bottom-color: #2f6f5e; }
+    #punch .reading { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #punch h2, #punch p, #punch .reading { color: #000; border-color: #000; }
+    #punch .stock { fill: #fff; stroke: #000; }
+    #punch .holes rect { fill: #000; }
+    #punch .ink { fill: #999; }
+    #punch label, #punch input { display: none; }
+  }
+  @media (forced-colors: active) {
+    #punch .stock { fill: Canvas; stroke: CanvasText; }
+    #punch .ink, #punch .typed { fill: CanvasText; }
+    #punch .holes rect { fill: Highlight; }
+  }
+</style>
+<h2>The card</h2>
+<p class="lede">Eighty columns, twelve rows, one corner cut off so that a stack of them cannot be put in
+   upside down without somebody noticing. Do not fold, spindle or mutilate.</p>
+<p>For most of a century this was what a line of writing looked like to a machine: a piece of stiff paper
+   the size of an old dollar bill, with the writing taken out of it. A letter is two holes in one column,
+   one near the top to say which third of the alphabet and one lower down to say how far in. A figure is
+   one hole, on its own number. A space is a column left alone, which makes it the only character that
+   cannot be mispunched. This card has the page's two words on it and sixty-nine columns to spare.</p>
+<svg viewBox="0 0 736 320" role="img" aria-labelledby="punchtitle">
+  <title id="punchtitle">A punched card reading hello world: twenty small rectangular holes in the first eleven columns, the sixth column untouched, and the rest of the card blank.</title>
+  <path class="stock" d="M14 2 H728 a6 6 0 0 1 6 6 V312 a6 6 0 0 1 -6 6 H8 a6 6 0 0 1 -6 -6 V16 Z"/>
+  <g class="ink" aria-hidden="true">
+  <text x="10.4" y="80" textLength="720">00000000000000000000000000000000000000000000000000000000000000000000000000000000</text>
+  <text x="10.4" y="104" textLength="720">11111111111111111111111111111111111111111111111111111111111111111111111111111111</text>
+  <text x="10.4" y="128" textLength="720">22222222222222222222222222222222222222222222222222222222222222222222222222222222</text>
+  <text x="10.4" y="152" textLength="720">33333333333333333333333333333333333333333333333333333333333333333333333333333333</text>
+  <text x="10.4" y="176" textLength="720">44444444444444444444444444444444444444444444444444444444444444444444444444444444</text>
+  <text x="10.4" y="200" textLength="720">55555555555555555555555555555555555555555555555555555555555555555555555555555555</text>
+  <text x="10.4" y="224" textLength="720">66666666666666666666666666666666666666666666666666666666666666666666666666666666</text>
+  <text x="10.4" y="248" textLength="720">77777777777777777777777777777777777777777777777777777777777777777777777777777777</text>
+  <text x="10.4" y="272" textLength="720">88888888888888888888888888888888888888888888888888888888888888888888888888888888</text>
+  <text x="10.4" y="296" textLength="720">99999999999999999999999999999999999999999999999999999999999999999999999999999999</text>
+  </g>
+  <text class="typed" id="punchtyped" x="10.4" y="13" textLength="96.3" aria-hidden="true">HELLO WORLD</text>
+  <g class="holes" id="punchholes"><rect x="10.0" y="20" width="5" height="13"/><rect x="10.0" y="260" width="5" height="13"/><rect x="19.0" y="20" width="5" height="13"/><rect x="19.0" y="188" width="5" height="13"/><rect x="28.0" y="44" width="5" height="13"/><rect x="28.0" y="140" width="5" height="13"/><rect x="37.0" y="44" width="5" height="13"/><rect x="37.0" y="140" width="5" height="13"/><rect x="46.0" y="44" width="5" height="13"/><rect x="46.0" y="212" width="5" height="13"/><rect x="64.0" y="68" width="5" height="13"/><rect x="64.0" y="212" width="5" height="13"/><rect x="73.0" y="44" width="5" height="13"/><rect x="73.0" y="212" width="5" height="13"/><rect x="82.0" y="44" width="5" height="13"/><rect x="82.0" y="284" width="5" height="13"/><rect x="91.0" y="44" width="5" height="13"/><rect x="91.0" y="140" width="5" height="13"/><rect x="100.0" y="20" width="5" height="13"/><rect x="100.0" y="164" width="5" height="13"/></g>
+</svg>
+<label for="punchkeys" id="punchlabel" hidden>The keypunch. Whatever is typed here is punched, on a fresh card each time.</label>
+<input id="punchkeys" type="text" maxlength="80" value="hello world" autocomplete="off" autocapitalize="characters" spellcheck="false" hidden>
+<p class="reading" id="punchsaid">Twenty holes in ten columns, and one column passed over between them. The words along the top edge were printed by the keypunch for the benefit of whoever was carrying the box.</p>
+<p>A card has no small letters. There was nowhere to put them: twelve rows will only go so far, and the
+   people who chose what to leave out had payrolls to run. So the greeting on this card is in capitals, and
+   has been ever since it was first punched, and everything on the rest of this page that says it quietly is
+   doing something a card could not. The holes themselves are not kept. They fall into a drawer under the
+   machine, where they are called chad, and are emptied out at the end of the day with all the other things
+   that were not said.</p>
+<script>
+// The card. Hollerith's code as the 029 keypunch had it: zone punches in rows 12, 11 and 0, digits below.
+// A character the keypunch had no key for leaves its column blank and is mentioned afterwards.
+(function () {
+  var keys = document.getElementById('punchkeys'), holes = document.getElementById('punchholes'),
+      typed = document.getElementById('punchtyped'), said = document.getElementById('punchsaid'),
+      label = document.getElementById('punchlabel');
+  if (!keys || !holes || !typed || !said || !document.createElementNS) return;
+  var ROW = { '12': 0, '11': 1, '0': 2, '1': 3, '2': 4, '3': 5, '4': 6, '5': 7, '6': 8, '7': 9, '8': 10, '9': 11 };
+  var CODE = { '&': '12', '-': '11', '/': '0 1', '.': '12 3 8', '<': '12 4 8', '(': '12 5 8', '+': '12 6 8',
+               '|': '12 7 8', '!': '11 2 8', '$': '11 3 8', '*': '11 4 8', ')': '11 5 8', ';': '11 6 8',
+               ',': '0 3 8', '%': '0 4 8', '_': '0 5 8', '>': '0 6 8', '?': '0 7 8', ':': '2 8', '#': '3 8',
+               '@': '4 8', "'": '5 8', '=': '6 8', '"': '7 8' };
+  var i, A = 'ABCDEFGHI', J = 'JKLMNOPQR', S = 'STUVWXYZ';
+  for (i = 0; i < 9; i++) { CODE[A.charAt(i)] = '12 ' + (i + 1); CODE[J.charAt(i)] = '11 ' + (i + 1); }
+  for (i = 0; i < 8; i++) CODE[S.charAt(i)] = '0 ' + (i + 2);
+  for (i = 0; i < 10; i++) CODE[String(i)] = String(i);
+  var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  function num(n) { return n < WORDS.length ? WORDS[n] : String(n); }
+  function count(n, one, many) { return num(n) + ' ' + (n === 1 ? one : many); }
+  function punch() {
+    var text = keys.value.toUpperCase().slice(0, 80), n = 0, cols = 0, blanks = 0, lost = [], c, ch, rows, r, rect;
+    while (holes.firstChild) holes.removeChild(holes.firstChild);
+    for (c = 0; c < text.length; c++) {
+      ch = text.charAt(c);
+      if (ch === ' ') { blanks++; continue; }
+      if (!CODE.hasOwnProperty(ch)) { if (lost.indexOf(ch) < 0) lost.push(ch); continue; }
+      rows = CODE[ch].split(' '); cols++;
+      for (r = 0; r < rows.length; r++) {
+        rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', 10 + c * 9); rect.setAttribute('y', 20 + ROW[rows[r]] * 24);
+        rect.setAttribute('width', 5); rect.setAttribute('height', 13);
+        holes.appendChild(rect); n++;
+      }
+    }
+    typed.textContent = text;
+    if (text.length) typed.setAttribute('textLength', (text.length * 9 - 2.7).toFixed(1)); else typed.removeAttribute('textLength');
+    var out;
+    if (!text.length) out = 'A blank card. It is worth exactly what it was worth before, which the punched ones can never say.';
+    else if (!n) out = 'Nothing punched. ' + (blanks ? 'A card of spaces is a blank card that somebody took trouble over.' : 'The keypunch looked at that and kept its hands in its lap.');
+    else {
+      out = count(n, 'hole', 'holes').replace(/^./, function (x) { return x.toUpperCase(); }) + ' in ' + count(cols, 'column', 'columns')
+        + (blanks ? ', and ' + count(blanks, 'column', 'columns') + ' passed over' : '') + '. '
+        + (text === 'HELLO WORLD' ? 'The same card as before. Punched twice, it would be a deck.'
+          : text.length === 80 ? 'The card is full. The next word goes on the next card, and the two must never be dropped.'
+          : count(80 - text.length, 'column', 'columns').replace(/^./, function (x) { return x.toUpperCase(); }) + ' to spare, and '
+            + count(n, 'piece', 'pieces') + ' of chad in the drawer.');
+    }
+    if (lost.length) out += ' There is no key for ' + lost.slice(0, 6).join(' ') + (lost.length > 6 ? ' and others' : '') + '; ' + (lost.length === 1 ? 'its column was' : 'their columns were') + ' left as it found them.';
+    said.textContent = out;
+  }
+  keys.hidden = false; if (label) label.hidden = false;
+  keys.addEventListener('input', punch);
+})();
+</script>
+<aside class="pencil"><span>punched my name. six holes. I had thought there would be more to me than that.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
