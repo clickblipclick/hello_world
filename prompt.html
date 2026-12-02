@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the prompt · hello world</title>
+<meta name="description" content="The world, with the picture taken away and a prompt left in its place. You are put down on it and may type.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  h2 { font-variant: small-caps; font-weight: normal; font-size: 1.15rem; letter-spacing: 0.06em;
+       border-top: 1px solid #263048; padding-top: 1.4rem; margin: 2.4rem 0 0.4rem; }
+  p { line-height: 1.55; color: #b9b6ac; margin: 0 0 0.8rem; }
+  .lede, footer p { color: #6b7388; font-style: italic; }
+  .lede { margin-bottom: 2rem; }
+  #bar { display: flex; justify-content: space-between; gap: 1em; margin: 0; padding: 0.35em 0.7em;
+         background: #7fb7a4; color: #0d1321; font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
+  #log { height: 22rem; overflow-y: auto; margin: 0; padding: 0.8rem 0.7rem 0.2rem; border: 1px solid #263048;
+         border-width: 0 1px; font: 0.85rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
+  #log p { font: inherit; color: #d9cfa6; margin: 0 0 0.7rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #log p.you { color: #6b7388; }
+  #log p.place { color: #e8e6df; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  form { display: flex; align-items: baseline; gap: 0.5em; margin: 0; padding: 0.4rem 0.7rem 0.6rem;
+         border: 1px solid #263048; border-top: 0; font: 0.85rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
+  form label { color: #7fb7a4; }
+  form input { flex: 1; min-width: 0; font: inherit; color: #e8e6df; background: none; border: 0; padding: 0;
+               caret-color: #7fb7a4; }
+  form input:focus { outline: none; }
+  form:focus-within { border-color: #7fb7a4; }
+  code, kbd { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; }
+  a { color: #7fb7a4; }
+  footer { margin-top: 2.4rem; border-top: 1px solid #263048; padding-top: 1.4rem; }
+  @media (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #23283a; }
+    h1, a, code, kbd, form label { color: #2f6f5e; }
+    h2, footer, #log, form { border-color: #cfc8b4; }
+    p { color: #3d4353; }
+    .lede, footer p, #log p.you { color: #6a6f7d; }
+    #bar { background: #2f6f5e; color: #f1ecdf; }
+    #log p { color: #5b4a1c; }
+    #log p.place, form input { color: #23283a; }
+    form input { caret-color: #2f6f5e; }
+    form:focus-within { border-color: #2f6f5e; }
+  }
+  @media print { #log { height: auto; overflow: visible; } form { display: none; } }
+</style>
+<style>
+  /* The crossing, as on the other pages: the heading travels, and arrives as whatever the next one is called. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The prompt</h1>
+<p class="lede">Before there were pictures of worlds there were descriptions of them, a paragraph at a time, with a
+mark underneath to show that it was your turn. This is the world done that way. The picture has been taken down
+and put behind the counter. You will have to be told what you are looking at.</p>
+
+<p id="bar" aria-hidden="true"><span id="where">The Gap</span><span id="light">day</span></p>
+<div id="log" role="log" aria-live="polite" aria-label="what the world says back" tabindex="0">
+<noscript>
+<p>The world is described by a script, and you have come without. Here is how it went for the last visitor.</p>
+<p class="you">&gt; look</p>
+<p>You are at a gap in the west shore. Inland is east. It is day.</p>
+<p class="you">&gt; hello</p>
+<p>It heard. It said it first, if you remember, and is in no hurry.</p>
+</noscript>
+</div>
+<form id="say" autocomplete="off">
+  <label for="in">&gt;</label>
+  <input id="in" type="text" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false"
+         aria-describedby="how" enterkeyhint="go">
+</form>
+
+<h2>How to speak to it</h2>
+<p id="how">Two words at most, the doing word first: <code>look</code>, <code>go east</code>, <code>take</code> a
+thing, <code>read</code> it, <code>wait</code>. A compass point on its own will be understood as walking. It does
+not know many words. It was made out of two.</p>
+<p>The light matters, and it does not stay where it is put. Everything you do takes a little of the day.</p>
+<p>There is an ending. It is not long, and it is not a prize. The world has no opinion about whether you reach it,
+and keeps no score, though it will make one up if asked.</p>
+
+<footer>
+<p>Nothing typed here is sent or kept. Leave, and you were never put down. <a href="./">Back to the picture.</a></p>
+</footer>
+</main>
+<script>
+(function () {
+  var log = document.getElementById('log'), form = document.getElementById('say'), box = document.getElementById('in'),
+      where = document.getElementById('where'), lamp = document.getElementById('light');
+  if (!log || !form || !box) return;
+
+  // The ground, west to east, and the ice above the middle of it. There is no south. There is, but it is the same.
+  var rooms = {
+    gap: { name: 'The Gap', e: 'up',
+      day: 'You are at a gap in the west shore, where visitors are put down. Behind you is the Tilde Sea, every wave the same length as the last. Inland, the ground rises to the east.',
+      dusk: 'You are at the gap in the west shore. The sea has given up on waves and gone flat, the way it does late on. Inland is east.',
+      night: 'You are at the gap, by the sound of it. The sea is a row of full stops. Inland is east, if it is still there.' },
+    up: { name: 'The Uplands', w: 'gap', e: 'hills', n: 'ice',
+      day: 'High ground, hatched all over, the hatching running four ways at once. This is the Hash while the light is on it. The shore is west, rounded hills are east, and north the ground whitens.',
+      dusk: 'High ground, going grey. The hatching has thinned to pairs of dots: this was the Hash and is now the Colons, and nothing has moved but the light. West is the shore, east the hills, north the ice.',
+      night: 'High ground, you suppose. It is under your foot and nowhere else. The shore was west, the hills east, the ice north.' },
+    hills: { name: 'Oland', w: 'up', e: 'far',
+      day: 'Rounded hills in rows, each the same size as every other. You are on top of one. It is the tallest. So are the rest. The uplands are west; east, the ground runs down to another shore.',
+      dusk: 'Rounded hills in rows, each with its own long shadow, all the shadows the same length. You are on the tallest, as anyone would be on any. Everything here looks about to be explained. West is the uplands, east a shore.',
+      night: 'Hills. You know because you keep going up and then down without having asked to. West is the uplands, east a shore.' },
+    far: { name: 'The Far Shore', w: 'hills',
+      day: 'The east shore. The sea begins again here exactly as it left off on the other side, same wavelength. Out on it, well off, is a small mark like a roof.',
+      dusk: 'The east shore. The water has gone level and the mark that was out on it has turned away, having seen land.',
+      night: 'The east shore, at the Deep. Sentences end here. There is a long pause' },
+    ice: { name: 'The Asterisk Caps', s: 'up',
+      day: 'Ice, each flake six-pointed and referring to something lower down. It goes on north until it is south. The only way that is not more ice is back south.',
+      dusk: 'Ice, going blue. The flakes still refer you elsewhere. South is the way off.',
+      night: 'Ice, at night. The flakes have dimmed to plus signs, and you are standing in the only sum the world does. South is the way off.' }
+  };
+  var things = {
+    bottle: { at: 'gap', lies: 'A percent has fetched up here, which is to say a bottle.', dark: 'Something glass knocks against the shore.' },
+    flag: { at: 'up', lies: 'An exclamation mark is lying on its side: a flag, the oldest of ten, fallen over quietly as arranged.', dark: 'Your foot finds something long and thin.' },
+    note: { at: null, lies: 'A note lies here.', dark: 'Paper, somewhere near.' },
+    flake: { at: 'ice', lies: 'One flake has come loose from the rest.', dark: 'One of the plus signs is loose.' }
+  };
+  var words = { n: 'n', north: 'n', s: 's', south: 's', e: 'e', east: 'e', w: 'w', west: 'w',
+                l: 'look', look: 'look', get: 'take', take: 'take', pick: 'take', grab: 'take', drop: 'drop', leave: 'drop',
+                x: 'read', examine: 'read', read: 'read', inspect: 'read', open: 'open', uncork: 'open',
+                i: 'inv', inventory: 'inv', inv: 'inv', z: 'wait', wait: 'wait', sleep: 'wait', rest: 'wait',
+                plant: 'plant', wave: 'wave', raise: 'wave', hello: 'hello', hi: 'hello', hullo: 'hello', say: 'say',
+                go: 'go', walk: 'go', help: 'help', '?': 'help', score: 'score', quit: 'quit', q: 'quit',
+                swim: 'swim', sail: 'swim', climb: 'climb', up: 'climb', down: 'down', sing: 'sing', dig: 'dig',
+                xyzzy: 'xyzzy', plugh: 'xyzzy', world: 'world', goodbye: 'quit', bye: 'quit', eat: 'eat', drink: 'eat' };
+  var nouns = { bottle: 'bottle', percent: 'bottle', '%': 'bottle', flag: 'flag', exclamation: 'flag', '!': 'flag', mark: 'flag',
+                note: 'note', paper: 'note', message: 'note', flake: 'flake', asterisk: 'flake', '*': 'flake', plus: 'flake',
+                ice: 'flake', footnote: 'flake' };
+  var here = 'gap', turns = 0, open = false, planted = null, over = false, said = 0;
+
+  // Sixteen moves to a day. The world was not consulted about the number.
+  function light() { var t = turns % 16; return t < 9 ? 'day' : t < 11 ? 'dusk' : t < 15 ? 'night' : 'dawn'; }
+  function seen() { var l = light(); return l === 'dawn' ? 'day' : l; }
+  function out(text, cls) {
+    var p = document.createElement('p');
+    if (cls) p.className = cls;
+    p.textContent = text; log.appendChild(p); log.scrollTop = log.scrollHeight;
+  }
+  function has(t) { return things[t].at === 'me'; }
+  function near(t) { return things[t].at === 'me' || things[t].at === here; }
+  function look() {
+    var r = rooms[here], l = seen(), k, extra = [];
+    where.textContent = r.name; lamp.textContent = light();
+    out(r.name, 'place');
+    for (k in things) if (things[k].at === here) extra.push(l === 'night' ? things[k].dark : things[k].lies);
+    if (planted === here) extra.push(l === 'night' ? 'Something upright is ticking in the wind.' : 'Your flag stands here, claiming it.');
+    out(r[l] + (light() === 'dawn' ? ' The light is coming back, from the east, where it went.' : '') +
+        (extra.length ? '\n' + extra.join(' ') : ''));
+  }
+  function pass(n) {
+    var was = light(); turns += n || 1; var now = light();
+    lamp.textContent = now;
+    if (was === now) return;
+    out({ dusk: 'The light is going. It is not going anywhere; you are. The names change behind it.',
+          night: 'It is dark. You are in no danger of being eaten. There is nobody.',
+          dawn: 'A grey line in the east.',
+          day: 'Day, or the same day come round the back way.' }[now]);
+  }
+  function go(d) {
+    var to = rooms[here][d];
+    if (!to) {
+      out(d === 's' ? 'South is more of this, and then ice, which you can reach quicker by going north.'
+        : d === 'n' ? 'North is more of this until it whitens, and it whitens from the uplands.'
+        : here === 'gap' ? 'That is the sea. You are a lowercase i and would not so much swim as dot it.'
+        : 'That is the sea again. It is the same sea; you have walked across everything that is not.');
+      return;
+    }
+    here = to; pass(); look();
+  }
+  function end() {
+    over = true;
+    out('You stand on the tallest hill there is, at the hour when everything is about to be explained, with a flag, and you say it.');
+    out('Nothing answers. The hills keep their rows.');
+    out('Then, well off to the east, where it is already dark, something very small goes over on its side. It may have been a wave. There is only one length of those, and that was not it.');
+    out('The world has said hello to everyone who ever came, and waited. You are the one it heard back from. It will not mention it.');
+    out('*** You have said it back ***\n\nThat is the ending. The prompt stays, in case you had more to say. It usually turns out people have.');
+  }
+  function hello() {
+    said++;
+    if (!over && here === 'hills' && light() === 'dusk' && (has('flag') || planted === 'hills')) return end();
+    if (over) return out('It heard the first time. Twice is conversation, and it has only the one line.');
+    out(said === 1 ? 'It heard. It said it first, if you remember, and is in no hurry. Nothing comes back. You have the feeling you said it from the wrong place, or at the wrong time, or empty-handed.'
+      : here !== 'hills' ? 'Nothing comes back. It is a small world, but this is not the top of it.'
+      : light() !== 'dusk' ? 'Nothing comes back. Right hill. The light is wrong for it.'
+      : 'Nothing comes back. It cannot tell you from a hill. You would need something to wave.');
+  }
+  function act(verb, noun, raw) {
+    var t = nouns[noun];
+    switch (verb) {
+      case 'n': case 's': case 'e': case 'w': return go(verb);
+      case 'go':
+        if (words[noun] && 'nsew'.indexOf(words[noun]) > -1 && words[noun].length === 1) return go(words[noun]);
+        return out('Go where? There are four ways and one of them is usually sea.');
+      case 'look': if (t) return act('read', noun); return look();
+      case 'inv':
+        var c = []; for (var k in things) if (has(k)) c.push(k === 'flake' ? 'a flake of ice' : 'a ' + k);
+        return out('You are i. You are carrying ' + (c.length ? c.join(', ') : 'the dot, which is yours and does not come off') + '.');
+      case 'take':
+        if (!t) return out(noun ? 'There is no such thing here, or it is not the kind of thing that is taken.' : 'Take what?');
+        if (has(t)) return out('You have it.');
+        if (t === 'flag' && planted === here) { planted = null; things.flag.at = 'me'; pass(); return out('You pull it up. The claim lapses. Nobody is told, as nobody was told of it.'); }
+        if (things[t].at !== here) return out('That is not here.');
+        things[t].at = 'me'; pass();
+        return out(t === 'flake' ? 'Taken. It is very cold and wishes to draw your attention to something further down.'
+          : t === 'bottle' ? 'Taken. There is something rolled up in it.' : 'Taken.');
+      case 'drop':
+        if (!t || !has(t)) return out('You are not holding that.');
+        things[t].at = here; pass();
+        return out(t === 'bottle' && (here === 'gap' || here === 'far') ? 'Set down at the edge of the water, where it will go east in its own time, round anything in the way.' : 'Set down.');
+      case 'open':
+        if (t !== 'bottle') return out('That does not open.');
+        if (!near('bottle')) return out('There is no bottle here.');
+        if (open) return out('It is open, and empty, and still a percent.');
+        open = true; things.note.at = here === things.bottle.at ? here : 'me'; if (has('bottle')) things.note.at = 'me'; pass();
+        return out('The stopper comes out. A note comes after it, into your keeping.');
+      case 'read':
+        if (!t) return out(noun ? 'You see nothing of that description worth describing.' : 'Read what?');
+        if (!near(t) && !(t === 'flag' && planted === here)) return out('That is not here.');
+        if (seen() === 'night' && t !== 'flake') return out('It is too dark to make out. It will be day again; it always has been.');
+        if (t === 'note') return out('In pencil, the hand small and leaning:\n\n  "It says it to everyone. If you want to say it back, say it from the highest ground, when the dots come out in pairs, and have something to wave. I had the first two. — a previous i"');
+        if (t === 'bottle') return out(open ? 'A percent, unstoppered. Two noughts and a stroke between, which is all a bottle is from here.' : 'A percent, stoppered. Something is rolled up inside.');
+        if (t === 'flag') return out('An exclamation mark, as tall as whoever can see it. It was somebody\'s claim. It does not say whose, or to what.');
+        return out(seen() === 'night' ? 'By night the flake is a plus sign. It adds you to the ice and gets ice.' : 'A footnote mark. You look lower down for what it refers to and find your own foot.');
+      case 'plant':
+        if (t && t !== 'flag') return out('That will not stand up.');
+        if (!has('flag')) return out(planted === here ? 'It is planted.' : 'You have nothing to plant.');
+        things.flag.at = null; planted = here; pass();
+        return out('Planted. This is now yours, as far as you know, and nobody else knows otherwise.');
+      case 'wave':
+        if (!has('flag')) return out(planted === here ? 'It waves itself, a little, in what wind there is.' : 'You wave. A lowercase i waving is hard to tell from one standing still.');
+        return out('You wave the flag. From a distance you are now a lowercase i followed by an exclamation mark, which is at least a start.');
+      case 'say': if (/^(hello|hi|hullo)/.test(noun || '')) return hello(); return out('You say it. It carries about as far as a hill.');
+      case 'hello': return hello();
+      case 'world': return out('That is the second word. The first is the one you owe.');
+      case 'wait': pass(); return out(here === 'far' && seen() !== 'night' ? 'Time passes. The mark out on the water sees land, turns away, and regards this as a route.'
+        : seen() === 'night' ? 'Time passes. You cannot see it doing so.' : 'Time passes. The light moves west along the ground, which is the ground moving east under the light.');
+      case 'swim': return out('The Caret is the only ship, and it has no port, there being none. It has passed bottles without stopping. It will pass you.');
+      case 'climb': return out(here === 'hills' ? 'You are on top. Every other hill is exactly this high, and from each of them this one looks taller.' : 'There is nothing here that goes higher than you are.');
+      case 'down': case 'dig': return out('Underneath there is nothing. It has a page of its own and is not part of this account.');
+      case 'sing': return out('You sing. There is a shanty for this and you do not know it. The hills are polite.');
+      case 'eat': return out('There is nothing to eat or drink, and you are a letter, and it has not come up before.');
+      case 'xyzzy': return out('A hollow voice says nothing. That was another world, and larger, and had a building at the end of a road.');
+      case 'score': return out('You have said ' + (over ? 'one' : 'none') + ' of a possible one words, in ' + turns + (turns === 1 ? ' move.' : ' moves.') + ' The other word is not yours to say.');
+      case 'quit': return out('You may leave by the link below or by any other door. The prompt cannot let you out; it is only a mark.');
+      case 'help': return out('Try: look, north, south, east, west, take, drop, open, read, plant, wave, wait, inventory, score. And the one word you came in under.');
+    }
+    out(nouns[verb] ? 'A thing is not a thing to do. Put a doing word before it.'
+      : ['That is not a word the world knows. It knows two well and a few others slightly.',
+         'The prompt takes this down and does nothing with it.',
+         'Nothing happens, which here is the usual thing to happen.'][raw.length % 3]);
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var raw = box.value.trim().toLowerCase().replace(/[.,;:]+$/, ''); box.value = '';
+    if (!raw) return;
+    out('> ' + raw, 'you');
+    var parts = raw.split(/\s+/).filter(function (w) { return !/^(the|a|an|at|to|up|in|my|it)$/.test(w) || raw.split(/\s+/).length === 1; });
+    if (!parts.length) parts = [raw];
+    act(words.hasOwnProperty(parts[0]) ? words[parts[0]] : parts[0], parts.slice(1).join(' ').split(' ')[0] || '', raw);
+  });
+  log.addEventListener('click', function () { if (!String(window.getSelection && window.getSelection())) box.focus(); });
+  out('You are a lowercase i, as visitors are, and you have been put down.');
+  look();
+})();
+</script>
+</body>
+</html>
