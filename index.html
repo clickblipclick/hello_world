@@ -14503,6 +14503,144 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="abacus">
+<style>
+  /* The abacus. Five rods, a beam, and beads that count only when they are touching the beam. */
+  #abacus { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #abacus h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #abacus p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #abacus p.lede { color: #6b7388; font-style: italic; }
+  #abacus .frame { display: flex; justify-content: center; width: max-content; max-width: 100%; margin: 1.6rem auto 0.5rem;
+                   padding: 0.5rem 0.6rem; border: 0.35rem solid #4a3b2a; border-radius: 0.3rem; background: #121826; }
+  #abacus .rod { position: relative; display: flex; flex-direction: column; width: 2.9rem; }
+  #abacus .rod::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px;
+                         background: #3a4560; }
+  #abacus .sky { display: block; height: 2.5rem; border-bottom: 0.3rem solid #4a3b2a; }
+  #abacus .earth { display: block; height: 6.25rem; padding-top: 1.25rem; box-sizing: border-box; }
+  #abacus button { position: relative; display: block; width: 2.3rem; height: 1.05rem; margin: 0.1rem auto; padding: 0;
+                   border: 0; border-radius: 50%; background: #6b7388; cursor: pointer; transition: transform 0.18s ease-out; }
+  #abacus button.on { background: #d9cfa6; }
+  #abacus .sky button.on { transform: translateY(1.25rem); }
+  #abacus .earth button.on { transform: translateY(-1.25rem); }
+  #abacus button:focus-visible { outline: 2px solid #7fb7a4; outline-offset: 1px; }
+  #abacus .digits { display: flex; justify-content: center; margin: 0 0 1.2rem; }
+  #abacus .digits i { width: 2.9rem; text-align: center; font: 0.85rem ui-monospace, Menlo, Consolas, monospace;
+                      font-style: normal; color: #6b7388; }
+  #abacus .says { color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 3.1em; }
+  #abacus .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #abacus button { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #abacus h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #abacus p { color: #3d4353; }
+    #abacus p.lede, #abacus .small, #abacus .digits i { color: #6a6f7d; }
+    #abacus .frame { background: #e9e3d2; border-color: #7a5f3c; }
+    #abacus .sky { border-color: #7a5f3c; }
+    #abacus .rod::before { background: #b9b09a; }
+    #abacus button { background: #a9a493; }
+    #abacus button.on { background: #8a6a1f; }
+    #abacus .says { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media (forced-colors: active) {
+    #abacus button { border: 1px solid ButtonText; }
+    #abacus button.on { background: Highlight; }
+  }
+  @media print {
+    #abacus h2, #abacus p, #abacus .digits i { color: #000; border-color: #000; }
+    #abacus .frame { background: none; border-color: #000; }
+    #abacus .sky { border-color: #000; }
+    #abacus button { background: none; border: 1px solid #000; }
+    #abacus button.on { background: #000; }
+  }
+</style>
+<h2>The abacus</h2>
+<p class="lede">Everything else here that counts does it out of sight and reports back. This shows its working.</p>
+<p>Five rods and a beam. Under the beam each rod carries four beads worth one apiece; over it, a single bead
+   worth five. A bead counts only while it is pushed against the beam, and a bead resting at the edge of the
+   frame is worth nothing, however many of them there are. It has been left reading eleven, which is hello
+   world counted honestly, the space included. The space is the only letter in it that everyone agrees on
+   how to pronounce.</p>
+<div class="frame" role="group" aria-label="an abacus of five rods: ten thousands, thousands, hundreds, tens, ones">
+  <div class="rod"><span class="sky"><button type="button"></button></span><span class="earth"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></span></div>
+  <div class="rod"><span class="sky"><button type="button"></button></span><span class="earth"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></span></div>
+  <div class="rod"><span class="sky"><button type="button"></button></span><span class="earth"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></span></div>
+  <div class="rod"><span class="sky"><button type="button"></button></span><span class="earth"><button type="button" class="on"></button><button type="button"></button><button type="button"></button><button type="button"></button></span></div>
+  <div class="rod"><span class="sky"><button type="button"></button></span><span class="earth"><button type="button" class="on"></button><button type="button"></button><button type="button"></button><button type="button"></button></span></div>
+</div>
+<p class="digits" aria-hidden="true"><i>0</i><i>0</i><i>0</i><i>1</i><i>1</i></p>
+<p class="says"><output id="abacussays" aria-live="polite">Eleven.</output></p>
+<p class="small">Push a bead and those between it and the beam go with it, as they would have to. There is no
+   button to clear it. An abacus is cleared by tilting it and running a finger along the beam, and a page
+   cannot be tilted, so it is cleared the slow way, or left.</p>
+<noscript><p class="small">The beads are moved by a script, and scripts are off, so they are glued where they
+   were left, at eleven. A glued abacus is still right about one number, which is one more than a stopped
+   clock manages on most days of the year, counting by the minute.</p></noscript>
+<script>
+(function () {
+  var box = document.getElementById('abacus'), says = document.getElementById('abacussays');
+  if (!box || !says) return;
+  var rods = box.querySelectorAll('.rod'), digits = box.querySelectorAll('.digits i');
+  var places = ['ten thousands', 'thousands', 'hundreds', 'tens', 'ones'];
+  var ordinal = ['first', 'second', 'third', 'fourth'];
+  var v = [0, 0, 0, 1, 1];
+  /* What the page has to say about a number. It has opinions on rather few of them. */
+  var known = {
+    0: 'Nothing. Every bead is at the edge and none is at the beam. This is the one thing on the page that can ' +
+       'say nothing on purpose, and be understood.',
+    1: 'One. One world, as far as anyone has been able to establish.',
+    2: 'Two. Two words. It has never needed a third.',
+    3: 'Three. Three of the letter l, which is more than its share: the third planet, too, if that is the world meant.',
+    5: 'Five. Hello, alone. Notice that it took a single bead.',
+    7: 'Seven. The different letters in it: h, e, l, o, w, r and d. The rest is repetition.',
+    10: 'Ten. The letters without the space. This is hello world as a crossword would count it.',
+    11: 'Eleven. Hello world, the space included.',
+    13: 'Thirteen. The same with a capital, a comma and an exclamation mark, which is how it is usually sent out ' +
+        'to work. Punctuation costs two beads.',
+    24: 'Twenty-four. The hours in which the world goes round once and ends up saying hello to the same star.',
+    104: 'One hundred and four. The letter h, as a machine keeps it. The other ten are kept the same way, and ' +
+         'would need a longer frame.',
+    365: 'Three hundred and sixty-five. Close. The world takes about a quarter of a day longer, and the abacus ' +
+         'has no bead for a quarter.',
+    1978: 'One thousand nine hundred and seventy-eight. The year of the book that taught the phrase to nearly ' +
+          'everyone who has typed it since.',
+    12756: 'Twelve thousand seven hundred and fifty-six. The world, measured straight through at its widest, in kilometres.',
+    40075: 'Forty thousand and seventy-five. The world, measured round the middle, in kilometres. It only just fits on the frame.',
+    99999: 'Ninety-nine thousand nine hundred and ninety-nine. Every bead is at the beam and there is nowhere ' +
+           'left to go. One more would want a sixth rod, and the world is not that big round.'
+  };
+  function total() { return v[0] * 10000 + v[1] * 1000 + v[2] * 100 + v[3] * 10 + v[4]; }
+  function show(quiet) {
+    for (var r = 0; r < rods.length; r++) {
+      var b = rods[r].querySelectorAll('button');
+      for (var i = 0; i < b.length; i++) {
+        var on = i === 0 ? v[r] >= 5 : v[r] % 5 >= i;
+        b[i].className = on ? 'on' : '';
+        b[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        b[i].setAttribute('aria-label', places[r] + ', ' + (i === 0 ? 'the five bead' : 'the ' + ordinal[i - 1] + ' one bead'));
+      }
+      if (digits[r]) digits[r].textContent = v[r];
+    }
+    if (quiet) return;
+    var n = total();
+    says.textContent = known[n] || n + '. The page has nothing in particular to say about ' + n +
+      ', which is how matters stand with most numbers.';
+  }
+  for (var r = 0; r < rods.length; r++) (function (r) {
+    var b = rods[r].querySelectorAll('button');
+    for (var i = 0; i < b.length; i++) (function (i) {
+      b[i].addEventListener('click', function () {
+        var five = v[r] >= 5 ? 5 : 0, ones = v[r] % 5;
+        if (i === 0) five = five ? 0 : 5;
+        else ones = ones >= i ? i - 1 : i;
+        v[r] = five + ones;
+        show();
+      });
+    })(i);
+  })(r);
+  show(true);
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
