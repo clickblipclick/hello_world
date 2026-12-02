@@ -14004,6 +14004,90 @@ were only two of them.
 })();
 </script>
 </section>
+<section id="seven">
+<style>
+  /* The numbering. The page owns seven different letters and here it counts in them. The stylesheet does
+     the counting: a browser that has not been taught the system numbers the lists the usual way instead. */
+  @counter-style its-own-letters {
+    system: alphabetic;
+    symbols: "h" "e" "l" "o" "w" "r" "d";
+    suffix: "  ";
+    speak-as: spell-out;
+  }
+  #seven { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #seven h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #seven p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #seven p.lede { color: #6b7388; font-style: italic; }
+  #seven ol { list-style: its-own-letters inside; margin: 1.2rem 0 1.4rem; padding: 0; font-size: 1rem;
+              letter-spacing: 0; line-height: 1.55; color: #b9b6ac; }
+  #seven li { margin: 0 0 0.3rem; padding-left: 3.2rem; text-indent: -3.2rem; overflow-wrap: anywhere; }
+  #seven li::marker { font: 0.95rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #d9cfa6; }
+  #seven ol.far li { padding-left: 0; text-indent: 0; }
+  #seven label { display: block; font-size: 0.85rem; font-style: italic; color: #6b7388; margin: 1.4rem 0 0.4rem; }
+  #seven input { width: 9rem; padding: 0.4rem 0.5rem; background: transparent; color: #e8e6df;
+                 border: 1px solid #263048; border-radius: 2px; font: 1rem ui-monospace, Menlo, Consolas, monospace; }
+  #seven input:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 2px; }
+  @media screen and (prefers-color-scheme: light) {
+    #seven h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #seven p, #seven ol { color: #3d4353; }
+    #seven p.lede, #seven label { color: #6a6f7d; }
+    #seven li::marker { color: #8a6a1f; }
+    #seven input { color: #1c2030; border-color: #cfc8b6; }
+    #seven input:focus-visible { outline-color: #2f6f5e; }
+  }
+  @media print { #seven h2, #seven p, #seven ol, #seven li::marker { color: #000; border-color: #000; }
+                 #seven label, #seven input, #seven #itsown { display: none; } }
+</style>
+<h2>The numbering</h2>
+<p class="lede">The page has seven different letters to its name, and no figures at all. It has been counting in the letters.</p>
+<p>They are taken in the order they first turn up: h, e, l, o, w, r, d. After d there is nothing left, so it
+starts again with two.</p>
+<ol>
+  <li>greeting.</li>
+  <li>words.</li>
+  <li>of the letter l, the most there is of anything.</li>
+  <li>different letters in hello.</li>
+  <li>letters in each word.</li>
+  <li>keys pressed before the w, the long one among them.</li>
+  <li>different letters altogether, which is why it stops here.</li>
+  <li>letters that are not o.</li>
+  <li>letters after the h.</li>
+  <li>letters.</li>
+  <li>characters, with the space, which was never given a number of its own.</li>
+</ol>
+<p>There is no letter for none. The page cannot count what was here before it, and has not missed being able to.</p>
+<p>Counted far enough, the numbers begin to say things. Most of what they say is <i>dohl</i> and <i>wrel</i>.
+Two of them are these, and they are 10,440 apart:</p>
+<ol class="far">
+  <li value="3259">is the three thousand two hundred and fifty-ninth.</li>
+  <li value="13699">is the thirteen thousand six hundred and ninety-ninth.</li>
+  <li value="54787712">comes a good while later, and is the only time the two have met without a space.</li>
+</ol>
+<label for="ownn">A number of your own, in figures</label>
+<input id="ownn" type="number" min="1" max="2147483647" step="1" value="12" inputmode="numeric">
+<ol class="far" id="itsown" aria-live="polite">
+  <li value="12">is how the page would put it.</li>
+</ol>
+<script>
+(function () {
+  var box = document.getElementById('ownn'), li = document.querySelector("#itsown li");
+  if (!box || !li) return;
+  function take() {
+    var n = Math.floor(Number(box.value));
+    if (!box.value) { li.value = 12; li.textContent = 'is how the page would put twelve, while it waits.'; return; }
+    if (!(n >= 1)) { li.removeAttribute('value'); li.textContent = 'is the least the page can say. It has no letter for none, and nothing below it.'; li.value = 1; return; }
+    if (n > 2147483647) { li.value = 2147483647; li.textContent = 'is as far as the page can count. Yours is further.'; return; }
+    li.value = n;
+    li.textContent = n === 3259 ? 'is what you were after.' : n === 13699 ? 'is the other half.'
+      : n <= 7 ? 'is how the page would put it, in one letter.'
+      : n === 54787712 ? 'is how the page would put it, and how it began.' : 'is how the page would put it.';
+  }
+  box.addEventListener('input', take);
+  take();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
