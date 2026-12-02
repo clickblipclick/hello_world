@@ -4940,6 +4940,99 @@ change .............. none due
    under it, and could not be set.</p>
 <aside class="pencil"><span>got the fifth by leaving the line blank. nobody has come to tell me.</span></aside>
 </section>
+<section id="leaf">
+<style>
+  /* The illuminated leaf. Nothing on it moves and nothing on it is asked of the reader. The great letter is
+     not a picture: it is the first letter of the paragraph, which the stylesheet has been told to make much
+     of, and a browser that will not make much of it leaves an ordinary h, which is what the scribe was given. */
+  #leaf { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #leaf h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #leaf > p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #leaf > p.lede { color: #6b7388; font-style: italic; }
+  #leaf .folio { position: relative; margin: 1.6rem 0 1.4rem; padding: 1.6rem 4.6rem 1.9rem 1.5rem; background: #e3d9bd;
+                 color: #2c2620; box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.45);
+                 border-left: 0.5rem double #9c8a5e; }
+  #leaf .rubric { margin: 0 0 0.7rem; font-size: 0.8rem; letter-spacing: 0.08em; line-height: 1.4; color: #a3271c; }
+  #leaf .folio p.body { margin: 0; font-size: 1rem; letter-spacing: 0; line-height: 1.6; text-align: justify;
+                        hyphens: auto; color: #2c2620; }
+  #leaf .folio p.body::first-letter { float: left; font: bold 4.4rem/0.82 Georgia, "Times New Roman", serif;
+                 text-transform: uppercase; color: #e3d9bd; background: #25406e; padding: 0.5rem 0.55rem 0.45rem;
+                 margin: 0.25rem 0.6rem 0.1rem 0; border: 0.2rem solid #b8902e; outline: 1px solid #25406e;
+                 text-shadow: 0.06rem 0.06rem 0 #b8902e; }
+  #leaf .folio p.body::first-line { font-variant: small-caps; letter-spacing: 0.06em; }
+  #leaf .folio b { font-weight: normal; color: #a3271c; }
+  #leaf .folio i.gold { font-style: normal; color: #8f6b12; }
+  #leaf .gloss { position: absolute; right: 0.5rem; width: 3.6rem; margin: 0; font-size: 0.62rem; line-height: 1.3;
+                 letter-spacing: 0; color: #6b5a3c; font-style: italic; text-align: left; hyphens: auto; }
+  #leaf .gloss.one { top: 4.2rem; }
+  #leaf .gloss.two { top: 12.5rem; transform: rotate(-2deg); color: #7a3b2e; }
+  #leaf .droll { margin: 1.1rem 0 0; font: 0.7rem/1.15 ui-monospace, Menlo, Consolas, monospace; white-space: pre;
+                 color: #5b6b3a; text-align: left; overflow: hidden; }
+  #leaf .catch { position: absolute; right: 1rem; bottom: 0.45rem; margin: 0; font-size: 0.75rem; font-style: italic;
+                 color: #6b5a3c; }
+  #leaf dl { margin: 0 0 1rem; }
+  #leaf dt { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #d9cfa6; margin: 0.8rem 0 0.15rem; }
+  #leaf dd { margin: 0; font-size: 0.95rem; line-height: 1.5; color: #b9b6ac; }
+  @media (max-width: 26rem) {
+    #leaf .folio { padding-right: 1.2rem; }
+    #leaf .gloss { position: static; width: auto; transform: none; margin: 0.8rem 0 0; font-size: 0.72rem; }
+  }
+  @media screen and (prefers-color-scheme: light) {
+    #leaf h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #leaf > p, #leaf dd { color: #3d4353; }
+    #leaf > p.lede { color: #6a6f7d; }
+    #leaf dt { color: #8a6a1f; }
+    #leaf .folio { box-shadow: 0 0.3rem 0.8rem rgba(60, 50, 30, 0.25); }
+  }
+  @media print {
+    #leaf h2, #leaf > p, #leaf dt, #leaf dd { color: #000; border-color: #000; }
+    #leaf .folio { box-shadow: none; border: 1px solid #000; break-inside: avoid; }
+  }
+  @media (forced-colors: active) { #leaf .folio { outline: 1px solid CanvasText; } }
+</style>
+<h2>The illuminated leaf</h2>
+<p class="lede">One leaf, from a book of which there was only ever to be one leaf. The greeting was given to a
+   scribe with instructions to make something of it, and a year in which to do so.</p>
+<div class="folio">
+<p class="rubric">Here beginneth the greeting, which is the whole of the book.</p>
+<p class="body">hello world, <b>which is to say</b>: be thou hailed, O round thing, with thy one great land and thy
+   sea that is renewed from the box; with thy ice that is two, above and beneath; with thy moon that is
+   an <i class="gold">@</i> and goeth behind. <b>For it was said once</b>, and in the small letters, and no man
+   hath found the saying of it to be worn out. <b>And the world answered not</b>, but turned, which among
+   worlds is held to be an answer, and the best they have.</p>
+<p class="gloss one">i.e. the ship is not mentioned. It was away.</p>
+<p class="gloss two">eleven characters and he has made forty words of them. paid by the word?</p>
+<p class="droll" aria-label="in the lower margin, a snail in armour riding at a very small world with a lance">   @_____
+  /|_|_|_\==========-      .-~-.
+ (  o   o )__             ( #~~ )
+  `~~~~~~~~~~'             `-~-'</p>
+<p class="catch">world</p>
+</div>
+<p>The scribe spent the first eleven months on the H. It is the only capital the greeting has ever been given,
+   and it is not in the greeting: look at the top of the page, where it is still small. The capital belongs
+   to the leaf. Gold was allowed for one character and the scribe, having the whole text to choose from,
+   spent it on the moon.</p>
+<dl>
+  <dt>The red</dt>
+  <dd>Marks where the scribe is speaking and the greeting is not. There is a good deal of red. The greeting, in
+      black, is the first two words, and was finished before lunch on the first day.</dd>
+  <dt>The first hand in the margin</dt>
+  <dd>A reader of the next century, careful, who checked the leaf against the world and found the ship missing
+      from both.</dd>
+  <dt>The second hand</dt>
+  <dd>Later, and less careful. The answer is yes.</dd>
+  <dt>The snail</dt>
+  <dd>Every leaf of this kind has in its lower margin a knight and a snail, and nobody has been able to say
+      why. Here the scribe ran short of margin and made them one animal. It is tilting at the world, which is
+      drawn small so that it should seem to have a chance.</dd>
+  <dt>The word at the foot</dt>
+  <dd>A catchword: the first word of the next leaf, written at the bottom of this one so the binder would get
+      them in order. There is no next leaf. The scribe wrote it in good faith and it is the truest thing on
+      the page, since whatever comes next, that is what it will be about.</dd>
+</dl>
+<aside class="pencil"><span>held it up to the light. the H goes right through to the other side.</span></aside>
+</section>
 <section id="text">
 <style>
   /* The text. A critical edition: the reading, a word over each letter in the old schoolroom way, and at the
