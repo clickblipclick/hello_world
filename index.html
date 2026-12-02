@@ -14641,6 +14641,91 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="loud">
+<style>
+  #loud { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #loud h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #loud p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #loud p.lede { color: #6b7388; font-style: italic; }
+  #loud label { display: block; font-size: 0.85rem; color: #6b7388; font-style: italic; margin: 1.4rem 0 0.5rem; }
+  #loud input { display: block; width: 100%; margin: 0; accent-color: #7fb7a4; cursor: pointer; }
+  #loud .ends { display: flex; justify-content: space-between; font: 0.7rem ui-monospace, Menlo, Consolas, monospace;
+                letter-spacing: 0.08em; color: #6b7388; margin: 0.3rem 0 0; }
+  #loud .trial { display: grid; place-items: center; height: 6rem; margin: 1.2rem 0 0; overflow: hidden;
+                 border-top: 1px solid #263048; border-bottom: 1px solid #263048; }
+  #loud .trial span { color: #e8e6df; font-size: 1.6rem; letter-spacing: 0.04em; white-space: nowrap; }
+  #loud output { display: block; min-height: 4.7em; margin-top: 0.9rem; font-size: 0.85rem; line-height: 1.55;
+                 color: #6b7388; font-style: italic; }
+  /* Five ways of saying one thing. The middle way has no rule, being how it was said in the first place.
+     The same rules are handed to the greeting at the top of the page, which is the one that counts. */
+  main > p.said0, #loud .trial .said0 { font-size: 0.8rem; opacity: 0.45; font-style: italic; }
+  main > p.said1, #loud .trial .said1 { font-size: 1.15rem; opacity: 0.75; }
+  main > p.said3, #loud .trial .said3 { font-size: clamp(1.6rem, 6.5vw, 2.3rem); letter-spacing: 0.1em; }
+  main > p.said4, #loud .trial .said4 { font-size: clamp(1.6rem, 7.5vw, 2.9rem); letter-spacing: 0.16em;
+                                        text-transform: uppercase; margin-right: -0.16em; }
+  @media (prefers-reduced-motion: no-preference) {
+    main > p, #loud .trial span { transition: font-size 0.4s, letter-spacing 0.4s, opacity 0.4s; }
+  }
+  @media screen and (prefers-color-scheme: light) {
+    #loud h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #loud p { color: #3d4353; }
+    #loud p.lede, #loud label, #loud .ends, #loud output { color: #6a6f7d; }
+    #loud input { accent-color: #2f6f5e; }
+    #loud .trial { border-color: #cfc8b6; }
+    #loud .trial span { color: #1d2433; }
+  }
+  @media print { #loud { display: none; } }
+</style>
+<h2>How loudly</h2>
+<p class="lede">It has been said the same way since the first day: once, in lower case, at the pitch of someone
+   who is not sure the room is occupied.</p>
+<p>Nobody chose that. It was the size the letters came in. Whether a world ought to be greeted in an
+   undertone or from a hilltop was never put to anyone, and it is put to you now, since you are the one it was
+   said to and are in a position to say whether you caught it.</p>
+<label for="howloud">How the greeting at the top of the page is to be said</label>
+<input id="howloud" type="range" min="0" max="4" step="1" value="2" list="notches" aria-valuetext="as it was">
+<datalist id="notches"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option></datalist>
+<p class="ends" aria-hidden="true"><span>under the breath</span><span>from a hilltop</span></p>
+<p class="trial" aria-hidden="true"><span id="loudly">hello world</span></p>
+<output id="saidso" for="howloud" aria-live="polite">As it was. This is the setting it has always had, and the only one
+   that leaves no mark; move it and move it back, and nobody could tell you had been.</output>
+<noscript><p class="small">The slider is worked by a script, and scripts are off, so it slides and nothing hears it.
+   The greeting stays at the pitch it came in. That was always one of the five.</p></noscript>
+<script>
+(function () {
+  var knob = document.getElementById('howloud'), trial = document.getElementById('loudly'),
+      out = document.getElementById('saidso'), top = document.querySelector('main > p');
+  if (!knob || !trial || !out || !top) return;
+  var ways = [
+    ['under the breath', 'Under the breath. It is still said, and the world still has it. Most greetings that are ' +
+     'meant are about this size; it is the ones for the benefit of a third party that carry.'],
+    ['quietly', 'Quietly, as to somebody reading. The world was not reading, but it is the thought.'],
+    ['as it was', 'As it was. This is the setting it has always had, and the only one that leaves no mark; move it ' +
+     'and move it back, and nobody could tell you had been.'],
+    ['clearly', 'Clearly, to the back of the room. There is no back of the room. The Apostrophes have it now, ' +
+     'all seventy, and will not need telling again.'],
+    ['from a hilltop', 'From a hilltop, in capitals. Count them: it is the same eleven characters and nothing has ' +
+     'been added, not even the mark that shouting is usually given. The moon has gone round the back.']
+  ];
+  var moved = false;
+  function set() {
+    var n = Math.max(0, Math.min(4, Math.round(+knob.value) || 0)), i;
+    for (i = 0; i < 5; i++) { top.classList.remove('said' + i); trial.classList.remove('said' + i); }
+    if (n !== 2) { top.classList.add('said' + n); trial.classList.add('said' + n); }
+    knob.setAttribute('aria-valuetext', ways[n][0]);
+    out.textContent = n === 2 && moved ? 'As it was. Somebody could tell you had been, as it turns out. It ' +
+      'is this line. Everything else has gone back.' : ways[n][1];
+    if (n !== 2) moved = true;
+  }
+  knob.addEventListener('input', set);
+  knob.addEventListener('change', set);
+  /* A browser that remembers where a slider was left across a reload is taken at its word. */
+  if (knob.value !== '2') set();
+})();
+</script>
+<aside class="pencil"><span>turned it right down. first time it has sounded like it was talking to me.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
