@@ -14088,6 +14088,175 @@ Two of them are these, and they are 10,440 apart:</p>
 })();
 </script>
 </section>
+<section id="engine">
+<style>
+  /* The engine. A machine of the plainest kind there is: a strip of squares, one square looked at, and a
+     table saying what to do about it. The table is the whole machine and is printed in full. */
+  #engine { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #engine h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #engine p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #engine p.lede { color: #6b7388; font-style: italic; }
+  #engine .strip { display: flex; margin: 1.6rem 0 0.3rem; padding: 0; list-style: none;
+                   font: 1.05rem ui-monospace, Menlo, Consolas, monospace; }
+  #engine .strip li { flex: 1 1 0; min-width: 0; height: 2.2rem; line-height: 2.2rem; text-align: center;
+                      color: #e8e6df; border: 1px solid #263048; border-left-width: 0; }
+  #engine .strip li:first-child { border-left-width: 1px; border-left-style: dashed; }
+  #engine .strip li:last-child { border-right-style: dashed; }
+  #engine .strip li.under { border-color: #d9cfa6; border-left-width: 1px; margin-left: -1px; color: #d9cfa6; }
+  #engine .eye { display: flex; margin: 0 0 1rem; font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #engine .eye span { flex: 1 1 0; min-width: 0; text-align: center; visibility: hidden; }
+  #engine .eye span.under { visibility: visible; }
+  #engine p.says { min-height: 3.1em; font: 0.8rem/1.55 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; }
+  #engine button { margin: 0 0.5rem 0.5rem 0; padding: 0.4rem 0.9rem; background: transparent; color: #e8e6df;
+                   border: 1px solid #263048; border-radius: 2px; font: 0.9rem Georgia, serif; cursor: pointer; }
+  #engine button:hover { border-color: #7fb7a4; }
+  #engine button:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 2px; }
+  #engine button:disabled { color: #6b7388; cursor: default; border-color: #263048; }
+  #engine table { width: 100%; margin: 1.4rem 0 1.4rem; border-collapse: collapse;
+                  font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #b9b6ac; }
+  #engine caption { caption-side: bottom; padding-top: 0.6rem; text-align: left; font: italic 0.85rem Georgia, serif; color: #6b7388; }
+  #engine th, #engine td { padding: 0.25rem 0.4rem; text-align: left; font-weight: normal; border-bottom: 1px solid #1a2236; }
+  #engine thead th { font: italic 0.8rem Georgia, serif; color: #6b7388; border-bottom-color: #263048; }
+  #engine tbody th { color: #d9cfa6; }
+  #engine td.none { color: #6b7388; font-style: italic; }
+  #engine tr.now th, #engine tr.now td { background: #162038; color: #e8e6df; }
+  @media screen and (prefers-color-scheme: light) {
+    #engine h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #engine p, #engine table { color: #3d4353; }
+    #engine p.lede, #engine caption, #engine thead th, #engine td.none { color: #6a6f7d; }
+    #engine .strip li { color: #1c2030; border-color: #cfc8b6; }
+    #engine .strip li.under { color: #8a6a1f; border-color: #8a6a1f; }
+    #engine .eye, #engine tbody th { color: #8a6a1f; }
+    #engine p.says { color: #2f6f5e; }
+    #engine button { color: #1c2030; border-color: #cfc8b6; }
+    #engine button:hover { border-color: #2f6f5e; }
+    #engine button:disabled { color: #6a6f7d; border-color: #cfc8b6; }
+    #engine th, #engine td { border-bottom-color: #e2dccb; }
+    #engine tr.now th, #engine tr.now td { background: #e9e3d2; color: #1c2030; }
+  }
+  @media (forced-colors: active) {
+    #engine .strip li.under { border-color: Highlight; }
+    #engine tr.now th, #engine tr.now td { outline: 1px solid Highlight; outline-offset: -1px; }
+  }
+  @media print { #engine h2, #engine p, #engine table, #engine th, #engine td, #engine caption,
+                 #engine .strip li { color: #000; border-color: #000; background: none; }
+                 #engine button, #engine .eye, #engine p.says { display: none; } }
+</style>
+<h2>The engine</h2>
+<p class="lede">Everything a computer can do can be done by a strip of paper squares and something that looks
+at one square at a time. This is one of those, built to do one thing.</p>
+<p>It reads the square it is over, writes on it, moves one square along, and changes its mind, in that order
+and never otherwise. It cannot see the square it has just left. What it calls its mind is a single letter
+saying which line of the table it is on.</p>
+<ol class="strip" id="engine-strip" aria-label="The strip, thirteen squares of it">
+  <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+</ol>
+<div class="eye" id="engine-eye" aria-hidden="true">
+  <span>^</span><span>^</span><span>^</span><span>^</span><span>^</span><span>^</span><span>^</span><span>^</span><span>^</span><span>^</span><span>^</span><span>^</span><span>^</span>
+</div>
+<p class="says" id="engine-says" role="status">The strip is blank, as strips are before anything is asked of them.</p>
+<div>
+  <button type="button" id="engine-step">One step</button>
+  <button type="button" id="engine-run">Let it run</button>
+  <button type="button" id="engine-wipe">Fresh strip</button>
+  <button type="button" id="engine-spoil">Pencil on a square</button>
+</div>
+<table>
+  <caption>The whole machine. There is no line for finding a square already written on, because nobody
+  expected one.</caption>
+  <thead>
+  <tr><th scope="col">when in</th><th scope="col">and it reads</th><th scope="col">it writes</th><th scope="col">moves</th><th scope="col">and is in</th></tr>
+  </thead>
+  <tbody>
+  <tr id="engine-a"><th scope="row">a</th><td class="none">nothing</td><td>h</td><td>right</td><td>b</td></tr>
+  <tr id="engine-b"><th scope="row">b</th><td class="none">nothing</td><td>e</td><td>right</td><td>c</td></tr>
+  <tr id="engine-c"><th scope="row">c</th><td class="none">nothing</td><td>l</td><td>right</td><td>d</td></tr>
+  <tr id="engine-d"><th scope="row">d</th><td class="none">nothing</td><td>l</td><td>right</td><td>e</td></tr>
+  <tr id="engine-e"><th scope="row">e</th><td class="none">nothing</td><td>o</td><td>right</td><td>f</td></tr>
+  <tr id="engine-f"><th scope="row">f</th><td class="none">nothing</td><td class="none">nothing</td><td>right</td><td>g</td></tr>
+  <tr id="engine-g"><th scope="row">g</th><td class="none">nothing</td><td>w</td><td>right</td><td>h</td></tr>
+  <tr id="engine-h"><th scope="row">h</th><td class="none">nothing</td><td>o</td><td>right</td><td>i</td></tr>
+  <tr id="engine-i"><th scope="row">i</th><td class="none">nothing</td><td>r</td><td>right</td><td>j</td></tr>
+  <tr id="engine-j"><th scope="row">j</th><td class="none">nothing</td><td>l</td><td>right</td><td>k</td></tr>
+  <tr id="engine-k"><th scope="row">k</th><td class="none">nothing</td><td>d</td><td>right</td><td>rest</td></tr>
+  </tbody>
+</table>
+<p>The sixth line writes nothing over nothing and moves on, and it is as much a step as the others. The
+machine could not tell you which of its steps mattered. It could not tell you it had said anything: by the
+time the d is down the h is ten squares behind it, and it never goes back.</p>
+<p>In <i>rest</i> there are no lines at all, and a machine with no line to follow stops. That is the only way
+it has of being finished, and also the only way it has of being stuck.</p>
+<script>
+(function () {
+  var strip = document.getElementById('engine-strip'), eye = document.getElementById('engine-eye'),
+      says = document.getElementById('engine-says'), bStep = document.getElementById('engine-step'),
+      bRun = document.getElementById('engine-run'), bWipe = document.getElementById('engine-wipe'),
+      bSpoil = document.getElementById('engine-spoil');
+  if (!strip || !eye || !says || !bStep || !bRun || !bWipe || !bSpoil) return;
+  var cells = strip.children, marks = eye.children, order = 'abcdefghijk', word = 'hello world';
+  var tape, head, state, steps, timer = null, stuck;
+  function row(s) { return document.getElementById('engine-' + s); }
+  function show() {
+    for (var i = 0; i < cells.length; i++) {
+      cells[i].textContent = tape[i] === ' ' ? '' : tape[i];
+      cells[i].className = i === head ? 'under' : '';
+      marks[i].className = i === head ? 'under' : '';
+    }
+    for (var k = 0; k < order.length; k++) row(order[k]).className = order[k] === state && !stuck ? 'now' : '';
+    var over = state === 'rest' || stuck;
+    bStep.disabled = over; bRun.disabled = over;
+    bRun.textContent = timer ? 'Hold it there' : 'Let it run';
+  }
+  function halt() { if (timer) { clearInterval(timer); timer = null; } }
+  function wipe() {
+    halt();
+    tape = []; for (var i = 0; i < cells.length; i++) tape.push(' ');
+    head = 1; state = 'a'; steps = 0; stuck = false;
+    says.textContent = 'The strip is blank, as strips are before anything is asked of them.';
+    show();
+  }
+  function step() {
+    if (state === 'rest' || stuck) return;
+    var n = order.indexOf(state), seen = tape[head];
+    if (seen !== ' ') {
+      stuck = true; halt();
+      says.textContent = 'In ' + state + ', it reads ' + seen + '. There is no line for that. It has stopped, ' +
+        'which from the outside looks exactly like having finished.';
+      show(); return;
+    }
+    var put = word.charAt(n), next = n + 1 < order.length ? order.charAt(n + 1) : 'rest';
+    tape[head] = put; head += 1; steps += 1;
+    says.textContent = 'In ' + state + ', it read nothing, wrote ' + (put === ' ' ? 'nothing' : put) +
+      ', moved right, and is in ' + next + '.' + (next === 'rest'
+        ? ' Eleven steps. It has stopped over a blank square and does not know what is behind it.' : '');
+    state = next;
+    if (state === 'rest') halt();
+    show();
+  }
+  bStep.addEventListener('click', function () { halt(); step(); });
+  bRun.addEventListener('click', function () {
+    if (timer) { halt(); show(); return; }
+    timer = setInterval(step, 520); show(); step();
+  });
+  bWipe.addEventListener('click', wipe);
+  bSpoil.addEventListener('click', function () {
+    /* A pencil mark on a square it has not reached yet. One is enough. */
+    var free = [];
+    for (var i = Math.max(head, 1); i < 12; i++) if (tape[i] === ' ') free.push(i);
+    if (state === 'rest' || stuck || !free.length) {
+      says.textContent = 'It is not going anywhere now, and a mark would make no difference to it.'; return;
+    }
+    var at = free[Math.floor(Math.random() * free.length)];
+    tape[at] = '?';
+    says.textContent = 'A pencil mark, ' + (at === head ? 'on the very square it is over.'
+      : (at - head) + (at - head === 1 ? ' square' : ' squares') + ' ahead of it. It has not noticed, and cannot until it arrives.');
+    show();
+  });
+  wipe();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
