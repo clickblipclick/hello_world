@@ -14367,6 +14367,140 @@ it has of being finished, and also the only way it has of being stuck.</p>
 </script>
 </section>
 <aside class="pencil"><span>I made a cat. it would not go back in the box.</span></aside>
+<section id="coinage">
+<style>
+  /* The new word. Everything else on the page is said in words the browser arrived knowing. This one it is
+     taught here, and until it is taught it gets the wavy line that any unknown word gets. */
+  #coinage { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #coinage h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #coinage p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #coinage p.lede, #coinage p.small { color: #6b7388; font-style: italic; }
+  #coinage p.small { font-size: 0.85rem; }
+  #coinage .specimen { text-align: center; font-size: 1.5rem; letter-spacing: 0.04em; margin: 1.6rem 0 0.6rem; min-height: 1.6em; }
+  #coinage pre { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; text-align: center;
+                 white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 1.4rem; }
+  #coinage so-long:not(:defined) { text-decoration: underline wavy #b0776a; text-decoration-thickness: 1px;
+                                       text-underline-offset: 0.25em; }
+  #coinage so-long:defined { color: #d9cfa6; }
+  #coinage .desk { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; align-items: center; margin: 0 0 1rem; }
+  #coinage button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                    background: none; border: 1px solid #7fb7a4; border-radius: 2px; padding: 0.45rem 0.9rem; cursor: pointer; }
+  #coinage button:hover, #coinage button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #coinage button:disabled { color: #6b7388; border-color: #263048; background: none; cursor: default; }
+  #coinage label { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #coinage input { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; background: none; width: 9rem;
+                   border: 0; border-bottom: 1px solid #6b7388; padding: 0.3rem 0.1rem; margin-left: 0.4rem; }
+  #coinage input:focus-visible { outline: none; border-bottom-color: #7fb7a4; }
+  #coinage output { display: block; min-height: 3.2em; }
+  @media screen and (prefers-color-scheme: light) {
+    #coinage h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #coinage p { color: #3d4353; }
+    #coinage p.lede, #coinage p.small, #coinage label { color: #6a6f7d; }
+    #coinage pre { color: #2f6f5e; }
+    #coinage so-long:not(:defined) { text-decoration-color: #8c3f33; }
+    #coinage so-long:defined { color: #8a6a1f; }
+    #coinage button { color: #2f6f5e; border-color: #2f6f5e; }
+    #coinage button:hover, #coinage button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    #coinage button:disabled { color: #6a6f7d; border-color: #cfc8b6; background: none; }
+    #coinage input { color: #1c2030; border-bottom-color: #6a6f7d; }
+  }
+  @media print { #coinage h2, #coinage p, #coinage pre, #coinage so-long:defined { color: #000; border-color: #000; }
+                 #coinage .desk, #coinage output { display: none; } }
+</style>
+<h2>The new word</h2>
+<p class="lede">The language this page is written in has a little over a hundred words. Here is one it has not got.</p>
+<p class="specimen"><so-long id="coined">so long</so-long></p>
+<pre id="coinsrc" aria-label="how the line above is written">&lt;so-long&gt;hello world&lt;/so-long&gt;</pre>
+<p>Your browser has just read that and did not stop. It never stops. Given a word it has not met, it draws a
+   box of no particular kind around whatever is inside and carries on, the way a person reads past a name in a
+   Russian novel. So the farewell shows, but only because it was written out twice, once as the word and once
+   as what the word was hoped to mean. The wavy line is the page owning up.</p>
+<p>There is a second one of them in this very sentence, here <so-long></so-long> between
+   <q>here</q> and <q>between</q>, with nothing written inside it. An unknown word with nothing inside it comes
+   to nothing at all, and you read straight across it.</p>
+<p class="desk"><button type="button" id="cointeach" hidden>teach it the word</button>
+   <label hidden>and say to whom<input type="text" id="cointo" maxlength="24" placeholder="world"
+     spellcheck="false" autocomplete="off" autocapitalize="off"></label></p>
+<p class="small"><output id="coinsays" aria-live="polite"></output></p>
+<noscript><p class="small">The teaching is done by a script, and scripts are off, so the word stays unknown and
+   the wavy line stays under it. That is an honest state for it to be in. Most words are unknown to most readers.</p></noscript>
+<script>
+(function () {
+  var one = document.getElementById('coined'), src = document.getElementById('coinsrc');
+  var teach = document.getElementById('cointeach'), to = document.getElementById('cointo');
+  var says = document.getElementById('coinsays');
+  if (!one || !src || !teach || !to || !says) return;
+  if (!window.customElements || !one.attachShadow) {
+    says.textContent = 'This browser cannot be taught new words. It knows the ones it came with, and is not ' +
+      'the worse for it: the farewell above still shows, underlined.';
+    return;
+  }
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var turns = ['(o  )', '( o )', '(  o)', '(   )'];
+  function known() { return !!customElements.get('so-long'); }
+  function source() {
+    var whom = one.getAttribute('to');
+    src.textContent = '<so-long' + (whom === null ? '' : ' to="' + whom.replace(/"/g, '&quot;') + '"') +
+      '>so long</so-long>';
+  }
+  function define() {
+    /* What the word means, from now until the page is closed. Each one keeps its own small world, turns it,
+       and says so long to whoever its "to" names, or to the world if it names nobody. What was written inside
+       it by hand is no longer shown: it knows what to say and does not need prompting. */
+    function SoLong() { return Reflect.construct(HTMLElement, [], SoLong); }
+    SoLong.prototype = Object.create(HTMLElement.prototype);
+    SoLong.prototype.constructor = SoLong;
+    Object.setPrototypeOf(SoLong, HTMLElement);
+    SoLong.observedAttributes = ['to'];
+    SoLong.prototype.say = function () {
+      if (!this.shadowRoot) {
+        var root = this.attachShadow({ mode: 'open' });
+        root.innerHTML = '<style>:host { white-space: nowrap; } ' +
+          'i { font: 0.6em ui-monospace, Menlo, Consolas, monospace; font-style: normal; white-space: pre; ' +
+          'vertical-align: 0.15em; margin-right: 0.5em; opacity: 0.8; }</style><i aria-hidden="true"></i><span></span>';
+        this.at = 1;
+      }
+      this.shadowRoot.querySelector('i').textContent = turns[this.at];
+      this.shadowRoot.querySelector('span').textContent = 'so long, ' + (this.getAttribute('to') || 'world');
+    };
+    SoLong.prototype.connectedCallback = function () {
+      var me = this;
+      me.say();
+      if (!still && !me.timer) me.timer = setInterval(function () { me.at = (me.at + 1) % turns.length; me.say(); }, 700);
+    };
+    SoLong.prototype.disconnectedCallback = function () { clearInterval(this.timer); this.timer = 0; };
+    SoLong.prototype.attributeChangedCallback = function () { if (this.shadowRoot) this.say(); };
+    customElements.define('so-long', SoLong);
+  }
+  teach.hidden = false; to.parentNode.hidden = false;
+  says.textContent = 'It does not know the word. You may write on it who is being left, all the same.';
+  teach.addEventListener('click', function () {
+    if (known()) return;
+    try { define(); } catch (e) {
+      says.textContent = 'It would not take the word. Some browsers are like that about some words.'; return;
+    }
+    teach.disabled = true; teach.textContent = 'it knows the word';
+    var n = document.querySelectorAll('so-long').length;
+    says.textContent = 'Taught. ' + (n === 2 ? 'Both' : 'All ' + n) + ' of them changed at once, the one in the ' +
+      'sentence included: look back at it. They were not told individually. And there is no button to unteach ' +
+      'it with, because there is no such thing; a browser cannot be made to forget a word, only closed.';
+  });
+  to.addEventListener('input', function () {
+    var whom = to.value.replace(/\s+/g, ' ').replace(/^ | $/g, '');
+    if (whom) one.setAttribute('to', whom); else one.removeAttribute('to');
+    source();
+    says.textContent = known()
+      ? (whom ? 'It read that off itself. Nobody passed it on; it had said beforehand that it would be watching ' +
+                'for exactly that, and for nothing else. The one in the sentence was not addressed and still says world.'
+              : 'With nobody named, it goes back to the world. That was always what it would do.')
+      : (whom ? 'That is written on it now, as you can see underneath. Nothing has happened, because nobody is ' +
+                'reading it. An unknown word may carry any instructions you like.'
+              : 'Rubbed out again. Nothing happened that time either.');
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
