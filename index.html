@@ -13755,6 +13755,69 @@ were only two of them.
 </script>
 <aside class="pencil"><span>took down the w. the whole greeting leaned over to look at where it had been.</span></aside>
 </section>
+<section id="dawn">
+<style>
+  /* The dawn. No script: the sun is tied to the scroll bar by the stylesheet, and where that cannot be done
+     it stays in its seat, which is where a letter would rather be anyway. */
+  #dawn { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #dawn h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #dawn p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #dawn p.lede { color: #6b7388; font-style: italic; }
+  #dawn .sky { position: relative; height: 8.5rem; margin: 1.6rem 0 0; overflow: hidden;
+               border-bottom: 1px solid #7fb7a4; view-timeline: --dawn block; }
+  #dawn .sky::before { content: ""; position: absolute; inset: 0; opacity: 0.5;
+                       background: linear-gradient(transparent 30%, rgba(217, 207, 166, 0.22)); }
+  #dawn .sky p { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; white-space: pre;
+                 font: 1.6rem/1.15 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #e8e6df; }
+  #dawn .sun { display: inline-block; color: #d9cfa6; }
+  #dawn .sea { margin: 0 0 1.6rem; overflow: hidden; white-space: nowrap; text-align: center; user-select: none;
+               font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.3em; color: #3a4560; }
+  #dawn .fixed { display: none; }
+  @keyframes dawn-rise { 0% { transform: translateY(1.5em); } 44%, 56% { transform: none; }
+                         100% { transform: translateY(-3.6em); } }
+  @keyframes dawn-light { 0% { opacity: 0; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      #dawn .sun { animation: dawn-rise 1ms linear both; animation-timeline: --dawn; }
+      #dawn .sky::before { animation: dawn-light 1ms linear both; animation-timeline: --dawn; }
+    }
+  }
+  @supports not (animation-timeline: view()) { #dawn .fixed { display: block; } #dawn .moving { display: none; } }
+  @media (prefers-reduced-motion: reduce), print { #dawn .fixed { display: block; } #dawn .moving { display: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #dawn h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #dawn p { color: #3d4353; }
+    #dawn p.lede { color: #6a6f7d; }
+    #dawn .sky { border-color: #2f6f5e; }
+    #dawn .sky::before { background: linear-gradient(transparent 30%, rgba(196, 140, 40, 0.25)); }
+    #dawn .sky p { color: #1c2030; }
+    #dawn .sun { color: #8a6a1f; }
+    #dawn .sea { color: #cfc8b6; }
+  }
+  @media print { #dawn h2, #dawn p, #dawn .sky p, #dawn .sun, #dawn .sea { color: #000; border-color: #000; }
+                 #dawn .sky { height: 3rem; border-color: #000; } #dawn .sky::before { display: none; } }
+  @media (forced-colors: active) { #dawn .sky { border-color: CanvasText; } #dawn .sky::before { display: none; } }
+</style>
+<h2>The dawn</h2>
+<p class="lede">One of the letters is round, and it was a matter of time before it was let go of.</p>
+<div class="sky" role="img" aria-label="hello world standing on a horizon. The o of world is loose: it comes up from under the line as the page is scrolled, sits in the word for a moment, and goes on up.">
+  <p aria-hidden="true">hello w<span class="sun">o</span>rld</p>
+</div>
+<p class="sea" aria-hidden="true">~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~</p>
+<p class="moving">There is no clock in this. The sun is the second <i>o</i>, and it is fastened to the edge of
+   your screen by a rule in the stylesheet and by nothing else, so that it is early at the bottom of the window
+   and late at the top, and the hour is wherever you have stopped. Come down the page and it rises. Go back up
+   and it sets in the east, which no one here has objected to.</p>
+<p class="moving">In the middle of the window it passes through the word and for a short stretch the greeting is
+   spelled right. That is noon. On either side of noon it says <i>hello w rld</i>, and the gap is
+   exactly the width of what left it, so that anyone can see where the day is expected back.</p>
+<p class="fixed">Here the sun has been asked to keep still, or the window does not know how to hold one, and so
+   it is noon and will go on being noon. The greeting is spelled right. Elsewhere the same <i>o</i> comes up
+   from under the line as the page is scrolled and goes on up out of the word, and elsewhere is welcome to it.</p>
+<p>The first <i>o</i> was not asked. It has a word to hold shut.</p>
+<aside class="pencil"><span>scrolled very slowly to make the morning last. it did.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
