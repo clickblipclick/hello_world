@@ -56,6 +56,18 @@
     form, #tally, .hint { display: none; }
   }
 </style>
+<style>
+  /* The crossing. Going from this page to another of the same world, the heading does not vanish and
+     another appear: it travels, and arrives as whatever the next page is called. Going home it becomes
+     the two words again. Those who have asked for stillness are taken across with their eyes shut. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
 </head>
 <body>
 <main>

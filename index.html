@@ -755,6 +755,22 @@
   /* Two things may not answer to one name. The stick waits to be handed out before it shows. */
   #stick[hidden] { display: none; }
 </style>
+<style>
+  /* The crossing. Every other page of this world has a heading, and this one has two words where a heading
+     would be. They are now the same object. Leave from the top of this page and the words are carried over
+     and set down as the name of wherever was gone to; come back, from anywhere, and the name is carried
+     home and turns into the words again on the way. Leave from further down, where the words are out of
+     sight, and there is nothing to carry: the one page dims and the other comes up, as between scenes.
+     A browser that cannot do this changes pages the old way, all at once, like a slide. Those who have
+     asked for stillness get the slide too. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    main > p:first-of-type { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
 </head>
 <body>
 <!--
