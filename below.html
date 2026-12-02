@@ -28,6 +28,20 @@
   footer { padding: 0 0 6rem; color: #6b7388; font-style: italic; line-height: 1.55; }
 </style>
 <style>
+  /* The offer. The middle is a place kept for the next character, so it can be handed one. What is typed there
+     is written in front of the cursor, held for as long as it takes to be sure, and handed back. */
+  #mouth { position: relative; min-height: 2.4rem; }
+  #said { font: 1.6rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; white-space: pre; }
+  #say { position: absolute; left: 0; top: -2rem; width: 100%; height: 6.4rem; margin: 0; padding: 0; border: 0;
+         opacity: 0; font-size: 16px; cursor: text; }
+  #mouth:focus-within span { color: #d9cfa6; }
+  #back { min-height: 4.8em; margin: 1.6rem auto 0; max-width: 24rem; font-size: 0.85rem; font-style: italic; color: #6b7388; }
+  #core.said span { animation: none; opacity: 0; }
+  #core.said #said { color: #e8e6df; }
+  @media (forced-colors: active) { #mouth:focus-within { outline: 1px solid; } }
+  @media print { #say, #back { display: none; } }
+</style>
+<style>
   /* The crossing. Going from this page to another of the same world, the heading does not vanish and
      another appear: it travels, and arrives as whatever the next page is called. Going home it becomes
      the two words again. Those who have asked for stillness are taken across with their eyes shut. */
@@ -51,10 +65,15 @@
    and the ground made good. There is nothing to see, which is what the surface party has always maintained.</p></noscript>
 <output id="gauge" aria-live="off">at the surface · row 0 · daylight</output>
 <div id="bore"></div>
-<div id="core" aria-label="the middle of the world: a cursor, waiting"><span>_</span></div>
+<div id="core"><div id="mouth"><kbd id="said"></kbd><span aria-hidden="true">_</span>
+<input id="say" type="text" maxlength="12" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+       enterkeyhint="done" aria-label="the middle of the world: a cursor, waiting. it will take what you type" aria-describedby="back" hidden>
+</div><p id="back" role="status"></p></div>
 <footer>
 <p>That is the middle. It is not made of anything. It is the place where the next character would go, and the whole
    world has been set down around it, a row at a time, by something that has not yet decided what to say.</p>
+<p id="offer" hidden>It will take a character from you, if you have one on you. Stand at the middle and type, or touch
+   it first if you have come without keys. There is room for twelve. So far it has given every one of them back.</p>
 <p>The hole stops here because the other half is the same thing the other way up.
    <a href="./">The way out is the way you came.</a></p>
 </footer>
@@ -135,12 +154,78 @@
     }
     var core = document.getElementById('core').getBoundingClientRect();
     if (at < 0) gauge.textContent = 'at the surface · row 0 · daylight';
-    else if (core.top + core.height / 2 < mid + 40) gauge.textContent = 'the middle · row ' + (depth + 1) + ' · there is no row ' + (depth + 2);
+    else if (core.top + core.height / 2 < mid + 40) gauge.textContent = 'the middle · row ' + (depth + 1) + (document.getElementById('say').disabled ? ' · said' : ' · there is no row ' + (depth + 2));
     else gauge.textContent = beds[at].name + ' · row ' + row + ' of ' + depth + ' · ' + light[at];
   }
   window.addEventListener('scroll', sound, { passive: true });
   window.addEventListener('resize', sound);
   sound();
+})();
+</script>
+<script>
+// The offer. Anything typed at the middle is taken, weighed, and given back a character at a time, last one first.
+// There is one thing it keeps, and it is the thing the world was built round.
+(function () {
+  var say = document.getElementById('say'), said = document.getElementById('said'), back = document.getElementById('back'),
+      core = document.getElementById('core'), offer = document.getElementById('offer'), timer = 0, goes = 0;
+  if (!say || !said || !back) return;
+  var WORDS = 'hello world';
+  var no = [
+    'It held that for a moment and has given it back. It was not what it was going to say.',
+    'No. It is in no hurry, and that was not it.',
+    'Given back, last character first, which is the order it would have had to regret them in.',
+    'It has been offered better than that and worse. It is keeping a place, not taking suggestions.',
+    'Not that either. Consider what all of this was set down around.',
+    'Two words. You came in under them.'
+  ];
+  say.hidden = false;
+  if (offer) offer.hidden = false;
+  function show() { said.textContent = say.value; }
+  function take() {
+    if (!say.value) return;
+    say.value = say.value.slice(0, -1);
+    show();
+    timer = setTimeout(take, 110);
+  }
+  function refuse(why, after) {
+    timer = setTimeout(function () { back.textContent = why || no[goes++ % no.length]; take(); }, after);
+  }
+  say.addEventListener('input', function () {
+    clearTimeout(timer);
+    show();
+    var v = say.value.toLowerCase();
+    if (v === WORDS) {
+      say.disabled = true;
+      core.className = 'said';
+      back.textContent = 'That is it. It has been said already, once, at the top, and everything you came down through was put '
+        + 'round it. You have not started a second world; there is only the one middle. But it has stopped waiting, '
+        + 'and it does not do that for anybody else\u2019s words.';
+      window.dispatchEvent(new Event('scroll'));
+      return;
+    }
+    if (!v) { back.textContent = ''; return; }
+    if (v === 'hello, world') {
+      back.textContent = 'Nearly. With the comma in, that is the other greeting, which is kept folded under the first '
+        + 'and has to be searched for. It is not the one the world was built round.';
+      timer = setTimeout(take, 5000);
+      return;
+    }
+    if (v.length > 3 && WORDS.indexOf(v) === 0) {
+      back.textContent = 'Go on.';
+      refuse('It waited. Part of it is none of it.', 9000);
+      return;
+    }
+    back.textContent = '';
+    refuse('', 2200);
+  });
+  // With keys, there is no need to touch it: a character struck while the middle is in sight goes to the middle.
+  document.addEventListener('keydown', function (e) {
+    if (say.disabled || document.activeElement === say || e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+    var r = say.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (e.key === ' ' && !say.value) return;
+    say.focus({ preventScroll: true });
+  });
 })();
 </script>
 </body>
