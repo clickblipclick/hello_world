@@ -13818,6 +13818,127 @@ were only two of them.
 <p>The first <i>o</i> was not asked. It has a word to hold shut.</p>
 <aside class="pencil"><span>scrolled very slowly to make the morning last. it did.</span></aside>
 </section>
+<section id="telegram">
+<style>
+  /* The telegram. The only thing on the page that charges by the word, and it has never collected. */
+  #telegram { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #telegram h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #telegram p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #telegram p.lede { color: #6b7388; font-style: italic; }
+  #telegram label { display: block; font-size: 0.85rem; font-style: italic; color: #6b7388; margin: 1.4rem 0 0.4rem; }
+  #telegram textarea { display: block; width: 100%; box-sizing: border-box; min-height: 4.2rem; resize: vertical;
+                       padding: 0.6rem 0.7rem; background: transparent; color: #e8e6df; border: 1px solid #263048;
+                       border-radius: 2px; font: 1rem/1.5 Georgia, "Times New Roman", serif; }
+  #telegram textarea:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 2px; }
+  #telegram .form { margin: 1.2rem 0 1.4rem; padding: 0.9rem 1rem 1rem; background: #d9cfa6; color: #2a2618;
+                    border-radius: 1px; transform: rotate(-0.4deg); }
+  #telegram .form .head { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.7rem;
+                          padding-bottom: 0.4rem; border-bottom: 1px dashed #2a2618; color: #2a2618;
+                          font: 0.7rem/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em;
+                          text-transform: uppercase; }
+  #telegram .form .strip { margin: 0; min-height: 3em; color: #2a2618; overflow-wrap: anywhere;
+                           font: 0.95rem/1.7 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.1em; }
+  #telegram .form .strip b { font-weight: normal; opacity: 0.55; }
+  #telegram .bill { font-variant-numeric: tabular-nums; color: #d9cfa6; border-left: 1px solid #263048;
+                    padding-left: 0.9rem; min-height: 3.1em; }
+  @media screen and (prefers-color-scheme: light) {
+    #telegram h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #telegram p { color: #3d4353; }
+    #telegram p.lede, #telegram label { color: #6a6f7d; }
+    #telegram textarea { color: #1c2030; border-color: #cfc8b6; }
+    #telegram textarea:focus-visible { outline-color: #2f6f5e; }
+    #telegram .form { background: #efe6c4; }
+    #telegram .bill { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print { #telegram h2, #telegram p, #telegram .bill { color: #000; border-color: #000; }
+                 #telegram label, #telegram textarea { display: none; }
+                 #telegram .form { background: none; border: 1px solid #000; transform: none; } }
+  @media (forced-colors: active) { #telegram .form { border: 1px solid CanvasText; } }
+</style>
+<h2>The telegram</h2>
+<p class="lede">Everything else here is free with its words. This is the one counter where they are weighed.</p>
+<p>A telegram is paid for by the word, and so it is the only kind of writing in which a person finds out
+   what each word was worth to them. Full stops cannot be trusted to a wire, where a stray dot is a letter,
+   so they are spelled out and charged like anything else. The rate here is a penny a word, with a minimum of
+   ninepence, a word being anything up to fifteen letters; after that it is two words, and the clerk will
+   say so without looking up.</p>
+<label for="tgin">Write what you would send. The clerk takes it down as you go.</label>
+<textarea id="tgin" spellcheck="false" maxlength="600">hello, world.</textarea>
+<div class="form">
+  <p class="head"><span>Post Office Telegraphs</span><span id="tgcount">4 words</span></p>
+  <p class="strip" id="tgstrip" aria-live="polite">HELLO <b>COMMA</b> WORLD <b>STOP</b></p>
+</div>
+<p class="bill" id="tgbill">Four words, ninepence, that being the least the office will take. Five more words
+   could have gone at no charge, and were not sent.</p>
+<noscript><p>The clerk is away from the counter, script being what the clerk is made of. The form above
+   shows the greeting as it would have gone: four words, ninepence.</p></noscript>
+<p>The greeting itself is two words and has always been two words. It is the comma that costs, and the
+   stop. Sent bare, <i>hello world</i> comes in under the minimum by sevenpence, which is why people who
+   had only that to say mostly walked round and said it.</p>
+<aside class="pencil"><span>struck out the comma to save a penny. still ninepence. put it back.</span></aside>
+<script>
+(function () {
+  var box = document.getElementById('tgin'), strip = document.getElementById('tgstrip'),
+      count = document.getElementById('tgcount'), bill = document.getElementById('tgbill');
+  if (!box || !strip || !count || !bill) return;
+  // What a wire cannot carry as a mark, it carries as a word, and bills for.
+  var marks = { '.': 'STOP', ',': 'COMMA', '?': 'QUERY', '!': 'STOP', ';': 'STOP', ':': 'COLON',
+                '(': 'BRACKET', ')': 'BRACKET', '"': 'QUOTE', '“': 'QUOTE', '”': 'QUOTE',
+                '&': 'AND', '—': 'DASH', '–': 'DASH' };
+  var small = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+               'eleven', 'twelve'];
+  function say(n) { return n < small.length ? small[n] : String(n); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function money(d) {
+    var s = Math.floor(d / 12), p = d % 12;
+    if (!s) return p === 9 ? 'ninepence' : cap(say(p)) + 'pence';
+    return say(s) + (s === 1 ? ' shilling' : ' shillings') + (p ? ' and ' + say(p) + 'pence' : '');
+  }
+  function take() {
+    var raw = box.value.toUpperCase(), out = [], n = 0, extra = 0, exclaimed = 0, stops = 0, i, m;
+    var re = /[A-Z0-9À-ɏ]+(?:['’\-][A-Z0-9À-ɏ]+)*|[.,?!;:()"&“”–—]/g;
+    while ((m = re.exec(raw))) {
+      var t = m[0];
+      if (marks[t]) {
+        // A run of dots is one stop. Nobody pays three times to trail off.
+        if (t === '.' && out.length && out[out.length - 1][0] === 'STOP') continue;
+        if (t === '!') exclaimed++;
+        if (marks[t] === 'STOP') stops++;
+        out.push([marks[t], true]); n++;
+      } else {
+        var w = Math.ceil(t.replace(/['’\-]/g, '').length / 15);
+        if (w > 1) extra += w - 1;
+        out.push([t, false]); n += w;
+      }
+    }
+    strip.textContent = '';
+    for (i = 0; i < out.length; i++) {
+      if (i) strip.appendChild(document.createTextNode(' '));
+      var el = out[i][1] ? document.createElement('b') : document.createTextNode(out[i][0]);
+      if (out[i][1]) el.textContent = out[i][0];
+      strip.appendChild(el);
+    }
+    count.textContent = n + (n === 1 ? ' word' : ' words');
+    if (!n) { bill.textContent = 'Nothing to send. The clerk waits, and the waiting is not charged either.'; return; }
+    var pence = Math.max(9, n), line = cap(say(n)) + (n === 1 ? ' word, ' : ' words, ') + money(pence);
+    if (n < 9) line += ', that being the least the office will take. ' + cap(say(9 - n)) + ' more ' +
+                       (9 - n === 1 ? 'word' : 'words') + ' could have gone at no charge, and ' +
+                       (9 - n === 1 ? 'was' : 'were') + ' not sent.';
+    else if (n === 9) line += ', and not a word wasted. The clerk has seen this done on purpose.';
+    else line += '.';
+    if (extra) line += ' A word over fifteen letters has been counted as more than one.';
+    if (exclaimed) line += ' The wire has no way to raise its voice, and has sent a stop where you shouted.';
+    if (n > 9 && stops * 3 >= n) line += ' A good part of that is stops.';
+    if (/^HELLO( COMMA)? WORLD( STOP)?$/.test(out.map(function (o) { return o[0]; }).join(' ')) && n > 3)
+      line += ' It is what the office sends most.';
+    bill.textContent = line;
+  }
+  box.addEventListener('input', take);
+  take();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
