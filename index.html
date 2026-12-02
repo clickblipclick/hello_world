@@ -13278,6 +13278,130 @@ were only two of them.
 </script>
 <aside class="pencil"><span>shouted hello down it, as told. counted. it is a long count when nothing is coming back.</span></aside>
 </section>
+<section id="candle">
+<style>
+  /* The candle. Twelve inches, an inch every twenty minutes, which is how a king once told the time. */
+  #candle { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #candle h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #candle p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #candle p.lede { color: #6b7388; font-style: italic; }
+  #candle .stand { display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+                   height: 14.5rem; margin: 1.2rem 0 1.2rem; }
+  #candle .wax { position: relative; width: 1.5rem; height: 12rem; border-radius: 0.2rem 0.2rem 0 0;
+                 background: repeating-linear-gradient(to top, #d9cfa6 0, #d9cfa6 calc(1rem - 1px), #8a8468 calc(1rem - 1px), #8a8468 1rem) bottom;
+                 transition: height 1s linear; }
+  #candle .wax::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 0.35rem; background: #3a4560; }
+  #candle .wax i { position: absolute; left: 50%; bottom: calc(100% + 0.2rem); width: 0.7rem; height: 1.3rem; margin-left: -0.35rem;
+                   border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%; transform-origin: 50% 100%;
+                   background: radial-gradient(ellipse at 50% 78%, #fff6d0 0, #f0c05a 45%, #c8742e 100%);
+                   box-shadow: 0 0 1.4rem 0.5rem rgba(240, 192, 90, 0.22); opacity: 0;
+                   animation: gutter 2.3s ease-in-out infinite; }
+  #candle .lit .wax i { opacity: 1; }
+  #candle .dish { width: 4rem; height: 0.35rem; border-radius: 0 0 2rem 2rem; background: #3a4560; }
+  @keyframes gutter { 0%, 100% { transform: scale(1, 1) skewX(0); } 22% { transform: scale(0.94, 1.06) skewX(2.5deg); }
+                      47% { transform: scale(1.04, 0.95) skewX(-2deg); } 71% { transform: scale(0.97, 1.03) skewX(1.5deg); } }
+  @media (prefers-reduced-motion: reduce) { #candle .wax i { animation: none; } #candle .wax { transition: none; } }
+  #candle button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                   background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #candle button:hover, #candle button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #candle .reading { min-height: 3.2em; margin: 1rem 0 0.9rem; padding-left: 0.9rem; border-left: 1px solid #263048; color: #d9cfa6; }
+  #candle [hidden] { display: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #candle h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #candle p { color: #3d4353; }
+    #candle p.lede { color: #6a6f7d; }
+    #candle .wax { background: repeating-linear-gradient(to top, #e4d9b0 0, #e4d9b0 calc(1rem - 1px), #8a6a1f calc(1rem - 1px), #8a6a1f 1rem) bottom;
+                   outline: 1px solid #a9a290; }
+    #candle .wax::before, #candle .dish { background: #3d4353; }
+    #candle .wax i { box-shadow: 0 0 1.2rem 0.4rem rgba(200, 116, 46, 0.25); }
+    #candle button { color: #2f6f5e; border-color: #2f6f5e; }
+    #candle button:hover, #candle button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    #candle .reading { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #candle h2, #candle p, #candle .reading { color: #000; border-color: #000; }
+    #candle .stand, #candle button { display: none; }
+  }
+  @media (forced-colors: active) {
+    #candle .wax { forced-color-adjust: none; background: Canvas; border: 1px solid CanvasText; border-bottom: 0; }
+    #candle .wax i { forced-color-adjust: none; background: Highlight; box-shadow: none; }
+    #candle .dish { forced-color-adjust: none; background: CanvasText; }
+  }
+</style>
+<h2>The candle</h2>
+<p class="lede">Lit when you came in, if the page was able to strike a match. It has been burning since, at the
+   only speed a candle has.</p>
+<p>Alfred of Wessex, who had no clock and a great deal to do, is said to have had six candles made, each
+   twelve inches long and of the same weight of wax, and each marked off in inches. One burned for four hours,
+   so that six of them, lit one from the last, went round the day, and an inch was twenty minutes. The draughts
+   in his churches made them burn unevenly, and he had a lantern built of wood and ox-horn shaved thin enough
+   to see through. This one is the same length and keeps the same time. There is no draught here.</p>
+<div class="stand" id="candlestand" aria-hidden="true"><div class="wax" id="candlewax"><i></i></div><div class="dish"></div></div>
+<button id="candlesnuff" type="button" hidden>blow it out</button>
+<p class="reading" id="candlesaid">Unlit. A match is a small piece of machinery and the page has been asked to do without. Twelve inches, all of them still to come.</p>
+<p>It burns whether or not it is looked at, and goes on burning with the page put away behind another, as a
+   candle left in a room does. Blown out, it keeps what is left of itself and waits. It cannot be made
+   longer. Leaving and coming back gets you a new one, which is more than Alfred's chaplains could say.</p>
+<script>
+// The candle. Four hours for twelve inches, by the clock on the wall and not by the frames drawn, so that a
+// page left in the background has burned as far as it ought to have by the time it is looked at again.
+(function () {
+  var wax = document.getElementById('candlewax'), stand = document.getElementById('candlestand'),
+      snuff = document.getElementById('candlesnuff'), said = document.getElementById('candlesaid');
+  if (!wax || !stand || !snuff || !said) return;
+  var LIFE = 4 * 60 * 60 * 1000, burned = 0, since = Date.now(), lit = true, relit = 0, last = '';
+  var PARTS = ['', 'a quarter', 'a third', 'a half', 'two thirds', 'three quarters'],
+      CUTS = [0, 0.25, 1 / 3, 0.5, 2 / 3, 0.75, 1],
+      WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  function inches(x) {
+    // To the nearest fraction a person would mark on a candle with a thumbnail.
+    var whole = Math.floor(x), f = x - whole, best = 0;
+    for (var i = 1; i < CUTS.length; i++) if (Math.abs(CUTS[i] - f) < Math.abs(CUTS[best] - f)) best = i;
+    if (best === CUTS.length - 1) { whole++; best = 0; }
+    if (!whole && !best) return 'nothing to speak of';
+    if (!whole) return PARTS[best] + ' of an inch';
+    return WORDS[whole] + (best ? ' and ' + PARTS[best] : '') + (whole === 1 && !best ? ' inch' : ' inches');
+  }
+  function span(ms) {
+    var m = Math.round(ms / 60000), h = Math.floor(m / 60); m -= h * 60;
+    var a = [];
+    if (h) a.push(WORDS[h] + (h === 1 ? ' hour' : ' hours'));
+    if (m || !h) a.push((m === 0 ? 'under a' : m) + (m < 2 ? ' minute' : ' minutes'));
+    return a.join(' and ');
+  }
+  function gone() { return Math.min(LIFE, burned + (lit ? Date.now() - since : 0)); }
+  function look() {
+    var g = gone(), used = g / LIFE * 12, text;
+    wax.style.height = (12 - used).toFixed(3) + 'rem';
+    if (g >= LIFE) {
+      lit = false; stand.className = 'stand'; snuff.hidden = true;
+      text = 'Out. Four hours, which is one candle of the six. Alfred would have lit the next from it a moment'
+        + ' ago; there was only ever the one here. The dish is still warm.';
+    } else if (lit) {
+      text = 'Alight for ' + span(g) + '. ' + inches(used).replace(/^./, function (c) { return c.toUpperCase(); })
+        + ' gone, and ' + span(LIFE - g) + ' of light left in it'
+        + (used < 1 ? '. The first mark has not been reached.' : used > 11 ? '. It is burning in the dish now, more or less.' : '.')
+        + (relit > 1 ? ' It has been relit ' + (relit === 2 ? 'twice' : WORDS[Math.min(relit, 12)] + ' times') + ' and smells of it.' : '');
+    } else {
+      text = 'Out, with ' + inches(12 - used) + ' standing. A thread of smoke, then not. It will keep.';
+    }
+    if (text !== last) said.textContent = last = text;
+  }
+  snuff.addEventListener('click', function () {
+    if (lit) { burned = gone(); lit = false; snuff.textContent = 'light it again'; stand.className = 'stand'; }
+    else { since = Date.now(); lit = true; relit++; snuff.textContent = 'blow it out'; stand.className = 'stand lit'; }
+    look();
+  });
+  stand.className = 'stand lit';
+  snuff.hidden = false;
+  look();
+  setInterval(look, 5000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) look(); });
+})();
+</script>
+<aside class="pencil"><span>read the whole page by it. two inches and a bit. the page is longer than the candle but not by as much as I thought.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
