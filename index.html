@@ -355,6 +355,73 @@
 <!-- For a reader that calls for the news on the hour: there is some to give it, and it is always the same. -->
 <link rel="alternate" type="application/atom+xml" title="hello world: no news" href="world.atom">
 <meta name="apple-mobile-web-app-title" content="world">
+<!-- For the engines that want it in their own words. They keep a vocabulary for saying what a page is about,
+     and a form to fill it in on, with braces. The form had no box for a world, so it has been entered as a
+     place, which was the nearest, and the boxes that did not apply have been answered truthfully anyway. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://helloworldandthen.com/#page",
+      "url": "https://helloworldandthen.com/",
+      "name": "hello world",
+      "alternateName": "hello world, and then",
+      "description": "A page that said hello world, and the world it was said to.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "isFamilyFriendly": true,
+      "about": { "@id": "https://helloworldandthen.com/#world" }
+    },
+    {
+      "@type": "Place",
+      "@id": "https://helloworldandthen.com/#world",
+      "name": "world",
+      "alternateName": "the world",
+      "description": "Small and round, forty-four characters across at the widest, and made of punctuation. It turns eastward. Nobody has been there.",
+      "url": "https://helloworldandthen.com/",
+      "image": "https://helloworldandthen.com/card.png",
+      "hasMap": "https://helloworldandthen.com/#gazetteer",
+      "slogan": "hello",
+      "isAccessibleForFree": true,
+      "publicAccess": true,
+      "smokingAllowed": false,
+      "maximumAttendeeCapacity": 0,
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59",
+        "description": "Open at all hours. The last minute of each day is kept back in case the form meant it."
+      },
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "sea", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "moon", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "weather", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "ship", "value": true, "description": "One. Not for hire." },
+        { "@type": "LocationFeatureSpecification", "name": "port", "value": false },
+        { "@type": "LocationFeatureSpecification", "name": "parking", "value": false, "description": "Nothing here stays where it is put." },
+        { "@type": "LocationFeatureSpecification", "name": "inhabitants", "value": false, "description": "The Commas have been reported. They have not confirmed it." }
+      ],
+      "containsPlace": [
+        { "@type": "Place", "name": "The Hash", "description": "Bright uplands, wherever the light happens to fall." },
+        { "@type": "Place", "name": "Oland", "description": "Middle country. Reputed to be pleasant." },
+        { "@type": "Place", "name": "The Colons", "description": "Land at dusk." },
+        { "@type": "Place", "name": "The Tilde Sea", "description": "Open water in full sun." },
+        { "@type": "Place", "name": "The Flats", "description": "The same sea, later in the afternoon." },
+        { "@type": "Place", "name": "Full Stop Deep", "description": "The night ocean." },
+        { "@type": "Place", "name": "The Asterisk Caps", "description": "Ice at both poles." }
+      ],
+      "containedInPlace": {
+        "@type": "Place",
+        "name": "Elsewhere",
+        "description": "Everything that is not the world. There is a great deal of it and none of it is listed."
+      }
+    }
+  ]
+}
+</script>
 <style>
   /* The telegraph. A mast, two arms, and the same sorts as everything else. */
   #signal { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -1802,6 +1869,13 @@ document.getElementById('carry').addEventListener('click', function (e) {
    <a href="robots.txt">a file of hills</a>, every line of it read, daily, by something. Next to it, by the
    same custom, is <a href="humans.txt">the one for people</a>, which says who was in and whom to thank.
    Nothing has ever fetched it twice.</p>
+<p>And for the machines that do not read at all but file, there is now a form, filled in and left at the very
+   top of the page where no eye goes. It is in their vocabulary, which has a word for a car wash and a word for
+   a stadium and none for a world, so the world went down as a place. Most of the boxes were easy. Admission:
+   free. Open to the public: yes. Capacity: nought, which is the attendance to date and has never been exceeded.
+   Smoking: not allowed, there being nobody to allow it. Under amenities the form wanted parking, and was told
+   no, and why. Contained in: Elsewhere. There was no box for whether it turns, so that has been left for them
+   to find out the way everybody else did.</p>
 <aside class="pencil"><span>I tried it. the telephone offered to look it up for me.</span></aside>
 <aside class="pencil left ink"><span>and found, I expect, a great many. not this one.</span></aside>
 </section>
