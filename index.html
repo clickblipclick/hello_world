@@ -13604,6 +13604,157 @@ were only two of them.
 </script>
 <aside class="pencil"><span>punched my name. six holes. I had thought there would be more to me than that.</span></aside>
 </section>
+<section id="mobile">
+<style>
+  #mobile { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #mobile h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #mobile p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #mobile p.lede { color: #6b7388; font-style: italic; }
+  #mobile svg { display: block; width: 100%; height: auto; overflow: visible; margin: 3rem 0 1.2rem; color: #6b7388; }
+  #mobile svg line { stroke: currentColor; stroke-width: 1; stroke-linecap: round; }
+  #mobile svg line.bar { stroke-width: 2; color: #7fb7a4; }
+  #mobile svg text { font: italic 22px Georgia, "Times New Roman", serif; fill: #e8e6df; text-anchor: middle; }
+  #mobile svg g.sort { cursor: pointer; outline: none; }
+  #mobile svg g.sort circle { fill: transparent; stroke: none; }
+  #mobile svg g.sort:focus-visible circle { stroke: #7fb7a4; stroke-width: 1; }
+  #mobile svg g.off text { opacity: 0.22; }
+  #mobile svg g.off line { stroke-dasharray: 1 4; }
+  #mobile .hung { font-variant-numeric: tabular-nums; color: #d9cfa6; border-left: 1px solid #263048;
+                  padding-left: 0.9rem; min-height: 3.1em; }
+  @media screen and (prefers-color-scheme: light) {
+    #mobile h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #mobile p { color: #3d4353; }
+    #mobile p.lede, #mobile svg { color: #6a6f7d; }
+    #mobile svg line.bar { color: #2f6f5e; }
+    #mobile svg text { fill: #1c2030; }
+    #mobile .hung { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print { #mobile h2, #mobile p, #mobile .hung, #mobile svg, #mobile svg line.bar { color: #000; border-color: #000; }
+                 #mobile svg text { fill: #000; } }
+  @media (forced-colors: active) { #mobile svg, #mobile svg line.bar { color: CanvasText; } #mobile svg text { fill: CanvasText; } }
+</style>
+<h2>The mobile</h2>
+<p class="lede">Hung up, for once, instead of set down. Ten letters, nine bars, and a good deal of thread,
+   from a hook in a ceiling that the page does not otherwise have.</p>
+<svg id="hanging" viewBox="0 0 500 250" role="group" aria-label="a mobile: the ten letters of hello world hung from nine bars, each bar tied where it balances"></svg>
+<p class="hung" id="hungsaid" role="status">Ten letters hung, a hundred and twenty-four between them, and every bar
+   level. Hello is fifty-two and world seventy-two, so world is tied the nearer in.</p>
+<p>A letter here weighs its place in the alphabet, which is the only scale anybody had to hand: a <i>d</i> is
+   four, a <i>w</i> twenty-three, and the two <i>o</i>s fifteen apiece however they are said. Nothing on a
+   mobile is hung from its middle. Each bar is tied at the one point where what is on the left, times how far
+   out it is, comes to the same as what is on the right, and the knots were worked out with all ten letters
+   up. They have not been moved since and will not be.</p>
+<p>So a letter may be taken down, by touching it, and the bars above it will say what they think. Touch it
+   again and it goes back. The thread is left hanging in the meantime; a mobile with a letter missing is not
+   broken, only frank about it. Passing a hand under the whole thing makes a draught, as it would.</p>
+<script>
+// The mobile. The arms are fixed by the full weights; the tilt is what a bar hung a little above its own
+// line would settle at, given whatever is still on it.
+(function () {
+  var svg = document.getElementById('hanging'), said = document.getElementById('hungsaid');
+  if (!svg || !said || !document.createElementNS) return;
+  var NS = 'http://www.w3.org/2000/svg', LEN = [240, 120, 50, 30], DROP = [20, 30, 30, 26, 22];
+  function leaf(ch) { return { ch: ch, w: ch.charCodeAt(0) - 96, off: false }; }
+  function bar(l, r) { return { l: l, r: r }; }
+  var hello = bar(bar(leaf('h'), leaf('e')), bar(leaf('l'), bar(leaf('l'), leaf('o')))),
+      world = bar(bar(leaf('w'), leaf('o')), bar(leaf('r'), bar(leaf('l'), leaf('d')))),
+      top = bar(hello, world), bars = [], leaves = [];
+  function weight(n) { return n.ch ? (n.off ? 0 : n.w) : weight(n.l) + weight(n.r); }
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name), k;
+    for (k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e); return e;
+  }
+  function toggle(n) {
+    n.off = !n.off;
+    n.g.setAttribute('class', n.off ? 'sort off' : 'sort');
+    n.g.setAttribute('aria-pressed', n.off ? 'false' : 'true');
+    tell(); if (still) frame();
+  }
+  function build(n, x, y, depth, parent) {
+    var Y = y + DROP[depth];
+    if (n.ch) {
+      n.g = el('g', { 'class': 'sort', role: 'button', tabindex: '0', 'aria-pressed': 'true',
+                      'aria-label': 'the letter ' + n.ch + ', weighing ' + n.w + ', hung' }, parent);
+      el('line', { x1: x, y1: y, x2: x, y2: Y }, n.g);
+      el('circle', { cx: x, cy: Y + 12, r: 15 }, n.g);
+      el('text', { x: x, y: Y + 19 }, n.g).textContent = n.ch;
+      n.g.addEventListener('click', function () { toggle(n); });
+      n.g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(n); }
+      });
+      leaves.push(n); return;
+    }
+    var wl = weight(n.l), wr = weight(n.r), L = LEN[depth];
+    n.a = L * wr / (wl + wr); n.b = L - n.a; n.h = L / 6; n.x = x; n.y = Y; n.th = 0;
+    n.rate = 0.5 + 0.23 * bars.length; n.ph = bars.length * 1.9;
+    el('line', { x1: x, y1: y, x2: x, y2: Y }, parent);
+    n.g = el('g', {}, parent);
+    el('line', { 'class': 'bar', x1: x - n.a, y1: Y, x2: x + n.b, y2: Y }, n.g);
+    n.lg = el('g', {}, n.g); n.rg = el('g', {}, n.g);
+    bars.push(n);
+    build(n.l, x - n.a, Y, depth + 1, n.lg);
+    build(n.r, x + n.b, Y, depth + 1, n.rg);
+  }
+  function want(n) {
+    var wl = weight(n.l), wr = weight(n.r), t;
+    if (!(wl + wr)) return 0;
+    t = Math.atan((wr * n.b - wl * n.a) / (n.h * (wl + wr)));
+    return Math.max(-0.42, Math.min(0.42, t));
+  }
+  var ONES = ['nothing', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+              'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'],
+      TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  function words(n) {
+    if (n >= 100) return 'a hundred' + (n % 100 ? ' and ' + words(n % 100) : '');
+    if (n < 20) return ONES[n];
+    return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+  }
+  function tell() {
+    var h = weight(hello), w = weight(world), down = 0, i, out;
+    for (i = 0; i < leaves.length; i++) if (leaves[i].off) down++;
+    if (!down) out = 'Ten letters hung, a hundred and twenty-four between them, and every bar level. Hello is fifty-two and world seventy-two, so world is tied the nearer in.';
+    else if (down === 10) out = 'Nothing hung. Every bar is level again, which is the easy way to be level, and the greeting is on the table in a heap.';
+    else {
+      out = words(down).replace(/^./, function (c) { return c.toUpperCase(); }) + (down === 1 ? ' letter' : ' letters') + ' on the table. Hello now weighs '
+        + words(h) + ' and world ' + words(w)
+        + (h === w ? ', which is the same, and still the top bar tips, its knot having been tied for other weights.'
+          : h > w ? ', and the greeting is the heavier half, which it never was while everybody was up.'
+          : want(top) < -0.01 ? ', and world is the heavier still, but not by enough: it was tied close in on the strength of twenty more than that.'
+          : want(top) > 0.01 ? ', and world, heavy before, is now heavier than its knot allowed for.'
+          : ', and the top bar, by an accident of sums, has not noticed.');
+    }
+    said.textContent = out;
+  }
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      stir = 0, seen = true, going = false, t0 = 0;
+  function deg(r) { return (r * 180 / Math.PI).toFixed(2); }
+  function frame(now) {
+    var i, n, ang, t = (now || 0) / 1000;
+    for (i = 0; i < bars.length; i++) {
+      n = bars[i];
+      if (still) n.th = want(n); else n.th += (want(n) - n.th) * 0.05;
+      ang = n.th + (still ? 0 : (0.012 + 0.03 * stir) * (i ? 1.6 : 1) * Math.sin(t * n.rate + n.ph));
+      n.g.setAttribute('transform', 'rotate(' + deg(ang) + ' ' + n.x + ' ' + n.y + ')');
+      n.lg.setAttribute('transform', 'rotate(' + deg(-ang) + ' ' + (n.x - n.a) + ' ' + n.y + ')');
+      n.rg.setAttribute('transform', 'rotate(' + deg(-ang) + ' ' + (n.x + n.b) + ' ' + n.y + ')');
+    }
+    stir *= 0.992;
+    if (!still && seen) requestAnimationFrame(frame); else going = false;
+  }
+  function go() { if (!going && !still && seen) { going = true; requestAnimationFrame(frame); } }
+  build(top, 269.4, 0, 0, svg);
+  svg.addEventListener('pointermove', function () { stir = Math.min(stir + 0.06, 3); });
+  if (window.IntersectionObserver) {
+    seen = false;
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; go(); }).observe(svg);
+  }
+  if (still) frame(); else go();
+})();
+</script>
+<aside class="pencil"><span>took down the w. the whole greeting leaned over to look at where it had been.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
