@@ -5789,6 +5789,22 @@ change .............. none due
   if (log.lastElementChild) log.lastElementChild.textContent = 'You are on foot. The line below is for saying what you do next.';
 })();
 </script>
+<div id="blank">
+<style>
+  /* A leaf with nothing on it. Long books have one, usually where a part ended on the wrong side of the
+     paper, and the printer says so in case the reader thinks something fell out. Nothing fell out. */
+  #blank { width: 100%; min-height: 100vh; min-height: 100svh; display: grid; place-content: center;
+           box-sizing: border-box; padding: 0 1.5rem 6rem; }
+  #blank p { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; font-style: normal;
+             text-align: center; color: #3a4560; margin: 0; user-select: none; }
+  @media screen and (prefers-color-scheme: light) { #blank p { color: #b5ad98; } }
+  @media (forced-colors: active) { #blank p { color: GrayText; } }
+  /* On paper it is given a whole side to itself, front and back being the same to it. */
+  @media print { #blank { break-before: page; break-after: page; min-height: 0; height: 80vh; padding: 0; }
+                 #blank p { color: #000; } }
+</style>
+<p>This leaf has been left blank<br>on purpose</p>
+</div>
 <section id="loom">
 <style>
   #loom { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
