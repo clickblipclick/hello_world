@@ -14280,6 +14280,93 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="tans">
+<style>
+  /* The seven pieces. One square of card, cut seven ways and never cut again. Nothing is drawn twice:
+     the same seven shapes are slid and turned into each figure, and none of them is turned over. */
+  #tans { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #tans h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #tans p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #tans p.lede, #tans p.small { color: #6b7388; font-style: italic; }
+  #tans p.small { font-size: 0.85rem; }
+  #tans svg { display: block; width: 100%; max-width: 17rem; margin: 1.2rem auto 1rem; overflow: visible; }
+  #tans polygon { fill: #7fb7a4; stroke: #0d1321; stroke-width: 0.07; stroke-linejoin: round; }
+  #tans polygon:nth-child(odd) { fill: #6aa391; }
+  #tans polygon.lean { fill: #d9cfa6; }
+  @media (prefers-reduced-motion: no-preference) {
+    #tans polygon { transition: transform 1.3s cubic-bezier(0.3, 0.1, 0.2, 1); }
+    #tans polygon:nth-child(2) { transition-delay: 0.06s; } #tans polygon:nth-child(3) { transition-delay: 0.12s; }
+    #tans polygon:nth-child(4) { transition-delay: 0.18s; } #tans polygon:nth-child(5) { transition-delay: 0.24s; }
+    #tans polygon:nth-child(6) { transition-delay: 0.3s; }  #tans polygon:nth-child(7) { transition-delay: 0.36s; }
+  }
+  #tans button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #7fb7a4; border-radius: 2px; padding: 0.45rem 0.9rem; cursor: pointer; }
+  #tans button:hover, #tans button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #tans output { display: block; min-height: 3.2em; }
+  @media screen and (prefers-color-scheme: light) {
+    #tans h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #tans p { color: #3d4353; }
+    #tans p.lede, #tans p.small { color: #6a6f7d; }
+    #tans polygon { fill: #2f6f5e; stroke: #f1ecdf; }
+    #tans polygon:nth-child(odd) { fill: #3f8370; }
+    #tans polygon.lean { fill: #8a6a1f; }
+    #tans button { color: #2f6f5e; border-color: #2f6f5e; }
+    #tans button:hover, #tans button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+  }
+  @media print { #tans h2, #tans p { color: #000; border-color: #000; }
+                 #tans polygon, #tans polygon.lean { fill: #fff; stroke: #000; }
+                 #tans button, #tans output { display: none; } }
+</style>
+<h2>The seven pieces</h2>
+<p class="lede">A square of card, cut seven ways with a straight edge: five triangles, a small square, and
+   one piece that leans. The page has seven different letters and is fond of anything else that comes in sevens.</p>
+<svg id="tanset" viewBox="-5 -5 10 10" role="img" aria-labelledby="tansays">
+  <polygon points="0,0 4,0 2,2" transform="translate(-2 -2)"/>
+  <polygon points="0,0 4,0 2,2" transform="translate(-2 2) rotate(-90)"/>
+  <polygon points="0,0 2,0 0,2" transform="translate(2 2) rotate(180)"/>
+  <polygon points="0,0 2,0 1,1" transform="translate(2 -2) rotate(90)"/>
+  <polygon points="0,0 2,0 1,1" transform="translate(1 1) rotate(180)"/>
+  <polygon points="1,0 2,1 1,2 0,1" transform="translate(0 1) rotate(-90)"/>
+  <polygon class="lean" points="0,0 2,0 1,1 -1,1" transform="translate(0 2) rotate(180)"/>
+</svg>
+<p><button type="button" hidden>Put them another way</button></p>
+<p><output id="tansays" aria-live="polite">A square, which is how they come in the box.</output></p>
+<noscript><p class="small">There is nobody here to move them, so they are staying in the box, which is the
+   one arrangement that needs no explaining.</p></noscript>
+<p>The rules are old and there are two. All seven are used, every time, and no piece lies on another. So
+   whatever they make is exactly as much card as the square was: a ship weighs the same as a wave of the hand.</p>
+<p class="small">Six of the pieces are the same turned over. The one that leans is not, and leans the other
+   way on its back. It has been left face up throughout, out of politeness.</p>
+<script>
+// The seven pieces. Each figure is seven placements: across, down, and a turn in degrees. Worked out on
+// paper first, so that edges meet and nothing overlaps.
+(function () {
+  var set = document.getElementById('tanset'), says = document.getElementById('tansays');
+  if (!set || !says) return;
+  var bits = set.querySelectorAll('polygon'), button = document.querySelector('#tans button'), at = 0;
+  var figures = [
+    { says: 'A square, which is how they come in the box.',
+      put: [[-2, -2, 0], [-2, 2, -90], [2, 2, 180], [2, -2, 90], [1, 1, 180], [0, 1, -90], [0, 2, 180]] },
+    { says: 'A ship under two sails, the pale piece flying from the masthead. It is going left, as ships on this page do.',
+      put: [[-2.121, 2.828, -45], [-2.121, 0, -45], [2.121, 1.414, 135], [-0.707, 4.243, -135], [2.121, 2.828, 135], [-1.414, 3.536, -45], [0.707, -2.828, -45]] },
+    { says: 'Somebody saying hello, from some way off. The arm is the piece that leans. They will keep it up for as long as you leave them.',
+      put: [[-3.5, -1.207, 0], [0.5, 2.793, 180], [-1.5, 2.793, 45], [3.5, -2.207, -90], [-3.5, -1.207, 90], [-2.5, -3.207, 0], [2.5, -1.207, 180]] }
+  ];
+  function lay() {
+    var f = figures[at];
+    for (var i = 0; i < bits.length; i++)
+      bits[i].style.transform = 'translate(' + f.put[i][0] + 'px,' + f.put[i][1] + 'px) rotate(' + f.put[i][2] + 'deg)';
+    says.textContent = f.says;
+  }
+  if (!button || bits.length !== 7) return;
+  button.hidden = false;
+  button.addEventListener('click', function () { at = (at + 1) % figures.length; lay(); });
+  lay();
+})();
+</script>
+</section>
+<aside class="pencil"><span>I made a cat. it would not go back in the box.</span></aside>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
