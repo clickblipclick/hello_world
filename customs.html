@@ -71,6 +71,16 @@ if you like. It has been filled in and not stamped before, by everyone who was n
   <label><input type="radio" name="why" value="lost">lost</label>
 </fieldset>
 <fieldset>
+  <legend>Means of arrival</legend>
+  <p class="hint">The desk will also look at your papers, which every arrival carries and few have read. It looks only
+  at whether the last door was one of ours. It does not read the name on the door, and it writes nothing down.</p>
+  <label><input type="radio" name="how" value="by a link" checked>by a link</label>
+  <label><input type="radio" name="how" value="by typing the address">by typing the address</label>
+  <label><input type="radio" name="how" value="on foot, from the world">on foot, from the world</label>
+  <label><input type="radio" name="how" value="by accident">by accident</label>
+  <label><input type="radio" name="how" value="always been here">I have always been here</label>
+</fieldset>
+<fieldset>
   <legend>Length of stay</legend>
   <p class="hint">In turns of the world. Nine seconds each, near enough, unless somebody drags it.</p>
   <input id="stay" type="number" min="0" max="99999" step="1" value="7" aria-label="length of stay, in turns">
@@ -111,6 +121,37 @@ if you like. It has been filled in and not stamped before, by everyone who was n
     'business': 'There is no business here. You are free to conduct it, and to report excellent results.',
     'lost': 'Lost is not a purpose, but it is the commonest one and the desk has stopped arguing. Elsewhere is the other way, in every direction.'
   };
+  // The papers. A browser says, if it is willing, which page the visitor was on before this one. The desk asks
+  // only whether that page was part of the world, part of Elsewhere, or not mentioned, and then forgets.
+  function papers() {
+    var from = '';
+    try { from = document.referrer || ''; } catch (e) {}
+    if (!from) return 'none';
+    var a = document.createElement('a'); a.href = from;
+    return a.host === location.host ? 'inside' : 'outside';
+  }
+  var how = {
+    'by a link': {
+      outside: 'By a link, and your papers agree: there is a mark in them from Elsewhere. The desk has not read which part. It has been told what Elsewhere is like and prefers to go on being told.',
+      inside: 'By a link. So it was, but one of ours: your papers show the last door you came through was in the world already. This is less an arrival than a walk round to the front, and is stamped as one.',
+      none: 'By a link, you say. Your papers carry no mark of one. The desk is not calling anybody anything. Links are often shy about what they have done, and some doors wipe your feet for you.'
+    },
+    'by typing the address': {
+      none: 'By typing the address, and nothing in your papers says otherwise. Every letter of it arrived, in order. The desk cannot say as much for most of the names it is given.',
+      other: 'By typing the address, you say. Your papers show a door, and doors are not typed. The desk has put down typing all the same, since you seem to have been proud of it.'
+    },
+    'on foot, from the world': {
+      inside: 'On foot, from the world. Confirmed: there is still some sea on you. You needed no permit to leave it and need none to go back, but the form was begun, and the desk likes a thing finished.',
+      other: 'On foot, from the world, you say, and your papers do not show it. Perhaps you came the long way. It is round, so all the ways are the long way, and none of them goes past a desk except this one.'
+    },
+    'by accident': {
+      none: 'By accident. This is how the world itself arrived, and it is given priority. Nothing in your papers contradicts you. Nothing is in your papers at all, which is how an accident ought to be documented.',
+      other: 'By accident. This is how the world itself arrived, and it is given priority. Your papers show a door you came through; the desk accepts that you did not mean to, as it accepts this of most doors.'
+    },
+    'always been here': {
+      other: 'You say you have always been here. The desk has looked for a record of any time you were not, and has found none, having no records. Your stay is backdated to the beginning, which was a page with two words on it.'
+    }
+  };
   var has = {
     'commas': 'Commas: confiscated. The world does not use them. They will be returned when you leave, though not necessarily in the same places.',
     'a weekend': 'A weekend: refused. The week has seven days and all of them are observed by carrying on. Yours will be held at the desk, where it will take place without you.',
@@ -149,6 +190,8 @@ if you like. It has been filled in and not stamped before, by everyone who was n
     else if (!local) said.push('Your name contains nothing the local alphabet can hold. You have been entered as a pause, which is how most things here are pronounced.');
     else said.push('Your name has been converted. Anyone called something else that comes to the same marks is, for the length of your stay, also you. There have been no complaints.');
     said.push(why[purpose]);
+    var means = form.querySelector('input[name="how"]:checked').value, seen = papers();
+    said.push(how[means][seen] || how[means].other);
     if (turns === 0) said.push('You have applied to stay for no time at all. Granted. It has already elapsed, and you are thanked for your visit.');
     else if (turns >= 365) said.push('That is a year or more, if there were years. There is nothing for the world to go around, so the desk has granted you until the tab is closed, which is the longest anybody gets.');
     else {
@@ -164,6 +207,8 @@ if you like. It has been filled in and not stamped before, by everyone who was n
     out += wrap('bearer    ', local || (typed ? '(a pause)' : '(nobody)'));
     if (typed) out += wrap('formerly  ', typed);
     out += wrap('purpose   ', purpose);
+    out += wrap('arrived   ', means);
+    out += wrap('papers    ', seen === 'inside' ? 'in order, local' : seen === 'outside' ? 'in order, foreign' : 'blank, which is in order');
     out += wrap('stay      ', turns >= 365 ? 'until closed' : turns + (turns === 1 ? ' turn' : ' turns'));
     out += wrap('declared  ', goods.length ? goods.join('; ') : 'nothing');
     out += row();
