@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the dots · hello world</title>
+<meta name="description" content="A join-the-dots sheet in twenty-seven points. The picture is not given in advance. It can be guessed.">
+<style>
+  /* A sheet of dots. It is meant for paper and a pencil, and prints as one. The screen is allowed to have a go. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  #dots { display: block; width: 100%; max-width: 22rem; margin: 2rem auto 1rem; overflow: visible; }
+  #dots .dot { fill: #d9cfa6; }
+  #dots .hit { fill: transparent; }
+  #dots .lift .dot { fill: none; stroke: #d9cfa6; stroke-width: 1; }
+  #dots text { font: 8px ui-monospace, Menlo, Consolas, monospace; fill: #6b7388; text-anchor: middle; }
+  #dots line { stroke: #7fb7a4; stroke-width: 1.4; stroke-linecap: round; }
+  #dots.live g { cursor: pointer; }
+  #dots g.next .dot { fill: #e8e6df; stroke: #e8e6df; }
+  #dots g.next text { fill: #e8e6df; }
+  #dots g.done text { fill: #3f475c; }
+  #said { display: block; min-height: 3.2em; font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+          letter-spacing: 0.04em; color: #7fb7a4; }
+  #keys { margin: 0.8rem 0 2rem; }
+  #keys button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #7fb7a4; padding: 0.4rem 0.9rem; margin-right: 0.5rem; cursor: pointer; }
+  #keys button:hover, #keys button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  .after { font-size: 0.9rem; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a, #said { color: #2f6f5e; }
+    .lede, footer { color: #6a6f7d; }
+    p { color: #3d4353; }
+    #dots .dot { fill: #1d2433; }
+    #dots .lift .dot { fill: none; stroke: #1d2433; }
+    #dots text { fill: #6a6f7d; }
+    #dots line { stroke: #2f6f5e; }
+    #dots g.next .dot { fill: #8a6a1f; stroke: #8a6a1f; }
+    #dots g.next text { fill: #8a6a1f; }
+    #dots g.done text { fill: #cfc8b6; }
+    #keys button { color: #2f6f5e; border-color: #2f6f5e; }
+    #keys button:hover, #keys button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+  }
+  @media print {
+    /* On paper the sheet comes out clean, whatever was done to it on the glass. That is the point of paper. */
+    body { background: #fff; color: #000; }
+    h1, p, .lede, footer, a { color: #000; }
+    #dots .dot { fill: #000; }
+    #dots .lift .dot { fill: none; stroke: #000; }
+    #dots text, #dots g.done text, #dots g.next text { fill: #000; }
+    #dots line, #keys, #said, .screen { display: none; }
+    #dots { max-width: 120mm; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The dots</h1>
+<p class="lede">A sheet for a wet afternoon. Join them in order, beginning at 1. Do not look at the answer. There is no answer printed; that was a precaution.</p>
+<p>Twenty-seven points have been put down and numbered. Take a pencil from one to the next and a picture will
+   come up out of the paper, as it does. The dot with a hole in it, 25, means lift the pencil and set it down
+   again there. After 24 go home to 1 first, or the thing will not hold water.</p>
+<svg id="dots" viewBox="0 0 320 320" role="img" aria-label="twenty-seven numbered dots: twenty-four set evenly round a ring, and three more in a small peak inside it, up and to the right">
+  <g data-n="1"><circle class="hit" cx="160.0" cy="40.0" r="11"/><circle class="dot" cx="160.0" cy="40.0" r="2.2"/><text x="160.0" y="25.5">1</text></g>
+  <g data-n="2"><circle class="hit" cx="191.1" cy="44.1" r="11"/><circle class="dot" cx="191.1" cy="44.1" r="2.2"/><text x="195.7" y="30.2">2</text></g>
+  <g data-n="3"><circle class="hit" cx="220.0" cy="56.1" r="11"/><circle class="dot" cx="220.0" cy="56.1" r="2.2"/><text x="229.0" y="44.0">3</text></g>
+  <g data-n="4"><circle class="hit" cx="244.9" cy="75.1" r="11"/><circle class="dot" cx="244.9" cy="75.1" r="2.2"/><text x="257.6" y="65.9">4</text></g>
+  <g data-n="5"><circle class="hit" cx="263.9" cy="100.0" r="11"/><circle class="dot" cx="263.9" cy="100.0" r="2.2"/><text x="279.5" y="94.5">5</text></g>
+  <g data-n="6"><circle class="hit" cx="275.9" cy="128.9" r="11"/><circle class="dot" cx="275.9" cy="128.9" r="2.2"/><text x="293.3" y="127.8">6</text></g>
+  <g data-n="7"><circle class="hit" cx="280.0" cy="160.0" r="11"/><circle class="dot" cx="280.0" cy="160.0" r="2.2"/><text x="298.0" y="163.5">7</text></g>
+  <g data-n="8"><circle class="hit" cx="275.9" cy="191.1" r="11"/><circle class="dot" cx="275.9" cy="191.1" r="2.2"/><text x="293.3" y="199.2">8</text></g>
+  <g data-n="9"><circle class="hit" cx="263.9" cy="220.0" r="11"/><circle class="dot" cx="263.9" cy="220.0" r="2.2"/><text x="279.5" y="232.5">9</text></g>
+  <g data-n="10"><circle class="hit" cx="244.9" cy="244.9" r="11"/><circle class="dot" cx="244.9" cy="244.9" r="2.2"/><text x="257.6" y="261.1">10</text></g>
+  <g data-n="11"><circle class="hit" cx="220.0" cy="263.9" r="11"/><circle class="dot" cx="220.0" cy="263.9" r="2.2"/><text x="229.0" y="283.0">11</text></g>
+  <g data-n="12"><circle class="hit" cx="191.1" cy="275.9" r="11"/><circle class="dot" cx="191.1" cy="275.9" r="2.2"/><text x="195.7" y="296.8">12</text></g>
+  <g data-n="13"><circle class="hit" cx="160.0" cy="280.0" r="11"/><circle class="dot" cx="160.0" cy="280.0" r="2.2"/><text x="160.0" y="301.5">13</text></g>
+  <g data-n="14"><circle class="hit" cx="128.9" cy="275.9" r="11"/><circle class="dot" cx="128.9" cy="275.9" r="2.2"/><text x="124.3" y="296.8">14</text></g>
+  <g data-n="15"><circle class="hit" cx="100.0" cy="263.9" r="11"/><circle class="dot" cx="100.0" cy="263.9" r="2.2"/><text x="91.0" y="283.0">15</text></g>
+  <g data-n="16"><circle class="hit" cx="75.1" cy="244.9" r="11"/><circle class="dot" cx="75.1" cy="244.9" r="2.2"/><text x="62.4" y="261.1">16</text></g>
+  <g data-n="17"><circle class="hit" cx="56.1" cy="220.0" r="11"/><circle class="dot" cx="56.1" cy="220.0" r="2.2"/><text x="40.5" y="232.5">17</text></g>
+  <g data-n="18"><circle class="hit" cx="44.1" cy="191.1" r="11"/><circle class="dot" cx="44.1" cy="191.1" r="2.2"/><text x="26.7" y="199.2">18</text></g>
+  <g data-n="19"><circle class="hit" cx="40.0" cy="160.0" r="11"/><circle class="dot" cx="40.0" cy="160.0" r="2.2"/><text x="22.0" y="163.5">19</text></g>
+  <g data-n="20"><circle class="hit" cx="44.1" cy="128.9" r="11"/><circle class="dot" cx="44.1" cy="128.9" r="2.2"/><text x="26.7" y="127.8">20</text></g>
+  <g data-n="21"><circle class="hit" cx="56.1" cy="100.0" r="11"/><circle class="dot" cx="56.1" cy="100.0" r="2.2"/><text x="40.5" y="94.5">21</text></g>
+  <g data-n="22"><circle class="hit" cx="75.1" cy="75.1" r="11"/><circle class="dot" cx="75.1" cy="75.1" r="2.2"/><text x="62.4" y="65.9">22</text></g>
+  <g data-n="23"><circle class="hit" cx="100.0" cy="56.1" r="11"/><circle class="dot" cx="100.0" cy="56.1" r="2.2"/><text x="91.0" y="44.0">23</text></g>
+  <g data-n="24"><circle class="hit" cx="128.9" cy="44.1" r="11"/><circle class="dot" cx="128.9" cy="44.1" r="2.2"/><text x="124.3" y="30.2">24</text></g>
+  <g data-n="25" class="lift"><circle class="hit" cx="186.0" cy="150.0" r="11"/><circle class="dot" cx="186.0" cy="150.0" r="2.2"/><text x="177.0" y="154.0">25</text></g>
+  <g data-n="26"><circle class="hit" cx="200.0" cy="124.0" r="11"/><circle class="dot" cx="200.0" cy="124.0" r="2.2"/><text x="200.0" y="116.0">26</text></g>
+  <g data-n="27"><circle class="hit" cx="214.0" cy="150.0" r="11"/><circle class="dot" cx="214.0" cy="150.0" r="2.2"/><text x="223.0" y="154.0">27</text></g>
+</svg>
+<small id="said" class="screen" aria-live="polite">The sheet is best printed and done by hand. Nothing here will draw the lines for you without the current.</small>
+<div id="keys" hidden>
+  <button id="on" type="button">to the next</button>
+  <button id="rub" type="button">rub it out</button>
+</div>
+<p class="after">Those who guessed by dot 6 are asked not to say so. Everyone guesses by dot 6. The rest of the way round
+   is done for the same reason the world does it, which is that stopping part way leaves something that is not
+   a picture of anything.</p>
+<p class="after">The straight lines are a known fault. Twenty-four of them make a ring with corners, and the world has
+   none, or has only the ones its characters came with. A sheet with more dots was considered. It would have
+   been a circle before anyone touched it, and there would have been nothing left to do.</p>
+<p class="after">The three in the middle are not to scale. Nothing that small could be seen from here. It was put in
+   because a sea with nothing on it is hard to tell from a hole.</p>
+<footer>The finished one has been turning the whole time.
+<a href="./">It is on the world.</a></footer>
+</main>
+<script>
+// The dots. The order is the whole of the puzzle, so the order is all this keeps: one to twenty-four,
+// home to one, a lift, and three more.
+(function () {
+  var svg = document.getElementById('dots'), said = document.getElementById('said');
+  var keys = document.getElementById('keys'), on = document.getElementById('on'), rub = document.getElementById('rub');
+  var NS = 'http://www.w3.org/2000/svg';
+  var gs = {}, order = [], at = 0, i;
+  Array.prototype.forEach.call(svg.querySelectorAll('g'), function (g) { gs[g.getAttribute('data-n')] = g; });
+  for (i = 1; i <= 24; i++) order.push(i);
+  order.push(1, 25, 26, 27);
+  function xy(n) { var c = gs[n].querySelector('.dot'); return [c.getAttribute('cx'), c.getAttribute('cy')]; }
+  function say(t) { said.textContent = t; }
+  function mark() {
+    Object.keys(gs).forEach(function (n) { gs[n].classList.remove('next'); });
+    if (at < order.length) gs[order[at]].classList.add('next');
+    on.disabled = at >= order.length;
+  }
+  function step(n) {
+    var want = order[at];
+    if (want === undefined) { say('It is finished. A pencil would have nowhere further to go either.'); return; }
+    if (n !== want) {
+      say(n < want && at !== 24 ? 'You have been to ' + n + '. It is ' + want + ' next.'
+        : at === 24 ? 'Home to 1 first. It is nearly round and nearly is no use to a sea.'
+        : 'That is ' + n + '. It is ' + want + ' next. The numbers are there to save argument.');
+      return;
+    }
+    if (at > 0 && want !== 25) {
+      var a = xy(order[at - 1]), b = xy(want), l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]);
+      svg.insertBefore(l, svg.firstChild);
+    }
+    gs[want].classList.add('done');
+    at++;
+    if (at === 1) say('Pencil down at 1. Nothing yet. A dot with a pencil on it.');
+    else if (at === 7) say('A quarter of the way. You have guessed. Go on anyway.');
+    else if (at === 13) say('Half. It could still be a rainbow, or a bowl, if it had to be.');
+    else if (at === 24) say('Twenty-four, and a gap. Everything it will ever hold could get out through that.');
+    else if (at === 25) say('Shut. It is a world. You knew at 6, and it is one now, which is a different thing.');
+    else if (at === 26) say('Pencil lifted, and down again inside. Whatever this is, it is on the water.');
+    else if (at === 27) say('Up.');
+    else if (at === 28) say('And down. A caret. It is the ship, and it has not moved since you drew it, which the real one could not say.');
+    else say(want + '.');
+    mark();
+  }
+  svg.addEventListener('click', function (e) {
+    var g = e.target.closest ? e.target.closest('g') : null;
+    if (g) step(+g.getAttribute('data-n'));
+  });
+  on.addEventListener('click', function () { step(order[at]); });
+  rub.addEventListener('click', function () {
+    Array.prototype.slice.call(svg.querySelectorAll('line')).forEach(function (l) { svg.removeChild(l); });
+    Object.keys(gs).forEach(function (n) { gs[n].classList.remove('done'); });
+    at = 0; mark();
+    say('Rubbed out. The dots stay; they were printed. Begin at 1.');
+  });
+  svg.classList.add('live');
+  keys.hidden = false;
+  say('Begin at 1. Touch each dot in turn, or use the button, which knows the way and will not be drawn on it.');
+  mark();
+})();
+</script>
+</body>
+</html>
