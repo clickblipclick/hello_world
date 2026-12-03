@@ -177,6 +177,52 @@ board was small and the language put all of it on.</p>
 <p class="lede">There is no sign for the phrasebook office, which is felt to be in keeping. Ask anyone. You
 will be told it is that way, and also that way. Both are correct, and it is shut.</p>
 
+<h2>At table</h2>
+<p class="lede">There is one eating house, on the quay, and one bill of fare, chalked on a board by the door.
+The visitor reads it as a list of dishes, and it is that. Read by anybody born here it is also a short and
+candid account of the kitchen. The house has never seen a reason to write that out separately.</p>
+<table>
+  <tr><td class="g">-oo*</td><td>Soup. Also: sump. Both are ladled from the same place, and the board has said
+      so before anyone could ask.</td></tr>
+  <tr><td class="g">#~~~#</td><td>Bread. Also: dread, and greed. It is brought without being ordered, and the
+      visitor goes through all three in the time it takes to reach the table.</td></tr>
+  <tr><td class="g">#o--~~</td><td>Butter. Also: bottle, and gutter. It comes in the one and has been known to
+      finish in the other.</td></tr>
+  <tr><td class="g">-~~-</td><td>Salt. Also: seat. Ask for the salt and a chair is brought. Sit on it. The salt
+      was on the table.</td></tr>
+  <tr><td class="g">~##</td><td>Egg. Also: add, and ebb. An egg is an extra, as the word says, and is served
+      at low water, as the word also says.</td></tr>
+  <tr><td class="g">~.:~</td><td>Rice. Also: lice. Nobody orders it. The house says this is a pity, and that
+      it is perfectly good rice.</td></tr>
+  <tr><td class="g">:~o</td><td>Ham. Also: hen, and can. One dish. Which of the first two depends on the day.
+      The visitor is asked not to dwell on the third.</td></tr>
+  <tr><td class="g">#~~-</td><td>Beef. Also: beet, belt, deaf. Nobody can order the one and be certain of not
+      getting the others. Complaints go to the waiter, who is the fourth.</td></tr>
+  <tr><td class="g">~~~</td><td>Eel. Also: ale, all, are. On some days the board says only this, three times
+      over, and is understood: all are eel. The ale is not mentioned and is brought.</td></tr>
+  <tr><td class="g">o.--~~</td><td>Oyster. Also: mister. Called for across the room, loudly. Somebody always
+      turns round, and is served.</td></tr>
+  <tr><td class="g">-~~-:</td><td>Fresh. Also: flesh, teeth, trash. Chalked beside the fish. The house means
+      the first and is bound by the language to admit the rest.</td></tr>
+  <tr><td class="g">-o~#</td><td>Fork. Also: folk, sold, told. There is one fork. It goes round the folk, and
+      each has been told it was sold.</td></tr>
+  <tr><td class="g">#~.o#</td><td>Drink. Also: bring, blind, being. To ask for a drink is to say bring, so it
+      comes. Asked for often enough it is the other two, in that order.</td></tr>
+  <tr><td class="g">o~.-~~</td><td>Waiter. Also: writer, and waiver. He takes the order down, which is the
+      second, and in taking it accepts no responsibility, which is the third.</td></tr>
+  <tr><td class="g">#.oo~~</td><td>Dinner. Also: dimmer. It is served as the lamp goes down, and nobody has
+      had to say which was meant.</td></tr>
+  <tr><td class="g">-o**~~</td><td>Supper. Also: supple, topple. Kept for those who arrive the first way. They
+      leave the second.</td></tr>
+  <tr><td class="g">#.~~</td><td>Bill. Also: kill, dill, girl. Ask for it quietly. What arrives is a sprig of
+      something green, carried by the daughter of the house, and after that a sum.</td></tr>
+  <tr><td class="g">-.*</td><td>Tip. Also: sip. Leave a little in the glass.</td></tr>
+</table>
+<p class="lede">The bill of fare itself is written <i>o~oo</i>, which is menu and is also neon. The board is
+chalk and the house is lit by one lamp. It takes the word as a forecast and is in no hurry.</p>
+<p class="lede">Hungry has no other reading. It is the one thing a visitor can say in the eating house and
+be taken exactly, and it is answered with bread.</p>
+
 <h2>The literature</h2>
 <p class="lede">There is one poem. It is three lines long and is given here whole, which is also how it is
 given everywhere else. Nobody wrote it. It was found, lying along a coast, by someone who had taken it for
@@ -298,7 +344,11 @@ only heard it said, by visitors, over water.</p>
     'wish with word work yes yet back deck boat gulf cold hold dark glad bell dear eye lie full sure half hers ' +
     'kind king leaf reef lose love low run mean warm mine nine pass past pole pull seem seen ' +
     'goat goes does bolt metre meter log rod ear era ' +
-    'owl three five site six tic seven eight ten saw sew sum soul sour tour tool fowl more').split(' ');
+    'owl three five site six tic seven eight ten saw sew sum soul sour tour tool fowl more ' +
+    'soup sump bread dread greed butter bottle gutter salt seat egg add ebb rice lice ham hen can ' +
+    'beef beet belt deaf eel ale oyster mister fresh flesh teeth trash fork folk sold told ' +
+    'drink bring blind being waiter writer waiver dinner dimmer supper supple topple ' +
+    'bill kill dill girl tip sip menu neon hungry').split(' ');
   var lex = {};
   for (var h = 0; h < heard.length; h++) {
     var key = put(heard[h]).glyphs;
