@@ -15644,6 +15644,158 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="daybook">
+<style>
+  #daybook { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #daybook h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #daybook p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #daybook p.lede { color: #6b7388; font-style: italic; }
+  #daybook .ask { margin: 1.3rem 0 1.1rem; }
+  #daybook .ask[hidden] { display: none; }
+  #daybook label { font-size: 0.9rem; color: #6b7388; font-style: italic; margin-right: 0.6rem; }
+  #daybook input { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; background: none;
+                   border: 0; border-bottom: 1px solid #3a4560; padding: 0.3rem 0.2rem; color-scheme: dark; }
+  #daybook input:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 2px; }
+  #daybook .leaf { border-left: 1px solid #263048; padding: 0.1rem 0 0.1rem 0.9rem; margin: 0 0 1.2rem;
+                   min-height: 9em; }
+  #daybook .leaf h3 { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em;
+                      color: #d9cfa6; margin: 0 0 0.5rem; }
+  #daybook .leaf p { margin: 0 0 0.25rem; }
+  #daybook .leaf p b { font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #7fb7a4;
+                       margin-right: 0.4em; }
+  #daybook .leaf.pencilled p, #daybook .leaf.pencilled h3 { color: #8d94a8; font-style: italic; }
+  #daybook .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  @media screen and (prefers-color-scheme: light) {
+    #daybook h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #daybook p { color: #3d4353; }
+    #daybook p.lede, #daybook .small, #daybook label { color: #6a6f7d; }
+    #daybook input { color: #1c2030; border-color: #b9b2a0; color-scheme: light; }
+    #daybook .leaf { border-color: #cfc8b6; }
+    #daybook .leaf h3 { color: #8a6a1f; }
+    #daybook .leaf p b { color: #2f6f5e; }
+    #daybook .leaf.pencilled p, #daybook .leaf.pencilled h3 { color: #6a6f7d; }
+  }
+  @media print {
+    #daybook h2, #daybook p, #daybook .leaf, #daybook .leaf h3, #daybook .leaf p b { color: #000; border-color: #000; }
+    #daybook .ask { display: none; }
+  }
+</style>
+<h2>The day book</h2>
+<p class="lede">One leaf to a day, for every day there has been and every day there is going to be. It was
+   ruled all at once and bound before anything had happened, which saved a good deal of time later.</p>
+<p>Days already gone are entered in ink. Days still to come are entered too, in pencil, by somebody who
+   saw no reason to wait: very little happens here, and what does can be seen coming from a long way off.
+   The pencil has had to be rubbed out twice. Neither time was it about the weather.</p>
+<p class="ask" hidden><label for="daybook-day">Turn to</label><input type="date" id="daybook-day"></p>
+<div class="leaf" role="status">
+  <h3>Any day at all</h3>
+  <p><b>Sky</b>Fair, with some cloud brought in from elsewhere and not sent back.</p>
+  <p><b>Sea</b>As left.</p>
+  <p><b>Ship</b>Seen. Not for hire.</p>
+  <p><b>Commas</b>None reported, which is how they are usually reported.</p>
+  <p><b>Greeting</b>Given once, at the usual time. Not answered.</p>
+</div>
+<p>The last line is the same on every leaf but one. Whoever keeps the book writes it first, down the whole
+   volume, and fills in the rest of the day around it as the day allows. The moon is entered as it stands
+   over your side, since that is the one you will be checking it against.</p>
+<p class="small">The twenty-ninth of February has a leaf like any other. Three years in four nobody turns to it.</p>
+<aside class="pencil"><span>looked up my birthday. "sea: as left." fair enough.</span></aside>
+<script>
+(function () {
+  var box = document.getElementById('daybook');
+  if (!box || !box.querySelector) return;
+  var ask = box.querySelector('.ask'), day = box.querySelector('input'), leaf = box.querySelector('.leaf');
+  var DAY = 86400000;
+  var SKY = ['Fair.', 'Fair, and aware of it.', 'Overcast till noon, then merely cast.',
+    'Rain on the Hash. None elsewhere, by arrangement.', 'A single cloud, going round.',
+    'Clear enough to see the far side, if it would hold still.', 'Mist over Oland. Oland not consulted.',
+    'Wind from the left. It is always from the left; the world turns into it.',
+    'Showers of the ordinary kind.', 'Nothing to speak of, and it was spoken of at length.',
+    'Bright. The ice at the top shows it first and longest.', 'Dull, but evenly.'];
+  var SEA = ['As left.', 'Calm.', 'Calm, with one wave, kept for the purpose.', 'Running a little high in the afternoon.',
+    'Flat as the page it is on.', 'Choppy off the Hash.', 'Blue by courtesy.', 'Unchanged. Measured anyway.',
+    'In its usual place, most of it.', 'Restless towards evening, then thought better of it.'];
+  var SHIP = ['Seen. Not for hire.', 'Under two sails, going the long way.', 'At anchor, though there is nowhere to anchor.',
+    'Hull down by breakfast, back by supper.', 'Not seen. Presumed round the other side.',
+    'Becalmed, and making a note of it.', 'Passed Oland without stopping, as it always passes Oland.',
+    'Tacking, for the practice.', 'Reported twice from the same place, an hour apart.',
+    'Crossed its own wake at about three.'];
+  var COMMAS = ['None reported, which is how they are usually reported.', 'One, possibly. It may have been a mark on the glass.',
+    'Two, at a distance, curled.', 'Heard, not seen. Brief pauses in an otherwise steady day.',
+    'Said to be inland. They are always said to be inland.', 'No sightings. A sentence was found tidier than it was left.',
+    'One, between two words, and gone when looked at.', 'Nothing confirmed. They have not confirmed it either.'];
+  var EXTRA = ['A bottle came in with nothing in it. Returned to the sea, same.',
+    'The lamp was trimmed, though it did not need it.', 'Somebody counted the letters. Still ten, and the space.',
+    'A visitor stayed four seconds and is thought to have enjoyed them.',
+    'The second l was found slightly ahead of the first, and put back.',
+    'The world was turned by hand, a quarter of the way, and left there to see if anyone would notice.',
+    'Nothing further. The leaf was ruled off early.', 'The o in world was polished. The o in hello asked why.',
+    'A gull. There are no gulls. Entered under gull regardless.',
+    'The page was a little longer by evening than it had been in the morning.',
+    'A stamp was cancelled and nobody will say whose.', 'The tide came in on time and was thanked.'];
+  var MOON = ['New. Up there, by all accounts, but not showing.', 'A thin crescent, waxing.', 'Half, and gaining.',
+    'Gibbous, waxing. Nearly all of it.', 'Full. No lamp wanted.', 'Gibbous, waning. A little off one side.',
+    'Half, and losing.', 'A thin crescent, waning. Up late.'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
+    'November', 'December'];
+  var WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  // Each leaf is written from the number of its day and nothing else, so it reads the same to everybody
+  // who turns to it and the same the second time. That is all that is meant here by having happened.
+  function hand(n) {
+    var a = (n * 2654435761) >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function line(name, text) {
+    var p = document.createElement('p'), b = document.createElement('b');
+    b.textContent = name; p.appendChild(b); p.appendChild(document.createTextNode(text));
+    return p;
+  }
+  function turn() {
+    var m = /^(\d{1,6})-(\d\d)-(\d\d)$/.exec(day.value);
+    while (leaf.firstChild) leaf.removeChild(leaf.firstChild);
+    var h = document.createElement('h3');
+    leaf.appendChild(h);
+    if (!m) {
+      leaf.className = 'leaf';
+      h.textContent = 'No day named';
+      leaf.appendChild(line('Entry', 'The book stays shut. It is heavier than it looks.'));
+      return;
+    }
+    var d = new Date(0);
+    d.setUTCFullYear(+m[1], +m[2] - 1, +m[3]);
+    var n = Math.round(d.getTime() / DAY), now = new Date();
+    var today = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY);
+    var pick = hand(n), from = function (list) { return list[Math.floor(pick() * list.length)]; };
+    // The moon is the real one: days since a new moon early in the year 2000, in turns of twenty-nine and a half.
+    var age = ((n - 10962.76) % 29.530588 + 29.530588) % 29.530588;
+    var phase = Math.floor((age / 29.530588) * 8 + 0.5) % 8;
+    leaf.className = n > today ? 'leaf pencilled' : 'leaf';
+    h.textContent = WEEK[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() +
+      (n > today ? ' (in pencil)' : n === today ? ' (the ink is wet)' : '');
+    leaf.appendChild(line('Sky', from(SKY)));
+    leaf.appendChild(line('Sea', from(SEA)));
+    leaf.appendChild(line('Moon', MOON[phase]));
+    leaf.appendChild(line('Ship', from(SHIP)));
+    leaf.appendChild(line('Commas', from(COMMAS)));
+    if (+m[2] === 2 && +m[3] === 29) leaf.appendChild(line('Also', 'A day lent to the year. Used carefully and handed back.'));
+    else if (pick() < 0.6) leaf.appendChild(line('Also', from(EXTRA)));
+    leaf.appendChild(line('Greeting', n === today ? 'Given once, at the usual time. Answered: somebody is reading this.'
+      : n > today + 36525 ? 'To be given once, at the usual time. The hand is fainter this far on, but it is the same hand.'
+      : n > today ? 'To be given once, at the usual time. No answer is expected. The space has been left.'
+      : 'Given once, at the usual time. Not answered.'));
+  }
+  ask.hidden = false;
+  day.addEventListener('input', turn);
+  day.addEventListener('change', turn);
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
