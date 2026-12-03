@@ -16620,6 +16620,132 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="seal">
+<style>
+  #seal { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #seal h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #seal p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #seal p.lede, #seal p.small { color: #6b7388; font-style: italic; }
+  #seal p.small { font-size: 0.85rem; }
+  #seal label { display: block; font-size: 0.85rem; font-style: italic; color: #6b7388; margin: 1.4rem 0 0.3rem; }
+  #seal input { width: 100%; box-sizing: border-box; font: 1rem ui-monospace, Menlo, Consolas, monospace;
+                color: #d9cfa6; background: none; border: 0; border-bottom: 1px solid #263048; padding: 0.3rem 0;
+                border-radius: 0; }
+  #seal input:focus-visible { outline: none; border-bottom-color: #7fb7a4; }
+  #seal pre { margin: 1.2rem 0 0.6rem; overflow-x: auto; text-align: center; color: #3a4560;
+              font: 0.8rem/1.15 ui-monospace, Menlo, Consolas, monospace; }
+  #seal pre b { font-weight: normal; color: #7fb7a4; }
+  #seal pre i { font-style: normal; color: #d9cfa6; }
+  #seal code { display: block; font: 0.72rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4;
+               text-align: center; letter-spacing: 0.08em; overflow-wrap: anywhere; margin: 0 0 1rem; }
+  #seal .clerk { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; letter-spacing: 0.05em;
+                 min-height: 3.6em; }
+  @media screen and (prefers-color-scheme: light) {
+    #seal h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #seal p { color: #3d4353; }
+    #seal p.lede, #seal p.small, #seal label { color: #6a6f7d; }
+    #seal input { color: #8a6a1f; border-color: #cfc8b6; }
+    #seal input:focus-visible { border-bottom-color: #2f6f5e; }
+    #seal pre { color: #cfc8b6; }
+    #seal pre b, #seal code, #seal .clerk { color: #2f6f5e; }
+    #seal pre i { color: #8a6a1f; }
+  }
+  @media print { #seal label, #seal input, #seal .clerk { display: none; }
+                 #seal h2, #seal p, #seal code, #seal pre b, #seal pre i { color: #000; border-color: #000; }
+                 #seal pre { color: #999; } }
+</style>
+<h2>The seal</h2>
+<p class="lede">Everything else here is a way of looking at the phrase. This is a way of not looking at it:
+   of pressing it into wax, face down, and keeping only the dent.</p>
+<p>The press is a public one and very exact. Whatever is put under it, a word or a library, comes out as two
+   hundred and fifty-six marks, each one either struck or not. The same thing always leaves the same dent.
+   Two different things have never yet been found to leave the same one, and people have looked, with
+   machinery, for years. Below is the dent that eleven characters leave. A hundred and forty of the marks are
+   struck, which is twelve more than half, and nobody can say why those.</p>
+<label for="sealin">Under the press. It may be altered; the wax is patient.</label>
+<input type="text" id="sealin" value="hello world" maxlength="200" autocomplete="off" autocapitalize="off"
+       autocorrect="off" spellcheck="false">
+<pre id="sealwax" role="img" aria-label="sixteen rows of sixteen marks, a hundred and forty of them struck"><b>#</b> . <b>#</b> <b>#</b> <b>#</b> . . <b>#</b> . <b>#</b> . . <b>#</b> <b>#</b> . <b>#</b>
+. . <b>#</b> . . <b>#</b> <b>#</b> <b>#</b> <b>#</b> . <b>#</b> <b>#</b> <b>#</b> . . <b>#</b>
+<b>#</b> . . <b>#</b> . . <b>#</b> <b>#</b> . <b>#</b> . . <b>#</b> <b>#</b> . <b>#</b>
+. . <b>#</b> <b>#</b> <b>#</b> <b>#</b> <b>#</b> . . . . . <b>#</b> . . .
+<b>#</b> . <b>#</b> . . <b>#</b> . <b>#</b> . . <b>#</b> . <b>#</b> <b>#</b> <b>#</b> .
+. <b>#</b> . <b>#</b> . . <b>#</b> . <b>#</b> <b>#</b> . <b>#</b> . <b>#</b> <b>#</b> <b>#</b>
+<b>#</b> <b>#</b> . <b>#</b> <b>#</b> . <b>#</b> . . <b>#</b> <b>#</b> <b>#</b> <b>#</b> <b>#</b> . <b>#</b>
+<b>#</b> . <b>#</b> . <b>#</b> . <b>#</b> <b>#</b> <b>#</b> <b>#</b> <b>#</b> <b>#</b> <b>#</b> . <b>#</b> .
+<b>#</b> <b>#</b> . . . <b>#</b> . . <b>#</b> . . . . <b>#</b> . .
+<b>#</b> <b>#</b> <b>#</b> . <b>#</b> <b>#</b> <b>#</b> <b>#</b> <b>#</b> <b>#</b> <b>#</b> . . . <b>#</b> <b>#</b>
+. <b>#</b> <b>#</b> <b>#</b> <b>#</b> . <b>#</b> . . <b>#</b> . <b>#</b> . . <b>#</b> <b>#</b>
+<b>#</b> . . . . . . . <b>#</b> <b>#</b> <b>#</b> . <b>#</b> <b>#</b> <b>#</b> .
+<b>#</b> . . <b>#</b> . . . . <b>#</b> . . . <b>#</b> . . .
+<b>#</b> <b>#</b> <b>#</b> <b>#</b> . <b>#</b> <b>#</b> <b>#</b> <b>#</b> . <b>#</b> . <b>#</b> <b>#</b> . .
+<b>#</b> <b>#</b> <b>#</b> . . . <b>#</b> . <b>#</b> <b>#</b> <b>#</b> . <b>#</b> <b>#</b> <b>#</b> <b>#</b>
+<b>#</b> <b>#</b> . . <b>#</b> <b>#</b> . <b>#</b> <b>#</b> <b>#</b> <b>#</b> . <b>#</b> . . <b>#</b></pre>
+<code id="sealhex">b94d27b9934d3e08 a52e52d7da7dabfa c484efe37a5380ee 9088f7ace2efcde9</code>
+<p class="clerk" id="sealclerk" aria-live="polite">The true impression. It can be checked against any other press in
+   the world, and will agree with it, which is the whole of its conversation.</p>
+<p>The dent cannot be read backwards. Nothing in it is an h, or a gap, or the fact of there being two words;
+   the press keeps no likeness, only a verdict. And it does not do nearly. Put the comma in, the one the
+   older greeting had, and a hundred and twenty-eight of the marks change sides: half of them, to the mark,
+   as if the wax had tossed a coin for each and the coin were fair. A capital letter does about as much. So
+   does a full stop. Nothing is a small change to a seal.</p>
+<p class="small">This is what it is for. A world that arrives with this dent on it is the world that was sent,
+   letter for letter. One that arrives with any other has been opened on the way, and somebody has put it back
+   very nearly as it was.</p>
+<script>
+// The Seal: SHA-256, as kept by the browser itself. Nothing is sent anywhere; the press is in the room.
+(function () {
+  var box = document.getElementById('sealin'), wax = document.getElementById('sealwax'),
+      hex = document.getElementById('sealhex'), clerk = document.getElementById('sealclerk');
+  if (!box || !wax || !hex || !clerk) return;
+  if (!window.crypto || !crypto.subtle || !window.TextEncoder) { box.readOnly = true; return; }
+  var TRUE = 'b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9', turn = 0;
+  function bits(h) {
+    var out = [], i, n, k;
+    for (i = 0; i < 64; i++) { n = parseInt(h.charAt(i), 16); for (k = 3; k >= 0; k--) out.push(n >> k & 1); }
+    return out;
+  }
+  var first = bits(TRUE);
+  function show(h, text) {
+    var b = bits(h), rows = [], r, c, line, moved = 0, struck = 0, on, same;
+    for (r = 0; r < 16; r++) {
+      line = [];
+      for (c = 0; c < 16; c++) {
+        on = b[r * 16 + c]; same = on === first[r * 16 + c];
+        struck += on; if (!same) moved++;
+        line.push(on ? (same ? '<b>#</b>' : '<i>#</i>') : (same ? '.' : '<i>.</i>'));
+      }
+      rows.push(line.join(' '));
+    }
+    wax.innerHTML = rows.join('\n');
+    wax.setAttribute('aria-label', 'sixteen rows of sixteen marks, ' + struck + ' of them struck' +
+      (moved ? ', and ' + moved + ' not as they were for hello world' : ''));
+    hex.textContent = h.replace(/(.{16})(?=.)/g, '$1 ');
+    clerk.textContent = moved === 0
+        ? 'The true impression. It can be checked against any other press in the world, and will agree with it, which is the whole of its conversation.'
+      : text === ''
+        ? 'Nothing under the press, and it has struck all the same: ' + struck + ' marks. Nothing has a seal too. It is one of the better known.'
+      : text === 'hello, world'
+        ? 'The comma. 128 of 256 marks have changed sides, which is half exactly. The press was not asked to be so even about it.'
+      : text.toLowerCase().replace(/[^a-z]/g, '') === 'helloworld'
+        ? moved + ' of 256 marks have changed sides. To the eye it is the same greeting. The wax has no eye.'
+        : moved + ' of 256 marks have changed sides, shown brighter. About half, as it always is. This is not the world’s seal, and no amount of resemblance would have helped.';
+  }
+  function press() {
+    var text = box.value, mine = ++turn;
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+      if (mine !== turn) return;
+      var a = new Uint8Array(buf), h = '', i;
+      for (i = 0; i < a.length; i++) h += (a[i] < 16 ? '0' : '') + a[i].toString(16);
+      show(h, text);
+    }, function () {});
+  }
+  box.addEventListener('input', press);
+  press();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
