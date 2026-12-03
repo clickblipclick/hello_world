@@ -16240,6 +16240,147 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="shop">
+<style>
+  /* The gift shop. A price list on a card, and one thing on the counter that may be picked up and shaken. */
+  #shop { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #shop h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #shop p { font-size: 1rem; letter-spacing: 0; line-height: 1.6; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #shop p.lede { color: #6b7388; font-style: italic; }
+  #shop ul { list-style: none; margin: 1.3rem 0 1.4rem; padding: 0; }
+  #shop li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; margin: 0 0 0.85rem;
+             font-size: 0.95rem; line-height: 1.5; color: #b9b6ac; }
+  #shop li b { font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #e8e6df; }
+  /* The row of dots that leads the eye from the thing to what it costs. It is the Deep, lent for the purpose. */
+  #shop li u { flex: 1 1 2rem; min-width: 2rem; border-bottom: 1px dotted #6b7388; text-decoration: none;
+               transform: translateY(-0.25em); }
+  #shop li s { text-decoration: none; color: #d9cfa6; white-space: nowrap; }
+  #shop li i { flex: 0 0 100%; font-size: 0.85rem; color: #6b7388; }
+  #globe2 { width: 11.5em; margin: 1.6rem auto 0.5rem; padding: 0; font: 13px/1.15 ui-monospace, Menlo, Consolas, monospace;
+            color: #7fb7a4; white-space: pre; cursor: grab; user-select: none; -webkit-user-select: none; }
+  #globe2.shaken { cursor: grabbing; }
+  #shop .shake { display: block; margin: 0 auto 1.3rem; font: inherit; font-size: 0.85rem; font-style: italic;
+                 color: #7fb7a4; background: none; border: 0; border-bottom: 1px solid #263048;
+                 padding: 0.1rem 0.2rem; cursor: pointer; }
+  #shop .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #shop .small[role] { text-align: center; min-height: 1.4em; }
+  @media screen and (prefers-color-scheme: light) {
+    #shop h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #shop p, #shop li { color: #3d4353; }
+    #shop li b { color: #1c2030; }
+    #shop li s { color: #8a6a1f; }
+    #shop li u { border-color: #6a6f7d; }
+    #shop p.lede, #shop .small, #shop li i { color: #6a6f7d; }
+    #globe2, #shop .shake { color: #2f6f5e; }
+    #shop .shake { border-color: #cfc8b6; }
+  }
+  @media print {
+    #shop h2, #shop p, #shop li, #shop li b, #shop li s, #shop li i, #globe2 { color: #000; border-color: #000; }
+    #shop .shake { display: none; }
+  }
+</style>
+<h2>The gift shop</h2>
+<p class="lede">The way out is through here. It was not, until somebody noticed that a visit which ends without
+   a shop is felt not to have ended, and put up a counter across the last of the page.</p>
+<p>Everything is priced in commas, the Commas not having been consulted. Stock was taken this morning and
+   came to one of each, which is the same as the world keeps of everything, and for the same reason.</p>
+<ul>
+  <li><b>Pencil</b><u></u><s>2 ,,</s>
+      <i>Sharpened at one end and bitten at the other. It has been round the margins already and knows the way.</i></li>
+  <li><b>Rubber</b><u></u><s>1 ,</s>
+      <i>For the pencil. Sold separately so that there is a moment, between the two, in which to mean it.</i></li>
+  <li><b>Tea towel</b><u></u><s>4 ,,,,</s>
+      <i>Printed with the world on the side it was showing at the time. Do not use on the Tilde Sea, which is supposed to be wet.</i></li>
+  <li><b>Magnet</b><u></u><s>3 ,,,</s>
+      <i>Holds one sheet of paper to one refrigerator. Tested against the moon, which did not come any nearer.</i></li>
+  <li><b>Guidebook</b><u></u><s>free</s>
+      <i>You have just read it. The shop keeps a copy to show what it looks like closed, and has never managed to close it.</i></li>
+  <li><b>Stick of rock</b><u></u><s>2 ,,</s>
+      <i>With the two words running all the way through. Whoever bites it in half gets hello, and whoever was offered the rest gets the world.</i></li>
+  <li><b>Jar of sea</b><u></u><s>5 ,,,,,</s>
+      <i>Taken from the Flats on a calm afternoon. Shake it and it becomes the Tilde. Leave it overnight and it is the Deep, and should not be opened.</i></li>
+  <li><b>Bag</b><u></u><s>1 ,</s>
+      <i>To carry the others. It is charged for, in the modern manner, and is the only item the shop has ever sold out of.</i></li>
+</ul>
+<p>On the counter, not for sale, is the snow globe. It is the world again, smaller, under glass, with the
+   Asterisk Caps taken off the poles and let loose inside. Pick it up.</p>
+<pre id="globe2" role="img" aria-label="a snow globe drawn in characters: a small round world under a glass dome on a stand, with a little snow lying at the bottom"></pre>
+<button type="button" class="shake" hidden>shake it</button>
+<p class="small" role="status" aria-live="polite"></p>
+<p class="small">The till is the one beside the mint and has been borrowed without asking. No sale has been
+   rung up on it. Visitors reach the counter, find they have brought no commas, and are told that this is
+   what everybody says.</p>
+<noscript><p class="small">Without a script the globe cannot be lifted, and the snow stays where it fell. This
+   is how the shop prefers it and how it is displayed after hours.</p></noscript>
+<aside class="pencil"><span>bought the pencil. this is it. the rubber I am still thinking about.</span></aside>
+<script>
+// The snow globe. Twenty-two flakes, a dome to keep them in, and a small world for them to fall round.
+(function () {
+  var pre = document.getElementById('globe2');
+  if (!pre) return;
+  var shop = pre.parentNode, btn = shop.querySelector('.shake'), say = shop.querySelector('.small[role]');
+  var W = 17, H = 9, flakes = [], timer = 0, shakes = 0;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Inside the glass: an ellipse, cut off flat at the bottom where the stand begins.
+  function inside(x, y) { var u = (x - 8) / 7.2, v = (y - 4.6) / 4.9; return u * u + v * v < 1 && y < H; }
+  // The world in the middle of it. Five rows are enough to tell land from sea, and nobody asks for more.
+  var LAND = ['  ~#o~  ', ' ~##o-~ ', ' #o~~-: ', ' ~~o:-. ', '  -:..  '];
+  function world(x, y) { var r = LAND[y - 2]; return r && r.charAt(x - 4) !== ' ' ? r.charAt(x - 4) : ''; }
+  function floor(x) { var y = H - 1; while (y > 0 && !inside(x, y)) y--; return y; }
+  function draw() {
+    var rows = [], x, y, i, row;
+    for (y = 0; y < H; y++) { rows[y] = []; for (x = 0; x < W; x++) rows[y][x] = world(x, y) || ' '; }
+    for (i = 0; i < flakes.length; i++) {
+      x = Math.round(flakes[i].x); y = Math.round(flakes[i].y);
+      if (rows[y] && rows[y][x] === ' ') rows[y][x] = flakes[i].down ? '+' : '*';
+    }
+    var out = '     .-----.\n';
+    for (y = 0; y < H; y++) {
+      row = rows[y].join('');
+      for (x = 0; x < W && !inside(x, y); x++);
+      for (i = W - 1; i > x && !inside(i, y); i--);
+      out += row.slice(0, Math.max(0, x - 1)).replace(/./g, ' ') + '(' + row.slice(x, i + 1) + ')\n';
+    }
+    pre.textContent = out + ' \\_____________/\n /_____________\\';
+  }
+  function settle() {
+    var moving = 0, i, f, lie;
+    for (i = 0; i < flakes.length; i++) {
+      f = flakes[i]; lie = floor(Math.round(f.x));
+      if (f.down) continue;
+      f.y += 0.18 + f.w * 0.2; f.x += Math.sin(f.y * 1.7 + f.w * 9) * 0.22;
+      if (f.x < 2) f.x = 2; if (f.x > W - 3) f.x = W - 3;
+      if (f.y >= lie) { f.y = lie; f.down = true; } else moving++;
+    }
+    draw();
+    if (!moving) {
+      clearInterval(timer); timer = 0; pre.classList.remove('shaken');
+      say.textContent = shakes === 1 ? 'Settled. The poles are at the bottom now, which is one opinion about where poles go.'
+        : shakes < 5 ? 'Settled again, and not as it was. No two falls of it have matched.'
+        : 'Settled. The shop would like it put down now. It will not say so.';
+    }
+  }
+  function shake() {
+    var i, x, y;
+    shakes++; flakes = [];
+    for (i = 0; i < 22; i++) {
+      do { x = 2 + Math.random() * (W - 5); y = Math.random() * (still ? H : 4); } while (!inside(Math.round(x), Math.round(y)));
+      flakes.push({ x: x, y: y, w: Math.random(), down: false });
+    }
+    say.textContent = 'Snowing, on a world that has no weather below the Dittos. It is allowed under glass.';
+    pre.classList.add('shaken');
+    if (still) { for (i = 0; i < 22; i++) { flakes[i].y = floor(Math.round(flakes[i].x)); flakes[i].down = true; } settle(); return; }
+    if (!timer) timer = setInterval(settle, 110);
+  }
+  for (var k = 0; k < 22; k++) flakes.push({ x: 3 + k % 11, y: floor(3 + k % 11), w: 0, down: true });
+  draw();
+  btn.hidden = false;
+  btn.addEventListener('click', shake);
+  pre.addEventListener('click', shake);
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
