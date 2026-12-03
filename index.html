@@ -15535,6 +15535,115 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="parrot">
+<style>
+  #parrot { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #parrot h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #parrot p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #parrot p.lede { color: #6b7388; font-style: italic; }
+  #parrot table { border-collapse: collapse; margin: 1.3rem auto 1.3rem; font-size: 0.95rem; color: #b9b6ac; }
+  #parrot th, #parrot td { padding: 0.28rem 0.9rem; border-bottom: 1px solid #263048; text-align: left;
+                           font-weight: normal; }
+  #parrot th { font: 1rem ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; text-align: center; }
+  #parrot td code { font: 0.95rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #parrot .perch { text-align: center; margin: 0 0 1.2rem; }
+  #parrot .perch[hidden] { display: none; }
+  #parrot button { font: 0.85rem Georgia, serif; letter-spacing: 0.04em; color: #7fb7a4; background: none;
+                   border: 1px solid #3a4560; border-radius: 2px; padding: 0.4rem 0.8rem; cursor: pointer; }
+  #parrot button:hover { border-color: #7fb7a4; }
+  #parrot button:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 2px; }
+  #parrot .said { min-height: 3.2em; border-left: 1px solid #263048; padding-left: 0.9rem; color: #d9cfa6;
+                  overflow-wrap: anywhere; }
+  #parrot .said b { font: 1.05rem ui-monospace, Menlo, Consolas, monospace; font-weight: normal; color: #e8e6df; }
+  #parrot .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  @media screen and (prefers-color-scheme: light) {
+    #parrot h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #parrot p, #parrot table { color: #3d4353; }
+    #parrot p.lede, #parrot .small { color: #6a6f7d; }
+    #parrot th, #parrot td { border-color: #cfc8b6; }
+    #parrot th, #parrot .said b { color: #1c2030; }
+    #parrot td code, #parrot .said { color: #8a6a1f; }
+    #parrot .said { border-color: #cfc8b6; }
+    #parrot button { color: #2f6f5e; border-color: #b9b2a0; }
+  }
+  @media print {
+    #parrot h2, #parrot p, #parrot table, #parrot th, #parrot td, #parrot td code, #parrot .said b {
+      color: #000; border-color: #000; }
+    #parrot .perch { display: none; }
+  }
+</style>
+<h2>The parrot</h2>
+<p class="lede">A grey bird on a brass perch, taught one phrase by a patient person and no others. It was
+   listening the whole time. It was not listening to the words.</p>
+<p>What the parrot learned is which sound may follow which. It keeps no more than that, and has never held
+   two letters in its head at once. Asked to speak, it begins where it was always begun, and after each
+   sound picks one that it has heard come next, with no opinion as to which.</p>
+<table>
+  <caption class="lede" style="caption-side: bottom; padding-top: 0.5rem; font-size: 0.85rem">Everything the parrot knows.</caption>
+  <tr><th scope="row">h</th><td>is followed by <code>e</code></td></tr>
+  <tr><th scope="row">e</th><td>by <code>l</code></td></tr>
+  <tr><th scope="row">l</th><td>by <code>l</code>, or <code>o</code>, or <code>d</code>, a third of the time each</td></tr>
+  <tr><th scope="row">o</th><td>by a pause, or by <code>r</code>, evenly</td></tr>
+  <tr><th scope="row">&#x2423;</th><td>by <code>w</code></td></tr>
+  <tr><th scope="row">w</th><td>by <code>o</code></td></tr>
+  <tr><th scope="row">r</th><td>by <code>l</code></td></tr>
+  <tr><th scope="row">d</th><td>by silence, and a look at the seed dish</td></tr>
+</table>
+<div class="perch" hidden><button type="button">Ask the parrot to say it</button></div>
+<p class="said" role="status">One time in three the parrot says <b>held</b> and stops, well satisfied. It
+   is the shortest thing it can say and the likeliest. Other days it is <b>helorld</b>, or <b>hellld</b>,
+   or <b>helo wo wo world</b>, which it considers the same remark.</p>
+<p>All the trouble is at the <em>l</em>. Six of the eight sounds have only ever been followed by one thing
+   and give the bird no chance to go wrong. But the phrase has three <em>l</em>s, each with a different
+   neighbour, and the parrot cannot tell which of them it is standing on. It may go round again, or on
+   to the <em>o</em>, or straight to the end. The <em>o</em> is the same difficulty in a smaller size.</p>
+<p>So everything it says begins <em>hel</em> and ends in <em>d</em>, and it cannot say <em>hello</em> by
+   itself at all, having never once heard anybody stop there. To come out with the phrase as taught it
+   must guess rightly five times running: a third, a third, a half, a half, and a third. That is once in
+   a hundred and eight. The patient person is still counting, and gives a seed regardless.</p>
+<p class="small">It has no word for goodbye. Nobody said one in its hearing.</p>
+<aside class="pencil"><span>held. held. hellllld. held. it knows what it's doing.</span></aside>
+<script>
+(function () {
+  var box = document.getElementById('parrot');
+  if (!box || !box.querySelector) return;
+  var perch = box.querySelector('.perch'), ask = perch.querySelector('button'), said = box.querySelector('.said');
+  // The lesson, as it was given. Nothing below is told what follows what; it is all got from here.
+  var lesson = 'hello world', next = {}, i;
+  for (i = 0; i < lesson.length; i++) {
+    (next[lesson[i]] = next[lesson[i]] || []).push(i + 1 < lesson.length ? lesson[i + 1] : '');
+  }
+  var asked = 0, right = 0;
+  function speak() {
+    var c = lesson[0], out = '';
+    while (c && out.length < 80) { out += c; c = next[c][Math.floor(Math.random() * next[c].length)]; }
+    return c ? out + '…' : out;   // past eighty sounds a cloth is put over the cage
+  }
+  function times(n) { return n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times'; }
+  ask.addEventListener('click', function () {
+    var s = speak(), b = document.createElement('b'), after;
+    asked++;
+    if (s === lesson) {
+      right++;
+      after = right === 1
+        ? ' Word for word, on asking number ' + asked + '. It does not know that this one was different, and is given two seeds.'
+        : ' Right again: ' + times(right) + ' in ' + asked + ' askings. It still does not know.';
+    } else if (s === 'held') after = ' The short one. It likes the short one.';
+    else if (s.slice(-1) === '…') after = ' And so on. A cloth is put over the cage.';
+    else if (s.indexOf(' ') < 0) after = ' It never got as far as the pause.';
+    else if (s.slice(-6) === ' world') after = ' The second half came out whole, which the bird regards as luck.';
+    else after = ' It got past the pause and came to grief on the far side.';
+    b.textContent = s;
+    said.textContent = '';
+    said.appendChild(b);
+    said.appendChild(document.createTextNode('.' + after + (right || s === lesson ? '' :
+      ' Asked ' + times(asked) + '; not yet as taught.')));
+  });
+  perch.hidden = false;
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
