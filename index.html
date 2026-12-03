@@ -16116,6 +16116,127 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="latin">
+<style>
+  #latin { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #latin h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #latin p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #latin p.lede { color: #6b7388; font-style: italic; }
+  #latin .grid { display: grid; grid-template-columns: repeat(5, 3rem); gap: 3px; width: max-content;
+                 margin: 1.6rem auto 1.2rem; padding: 3px; background: #263048; }
+  #latin .grid button, #latin .grid b { width: 3rem; height: 3rem; margin: 0; padding: 0; border: 0; border-radius: 0;
+                 display: grid; place-content: center; background: #0d1321; color: #e8e6df;
+                 font: 1.3rem Georgia, serif; text-transform: uppercase; }
+  #latin .grid b { font-weight: normal; color: #7fb7a4; background: #121a2c; }
+  #latin .grid button { cursor: pointer; }
+  #latin .grid button:focus-visible { outline: 2px solid #d9cfa6; outline-offset: -2px; }
+  #latin .grid button.clash { color: #d98f7a; }
+  #latin .grid.done .said { color: #d9cfa6; }
+  #latin .say { min-height: 3.1em; color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #latin .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  @media screen and (prefers-color-scheme: light) {
+    #latin h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #latin p { color: #3d4353; }
+    #latin p.lede, #latin .small { color: #6a6f7d; }
+    #latin .grid { background: #cfc8b6; }
+    #latin .grid button { background: #f6f2e7; color: #1c2030; }
+    #latin .grid b { background: #ece6d6; color: #2f6f5e; }
+    #latin .grid button.clash { color: #a8432b; }
+    #latin .grid.done .said, #latin .say { color: #8a6a1f; }
+    #latin .say { border-color: #cfc8b6; }
+    #latin .grid button:focus-visible { outline-color: #8a6a1f; }
+  }
+  @media print {
+    #latin h2, #latin p, #latin .say { color: #000; border-color: #000; }
+    #latin .grid { background: #000; }
+    #latin .grid button, #latin .grid b { background: #fff; color: #000; }
+  }
+</style>
+<h2>The square</h2>
+<p class="lede">Five letters, five rows, five columns. Each letter is to stand once in every row and once in
+   every column, and nowhere twice. Hello could not be asked to do this. It has two of one letter and they
+   will not be parted.</p>
+<p>World has no such trouble, so the square is made of world. Eight places were filled in before you came,
+   in the paler ink, and cannot be moved. The other seventeen are yours. Press a place to turn it to the
+   next letter, or stand on it and type the one you mean. A letter that meets itself along its row or
+   down its column goes red, and stays red until one of the two gives way.</p>
+<div class="grid" role="group" aria-label="A square of five rows and five columns"></div>
+<p class="say" role="status" aria-live="polite">Seventeen places are empty.</p>
+<p>There is one way to fill it and only one. Whoever set the eight letters checked, by trying all the
+   others. Nothing is kept: leave the page and the seventeen go blank again, as a slate does.</p>
+<p class="small">The square has two things to say when it is full. It does not say them before.</p>
+<noscript><p class="small">Without a script the places cannot be turned. A pencil works on the printed
+   page, and has no opinion about red.</p></noscript>
+<script>
+(function () {
+  // The eight that were set, row by row. A dot is a place left for the visitor.
+  var set = '..O.L' + 'L.W..' + '.....' + '.WD..' + 'OR...';
+  var letters = 'WORLD', names = ['first', 'second', 'third', 'fourth', 'fifth'];
+  var here = document.getElementById('latin');
+  if (!here) return;
+  var grid = here.querySelector('.grid'), say = here.querySelector('.say'), cells = [];
+  function label(i) {
+    var c = cells[i], what = c.textContent ? 'the letter ' + c.textContent : 'empty';
+    c.setAttribute('aria-label', names[Math.floor(i / 5)] + ' row, ' + names[i % 5] + ' column, ' + what);
+  }
+  function count(n) {
+    var words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven',
+                 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen'];
+    return words[n] + (n === 1 ? ' place is empty.' : ' places are empty.');
+  }
+  function look() {
+    var empty = 0, clashes = 0, i, j;
+    for (i = 0; i < 25; i++) {
+      var mine = cells[i].textContent, bad = false;
+      if (!mine) empty++;
+      else for (j = 0; j < 25; j++) {
+        if (j !== i && cells[j].textContent === mine && (j % 5 === i % 5 || Math.floor(j / 5) === Math.floor(i / 5))) bad = true;
+      }
+      cells[i].className = bad && cells[i].tagName === 'BUTTON' ? 'clash' : '';
+      if (bad) clashes++;
+      label(i);
+    }
+    var done = !empty && !clashes;
+    grid.className = done ? 'grid done' : 'grid';
+    // The long diagonal and the middle row, which cross at the R and share it without quarrelling.
+    for (i = 0; i < 25; i++) if (done && (i % 6 === 0 || (i > 9 && i < 15))) cells[i].className = 'said';
+    if (done) say.textContent = 'Full, and nothing meets itself. Read from the top left corner down to the bottom right. Then read the middle row from the right, as it is read on the far side. It was going to say that whatever you did.';
+    else if (clashes) say.textContent = count(empty) + ' Some letter has met itself.';
+    else say.textContent = count(empty);
+  }
+  for (var i = 0; i < 25; i++) {
+    var given = set.charAt(i) !== '.';
+    var c = document.createElement(given ? 'b' : 'button');
+    if (given) c.textContent = set.charAt(i); else c.type = 'button';
+    cells.push(c);
+    grid.appendChild(c);
+  }
+  grid.addEventListener('click', function (e) {
+    var c = e.target;
+    if (c.tagName !== 'BUTTON') return;
+    var at = letters.indexOf(c.textContent);
+    c.textContent = at === 4 ? '' : letters.charAt(at + 1);
+    look();
+  });
+  grid.addEventListener('keydown', function (e) {
+    var c = e.target, at = cells.indexOf(c);
+    if (c.tagName !== 'BUTTON' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key.toUpperCase(), step = { ARROWLEFT: -1, ARROWRIGHT: 1, ARROWUP: -5, ARROWDOWN: 5 }[k];
+    if (step) {
+      // Along or down to the next place that can be stood on, stepping over the ones that were set.
+      for (var to = at + step; to >= 0 && to < 25; to += step) {
+        if (Math.abs(step) === 1 && Math.floor(to / 5) !== Math.floor(at / 5)) break;
+        if (cells[to].tagName === 'BUTTON') { cells[to].focus(); break; }
+      }
+      e.preventDefault();
+    } else if (k.length === 1 && letters.indexOf(k) > -1) { c.textContent = k; look(); }
+    else if (k === 'BACKSPACE' || k === 'DELETE') { c.textContent = ''; look(); }
+  });
+  look();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
