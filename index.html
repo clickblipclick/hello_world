@@ -15386,6 +15386,155 @@ it has of being finished, and also the only way it has of being stuck.</p>
    was not revising. The owner was answering.</p>
 <p class="small">The pen was nearly dry. It was spent on eleven places and went back in the pocket.</p>
 </section>
+<section id="sorting">
+<style>
+  #sorting { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #sorting h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #sorting p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #sorting p.lede { color: #6b7388; font-style: italic; }
+  #sorting ol { list-style: none; display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px;
+                margin: 1.4rem 0 0.5rem; padding: 0; }
+  #sorting li { border: 1px solid #263048; border-top-width: 3px; padding: 0.55rem 0 0.45rem; text-align: center;
+                font: 1.05rem ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; }
+  #sorting li.held { border-color: #d9cfa6; color: #d9cfa6; }
+  #sorting li.home { border-top-color: #7fb7a4; }
+  #sorting .tally { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; text-align: center;
+                    min-height: 1.3em; margin-bottom: 1.1rem; }
+  #sorting .desk { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0 0 1.2rem; }
+  #sorting .desk[hidden] { display: none; }
+  #sorting button { font: 0.85rem Georgia, serif; letter-spacing: 0.04em; color: #7fb7a4; background: none;
+                    border: 1px solid #3a4560; border-radius: 2px; padding: 0.4rem 0.8rem; cursor: pointer; }
+  #sorting button:hover { border-color: #7fb7a4; }
+  #sorting button:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 2px; }
+  #sorting button:disabled { color: #4a5268; border-color: #263048; cursor: default; }
+  #sorting .said { min-height: 3.2em; border-left: 1px solid #263048; padding-left: 0.9rem; color: #d9cfa6; }
+  #sorting .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  @media screen and (prefers-color-scheme: light) {
+    #sorting h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #sorting p { color: #3d4353; }
+    #sorting p.lede, #sorting .tally, #sorting .small { color: #6a6f7d; }
+    #sorting li { border-color: #cfc8b6; color: #1c2030; }
+    #sorting li.held { border-color: #8a6a1f; color: #8a6a1f; }
+    #sorting li.home { border-top-color: #2f6f5e; }
+    #sorting button { color: #2f6f5e; border-color: #b9b2a0; }
+    #sorting button:disabled { color: #a9a493; border-color: #e2dccb; }
+    #sorting .said { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #sorting h2, #sorting p, #sorting li { color: #000; border-color: #000; }
+    #sorting .desk { display: none; }
+  }
+</style>
+<h2>The sorting office</h2>
+<p class="lede">Eleven pigeonholes and a clerk. The clerk has been told to put things in order and has not
+   been told what they are. Capitals would have gone first; there are none. The space weighs least of all.</p>
+<p>The clerk has one method. Look at two neighbours. If the left one belongs after the right one, change
+   them over. Move along one place and look again. At the end of the row, go back to the start. When a
+   whole walk along the row changes nothing, the work is done, and not before: the clerk cannot see the
+   row, only two holes at a time.</p>
+<ol aria-label="The pigeonholes, left to right">
+  <li>h</li><li>e</li><li>l</li><li>l</li><li>o</li><li>&#x2423;</li><li>w</li><li>o</li><li>r</li><li>l</li><li>d</li>
+</ol>
+<p class="tally" aria-hidden="true">no exchanges yet</p>
+<div class="desk" hidden>
+  <button type="button" data-do="one">One exchange</button>
+  <button type="button" data-do="walk">One walk along the row</button>
+  <button type="button" data-do="back">Put it back</button>
+</div>
+<p class="said" role="status">Left alone, the clerk needs twenty-one exchanges and ten walks, the tenth to
+   make sure. The row ends as <span style="white-space: nowrap">&#x2423; d e h l l l o o r w</span>, which is
+   in perfect order and is not a greeting.</p>
+<p>Watch the <em>w</em>. It is the heaviest thing in the row and is carried to the far end on the very first
+   walk, four places at once, because everything it meets gives way. The space and the <em>d</em> have the
+   opposite luck. They belong at the front and can only be passed backwards one hole per walk, so the
+   space is five walks getting home and the <em>d</em> is nine. The three <em>l</em>s end up side by side
+   and in the order they started, the first still first. The clerk never changes over two things that
+   are the same, there being no reason to, and so that much of the greeting survives the filing.</p>
+<p>Putting it back is a different job. Order can be made by someone who knows nothing; the greeting can
+   only be restored by someone who wrote down every exchange and is willing to undo them from the last
+   to the first. The clerk does write them down. It is the one part of the work that was not in the
+   instructions.</p>
+<p class="small">Sorted, the row would do equally well for <em>world hello</em>. The clerk has not been told.</p>
+<aside class="pencil"><span>asked for the l. was asked which one.</span></aside>
+<script>
+(function () {
+  var box = document.getElementById('sorting');
+  if (!box || !box.querySelector) return;
+  var holes = box.querySelectorAll('li'), desk = box.querySelector('.desk');
+  var tally = box.querySelector('.tally'), said = box.querySelector('.said');
+  var one = desk.querySelector('[data-do=one]'), walk = desk.querySelector('[data-do=walk]');
+  var back = desk.querySelector('[data-do=back]');
+  var row = 'hello world'.split(''), at = 0, moved = false, walks = 0, done = false, book = [];
+  var words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
+    'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one'];
+  function name(c) { return c === ' ' ? 'the space' : c; }
+  function draw(a, b) {
+    var sorted = row.slice().sort();
+    for (var i = 0; i < holes.length; i++) {
+      holes[i].textContent = row[i] === ' ' ? '␣' : row[i];
+      holes[i].className = (i === a || i === b ? 'held ' : '') + (row[i] === sorted[i] ? 'home' : '');
+    }
+    var n = book.length;
+    tally.textContent = words[n] + (n === 1 ? ' exchange' : ' exchanges') + ', ' +
+      words[walks] + (walks === 1 ? ' walk' : ' walks') + ' finished';
+    one.disabled = walk.disabled = done;
+    back.disabled = !n && !walks;
+  }
+  // One exchange, or the news that there are no more. Returns what was changed over, if anything was.
+  function step() {
+    while (!done) {
+      if (at >= row.length - 1) {
+        walks++;
+        if (!moved) { done = true; break; }
+        at = 0; moved = false;
+        return null;
+      }
+      var i = at++;
+      if (row[i] > row[i + 1]) {
+        var t = row[i]; row[i] = row[i + 1]; row[i + 1] = t;
+        book.push(i); moved = true;
+        return [i, i + 1];
+      }
+    }
+    return null;
+  }
+  function finished() {
+    said.textContent = 'A whole walk and nothing to change. The clerk puts the pencil down. Twenty-one ' +
+      'exchanges, all written in the book. The row is in order and has stopped saying anything.';
+  }
+  one.addEventListener('click', function () {
+    var got = step();
+    while (!got && !done) got = step();
+    if (got) {
+      said.textContent = 'Changed over: ' + name(row[got[1]]) + ' and ' + name(row[got[0]]) + ', holes ' +
+        (got[0] + 1) + ' and ' + (got[1] + 1) + '. Entered in the book.';
+      draw(got[0], got[1]);
+    } else { finished(); draw(-1, -1); }
+  });
+  walk.addEventListener('click', function () {
+    var before = book.length, was = walks;
+    while (walks === was && !done) step();
+    var n = book.length - before;
+    if (done) finished();
+    else said.textContent = 'To the end of the row and back. ' + words[n].charAt(0).toUpperCase() + words[n].slice(1) +
+      (n === 1 ? ' exchange' : ' exchanges') + ' on the way. The row reads: ' + row.join('').replace(' ', '␣') + '.';
+    draw(-1, -1);
+  });
+  back.addEventListener('click', function () {
+    var n = book.length;
+    while (book.length) { var i = book.pop(), t = row[i]; row[i] = row[i + 1]; row[i + 1] = t; }
+    at = 0; moved = false; walks = 0; done = false;
+    said.textContent = n ? 'The book is read from the bottom up and every exchange undone, ' + words[n] +
+      ' in all. hello world. The clerk tears out the page.' : 'Nothing had been moved. The clerk walks back to the start.';
+    draw(-1, -1);
+    one.focus();
+  });
+  desk.hidden = false;
+  draw(-1, -1);
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
