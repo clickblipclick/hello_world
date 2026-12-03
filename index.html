@@ -15864,6 +15864,118 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">The wave tells it the other way about, and in hers nobody learns anything.</p>
 <aside class="pencil"><span>second moral: do not build at the end of a sentence. the sea gets everything there.</span></aside>
 </section>
+<section id="quilt">
+<style>
+  #quilt { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #quilt h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #quilt p { font-size: 1rem; letter-spacing: 0; line-height: 1.6; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #quilt p.lede { color: #6b7388; font-style: italic; }
+  #quilt svg { display: block; width: 100%; height: auto; margin: 1.4rem 0 1rem; background: #263048; }
+  #quilt svg text { font: 7px Georgia, serif; font-style: italic; fill: #d9cfa6; opacity: 0; }
+  #quilt svg path, #quilt svg rect { transition: fill 0.5s; }
+  #quilt svg.back rect { fill: #151c2e; }
+  #quilt svg.back path { fill: none; stroke: #d9cfa6; stroke-width: 0.5; stroke-dasharray: 1.4 1.4; }
+  #quilt svg.back text { opacity: 1; }
+  #quilt .bar { display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; font-size: 0.9rem;
+                font-style: italic; color: #6b7388; margin: 0 0 1.2rem; }
+  #quilt button, #quilt input { font: inherit; color: #7fb7a4; background: none; border: 0;
+                                border-bottom: 1px solid #263048; padding: 0.1rem 0.2rem; }
+  #quilt button { cursor: pointer; }
+  #quilt input { width: 1.6em; text-align: center; font-style: normal; color: #e8e6df; }
+  #quilt .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #quilt h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #quilt p { color: #3d4353; }
+    #quilt p.lede, #quilt .small, #quilt .bar { color: #6a6f7d; }
+    #quilt button { color: #2f6f5e; border-color: #cfc8b6; }
+    #quilt input { color: #1c2030; border-color: #cfc8b6; }
+  }
+  @media print {
+    #quilt h2, #quilt p { color: #000; border-color: #000; }
+    #quilt .bar { display: none; }
+    #quilt svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+<h2>The quilt</h2>
+<p class="lede">Pieced from what was left over, which in a place made of two words is a matter of eleven
+   patches and some thread.</p>
+<p>Each patch is cut from its letter and from nothing else, so the three <em>l</em>s came out alike and
+   the two <em>o</em>s did too, as sisters' dresses do when there was only the one bolt. A quarter of each
+   block was cut and then turned three times to make the rest, which is the oldest economy in the craft.
+   The space between the words has a patch of its own, plain, the colour of the water. It was the easiest
+   to sew and is the one people put their hand on.</p>
+<svg id="patches" viewBox="0 0 180 136" role="img"
+     aria-label="A patchwork quilt of twelve square blocks, four across and three down, one for each character of hello world and one left over."></svg>
+<noscript><p class="small">The quilt is sewn by a script, and without one it stays folded in the chest.
+   It is four patches by three, and warm.</p></noscript>
+<p class="bar">
+  <button type="button" id="turn" aria-pressed="false">turn it over</button>
+  <label>the twelfth patch, cut from <input id="twelfth" maxlength="1" autocomplete="off" autocapitalize="off"
+         spellcheck="false" aria-label="one letter of your own"></label>
+</p>
+<p>Eleven does not make a rectangle, and a quilt must. The twelfth patch was left as bare backing for
+   whoever came by with a letter of their own. Give it one and it is cut the same way as the rest, by the
+   same rule, and stays in the quilt on this machine for as long as the machine remembers anything.</p>
+<p class="small">On the back there is no colour, only the stitching and, in the corner of each block, the
+   letter it was cut from, in case it is ever unpicked and wanted again.</p>
+<script>
+(function () {
+  var svg = document.getElementById('patches'), turn = document.getElementById('turn'),
+      own = document.getElementById('twelfth');
+  if (!svg || !svg.insertAdjacentHTML) return;
+  var ground = ['#1b2540', '#31405f', '#243b3a', '#3a2f3f'];
+  var figure = ['#7fb7a4', '#d9cfa6', '#b9b6ac', '#c98a6b', '#8d94a8'];
+  var S = 40, G = 4, c = S / 4;
+  // One quarter of a block: four small squares, each cut corner to corner one of four ways.
+  function quarter(h) {
+    var d = '';
+    for (var i = 0; i < 4; i++) {
+      var x = (i % 2) * c, y = (i >> 1) * c, o = (h >> (2 * i)) & 3;
+      var A = x + ' ' + y, B = (x + c) + ' ' + y, C = (x + c) + ' ' + (y + c), D = x + ' ' + (y + c);
+      d += 'M' + [[A, B, D], [A, B, C], [B, C, D], [A, C, D]][o].join('L') + 'Z';
+    }
+    return d;
+  }
+  function block(ch, n) {
+    var x = G + (n % 4) * (S + G), y = G + (n >> 2) * (S + G), out = '';
+    var code = ch ? ch.charCodeAt(0) : 0;
+    var h = (Math.imul(code, 2654435761) >>> 9);
+    var plain = !ch || ch === ' ';
+    out += '<rect x="' + x + '" y="' + y + '" width="' + S + '" height="' + S + '" fill="'
+         + (ch === ' ' ? '#23405a' : plain ? '#151c2e' : ground[(h >> 8) % ground.length]) + '"/>';
+    if (!plain) {
+      var d = quarter(h), f = figure[(h >> 11) % figure.length];
+      // Cut once, turned three times.
+      [[x, y, 1, 1], [x + S, y, -1, 1], [x, y + S, 1, -1], [x + S, y + S, -1, -1]].forEach(function (t) {
+        out += '<path fill="' + f + '" transform="translate(' + t[0] + ' ' + t[1] + ') scale(' + t[2] + ' '
+             + t[3] + ')" d="' + d + '"/>';
+      });
+      if (/^[a-z0-9]$/i.test(ch)) out += '<text x="' + (x + 3) + '" y="' + (y + S - 3) + '">' + ch + '</text>';
+    }
+    return out;
+  }
+  function kept() { try { return (localStorage.getItem('twelfth') || '').slice(0, 1); } catch (e) { return ''; } }
+  function sew() {
+    var said = 'hello world', out = '';
+    for (var i = 0; i < said.length; i++) out += block(said.charAt(i), i);
+    out += block(own.value.trim().slice(0, 1), 11);
+    svg.innerHTML = out;
+  }
+  own.value = kept();
+  own.addEventListener('input', function () {
+    try { localStorage.setItem('twelfth', own.value.trim().slice(0, 1)); } catch (e) {}
+    sew();
+  });
+  turn.addEventListener('click', function () {
+    var back = svg.classList.toggle('back');
+    turn.setAttribute('aria-pressed', back ? 'true' : 'false');
+    turn.textContent = back ? 'turn it back' : 'turn it over';
+  });
+  sew();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
