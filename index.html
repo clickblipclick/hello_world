@@ -16033,6 +16033,89 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">Rest on either of the lines that come back and its other visits will own up. Between them
    they are eight of the nineteen, so the poet wrote eleven lines and was paid for the lot.</p>
 </section>
+<section id="manicule">
+<style>
+  #manicule { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #manicule h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #manicule p { font-size: 1rem; letter-spacing: 0; line-height: 1.6; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #manicule p.lede { color: #6b7388; font-style: italic; }
+  #manicule ul { list-style: none; margin: 1.6rem 0 1.5rem; padding: 0; }
+  #manicule li { position: relative; padding-left: 2.4rem; margin: 0 0 0.85rem; line-height: 1.5; color: #b9b6ac; }
+  /* The hand itself. It is one character, and was a character four hundred years before there were any. */
+  #manicule li::before { content: "\261E"; position: absolute; left: 0; top: -0.2em; font-size: 1.35rem;
+                         color: #d9cfa6; transition: transform 0.25s; }
+  #manicule li:hover::before, #manicule li:focus-within::before { transform: translateX(0.3rem); }
+  #manicule li a { color: #e8e6df; text-decoration-color: #4b5a86; text-underline-offset: 0.2em; }
+  #manicule li a:hover, #manicule li a:focus-visible { text-decoration-color: #d9cfa6; }
+  #manicule .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #manicule .blunt { display: none; }
+  #manicule.blunt .blunt { display: block; }
+  /* What the hand lands on. A browser left to itself paints the place yellow, and the yellow pen on this
+     page belongs to somebody else. This reader had a pencil, and drew a line under things. */
+  ::target-text { background-color: transparent; color: inherit;
+                  text-decoration: underline wavy #d9cfa6 1px; text-underline-offset: 0.22em; }
+  @media (prefers-reduced-motion: reduce) { #manicule li::before { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #manicule h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #manicule p, #manicule li { color: #3d4353; }
+    #manicule p.lede, #manicule .small { color: #6a6f7d; }
+    #manicule li::before { color: #8a6a1f; }
+    #manicule li a { color: #1c2030; text-decoration-color: #a9b0c4; }
+    #manicule li a:hover, #manicule li a:focus-visible { text-decoration-color: #8a6a1f; }
+    ::target-text { text-decoration-color: #8a6a1f; }
+  }
+  @media print {
+    #manicule h2, #manicule p, #manicule li, #manicule li a, #manicule li::before { color: #000; border-color: #000; }
+  }
+</style>
+<h2>The pointing hand</h2>
+<p class="lede">Before there were yellow pens a reader who wanted a passage found again drew a small hand in
+   the margin, with a cuff, and one finger out. The finger did not point at a chapter. It pointed at a
+   sentence.</p>
+<p>Somebody has been through this page with one. Seven hands, and a note beside each saying why, though
+   not what. A heading can be pointed at by anybody and most of this page is in the habit of it. These go
+   to the words themselves, and when you get there the words will have a pencil line under them that was
+   not there when you passed them on the way down.</p>
+<ul>
+  <li><a href="#gazetteer:~:text=The%20waves%20are%20all%20one%20wavelength">On the regularity of the sea.</a>
+      Marked, it is thought, by a navigator.</li>
+  <li><a href="#manners:~:text=It%20is%20the%20same%20ear%20with%20a%20rule%20drawn%20under%20it.">On where to say it, for the shy.</a>
+      The hand here has a second, smaller hand drawn pointing at it.</li>
+  <li><a href="#well:~:text=Stones%20are%20not%20returned.">On the terms of the well.</a>
+      Three words. The finger is longer than the sentence.</li>
+  <li><a href="#candle:~:text=There%20is%20no%20draught%20here.">On the air in this place.</a>
+      Marked twice, the second time in a different pencil.</li>
+  <li><a href="#used:~:text=It%20keeps%20nothing.">On what a shell holds.</a>
+      Already underlined by the owner before. The hand agrees with it.</li>
+  <li><a href="#parrot:~:text=It%20was%20not%20listening%20to%20the%20words.">On the attention of birds.</a>
+      No note. The cuff has buttons on it, which took longer to draw than the sentence takes to read.</li>
+  <li><a href="#fable:~:text=He%20had%20been%20made%20a%20comma.">On a change of station.</a>
+      The only hand of the seven that points left.</li>
+</ul>
+<p>The line is not kept. Go anywhere else, or come back to the page another day, and the passage is as
+   clean as it was printed. Pencil in a margin lasts longer than the book. This lasts until you look
+   away, and it is drawn fresh for whoever follows the finger next, which the monks could not manage.</p>
+<p class="small blunt" role="status">Your reader cannot be pointed at a sentence, only at a heading. The
+   hands will take you as far as the right section and leave you outside it, like a porter.</p>
+<p class="small">None of the seven points at the words at the top. Nobody has ever needed help finding
+   those.</p>
+<script>
+(function () {
+  // A reader that follows the finger says so by keeping a thing called fragmentDirective. One that does
+  // not will look for a heading with a very long and unlikely name, and find none, and stay where it is.
+  // For that reader the long name is taken off again, so that the hand at least reaches the section.
+  var here = document.getElementById('manicule');
+  if (!here || 'fragmentDirective' in document) return;
+  here.className = 'blunt';
+  var hands = here.querySelectorAll('li a');
+  for (var i = 0; i < hands.length; i++) {
+    var to = hands[i].getAttribute('href');
+    hands[i].setAttribute('href', to.split(':~:')[0]);
+  }
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
