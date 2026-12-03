@@ -18,6 +18,8 @@
 #   make certain    the world, made, and then asked what it says
 #   make nothing    nothing
 #   make amends     the world taken away again, and the directory as it was
+#   make friends    the greeting said from this side, and then from the far one
+#   make ends meet  the world at 0 and at 360, once round, and the two compared
 #
 # There is no rule to make sense. Ask for it and you will be told as much, in
 # those words, by make itself, which has been saying so to everybody for years
@@ -61,3 +63,26 @@ nothing: ;
 amends:
 	rm -f world
 	@echo 'gone. the source is still here, and so the world is, in the sense that counts.'
+
+friends: world
+	@./world | tail -n 1
+	@./world 180 | tail -n 1
+	@echo '(said once from each side of it. neither side heard the other. it is a start.)'
+
+# Two things are asked for here, and make takes them one at a time, as it takes
+# everything. The first only says what the ends are. The second holds them up
+# together. It was not arranged to come out the way it does: the land is back
+# where it was after one turn, and the sea, and the ice. The At keeps its own
+# time and is not. Make will then tell you, in its own words and with a number,
+# that this did not work. It has been telling people so for as long as there
+# have been months.
+
+ends: world
+	@echo 'the world at 0 is one end. the world at 360, once round, is the other.'
+
+meet: world
+	@if [ "`./world 0`" = "`./world 360`" ]; \
+	 then echo 'they meet. somebody has stopped the At, and should put it back.'; \
+	 else echo 'they do not meet. the land came round. the At had gone on without it.'; \
+	      echo 'it is out by one character, which is as near as these have ever come.'; \
+	      exit 1; fi
