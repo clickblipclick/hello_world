@@ -16340,6 +16340,145 @@ it has of being finished, and also the only way it has of being stuck.</p>
    entered in the book as weather.</p>
 <aside class="pencil"><span>waited at the halt for the next one. it was the same one.</span></aside>
 </section>
+<section id="lift">
+<style>
+  /* The lift. Eleven landings, one car, and a panel of buttons. Nothing is moved by anything but the
+     stylesheet: each button is a radio, and the car goes to whichever one is pressed in. */
+  #lift { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #lift h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #lift p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #lift p.lede, #lift p.small { color: #6b7388; font-style: italic; }
+  #lift p.small { font-size: 0.85rem; }
+  #lift .well { display: flex; justify-content: center; align-items: flex-end; gap: 2.2rem; margin: 1.8rem 0 1.6rem; }
+  #lift .shaft { position: relative; width: 5.4rem; border: 1px solid #3a4664; border-bottom-width: 3px; }
+  #lift .shaft b { display: block; height: 20px; box-sizing: border-box; border-top: 1px solid #263048;
+                   padding-left: 0.45rem; font: 12px/19px ui-monospace, Menlo, Consolas, monospace;
+                   font-weight: normal; color: #6b7388; }
+  #lift .shaft b:first-child { border-top: 0; }
+  #lift .car { position: absolute; right: 5px; bottom: 1px; width: 1.9rem; height: 17px; box-sizing: border-box;
+               border: 1px solid #d9cfa6; background: linear-gradient(#d9cfa6, #d9cfa6) center / 1px 100% no-repeat;
+               transition: transform 1.8s cubic-bezier(0.45, 0, 0.3, 1); }
+  /* The rope. It is as long as the car is far from the top, which is the whole of the engineering. */
+  #lift .car::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 220px;
+                       margin-left: -0.5px; background: #3a4664; }
+  #lift .shaft { overflow: hidden; }
+  #lift fieldset { border: 1px solid #3a4664; border-radius: 3px; margin: 0; padding: 0.5rem 0.6rem 0.6rem;
+                   display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 0.5rem; }
+  #lift legend { font: italic 0.8rem Georgia, serif; color: #6b7388; padding: 0 0.3rem; }
+  #lift label { position: relative; display: block; width: 1.7rem; height: 1.7rem; cursor: pointer; }
+  #lift label.top { grid-column: 1 / -1; justify-self: center; }
+  #lift input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  #lift label span { display: block; box-sizing: border-box; width: 100%; height: 100%; border: 1px solid #6b7388;
+                     border-radius: 50%; font: 0.8rem/1.6rem ui-monospace, Menlo, Consolas, monospace;
+                     text-align: center; color: #b9b6ac; }
+  #lift input:checked + span { border-color: #d9cfa6; color: #d9cfa6; box-shadow: 0 0 6px rgba(217, 207, 166, 0.5); }
+  #lift input:focus-visible + span { outline: 2px solid #7fb7a4; outline-offset: 2px; }
+  #lift .landing p { display: none; min-height: 6.4em; }
+  #lift:has(#lift0:checked) .car { transform: translateY(0); }
+  #lift:has(#lift1:checked) .car { transform: translateY(-20px); }
+  #lift:has(#lift2:checked) .car { transform: translateY(-40px); }
+  #lift:has(#lift3:checked) .car { transform: translateY(-60px); }
+  #lift:has(#lift4:checked) .car { transform: translateY(-80px); }
+  #lift:has(#lift5:checked) .car { transform: translateY(-100px); }
+  #lift:has(#lift6:checked) .car { transform: translateY(-120px); }
+  #lift:has(#lift7:checked) .car { transform: translateY(-140px); }
+  #lift:has(#lift8:checked) .car { transform: translateY(-160px); }
+  #lift:has(#lift9:checked) .car { transform: translateY(-180px); }
+  #lift:has(#lift10:checked) .car { transform: translateY(-200px); }
+  #lift:has(#lift0:checked) .landing p:nth-child(1), #lift:has(#lift1:checked) .landing p:nth-child(2),
+  #lift:has(#lift2:checked) .landing p:nth-child(3), #lift:has(#lift3:checked) .landing p:nth-child(4),
+  #lift:has(#lift4:checked) .landing p:nth-child(5), #lift:has(#lift5:checked) .landing p:nth-child(6),
+  #lift:has(#lift6:checked) .landing p:nth-child(7), #lift:has(#lift7:checked) .landing p:nth-child(8),
+  #lift:has(#lift8:checked) .landing p:nth-child(9), #lift:has(#lift9:checked) .landing p:nth-child(10),
+  #lift:has(#lift10:checked) .landing p:nth-child(11) { display: block; }
+  /* A browser that cannot ask what is pressed takes the stairs, and is shown every landing on the way. */
+  @supports not selector(:has(*)) {
+    #lift .landing p { display: block; min-height: 0; }
+    #lift .well { display: none; }
+  }
+  /* For the reader who asked for stillness the car is simply there, as lifts are in dreams. */
+  @media (prefers-reduced-motion: reduce) { #lift .car { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #lift h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #lift p { color: #3d4353; }
+    #lift p.lede, #lift p.small, #lift legend, #lift .shaft b { color: #6a6f7d; }
+    #lift .shaft, #lift fieldset { border-color: #a9a290; }
+    #lift .shaft b { border-color: #cfc8b6; }
+    #lift .car { border-color: #8a6a1f; background-image: linear-gradient(#8a6a1f, #8a6a1f); }
+    #lift .car::before { background: #a9a290; }
+    #lift label span { border-color: #6a6f7d; color: #3d4353; }
+    #lift input:checked + span { border-color: #8a6a1f; color: #8a6a1f; box-shadow: 0 0 6px rgba(138, 106, 31, 0.4); }
+  }
+  @media print {
+    #lift h2, #lift p { color: #000; border-color: #000; }
+    #lift .well { display: none; }
+    #lift .landing p { display: block; min-height: 0; }
+  }
+</style>
+<h2>The lift</h2>
+<p class="lede">The world is eleven storeys high if it is stood on end, which the architect did, the plot
+   being narrow. There is one lift. It was the first thing in the building to say anything other than hello.</p>
+<div class="well">
+<div class="shaft" aria-hidden="true">
+<b>d</b><b>l</b><b>r</b><b>o</b><b>w</b><b>&nbsp;</b><b>o</b><b>l</b><b>l</b><b>e</b><b>h</b>
+<i class="car"></i>
+</div>
+<fieldset>
+<legend>Which floor</legend>
+<label class="top"><input type="radio" name="lift" id="lift10" aria-label="Tenth floor, d"><span>d</span></label>
+<label><input type="radio" name="lift" id="lift8" aria-label="Eighth floor, r"><span>r</span></label>
+<label><input type="radio" name="lift" id="lift9" aria-label="Ninth floor, l"><span>l</span></label>
+<label><input type="radio" name="lift" id="lift6" aria-label="Sixth floor, w"><span>w</span></label>
+<label><input type="radio" name="lift" id="lift7" aria-label="Seventh floor, o"><span>o</span></label>
+<label><input type="radio" name="lift" id="lift4" aria-label="Fourth floor, o"><span>o</span></label>
+<label><input type="radio" name="lift" id="lift5" aria-label="Fifth floor, unmarked"><span>&nbsp;</span></label>
+<label><input type="radio" name="lift" id="lift2" aria-label="Second floor, l"><span>l</span></label>
+<label><input type="radio" name="lift" id="lift3" aria-label="Third floor, l"><span>l</span></label>
+<label><input type="radio" name="lift" id="lift0" aria-label="Ground floor, h" checked><span>h</span></label>
+<label><input type="radio" name="lift" id="lift1" aria-label="First floor, e"><span>e</span></label>
+</fieldset>
+</div>
+<div class="landing">
+<p><b>Ground. H.</b> The entrance hall, which is mostly doorway. Everyone who has ever come into the world
+   came in here, and the mat shows it. There is a desk and nobody at it, and a bell on the desk, and the
+   bell has been rung so often that it now only breathes out.</p>
+<p><b>First. E.</b> The busiest floor in this building or any other. E is let to more tenants than the rest
+   of the alphabet together and they are all in at once. The lift doors open on a queue, and the queue,
+   seeing the lift is going up, says it will wait for one going along.</p>
+<p><b>Second. L.</b> A long plain corridor with a window at the far end. If you were looking for the third
+   floor, this is the one you have got out at. The staff are used to it, and keep a chair by the lift for
+   people to sit in while they realise.</p>
+<p><b>Third. L.</b> A long plain corridor with a window at the far end. If you were looking for the second
+   floor, this is the one you have got out at. The chair here is the better chair, which is the only way
+   anyone has found of telling the two apart, and it is not written down anywhere but here.</p>
+<p><b>Fourth. O.</b> A round room with no corners to put anything in, so nothing has been put. Visitors walk
+   once round the wall looking for the way on and arrive back at the lift, which has waited, knowing the room.</p>
+<p><b>Fifth.</b> The button has nothing on it and the doors open on nothing: no floor was laid here, only
+   the height of one. You can see straight across to the far wall and a long way in both directions. It is
+   the one landing where the lift never has to wait for anybody, and the one it stops at longest. The two
+   halves of the building are held apart by this storey and would otherwise be one word.</p>
+<p><b>Sixth. W.</b> The widest floor. It stands out a little way past the walls on both sides, like a shelf
+   that was measured for a larger house, and those on the pavement below look up at the underneath of it
+   and take it for a balcony. It is the first floor of the upper half and does not let the others forget.</p>
+<p><b>Seventh. O.</b> The same round room as the fourth, three storeys further up. The tenants will not have
+   it called the same. The view, they point out, is better. It is a view of the fourth floor of the
+   building opposite, which is this building, the street being round as well.</p>
+<p><b>Eighth. R.</b> The only floor of its kind, and the only one with a noise: something up here is always
+   being rolled from one end to the other. Nobody on the seventh has complained, as from below it sounds
+   like weather, and nobody on the ninth, since they suppose it is the lift.</p>
+<p><b>Ninth. L.</b> A long plain corridor with a window at the far end. No one arrives here by mistake:
+   it is too far from the other two. What does arrive is their post. There is no chair. There was, and it
+   was sent down to the third.</p>
+<p><b>Tenth. D.</b> The top, and as far as the rope goes. Above it there are four steps and a small door in
+   the roof, put in for a full stop that was never delivered. The door is kept oiled. On a clear day you
+   can see from here all the way down to the h, and somebody down there just coming in.</p>
+</div>
+<p class="small">The car holds one person, or two who know each other. It takes the same time to go ten
+   floors as to go one, having been told to be punctual and not told what a distance was. There is no
+   button to call it. It is always wherever you last were, which in a lift is the same thing.</p>
+<aside class="pencil"><span>took the stairs down. there are more ls that way.</span></aside>
+</section>
 <section id="shop">
 <style>
   /* The gift shop. A price list on a card, and one thing on the counter that may be picked up and shaken. */
