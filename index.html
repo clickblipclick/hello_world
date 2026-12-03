@@ -14893,6 +14893,143 @@ it has of being finished, and also the only way it has of being stuck.</p>
 </script>
 <aside class="pencil"><span>turned it right down. first time it has sounded like it was talking to me.</span></aside>
 </section>
+<section id="sitter">
+<style>
+  #sitter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #sitter h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #sitter p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #sitter p.lede { color: #6b7388; font-style: italic; }
+  #sitter label { display: inline-block; margin: 0.6rem 0 0; padding: 0.45rem 0.9rem; border: 1px solid #3a4560;
+                  font-size: 0.9rem; color: #7fb7a4; cursor: pointer; }
+  #sitter label:hover { border-color: #7fb7a4; }
+  /* The real control is kept, out of sight, so that a keyboard can still find it. */
+  #sitter input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  #sitter input:focus-visible + label { outline: 2px solid #7fb7a4; outline-offset: 3px; }
+  #sitter .easel { margin: 1.4rem 0 0; padding: 0.9rem 0; border: 1px solid #263048; overflow: hidden;
+                   display: grid; justify-items: center; }
+  #sitter .easel.over { border-color: #7fb7a4; }
+  #sitter pre { margin: 0; font: 9px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.22em;
+                color: #d9cfa6; white-space: pre; user-select: all; }
+  #sitter output { display: block; min-height: 3.2em; margin-top: 0.9rem; font-size: 0.85rem; line-height: 1.55;
+                   color: #6b7388; font-style: italic; }
+  @media (max-width: 26rem) { #sitter pre { font-size: 7px; } }
+  @media screen and (prefers-color-scheme: light) {
+    #sitter h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #sitter p { color: #3d4353; }
+    #sitter p.lede, #sitter output { color: #6a6f7d; }
+    #sitter label { color: #2f6f5e; border-color: #b9b19c; }
+    #sitter .easel { border-color: #cfc8b6; }
+    #sitter pre { color: #1d2433; }
+  }
+  @media print { #sitter label, #sitter input { display: none; } }
+</style>
+<h2>The sitting</h2>
+<p class="lede">The world has had its likeness taken a good many times now. It has never taken anybody else's.</p>
+<p>It has only the one set of materials, which is what it was given to say: seven different letters, a comma and
+   an exclamation mark that were sent in afterwards, and the gap between the words. That is ten marks, and ten will do for a face. The gap
+   does for whatever is darkest, the comma for what is nearly so, and the heavy letters are saved for the
+   highlights, since on this page the ink is the light.</p>
+<p>Bring a picture: yourself, the dog, the view from where you are. It sits here, on your side of the glass, and
+   goes nowhere. Nothing is sent, nothing is kept, and the sitter may leave at any time by closing the door.</p>
+<input id="sitpick" type="file" accept="image/*">
+<label for="sitpick">Bring a picture to sit</label>
+<div class="easel" id="easel"><pre id="likeness" role="img" aria-label="An empty frame, forty-four marks wide, waiting for a sitter.">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</pre></div>
+<output id="sitsaid" for="sitpick" aria-live="polite">Nobody has sat yet. The frame is hung ready, with the gap in it,
+   which is the one mark the world can put down without being asked.</output>
+<noscript><p>The drawing is done by a script, and scripts are off, so the easel stays as it is. An empty frame is
+   also a likeness, of the wall.</p></noscript>
+<script>
+(function () {
+  var pick = document.getElementById('sitpick'), easel = document.getElementById('easel'),
+      pre = document.getElementById('likeness'), out = document.getElementById('sitsaid');
+  if (!pick || !easel || !pre || !out || !window.FileReader) return;
+  /* The ten marks, lightest hand first. Every one of them is in the greeting or was posted to it. */
+  var marks = ' ,!rleodwh', W = 44, sittings = 0;
+  function draw(img) {
+    var h = Math.max(6, Math.min(40, Math.round(W * (img.naturalHeight / img.naturalWidth) * 0.62))),
+        c = document.createElement('canvas'), g, d, lum = [], lo = 255, hi = 0, i, v, x, y, rows = [], row, used = {};
+    c.width = W; c.height = h;
+    g = c.getContext('2d', { willReadFrequently: true });
+    if (!g) return false;
+    g.fillStyle = '#000'; g.fillRect(0, 0, W, h);
+    g.drawImage(img, 0, 0, W, h);
+    try { d = g.getImageData(0, 0, W, h).data; } catch (e) { return false; }
+    for (i = 0; i < W * h; i++) {
+      v = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+      lum.push(v); if (v < lo) lo = v; if (v > hi) hi = v;
+    }
+    /* A sitter in poor light is given the whole range anyway. It is the least a painter can do. */
+    if (hi - lo < 8) { lo = 0; hi = 255; }
+    for (y = 0; y < h; y++) {
+      row = '';
+      for (x = 0; x < W; x++) {
+        v = marks.charAt(Math.min(9, Math.floor((lum[y * W + x] - lo) / (hi - lo) * 10)));
+        used[v] = 1; row += v;
+      }
+      rows.push(row);
+    }
+    pre.textContent = rows.join('\n');
+    return Object.keys(used).length;
+  }
+  function sit(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) {
+      out.textContent = 'That is not a picture, or not one the world can see. It has looked, politely, and put ' +
+        'nothing down. Letters it could have copied out, but that is a different trade.';
+      return;
+    }
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var n = draw(img);
+      URL.revokeObjectURL(url);
+      if (!n) { out.textContent = 'The light was wrong and nothing came of it. The sitter is not to blame.'; return; }
+      sittings++;
+      pre.setAttribute('aria-label', 'A likeness of the picture you brought, drawn in the letters of hello, world. ' +
+        'It is better seen than read out.');
+      out.textContent = n < 3 ? 'Done, though there was not much to go on: ' + (n === 1 ? 'one mark' : 'two marks') +
+        ' from end to end. A flat sitter gets a flat likeness. The world knows something about being all one sea.' :
+        sittings === 1 ? 'Done, in ' + n + ' of the ten marks. It is not flattering and it is not unkind; it is what ' +
+        'can be said of you in hello, world. Select it and it is yours to carry off. The original has not left the room.' :
+        'Done, in ' + n + ' of the ten. The last sitter has been painted over, there being one frame. Nobody ' +
+        'was told who they were.';
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      out.textContent = 'It would not open. Some pictures are kept in a form only their own camera can read, ' +
+        'and the world has never owned a camera.';
+    };
+    img.src = url;
+  }
+  pick.addEventListener('change', function () { sit(pick.files && pick.files[0]); });
+  /* A picture may also be carried in and set down on the easel directly. */
+  easel.addEventListener('dragover', function (e) { e.preventDefault(); easel.classList.add('over'); });
+  easel.addEventListener('dragleave', function () { easel.classList.remove('over'); });
+  easel.addEventListener('drop', function (e) {
+    e.preventDefault(); easel.classList.remove('over');
+    sit(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
+  });
+})();
+</script>
+<aside class="pencil"><span>sat the cat. came out mostly comma. fair.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
