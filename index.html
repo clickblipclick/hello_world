@@ -15043,6 +15043,81 @@ it has of being finished, and also the only way it has of being stuck.</p>
 </script>
 <aside class="pencil"><span>sat the cat. came out mostly comma. fair.</span></aside>
 </section>
+<section id="circles">
+<style>
+  #circles { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #circles h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #circles p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #circles p.lede { color: #6b7388; font-style: italic; }
+  #circles figure { margin: 1.6rem 0 1.4rem; }
+  #circles svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #circles circle { fill: #7fb7a4; fill-opacity: 0.07; stroke: #7fb7a4; stroke-width: 1; }
+  #circles text { fill: #e8e6df; font: 22px Georgia, serif; text-anchor: middle; }
+  #circles text.name { fill: #6b7388; font: italic 12px Georgia, serif; letter-spacing: 0.08em; }
+  #circles text.out { fill: #6b7388; font: 13px ui-monospace, Menlo, Consolas, monospace; }
+  #circles text.spare { fill: #d9cfa6; }
+  #circles figcaption { font-size: 0.85rem; line-height: 1.55; color: #6b7388; font-style: italic;
+                        text-align: center; margin-top: 0.8rem; }
+  /* Each word can be asked to stand forward. What it shares comes with it, both times. */
+  #circles g.hello, #circles g.world, #circles g.both { transition: opacity 0.3s; }
+  #circles svg:has(circle.a:hover) g.world, #circles svg:has(circle.b:hover) g.hello { opacity: 0.25; }
+  @media screen and (prefers-color-scheme: light) {
+    #circles h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #circles p { color: #3d4353; }
+    #circles p.lede, #circles figcaption { color: #6a6f7d; }
+    #circles circle { fill: #2f6f5e; stroke: #2f6f5e; }
+    #circles text { fill: #1d2433; }
+    #circles text.name, #circles text.out { fill: #6a6f7d; }
+    #circles text.spare { fill: #8a6d1c; }
+  }
+  @media print {
+    #circles circle { fill: none; stroke: #000; }
+    #circles text, #circles text.spare { fill: #000; }
+  }
+</style>
+<h2>The two circles</h2>
+<p class="lede">The two words have stood side by side all this time, and nobody has asked what they have in
+   common. A circle was drawn round each to find out.</p>
+<figure>
+<svg viewBox="0 0 320 226" role="img" aria-labelledby="circles-t circles-d">
+  <title id="circles-t">hello and world, as two overlapping circles</title>
+  <desc id="circles-d">In hello alone: h, e, and a second l. In both: l and o. In world alone: w, r and d.
+    Outside both circles, underneath: the space.</desc>
+  <circle class="a" cx="120" cy="112" r="80"/>
+  <circle class="b" cx="200" cy="112" r="80"/>
+  <g class="hello" pointer-events="none">
+    <text class="name" x="92" y="20">hello</text>
+    <text x="72" y="96">h</text>
+    <text x="84" y="136">e</text>
+    <text class="spare" x="108" y="166">l</text>
+  </g>
+  <g class="both" pointer-events="none">
+    <text x="151" y="119">l</text>
+    <text x="169" y="119">o</text>
+  </g>
+  <g class="world" pointer-events="none">
+    <text class="name" x="228" y="20">world</text>
+    <text x="246" y="86">w</text>
+    <text x="258" y="124">r</text>
+    <text x="240" y="160">d</text>
+  </g>
+  <text class="out" x="160" y="218" pointer-events="none">&#x2423;</text>
+</svg>
+<figcaption>Ten letters, seven of them different, and one character that is in neither.</figcaption>
+</figure>
+<p>What they share is <em>l</em> and <em>o</em>, in that order, which is <em>lo</em>: an older and shorter
+   way of telling somebody to look. So the greeting has had a second greeting folded inside it since the
+   first day, at exactly the place where the two words overlap, and has been saying it to both of them.</p>
+<p>The division is not even. Hello came with two of the letter <em>l</em> and the world could match only
+   one, so the other stands on hello's side, as near the line as it can get. It is the only letter here
+   that is in the middle in principle and on the left in fact.</p>
+<p>Take the shared part away and hello is left with <em>he</em>, which is somebody, and the world with
+   <em>wrd</em>, which is very nearly <em>word</em> and is missing precisely the letter it lent. The space
+   is outside both. It was never in either word; it is only what you get when two things are put down
+   next to each other and neither is moved.</p>
+<aside class="pencil"><span>lo world would have done, then. three letters saved.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
