@@ -39,6 +39,19 @@
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
   }
 </style>
+<style>
+  /* The stations. What was seen, as against what is expected, and set smaller since less is claimed for it. */
+  #stations { margin: 2.4rem 0 0; }
+  #stations h2 { margin-top: 0; color: #e8e6df; }
+  #stations .lede { margin: 0 0 1rem; font-size: 0.9rem; line-height: 1.5; }
+  #stations dl { margin: 0; }
+  #stations dt { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 margin: 0.9rem 0 0.15rem; }
+  #stations dd { margin: 0; line-height: 1.55; color: #b9b6ac; }
+  #stations dd.none { color: #6b7388; font-style: italic; }
+  #stations .rule { margin: 1.2rem 0 0; font-size: 0.85rem; color: #6b7388; font-style: italic; line-height: 1.5; }
+  @media print { #stations h2, #stations dt, #stations dd, #stations p { color: #000 !important; } }
+</style>
 </head>
 <body>
 <main>
@@ -55,6 +68,15 @@ what the deep is made of and there was plenty. L is the low and H is the high. T
 the world is not large enough to keep two lows apart. The chart is flat and the world is not, and the
 difference has been left in the margins, where it does no harm.</figcaption>
 </figure>
+<section id="stations" hidden>
+<h2>Reports from the stations</h2>
+<p class="lede">The forecast says what is expected. These say what was there, at places where an instrument
+has been left out, read at the hour by whoever was passing. Nobody was.</p>
+<dl id="reports"></dl>
+<p class="rule">Winds are taken off the chart above, where they blow along the lines and never across them,
+keeping the low on the left hand north of the middle and on the right hand south of it. Closer lines, more
+wind. Visibility is given in characters, there being no other length, and the chart is fifty-two across.</p>
+</section>
 <button id="aloud" type="button" hidden>have it read out</button>
 <footer>Mariners are advised that the sea is made of punctuation.
 <a href="./">Back to the world.</a></footer>
@@ -176,6 +198,55 @@ difference has been left in the margins, where it does no harm.</figcaption>
   }
   document.getElementById('chart').innerHTML = out;
   document.getElementById('plate').hidden = false;
+
+  // The stations. Each stands somewhere on the chart and reads the chart where it stands: the pressure is
+  // the chart's pressure there, and the wind is worked out from the slope of it, the way a real wind is,
+  // running along the isobars with a strength that goes by how crowded they are. Only the sky and the
+  // distance seen are made up, as they would have to be with nobody there to look.
+  var posts = [
+    ['The Tide Post', 0.02, 0.44], ['The Hash, automatic', 0.3, 0.22], ['Oland', 0.4, 0.74],
+    ['North Cap', 0.6, 0.04], ['South Cap', 0.6, 0.96],
+    ['The Caret, ship, position withheld', 0.1 + rnd() * 0.8, 0.12 + rnd() * 0.76]
+  ];
+  var from = ['Northerly', 'Northeasterly', 'Easterly', 'Southeasterly', 'Southerly', 'Southwesterly',
+              'Westerly', 'Northwesterly'];
+  var seen = ['Fair', 'Fine', 'Commas in sight', 'Recent ellipsis', 'Drizzle, lower case', 'Light static',
+              'Precipitation within sight, not at the station', 'Fair, by the look of the instrument'];
+  var tends = ['falling slowly', 'rising slowly', 'steady', 'falling', 'rising', 'falling more slowly',
+               'now rising', 'steady, and has been for some time', 'rising, having heard about the low'];
+  function reading(u, v) {
+    var sx = u * (W - 1), sy = v * (H - 1);
+    var gu = (p(sx + 0.5, sy) - p(sx - 0.5, sy)) * (W - 1) / 1.9;
+    var gv = (p(sx, sy + 0.5) - p(sx, sy - 0.5)) * (H - 1);
+    // Turned a quarter from the slope; the other quarter south of the middle, where everything is.
+    var e = gv, n = gu;
+    if (v > 0.5) { e = -e; n = -n; }
+    var force = Math.min(11, Math.round(Math.sqrt(gu * gu + gv * gv) / 9));
+    var bearing = Math.atan2(-e, -n) * 180 / Math.PI;
+    var wind = force < 1 ? 'Calm' : from[((Math.round(bearing / 45) % 8) + 8) % 8] + ' ' + force;
+    var far = 3 + Math.floor(rnd() * 50);
+    var sky = far < 9 ? 'Fog' : far < 15 ? 'Mist' : pick(seen);
+    var sight = far >= 52 ? '52 characters, which is all of them' : far + ' characters';
+    return wind + '. ' + sky + '. ' + sight + '. ' + Math.round(p(sx, sy)) + ', ' + pick(tends) + '.';
+  }
+  var list = document.getElementById('reports'), plot = document.getElementById('stations');
+  if (list && plot) {
+    for (var s = 0; s < posts.length; s++) {
+      var dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = posts[s][0];
+      dd.textContent = reading(posts[s][1], posts[s][2]);
+      list.appendChild(dt);
+      list.appendChild(dd);
+    }
+    // One station has never sent anything. It is read out with the rest so that it is not forgotten.
+    var last = document.createElement('dt'), none = document.createElement('dd');
+    last.textContent = 'The Commas';
+    none.className = 'none';
+    none.textContent = 'No report. None has been received. The station is listed in case.';
+    list.appendChild(last);
+    list.appendChild(none);
+    plot.hidden = false;
+  }
 })();
 </script>
 </body>
