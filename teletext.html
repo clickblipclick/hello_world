@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the text · hello world</title>
+<meta name="description" content="The world as it goes out between the pictures: forty columns, twenty-four rows, eight colours, and a page number to be keyed in and waited for.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+
+  /* The set. A tube has a curve to it and a dark surround; the picture sits a little way in. */
+  #set { margin: 0 -0.6rem; padding: 0.9rem 0 0.8rem; background: #1b1e26; border: 1px solid #263048;
+         border-radius: 1.1rem; box-shadow: 0 0.5rem 1.4rem rgba(0, 0, 0, 0.45); }
+  #tube { margin: 0 auto; padding: 0.6rem 0.4rem; width: 40ch; max-width: 100%; overflow: hidden; background: #000;
+          color: #fff; border-radius: 0.5rem;
+          font: bold min(1.05rem, calc((100vw - 3.6rem) / 24.6))/1.2 ui-monospace, Menlo, Consolas, "Courier New", monospace;
+          letter-spacing: 0; white-space: pre; }
+  #tube span.row { display: block; height: 1.2em; }
+  #tube span.row span { display: inline-block; height: 1.2em; vertical-align: top; }
+  /* The eight colours. There were only ever eight, and one of them is black. */
+  .fK { color: #000; } .fr { color: #f33; } .fg { color: #2f2; } .fy { color: #ff3; }
+  .fb { color: #44f; } .fm { color: #f4f; } .fc { color: #3ff; } .fw { color: #fff; }
+  .bK { background: #000; } .br { background: #d00; } .bg { background: #0b0; } .by { background: #dd0; }
+  .bb { background: #00c; } .bm { background: #c0c; } .bc { background: #0cc; } .bw { background: #ddd; }
+  #tube .hid { visibility: hidden; }
+  #tube.shown .hid { visibility: visible; }
+
+  /* The handset. Ten numbers, four colours, and two buttons nobody found until the second year. */
+  #keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; max-width: 19rem; margin: 0.9rem auto 0; padding: 0 0.8rem; }
+  #keys button { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; padding: 0.5rem 0; color: #e8e6df;
+                 background: #2a2f3c; border: 1px solid #3a4154; border-radius: 0.4rem; cursor: pointer; }
+  #keys button:active { background: #3a4154; }
+  #keys button:focus-visible { outline: 2px solid #7fb7a4; outline-offset: 2px; }
+  #keys .fast { grid-column: span 1; height: 1.9rem; padding: 0; border: 0; }
+  #keys .wide { grid-column: span 2; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  #keys .gap { grid-column: span 1; }
+  #keys .k-r { background: #c22; } #keys .k-g { background: #1a1; } #keys .k-y { background: #cc2; } #keys .k-c { background: #24c; }
+  #keys button[aria-pressed="true"] { background: #7fb7a4; color: #0d1321; }
+  #said { display: block; min-height: 2.6em; margin: 0.9rem 1rem 0; font: 0.8rem/1.4 ui-monospace, Menlo, Consolas, monospace;
+          color: #7fb7a4; letter-spacing: 0.03em; text-align: center; }
+
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f4f1e8; color: #23262f; }
+    h1, a { color: #2f6f5e; }
+    p { color: #3d4353; }
+    .lede, footer { color: #6a6f7d; }
+    #set { background: #3a3d46; border-color: #23262f; box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.25); }
+  }
+  /* On paper there is no tube. The page that was showing is printed as it stood, black on white, and the
+     handset is left off, a sheet of paper having no use for one. */
+  @media print {
+    body { background: #fff; color: #000; }
+    h1, p, .lede, footer, a { color: #000; }
+    #set { background: none; border: 1px solid #000; box-shadow: none; }
+    #tube { background: #fff; }
+    #tube span { color: #000 !important; background: none !important; }
+    #tube .hid { visibility: visible; }
+    #keys, #said { display: none; }
+  }
+</style>
+<style>
+  /* The crossing, as on the other pages: the heading travels rather than vanishing. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The text</h1>
+<p class="lede">A picture is sent a line at a time, and at the top of each one there are a few lines to spare
+   where nothing shows. Somebody noticed, and put words in them.</p>
+
+<div id="set">
+<pre id="tube" aria-label="a television screen showing a page of text, forty columns by twenty-four rows">
+<span class="row"><span class="fw">P100  WORLDTEXT 100</span></span>
+<span class="row"> </span>
+<span class="row"><span class="fy">  H E L L O   W O R L D</span></span>
+<span class="row"> </span>
+<span class="row"><span class="fw">  The set is cold. Without a script it</span></span>
+<span class="row"><span class="fw">  shows the page it was left on, which</span></span>
+<span class="row"><span class="fw">  is this one, and the page says what</span></span>
+<span class="row"><span class="fw">  the first page always said.</span></span>
+<span class="row"> </span>
+<span class="row"><span class="fc">  The other pages are still going out.</span></span>
+<span class="row"><span class="fc">  They do not need to be received.</span></span>
+</pre>
+<div id="keys" hidden>
+  <button type="button" data-d="1">1</button><button type="button" data-d="2">2</button><button type="button" data-d="3">3</button><button type="button" data-d="4">4</button><button type="button" data-d="5">5</button>
+  <button type="button" data-d="6">6</button><button type="button" data-d="7">7</button><button type="button" data-d="8">8</button><button type="button" data-d="9">9</button><button type="button" data-d="0">0</button>
+  <button type="button" class="fast k-r" data-f="0" aria-label="red"></button><button type="button" class="fast k-g" data-f="1" aria-label="green"></button><button type="button" class="fast k-y" data-f="2" aria-label="yellow"></button><button type="button" class="fast k-c" data-f="3" aria-label="blue"></button><span class="gap"></span>
+  <button type="button" class="wide" id="reveal" aria-pressed="false">Reveal</button><button type="button" class="wide" id="hold" aria-pressed="false">Hold</button>
+</div>
+<output id="said" for="tube" aria-live="polite"></output>
+</div>
+
+<p>Key in three figures. The page is not fetched. Nothing here can be fetched: every page is sent out in turn,
+   round and round, to anybody and to nobody, and the set stands at the roadside watching the numbers go past
+   until the one it was asked for comes by. Then it catches it. That is the counter running along the top,
+   and it is the whole of the machinery.</p>
+<p>It follows that a page which is not being sent cannot be found to be missing. The set has no way of knowing
+   that the number will never come, and so it goes on looking, quite content, for as long as it is left. Many
+   were left overnight like this. It did them no harm, and in the morning they were still hopeful.</p>
+<p>The four colours at the foot of each page go with the four coloured keys, and were a later kindness, for
+   people who did not want to learn numbers. <i>Reveal</i> uncovers what a page has been told to keep back,
+   which is only ever the answers. <i>Hold</i> stops a page that has more than one leaf from turning it over
+   before you have finished. It does not stop the world, which is on page 101 and is not a leaf.</p>
+<p>The service is called Worldtext. It carries the news, which is that it turned; the weather, which is
+   further east; the shipping, of which there is one; and at 888 the words for those who cannot hear the
+   picture, laid over it in a black box so that they can be read against anything.</p>
+<p>Forty columns was the width. The world on the main page is forty-four, and so on this service a little has
+   been taken off each side. It was sea. Nobody has written in.</p>
+
+<footer>The picture these words were hidden in the top of is still being shown.
+<a href="./">It is on the world.</a></footer>
+</main>
+<script>
+// Worldtext. Forty columns, twenty-four rows, eight colours, and a carousel that the set waits beside.
+(function () {
+  var tube = document.getElementById('tube'), keys = document.getElementById('keys'),
+      said = document.getElementById('said'), bReveal = document.getElementById('reveal'),
+      bHold = document.getElementById('hold');
+  if (!tube || !keys) return;
+  var COLS = 40, ROWS = 24;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // A line is plain text with a few marks in it. {y} and the other small letters change the ink;
+  // capitals change the paper for the rest of the row; {?} keeps what follows back until Reveal;
+  // {.} is a row of dots, as long as it needs to be to push the page number to the right-hand edge.
+  var PAGES = {
+    100: { name: 'the front page', fast: [['World', 101], ['News', 102], ['Weather', 103], ['Quiz', 106]], leaves: [[
+      '{B}', '{B}{y}        H E L L O   W O R L D', '{B}{w}       a service for the one planet', '{B}', '',
+      '{c}THE WORLD, AS IT STANDS{w}{.}{y}101',
+      '{c}HEADLINES{w}{.}{y}102',
+      '{c}WEATHER{w}{.}{y}103',
+      '{c}SHIPPING{w}{.}{y}104',
+      '{c}SPORT{w}{.}{y}105',
+      '{c}QUIZ{w}{.}{y}106',
+      '{c}WIRELESS TONIGHT{w}{.}{y}107',
+      '{c}SUBTITLES{w}{.}{y}888', '',
+      '{w}All other numbers are available to be', '{w}looked for.', '',
+      '{g}Good evening, or whatever it is there.', '{g}Here it is both.'
+    ]] },
+    101: { name: 'the world, as it stands', fast: [['Front', 100], ['News', 102], ['Weather', 103], ['Subtitles', 888]],
+      picture: true, leaves: [[
+      '{y}THE WORLD{w}as it stands', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+      '{w}Sent again each time it has moved on.', '{c}The dark edge is there. It is in black.'
+    ]] },
+    102: { name: 'headlines', fast: [['Front', 100], ['Weather', 103], ['Shipping', 104], ['Sport', 105]], leaves: [[
+      '{y}WORLD TURNS AGAIN', '',
+      '{w}The world went round once more today,', '{w}in what observers are calling a repeat.', '',
+      '{w}It was the same way round as before. A', '{w}spokesman for the sea said it had no',
+      '{w}plans to change direction and did not', '{w}know who had been asking.', '',
+      '{c}The dark half is expected to follow.'
+    ], [
+      '{y}CARET SIGHTS LAND, TURNS AWAY', '',
+      '{w}The Caret sighted land this morning and', '{w}turned away from it, as is usual.', '',
+      '{w}It is the ship\'s only policy. The crew,', '{w}who have not been seen, described the',
+      '{w}land as "there" and the turn as "left,', '{w}or possibly right".', '',
+      '{c}More land is expected. See{y}104'
+    ], [
+      '{y}COMMAS STILL NOT CONFIRMED', '',
+      '{w}The Commas, the only life so far', '{w}reported, have again declined to confirm',
+      '{w}it. They were uncovered at the bottom of', '{w}the ebb for about one breath.', '',
+      '{w}Asked whether they existed, they waited', '{w}for the sentence to go on.', '',
+      '{c}It did not.'
+    ]] },
+    103: { name: 'the weather', fast: [['Front', 100], ['News', 102], ['Shipping', 104], ['World', 101]], leaves: [[
+      '{y}WEATHER{w}for the side that is looked at', '',
+      '{c}THE HASH      {w}Bright. It always is;', '{w}               that is what makes it',
+      '{w}               the Hash.',
+      '{c}OLAND         {w}Hills, rounded. Mild.',
+      '{c}THE COLONS    {w}Dusk, clearing to dusk.',
+      '{c}TILDE SEA     {w}Waves, in tildes.',
+      '{c}THE FLATS     {w}Calm. Has given up.',
+      '{c}FULL STOP DEEP{w}Dark. Long pause.',
+      '{c}THE CAPS      {w}Ice. Footnotes later.', '',
+      '{w}Dittos coming over from the west in', '{w}rows, each the same as the one above.', '',
+      '{g}OUTLOOK{w}The same, further east.', '',
+      '{m}Temperatures are not given. The world', '{m}was not issued with any.'
+    ]] },
+    104: { name: 'shipping', fast: [['Front', 100], ['News', 102], ['Weather', 103], ['Sport', 105]], leaves: [[
+      '{y}SHIPPING{w}all vessels', '',
+      '{c}VESSEL    {w}CARET',
+      '{c}POSITION  {w}at sea',
+      '{c}HEADING   {w}away from land',
+      '{c}CARGO     {w}none, there being nothing', '{w}           to want',
+      '{c}NEXT PORT {w}none, there being no ports',
+      '{c}STATUS    {g}ON TIME', '',
+      '{w}There are no other vessels. This page', '{w}is kept up in case one is built.', '',
+      '{c}BOTTLES   {w}one, when there is one.', '{w}           Going east. Not stopped for.', '',
+      '{c}THE EQUALS{w}seen, then not. Mariners are', '{w}           told that it is not a place.'
+    ]] },
+    105: { name: 'sport', fast: [['Front', 100], ['News', 102], ['Quiz', 106], ['Wireless', 107]], leaves: [[
+      '{y}SPORT', '',
+      '{c}RACING{w}Once Round, the Post to the Post',
+      '{w} 1  The world        {g}by a day',
+      '{w} 2  The Caret        {w}a sea behind',
+      '{w} 3  The Percent      {w}drifting',
+      '{w} Also ran: the At (went round the back)', '',
+      '{c}TUG OF WAR',
+      '{w} Day{y}1  v  1{w}Night',
+      '{w} Abandoned as a draw at the line, which', '{w} moved. Replay tomorrow, and after.', '',
+      '{c}CRICKET',
+      '{w} Rain stopped play. There was no play.', '{w} The Dittos were blamed regardless.', '',
+      '{m}Pools forecast: draw, draw, draw, draw.'
+    ]] },
+    106: { name: 'the quiz', fast: [['Front', 100], ['Sport', 105], ['Wireless', 107], ['World', 101]], leaves: [[
+      '{y}QUIZ{w}Press REVEAL for the answers', '',
+      '{c}1{w}What is the capital of the world?', '{?}{g}  The H. The rest is lower case.', '',
+      '{c}2{w}How many ships are there?', '{?}{g}  One. Not for hire.', '',
+      '{c}3{w}Which way does the sea go?', '{?}{g}  East, and round anything in the way.', '',
+      '{c}4{w}What is on the far side?', '{?}{g}  Not inspected. The same, one supposes.', '',
+      '{c}5{w}What comes after hello world?', '{?}{g}  All this did.', '',
+      '{w}Scores are not kept. Nobody has ever', '{w}sent one in.'
+    ]] },
+    107: { name: 'wireless tonight', fast: [['Front', 100], ['News', 102], ['Sport', 105], ['Quiz', 106]], leaves: [[
+      '{y}WIRELESS{w}tonight, by column', '',
+      '{c} 3.8{w}The Hash, time signal',
+      '{c}11.2{w}Oland Home Service: the hills,', '{w}     read in order',
+      '{c}18.6{w}The Flats: nothing to report,', '{w}     followed by the same',
+      '{c}25.9{w}Full Stop Deep: a pause, by', '{w}     request',
+      '{c}33.1{w}The At: requests',
+      '{c}40.7{w}Elsewhere: reception poor, accent', '{w}     not placed', '',
+      '{w}All other columns: the sea, which is', '{w}the larger part of the programme.', '',
+      '{m}Listeners with a set that has two knobs', '{m}are asked to say where they got it.'
+    ]] },
+    888: { name: 'subtitles', fast: [['Front', 100], ['World', 101], ['News', 102], ['Quiz', 106]], picture: true,
+      captions: ['[SEA]', 'hello', '[THE SEA CONTINUES]', 'world', '[NO APPLAUSE]', '[TURNING, QUIETLY]', '[A SHIP, FAR OFF]', '[IT TURNS AWAY]'],
+      leaves: [['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']] }
+  };
+  var ORDER = [100, 101, 102, 103, 104, 105, 106, 107, 888];
+  var INK = 'rgybmcw', HEX = { K: '#000', r: '#d00', g: '#0b0', y: '#dd0', b: '#00c', m: '#c0c', c: '#0cc', w: '#ddd' };
+
+  // The same few overlapping waves as the first world, and the same light from up and to the left.
+  function land(lat, lon) {
+    var v = Math.sin(lon * 2 + 1) * Math.cos(lat * 3) + Math.sin(lon * 5 + lat * 2) * 0.5 + Math.cos(lon * 3 - lat * 4 + 2) * 0.4;
+    return v > 0.35;
+  }
+  function pixel(x, y, spin) {              // one square of the mosaic, thirty-six across the world
+    var nx = (x + 0.5) / 36 * 2 - 1, ny = (y + 0.5) / 36 * 2 - 1, r2 = nx * nx + ny * ny;
+    if (r2 > 1) return 'K';
+    var nz = Math.sqrt(1 - r2), lat = Math.asin(ny), lon = Math.atan2(nx, nz) + spin;
+    var light = nx * -0.5 + ny * -0.4 + nz * 0.75;
+    if (light < -0.08) return 'K';
+    if (Math.abs(lat) > 1.15) return light > 0.2 ? 'w' : 'c';
+    if (land(lat, lon)) return light > 0.5 ? 'y' : light > 0.15 ? 'g' : 'm';
+    return light > 0.45 ? 'c' : 'b';
+  }
+
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function blank() { var r = []; for (var i = 0; i < COLS; i++) r.push({ ch: ' ', fg: 'w', bg: 'K' }); return r; }
+  function width(line) {                     // how many cells a line will fill, ink changes included
+    var n = 0, i;
+    for (i = 0; i < line.length; i++) {
+      if (line.charAt(i) === '{' && line.charAt(i + 2) === '}') { if (n && INK.indexOf(line.charAt(i + 1)) >= 0) n++; i += 2; }
+      else n++;
+    }
+    return n;
+  }
+  function set(line) {                       // one marked-up line into forty cells
+    if (line.indexOf('{.}') >= 0) {
+      var n = COLS - width(line), dots = '';
+      while (n-- > 0) dots += '.';
+      line = line.replace('{.}', dots);
+    }
+    var row = blank(), fg = 'w', bg = 'K', hid = false, x = 0, i, m;
+    for (i = 0; i < line.length && x < COLS; i++) {
+      if (line.charAt(i) === '{' && line.charAt(i + 2) === '}') {
+        m = line.charAt(i + 1); i += 2;
+        if (m === '?') hid = true;
+        else if (INK.indexOf(m) >= 0) { fg = m; if (x && x < COLS) x++; }      // an ink change takes up a space, as it did
+        else { bg = m === 'K' ? 'K' : m.toLowerCase(); for (var k = x; k < COLS; k++) row[k].bg = bg; }
+        continue;
+      }
+      row[x] = { ch: line.charAt(i), fg: fg, bg: bg, hid: hid }; x++;
+    }
+    return row;
+  }
+  function html(row) {                       // forty cells into as few spans as will do
+    var out = '', run = '', key = null, i, c, k;
+    function flush() {
+      if (!run) return;
+      out += (key.charAt(0) === '#' ? '<span aria-hidden="true" style="background:linear-gradient(' + HEX[key.charAt(1)] + ' 50%,' + HEX[key.charAt(2)] + ' 50%)">'
+                                   : '<span class="f' + key.charAt(0) + ' b' + key.charAt(1) + (key.charAt(2) === '?' ? ' hid' : '') + '">') + esc(run) + '</span>';
+      run = '';
+    }
+    for (i = 0; i < COLS; i++) {
+      c = row[i];
+      k = c.top ? '#' + c.top + c.bot : c.fg + c.bg + (c.hid ? '?' : '');
+      if (k !== key) { flush(); key = k; }
+      run += c.ch;
+    }
+    flush();
+    return out;
+  }
+
+  var showing = 100, wanted = 100, typed = '', counter = 100, leaf = 0, leafAt = 0, held = false, cap = 0;
+  var rows = [], last = [], i, el;
+  tube.textContent = '';
+  for (i = 0; i < ROWS; i++) { el = document.createElement('span'); el.className = 'row'; tube.appendChild(el); rows.push(el); last.push(null); }
+
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function header() {
+    var d = new Date(), p = typed ? (typed + '--').slice(0, 3) : String(wanted);
+    return '{' + (showing === wanted && !typed ? 'w' : 'g') + '}P' + p + '{w} WORLDTEXT{y}' + counter + '{c}' + DAYS[d.getDay()] + ' ' + two(d.getDate()) + ' ' +
+           MONTHS[d.getMonth()] + '{y}' + two(d.getHours()) + ':' + two(d.getMinutes()) + '/' + two(d.getSeconds());
+  }
+  var frozen = 0;
+  function paint() {
+    var page = PAGES[showing], lines = page.leaves[leaf % page.leaves.length], grid = [], y, x, r, f, s;
+    grid.push(set(header()));
+    r = blank();
+    if (page.leaves.length > 1) { s = (leaf % page.leaves.length + 1) + '/' + page.leaves.length; for (x = 0; x < s.length; x++) { r[COLS - s.length + x].ch = s.charAt(x); r[COLS - s.length + x].fg = 'c'; } }
+    grid.push(r);
+    for (y = 0; y < ROWS - 3; y++) grid.push(set(lines[y] || ''));
+    if (page.picture) {
+      var spin = (held || still ? frozen : (frozen = Date.now() / 1000 * 0.06)) % (Math.PI * 2);
+      for (y = 0; y < 18; y++) for (x = 0; x < 36; x++) {
+        r = grid[y + 3][x + 2];
+        r.ch = ' '; r.top = pixel(x, y * 2, spin); r.bot = pixel(x, y * 2 + 1, spin);
+      }
+      if (page.captions) {
+        s = ' ' + page.captions[cap % page.captions.length] + ' ';
+        f = Math.floor((COLS - s.length) / 2);
+        for (x = 0; x < s.length; x++) grid[19][f + x] = { ch: s.charAt(x), fg: 'w', bg: 'K' };
+      }
+    }
+    f = page.fast;
+    grid.push(set('{r}' + f[0][0] + ' {g}' + f[1][0] + ' {y}' + f[2][0] + ' {c}' + f[3][0]));
+    for (y = 0; y < ROWS; y++) { s = html(grid[y]); if (s !== last[y]) { rows[y].innerHTML = s; last[y] = s; } }
+  }
+  function say(t) { if (said.textContent !== t) said.textContent = t; }
+
+  function arrive() {
+    showing = wanted; leaf = 0; leafAt = Date.now(); cap = 0;
+    tube.classList.remove('shown'); bReveal.setAttribute('aria-pressed', 'false');
+    var p = PAGES[showing];
+    say('Page ' + showing + ', ' + p.name + (p.leaves.length > 1 ? '. ' + p.leaves.length + ' leaves, turning by themselves.' : '.'));
+  }
+  function ask(n) {
+    wanted = n; typed = '';
+    if (n === showing) { say('Page ' + n + ' is the one showing.'); paint(); return; }
+    if (PAGES[n]) {
+      if (still) { counter = n; arrive(); } else say('Waiting for page ' + n + ' to come round.');
+    } else {
+      say('Looking for page ' + n + '. It is not being sent, and the set has no way of knowing that. It will go on looking.');
+    }
+    paint();
+  }
+  function digit(d) {
+    if (!typed && (d === '0' || d === '9')) { say('Pages begin at 100 and stop before 900. Nobody asked why.'); return; }
+    typed += d;
+    if (typed.length === 3) ask(+typed); else { say('P' + (typed + '--').slice(0, 3)); paint(); }
+  }
+
+  keys.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    if (b.hasAttribute('data-d')) digit(b.getAttribute('data-d'));
+    else if (b.hasAttribute('data-f')) ask(PAGES[showing].fast[+b.getAttribute('data-f')][1]);
+    else if (b === bReveal) {
+      var on = tube.classList.toggle('shown');
+      bReveal.setAttribute('aria-pressed', String(on));
+      say(on ? (tube.querySelector('.hid') ? 'Revealed.' : 'Revealed. This page was keeping nothing back.') : 'Covered again.');
+    } else if (b === bHold) {
+      held = !held; bHold.setAttribute('aria-pressed', String(held));
+      if (!held) leafAt = Date.now();
+      say(held ? 'Held. The page stays as it is. The clock does not, being somebody else\'s.' : 'Let go.');
+      paint();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key >= '0' && e.key <= '9' && e.key.length === 1) digit(e.key);
+  });
+
+  // The carousel. Each page goes by in turn, whether or not anyone is waiting for it.
+  if (!still) setInterval(function () {
+    if (showing === wanted && !typed) { counter = showing; return; }
+    counter = ORDER[(ORDER.indexOf(counter) + 1) % ORDER.length];
+    if (counter === wanted && !typed) arrive();
+    paint();
+  }, 240);
+  setInterval(function () {
+    var page = PAGES[showing];
+    if (!held && !still && Date.now() - leafAt > 9000) {
+      leafAt = Date.now();
+      if (page.leaves.length > 1) leaf++;
+    }
+    if (!held && !still && page.captions && new Date().getSeconds() % 3 === 0) cap++;
+    paint();
+  }, 1000);
+
+  keys.hidden = false;
+  arrive();
+  paint();
+})();
+</script>
+<noscript><p>The handset is worked by script, and so is the tube. What shows above is the page the set was
+   switched off on. It is the front page, as it happens, and has been for some time.</p></noscript>
+</body>
+</html>
