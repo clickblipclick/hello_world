@@ -15180,6 +15180,49 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">Anything set down on the way out is another matter. Paste at the page, at nothing in particular,
    the way a pocket is emptied onto a hall table, and whatever it was is handed straight back. This is no
    reflection on the article. The sixth item has to be true of somebody.</p>
+<p class="small" id="sill" hidden>One thing is left all the same, though not on the world. A window can be
+   written on, on the inside of the frame where its name goes, and most go their whole lives without being
+   given one. This one has been. It says hello world and a figure after, on your side of the glass, and it
+   goes where the window goes, to other addresses and back, until the window is shut.
+   <span id="sillsays" role="status"></span></p>
+<script>
+// The name on the window. Not the title, which belongs to the page and is changed with it: the name, which
+// belongs to the window and is carried from address to address by whoever is looking through it. Nothing
+// is kept by it but a count of arrivals, and it is gone when the window is.
+(function () {
+  var line = document.getElementById('sill'), says = document.getElementById('sillsays');
+  if (!line || !says) return;
+  var OURS = /^hello world, (\d{1,3})$/;
+  function how() {
+    try { return performance.getEntriesByType('navigation')[0].type; } catch (e) { return ''; }
+  }
+  function arrive(came) {
+    var was;
+    try { was = window.name; } catch (e) { return; }
+    var m = OURS.exec(was);
+    if (was && !m) {
+      // Somebody else named it first. A window with two names would answer to neither.
+      says.textContent = 'Or it would say so. This window came with a name already, given at some other ' +
+        'address, and has been left it. Nothing was written.';
+      line.hidden = false;
+      return;
+    }
+    var n = m ? Math.min(999, parseInt(m[1], 10) + 1) : 1;
+    try { window.name = 'hello world, ' + n; } catch (e) { return; }
+    says.textContent = n === 1 ? 'The figure is 1. It is the number of times this window has arrived here.'
+      : came === 'reload' ? 'The figure is ' + n + '. The window did not go anywhere this time. It was only ' +
+        'turned over to see if the world was still on the other side, which counts as arriving.'
+      : came === 'back_forward' ? 'The figure is ' + n + '. It came back the way it went, which the eighth ' +
+        'item said was the way. You may tick that one with a clear conscience.'
+      : 'The figure is ' + n + '. It has been somewhere else since, and kept the name on while it was ' +
+        'there, and nobody at the other address thought to look.';
+    line.hidden = false;
+  }
+  arrive(how());
+  // A page put by whole and brought out again runs nothing a second time, and has to be told it is back.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) arrive('back_forward'); });
+})();
+</script>
 <p class="small" id="word" hidden>The fifth item has one exception, and it is the address. There is more than one
    of that; there is one for everybody, and taking yours leaves the pile the same height.
    <button type="button" id="take">take the address with you</button>
