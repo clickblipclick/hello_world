@@ -16240,6 +16240,106 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="branch">
+<style>
+  /* The branch line. One loop of track and one train, and nothing moved by anything but the stylesheet. */
+  #branch { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #branch h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #branch p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #branch p.lede, #branch p.small { color: #6b7388; font-style: italic; }
+  #branch p.small { font-size: 0.85rem; }
+  #branch .loop { margin: 1.8rem auto 1.6rem; text-align: center; }
+  #branch .loop svg { display: none; }
+  #branch .loop i { display: inline-block; box-sizing: border-box; width: 13px; height: 13px; margin: 0 1px;
+                    border: 1px solid #7fb7a4; border-radius: 2px; color: #d9cfa6; font-style: normal;
+                    font: 10px/11px ui-monospace, Menlo, Consolas, monospace; text-align: center; }
+  #branch .loop i.loco { border: 0; border-radius: 0; background: #d9cfa6;
+                         clip-path: polygon(0 0, 62% 0, 100% 50%, 62% 100%, 0 100%); }
+  /* Where a browser can lay track, the wagons leave the row they were standing in and go out on it. Each is
+     the same animation started a little earlier than the one behind, which is all a coupling is. */
+  @supports (offset-path: path("M 0 0 H 1")) {
+    #branch .loop { position: relative; width: 272px; height: 130px; }
+    #branch .loop svg { display: block; position: absolute; left: 0; top: 0; }
+    #branch .loop i { position: absolute; left: 0; top: 0; margin: 0; background: #0d1321;
+                      offset-path: path("M 46 20 H 226 A 45 45 0 0 1 226 110 H 46 A 45 45 0 0 1 46 20");
+                      offset-rotate: 0deg; animation: branchlap 24s linear infinite;
+                      animation-delay: calc(var(--n) * -0.56s - 0.4s); }
+    #branch .loop i.loco { offset-rotate: auto; background: #d9cfa6; }
+  }
+  @keyframes branchlap { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  #branch .loop path { fill: none; stroke: #263048; stroke-width: 7; stroke-dasharray: 1.5 4.5; }
+  #branch .loop path.rail { stroke: #3a4664; stroke-width: 4; stroke-dasharray: none; }
+  #branch .loop path.bed { stroke: #0d1321; stroke-width: 2.4; stroke-dasharray: none; }
+  #branch .loop rect { fill: none; stroke: #6b7388; }
+  #branch .loop text { fill: #6b7388; font: italic 9px Georgia, serif; text-anchor: middle; }
+  #branch .loop circle { fill: #7fb7a4; }
+  #branch label { display: block; position: relative; padding-left: 2rem; line-height: 1.55; color: #b9b6ac;
+                  cursor: pointer; margin: 0 0 0.9rem; }
+  #branch input { position: absolute; left: 0; top: 0.2em; width: 1.1rem; height: 1.1rem; margin: 0;
+                  accent-color: #c96a5a; cursor: pointer; }
+  #branch:has(input:checked) .loop i { animation-play-state: paused; }
+  #branch:has(input:checked) .loop circle { fill: #c96a5a; }
+  #branch .held { display: none; }
+  #branch:has(input:checked) .held { display: block; }
+  #branch:has(input:checked) .clear { display: none; }
+  /* For the reader who asked for stillness the train is in the platform, with steam up, and stays there. */
+  @media (prefers-reduced-motion: reduce) { #branch .loop i { animation-play-state: paused; } }
+  @media screen and (prefers-color-scheme: light) {
+    #branch h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #branch p, #branch label { color: #3d4353; }
+    #branch p.lede, #branch p.small { color: #6a6f7d; }
+    #branch .loop i { border-color: #2f6f5e; color: #8a6a1f; background: #f4f1e8; }
+    #branch .loop i.loco { background: #8a6a1f; }
+    #branch .loop path { stroke: #cfc8b6; }
+    #branch .loop path.rail { stroke: #a9a290; }
+    #branch .loop path.bed { stroke: #f4f1e8; }
+    #branch .loop rect { stroke: #6a6f7d; }
+    #branch .loop text { fill: #6a6f7d; }
+    #branch .loop circle { fill: #2f6f5e; }
+  }
+  @media print {
+    #branch h2, #branch p { color: #000; border-color: #000; }
+    #branch .loop i { animation-play-state: paused; border-color: #000; color: #000; background: #fff; }
+    #branch .loop i.loco { background: #000; }
+    #branch .loop path.bed { stroke: #fff; }
+    #branch label, #branch .held, #branch .clear { display: none; }
+  }
+</style>
+<h2>The branch line</h2>
+<p class="lede">The world has one railway. It is a single loop of narrow gauge with one train on it, eleven
+   wagons and an engine, and it calls at one halt, which is the one it left from.</p>
+<div class="loop" role="img" aria-label="An oval of track. A small engine pulls eleven wagons round it, one letter to a wagon and one wagon empty. Along the top they read hello world. Coming back along the bottom they read dlrow olleh.">
+<svg width="272" height="130" viewBox="0 0 272 130" aria-hidden="true">
+<path d="M 46 20 H 226 A 45 45 0 0 1 226 110 H 46 A 45 45 0 0 1 46 20 Z"/>
+<path class="rail" d="M 46 20 H 226 A 45 45 0 0 1 226 110 H 46 A 45 45 0 0 1 46 20 Z"/>
+<path class="bed" d="M 46 20 H 226 A 45 45 0 0 1 226 110 H 46 A 45 45 0 0 1 46 20 Z"/>
+<rect x="96" y="32.5" width="80" height="13" rx="1.5"/>
+<text x="136" y="42">Hello Halt</text>
+<circle cx="262" cy="12" r="3"/>
+</svg>
+<i style="--n:0">h</i><i style="--n:1">e</i><i style="--n:2">l</i><i style="--n:3">l</i><i style="--n:4">o</i><i style="--n:5"></i><i style="--n:6">w</i><i style="--n:7">o</i><i style="--n:8">r</i><i style="--n:9">l</i><i style="--n:10">d</i><i class="loco" style="--n:11"></i>
+</div>
+<p>The wagons were coupled with some care. A train is read from the platform, and the engine has to go at the
+   front, so the last letter was put on first, next to the engine, and the first letter last. Outbound, along
+   the top, it says what it was built to say. The line then turns round, as a loop must, and the train comes
+   back along the bottom saying <i lang="zxx">dlrow olleh</i> to the fields on that side, where it is taken
+   for the name of the company.</p>
+<p>The sixth wagon carries the space. It is weighed empty at one end of the line and full at the other and
+   the figures agree. It is nonetheless the only wagon that has never once arrived damaged, and the
+   directors will not hear of running without it, since the two halves of the train would then meet.</p>
+<p>The timetable is short. A train departs every twenty-four seconds and arrives every twenty-four seconds,
+   and has never been late, there being nothing on the line for it to wait behind except its own last wagon,
+   which it has been gaining on since the day it opened without result.</p>
+<label><input type="checkbox"><span>Put the signal to danger.</span></label>
+<p class="small clear">The signal is the dot above the bend. It shows clear. There is one lever in the
+   box and you have just been shown it.</p>
+<p class="small held">The train is held, wherever it happened to be, with every passenger looking out of the
+   same side. It will not ask why. Nothing is coming the other way, and nothing ever was. Untick the box and
+   it goes on from where it stood, twenty-four seconds to the lap as before, the time you kept it being
+   entered in the book as weather.</p>
+<aside class="pencil"><span>waited at the halt for the next one. it was the same one.</span></aside>
+</section>
 <section id="shop">
 <style>
   /* The gift shop. A price list on a card, and one thing on the counter that may be picked up and shaken. */
