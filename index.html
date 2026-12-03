@@ -15976,6 +15976,63 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="villanelle">
+<style>
+  #villanelle { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #villanelle h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                   color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #villanelle p { font-size: 1rem; letter-spacing: 0; line-height: 1.6; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #villanelle p.lede { color: #6b7388; font-style: italic; }
+  #villanelle .poem { margin: 1.8rem 0 1.6rem; }
+  #villanelle .poem p { margin: 0 0 1.1rem; line-height: 1.75; color: #e8e6df; }
+  #villanelle .poem span { display: block; padding-left: 1.2em; text-indent: -1.2em; transition: color 0.4s; }
+  /* Two of the lines keep coming back. Rest on one and every return of it shows, and the rest stands off. */
+  #villanelle .poem:has(.a:hover) span:not(.a), #villanelle .poem:has(.b:hover) span:not(.b) { color: #6b7388; }
+  #villanelle .poem:has(.a:hover) .a, #villanelle .poem:has(.b:hover) .b { color: #d9cfa6; }
+  #villanelle .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #villanelle h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #villanelle p { color: #3d4353; }
+    #villanelle .poem p { color: #1c2030; }
+    #villanelle p.lede, #villanelle .small { color: #6a6f7d; }
+    #villanelle .poem:has(.a:hover) span:not(.a), #villanelle .poem:has(.b:hover) span:not(.b) { color: #8b8f9a; }
+    #villanelle .poem:has(.a:hover) .a, #villanelle .poem:has(.b:hover) .b { color: #8a6a1f; }
+  }
+  @media print {
+    #villanelle h2, #villanelle p, #villanelle .poem p, #villanelle .poem span { color: #000 !important; border-color: #000; }
+    #villanelle .poem p { break-inside: avoid; }
+  }
+</style>
+<h2>A villanelle</h2>
+<p class="lede">A villanelle has nineteen lines and two things to say, and it says them again every few lines
+   in case anyone has come in late. It was the obvious form for the place, and nobody thought of it until
+   now.</p>
+<div class="poem" lang="en">
+<p><span class="a">The page said two words once and then went on.</span>
+   <span>It said them plainly and it charged no fee.</span>
+   <span class="b">Hello is all there is to build upon.</span></p>
+<p><span>Somebody hung a moon, and the moon shone</span>
+   <span>on a small globe adrift in a small sea.</span>
+   <span class="a">The page said two words once and then went on.</span></p>
+<p><span>There was a full stop here. Now it has gone;</span>
+   <span>a comma kept the door, and lost the key.</span>
+   <span class="b">Hello is all there is to build upon.</span></p>
+<p><span>A bell, a quilt, a candle burning wan,</span>
+   <span>a parrot, and a kettle on for tea.</span>
+   <span class="a">The page said two words once and then went on.</span></p>
+<p><span>Whatever you were looking for, anon</span>
+   <span>it will be here, or something else will be.</span>
+   <span class="b">Hello is all there is to build upon.</span></p>
+<p><span>And none of it is finished. Whereupon,</span>
+   <span>there being room, and light enough to see,</span>
+   <span class="a">the page said two words once and then went on.</span>
+   <span class="b">Hello is all there is to build upon.</span></p>
+</div>
+<p>The form allows two rhymes and no more. One of them had to be <em>on</em>, since that is the direction
+   everything here goes, and the other was left to the sea, which took it without being asked.</p>
+<p class="small">Rest on either of the lines that come back and its other visits will own up. Between them
+   they are eight of the nineteen, so the poet wrote eleven lines and was paid for the lot.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
