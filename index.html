@@ -2363,6 +2363,58 @@ VI    VIII  X     XII   II    IV    VI
    and says nothing about it afterwards; from here, for once, it can be caught at it. Over there, this one
    is the small one.</p>
 </section>
+<style>
+  /* Loose things. Nobody wrote these into the page. They were left between two leaves of it by whoever had this
+     copy last, to keep a place or for want of a pocket, and they stay where they were found. None of them is
+     printed: a thing left in a book stays with that copy and is not in the next. */
+  .loose { width: 100%; max-width: 30rem; box-sizing: border-box; padding: 0 1.5rem; margin: -3.6rem 0 2.4rem;
+           display: flex; justify-content: flex-end; }
+  .loose.near { justify-content: flex-start; }
+  .loose > div { background: #d8cfb4; color: #2b2a26; padding: 0.7rem 0.9rem; transform: rotate(-2.2deg);
+                 box-shadow: 0 0.15rem 0.5rem rgba(0, 0, 0, 0.45); font: 0.7rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+                 letter-spacing: 0.06em; max-width: 15rem; }
+  .loose.near > div { transform: rotate(1.7deg); }
+  .loose b, .loose span, .loose i { display: block; }
+  .loose b { font-weight: normal; text-transform: uppercase; letter-spacing: 0.16em; }
+  .loose i { font: italic 0.7rem/1.4 Georgia, serif; letter-spacing: 0; color: #6a6455; margin-top: 0.4rem; }
+  .loose.slip > div { border-top: 0.35rem solid #a89f80; }
+  .loose.slip ol { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr;
+                   border-top: 1px solid #a89f80; border-left: 1px solid #a89f80; }
+  .loose.slip li { border-right: 1px solid #a89f80; border-bottom: 1px solid #a89f80; padding: 0.25rem 0.4rem;
+                   min-height: 1.1rem; color: #5b4a8a; text-transform: uppercase; }
+  .loose.slip li:nth-child(odd) { transform: rotate(-3deg); }
+  .loose.slip li:nth-child(3n) { transform: rotate(2deg); color: #7a3f4f; }
+  .loose.slip s { text-decoration-color: #2b2a26; }
+  .loose.stub > div { background: radial-gradient(circle at 1.1rem 50%, transparent 0.32rem, #c9b7a0 0.36rem);
+                      padding-left: 2.2rem; border-right: 2px dashed #8a7a66; text-align: center; }
+  .loose.stub b { font-size: 1rem; letter-spacing: 0.3em; }
+  .loose.list > div { background: #cfc6b2; font: italic 0.95rem/1.45 "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+                      letter-spacing: 0; padding: 0.8rem 1.2rem 0.9rem;
+                      clip-path: polygon(0 0, 100% 0, 100% 100%, 62% 100%, 50% 88%, 38% 100%, 0 100%); }
+  .loose.list ul { list-style: none; margin: 0; padding: 0; }
+  .loose.list u { text-decoration-style: double; }
+  .loose.leaf > div { background: none; box-shadow: none; padding: 0; transform: rotate(24deg); }
+  .loose.leaf svg { display: block; width: 4.2rem; height: auto; }
+  .loose.leaf path { fill: #6f5d33; fill-opacity: 0.35; stroke: #a08a52; stroke-width: 1; stroke-linejoin: round; }
+  .loose.leaf path + path { fill: none; stroke-width: 0.7; }
+  @media screen and (prefers-color-scheme: light) {
+    .loose > div { background: #e2d8bb; box-shadow: 0 0.1rem 0.35rem rgba(60, 50, 20, 0.3); }
+    .loose.stub > div { background: radial-gradient(circle at 1.1rem 50%, transparent 0.32rem, #dcc8ad 0.36rem); }
+    .loose.list > div { background: #ddd3bd; }
+    .loose.leaf > div { background: none; box-shadow: none; }
+    .loose.leaf path { fill: #8a6a1f; stroke: #7a6a2b; }
+  }
+  @media print { .loose { display: none; } }
+</style>
+<aside class="loose slip" role="note" aria-label="Left between the pages: a lending slip">
+<div>
+  <b>This world is due back</b>
+  <span>on or before the last day stamped</span>
+  <ol><li><s>tomorrow</s></li><li><s>tomorrow</s></li><li><s>tomorrow</s></li><li><s>tomorrow</s></li>
+      <li>tomorrow</li><li></li></ol>
+  <i>Renewed by being looked at. No fine has been charged, there being one copy and nobody waiting.</i>
+</div>
+</aside>
 <section id="cross">
 <h2>The crossword</h2>
 <p>The world has been set as a puzzle, which it already was. Ten lights, as the squares are called by people
@@ -4411,6 +4463,14 @@ change .............. none due
 })();
 </script>
 </section>
+<aside class="loose stub near" role="note" aria-label="Left between the pages: half a ticket, punched once">
+<div>
+  <b>Single</b>
+  <span>here to here</span>
+  <span>by way of all the way round</span>
+  <i>No. 00011. Not good for the return, which is included.</i>
+</div>
+</aside>
 <section id="elements">
 <style>
   #elements { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -7337,6 +7397,18 @@ hello  light  turn   back   sea    world</p>
    and was withdrawn when the comma was found. The other was that the world went round too slowly, and it
    was answered in full by leaving it alone for a day.</p>
 </section>
+<aside class="loose list" role="note" aria-label="Left between the pages: a list on the back of an envelope">
+<div>
+  <ul>
+    <li>tea</li>
+    <li>string</li>
+    <li>lamp oil</li>
+    <li><s>commas</s> have plenty</li>
+    <li>something for the moon</li>
+    <li><u>say hello back</u></li>
+  </ul>
+</div>
+</aside>
 <section id="maze">
 <style>
   #maze { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -11333,6 +11405,14 @@ would not try either.</p>
 </script>
 <aside class="pencil"><span>found the last sheet. it was on my sleeve.</span></aside>
 </section>
+<aside class="loose leaf near" role="note" aria-label="Left between the pages: a leaf, pressed flat. Nothing is written on it.">
+<div>
+  <svg viewBox="0 0 60 90" aria-hidden="true">
+    <path d="M30 4 C46 16 54 34 50 52 C47 66 39 76 30 80 C21 76 13 66 10 52 C6 34 14 16 30 4 Z"/>
+    <path d="M30 6 L30 89 M30 24 L41 17 M30 24 L19 17 M30 38 L46 29 M30 38 L14 29 M30 52 L47 44 M30 52 L13 44 M30 65 L42 59 M30 65 L18 59"/>
+  </svg>
+</div>
+</aside>
 <section id="pierglass">
 <style>
   /* The looking glass. The one place on the page where the world looks back, and only if it is let. */
