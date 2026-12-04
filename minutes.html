@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the minutes · hello world</title>
+<meta name="description" content="The places of the world have held a meeting. Minutes were taken, there being nothing else to take.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  h2 { font-variant: small-caps; font-weight: normal; font-size: 1.15rem; letter-spacing: 0.06em;
+       border-top: 1px solid #263048; padding-top: 1.4rem; margin: 2rem 0 0.6rem; }
+  p { line-height: 1.55; color: #b9b6ac; margin: 0 0 0.8rem; }
+  .lede, .fig, footer p { color: #6b7388; font-style: italic; }
+  .lede { margin-bottom: 2rem; }
+  dl { margin: 0; }
+  dt { font-variant: small-caps; letter-spacing: 0.06em; margin-top: 0.9rem; }
+  dt span { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin-left: 0.6em; font-variant: normal; }
+  dd { margin: 0.2rem 0 0; line-height: 1.55; color: #b9b6ac; }
+  /* The items number themselves, so that none can be taken out of order without the rest noticing. */
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: item; }
+  ol > li { counter-increment: item; border-top: 1px solid #263048; padding-top: 1.2rem; margin-top: 1.6rem; }
+  ol > li > h3 { font-variant: small-caps; font-weight: normal; font-size: 1.15rem; letter-spacing: 0.06em; margin: 0 0 0.6rem; }
+  ol > li > h3::before { content: counter(item) ". "; font: 0.8rem ui-monospace, Menlo, Consolas, monospace;
+                         color: #6b7388; font-variant: normal; margin-right: 0.3em; }
+  .res { color: #d9cfa6; }
+  .res b { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.15em; text-transform: uppercase;
+           font-weight: normal; margin-right: 0.5em; }
+  table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 0.4rem; font-size: 0.9rem; line-height: 1.4; }
+  th { font: 0.7rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; text-transform: uppercase;
+       color: #6b7388; text-align: left; font-weight: normal; padding: 0 0.8em 0.4em 0; border-bottom: 1px solid #263048; }
+  td { vertical-align: top; color: #b9b6ac; padding: 0.5em 0.8em 0.5em 0; border-bottom: 1px solid #263048; }
+  th:last-child, td:last-child { padding-right: 0; }
+  .sign { margin-top: 2rem; }
+  .sign p { margin: 0; }
+  .sign .hand { font: 1.3rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.1em; color: #d9cfa6;
+                border-bottom: 1px solid #263048; padding: 0 0 0.2rem 0.4rem; transform: rotate(-1deg); transform-origin: left bottom; }
+  .sign .fig { font-size: 0.85rem; margin-top: 0.4rem; }
+  a { color: #7fb7a4; }
+  footer { margin-top: 2.4rem; border-top: 1px solid #263048; padding-top: 1.4rem; }
+  @media (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #23283a; }
+    h1, a { color: #2f6f5e; }
+    h2, footer, ol > li, th, td, .sign .hand { border-color: #cfc8b4; }
+    p, dd, td { color: #3d4353; }
+    .res, .sign .hand { color: #5b4a1c; }
+    .lede, .fig, footer p, dt span, th, ol > li > h3::before { color: #6a6f7d; }
+  }
+  @media print {
+    body { background: #fff; }
+    h1, h2, h3, p, dd, dt, dt span, td, th, a, .res, .sign .hand, ol > li > h3::before { color: #000; border-color: #000; }
+    ol > li { break-inside: avoid; }
+  }
+</style>
+<style>
+  /* The crossing. Going from this page to another of the same world, the heading does not vanish and
+     another appear: it travels, and arrives as whatever the next page is called. Going home it becomes
+     the two words again. Those who have asked for stillness are taken across with their eyes shut. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Minutes</h1>
+<p class="lede">Of a general meeting of the world, held on the lit side, that being the side with enough light to
+read an agenda by. No room was booked. The meeting was held where the members already were, which saved on travel
+and made lateness impossible, though two of them managed it.</p>
+
+<h2>Present</h2>
+<dl>
+  <dt>The Hash <span>###</span></dt>
+  <dd>In the chair, on the ground that the chair is wherever the light is.</dd>
+  <dt>Oland <span>ooo</span></dt>
+  <dd>All of it, in rows.</dd>
+  <dt>The Tilde Sea <span>~~~</span></dt>
+  <dd>Present, and moving throughout, which the chair allowed.</dd>
+  <dt>The Flats <span>---</span></dt>
+  <dd>Present. It was put to the Flats that they are the Tilde Sea later in the afternoon and are not entitled
+      to a second seat. The Flats did not rise to it.</dd>
+  <dt>The Asterisk Caps <span>***</span></dt>
+  <dd>Both, at opposite ends of the table, as is their habit. Each said the other had started it.</dd>
+  <dt>The Dittos <span>" " "</span></dt>
+  <dd>As above.</dd>
+  <dt>The Exclamations <span>!</span></dt>
+  <dd>However many there were. Each attended only for the visitor who planted it, so the numbers present
+      could not be agreed and were minuted as <i>some</i>.</dd>
+</dl>
+
+<h2>Apologies</h2>
+<dl>
+  <dt>Full Stop Deep <span>...</span></dt>
+  <dd>It was night there. It sent a long pause, which was read out.</dd>
+  <dt>The At <span>@</span></dt>
+  <dd>Round the back when the meeting opened. Arrived during item 4, looking exactly as it had before, and left
+      during item 6 for reasons of its own. Did not speak. Was not asked to.</dd>
+  <dt>The Caret <span>^</span></dt>
+  <dd>Sighted the meeting, took it for land, and turned away. The crew regard this as an apology.</dd>
+  <dt>The Commas <span>, ; ,</span></dt>
+  <dd>Under water. They were uncovered once in the course of the meeting, for about as long as it takes to draw
+      breath, and the meeting drew one.</dd>
+  <dt>The Colons <span>:::</span></dt>
+  <dd>Present at the start and absent by the end, without having moved. See item 6.</dd>
+</dl>
+
+<h2>Neither</h2>
+<dl>
+  <dt>The Equals <span>=</span></dt>
+  <dd>Its absence was noted. A member then thought it had been seen, near the window, and the note was struck.
+      It was looked for and the note was put back. The secretary has left a gap.</dd>
+  <dt>Elsewhere <span>?</span></dt>
+  <dd>Not invited. There is a great deal of it and the table is not large.</dd>
+</dl>
+
+<p>A quorum is one world. There was one. The Apostrophes sat in the public gallery, which is the whole of the
+outside, together with one visitor, who is reading this and has not been asked to leave.</p>
+
+<ol>
+<li>
+<h3>Minutes of the last meeting</h3>
+<p>There was no last meeting. Its minutes were taken as read, there being nothing in them to read, and were agreed
+to be a true record. Oland asked that its attendance at the last meeting be corrected. It was pointed out that
+nobody had attended. Oland asked that this be recorded as <i>everybody equally</i>, and it is.</p>
+</li>
+<li>
+<h3>Matters arising</h3>
+<p>The world. It arose in the east, as it had been doing all through item 1, and went on across the agenda
+without stopping.</p>
+<p class="res"><b>Noted</b> No action. It was felt that enough action was already being taken.</p>
+</li>
+<li>
+<h3>The port</h3>
+<p>The meeting had before it <a href="notice.html">the notice</a> of an application to build a port, one, on land
+at the Hash adjoining the Tilde Sea. The Tilde Sea declared an interest, being the adjoining party, and remained
+in the room because it could not do otherwise.</p>
+<p>The chair, speaking as the Hash, said that it was a time of day more than a place and could give no
+undertaking to be where the drawing showed it by the time anything was built. Asked where it would be, it said
+further east, and that the port was welcome to follow.</p>
+<p>The Flats asked whether a port on the Tilde Sea would also be a port on the Flats, later. Nobody knew. The
+question was thought to be a good one and has been kept.</p>
+<p class="res"><b>Resolved</b> To leave the decision where it is, which is deferred. The ship to be told again.</p>
+</li>
+<li>
+<h3>Correspondence</h3>
+<p>A letter had been received proposing that the greeting be given a comma after the first word and an exclamation
+mark after the second. It came with <a href="comma.patch">a patch</a>, so that agreeing would be no trouble.</p>
+<p>The Exclamations spoke in favour, all at once. It was observed that they would. The Commas, who have the
+other interest, were under water, and their silence was entered as a pause and not as consent.</p>
+<p>The At came in at this point and the meeting waited for it to sit down. It does not sit.</p>
+<p>The chair said the greeting had been said the one way since before there was a world to say it to, and that
+the world had been made to fit the words and not the reverse. Add a comma, and it would want somewhere to go.</p>
+<p class="res"><b>Resolved</b> That the greeting stand as it is. The letter to lie on the table. The correspondent
+to be thanked for reading closely, which is more than was expected of anyone.</p>
+</li>
+<li>
+<h3>The accounts</h3>
+<p>Nobody holds the office of treasurer. The report was given anyway. Assets: one world, turning. Liabilities:
+none, there being nothing to want. The figure is the same as last year. There was no last year, and the figure was
+the same then.</p>
+<p>The accounts were audited by counting the world. It came to one both times.</p>
+<p class="res"><b>Adopted</b> Without a vote, the Dittos having seconded it before it was moved.</p>
+</li>
+<li>
+<h3>That the world be held still</h3>
+<p>Moved by the Colons: that the world stop turning for the length of the meeting, so that a member might for
+once get to the end of what it was about to explain. The Colons began to give their reasons.</p>
+<p>A point of order was raised by the Tilde Sea, that the land which had opened the meeting as the Hash was now
+well to the east and going dim, and that some other land was sitting in the chair. The chair ruled that it was
+the same chair. The light had not moved. The members had.</p>
+<p>It was further noted that a visitor may hold the world still, with a hand or with the space bar, and has done,
+and that the meeting has no such power and has never been lent it.</p>
+<p>The At left. The Colons had by now gone into the dark with their reasons, and could not be heard to vote.</p>
+<p class="res"><b>Lost</b> For want of a mover. The Colons are understood to be used to this.</p>
+</li>
+<li>
+<h3>The ice</h3>
+<p>The Asterisk Caps reported no change, north or south. They asked for it to be minuted that on the dark side
+they dim to plus signs, and that this is the only arithmetic done anywhere on the world, the accounts
+notwithstanding. It is minuted. They asked for a footnote. There was nowhere to put one.<sup>*</sup></p>
+</li>
+<li>
+<h3>Any other business</h3>
+<p>The Dittos said that they agreed with the previous speaker. There had not been one. They said that they
+agreed with that too.</p>
+<p>An Apostrophe left the gallery during the meeting. The count was not affected, nor was the quorum.</p>
+<p>The visitor, from the gallery, was understood to say hello. This was out of order, the gallery having no
+standing. It was said back, by the whole meeting, that being the custom of the place and the only business
+on which the members have ever been unanimous.</p>
+</li>
+<li>
+<h3>Date of the next meeting</h3>
+<p>The same time. On the lit side it is always the same time, which is why the meeting was held there. The
+place will be wherever the members are. They have been asked not to wander, and cannot.</p>
+</li>
+</ol>
+
+<h2>Actions</h2>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Who</th><th scope="col">By when</th></tr></thead>
+<tbody>
+<tr><td>Tell the ship</td><td>The post</td><td>Done. It turned away.</td></tr>
+<tr><td>Find the Equals</td><td>Whoever is watching</td><td>When it comes up</td></tr>
+<tr><td>Keep the question about the Flats</td><td>The Flats</td><td>Later in the afternoon</td></tr>
+<tr><td>Thank the correspondent</td><td>The secretary</td><td>Once there is a secretary</td></tr>
+<tr><td>Finish the explanation</td><td>The Colons</td><td>Morning</td></tr>
+<tr><td>Go on</td><td>The world</td><td>Ongoing</td></tr>
+</tbody>
+</table>
+
+<p>The meeting closed at dusk, which reached each member separately and in order from the east. Nobody
+left. The Hash thanked those present for coming, and those absent for being somewhere, and went on being
+wherever the light fell.</p>
+
+<div class="sign">
+<p class="hand" role="img" aria-label="signed with three hash marks">###</p>
+<p class="fig">Signed as a true record, by the chair, or by whatever land was in it at the time.</p>
+</div>
+
+<footer>
+<p><sup>*</sup> Here, as it turns out. The Caps have been told and are not satisfied.</p>
+<p><a href="./">Back to the world</a>, which is still in session and has never once adjourned.</p>
+</footer>
+</main>
+</body>
+</html>
