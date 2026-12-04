@@ -20013,6 +20013,116 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 <style>
+  /* The lodger. It has no heading and no part of the book, and is not in the index. It lives above the top
+     edge of the glass and comes down only when the reader has been still long enough to be taken for furniture. */
+  #lodger { position: fixed; top: 0; left: 30%; z-index: 5; width: 0; pointer-events: none; color: #8d94a8;
+            transform: translateY(-110%); transition: transform 1.1s cubic-bezier(0.5, 0, 0.9, 0.4); }
+  #lodger.down { transform: translateY(0); transition: transform 11s cubic-bezier(0.25, 0.6, 0.3, 1); }
+  #lodger.home { transition-duration: 14s; transition-timing-function: linear; }
+  #lodger div { position: relative; height: 100%; transform-origin: 50% 0; }
+  #lodger.down div { animation: lodge 6.5s ease-in-out infinite alternate; }
+  #lodger div::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0.7rem; border-left: 1px solid;
+                        opacity: 0.45; }
+  #lodger svg { position: absolute; left: -0.6rem; bottom: 0; width: 1.2rem; height: 1.2rem; overflow: visible; }
+  #lodger svg path { fill: none; stroke: currentColor; stroke-width: 0.9; stroke-linecap: round; }
+  #lodger svg ellipse, #lodger svg circle { fill: currentColor; }
+  #lodger.down svg g { animation: knit 0.9s ease-in-out infinite alternate; transform-origin: 12px 10px; }
+  @keyframes lodge { from { transform: rotate(-1.1deg); } to { transform: rotate(1.3deg); } }
+  @keyframes knit { from { transform: scaleY(1); } to { transform: scaleY(0.82); } }
+  #gossamer { position: fixed; top: 0; right: 0; z-index: 5; width: 5.5rem; height: 5.5rem; pointer-events: none; transform: scaleX(-1);
+         color: #8d94a8; opacity: 0.55; overflow: visible; }
+  #gossamer path { fill: none; stroke: currentColor; stroke-width: 0.6; stroke-linecap: round;
+              stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 5s ease-in-out; }
+  #gossamer path.spun { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    #lodger, #lodger.down, #lodger.home, #gossamer path { transition-duration: 0.01s; }
+    #lodger.down div, #lodger.down svg g { animation: none; }
+  }
+  @media screen and (prefers-color-scheme: light) { #lodger, #gossamer { color: #6a6f7d; } }
+  @media (forced-colors: active) { #lodger, #gossamer { color: CanvasText; } }
+  @media print { #lodger, #gossamer { display: none; } }
+</style>
+<div id="lodger" aria-hidden="true"><div><svg viewBox="0 0 24 24"><g>
+  <path d="M10 11 L4 6 L2 9 M10 12.5 L3 11 L1 14 M10 14 L3 16 L2 20 M10.5 15.5 L6 20 L6 23"/>
+  <path d="M14 11 L20 6 L22 9 M14 12.5 L21 11 L23 14 M14 14 L21 16 L22 20 M13.5 15.5 L18 20 L18 23"/>
+  </g><ellipse cx="12" cy="10" rx="3.4" ry="4.2"/><circle cx="12" cy="16" r="2.3"/></svg></div></div>
+<svg id="gossamer" viewBox="0 0 80 80" aria-hidden="true"></svg>
+<script>
+// The lodger. It waits for the reader to stop: no wheel, no key, no hand on the glass. Then it lets itself down
+// on one thread to see what is being read, and hangs there. Any movement at all and it is back up the thread
+// a good deal faster than it came. Left quite alone it finishes reading, goes home at its own pace, and puts
+// another round on the web in the corner behind the ribbon, which is how it keeps count of the readers who were no trouble.
+// The web is swept whenever the page is opened afresh. Nobody has owned up to the sweeping.
+(function () {
+  var lodger = document.getElementById('lodger'), web = document.getElementById("gossamer");
+  if (!lodger || !web || !window.addEventListener || !document.createElementNS) return;
+  var NS = 'http://www.w3.org/2000/svg', rounds = 0, state = 'up', timer = 0, px = -1, py = -1, visits = 0;
+  function strand(d) {
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d); p.setAttribute('pathLength', '1');
+    web.appendChild(p);
+    // Laid first and drawn after, so that the drawing can be watched by anyone still not moving.
+    setTimeout(function () { p.setAttribute('class', 'spun'); }, 60);
+  }
+  function at(r, k) { var a = k * Math.PI / 8; return [r * Math.cos(a), r * Math.sin(a)]; }
+  function spin() {
+    var k, a, b, c, d = '', r;
+    if (rounds > 4) return;
+    if (rounds === 0) {
+      // The spokes, from the corner outward. Five of them: a corner is only a quarter of anywhere.
+      for (k = 0; k <= 4; k++) { a = at(76 - (k % 2) * 9, k); strand('M0 0 L' + a[0].toFixed(1) + ' ' + a[1].toFixed(1)); }
+    } else {
+      // One round, sagging a little toward the corner between each spoke and the next, as they do.
+      r = 6 + rounds * 15;
+      a = at(r, 0); d = 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1);
+      for (k = 1; k <= 4; k++) {
+        b = at(r, k); c = at(r * 0.8, k - 0.5);
+        d += ' Q' + c[0].toFixed(1) + ' ' + c[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
+      }
+      strand(d);
+    }
+    rounds++;
+  }
+  function wait(ms, then) { clearTimeout(timer); timer = setTimeout(then, ms); }
+  function patience() { return visits === 0 ? 50000 : 70000 + Math.random() * 80000; }
+  function descend() {
+    if (document.hidden) { wait(patience(), descend); return; }
+    var w = window.innerWidth || 800, h = window.innerHeight || 600;
+    // Not over the ribbon, and not over its own web: somewhere in the middle two thirds, a third of the way down.
+    lodger.style.left = Math.round(w * (0.2 + Math.random() * 0.55)) + 'px';
+    lodger.style.height = Math.round(h * (0.22 + Math.random() * 0.2)) + 'px';
+    lodger.className = '';
+    void lodger.offsetWidth;
+    lodger.className = 'down';
+    state = 'down'; visits++;
+    // Two minutes is its idea of a chapter.
+    wait(120000, function () {
+      state = 'home';
+      lodger.className = 'home';
+      spin();
+      wait(patience() + 14000, descend);
+    });
+  }
+  function startle() {
+    if (state === 'down') { state = 'up'; lodger.className = ''; }
+    if (state !== 'home') wait(patience(), descend);
+  }
+  function moved(e) {
+    // A mouse that has only been breathed on does not count. It has to have gone somewhere.
+    var x = e.clientX, y = e.clientY, far = px < 0 || Math.abs(x - px) + Math.abs(y - py) > 6;
+    px = x; py = y;
+    if (far) startle();
+  }
+  window.addEventListener('scroll', startle, { passive: true });
+  window.addEventListener('keydown', startle);
+  window.addEventListener('pointerdown', startle, { passive: true });
+  window.addEventListener('touchstart', startle, { passive: true });
+  window.addEventListener('mousemove', moved, { passive: true });
+  document.addEventListener('visibilitychange', startle);
+  wait(patience(), descend);
+})();
+</script>
+<style>
   /* The same request, for the things a second pull cannot reach: a line under whatever can be followed, since
      colour alone was telling them apart, and no fading-out of anything that was only ever half there. */
   @media (prefers-contrast: more) {
