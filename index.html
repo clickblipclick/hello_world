@@ -17049,6 +17049,164 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="bones">
+<style>
+  #bones { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #bones h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #c9a37a; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #bones p, #bones summary { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #bones p.lede { color: #6b7388; font-style: italic; }
+  #bones summary { cursor: pointer; color: #c9a37a; }
+  #bones .bone, #bonebox button { display: inline-flex; vertical-align: middle; margin: 0 0.15rem 0.4rem 0; padding: 0;
+              background: #ece6d4; color: #1a1f2e; border: 1px solid #8a8473; border-radius: 0.3rem;
+              font: 1.05rem/1 Georgia, "Times New Roman", serif; letter-spacing: 0; }
+  #bones .bone > span, #bonebox button > span { display: block; width: 1.7rem; padding: 0.45rem 0; text-align: center; }
+  #bones .bone > span + span, #bonebox button > span + span { border-left: 1px solid #8a8473; }
+  /* A double goes down crosswise, as doubles do. */
+  #bones .dbl { flex-direction: column; }
+  #bones .dbl > span { padding: 0.2rem 0; }
+  #bones .bone.dbl > span + span, #bonebox button.dbl > span + span { border-left: 0; border-top: 1px solid #8a8473; }
+  #bonebox button { cursor: pointer; margin-right: 0.5rem; }
+  #bonebox.live button:disabled { opacity: 0.2; cursor: default; }
+  #bonetable { min-height: 3rem; border-left: 1px solid #263048; padding-left: 0.9rem; margin: 0 0 0.9rem; overflow-x: auto; }
+  #bonetable p { white-space: nowrap; margin: 0 0 0.3rem; }
+  #bonetable .bone { margin-right: 0; }
+  #bones .clerk { color: #d9cfa6; min-height: 1.55em; }
+  #bones .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #bones h2, #bones summary { color: #8a5a2b; border-color: #cfc8b6; }
+    #bones p { color: #3d4353; }
+    #bones p.lede, #bones .small { color: #6a6f7d; }
+    #bones .bone, #bonebox button { background: #fffdf6; }
+    #bonetable { border-color: #cfc8b6; }
+    #bones .clerk { color: #8a6a1f; }
+  }
+  @media print {
+    #bones h2, #bones p, #bones summary { color: #000; border-color: #000; }
+    #bones .bone, #bonebox button { background: #fff; color: #000; border-color: #000; }
+    #bones .ctl { display: none; }
+  }
+</style>
+<h2>The dominoes</h2>
+<p class="lede">A set, with letters where the pips would be. Take the greeting without its space and every two
+   neighbours in it make a tile. A set has one of each tile and no more, which is the whole difficulty.</p>
+<p id="bonebox" aria-label="the box: eight tiles">
+  <button type="button" disabled data-t="he" aria-label="tile: h and e"><span>h</span><span>e</span></button>
+  <button type="button" disabled data-t="or" aria-label="tile: o and r"><span>o</span><span>r</span></button>
+  <button type="button" disabled data-t="ll" class="dbl" aria-label="tile: double l"><span>l</span><span>l</span></button>
+  <button type="button" disabled data-t="ld" aria-label="tile: l and d"><span>l</span><span>d</span></button>
+  <button type="button" disabled data-t="ow" aria-label="tile: o and w"><span>o</span><span>w</span></button>
+  <button type="button" disabled data-t="el" aria-label="tile: e and l"><span>e</span><span>l</span></button>
+  <button type="button" disabled data-t="rl" aria-label="tile: r and l"><span>r</span><span>l</span></button>
+  <button type="button" disabled data-t="lo" aria-label="tile: l and o"><span>l</span><span>o</span></button>
+</p>
+<p>Lay them end to end, like to like, until the box is empty. A tile may be turned round. A line may grow
+   at either end. One line, if you can.</p>
+<div id="bonetable"></div>
+<p class="clerk" id="boneclerk" aria-live="polite"></p>
+<p class="ctl"><button type="button" id="boneline" hidden>Begin another line</button>
+   <button type="button" id="boneup" hidden>Take them up</button></p>
+<details>
+<summary>Why it will not go in one</summary>
+<p>Count the ends. A letter in the middle of a line is used two at a time, once by the tile coming in and
+   once by the tile going out, so a letter the set holds an odd number of is left with one over, and the
+   one over has to stick out at the end of something. This set has four such: one h, one w, one d, and
+   three o. A line has two ends. Four ends is two lines, however they are shuffled.</p>
+<p>The best that can be done is the two words, side by side:
+   <span class="bone"><span>h</span><span>e</span></span><span class="bone"><span>e</span><span>l</span></span><span class="bone dbl"><span>l</span><span>l</span></span><span class="bone"><span>l</span><span>o</span></span>
+   and
+   <span class="bone"><span>w</span><span>o</span></span><span class="bone"><span>o</span><span>r</span></span><span class="bone"><span>r</span><span>l</span></span><span class="bone"><span>l</span><span>d</span></span>.
+   The tile that would join them is o and w, the o that hello stops on and the w that world starts with.
+   It is on the table already, three tiles along, the other way round, beginning the second word. A set
+   has one of each.</p>
+<p>So that is what the space is. Nothing was left out there. It is the width of one tile, kept clear
+   for a tile that is busy.</p>
+</details>
+<p class="small">Laid in a hurry they come out as hellow and orld, which is the same eight tiles and the same trouble.
+   The double goes crosswise. It always has, and nobody at the table can say why.</p>
+<script>
+// The Dominoes: eight tiles in a box, a table, and the rule that like goes against like. The box is on the
+// page already; this lets the tiles be picked up.
+(function () {
+  var box = document.getElementById('bonebox'), table = document.getElementById('bonetable'),
+      clerk = document.getElementById('boneclerk'), again = document.getElementById('boneline'),
+      up = document.getElementById('boneup');
+  if (!box || !table || !clerk || !again || !up) return;
+  var tiles = [].slice.call(box.querySelectorAll('button')), lines, left,
+      count = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+  function read(l) { return l.map(function (t, i) { return i ? t[1] : t[0] + t[1]; }).join(''); }
+  function turned(s) { return s.split('').reverse().join(''); }
+  function draw() {
+    table.textContent = '';
+    lines.forEach(function (l) {
+      if (!l.length) return;
+      var row = document.createElement('p');
+      row.setAttribute('role', 'img');
+      row.setAttribute('aria-label', 'a line of tiles reading ' + read(l));
+      l.forEach(function (t) {
+        var b = document.createElement('span'), x = document.createElement('span'), y = document.createElement('span');
+        b.className = t[0] === t[1] ? 'bone dbl' : 'bone';
+        x.textContent = t[0]; y.textContent = t[1];
+        b.appendChild(x); b.appendChild(y); row.appendChild(b);
+      });
+      table.appendChild(row);
+    });
+    again.disabled = !left || !lines[lines.length - 1].length;
+    up.disabled = left === tiles.length;
+  }
+  function finish() {
+    lines.forEach(function (l) {
+      var back = turned(read(l));
+      if (back === 'hello' || back === 'world') { l.reverse(); l.forEach(function (t) { t.reverse(); }); }
+    });
+    draw();
+    var words = lines.map(read).sort();
+    if (words.length === 1) clerk.textContent = 'One line. That cannot be done. Count the tiles in the box.';
+    else if (words.join(' ') === 'hello world')
+      clerk.textContent = 'Hello, and world. Two lines, and between them a gap one tile wide. The tile is not in the box.';
+    else if (words.length === 2)
+      clerk.textContent = 'All eight down, in two lines: ' + words.join(' and ') + '. Two is as few as it goes.';
+    else clerk.textContent = 'All eight down, in ' + count[words.length] + ' lines. Two would have done. One would not.';
+  }
+  function play(btn) {
+    var a = btn.getAttribute('data-t').charAt(0), b = btn.getAttribute('data-t').charAt(1),
+        l = lines[lines.length - 1];
+    if (!l.length) l.push([a, b]);
+    else {
+      var s = read(l), L = s.charAt(0), R = s.charAt(s.length - 1);
+      if (a === R) l.push([a, b]);
+      else if (b === R) l.push([b, a]);
+      else if (b === L) l.unshift([a, b]);
+      else if (a === L) l.unshift([b, a]);
+      else {
+        clerk.textContent = 'The ' + a + ' and ' + b + ' will not go. This line ends in ' +
+          (L === R ? L + ' both ways' : L + ' and in ' + R) + '.';
+        return;
+      }
+    }
+    btn.disabled = true; left--;
+    if (!left) return finish();
+    draw();
+    clerk.textContent = 'Down. It reads ' + read(l) + ', or ' + turned(read(l)) + ' from across the table. ' +
+      count[left].charAt(0).toUpperCase() + count[left].slice(1) + ' in the box.';
+  }
+  function reset() {
+    lines = [[]]; left = tiles.length;
+    tiles.forEach(function (t) { t.disabled = false; });
+    draw();
+    clerk.textContent = 'Eight tiles, face up. Touch one to lay it.';
+  }
+  tiles.forEach(function (t) { t.addEventListener('click', function () { play(t); }); });
+  again.addEventListener('click', function () {
+    lines.push([]); again.disabled = true;
+    clerk.textContent = 'A second beginning. Any tile may start it.';
+  });
+  up.addEventListener('click', reset);
+  box.className = 'live'; again.hidden = false; up.hidden = false;
+  reset();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
