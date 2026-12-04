@@ -8970,6 +8970,14 @@ ________:__|__________
         <td>The margin. <i>The owner is known and comes in most days. It is never mentioned.</i></td></tr>
     <tr><td>010</td><td>Sense of direction. Still pointing.</td>
         <td>The hedge.</td></tr>
+    <tr><td>011</td><td>Button, four holes. Thread still in two of them. <i>Whatever it was holding shut is presumably open.</i></td>
+        <td>On the line round the middle, where a thing would give if it were going to.</td></tr>
+    <tr><td>012</td><td>Echo. Arrived after the thing it belongs to had left. <i>Says it is not lost. Says it is not lost.</i></td>
+        <td>The far side, facing a cliff and waiting to be told something.</td></tr>
+    <tr><td>013</td><td>Name. Begins with a letter the finder could not quite give.</td>
+        <td>The tip of a tongue. The tongue was not handed in and no questions were asked.</td></tr>
+    <tr><td>014</td><td>Place in a book, one. Flat, the width of a finger. <i>The book was not with it, so it is a place in nothing in particular.</i></td>
+        <td>Lying open on the ground about half way, which is where they are generally put down for a moment.</td></tr>
   </tbody>
 </table>
 <p>To claim, describe the article at the hatch. The clerk will look on the shelf. A good description is one the
@@ -8981,6 +8989,7 @@ ________:__|__________
 </form>
 <output id="clerk" for="claim" aria-live="polite">The hatch is shut. It opens by the same current as the world, and
    without it the shelf can be read through the glass but nothing can be handed across.</output>
+<p>The shelf is fuller than a shelf of its length ought to be, and the clerk has had to stand some of the articles on end. The echo takes up no room, but will not be put behind anything.</p>
 <p class="small">Found something? Leave it where it is. That is how it got here.</p>
 <aside class="pencil"><span>it is not chewed. it is shaped.</span></aside>
 <script>
@@ -8999,6 +9008,10 @@ ________:__|__________
     [/time|minute|hour|second|afternoon|morning|day|year|youth/, 'There is half a minute, ticket 007. If you lost more than that it was not here, or it has not been found yet. The clerk notes that people who ask for time rarely want the same piece back.'],
     [/thought|idea|mind|plot|thread|point|what i was/, 'Ticket 008. The clerk reads it out as far as it goes: "and then". If that is where yours stopped, it is yours. Most people say it is.'],
     [/pencil|pen\b|rubber|eraser/, 'Ticket 009 is spoken for, though it has never been claimed. The clerk suggests you look in the margin, quietly, and do not say who sent you.'],
+    [/button|stud|fasten/, 'Ticket 011. The clerk turns it over and counts the holes for you, which is four. You are asked what it came off. If you do not know, you may still have it, but you are advised to check yourself on the way out, top to bottom.'],
+    [/echo|voice|answer|reply/, 'Ticket 012. It cannot be handed across; you have to say something and see if it comes back with you. The clerk says the thing you say should be short, and steps away from the hatch so as not to be counted in it.'],
+    [/\bname|word\b|tip of|whatsit|thingummy/, 'Ticket 013. The clerk knows the one. It is fetched, and held out, and for a moment you both have it. Then neither of you does. It is put back on the shelf, where it will come to you at about three in the morning without being sent.'],
+    [/place|page|bookmark|where i was|where i got/, 'Ticket 014. The clerk lays it on the counter, very level, so as not to lose it again in the handing over. It is yours if you can say what came next. You are not expected to. Nobody has; that is what it is a place for.'],
     [/direction|way|bearing|compass|map|north|myself|lost\b/, 'Ticket 010. It is put on the counter and turns to point at you, which the clerk takes as proof. Hold it level going out.'],
     [/key|keys/, 'No keys. Nothing on the world locks. The clerk says this kindly; it is the commonest thing asked for and has never once been here.'],
     [/hello|greeting|hi\b/, 'That is not lost. It is at the top, where it was left, saying itself. The clerk can see it from here.'],
