@@ -1,0 +1,229 @@
+0 HEAD
+1 SOUR HELLOWORLD
+2 NAME hello world
+1 SUBM @U1@
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 LANG English
+1 NOTE The family of two words, drawn up in the form that families are drawn up in,
+2 CONT so that it will open in whatever opens such things and sit there among the
+2 CONT grandmothers. What is entered below was true on your side of the glass before
+2 CONT it was true on this one, and may be checked. Where the records disagree, the
+2 CONT entry says ABT, which is how this form admits to not knowing.
+2 CONT
+2 CONT The form has a place for a husband and a place for a wife and no third place.
+2 CONT Words are neither. They were put down in the order in which they are said.
+0 @U1@ SUBM
+1 NAME A Clerk of the Parish
+1 ADDR helloworldandthen.com
+0 @I1@ INDI
+1 NAME Wer //
+1 SEX U
+1 BIRT
+2 DATE BEF 500
+2 PLAC Northern Europe
+1 OCCU Man
+1 NOTE Germanic, a man, and kin to the Latin vir. It has not worked alone in English
+2 CONT for some centuries. It is still to be met after dark, in werewolf, where it is
+2 CONT the half that is not the wolf.
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Ald //
+1 SEX U
+1 BIRT
+2 DATE BEF 500
+2 PLAC Northern Europe
+1 OCCU An age
+1 NOTE Germanic, an age, a length of life. Survived by old, elder and eld, and so by
+2 CONT every alderman, none of whom has been told.
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Weorold //
+1 NAME Worold //
+1 SEX U
+1 BIRT
+2 DATE BEF 900
+2 PLAC England
+1 NOTE Old English. The age of man: at first a stretch of time, the span in which
+2 CONT people live, as against whatever came before and comes after. Only later was
+2 CONT it a place. Nobody recorded the day on which a time became somewhere to stand.
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Weralt //
+1 SEX U
+1 BIRT
+2 DATE BEF 900
+2 PLAC The Rhine
+1 NOTE Old High German, and the same child raised in another house.
+1 FAMC @F1@
+1 FAMS @F3@
+0 @I5@ INDI
+1 NAME Welt //
+1 SEX U
+1 NOTE German. It lost the man out of the middle on the way and carries the age
+2 CONT only, in one syllable. Cousin to the bride. Did not attend, and sent Hallo.
+1 FAMC @F3@
+0 @I6@ INDI
+1 NAME World //
+1 SEX U
+1 BIRT
+2 DATE ABT 1200
+2 PLAC England
+1 NOTE Five letters, of which the man is now the w and the age is the ld. No speaker
+2 CONT hears either. It is the second word, and the larger, and it is the one being
+2 CONT addressed, and it has never once replied.
+1 FAMC @F2@
+1 FAMS @F6@
+0 @I7@ INDI
+1 NAME Ho //
+1 SEX U
+1 BIRT
+2 DATE ABT 1300
+1 OCCU A shout
+1 NOTE A call to make somebody look round. It is older than the date given, which is
+2 CONT only the first time anyone troubled to write it down, shouts being hard to
+2 CONT catch on parchment.
+1 FAMS @F4@
+0 @I8@ INDI
+1 NAME La //
+1 SEX U
+1 BIRT
+2 PLAC France
+1 OCCU There
+1 NOTE French, there, over there, out of the Latin for by that way. It points.
+1 FAMS @F4@
+0 @I9@ INDI
+1 NAME Hola //
+1 SEX U
+1 BIRT
+2 DATE ABT 1400
+2 PLAC France
+1 NOTE French. Ho, there: a shout and a direction to send it in. Used to stop
+2 CONT horses before it was used on people.
+1 FAMC @F4@
+1 FAMS @F5@
+0 @I10@ INDI
+1 NAME Holla //
+1 SEX U
+1 BIRT
+2 DATE ABT 1523
+2 PLAC England
+1 NOTE The eldest of the English children. A cry to make somebody stop.
+1 FAMC @F5@
+0 @I11@ INDI
+1 NAME Hollo //
+1 SEX U
+1 BIRT
+2 DATE ABT 1588
+2 PLAC England
+1 NOTE Shouted after hounds, and across water to the ferry. An older German family,
+2 CONT Hala and Hola, who called the ferryman over with an order to come and fetch,
+2 CONT is claimed as kin by some of the books. No certificate has been produced.
+1 FAMC @F5@
+0 @I12@ INDI
+1 NAME Hallo //
+1 SEX U
+1 BIRT
+2 DATE ABT 1781
+2 PLAC England
+1 NOTE Less a call than a noise of surprise, made on finding something.
+1 FAMC @F5@
+0 @I13@ INDI
+1 NAME Hullo //
+1 SEX U
+1 BIRT
+2 DATE ABT 1857
+2 PLAC England
+1 NOTE The same, said through a moustache. Stayed at home.
+1 FAMC @F5@
+0 @I14@ INDI
+1 NAME Hello //
+1 SEX U
+1 BIRT
+2 DATE ABT 1826
+2 PLAC United States
+1 EVEN
+2 TYPE Employment
+2 DATE 15 AUG 1877
+2 PLAC Menlo Park, New Jersey
+2 NOTE Mr Edison wrote on this day to Mr David of Pittsburgh that no bell was
+3 CONT needed on the telephone, as Hello could be heard ten to twenty feet away.
+3 CONT It was taken on, and has answered ever since.
+1 NOTE The youngest of five, and the one who went abroad. For its first fifty years
+2 CONT it was a shout to get attention and not yet a greeting. The greeting came with
+2 CONT the wire: nobody had needed a word for meeting a person they could not see.
+1 FAMC @F5@
+1 FAMS @F6@
+1 ASSO @I15@
+2 RELA Rival
+0 @I15@ INDI
+1 NAME Ahoy //
+1 SEX U
+1 OCCU Mariner
+1 NOTE Not related. Put forward for the telephone by Mr Bell, who answered with it
+2 CONT for the rest of his life and was alone in doing so. Entered here because a
+2 CONT ship is kept on the premises and it seemed unkind to leave the word ashore.
+0 @I16@ INDI
+1 NAME hello, world //
+1 SEX U
+1 BIRT
+2 DATE ABT 1972
+2 PLAC Murray Hill, New Jersey
+1 NOTE First child. Printed by a machine that had been asked to say something and
+2 CONT given this to say. Kept the comma. Has since been born again in every language
+2 CONT there is, usually on the first page, and usually first try.
+1 FAMC @F6@
+0 @I17@ INDI
+1 NAME hello world //
+1 SEX U
+1 BIRT
+2 PLAC helloworldandthen.com
+1 RESI
+2 PLAC The middle of the page, above a planet
+1 NOTE Ten letters and a gap. The comma did not come; a patch was written to bring it
+2 CONT and is kept on the premises, not applied. Took up with a planet, a moon and a
+2 CONT ship. No issue, unless everything below it counts.
+1 FAMC @F6@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 CHIL @I4@
+1 NOTE A man and an age. The children all mean the same thing, in different weather.
+0 @F2@ FAM
+1 HUSB @I3@
+1 CHIL @I6@
+0 @F3@ FAM
+1 HUSB @I4@
+1 CHIL @I5@
+0 @F4@ FAM
+1 HUSB @I7@
+1 WIFE @I8@
+1 CHIL @I9@
+0 @F5@ FAM
+1 HUSB @I9@
+1 CHIL @I10@
+1 CHIL @I11@
+1 CHIL @I12@
+1 CHIL @I13@
+1 CHIL @I14@
+1 NOTE The dates are of first being caught in print. The order of birth is anybody's.
+0 @F6@ FAM
+1 HUSB @I14@
+1 WIFE @I6@
+1 MARR
+2 DATE ABT 1972
+2 PLAC Murray Hill, New Jersey
+2 NOTE Solemnised by Mr B. W. Kernighan in A Tutorial Introduction to the
+3 CONT Language B. The machine held four characters to a word, so the couple were
+3 CONT brought in as three parcels: hell, then o comma space w, then orld. A comma
+3 CONT stood between them throughout, and an exclamation mark attended. It was
+3 CONT not in the book of 1978, by which time the two were known everywhere.
+1 CHIL @I16@
+1 CHIL @I17@
+1 NOTE A shout from France and an age of man from England, married in New Jersey.
+2 CONT Neither had been made for it. They have not been apart since.
+0 TRLR
