@@ -17807,6 +17807,140 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="stone">
+<style>
+  #stone { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #stone h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #stone p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #stone p.lede { color: #6b7388; font-style: italic; }
+  /* The slab. Sixty-two characters across, and the type sized so that sixty-two always fit. */
+  #stone pre { margin: 1.4rem 0 1rem; padding: 0; color: #8d94a8; background: #131b2e; text-align: left;
+               overflow: hidden; user-select: none; border: 1px solid #263048; border-bottom-width: 3px;
+               font: calc((min(100vw, 30rem) - 3rem - 2px) / 37.6)/1.15 ui-monospace, Menlo, Consolas, monospace; }
+  #stone pre b { font-weight: normal; color: #d9cfa6; }
+  #stone pre i { font-style: normal; color: #5f8f6a; }
+  #stone label { display: block; font-size: 0.95rem; font-style: italic; color: #6b7388; margin: 0 0 0.3rem; }
+  #stone input[type="range"] { display: block; width: 100%; margin: 0 0 0.8rem; accent-color: #7fb7a4; }
+  #stone output { display: block; font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac;
+                  min-height: 4.7em; margin: 0 0 0.9rem; }
+  #stone output b { font-weight: normal; color: #d9cfa6; }
+  #stone .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #stone h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #stone p, #stone output { color: #3d4353; }
+    #stone pre { color: #5a6070; background: #e6e0cf; border-color: #cfc8b6; }
+    #stone pre b, #stone output b { color: #1c2030; }
+    #stone pre i { color: #4d7a3a; }
+    #stone p.lede, #stone label, #stone .small { color: #6a6f7d; }
+    #stone input[type="range"] { accent-color: #2f6f5e; }
+  }
+  @media print {
+    #stone h2, #stone p, #stone pre, #stone pre b, #stone pre i, #stone output { color: #000; border-color: #000; }
+    #stone pre { background: none; }
+    #stone label, #stone input { display: none; }
+  }
+</style>
+<h2>The stone</h2>
+<p class="lede">Everything on this page is kept in light, which costs nothing and lasts as long as somebody
+   pays for it. One copy was ordered in something slower.</p>
+<p>The mason asked how many letters, was told ten, and charged for eleven, the gap being harder to cut
+   than it looks. Capitals, because a chisel does not do curves for pleasure. It was set up out of doors,
+   facing the weather, which is the only reader a stone can count on.</p>
+<pre id="slab" role="img" aria-label="A slab of stone with HELLO WORLD cut into it in capitals, on two lines."></pre>
+<noscript><p class="small">The stone is cut by a script, and without one the slab has not been delivered.
+   The mason says Thursday. The mason has said Thursday before.</p></noscript>
+<label for="stone-age">Leave it out in the weather for a while</label>
+<input type="range" id="stone-age" min="0" max="500" step="1" value="0">
+<output id="stone-says" for="stone-age"></output>
+<p class="small">The slide is not even. The first inch is a lifetime and the last is most of what there has
+   been so far, because that is how stone keeps time: quickly at the start, while it still has corners.</p>
+<script>
+(function () {
+  var slab = document.getElementById('slab'), age = document.getElementById('stone-age'),
+      says = document.getElementById('stone-says');
+  if (!slab || !age || !says) return;
+  var GLYPH = {
+    H: ['X...X', 'X...X', 'X...X', 'XXXXX', 'X...X', 'X...X', 'X...X'],
+    E: ['XXXXX', 'X....', 'X....', 'XXXX.', 'X....', 'X....', 'XXXXX'],
+    L: ['X....', 'X....', 'X....', 'X....', 'X....', 'X....', 'XXXXX'],
+    O: ['.XXX.', 'X...X', 'X...X', 'X...X', 'X...X', 'X...X', '.XXX.'],
+    W: ['X...X', 'X...X', 'X...X', 'X.X.X', 'X.X.X', 'XX.XX', 'X...X'],
+    R: ['XXXX.', 'X...X', 'X...X', 'XXXX.', 'X.X..', 'X..X.', 'X...X'],
+    D: ['XXXX.', 'X...X', 'X...X', 'X...X', 'X...X', 'X...X', 'XXXX.']
+  };
+  var LINES = ['HELLO', 'WORLD'], COLS = 62, ROWS = 21, LEFT = 2, TOP = 2;
+  // The same stone for everybody. A slab is not shuffled between visitors; it has its soft places
+  // and its hard ones from the quarry, and they are worked out here from where each one lies.
+  function grain(r, c, salt) {
+    var n = Math.sin(r * 127.1 + c * 311.7 + salt * 74.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  // cut[r][c] is how long that piece of a letter will last, counted in noughts: 2 is a hundred years.
+  var cut = [], r, c, k, g, x, ln;
+  for (r = 0; r < ROWS; r++) { cut.push([]); for (c = 0; c < COLS; c++) cut[r].push(0); }
+  var cell = [];
+  for (ln = 0; ln < 2; ln++) for (k = 0; k < 5; k++) for (g = 0; g < 7; g++) for (x = 0; x < 5; x++) {
+    if (GLYPH[LINES[ln][k]][g][x] === 'X') cell.push([TOP + ln * 10 + g, k * 6 + x, LINES[ln][k]]);
+  }
+  function has(rr, xx) { for (var i = 0; i < cell.length; i++) if (cell[i][0] === rr && cell[i][1] === xx) return 1; return 0; }
+  var total = 0;
+  cell.forEach(function (q) {
+    // A stroke with company on every side is sheltered. An end, or a corner, is where the rain starts.
+    var near = has(q[0] - 1, q[1]) + has(q[0] + 1, q[1]) + has(q[0], q[1] - 1) + has(q[0], q[1] + 1);
+    // And a ring has no end to start at, which is all that can be said for the letter o.
+    var life = Math.min(4.97, 1.3 + 2.1 * grain(q[0], q[1], 1) + 0.3 * near + (q[2] === 'O' ? 1.1 : 0));
+    cut[q[0]][LEFT + q[1] * 2] = life;
+    cut[q[0]][LEFT + q[1] * 2 + 1] = life + 0.12 * (grain(q[0], q[1], 2) - 0.5);
+    total += 2;
+  });
+  function years(v) { return v === 0 ? 0 : Math.round(Math.pow(10, v / 100)); }
+  function words(n) {
+    var s = String(n), out = '';
+    while (s.length > 3) { out = ',' + s.slice(-3) + out; s = s.slice(0, -3); }
+    return s + out;
+  }
+  var TOLD = [
+    [1, 'Cut this morning. The dust is still lying in the letters, and the mason has not been paid.'],
+    [12, 'A few winters. The edges are less sharp than they were, though nobody could say which.'],
+    [90, 'Within living memory, just. Somebody still knows who ordered it, and tells it wrong.'],
+    [700, 'Lichen has taken the lee side. It is read by slanting light, in the evening, or with a finger.'],
+    [6000, 'The thin places went first. Scholars agree that it is a greeting and disagree about what was greeted.'],
+    [40000, 'A few rings and some doubt. A later people has taken the rings for a count of something, and is looking for the rest of the sum.'],
+    [99999, 'Hollows, which hold the rain a little longer than the rest. Birds know about them.'],
+    [Infinity, 'A stone. It is smooth, and well thought of by sheep, who lean on it. Nothing has been lost that was not said first.']
+  ];
+  function weather() {
+    var v = +age.value, a = v / 100, y = years(v), html = '', left = 0, d, m, i, ch;
+    for (r = 0; r < ROWS; r++) {
+      for (c = 0; c < COLS; c++) {
+        d = cut[r][c] ? cut[r][c] - a : -1;
+        if (d > 0) left++;
+        m = grain(r, c, 3);
+        // Moss comes in from the foot and the left, the wet side, and does not mind what it grows over.
+        if (v > 0 && d <= 0.15 && m < (a - 1.5) / 16 + (r / ROWS) * (a / 40) - (c / COLS) * 0.04) {
+          html += '<i>' + (m * 997 % 1 < 0.5 ? ',' : m * 997 % 1 < 0.8 ? '.' : 'o') + '</i>';
+        } else if (d > 0) {
+          ch = d > 0.9 ? '#' : d > 0.45 ? '+' : d > 0.15 ? ':' : '.';
+          html += d > 0.45 ? '<b>' + ch + '</b>' : ch;
+        } else html += ' ';
+      }
+      html += '\n';
+    }
+    slab.innerHTML = html;
+    for (i = 0; y >= TOLD[i][0]; i++);
+    says.innerHTML = (y === 0 ? '<b>No time at all.</b> ' : '<b>' + words(y) + (y === 1 ? ' year.' : ' years.') + '</b> ') +
+      TOLD[i][1] + ' ' + (left === total ? 'All of the cutting holds.' :
+        left === 0 ? 'None of the cutting is left.' : 'Of ' + total + ' cuts, ' + left + ' can still be felt.');
+    slab.setAttribute('aria-label', left === 0 ? 'A slab of stone, worn smooth, with moss on it. Nothing is cut into it now.'
+      : left === total ? 'A slab of stone with HELLO WORLD cut into it in capitals, on two lines, quite fresh.'
+      : 'A slab of stone, weathered. HELLO WORLD was cut into it, and about ' + Math.round(100 * left / total) + ' parts in a hundred of the cutting remain.');
+  }
+  age.addEventListener('input', weather);
+  weather();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
