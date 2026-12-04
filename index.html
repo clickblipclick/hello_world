@@ -17325,6 +17325,205 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">Going down is the same ladder. It is said to be easier, but only by people who started at
    the top.</p>
 </section>
+<section id="sum">
+<style>
+  #sum { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #sum h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #sum p { font-size: 1rem; letter-spacing: 0; line-height: 1.6; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #sum p.lede { color: #6b7388; font-style: italic; }
+  #sum p.small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; margin-top: 1.4rem; }
+  #sum .desk { display: grid; justify-items: center; margin: 1.6rem 0 1.2rem; }
+  #sum .case { width: 13.5rem; padding: 0.9rem 0.9rem 1rem; border-radius: 0.7rem; background: #263048;
+               border: 1px solid #3a4666; box-shadow: 0 0.4rem 0 #141b2c; transition: transform 0.9s ease-in-out; }
+  #sum .case.over { transform: rotate(180deg); }
+  #sum .glass { display: flex; justify-content: flex-end; height: 2.6rem; padding: 0.35rem 0.4rem;
+                background: #a3ad92; border-radius: 0.25rem; border: 2px solid #141b2c; box-sizing: border-box; }
+  #sum .glass svg { height: 100%; width: auto; flex: none; }
+  #sum .glass line { stroke: #1c2030; stroke-width: 1.7; stroke-linecap: round; opacity: 0.07; }
+  #sum .glass circle { fill: #1c2030; opacity: 0.07; }
+  #sum .glass .on { opacity: 1; }
+  #sum .maker { font: 0.55rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.3em;
+                text-transform: uppercase; color: #6b7388; margin: 0.45rem 0 0.6rem; }
+  #sum .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+  #sum .keys button { font: 1rem ui-monospace, Menlo, Consolas, monospace; height: 2.2rem; border-radius: 0.3rem;
+                      border: 0; background: #0d1321; color: #e8e6df; box-shadow: 0 0.15rem 0 #05080f; cursor: pointer; }
+  #sum .keys button.op { color: #d9cfa6; }
+  #sum .keys button.c { color: #d98a7f; }
+  #sum .keys button:active { transform: translateY(0.1rem); box-shadow: 0 0.05rem 0 #05080f; }
+  #sum .keys button:focus-visible, #sumturn:focus-visible { outline: 2px solid #7fb7a4; outline-offset: 2px; }
+  #sumturn { margin-top: 1.5rem; font: italic 0.95rem Georgia, serif; color: #7fb7a4; background: none;
+             border: 1px solid #263048; border-radius: 2rem; padding: 0.35rem 1.1rem; cursor: pointer; }
+  #sumsays { min-height: 1.5em; margin-top: 0.8rem; font: 0.85rem ui-monospace, Menlo, Consolas, monospace;
+             color: #d9cfa6; letter-spacing: 0.08em; text-align: center; }
+  #sum table { border-collapse: collapse; margin: 0.4rem 0 1.2rem; width: 100%; }
+  #sum td { padding: 0.25rem 0; border-bottom: 1px solid #263048; font-size: 0.95rem; color: #b9b6ac; }
+  #sum td:first-child { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; width: 6.5rem; }
+  #sum td:last-child { text-align: right; font-style: italic; color: #6b7388; }
+  @media (prefers-reduced-motion: reduce) { #sum .case { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #sum h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #sum p, #sum td { color: #3d4353; }
+    #sum p.lede, #sum p.small, #sum td:last-child { color: #6a6f7d; }
+    #sum td { border-color: #cfc8b6; }
+    #sum td:first-child, #sumsays { color: #8a6a1f; }
+    #sumturn { color: #2f6f5e; border-color: #cfc8b6; }
+  }
+  @media print { #sum h2, #sum p, #sum td, #sumsays { color: #000; border-color: #000; } #sumturn { display: none; } }
+</style>
+<h2>The sum</h2>
+<p class="lede">There is one more machine that says hello, and it was never meant to say anything. It was
+   meant for the shopping.</p>
+<p>A pocket calculator has eight windows and seven strokes in each, enough for ten figures and no letters.
+   Held the wrong way up it turns out to have had some letters all along. The 4 becomes an h, the 3 an E, the
+   7 an L, and nought was always an O. So the word is a number, and the number is 0.7734. The nought in front
+   is not optional. It is the O, and the only way to make a calculator keep a nought in front is to be less
+   than one. Hello is a little over three quarters.</p>
+<div class="desk">
+<div class="case" id="sumcase">
+  <div class="glass" id="sumglass" role="img" aria-label="the display, showing 0"></div>
+  <div class="maker">eight figures &middot; no memory</div>
+  <div class="keys" id="sumkeys">
+    <button type="button" class="c" data-k="C" aria-label="clear">C</button>
+    <button type="button" class="c" data-k="B" aria-label="rub out one figure">&larr;</button>
+    <button type="button" class="op" data-k="N" aria-label="change sign">&plusmn;</button>
+    <button type="button" class="op" data-k="/" aria-label="divide">&divide;</button>
+    <button type="button" data-k="7">7</button>
+    <button type="button" data-k="8">8</button>
+    <button type="button" data-k="9">9</button>
+    <button type="button" class="op" data-k="*" aria-label="times">&times;</button>
+    <button type="button" data-k="4">4</button>
+    <button type="button" data-k="5">5</button>
+    <button type="button" data-k="6">6</button>
+    <button type="button" class="op" data-k="-" aria-label="minus">&minus;</button>
+    <button type="button" data-k="1">1</button>
+    <button type="button" data-k="2">2</button>
+    <button type="button" data-k="3">3</button>
+    <button type="button" class="op" data-k="+" aria-label="plus">+</button>
+    <button type="button" data-k="0" style="grid-column: span 2">0</button>
+    <button type="button" data-k="." aria-label="point">.</button>
+    <button type="button" class="op" data-k="=" aria-label="equals">=</button>
+  </div>
+</div>
+<button type="button" id="sumturn" aria-pressed="false">turn it over</button>
+<div id="sumsays" aria-live="polite">Key in 0.7734 and turn it over.</div>
+</div>
+<p>It does sums as well, being a calculator, and the sums come out in the same alphabet whether they were
+   meant to or not. Hello times a hundred thousand is 77340. Turn that over. It is what a person says when
+   the answer is a hundred thousand times too big.</p>
+<p>World cannot be done. There are ten figures and none of them is a w, an r or a d, whichever way up. The
+   machine can greet the thing and cannot name it. It can go round it, though, a piece at a time:</p>
+<table>
+  <tr><td>38076</td><td>all of it, near enough</td></tr>
+  <tr><td>7105</td><td>the top few inches</td></tr>
+  <tr><td>57714</td><td>where it goes up</td></tr>
+  <tr><td>5608</td><td>where it stays wet</td></tr>
+  <tr><td>53751</td><td>the parts with water all round</td></tr>
+  <tr><td>577345</td><td>what is found along the edge</td></tr>
+  <tr><td>35336</td><td>overhead, in autumn, in a V</td></tr>
+  <tr><td>5338</td><td>the ones doing most of the work</td></tr>
+</table>
+<p>The right way up, of course, they are only numbers, and 0.7734 is only seventy-seven pence and a bit.
+   Nothing about the figure changed. Somebody was bored in a mathematics lesson and looked at it from the
+   other side of the desk.</p>
+<p class="small">The point goes to the top when it is turned over. It is best not looked at.</p>
+<script>
+(function () {
+  var glass = document.getElementById('sumglass'), body = document.getElementById('sumcase'),
+      says = document.getElementById('sumsays'), turn = document.getElementById('sumturn');
+  if (!glass || !body || !document.createElementNS) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  // The seven strokes, a to g, as a clock goes and then the one across the middle.
+  var STROKES = [[3,2,9,2],[10,3,10,9],[10,11,10,17],[3,18,9,18],[2,11,2,17],[2,3,2,9],[3,10,9,10]];
+  var SHAPES = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc',
+                 '7': 'abc', '8': 'abcdefg', '9': 'abcdfg', '-': 'g', 'E': 'afged', ' ': '' };
+  // What each figure is taken for from the far side of the desk.
+  var OVER = { '0': 'O', '1': 'I', '2': 'Z', '3': 'E', '4': 'h', '5': 'S', '6': 'g', '7': 'L', '8': 'B', '9': 'G',
+               '-': '-', 'E': '3' };
+  var cells = [], i, j;
+  for (i = 0; i < 8; i++) {
+    var svg = document.createElementNS(NS, 'svg'), parts = [];
+    svg.setAttribute('viewBox', '0 0 15 20'); svg.setAttribute('aria-hidden', 'true');
+    for (j = 0; j < 7; j++) {
+      var l = document.createElementNS(NS, 'line'), s = STROKES[j];
+      l.setAttribute('x1', s[0]); l.setAttribute('y1', s[1]); l.setAttribute('x2', s[2]); l.setAttribute('y2', s[3]);
+      svg.appendChild(l); parts.push(l);
+    }
+    var dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', 13.2); dot.setAttribute('cy', 18); dot.setAttribute('r', 1);
+    svg.appendChild(dot); parts.push(dot);
+    glass.appendChild(svg); cells.push(parts);
+  }
+  var cur = '0', acc = null, op = null, fresh = true, broken = false, over = false;
+  function fit(n) {
+    if (!isFinite(n) || Math.abs(n) >= 1e8) return null;
+    var whole = Math.floor(Math.abs(n)).toString().length;
+    var t = n.toFixed(Math.max(0, 8 - whole));
+    if (t.indexOf('.') >= 0) t = t.replace(/0+$/, '').replace(/\.$/, '');
+    return t === '-0' ? '0' : t;
+  }
+  function reading(t) {
+    var out = '', k;
+    for (k = t.length - 1; k >= 0; k--) if (t.charAt(k) !== '.') out += OVER[t.charAt(k)] || '';
+    return out;
+  }
+  function show() {
+    var t = broken ? 'E' : cur, figs = [], k, m;
+    for (k = 0; k < t.length; k++) {
+      if (t.charAt(k) === '.') { if (figs.length) figs[figs.length - 1].dot = true; }
+      else figs.push({ c: t.charAt(k), dot: false });
+    }
+    while (figs.length < 8) figs.unshift({ c: ' ', dot: false });
+    for (k = 0; k < 8; k++) {
+      var shape = SHAPES[figs[k].c] || '';
+      for (m = 0; m < 7; m++) cells[k][m].setAttribute('class', shape.indexOf('abcdefg'.charAt(m)) >= 0 ? 'on' : '');
+      cells[k][7].setAttribute('class', figs[k].dot ? 'on' : '');
+    }
+    glass.setAttribute('aria-label', 'the display, showing ' + (broken ? 'an error' : t));
+    if (broken) says.textContent = over ? 'From this side the mistake is a 3.' : 'Too much for eight windows. Press C.';
+    else if (over) says.textContent = 'From this side: ' + reading(t);
+    else says.textContent = t === '0.7734' ? 'Now turn it over.' : t === '0' ? 'Key in 0.7734 and turn it over.' : ' ';
+  }
+  function work(a, b, o) { return o === '+' ? a + b : o === '-' ? a - b : o === '*' ? a * b : b === 0 ? NaN : a / b; }
+  function settle() {
+    if (op === null || fresh) return;
+    var r = fit(work(acc, parseFloat(cur), op));
+    if (r === null) { broken = true; return; }
+    cur = r; acc = parseFloat(r);
+  }
+  function press(k) {
+    if (k === 'C') { cur = '0'; acc = null; op = null; fresh = true; broken = false; }
+    else if (broken) { /* nothing until it is cleared */ }
+    else if (k >= '0' && k <= '9') {
+      if (fresh) { cur = k; fresh = false; }
+      else if (cur.replace(/[-.]/g, '').length < 8) cur = cur === '0' ? k : cur + k;
+    }
+    else if (k === '.') {
+      if (fresh) { cur = '0.'; fresh = false; }
+      else if (cur.indexOf('.') < 0 && cur.replace('-', '').length < 8) cur += '.';
+    }
+    else if (k === 'B') { if (!fresh) { cur = cur.slice(0, -1); if (cur === '' || cur === '-') cur = '0'; } }
+    else if (k === 'N') { if (cur !== '0' && cur !== '0.') cur = cur.charAt(0) === '-' ? cur.slice(1) : '-' + cur; }
+    else if (k === '=') { settle(); op = null; fresh = true; }
+    else { if (op !== null) settle(); acc = parseFloat(cur); op = k; fresh = true; }
+    show();
+  }
+  document.getElementById('sumkeys').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (b && b.getAttribute('data-k')) press(b.getAttribute('data-k'));
+  });
+  turn.addEventListener('click', function () {
+    over = !over;
+    body.className = over ? 'case over' : 'case';
+    turn.setAttribute('aria-pressed', over ? 'true' : 'false');
+    turn.textContent = over ? 'turn it back' : 'turn it over';
+    show();
+  });
+  show();
+})();
+</script>
+<noscript><p class="small">Without scripts the keys do nothing. Any calculator in any drawer will do instead.</p></noscript>
+</section>
 <section id="obits">
 <style>
   #obits { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
