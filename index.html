@@ -17600,6 +17600,122 @@ it has of being finished, and also the only way it has of being stuck.</p>
 </article>
 <p class="small">Notices for this column are taken at any hour. The subject need not exist. It is preferred.</p>
 </section>
+<section id="stare">
+<style>
+  #stare { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #stare h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #stare p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #stare p.lede { color: #6b7388; font-style: italic; }
+  #stare pre { margin: 1.4rem 0 1rem; color: #8d94a8; text-align: left; overflow: hidden; user-select: none;
+               font: calc((min(100vw, 30rem) - 3rem) / 63)/1.25 ui-monospace, Menlo, Consolas, monospace; }
+  #stare pre b { font-weight: normal; }
+  #stare pre i { font-style: normal; color: #d9cfa6; }
+  #stare.told pre b { color: #7fb7a4; background: #17223a; }
+  #stare .ask { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; align-items: center; margin: 0 0 1.2rem; }
+  #stare button { font: italic 0.95rem Georgia, serif; color: #7fb7a4; background: none; cursor: pointer;
+                  border: 1px solid #263048; padding: 0.35rem 0.9rem; }
+  #stare button:hover, #stare button:focus-visible { border-color: #7fb7a4; }
+  #stare label { font-size: 0.95rem; font-style: italic; color: #6b7388; cursor: pointer; }
+  #stare .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #stare h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #stare p { color: #3d4353; }
+    #stare pre { color: #5a6070; }
+    #stare pre i { color: #8a6a1f; }
+    #stare.told pre b { color: #1c2030; background: #dcd5c2; }
+    #stare button { color: #2f6f5e; border-color: #cfc8b6; }
+    #stare p.lede, #stare label, #stare .small { color: #6a6f7d; }
+  }
+  @media print {
+    #stare h2, #stare p, #stare pre, #stare pre i, #stare label { color: #000; border-color: #000; }
+    #stare .ask { display: none; }
+  }
+</style>
+<h2>The Long Stare</h2>
+<p class="lede">Everything else on this page is on the page. This is a little way behind it.</p>
+<p>Below is a field of letters with nothing written in it. Do not read it; it does not reward reading. Look
+   at the two marks along the top and let your eyes go slack, as though the screen were a window and the
+   thing you wanted was out in the yard. The two marks will drift and become three. Keep the middle one,
+   lower your attention without moving your eyes, and wait. The field will settle like silt, and something
+   will be standing in front of it that was not printed there.</p>
+<pre id="stare-field" role="img" aria-label="A field of scattered letters. Looked through rather than at, it shows the word hello standing in front of it."></pre>
+<noscript><p class="small">The field is sown afresh for each visitor, and the sowing needs scripts. Without
+   them the ground is left fallow, which is restful to look at in its own way.</p></noscript>
+<div class="ask">
+  <button type="button" id="stare-again">Sow it again</button>
+  <label><input type="checkbox" id="stare-tell"> I have stared long enough. Tell me.</label>
+</div>
+<p>Some people see it at once, some after a minute, and some never do and are tired of being told to
+   relax. The last group is right to be suspicious: neither eye is shown anything. Each has only the
+   letters. The word is in the disagreement between them, and exists nowhere but in whoever is looking,
+   which is the nearest this page has come to saying hello to one person at a time.</p>
+<p class="small">The letters are the ones the greeting already owned, shaken out. It works on paper. It does
+   not work with one eye shut, though that is a fair way to make it stop.</p>
+<script>
+(function () {
+  var field = document.getElementById('stare-field');
+  if (!field) return;
+  var GLYPH = {
+    h: ['X....', 'X....', 'X.XX.', 'XX..X', 'X...X', 'X...X', 'X...X'],
+    e: ['.....', '.....', '.XXX.', 'X...X', 'XXXXX', 'X....', '.XXX.'],
+    l: ['.XX..', '..X..', '..X..', '..X..', '..X..', '..X..', '.XXX.'],
+    o: ['.....', '.....', '.XXX.', 'X...X', 'X...X', 'X...X', '.XXX.']
+  };
+  var WORD = 'hello', PERIOD = 12, LIFT = 2, WIDE = 3, TALL = 2, LEFT = 13, COLS = 104, PAD = 2;
+  var INK = 'helloworldhelloworld.,:;\'';
+  // How far forward each cell of the field stands: nought for the ground, one for the word.
+  function relief() {
+    var rows = [], r, c, k, g, line;
+    for (r = 0; r < 7 * TALL + PAD * 2; r++) {
+      line = [];
+      for (c = 0; c < COLS; c++) line.push(0);
+      g = Math.floor((r - PAD) / TALL);
+      if (r >= PAD && g < 7) {
+        for (k = 0; k < WORD.length; k++) {
+          for (c = 0; c < 5 * WIDE; c++) {
+            if (GLYPH[WORD[k]][g][Math.floor(c / WIDE)] === 'X') line[LEFT + k * 6 * WIDE + c] = 1;
+          }
+        }
+      }
+      rows.push(line);
+    }
+    return rows;
+  }
+  function any() { return INK[Math.floor(Math.random() * INK.length)]; }
+  // Each letter repeats the one a fixed step to its left. Where the word stands, the step is shorter, and
+  // two eyes that have agreed on the long step are obliged to put the short one nearer. Where the word
+  // ends there is ground that only one eye could have seen, and it is given letters of its own.
+  function sow() {
+    var map = relief(), html = '', r, c, row, fresh, step, ch, up;
+    var marks = '';
+    for (c = 0; c < COLS; c++) marks += (c === 46 || c === 46 + PERIOD) ? '<i>▼</i>' : ' ';
+    html = marks + '\n\n';
+    for (r = 0; r < map.length; r++) {
+      row = []; fresh = 0; up = false;
+      for (c = 0; c < COLS; c++) {
+        if (c > 0 && map[r][c] < map[r][c - 1]) fresh = LIFT;
+        step = PERIOD - map[r][c] * LIFT;
+        if (c < step || fresh > 0) { ch = any(); fresh--; } else ch = row[c - step];
+        row.push(ch);
+        if (map[r][c] && !up) { html += '<b>'; up = true; }
+        if (!map[r][c] && up) { html += '</b>'; up = false; }
+        html += ch;
+      }
+      if (up) html += '</b>';
+      html += '\n';
+    }
+    field.innerHTML = html;
+  }
+  sow();
+  var again = document.getElementById('stare-again'), tell = document.getElementById('stare-tell');
+  again.addEventListener('click', sow);
+  tell.addEventListener('change', function () {
+    document.getElementById('stare').classList.toggle('told', tell.checked);
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
