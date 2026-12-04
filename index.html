@@ -16927,6 +16927,128 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="divide">
+<style>
+  #divide { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #divide h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #divide p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #divide p.lede, #divide p.small { color: #6b7388; font-style: italic; }
+  #divide p.small { font-size: 0.85rem; }
+  #divide pre { margin: 1.2rem 0 0.9rem; max-width: 100%; overflow-x: auto; color: #b9b6ac; padding: 0.2rem 0 0.4rem;
+                font: 1rem/1.3 ui-monospace, Menlo, Consolas, monospace; }
+  #divide pre b { font-weight: normal; color: #d9cfa6; }
+  #divide button { font: inherit; font-size: 0.85rem; letter-spacing: 0.05em; color: #7fb7a4; background: none;
+                   border: 1px solid #263048; border-radius: 0; padding: 0.3rem 0.9rem; cursor: pointer; }
+  #divide button:disabled { color: #6b7388; cursor: default; }
+  #divide button:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 2px; }
+  #divide .clerk { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; letter-spacing: 0.05em;
+                   min-height: 3em; margin-top: 0.9rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #divide h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #divide p, #divide pre { color: #3d4353; }
+    #divide p.lede, #divide p.small { color: #6a6f7d; }
+    #divide pre b { color: #8a6a1f; }
+    #divide button, #divide .clerk { color: #2f6f5e; }
+    #divide button { border-color: #cfc8b6; }
+  }
+  @media print { #divide button, #divide .clerk { display: none; }
+                 #divide h2, #divide p, #divide pre, #divide pre b { color: #000; border-color: #000; }
+                 #divide pre b { font-weight: bold; } }
+</style>
+<h2>The long division</h2>
+<p class="lede">World, divided by hello. Set out as in an exercise book, with the working shown, because the
+   marks are for the working.</p>
+<p>Give each letter its place in the alphabet and add up. Hello comes to 52: eight, five, twelve, twelve,
+   fifteen. World comes to 72. So the world is the larger, which could have been guessed, though not by
+   how little.</p>
+<pre id="dividework" role="img" aria-label="a long division of 72 by 52, worked to six decimal places: 1.384615, with twenty left over at the start and twenty left over again at the end">
+      1.384615
+   ┌───────────
+52 │ 72.000000
+     52
+     ──
+     <b>20</b> 0
+     15 6
+     ────
+       440
+       416
+       ───
+        240
+        208
+        ───
+         320
+         312
+         ───
+           80
+           52
+           ──
+           280
+           260
+           ───
+            <b>20</b></pre>
+<p><button type="button" id="dividemore" hidden>Bring down another nought</button></p>
+<p class="clerk" id="divideclerk" aria-live="polite"></p>
+<p>A hello goes into a world once, with twenty over. Twenty is not enough to say it again, so a nought
+   is brought down to help, and another, and for six places the sum looks as if it is getting somewhere.
+   Then there is twenty over. There was twenty over at the start. A sum that finds itself holding what it
+   held before can only do what it did before, and it does: three, eight, four, six, one, five, and round.</p>
+<p>So the answer is one, and then a remainder that is never used up and never grows. There is no last
+   line to rule off. It is handed in unfinished, which is allowed, with two dots over the part that repeats.</p>
+<p class="small">Done the other way up it is over sooner. The world does not go into a hello at all: nought,
+   point seven, and then twos for as long as anyone cares to write them.</p>
+<script>
+// The Long Division: the page already holds the sum worked once round. Here it is rubbed back to its first
+// line and worked again, a place at a time, by whoever is holding the pencil.
+(function () {
+  var sheet = document.getElementById('dividework'), more = document.getElementById('dividemore'),
+      clerk = document.getElementById('divideclerk');
+  if (!sheet || !more || !clerk) return;
+  var places = 0, LAST = 24, names = ['Nought', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+  function work(n) {
+    var out = [], rem = 20, d = [], zeros = '', k, i;
+    function put(s, e) {
+      s = String(s);
+      if (e === 8 && s.length > 2) s = s.slice(0, -1) + ' ' + s.slice(-1);
+      var pad = ''; for (var j = 0; j < e + 1 - s.length; j++) pad += ' ';
+      return pad + s;
+    }
+    function rule(s) { return s.replace(/\S(?:.*\S)?/, function (m) { return m.replace(/./g, '─'); }); }
+    function mark(s, r) { return r === 20 ? s.replace(/\d+$/, '<b>$&</b>') : s; }
+    for (i = 0; i < n; i++) zeros += '0';
+    out.push('     52'); out.push('     ──');
+    var line = mark(put(rem, 6), rem);
+    for (k = 1; k <= n; k++) {
+      var big = rem * 10, digit = Math.floor(big / 52), p = put(digit * 52, 7 + k);
+      d.push(digit);
+      out.push(k === 1 ? line + ' 0' : line + '0');
+      out.push(p); out.push(rule(p));
+      rem = big - digit * 52;
+      line = mark(put(rem, 7 + k), rem);
+    }
+    out.push(line);
+    var head = '      1' + (n ? '.' + d.join('') : ''), bar = '   ┌';
+    for (i = 0; i < Math.max(4, n + 5); i++) bar += '─';
+    return { text: [head, bar, '52 │ 72' + (n ? '.' + zeros : '')].concat(out).join('\n'), digit: d[n - 1], rem: rem };
+  }
+  function show() {
+    var w = work(places);
+    sheet.innerHTML = w.text;
+    sheet.scrollLeft = sheet.scrollWidth;
+    if (!places) clerk.textContent = 'Fifty-two into seventy-two goes once. Twenty over.';
+    else if (places === LAST) clerk.textContent = 'Twenty over, and the page is out of room. The sum is not.';
+    else if (places === 6) clerk.textContent = 'Five, and twenty over. That is what was over at the start.';
+    else if (w.rem === 20) clerk.textContent = 'Five, and twenty over. Again.';
+    else if (places > 6) clerk.textContent = names[w.digit] + ', as before. ' + w.rem + ' over, as before.';
+    else clerk.textContent = names[w.digit] + '. ' + w.rem + ' over.';
+    if (places === LAST) more.disabled = true;
+  }
+  more.hidden = false;
+  more.addEventListener('click', function () { if (places < LAST) { places++; show(); } });
+  show();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
