@@ -2097,6 +2097,97 @@ document.getElementById('carry').addEventListener('click', function (e) {
 <p>The At is not in the returns, being non-resident. Cloud is counted as cloud, and whatever is under it is
    not counted at all, on the principle that the enumerator did not see it. The figures are correct at the time
    of reading and at no other time. Drag the world and they are revised without complaint.</p>
+<div id="said" hidden>
+<p>There is a second count, never before taken, of the two words themselves. The page was begun to say them
+   once. It is believed to have said them since, in passing, more often than it meant to, and nobody has gone
+   down it with a pencil to see.</p>
+<p><button type="button" id="said-count">Count them</button>
+   <span id="said-step" hidden><button type="button" id="said-next">Show me the next</button>
+   <button type="button" id="said-done" hidden>That will do</button></span></p>
+<small id="said-tally" aria-live="polite"></small>
+</div>
+<style>
+  #said button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; margin: 0 0.4em 0.5em 0; cursor: pointer; }
+  #said button:hover, #said button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  /* Once the going round has begun the two buttons come along, there being no use in a guide who stays behind. */
+  #said-step.out { display: flex; position: fixed; left: 12px; bottom: 12px; z-index: 50; padding: 0.5em 0.1em 0 0.5em; background: #0d1321; }
+  #said-tally { display: block; min-height: 1.3em; margin: 0 0 1.4rem; }
+  /* Every one of them, underlined where it stands, and the one being pointed at lit. */
+  ::highlight(said) { text-decoration: underline; text-decoration-color: #d9cfa6; color: #d9cfa6; }
+  ::highlight(said-here) { background-color: #d9cfa6; color: #0d1321; }
+  @media screen and (prefers-color-scheme: light) {
+    #said button { color: #2f6f5e; border-color: #2f6f5e; }
+    #said-step.out { background: #f1ecdf; }
+    #said button:hover, #said button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    ::highlight(said) { text-decoration-color: #8a6a1f; color: #8a6a1f; }
+    ::highlight(said-here) { background-color: #8a6a1f; color: #f1ecdf; }
+  }
+</style>
+<script>
+// The second count. It goes down the whole page, top to bottom, and marks the two words wherever they stand
+// together in the reading text. Words kept in scripts and stylesheets are not entered: they were never said
+// to anyone. A hello with its world on the far side of a tag is two half-returns and is not entered either.
+(function () {
+  var box = document.getElementById('said'), count = document.getElementById('said-count'),
+      next = document.getElementById('said-next'), step = document.getElementById('said-step'),
+      done = document.getElementById('said-done'), tally = document.getElementById('said-tally');
+  if (!box || !document.createTreeWalker || !document.createRange) return;
+  box.hidden = false;
+  var found = [], at = -1, marks = window.CSS && CSS.highlights && window.Highlight ? CSS.highlights : null;
+  var WORDS = ['none', 'once', 'twice', 'three times', 'four times', 'five times', 'six times'];
+  function take() {
+    found = [];
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode && n.parentNode.nodeName;
+        return p === 'SCRIPT' || p === 'STYLE' || p === 'NOSCRIPT' || p === 'TEMPLATE' || p === 'TEXTAREA'
+          ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    }), n, m, re = /hello,?\s+world/gi;
+    while ((n = walk.nextNode())) {
+      re.lastIndex = 0;
+      while ((m = re.exec(n.data))) {
+        var r = document.createRange();
+        r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        found.push(r);
+      }
+    }
+  }
+  function seen(r) { var b = r.getClientRects(); return b.length > 0 && b[0].width > 0; }
+  count.addEventListener('click', function () {
+    take(); at = -1;
+    var shown = found.filter(seen).length, away = found.length - shown;
+    if (marks) { marks.set('said', new Highlight(...found)); marks.delete('said-here'); }
+    tally.textContent = 'The page says it ' + (WORDS[found.length] || found.length + ' times') + '. ' +
+      (away ? shown + ' can be seen from here and ' + away + (away === 1 ? ' is' : ' are') +
+              ' put away in something folded, where ' + (away === 1 ? 'it counts' : 'they count') + ' all the same. ' : '') +
+      (marks ? 'Each has been underlined where it stands. ' : '') +
+      'The enumerator got through the whole return without saying it, and would like that entered.';
+    count.textContent = 'Count again';
+    step.hidden = !found.length;
+  });
+  done.addEventListener('click', function () {
+    step.classList.remove('out'); done.hidden = true; at = -1;
+    if (marks) marks.delete('said-here');
+    box.scrollIntoView({ block: 'center' }); next.focus();
+  });
+  next.addEventListener('click', function () {
+    if (!found.length) return;
+    for (var i = 0; i < found.length; i++) {
+      at = (at + 1) % found.length;
+      if (found[at].startContainer.isConnected && seen(found[at])) break;
+    }
+    var r = found[at], el = r.startContainer.parentElement;
+    if (!el) return;
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    step.classList.add('out'); done.hidden = false;
+    if (marks) marks.set('said-here', new Highlight(r));
+    else { var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+})();
+</script>
 <aside class="pencil left"><span>added the column up myself. it comes out. I do not trust it any more for that.</span></aside>
 </section>
 <section id="cal">
