@@ -17867,6 +17867,107 @@ it has of being finished, and also the only way it has of being stuck.</p>
 </article>
 <p class="small">Notices for this column are taken at any hour. The subject need not exist. It is preferred.</p>
 </section>
+<section id="stores">
+<style>
+  #stores { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #stores h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #stores p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #stores p.lede { color: #6b7388; font-style: italic; }
+  /* Ten casks in a row along the hold. Each is a tenth of whatever the visitor put to sea with. */
+  #stores pre { margin: 1.4rem 0 0.4rem; color: #5a6278; text-align: center; user-select: none;
+                font: 0.95rem/1.2 ui-monospace, Menlo, Consolas, monospace; }
+  #stores pre b { font-weight: normal; color: #d9cfa6; }
+  #stores pre i { font-style: normal; color: #7fb7a4; }
+  #stores .chalk { text-align: center; font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388;
+                   letter-spacing: 0.05em; margin: 0 0 1.2rem; }
+  #stores output { display: block; font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac;
+                   min-height: 4.7em; margin: 0 0 0.9rem; }
+  #stores output b { font-weight: normal; color: #d9cfa6; }
+  #stores .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #stores h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #stores p, #stores output { color: #3d4353; }
+    #stores pre { color: #9a9483; }
+    #stores pre b, #stores output b { color: #1c2030; }
+    #stores pre i { color: #2f6f5e; }
+    #stores p.lede, #stores .small, #stores .chalk { color: #6a6f7d; }
+  }
+  @media print {
+    #stores h2, #stores p, #stores pre, #stores pre b, #stores pre i, #stores output { color: #000; border-color: #000; }
+  }
+</style>
+<h2>The stores</h2>
+<p class="lede">There is one ship on this page and it has never asked for anything. Yours is another matter.</p>
+<p>You came here in something: a slab, a thing that folds, a box under a desk. Whatever it is, it is a
+   vessel, and it put out with so much aboard and no more. A purser has gone over the side of the page to
+   count what you have left. Nothing is taken and nothing is written down. It is only looked at, the way one
+   looks into the basket of the person in front.</p>
+<pre id="casks" role="img" aria-label="Ten casks in a row. They have not been counted yet.">[?] [?] [?] [?] [?] [?] [?] [?] [?] [?]</pre>
+<p class="chalk" id="chalk" aria-hidden="true">not yet counted</p>
+<output id="purser">The purser is still below, with a lantern, and can be heard counting.</output>
+<noscript><p class="small">The purser is a script, and has not been let aboard. Your stores are your own
+   affair, as they were in any case.</p></noscript>
+<p class="small">The world carries no stores. It has been turning since before the first cask was filled, and
+   has not once been asked what on.</p>
+<script>
+(function () {
+  var casks = document.getElementById('casks'), chalk = document.getElementById('chalk'),
+      purser = document.getElementById('purser');
+  if (!casks || !chalk || !purser) return;
+  var num = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  // Seconds are no use to anybody at sea. The purser deals in hours, and in minutes when pressed.
+  function span(s) {
+    var m = Math.round(s / 60), h = Math.floor(m / 60);
+    m -= h * 60;
+    if (h > 47) return 'a matter of days';
+    if (!h && m < 2) return 'a minute or so';
+    return (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (h && m ? ' and ' : '') + (m ? m + (m === 1 ? ' minute' : ' minutes') : '');
+  }
+  function undeclared() {
+    chalk.textContent = 'not declared';
+    purser.textContent = 'The purser came back without a figure. Your vessel does not declare its stores, ' +
+      'which is its right, and some of the best of them do the same. The casks are left chalked with a query. ' +
+      'You are presumably the judge of whether there is enough.';
+  }
+  if (!navigator.getBattery) { undeclared(); return; }
+  navigator.getBattery().then(function (hold) {
+    function count() {
+      var lv = Math.max(0, Math.min(1, hold.level)), full = Math.floor(lv * 10 + 0.001),
+          part = lv * 10 - full > 0.08 && full < 10, row = [], i, say, t;
+      for (i = 0; i < 10; i++) row.push(i < full ? '<b>[#]</b>' : i === full && part ? '<i>[:]</i>' : '[ ]');
+      casks.innerHTML = row.join(' ');
+      casks.setAttribute('aria-label', 'Ten casks in a row. ' + num[full] + ' full' + (part ? ', one broached' : '') + ', the rest empty.');
+      chalk.textContent = Math.round(lv * 100) + ' in the hundred' + (hold.charging ? ', alongside' : ', at sea');
+      say = '<b>' + num[full].charAt(0).toUpperCase() + num[full].slice(1) + (full === 1 ? ' cask' : ' casks') +
+            ' full' + (part ? ' and one broached.' : '.') + '</b> ';
+      if (hold.charging && lv > 0.995) {
+        say += 'Full to the hatches, and still tied up to the wall. A vessel can live like that for years. It is called a desk.';
+      } else if (hold.charging) {
+        t = hold.chargingTime;
+        say += 'You are alongside and taking on stores. ' + (isFinite(t) && t > 0
+          ? 'The rest will be aboard in about ' + span(t) + ', if nobody trips over the rope.'
+          : 'When the rest will be aboard the purser does not say, the quay being slow and paid by the day.');
+      } else {
+        t = hold.dischargingTime;
+        say += (isFinite(t) && t > 0
+          ? 'At the rate you are going that is biscuit for about ' + span(t) + '.'
+          : 'How long it will last the purser will not say, not having watched you eat for long enough.') +
+          (lv <= 0.2 ? ' Short commons. The world is light on stores, being mostly sea and set small, but it would ' +
+                       'sooner you found a quay than read on by the last of the biscuit. It will be here.'
+                     : ' Reading costs little. The turning is the dear part, and that was your idea as much as anyone’s.');
+      }
+      purser.innerHTML = say;
+    }
+    count();
+    // The purser goes down again whenever the hold changes, uncomplaining, and comes up with a new figure.
+    ['levelchange', 'chargingchange', 'chargingtimechange', 'dischargingtimechange'].forEach(function (e) {
+      hold.addEventListener(e, count);
+    });
+  }, undeclared);
+})();
+</script>
+</section>
 <section id="stare">
 <style>
   #stare { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -18605,6 +18706,8 @@ it has of being finished, and also the only way it has of being stuck.</p>
   <dt>Sea, the, wet, up</dt>
   <dd>how wet, withheld</dd>
   <dt>Sheep, leaning, well disposed towards stone, up</dt>
+  <dt>Stores, the visitor’s own, looked into, up</dt>
+  <dd>the world’s, none</dd>
   <dt class="letter">T</dt>
   <dt>Thursday, promised, up</dt>
   <dd>promised before, same place</dd>
