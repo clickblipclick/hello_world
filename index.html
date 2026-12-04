@@ -16788,6 +16788,140 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="fossil">
+<style>
+  #fossil { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #fossil h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #fossil p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #fossil p.lede, #fossil p.small { color: #6b7388; font-style: italic; }
+  #fossil p.small { font-size: 0.85rem; }
+  #fossil pre { margin: 1.2rem auto 0.6rem; width: max-content; max-width: 100%; overflow-x: auto; color: #3a4560;
+                font: 1rem/1.25 ui-monospace, Menlo, Consolas, monospace; border: 1px solid #263048;
+                padding: 0.5rem 0.7rem; cursor: crosshair; touch-action: pan-y; user-select: none;
+                -webkit-user-select: none; }
+  #fossil pre b { font-weight: normal; color: #d9cfa6; }
+  #fossil pre i { font-style: normal; color: #7fb7a4; }
+  #fossil button { font: inherit; font-size: 0.85rem; letter-spacing: 0.05em; color: #7fb7a4; background: none;
+                   border: 1px solid #263048; border-radius: 0; padding: 0.3rem 0.9rem; cursor: pointer; }
+  #fossil button:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 2px; }
+  #fossil .clerk { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; letter-spacing: 0.05em;
+                   min-height: 3.6em; margin-top: 0.9rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #fossil h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #fossil p { color: #3d4353; }
+    #fossil p.lede, #fossil p.small { color: #6a6f7d; }
+    #fossil pre { color: #b5ad98; border-color: #cfc8b6; }
+    #fossil pre b { color: #8a6a1f; }
+    #fossil pre i, #fossil button, #fossil .clerk { color: #2f6f5e; }
+    #fossil button { border-color: #cfc8b6; }
+  }
+  @media print { #fossil button, #fossil .clerk { display: none; }
+                 #fossil h2, #fossil p, #fossil pre b, #fossil pre i { color: #000; border-color: #000; }
+                 #fossil pre { color: #999; border-color: #999; cursor: auto; } }
+</style>
+<h2>The fossil</h2>
+<p class="lede">Found in a slab of the lower Hash, split along the bedding, where something lay down once in
+   soft mud and the mud kept the appointment.</p>
+<p>It comes out of the ground dirty. The slab below is as it was lifted: a crust of matrix over the whole
+   face, and under the crust whatever is under it. Go over it with the brush, slowly. The first pass takes
+   the crust down to dust and the second takes the dust. Nothing here can be scratched; it has been through
+   worse than a visitor.</p>
+<pre id="fossilslab" role="img" aria-label="a slab of stone with eleven letters and one comma pressed into it, lying in a shallow curve: h, e, l, l, o, a comma a little below, then w, o, r, l, d">               .     . .  .    
+                   .           
+    <b>h</b> .                  <b>d</b>     
+      <b>e</b> <b>l</b>            <b>r</b> <b>l</b>       
+  .       <b>l</b> <b>o</b> .  <b>w</b> <b>o</b>    .  .   
+        ..   <i>,</i>.                
+                     .        .
+                               
+      . .    .  .   .          </pre>
+<p><button type="button" id="fossilbrush" hidden>Brush somewhere</button></p>
+<p class="clerk" id="fossilclerk" aria-live="polite"></p>
+<p>The specimen is complete, which is rare, and articulated, which is rarer: every letter still next to the
+   letter it lived next to. It lies in a shallow curve, the way long things settle. The two halves have
+   drifted a little apart at the middle. That is usual. The gap is the softest part of a greeting and the
+   first to go.</p>
+<p>What is not usual is the small hooked mark below the gap. The living form has nothing there. It is
+   taken to be a comma: the older greeting had one, and lost it early, and it has been known since only from
+   descriptions. This is the mark itself, in position, slightly sunk, as a thing would be that was heavier
+   than it looked.</p>
+<p class="small">No date is offered. The bed above it is all sea, and the bed below is blank, and a thing
+   found between a blank and a sea is as old as it likes.</p>
+<script>
+// The Fossil: the slab is in the page already, clean, for anyone without a brush. Here it is buried again.
+(function () {
+  var slab = document.getElementById('fossilslab'), brush = document.getElementById('fossilbrush'),
+      clerk = document.getElementById('fossilclerk');
+  if (!slab || !brush || !clerk) return;
+  var lines = slab.textContent.split('\n'), R = lines.length, C = 0, r, c;
+  for (r = 0; r < R; r++) C = Math.max(C, lines[r].length);
+  var under = [], crust = [], cells = [], seed = 11, found = 0, comma = false, total = 0, done = false;
+  function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  slab.textContent = '';
+  for (r = 0; r < R; r++) {
+    for (c = 0; c < C; c++) {
+      var ch = lines[r].charAt(c) || ' ', s = document.createElement('span');
+      under.push(ch); crust.push(2); cells.push(s);
+      if (/[a-z,]/.test(ch)) total++;
+      s.textContent = rnd() < 0.5 ? '#' : '%';
+      slab.appendChild(s);
+    }
+    if (r < R - 1) slab.appendChild(document.createTextNode('\n'));
+  }
+  function say() {
+    if (done) return;
+    if (found === total) {
+      done = true;
+      clerk.textContent = 'All of it: eleven letters and the comma, in the order they kept in life. It may be left out now. The air will not hurt it.';
+    } else if (comma && found === 1) {
+      clerk.textContent = 'A small hooked mark, on its own. Not much to go on. Keep going on either side of it.';
+    } else if (comma) {
+      clerk.textContent = found + ' of ' + total + ' marks uncovered, and one of them is not a letter.';
+    } else if (found) {
+      clerk.textContent = found + ' of ' + total + ' marks uncovered. ' + (found < 4 ? 'Something was here.' : 'It is beginning to say what it was.');
+    } else {
+      clerk.textContent = 'Matrix, so far. Most of any stone is.';
+    }
+  }
+  function wear(i) {
+    if (i < 0 || !crust[i]) return;
+    crust[i]--;
+    var s = cells[i], ch = under[i];
+    if (crust[i]) { s.textContent = ':'; return; }
+    s.textContent = '';
+    if (/[a-z]/.test(ch)) { s.appendChild(document.createElement('b')).textContent = ch; found++; }
+    else if (ch === ',') { s.appendChild(document.createElement('i')).textContent = ch; found++; comma = true; }
+    else s.textContent = ch;
+  }
+  function at(r, c) { return r < 0 || c < 0 || r >= R || c >= C ? -1 : r * C + c; }
+  function sweep(i) {
+    var r = Math.floor(i / C), c = i % C;
+    wear(i); wear(at(r, c - 1)); wear(at(r, c + 1)); wear(at(r - 1, c)); wear(at(r + 1, c));
+    say();
+  }
+  var last = -1;
+  function over(e) {
+    var t = e.target; if (t && t.parentNode !== slab) t = t.parentNode;
+    var i = cells.indexOf(t);
+    if (i < 0 || i === last) return;
+    last = i; sweep(i);
+  }
+  slab.addEventListener('pointermove', over);
+  slab.addEventListener('pointerdown', function (e) { last = -1; over(e); });
+  slab.addEventListener('pointerleave', function () { last = -1; });
+  brush.hidden = false;
+  brush.addEventListener('click', function () {
+    var left = [], i;
+    for (i = 0; i < crust.length; i++) if (crust[i]) left.push(i);
+    if (!left.length) { brush.disabled = true; return; }
+    i = left[Math.floor(Math.random() * left.length)];
+    sweep(i); sweep(i);
+  });
+  clerk.textContent = 'As lifted. Move the brush across the slab, or use the button, which brushes where it pleases.';
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
