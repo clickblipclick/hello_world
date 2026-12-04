@@ -18069,6 +18069,110 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="file">
+<style>
+  #file { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #file h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #file p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #file p.lede { color: #6b7388; font-style: italic; }
+  /* The sheet is paper whatever the lamp is doing. It was typed, copied, and copied from the copy. */
+  #file .sheet { background: #e4dcc6; color: #23211c; padding: 1.4rem 1.3rem 1.1rem; margin: 1.4rem 0 1.2rem;
+                 transform: rotate(-0.4deg); box-shadow: 3px 4px 0 #070b14; }
+  #file .sheet p { font: 0.82rem/1.75 ui-monospace, "Courier New", Courier, monospace; color: #23211c; margin: 0 0 0.9rem; }
+  #file .sheet p.head { text-align: center; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  #file .sheet p.stamp { text-align: center; letter-spacing: 0.18em; text-transform: uppercase; color: #8a2f22;
+                         border: 2px solid #8a2f22; width: max-content; max-width: 100%; margin: 0.6rem auto 1.2rem;
+                         padding: 0.1rem 0.7rem; transform: rotate(2deg); opacity: 0.85; }
+  #file .sheet p.to { margin-bottom: 0.1rem; }
+  #file .sheet hr { border: 0; border-top: 1px solid #23211c; margin: 0.8rem 0 1rem; }
+  /* A bar is a border and nothing else: no height, no background, no words. A border survives the printer
+     and the reader who brings their own colours, where a background would be thrown out and leave a gap
+     that looked like candour. */
+  #file .bar { display: inline-block; height: 0; border-bottom: 1.05em solid #0b0a08; vertical-align: -0.2em;
+               max-width: 100%; user-select: none; }
+  #file .sheet sup { font-size: 0.7em; color: #8a2f22; margin-left: 0.15em; line-height: 0; }
+  #file .sheet dl { font: 0.75rem/1.6 ui-monospace, "Courier New", Courier, monospace; margin: 0;
+                    display: grid; grid-template-columns: max-content 1fr; gap: 0 0.8em; }
+  #file .sheet dt { color: #8a2f22; }
+  #file .sheet dd { margin: 0; }
+  #file .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #file h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #file p { color: #3d4353; }
+    #file p.lede, #file .small { color: #6a6f7d; }
+    #file .sheet { background: #fbf8ee; box-shadow: 3px 4px 0 #cfc8b6; outline: 1px solid #cfc8b6; }
+  }
+  @media (prefers-reduced-motion: reduce) { #file .sheet, #file .sheet p.stamp { transform: none; } }
+  @media (forced-colors: active) { #file .sheet { outline: 1px solid CanvasText; } }
+  @media print {
+    #file h2, #file p, #file .small { color: #000; border-color: #000; }
+    #file .sheet { background: none; box-shadow: none; outline: 1px solid #000; transform: none; }
+  }
+</style>
+<h2>The file</h2>
+<p class="lede">Somebody was sent to look into the world, once, and wrote it up. The report was asked for, and after
+   a decent interval it was released, in part. This is the part.</p>
+<div class="sheet">
+<p class="head">Memorandum</p>
+<p class="stamp">Released in part</p>
+<p class="to">TO: <span class="bar" style="width: 9em" role="img" aria-label="blacked out"></span><sup>b</sup></p>
+<p class="to">FROM: the officer who went</p>
+<p class="to">SUBJECT: <span class="bar" style="width: 5ch" role="img" aria-label="blacked out"></span>
+   <span class="bar" style="width: 5ch" role="img" aria-label="blacked out"></span><sup>a</sup></p>
+<hr>
+<p>1. On the <span class="bar" style="width: 3ch" role="img" aria-label="blacked out"></span> of
+   <span class="bar" style="width: 7ch" role="img" aria-label="blacked out"></span><sup>b</sup> a page was
+   observed to say <span class="bar" style="width: 5ch" role="img" aria-label="blacked out"></span>
+   <span class="bar" style="width: 5ch" role="img" aria-label="blacked out"></span>.<sup>a</sup> It has gone
+   on saying it. I attended on a Tuesday.</p>
+<p>2. I can confirm one (1) world, turning. It is
+   <span class="bar" style="width: 12ch" role="img" aria-label="blacked out"></span><sup>a</sup> smaller than
+   we had been led to expect, and is drawn entirely in
+   <span class="bar" style="width: 10ch" role="img" aria-label="blacked out"></span>.<sup>a</sup> There is a
+   moon. The moon declined to be interviewed and went round the back.</p>
+<p>3. There is a sea. I am not able to say how wet. It is
+   <span class="bar" style="width: 4ch" role="img" aria-label="blacked out"></span>ly
+   wet.<sup>c</sup></p>
+<p>4. The inhabitants are understood to be
+   <span class="bar" style="width: 6ch" role="img" aria-label="blacked out"></span>.<sup>b</sup> They have
+   not confirmed it. I left a card.</p>
+<p>5. The place is added to on the hour by
+   <span class="bar" style="width: 14ch" role="img" aria-label="blacked out"></span>
+   <span class="bar" style="width: 8ch" role="img" aria-label="blacked out"></span>.<sup>b</sup> I asked who.
+   I was told <span class="bar" style="width: 3ch" role="img" aria-label="blacked out"></span>.<sup>b</sup>
+   I asked why. I was shown the
+   <span class="bar" style="width: 4ch" role="img" aria-label="blacked out"></span>,<sup>a</sup> which I
+   accept is an answer.</p>
+<p>6. <span class="bar" style="width: 22ch" role="img" aria-label="blacked out"></span>
+   <span class="bar" style="width: 17ch" role="img" aria-label="blacked out"></span>
+   <span class="bar" style="width: 9ch" role="img" aria-label="blacked out"></span> and
+   <span class="bar" style="width: 19ch" role="img" aria-label="blacked out"></span>
+   <span class="bar" style="width: 12ch" role="img" aria-label="blacked out"></span>.<sup>d</sup></p>
+<p>7. Assessment: harmless. It
+   <span class="bar" style="width: 5ch" role="img" aria-label="blacked out"></span>.<sup>a</sup> I
+   <span class="bar" style="width: 5ch" role="img" aria-label="blacked out"></span>
+   <span class="bar" style="width: 4ch" role="img" aria-label="blacked out"></span>.<sup>c</sup> I should be
+   grateful if that were kept out of the file.</p>
+<p>8. Recommendation: <span class="bar" style="width: 5ch" role="img" aria-label="blacked out"></span>
+   <span class="bar" style="width: 5ch" role="img" aria-label="blacked out"></span>
+   <span class="bar" style="width: 2ch" role="img" aria-label="blacked out"></span>
+   <span class="bar" style="width: 2ch" role="img" aria-label="blacked out"></span>.<sup>a</sup></p>
+<hr>
+<dl>
+  <dt>a</dt><dd>Withheld: would spoil it.</dd>
+  <dt>b</dt><dd>Withheld: not ours to say.</dd>
+  <dt>c</dt><dd>Withheld: personal to the officer.</dd>
+  <dt>d</dt><dd>Withheld: this was the officer's lunch order, typed on the wrong sheet. The and is the officer's.</dd>
+</dl>
+</div>
+<p>The bars were not laid over the words. The words were taken out first, and the bars put where they had been,
+   cut to length. Hold the sheet to the light, or drag across it, or go and look at how it was made: there
+   is a bar, and under the bar there is the paper.</p>
+<p class="small">An appeal may be made against any bar. It is heard by the bar. The one in paragraph 3 was cut
+   short by somebody in a hurry, and what shows past the end of it is the only thing the office has ever
+   let slip, and the office has asked that you not read anything into it.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
