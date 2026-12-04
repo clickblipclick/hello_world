@@ -12794,6 +12794,128 @@ were only two of them.
 <p class="small">Read aloud it is not round at all. It is about a minute long.</p>
 <aside class="pencil"><span>read it aloud. fifty-one seconds. I hurried the south.</span></aside>
 </section>
+<section id="belfry">
+<style>
+  #belfry { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #belfry h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #belfry p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #belfry p.lede { color: #6b7388; font-style: italic; }
+  /* The sheet pinned up in the ringing chamber. One row to a line, and the treble's path inked over. */
+  #belfry pre { margin: 1.4rem 0 1.2rem; color: #6b7388; text-align: center;
+                font: 0.95rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  #belfry pre span { display: block; }
+  #belfry pre b { font-weight: normal; color: #d9cfa6; }
+  #belfry pre span.said { color: #b9b6ac; }
+  #belfry pre span.now { color: #e8e6df; background: #1a2338; }
+  #belfry pre span.now b { color: #7fb7a4; }
+  #belfry button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                   background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #belfry button:hover, #belfry button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #belfry output { display: block; min-height: 3.2em; margin: 0.9rem 0; font-size: 1rem; line-height: 1.55;
+                   font-style: italic; color: #6b7388; }
+  #belfry .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #belfry h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #belfry p, #belfry pre span.said { color: #3d4353; }
+    #belfry pre, #belfry p.lede, #belfry output, #belfry .small { color: #6a6f7d; }
+    #belfry pre b { color: #8a5a12; }
+    #belfry pre span.now { color: #14171f; background: #e6e0cf; }
+    #belfry pre span.now b { color: #2f6f5e; }
+    #belfry button { color: #2f6f5e; border-color: #2f6f5e; }
+    #belfry button:hover, #belfry button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+  }
+  @media print {
+    #belfry h2, #belfry p, #belfry pre, #belfry pre b { color: #000; border-color: #000; }
+    #belfry pre b { font-weight: bold; }
+    #belfry button, #belfry output { display: none; }
+  }
+</style>
+<h2>The belfry</h2>
+<p class="lede">Bells cannot play a tune. They are too heavy to be hurried and too heavy to be held back,
+   and the most a ringer can do is let a bell change places with the one beside it.</p>
+<p>So the tower has eleven ropes, one to a character, the lightest bell first. Three of the bells are
+   marked <i>l</i> and the ringers tell them apart by weight. The sixth rope is the gap: it is pulled
+   in its turn like the others, and has a wheel and a headstock and no bell, because somebody has to
+   ring the silence or the two words would run together.</p>
+<p>The method is the plainest there is. Each row, neighbours swap, and at the next row they swap with
+   the neighbour on the other side. Nothing is decided by anybody. Follow the <i>h</i> out to the back
+   and home again.</p>
+<pre id="belfry-rows" aria-label="Twenty-three rows of the eleven characters of hello world, each row made from the one above by swapping neighbours. The h moves one place right each row until it is last, then back until it is first. The twelfth row is the phrase backwards and the last is the phrase again."><span><b>h</b> e l l o · w o r l d</span><span>e <b>h</b> l l · o o w l r d</span><span>e l <b>h</b> · l o o l w d r</span><span>l e · <b>h</b> o l l o d w r</span><span>l · e o <b>h</b> l l d o r w</span><span>· l o e l <b>h</b> d l r o w</span><span>· o l l e d <b>h</b> r l w o</span><span>o · l l d e r <b>h</b> w l o</span><span>o l · d l r e w <b>h</b> o l</span><span>l o d · r l w e o <b>h</b> l</span><span>l d o r · w l o e l <b>h</b></span><span>d l r o w · o l l e <b>h</b></span><span>d r l w o o · l l <b>h</b> e</span><span>r d w l o o l · <b>h</b> l e</span><span>r w d o l l o <b>h</b> · e l</span><span>w r o d l l <b>h</b> o e · l</span><span>w o r l d <b>h</b> l e o l ·</span><span>o w l r <b>h</b> d e l l o ·</span><span>o l w <b>h</b> r e d l l · o</span><span>l o <b>h</b> w e r l d · l o</span><span>l <b>h</b> o e w l r · d o l</span><span><b>h</b> l e o l w · r o d l</span><span><b>h</b> e l l o · w o r l d</span></pre>
+<p>Twenty-two changes and it comes round, as it must. Halfway, on the twelfth row, the tower says the
+   whole thing backwards, which is not a mistake and cannot be avoided. Five rows after that the
+   front five bells ring <i>world</i> by themselves, and the back six make nothing of it at all.</p>
+<button type="button" id="belfry-pull">ring it</button>
+<output id="belfry-says" for="belfry-pull" aria-live="off"></output>
+<noscript><p class="small">The ringers are a script, and without one the ropes hang still. The rows can
+   be read off the sheet and hummed, which is how they are learned anyway.</p></noscript>
+<p class="small">It takes a little under a minute. A village downwind would hear the greeting twice,
+   once at each end, and between them twenty-one rows of something that is plainly made of it.</p>
+<script>
+(function () {
+  var sheet = document.getElementById('belfry-rows'), pull = document.getElementById('belfry-pull'),
+      says = document.getElementById('belfry-says');
+  if (!sheet || !pull || !says) return;
+  var lines = sheet.getElementsByTagName('span');
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) { pull.disabled = true; says.textContent = 'This browser has no bells in it. The sheet can still be read.'; return; }
+  // Ten bells down a major scale from the treble, and nothing at all where the gap hangs.
+  var NOTE = [659.26, 587.33, 523.25, 493.88, 440, 0, 392, 349.23, 329.63, 293.66, 261.63];
+  // A bell is not one note. It hums an octave under what it is said to sound, and the third in it is minor,
+  // which is why a peal for a wedding still sounds as though it has heard some news.
+  var PART = [[0.5, 0.5, 2.6], [1, 1, 1.9], [1.2, 0.55, 1.3], [1.5, 0.3, 0.9], [2, 0.45, 0.7], [2.76, 0.2, 0.4]];
+  var BEAT = 0.21, ctx = null, timer = null, order, at;
+  var TOLD = { 0: 'Rounds. Every bell in its own place, lightest to heaviest, the way they are hung.',
+               1: 'Go. Odd places swap with the even ones behind them, and the tenor stays where it is.',
+               5: 'The gap is leading. A row that starts with nothing sounds late, and is not.',
+               11: 'Backwards, all of it, the tenor first. Nobody called for this. It is where the method goes.',
+               12: 'And home again by the same road, since there is only one.',
+               16: 'World, at the front. The ringers have noticed and are pretending they have not.',
+               21: 'Nearly. The h is leading again and the rest are one swap from their own ropes.',
+               22: 'Rounds. That is all. The bells are set, mouth up, and the ropes are hitched.' };
+  function strike(f, when) {
+    if (!f) return;
+    PART.forEach(function (p) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f * p[0];
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(0.09 * p[1], when + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + p[2]);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(when); o.stop(when + p[2] + 0.05);
+    });
+  }
+  function mark(n) {
+    for (var i = 0; i < lines.length; i++) lines[i].className = i === n ? 'now' : n >= 0 && i < n ? 'said' : '';
+  }
+  function stand(word) {
+    clearTimeout(timer); timer = null;
+    pull.textContent = 'ring it';
+    if (word) { says.textContent = word; mark(-1); }
+  }
+  function row() {
+    var t = ctx.currentTime + 0.05, j, k;
+    for (j = 0; j < 11; j++) strike(NOTE[order[j]], t + j * BEAT);
+    mark(at);
+    if (TOLD[at]) says.textContent = TOLD[at];
+    if (at === 22) { stand(''); return; }
+    // The change itself: the same eleven bells, each one place over or left alone.
+    for (j = at % 2; j + 1 < 11; j += 2) { k = order[j]; order[j] = order[j + 1]; order[j + 1] = k; }
+    at++;
+    // Every second row there is one beat of nothing, the handstroke gap. Not the sixth rope; this one is everybody's.
+    timer = setTimeout(row, (11 + (at % 2 ? 0 : 1)) * BEAT * 1000);
+  }
+  pull.addEventListener('click', function () {
+    if (timer) { stand('Stand. The bells are caught where they were, and the row is left unfinished.'); return; }
+    if (!ctx) ctx = new AC();
+    if (ctx.resume) ctx.resume();
+    order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; at = 0;
+    pull.textContent = 'stand';
+    timer = setTimeout(row, 0);
+  });
+})();
+</script>
+</section>
 <section id="pie">
 <style>
   /* The pie. The greeting, cut by letter. It is one background and no drawing: a gradient that goes round
