@@ -9059,6 +9059,18 @@ ________:__|__________
   #shelf .row .lean:hover, #shelf .row .lean:focus-visible { transform: rotate(-4deg); }
   #shelf .row .gap { flex: none; width: 2.4rem; height: 6rem; display: grid; place-items: end center; }
   #shelf .row .gap i { writing-mode: vertical-rl; font-size: 0.7rem; color: #6b7388; padding-bottom: 0.4rem; }
+  /* The one that came back stands a little proud of the row, and has a slip gummed in at the back. */
+  #shelf .row .back { margin: 0 3px; border-radius: 3px 3px 0 0; box-shadow: inset 0 -1.6rem 0 #0001, inset 0 0.5rem 0 #fff1; }
+  #shelf .slip { border: 1px solid #6a6252; margin: 1.2rem auto 0; padding: 0.5rem 0.7rem 0.6rem; width: max-content; max-width: 100%;
+                 box-sizing: border-box; transform: rotate(-1.2deg); font: 0.72rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #2a2a2a; }
+  #shelf .slip caption { letter-spacing: 0.2em; text-transform: uppercase; color: #6a6252; padding-bottom: 0.3rem;
+                         border-bottom: 1px solid #6a6252; }
+  #shelf .slip td { padding: 0.15rem 0.4rem 0; text-align: left; color: #5a4a8a; }
+  #shelf .slip tr:nth-child(even) td { transform: rotate(1.5deg); }
+  #shelf .slip s { text-decoration-color: #6a6252; }
+  #shelf .slip tr:last-child td { color: #8a2f22; letter-spacing: 0.12em; text-transform: uppercase; }
+  @media (prefers-reduced-motion: reduce) { #shelf .slip, #shelf .slip tr:nth-child(even) td { transform: none; } }
+  @media print { #shelf .slip, #shelf .slip td, #shelf .slip caption { color: #000; border-color: #000; } }
   #shelf .under { font-size: 0.85rem; color: #6b7388; font-style: italic; margin-top: 0.7rem; }
   #shelf [popover] { width: min(20rem, 80vw); box-sizing: border-box; padding: 2.2rem 1.8rem 1.6rem; text-align: center;
                      background: #efe9d8; color: #2a2a2a; border: 1px solid #b9b09a; box-shadow: 0.4rem 0.4rem 0 #0008; }
@@ -9090,20 +9102,21 @@ ________:__|__________
    books do, with their names running down their backs, so that the reader must tilt their head to the right.
    This is the only exercise the world provides.</p>
 <p>Any of them may be taken down. None may be taken away; the list at the door has an item about that.</p>
-<div class="row" role="group" aria-label="a shelf of nine books, standing, and one gap">
+<div class="row" role="group" aria-label="a shelf of ten books, standing, one of them lately come back">
   <button type="button" popovertarget="vol-hello" style="--h:14rem;--w:2.6rem;--c:#2f5a4c"><span>Hello World</span></button>
   <button type="button" popovertarget="vol-flora" style="--h:13.2rem;--c:#5a2f33"><span>A Flora of the High Ground</span></button>
   <button type="button" popovertarget="vol-tides" style="--h:11.6rem;--w:1.7rem;--c:#2b3a55"><span>Tide Tables, All Years</span></button>
   <button type="button" popovertarget="vol-caret" style="--h:12.6rem;--w:2.4rem;--c:#4d4326"><span>The Caret: A Life</span></button>
   <button type="button" popovertarget="vol-tilde" style="--h:10.8rem;--c:#d9cfa6;--t:#2b3a55"><span>Teach Yourself Tilde</span></button>
-  <div class="gap"><i>out on loan</i></div>
+  <button type="button" class="back" popovertarget="vol-how" style="--h:11.2rem;--w:2.2rem;--c:#6a5a3a"><span>How to Put Up a Shelf</span></button>
   <button type="button" popovertarget="vol-rail" style="--h:12rem;--w:1.5rem;--c:#3f2f5a"><span>Railways of the World</span></button>
   <button type="button" popovertarget="vol-who" style="--h:13.6rem;--w:2.8rem;--c:#6b2a2a"><span>Who&rsquo;s Who</span></button>
   <button type="button" popovertarget="vol-moon" style="--h:11.9rem;--c:#263048"><span>The Far Side of the At</span></button>
   <button type="button" class="lean" popovertarget="vol-then" style="--h:12.4rem;--w:2.3rem;--c:#2f5a4c"><span>Hello World, vol. 2</span></button>
 </div>
-<p class="under">The gap is where a book was. It went out before the shelf was put up, which the librarian, had
-   there been one, would have liked explained.</p>
+<p class="under">There was a gap, fifth from the left, where a book had gone out before the shelf was put up.
+   The librarian, had there been one, would have liked that explained. It has come back and explains itself.
+   It does not sit quite flush with the others yet, having got used to lying open.</p>
 
 <div popover id="vol-hello">
   <h3>Hello World</h3>
@@ -9150,6 +9163,27 @@ ________:__|__________
   <p class="imprint">Answers at the back, where they are also the questions</p>
   <button type="button" popovertarget="vol-tilde" popovertargetaction="hide">put it back</button>
 </div>
+<div popover id="vol-how">
+  <h3>How to Put Up a Shelf</h3>
+  <p class="by">by a practical hand</p>
+  <p>Borrowed before there was a shelf to borrow it from, by whoever then put the shelf up, which is the
+     only order the thing could have been done in. Chapter one is finding the wall. Nobody here got past
+     chapter one; the shelf is fixed to something, and it was thought better not to ask. There is plaster
+     dust in the gutter of page twelve and a pencil behind the ear of the frontispiece.</p>
+  <p>Chapter six, &ldquo;Is It Level,&rdquo; has been read more than the rest, and falls open there. The
+     answer given is &ldquo;put a marble on it.&rdquo; The world was tried instead and stayed where it was put,
+     though it does that everywhere.</p>
+  <table class="slip">
+    <caption>Date due</caption>
+    <tr><td><s>before the shelf</s></td></tr>
+    <tr><td><s>soon</s></td></tr>
+    <tr><td><s>when it is level</s></td></tr>
+    <tr><td><s>when the dust settles</s></td></tr>
+    <tr><td>returned</td></tr>
+  </table>
+  <p class="imprint">The fine was worked out, and came to one shelf &middot; paid</p>
+  <button type="button" popovertarget="vol-how" popovertargetaction="hide">put it back</button>
+</div>
 <div popover id="vol-rail">
   <h3>Railways of the World</h3>
   <p class="by">illustrated</p>
@@ -9188,6 +9222,7 @@ ________:__|__________
   <button type="button" popovertarget="vol-then" popovertargetaction="hide">put it back</button>
 </div>
 <aside class="pencil"><span>tilted my head for all nine. it stays tilted a little.</span></aside>
+<aside class="pencil"><span>ten now. the gap had been keeping my place. I have had to find another.</span></aside>
 <aside class="pencil left ink"><span>the red one has a mark on its back between the who and the s. I asked if it had been a star. it curled.</span></aside>
 </section>
 <section id="anagram">
