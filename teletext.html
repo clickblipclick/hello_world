@@ -116,7 +116,8 @@
    which is only ever the answers. <i>Hold</i> stops a page that has more than one leaf from turning it over
    before you have finished. It does not stop the world, which is on page 101 and is not a leaf.</p>
 <p>The service is called Worldtext. It carries the news, which is that it turned; the weather, which is
-   further east; the shipping, of which there is one; and at 888 the words for those who cannot hear the
+   further east; the shipping, of which there is one; holidays, for those who would like to be elsewhere
+   on it; the letters it has had; and at 888 the words for those who cannot hear the
    picture, laid over it in a black box so that they can be read against anything.</p>
 <p>Forty columns was the width. The world on the main page is forty-four, and so on this service a little has
    been taken off each side. It was sea. Nobody has written in.</p>
@@ -147,6 +148,8 @@
       '{c}SPORT{w}{.}{y}105',
       '{c}QUIZ{w}{.}{y}106',
       '{c}WIRELESS TONIGHT{w}{.}{y}107',
+      '{c}HOLIDAYS{w}{.}{y}108',
+      '{c}LETTERS{w}{.}{y}109',
       '{c}SUBTITLES{w}{.}{y}888', '',
       '{w}All other numbers are available to be', '{w}looked for.', '',
       '{g}Good evening, or whatever it is there.', '{g}Here it is both.'
@@ -235,11 +238,56 @@
       '{w}All other columns: the sea, which is', '{w}the larger part of the programme.', '',
       '{m}Listeners with a set that has two knobs', '{m}are asked to say where they got it.'
     ]] },
+    108: { name: 'holidays', fast: [['Front', 100], ['Weather', 103], ['Shipping', 104], ['Letters', 109]], leaves: [[
+      '{y}HOLIDAYS{w}late availability', '',
+      '{c}THE HASH{w}{.}{g}7 nts',
+      '{w} Bright throughout. Bring a hat; no', '{w} shade has been built.',
+      '{c}OLAND{w}{.}{g}7 nts',
+      '{w} Rounded hills, mild. Walking, or', '{w} being walked past by the light.',
+      '{c}THE FLATS{w}{.}{g}14 nts',
+      '{w} Calm. Guests report that nothing', '{w} happened, and book again.',
+      '{c}THE CAPS{w}{.}{g}1 nt',
+      '{w} Ice. The night is a long one and', '{w} is charged as one.',
+      '{c}FULL STOP DEEP{w}{.}{r}FULL',
+      '{w} It is not known who by.', '',
+      '{m}Prices on application. Nobody has', '{m}applied.'
+    ], [
+      '{y}HOLIDAYS{w}getting there', '',
+      '{c}BY SEA {w}The Caret, which is not for', '{w}        hire and does not call.',
+      '{c}BY AIR {w}There is weather, but it is', '{w}        going the other way.',
+      '{c}BY LAND{w}From other land only.', '',
+      '{w}Most guests therefore holiday where', '{w}they already are. The brochure has',
+      '{w}been written with this in mind, and', '{w}every resort is described as near.', '',
+      '{c}HALF BOARD{w}Day is included. Night is', '{w}also included and cannot be taken off',
+      '{w}the bill.', '',
+      '{g}Book early. It will not help, but the', '{g}office likes to see it.'
+    ]] },
+    109: { name: 'letters', fast: [['Front', 100], ['News', 102], ['Holidays', 108], ['Quiz', 106]], leaves: [[
+      '{y}LETTERS{w}from viewers', '',
+      '{w}Why is the world always shown from the', '{w}same side? There must be another, and',
+      '{w}we are paying for all of it.', '{c}  A viewer, the near side', '',
+      '{g}It turns. You have been shown every', '{g}side there is. They take after one',
+      '{g}another, as sides of a family do.'
+    ], [
+      '{y}LETTERS{w}from viewers', '',
+      '{w}I left my set looking for page 400 on', '{w}a Tuesday. It is still looking. Ought',
+      '{w}I to tell it?', '{c}  Anxious, Oland', '',
+      '{g}No. It has something to look forward', '{g}to, which is more than can be said',
+      '{g}for page 400.'
+    ], [
+      '{y}LETTERS{w}from viewers', '',
+      '{w}Your subtitles said NO APPLAUSE. I was', '{w}applauding.',
+      '{c}  One of the Commas (unconfirmed)', '',
+      '{g}We regret the error. The caption is', '{g}made up in advance, and has been right',
+      '{g}every other time.', '',
+      '{m}To write to Worldtext, say it to the', '{m}set. Replies go out when they come',
+      '{m}round. Some have been round already.'
+    ]] },
     888: { name: 'subtitles', fast: [['Front', 100], ['World', 101], ['News', 102], ['Quiz', 106]], picture: true,
       captions: ['[SEA]', 'hello', '[THE SEA CONTINUES]', 'world', '[NO APPLAUSE]', '[TURNING, QUIETLY]', '[A SHIP, FAR OFF]', '[IT TURNS AWAY]'],
       leaves: [['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']] }
   };
-  var ORDER = [100, 101, 102, 103, 104, 105, 106, 107, 888];
+  var ORDER = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 888];
   var INK = 'rgybmcw', HEX = { K: '#000', r: '#d00', g: '#0b0', y: '#dd0', b: '#00c', m: '#c0c', c: '#0cc', w: '#ddd' };
 
   // The same few overlapping waves as the first world, and the same light from up and to the left.
