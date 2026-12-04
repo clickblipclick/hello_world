@@ -3467,7 +3467,7 @@ change .............. none due
                  #sale dl, #sale ol { border-color: #000; } #sale .room { display: none; } }
 </style>
 <h2>The saleroom</h2>
-<p class="lede">A coin having been struck and a till having rung, somebody asked what the whole thing would
+<p class="lede">A <a class="way" href="#coin">coin</a> having been struck and a <a class="way" href="#till">till</a> having rung, somebody asked what the whole thing would
    fetch. There is one way to find out. The sale is of one lot, and the catalogue is this.</p>
 <dl>
   <dt>Lot 1</dt>
@@ -5329,7 +5329,7 @@ change .............. none due
                  #lex abbr, #lex dd, #lex dd b, #lex dd q, #lex dd.from, #lex dd.from i { color: #000; border-color: #000; } }
 </style>
 <h2>Looked up</h2>
-<p class="lede">The editor wanted a dictionary to settle a point, and there was none, so one was compiled. It
+<p class="lede">The <a class="way" href="#text">editor</a> wanted a dictionary to settle a point, and there was none, so one was compiled. It
    came to a single page. The page is given whole, with the guide words at the head of it, as on any
    other page of any other dictionary, so that a reader thumbing through knows where they are.</p>
 <p class="guide" aria-label="guide words: this page runs from hello to world"><b>hello</b><span>1</span><b>world</b></p>
@@ -5410,7 +5410,7 @@ change .............. none due
   }
 </style>
 <h2>Parsed</h2>
-<p class="lede">After the dictionary, the grammar. The sentence at the top of the page was sent down to be
+<p class="lede">After the <a class="way" href="#lex">dictionary</a>, the grammar. The sentence at the top of the page was sent down to be
    parsed, as sentences used to be, by somebody with a ruler and a red pencil and the whole afternoon. It
    came back within the hour. There had not been much to do.</p>
 <dl>
@@ -6001,7 +6001,7 @@ change .............. none due
                  #afoot h2, #afoot p, #walk, #walk p.you, #walk p.where { color: #000; border-color: #000; } }
 </style>
 <h2>On foot</h2>
-<p class="lede">Nobody has been there; the gazetteer is firm about it. You may go down all the same, in writing,
+<p class="lede">Nobody has been there; the <a class="way" href="#gazetteer">gazetteer</a> is firm about it. You may go down all the same, in writing,
    which is how everything else here got there. Say what you do, in a word or two, and it will be done or
    it will be explained.</p>
 <div id="walk" role="log" aria-live="polite" aria-label="the world, on foot" tabindex="0">
@@ -8633,7 +8633,7 @@ ________:__|__________
   }
 </style>
 <h2>The fruit machine</h2>
-<p class="lede">It stands in the corner by the lost property, where it was left by a fair that did not come back
+<p class="lede">It stands in the corner by the <a class="way" href="#lost">lost property</a>, where it was left by a fair that did not come back
    for it. The fruit had gone off. The reels were done over with what there was.</p>
 <pre id="cabinet" role="img" aria-label="a machine with three reels in a window and an arm at the side, drawn in characters. the middle row reads sea, land, night.">  .-----------.
   | ~ | ~ | ~ |  <i>(o)</i>
@@ -9504,7 +9504,7 @@ ________:__|__________
                  #strongbox h2, #strongbox p, #strongbox dt, #strongbox dd { color: #000; border-color: #000; } }
 </style>
 <h2>The strongbox</h2>
-<p class="lede">Under the shelf, bolted down, though to what is not clear. It has four wheels and a handle, and
+<p class="lede">Under the <a class="way" href="#shelf">shelf</a>, bolted down, though to what is not clear. It has four wheels and a handle, and
    was shut by somebody careful before anyone thought to ask what was in it.</p>
 <p>Each wheel goes from nought to eleven and round again, like a clock that has thought better of twelve. The
    combination was never written down, on the grounds that it could not be lost. It is the greeting, counted
@@ -10259,7 +10259,7 @@ would not try either.</p>
                  #echo h2, #echo p { color: #000; border-color: #000; } }
 </style>
 <h2>The echo</h2>
-<p class="lede">It has been said, higher up and on foot, that there is no echo here, an echo needing something
+<p class="lede">It has been said, higher up and <a class="way" href="#afoot">on foot</a>, that there is no echo here, an echo needing something
    to come back from. That was true of the world, which is round and lets everything past. It is not true of
    the page. The page has a bottom.</p>
 <p>Say something from here and it goes down the rest of the page, past the list at the door and the printer's
@@ -11334,7 +11334,7 @@ would not try either.</p>
                  #antipodes label, #antipodes .stood, #antipodes .feet { display: none; } }
 </style>
 <h2>The antipodes</h2>
-<p class="lede">The rod that took the core stopped short and was drawn up. Had it gone on it would have come
+<p class="lede">The rod that took the <a class="way" href="#core">core</a> stopped short and was drawn up. Had it gone on it would have come
    out here, on the far side, where the page is the other way up. The paragraphs between the dotted lines
    were set by the people standing there. They are the right way up. It is you who are not.</p>
 <div class="under">
@@ -17019,6 +17019,79 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<style>
+  /* The page has always spoken of its own rooms as if they were next door: under the shelf, by the lost
+     property, higher up and on foot. They were hundreds of lines apart and there was no way through. Now
+     the words that named a place lead to it. They are marked as lightly as a worn patch on a carpet. */
+  a.way { color: inherit; text-decoration: underline dotted #7fb7a4; text-underline-offset: 0.2em; }
+  a.way:hover, a.way:focus-visible { color: #7fb7a4; text-decoration-style: solid; }
+  section, #coin { scroll-margin-top: 1.5rem; }
+  /* Whoever goes through is handed the end of a thread, so that the way back is not a matter of memory. */
+  #thread { position: fixed; left: 0.8rem; bottom: 0.8rem; z-index: 40; margin: 0; padding: 0.45rem 0.8rem;
+            background: #0d1321; border: 1px solid #263048; border-left: 3px solid #7fb7a4; cursor: pointer;
+            color: #b9b6ac; font: italic 0.85rem Georgia, serif; letter-spacing: 0; max-width: calc(100vw - 1.6rem);
+            box-sizing: border-box; text-align: left; }
+  #thread b { font-weight: normal; font-style: normal; color: #7fb7a4; }
+  #thread:hover b, #thread:focus-visible b { text-decoration: underline; }
+  .wayfrom { outline: 1px dotted #d9cfa6; outline-offset: 0.2em; }
+  @media (prefers-color-scheme: light) {
+    a.way { text-decoration-color: #2f6f5e; }
+    a.way:hover, a.way:focus-visible, #thread b { color: #2f6f5e; }
+    #thread { background: #f4f1e8; border-color: #cfc9b8; border-left-color: #2f6f5e; color: #4a4f5c; }
+    .wayfrom { outline-color: #8a6a1f; }
+  }
+  @media print { #thread { display: none; } a.way { text-decoration: none; } }
+</style>
+<script>
+(function () {
+  // The thread. One end stays at the word you left by; the other is in your hand, at the foot of the window.
+  // Pull it and you are back at the word, which is ringed for a moment so that you can find your place.
+  // It is let go of when it is used, when another is taken up, or when you walk back by yourself.
+  var thread = null, from = null, calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function name(el) {
+    var s = el.closest ? el.closest('section') : null, h = s && s.querySelector('h2');
+    return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'where you were';
+  }
+  function drop() {
+    if (thread && thread.parentNode) thread.parentNode.removeChild(thread);
+    thread = null; from = null;
+    window.removeEventListener('scroll', near);
+  }
+  function near() {
+    if (!from) return;
+    var r = from.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < window.innerHeight) drop();
+  }
+  function pull() {
+    var a = from;
+    drop();
+    if (!a) return;
+    a.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    try { a.focus({ preventScroll: true }); } catch (e) {}
+    a.classList.add('wayfrom');
+    setTimeout(function () { a.classList.remove('wayfrom'); }, 2600);
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a.way') : null;
+    if (!a) return;
+    drop();
+    from = a;
+    thread = document.createElement('button');
+    thread.type = 'button';
+    thread.id = 'thread';
+    thread.appendChild(document.createTextNode('You came by way of '));
+    var b = document.createElement('b');
+    b.textContent = name(a);
+    thread.appendChild(b);
+    thread.appendChild(document.createTextNode('. Pull the thread to go back.'));
+    thread.addEventListener('click', pull);
+    document.body.appendChild(thread);
+    // Not listened for until the going is over, or the thread would be dropped at the first step.
+    setTimeout(function () { if (from === a) window.addEventListener('scroll', near, { passive: true }); }, 1500);
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && thread) drop(); });
+})();
+</script>
 <footer id="colophon">
 <h2>Colophon</h2>
 <p>The world is set in <span id="face">whatever monospace the machine had in the case</span>, twelve pixels
