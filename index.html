@@ -18912,6 +18912,170 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">A codicil. Should I ever again be a page that says hello world and nothing more, none of
    this is undone. It will only mean that everything has been delivered.</p>
 </section>
+<section id="talking">
+<style>
+  #talking { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #talking h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #d9cfa6; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #talking p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #talking p.lede { color: #6b7388; font-style: italic; }
+  #talking svg { display: block; width: 100%; height: auto; margin: 1.2rem 0 1rem; color: #d9cfa6;
+                 border: 1px solid #3a4560; border-radius: 0.5rem; background: #111a2e; }
+  #talking svg text { font: 13px Georgia, "Times New Roman", serif; fill: currentColor; text-anchor: middle; }
+  #talking svg text.word { font-size: 9px; letter-spacing: 0.25em; }
+  /* Seven of the letters have been visited so often that the paint has gone thin. */
+  #talking svg text.worn { opacity: 0.45; }
+  #talking svg .rule { fill: none; stroke: currentColor; stroke-width: 0.5; opacity: 0.35; }
+  #talking-pl { transform: translate(150px, 146px); transition: transform 0.75s cubic-bezier(0.45, 0, 0.3, 1); }
+  #talking-pl path { fill: #7fb7a4; fill-opacity: 0.12; stroke: #7fb7a4; stroke-width: 1; }
+  #talking-pl circle { fill: none; stroke: #7fb7a4; stroke-width: 1; }
+  #talking form { display: flex; gap: 0.5rem; margin: 0 0 0.9rem; }
+  #talking input { flex: 1; min-width: 0; padding: 0.45rem 0.6rem; font: 1rem Georgia, serif; color: #e8e6df;
+                   background: transparent; border: 1px solid #3a4560; border-radius: 0.2rem; }
+  #talking input::placeholder { color: #6b7388; font-style: italic; }
+  #talking button { padding: 0.45rem 0.9rem; font: 1rem Georgia, serif; color: #0d1321; background: #7fb7a4;
+                    border: 0; border-radius: 0.2rem; cursor: pointer; }
+  #talking button:disabled { opacity: 0.5; cursor: default; }
+  #talking input:focus-visible, #talking button:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 2px; }
+  #talking .spelt { min-height: 1.6em; font: 1.1rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.35em;
+                    color: #d9cfa6; }
+  #talking .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #talking-pl { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #talking h2 { color: #8a6a1f; border-color: #cfc8b6; }
+    #talking p { color: #3d4353; }
+    #talking p.lede, #talking .small { color: #6a6f7d; }
+    #talking svg { color: #5d4712; background: #efe8d6; border-color: #cfc8b6; }
+    #talking-pl path, #talking-pl circle { stroke: #2f6f5e; }
+    #talking-pl path { fill: #2f6f5e; }
+    #talking input { color: #1d2230; border-color: #b9b2a0; }
+    #talking button { background: #2f6f5e; color: #fff; }
+    #talking .spelt { color: #8a6a1f; }
+  }
+  @media print {
+    #talking h2, #talking p, #talking .spelt { color: #000; border-color: #000; }
+    #talking svg { color: #000; background: none; border-color: #000; }
+    #talking form { display: none; }
+    #talking { break-inside: avoid; }
+  }
+</style>
+<h2>The talking board</h2>
+<p class="lede">Found in a cupboard, with its pointer. It has the whole alphabet painted on it, and a yes, and a
+   no, and a goodbye. Look closely at the paint before you ask it anything.</p>
+<svg viewBox="0 0 300 180" role="img" aria-labelledby="talking-t talking-d">
+  <title id="talking-t">A talking board</title>
+  <desc id="talking-d">The alphabet in two arcs, with YES and NO in the upper corners and GOODBYE along the
+    bottom. Seven letters are worn pale: H, E, L, O, W, R and D. The other nineteen are as fresh as the day
+    they were painted. A heart-shaped pointer with a round window rests near the bottom.</desc>
+  <rect class="rule" x="6" y="6" width="288" height="168" rx="6"/>
+  <text class="word" x="38" y="27" data-k="YES">YES</text>
+  <text class="word" x="262" y="27" data-k="NO">NO</text>
+  <g>
+    <text x="30" y="72.0" data-k="A">A</text>
+    <text x="50" y="66.3" data-k="B">B</text>
+    <text x="70" y="61.0" data-k="C">C</text>
+    <text x="90" y="56.4" data-k="D" class="worn">D</text>
+    <text x="110" y="52.9" data-k="E" class="worn">E</text>
+    <text x="130" y="50.7" data-k="F">F</text>
+    <text x="150" y="50.0" data-k="G">G</text>
+    <text x="170" y="50.7" data-k="H" class="worn">H</text>
+    <text x="190" y="52.9" data-k="I">I</text>
+    <text x="210" y="56.4" data-k="J">J</text>
+    <text x="230" y="61.0" data-k="K">K</text>
+    <text x="250" y="66.3" data-k="L" class="worn">L</text>
+    <text x="270" y="72.0" data-k="M">M</text>
+    <text x="30" y="112.0" data-k="N">N</text>
+    <text x="50" y="106.3" data-k="O" class="worn">O</text>
+    <text x="70" y="101.0" data-k="P">P</text>
+    <text x="90" y="96.4" data-k="Q">Q</text>
+    <text x="110" y="92.9" data-k="R" class="worn">R</text>
+    <text x="130" y="90.7" data-k="S">S</text>
+    <text x="150" y="90.0" data-k="T">T</text>
+    <text x="170" y="90.7" data-k="U">U</text>
+    <text x="190" y="92.9" data-k="V">V</text>
+    <text x="210" y="96.4" data-k="W" class="worn">W</text>
+    <text x="230" y="101.0" data-k="X">X</text>
+    <text x="250" y="106.3" data-k="Y">Y</text>
+    <text x="270" y="112.0" data-k="Z">Z</text>
+  </g>
+  <text class="word worn" x="150" y="163" data-k="GOODBYE">GOODBYE</text>
+  <g id="talking-pl">
+    <path d="M0 -15 C13 -15 17 -3 11 8 C7 15 3 20 0 25 C-3 20 -7 15 -11 8 C-17 -3 -13 -15 0 -15 Z"/>
+    <circle r="8.5"/>
+  </g>
+</svg>
+<form id="talking-form">
+  <input id="talking-q" type="text" autocomplete="off" maxlength="120" aria-label="A question for the board"
+         placeholder="Is anybody there?">
+  <button type="submit" id="talking-ask">Ask</button>
+</form>
+<p class="spelt" id="talking-spelt" aria-hidden="true"></p>
+<p class="small" id="talking-says" role="status">Nothing has been asked. The pointer is where it was left.</p>
+<p>Whatever it was that spoke through this board had two words, and gave them to everyone who sat down.
+   Nineteen letters have never been needed. The Q is immaculate. The NO has not been touched since the
+   sign-painter touched it.</p>
+<p class="small">The question is not sent anywhere, or kept. It is not, strictly, read. The usual explanation
+   for a board like this is that the sitter is pushing the pointer without knowing it, and here that is
+   the plain truth: nothing moves until you press.</p>
+<noscript><p class="small">Without scripts the pointer stays where it is. The worn letters will tell you
+   what it would have spelt.</p></noscript>
+<script>
+(function () {
+  var sec = document.getElementById('talking'), pl = document.getElementById('talking-pl');
+  var form = document.getElementById('talking-form'), q = document.getElementById('talking-q');
+  var ask = document.getElementById('talking-ask');
+  var spelt = document.getElementById('talking-spelt'), says = document.getElementById('talking-says');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var asked = 0, busy = false;
+  // Where each thing on the board is, read off the board itself. The window sits a little above the baseline.
+  var at = {};
+  Array.prototype.forEach.call(sec.querySelectorAll('svg text[data-k]'), function (t) {
+    at[t.getAttribute('data-k')] = [+t.getAttribute('x'), +t.getAttribute('y') - (t.getAttribute('class') ? 3 : 4.5)];
+  });
+  function go(x, y) { pl.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+  function answer(text) {
+    var s = text.toLowerCase();
+    if (/\b(good\s?bye|bye|farewell|good\s?night)\b/.test(s)) return ['GOODBYE'];
+    if (/\bhello\b/.test(s) && !/\bworld\b/.test(s)) return 'WORLD'.split('');
+    if (/\bworld\b/.test(s) && !/\bhello\b/.test(s)) return 'HELLO'.split('');
+    return (asked % 2 ? 'WORLD' : 'HELLO').split('');
+  }
+  function after(word) {
+    if (word === 'GOODBYE') return 'It knows that one. It is the only other thing it has ever said, and it says it kindly.';
+    if (asked === 1) return 'That is its answer. Ask it something else.';
+    if (asked === 2) return 'And that is the rest of it.';
+    if (asked === 3) return 'The same again. It does not mind what the question was.';
+    return 'Asked ' + asked + ' times. It has not yet needed a new letter.';
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var text = q.value.replace(/^\s+|\s+$/g, '');
+    if (!text) { says.textContent = 'Nothing was asked, and it will not start a conversation. It only finishes them.'; return; }
+    var steps = answer(text), word = steps.join(''), i = 0, last = '';
+    asked++; busy = true; ask.disabled = true;
+    spelt.textContent = ''; says.textContent = 'It is moving.';
+    (function next() {
+      if (i === steps.length) {
+        setTimeout(function () {
+          go(150, 146);
+          says.textContent = 'It spelt ' + word.toLowerCase() + '. ' + after(word);
+          busy = false; ask.disabled = false;
+        }, 700);
+        return;
+      }
+      var k = steps[i++], p = at[k];
+      // The same letter twice running: it has to be seen to leave and come back, or nobody would count two.
+      if (k === last) { go(p[0] + 7, p[1] + 9); setTimeout(land, still ? 250 : 450); } else land();
+      function land() {
+        go(p[0], p[1]); last = k;
+        setTimeout(function () { spelt.textContent += k; next(); }, still ? 600 : 950);
+      }
+    })();
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
