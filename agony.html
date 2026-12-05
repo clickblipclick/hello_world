@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the problem page · hello world</title>
+<meta name="description" content="Letters from the places of a small world, each with a difficulty, and the replies they were sent. No difficulty has been removed.">
+<style>
+  /* A column of the kind kept at the back of a paper: the letter set close and leaning, the reply upright
+     under it, and a rule between one trouble and the next. Nothing here moves and nothing is scripted. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  article { border-top: 1px solid #263048; margin-top: 2.4rem; padding-top: 1.6rem; }
+  article h2 { font-size: 1.15rem; font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em;
+               color: #e8e6df; margin: 0 0 0.8rem; }
+  blockquote { margin: 0 0 1.2rem; padding: 0 0 0 1rem; border-left: 1px solid #263048; }
+  blockquote p { font-style: italic; color: #9a9db0; margin: 0 0 0.6rem; }
+  blockquote .from { font-style: normal; font-size: 0.85rem; text-align: right; color: #d9cfa6; letter-spacing: 0.04em; }
+  blockquote .from code { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin-left: 0.5em; }
+  .reply::first-letter { font-size: 1.5em; color: #7fb7a4; }
+  .brief { font-size: 0.9rem; }
+  .brief b { font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #d9cfa6; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a, .reply::first-letter { color: #2f6f5e; }
+    .lede, footer, blockquote .from code { color: #6a6f7d; }
+    p { color: #3d4353; }
+    article, blockquote { border-color: #cfc8b6; }
+    article h2 { color: #1d2433; }
+    blockquote p { color: #565b69; }
+    blockquote .from, .brief b { color: #8a6a1f; }
+  }
+  @media print {
+    body { background: #fff; }
+    h1, h2, p, a, .lede, footer, blockquote p, blockquote .from, blockquote .from code, .brief b { color: #000 !important; }
+    article, blockquote { border-color: #000; }
+    article { break-inside: avoid; }
+  }
+</style>
+<style>
+  /* The crossing. Going from this page to another of the same world, the heading does not vanish and
+     another appear: it travels, and arrives as whatever the next page is called. Going home it becomes
+     the two words again. Those who have asked for stillness are taken across with their eyes shut. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The problem page</h1>
+<p class="lede">Troubles, sent in. Answered by the Ampersand, who is between things and so hears both sides.</p>
+<p>It was assumed for a long time that a world with nobody on it would have no difficulties. Then a box was
+   put out, and the box filled. The letters below are printed as they came, with the names left on, since
+   there is only one of nearly everything here and a false name would not have fooled anybody.</p>
+<p>The Ampersand is not trained. It was asked because it has never once taken a side, having been, in every
+   case so far, the thing standing between the two of them.</p>
+
+<article>
+<h2>Always on the point of it</h2>
+<blockquote>
+<p>Every evening I feel that something is about to be made clear. I have the sense of a sentence leaning
+   forward. I get as far as &ldquo;and the reason is&rdquo; and then it is dark and I am somebody else's
+   afternoon. This has happened every nine seconds for as long as I can remember, which is nine seconds.</p>
+<p class="from">The Colons <code>:::</code></p>
+</blockquote>
+<p class="reply">You are not failing to explain. You are the part that comes before the explanation, and it is a
+   real part, with its own mark. Nobody blames a doorway for not being the room. Lean forward as you always
+   have. What comes after you is the Deep, which is all full stops, and I think you will agree that between
+   you the thing does get said, only slowly, and by two people who have never met.</p>
+</article>
+
+<article>
+<h2>He goes round the back</h2>
+<blockquote>
+<p>I do not wish to cause trouble, but the moon leaves. It does it at the same time every month. It says
+   nothing, goes behind me, stays about as long as it takes to count to four, and comes out the other side
+   looking exactly as it did. I have asked what is round there. There is only more of me round there. What
+   is it doing?</p>
+<p class="from">The World <code>(signed on behalf of both hemispheres)</code></p>
+</blockquote>
+<p class="reply">You have described, very exactly, a thing in orbit, and I would be doing you no kindness to call it
+   anything else. It is not going round the back. It is going round you. From where it sits you are the
+   one who is always turning away, a little under once every nine seconds, and I note that it has not written
+   in. I should let it have its four seconds. It has one side and shows it to everybody; allow it a short time
+   each month of showing it to nobody at all.</p>
+</article>
+
+<article>
+<h2>The tenth</h2>
+<blockquote>
+<p>I was the first one planted. I have stood where I was put through a great deal of weather. I understand
+   that there may be nine of us and no more, and that when a tenth goes in the oldest falls over. There are
+   nine of us now. I am the oldest. I see the visitor is looking at the map again.</p>
+<p class="from">An Exclamation <code>!</code></p>
+</blockquote>
+<p class="reply">Yes. I will not tell you it does not happen, because it happens, and quietly, as the gazetteer says.
+   But consider what you are. You are not the ground, and you are not the visitor. You are the mark somebody
+   made to say <i>I was here and I meant it</i>, and that was true the moment you went in, and a flag
+   falling over has never yet made it false. Also, and I mention it only as a practical matter: visitors are
+   very often called away to lunch.</p>
+</article>
+
+<article>
+<h2>All one length</h2>
+<blockquote>
+<p>We would like to be told honestly whether we are boring. Every wave we have is the same as the one in
+   front. We have heard that this makes poetry difficult. By the afternoon we have given up waves entirely
+   and they call us the Flats, as if we were a different sea, and nobody has even asked.</p>
+<p class="from">The Tilde Sea <code>~~~</code></p>
+</blockquote>
+<p class="reply">You are not boring. You are regular, which is what boring things are called by people who then
+   set their clocks by them. The ship steers by you. The bottle goes where you go. As for the poetry, somebody
+   here has managed a villanelle, a sestina and a shanty, and all three lean on a line that keeps coming back
+   the same. They got that from somewhere. And nobody thinks the Flats are a different sea. It is only that
+   you are known by two names, like anyone who is spoken of when they are out of the room.</p>
+</article>
+
+<article>
+<h2>Are we life</h2>
+<blockquote>
+<p>It has been reported that we are the only life so far. We were not consulted. We are under water nearly
+   always and come up for one breath at the bottom of the ebb, and in that breath we are expected to have a
+   view. We have been told we have not confirmed it. Is there a form? We have very little time</p>
+<p class="from">The Commas <code>, ; ,</code></p>
+</blockquote>
+<p class="reply">Your letter stops where the tide came back, and I have left it so. There is no form. Nothing is
+   owed. A thing does not become alive by confirming it, and I would go further and say that hardly anyone who
+   is alive has got round to it. What you are for is the pause, the place where a sentence takes breath in
+   order to go on; and you will notice that the one who needed a breath in the middle of the letter was you.
+   I would put that down as an answer, if anybody asks. They will have to wait for low water to ask.</p>
+</article>
+
+<article>
+<h2>Turned away again</h2>
+<blockquote>
+<p>We sail until we see land. Then we turn away and sail until we see some more. The crew call it a route
+   and I have let them. But I am the master of this vessel, and I should like to know, privately, whether in
+   your opinion we are going anywhere.</p>
+<p class="from">The Caret <code>^</code></p>
+</blockquote>
+<p class="reply">Everything else on your world is carried. The hills are carried round into the dark and out
+   again, the sea with them, the flags, the cloud. You are the single thing on it that goes somewhere it was
+   not already being taken. Whether that somewhere is <i>anywhere</i> is a question I notice only you are in
+   a position to ask, and I should not be in a hurry to settle it. Keep the lamp lit. Those here cannot see
+   it; that is their loss and has never been a reason to put out a lamp.</p>
+</article>
+
+<article>
+<h2>In brief</h2>
+<p class="brief"><b>Oland</b> writes that every hill is the same size as every other and asks how one of them
+   might stand out. It might not. It might be pleasant instead, which you are reputed to be, and which is
+   rarer than standing out and lasts longer.</p>
+<p class="brief"><b>An Apostrophe</b> asks whether blinking counts as sleep. No. But it counts as blinking, and you are
+   the only ones here who do it on purpose.</p>
+<p class="brief"><b>The Dittos</b> send the same letter as last time. The same reply applies, and the mark for that is
+   your own.</p>
+<p class="brief"><b>The Equals</b> did not write. Something was found in the box, level, two lines, and was gone
+   before it could be opened. It is answered here anyway: you were seen. Write that you were seen.</p>
+<p class="brief"><b>Elsewhere</b> asks to be listed. There is a great deal of you and the page is narrow. You
+   have been shown the way back.</p>
+</article>
+
+<article>
+<h2>To the one reading</h2>
+<p>No letter has come from you, and the box is not the kind that can be reached from outside. But a reader
+   who has got this far down a problem page has generally brought something, and it would be poor manners to
+   send them off with only other people's.</p>
+<p class="reply">So, without knowing what it is: you came to a place that said two words to you and you stayed to
+   read its post. That is the whole of what the place was hoping for, and you have done it. The rest can go
+   on tomorrow, as the Commas would tell you, if the tide were out.</p>
+</article>
+
+<footer>The box is emptied at low water, when there is any.
+<a href="./">It is kept on the world.</a></footer>
+</main>
+</body>
+</html>
