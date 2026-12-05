@@ -18474,6 +18474,121 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="harmonograph">
+<style>
+  #harmonograph { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #harmonograph h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                     color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #harmonograph p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #harmonograph p.lede { color: #6b7388; font-style: italic; }
+  #harmonograph figure { margin: 1.4rem 0 1.1rem; }
+  /* The card is card whatever the lamp is doing, and the ink is the ink that was in the pen. */
+  #harmonograph svg { display: block; width: 100%; height: auto; background: #e4dcc6; box-shadow: 3px 4px 0 #070b14; }
+  #harmonograph svg path { fill: none; stroke: #1f3a5c; stroke-width: 0.55; stroke-linejoin: round; stroke-linecap: round; }
+  #harmonograph figcaption { font-size: 0.85rem; letter-spacing: 0; color: #6b7388; font-style: italic; margin-top: 0.7rem;
+                             min-height: 2.7em; }
+  #harmonograph table { border-collapse: collapse; margin: 0 0 1.1rem; font-size: 0.9rem; letter-spacing: 0; }
+  #harmonograph td { padding: 0.25rem 1.1rem 0.25rem 0; border-bottom: 1px solid #263048; color: #b9b6ac; }
+  #harmonograph td.n { font-family: ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; white-space: nowrap; }
+  #harmonograph button { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                         background: none; border: 1px solid #7fb7a4; padding: 0.35rem 0.9rem; cursor: pointer; }
+  #harmonograph button:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 2px; }
+  #harmonograph .small { font-size: 0.85rem; color: #6b7388; font-style: italic; margin-top: 1.1rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #harmonograph h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #harmonograph p, #harmonograph td { color: #3d4353; border-color: #cfc8b6; }
+    #harmonograph td.n { color: #7a5c12; }
+    #harmonograph p.lede, #harmonograph .small, #harmonograph figcaption { color: #6a6f7d; }
+    #harmonograph svg { background: #fbf8ee; box-shadow: 3px 4px 0 #cfc8b6; outline: 1px solid #cfc8b6; }
+    #harmonograph button { color: #2f6f5e; border-color: #2f6f5e; }
+  }
+  @media (forced-colors: active) {
+    #harmonograph svg { forced-color-adjust: none; outline: 1px solid CanvasText; }
+  }
+  @media print {
+    #harmonograph h2, #harmonograph p, #harmonograph td, #harmonograph figcaption { color: #000; border-color: #000; }
+    #harmonograph svg { background: none; box-shadow: none; outline: 1px solid #000; }
+    #harmonograph svg path { stroke: #000; }
+    #harmonograph button { display: none; }
+  }
+</style>
+<h2>The harmonograph</h2>
+<p class="lede">Two pendulums under a table, swinging across one another. One moves a pen and the other moves
+   the card, and neither is told what the other is doing. Whatever they agree on is drawn.</p>
+<p>The lengths were not chosen. Each word was weighed by its letters, a for one and z for twenty-six, and
+   each pendulum was cut to suit its word.</p>
+<table>
+  <tr><td>hello</td><td class="n">8 + 5 + 12 + 12 + 15</td><td class="n">52</td></tr>
+  <tr><td>world</td><td class="n">23 + 15 + 18 + 12 + 4</td><td class="n">72</td></tr>
+</table>
+<p>Fifty-two to seventy-two is thirteen to eighteen, so while the one swings thirteen times the other swings
+   eighteen, and then they are back where they started, less whatever the air has taken. A musician would
+   call it a rather flat fourth and ask that it be stopped.</p>
+<figure>
+<svg viewBox="0 0 200 200" role="img" aria-labelledby="harmonograph-t harmonograph-d">
+  <title id="harmonograph-t">What hello and world draw between them</title>
+  <desc id="harmonograph-d">A single unbroken line in blue ink on cream card. It weaves a square lattice of
+    loops, thirteen across and eighteen down, and each pass lies a little inside the last, so that the
+    figure closes in on its own middle like a basket seen from above, and ends in a small knot there.</desc>
+  <path id="harmonograph-ink" d=""/>
+</svg>
+<figcaption id="harmonograph-cap" aria-live="polite">The pen is up. Nothing has been let go.</figcaption>
+</figure>
+<button type="button" id="harmonograph-go">Let go</button>
+<p class="small">Nobody can pull two pendulums back by exactly the same amount twice, or let go of both at
+   once, so no two cards are alike, and none of them is wrong. The figure does not say hello world. It is
+   what hello and world do when they are hung up and left to it, which is to go round each other in
+   smaller and smaller circles until they stop in the same place.</p>
+<script>
+(function () {
+  var ink = document.getElementById('harmonograph-ink'), cap = document.getElementById('harmonograph-cap'),
+      go = document.getElementById('harmonograph-go'), fig = ink.ownerSVGElement;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LAST = 6, STEP = 0.001, TAU = Math.PI * 2;
+  var d, t, f1, f2, p1, p2, a1, a2, frame = 0, cards = 0;
+  function point() {
+    // The air takes the same share from both, a little over a third for every time round.
+    var k = Math.exp(-0.45 * t);
+    var x = 100 + a1 * k * Math.sin(TAU * f1 * t + p1), y = 100 + a2 * k * Math.sin(TAU * f2 * t + p2);
+    d += (d ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2);
+    t += STEP;
+  }
+  function done() {
+    frame = 0;
+    go.textContent = 'Fresh card';
+    cap.textContent = 'Come to rest. ' + Math.round(f1 * LAST) + ' swings of hello and ' + Math.round(f2 * LAST) +
+      ' of world, and the pen has stopped ' + (cards > 1 ? 'in the middle again.' : 'in the middle, where it was going all along.');
+  }
+  function draw() {
+    // Faster at first, when there is furthest to go, as a pendulum is.
+    for (var i = 0; i < 5 && t < LAST; i++) point();
+    ink.setAttribute('d', d);
+    if (t < LAST) frame = requestAnimationFrame(draw); else done();
+  }
+  function release() {
+    if (frame) cancelAnimationFrame(frame);
+    cards++;
+    // Thirteen and eighteen, as near as a hand can cut string.
+    f1 = 13 + (Math.random() - 0.5) * 0.05; f2 = 18 + (Math.random() - 0.5) * 0.05;
+    p1 = Math.random() * TAU; p2 = Math.random() * TAU;
+    a1 = 84 + Math.random() * 10; a2 = 84 + Math.random() * 10;
+    d = ''; t = 0;
+    if (still) { while (t < LAST) point(); ink.setAttribute('d', d); done(); return; }
+    go.textContent = 'Stop it and start again';
+    cap.textContent = 'Swinging. The pen is down.';
+    frame = requestAnimationFrame(draw);
+  }
+  go.addEventListener('click', release);
+  // A card is drawn for whoever arrives, but not until they are looking at the table.
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { seen.disconnect(); if (!cards) release(); }
+    }, { threshold: 0.4 });
+    seen.observe(fig);
+  }
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
