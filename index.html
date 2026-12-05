@@ -4017,6 +4017,81 @@ change .............. none due
 <aside class="pencil"><span>typed it in the library. nothing on the screen. felt it land anyway.</span></aside>
 </section>
 <p id="heardyou" role="status" aria-live="polite"></p>
+<section id="catechism">
+<style>
+  /* The catechism. Nothing here moves or listens. It is asked in one voice and answered in another, and the
+     two are told apart the way they are in the small books: the question leaning, the answer upright. */
+  #catechism { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #catechism h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #catechism p { font-size: 1rem; letter-spacing: 0; color: #6b7388; font-style: italic; }
+  #catechism dl { margin: 1.8rem 0 0; counter-reset: asked; }
+  #catechism dt { counter-increment: asked; margin: 1.5rem 0 0.35rem; padding-left: 2.7rem; text-indent: -2.7rem;
+                  color: #d9cfa6; font-style: italic; line-height: 1.45; }
+  #catechism dt::before { content: counter(asked, upper-roman) "."; display: inline-block; width: 2.7rem;
+                          text-indent: 0; font: 0.7rem ui-monospace, Menlo, Consolas, monospace;
+                          font-style: normal; letter-spacing: 0.05em; color: #6b7388; }
+  #catechism dd { margin: 0; padding-left: 2.7rem; color: #b9b6ac; line-height: 1.55; }
+  #catechism dd.all { color: #e8e6df; }
+  #catechism dd.unsaid { color: #6b7388; border-bottom: 1px dotted #263048; min-height: 1.55em; }
+  @media screen and (prefers-color-scheme: light) {
+    #catechism h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #catechism p, #catechism dt::before { color: #6a6f7d; }
+    #catechism dt { color: #8a6a1f; }
+    #catechism dd { color: #3d4353; }
+    #catechism dd.all { color: #1d2433; }
+    #catechism dd.unsaid { border-color: #a39f94; }
+  }
+  @media print {
+    #catechism h2 { color: #000; border-color: #000; }
+    #catechism p, #catechism dt, #catechism dt::before, #catechism dd { color: #000; }
+    #catechism dt { break-after: avoid; }
+    #catechism dd.unsaid { border-color: #000; }
+  }
+</style>
+<h2>The catechism</h2>
+<p>A place of any standing has its questions and answers, got by heart young and said back standing up. These
+   are the world's. The answers are to be given as written. A learner who gives a better one is thanked, and
+   asked the question again.</p>
+<dl>
+  <dt>What was there first?</dt>
+  <dd>Two words, and room.</dd>
+  <dt>Who said them?</dt>
+  <dd>It is not known. They were found already said.</dd>
+  <dt>To whom were they said?</dt>
+  <dd>To the world. It has not answered, and is not thought rude, having been spoken to before it was there.</dd>
+  <dt>What is the world made of?</dt>
+  <dd>Marks: the hash for high ground, the tilde for water, the asterisk for ice, and the rest for whatever
+      lies between.</dd>
+  <dt>And what are the marks made of?</dt>
+  <dd>Light, where there is a screen. Ink, where there is paper. The learner need not go further down
+      than that.</dd>
+  <dt>Why does it turn?</dt>
+  <dd>So that every part may have its afternoon.</dd>
+  <dt>What goes round it?</dt>
+  <dd>The At, which is its moon, and the visitor, who is not.</dd>
+  <dt>What sails upon it?</dt>
+  <dd>The Caret: one ship, bound nowhere, and never late.</dd>
+  <dt>Who lives there?</dt>
+  <dd>The Commas, by report. They pause wherever they are put, and have not confirmed it.</dd>
+  <dt>Where is the port?</dt>
+  <dd>There is no port. This answer is to be given cheerfully.</dd>
+  <dt>What is under the world?</dt>
+  <dd>The rest of the page.</dd>
+  <dt>And what is under that?</dt>
+  <dd>More has been promised. It has so far always come.</dd>
+  <dt>What may a visitor take away?</dt>
+  <dd>Anything that will copy. The world is no smaller for it.</dd>
+  <dt>What must a visitor leave behind?</dt>
+  <dd>Nothing. A flag is customary.</dd>
+  <dt>What is the whole of it, in brief?</dt>
+  <dd class="all">hello world</dd>
+  <dt>And what does the learner say back?</dt>
+  <dd class="unsaid" aria-label="left blank, for the learner">&nbsp;</dd>
+</dl>
+<p>The last answer is not printed. It is the only one the learner is trusted to have brought.</p>
+<aside class="pencil"><span>got as far as the port and said it cheerfully. was told: more cheerfully.</span></aside>
+</section>
 <section id="commonplace">
 <style>
   #commonplace { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
