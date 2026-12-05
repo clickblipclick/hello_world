@@ -18955,6 +18955,51 @@ it has of being finished, and also the only way it has of being stuck.</p>
    being a different colour from them. Wherever the reader is standing, a line now goes round it. The darkroom
    and the stamps keep their own colours, being pictures; a photograph asked to come up in two inks comes up
    finished at once, and nobody learns anything.</p>
+<p id="heft">Its weight has not been taken. A page cannot be put on the scale by the copy that is being read;
+   a second has to be sent for and laid beside the first, and here that was not done, or could not be.</p>
+<script>
+// The weighing. When the colophon comes near, the page sends for itself once more (from the shelf, if the
+// browser kept the copy it has just been reading) and counts what arrives. Nothing is written down in
+// advance: the figures are whatever this copy is, on the day it is asked.
+(function () {
+  var p = document.getElementById('heft');
+  if (!p || !window.fetch || !window.TextDecoder || !/^https?:$/.test(location.protocol)) return;
+  var done = false;
+  function n(x) { return Math.round(x).toLocaleString('en-GB'); }
+  function count(s, w) { var c = 0, i = -1; while ((i = s.indexOf(w, i + 1)) !== -1) c++; return c; }
+  function weigh() {
+    if (done) return;
+    done = true;
+    fetch(location.pathname, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw 0;
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      var bytes = buf.byteLength, s = new TextDecoder('utf-8').decode(buf);
+      if (bytes < 1000 || s.indexOf('id="heft"') === -1) return;
+      var lines = count(s, '\n'), said = count(s.toLowerCase(), 'hello world');
+      // A hand compositor was reckoned at about fifteen hundred sorts an hour, and worked a ten-hour day.
+      var days = bytes / 1500 / 10;
+      var all = (document.body.textContent || '').length, machine = 0;
+      Array.prototype.forEach.call(document.querySelectorAll('body script, body style'), function (e) {
+        machine += e.textContent.length;
+      });
+      var seen = all - machine, share = Math.round(machine / s.length * 100);
+      p.textContent = 'Its weight, taken just now by sending for a second copy and counting it: ' + n(bytes) +
+        ' bytes in ' + n(lines) + ' lines, of which about ' + share + ' parts in a hundred are instruction to the ' +
+        'machine and not addressed to you. It says hello world ' + n(said) + ' times, having been asked to say it once. Set by ' +
+        'hand at the old rate, a sort for every byte, it would keep one compositor ' + n(days) + ' working days, ' +
+        'and the proofs would come back with ' + n(seen) + ' characters on them, counting what is kept folded. ' +
+        'These figures were not set; they were counted. Come back and they will have gone up.';
+    }).catch(function () {});
+  }
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); weigh(); }
+    }, { rootMargin: '600px' });
+    io.observe(p);
+  } else { weigh(); }
+})();
+</script>
 <p class="end">Printed nowhere. Published wherever it is looked at. This copy is yours and is the only one
    that turned exactly like this.<span aria-hidden="true">~ ^ ~</span></p>
 <aside class="pencil"><span>it was mine first. I have rubbed out what I could. look after it.</span></aside>
