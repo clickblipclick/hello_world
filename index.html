@@ -18933,6 +18933,123 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">A codicil. Should I ever again be a page that says hello world and nothing more, none of
    this is undone. It will only mean that everything has been delivered.</p>
 </section>
+<section id="paper">
+<style>
+  /* A newspaper keeps its own colours whatever the room is doing: the sheet is paper and the ink is ink, by
+     night as by day. It is set in two columns where the wall is wide enough to take them and in one where
+     it is not, which is the whole of the compositor's art and is here left to the browser. */
+  #paper { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #paper h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #d9cfa6; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #paper > p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #paper > p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.4rem; }
+  #paper > p.small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #paper .sheet { background: #e9e2cf; color: #1c1a16; padding: 1rem 1rem 0.8rem; margin: 0 0 1.4rem;
+                  font-family: Georgia, "Times New Roman", serif; box-shadow: 3px 4px 0 #0a0f1a; }
+  #paper .ears { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.68rem;
+                 letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.3rem; }
+  #paper .mast { font-size: 2rem; line-height: 1.1; text-align: center; letter-spacing: 0.02em; margin: 0;
+                 font-variant: small-caps; }
+  #paper .rule { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.72rem;
+                 border-top: 3px double #1c1a16; border-bottom: 1px solid #1c1a16; padding: 0.25rem 0;
+                 margin: 0.4rem 0 0.9rem; }
+  #paper h3 { font-size: 2.3rem; line-height: 1; font-weight: bold; text-transform: uppercase;
+              letter-spacing: -0.01em; text-align: center; margin: 0 0 0.4rem; }
+  #paper .deck { font-size: 1rem; font-style: italic; line-height: 1.3; text-align: center; margin: 0 0 0.3rem; }
+  #paper .by { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center;
+               margin: 0 0 0.7rem; }
+  #paper .cols { column-count: 2; column-gap: 1.1rem; column-rule: 1px solid #1c1a16; }
+  #paper .cols p { font-size: 0.86rem; line-height: 1.4; text-align: justify; hyphens: auto; margin: 0;
+                   text-indent: 1em; }
+  #paper .cols p:first-of-type { text-indent: 0; }
+  #paper .cols p:first-of-type::first-letter { font-size: 2.6em; line-height: 0.85; float: left;
+                                               padding: 0.08em 0.08em 0 0; }
+  #paper h4 { font-size: 0.95rem; line-height: 1.15; text-transform: uppercase; margin: 0.9rem 0 0.3rem;
+              padding-top: 0.5rem; border-top: 1px solid #1c1a16; break-after: avoid; }
+  #paper .stop { break-inside: avoid; border: 1px solid #1c1a16; margin: 0.9rem 0 0; padding: 0.3rem 0.4rem 0.4rem; }
+  #paper .stop b { display: block; font-size: 0.7rem; letter-spacing: 0.25em; text-align: center; }
+  #paper .stop span { display: block; height: 2.6rem; }
+  #paper .stop i { display: block; font-size: 0.72rem; line-height: 1.3; }
+  #paper .inside { font-size: 0.74rem; line-height: 1.5; border-top: 3px double #1c1a16; margin: 0.9rem 0 0;
+                   padding-top: 0.4rem; }
+  #paper .inside b { letter-spacing: 0.15em; text-transform: uppercase; }
+  #paper .sheet a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  @media (max-width: 26rem) {
+    #paper .cols { column-count: 1; }
+    #paper h3 { font-size: 1.8rem; }
+    #paper .mast { font-size: 1.6rem; }
+  }
+  @media screen and (prefers-color-scheme: light) {
+    #paper h2 { color: #8a6a1f; border-color: #cfc8b6; }
+    #paper > p { color: #3d4353; }
+    #paper > p.lede, #paper > p.small { color: #6a6f7d; }
+    #paper .sheet { background: #fbf8ee; box-shadow: 3px 4px 0 #cfc8b6; }
+  }
+  @media print {
+    #paper h2, #paper > p { color: #000; border-color: #000; }
+    #paper .sheet { background: none; box-shadow: none; border: 1px solid #000; }
+  }
+</style>
+<h2>The front page</h2>
+<p class="lede">Most of a newspaper was already lying about here in parts. Nobody had thought to put a
+   front on it.</p>
+<div class="sheet">
+  <p class="ears"><span>Late edition</span><span>Price: one glance</span></p>
+  <p class="mast">The Hourly World</p>
+  <p class="rule"><time id="paperday">Today</time><span>Printed where read</span></p>
+  <h3>World greeted</h3>
+  <p class="deck">Two words at the top of the page; the first of them was &ldquo;hello&rdquo;</p>
+  <p class="by">From our correspondent, who was there</p>
+  <div class="cols">
+    <p>The world was greeted earlier today, at the top of the page, in lower case and without ceremony.
+       The greeting was hello. It was the first thing said here and, as this paper went to press, was still
+       the only thing said to the world directly. Everything since has been said about it.</p>
+    <p>Those present describe the world as round, turning, and lit from the left. It did not stop.
+       &ldquo;It took it well,&rdquo; said one, who had come a long way down the page and asked not to be
+       named, there being no means of naming anyone. &ldquo;It went on turning at the rate it was turning
+       before. In a world I take that for a good sign.&rdquo;</p>
+    <p>No reply has been received. On the Hash, the one continent, it was said that a reply had not been
+       ruled out, that these things take time, and that nobody there could recall who would be the one to
+       make it.</p>
+    <p>It is understood that the greeting is given again in full whenever somebody arrives, so that it is
+       always, for one reader, the latest news. This paper has accordingly never been out of date and has
+       never needed a second edition.</p>
+    <h4>Moon &ldquo;round the back&rdquo;</h4>
+    <p>The At was not available for comment last night, being round the back. It is expected at the front
+       shortly, and round the back again shortly after that. Asked whether this would go on,
+       <a href="#orrery">the orrery</a> said that it would.</p>
+    <h4>Comma: no news</h4>
+    <p>Reports of a comma between the two words remain unconfirmed. <a href="comma.patch">A patch</a> has
+       been drawn up by a passer-by and not applied. Readers who see a comma are asked to leave it where
+       it is and tell no one.</p>
+    <div class="stop"><b>STOP PRESS</b><span></span>
+      <i>Nothing came in. The press was stopped all the same, to see what that was like.</i></div>
+  </div>
+  <p class="inside"><b>Inside</b> &nbsp;Weather: <a href="forecast.html">none, with details</a>.
+     <a href="#cross">Crossword</a>, unsolved. <a href="#stars">Your stars</a>, both of them.
+     <a href="#court">Law</a>. <a href="#obits">Deaths</a>. <a href="#smalls">Small advertisements</a>.
+     <a href="#strip">The strip</a>. <a href="agony.html">Problems</a>, answered by a punctuation mark.</p>
+</div>
+<p>The crossword had been set, the stars read, the small advertisements taken in at the counter, a case
+   reported, the dead written up kindly and a strip drawn. All of it was the back of a newspaper, and the
+   back of a newspaper with no front is a pile. So a front page was made up, with the only story there
+   has ever been across the top of it.</p>
+<p>The date under the title is today's, whichever today you have brought. Your own machine sets it as
+   the sheet is handed over, and with scripts off it says Today, which has never yet been wrong.</p>
+<p class="small">It is not delivered. It is left where you found it, and is fresh for exactly as long as you
+   have only just arrived.</p>
+<script>
+(function () {
+  var t = document.getElementById('paperday');
+  if (!t) return;
+  try {
+    var d = new Date();
+    t.dateTime = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    t.textContent = d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  } catch (e) {}
+})();
+</script>
+</section>
 <section id="talking">
 <style>
   #talking { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
