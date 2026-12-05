@@ -19119,6 +19119,90 @@ it has of being finished, and also the only way it has of being stuck.</p>
    that turned exactly like this.<span aria-hidden="true">~ ^ ~</span></p>
 <aside class="pencil"><span>it was mine first. I have rubbed out what I could. look after it.</span></aside>
 </footer>
+<section id="endpaper">
+<style>
+  /* The endpaper. After the colophon a book has one more thing in it, which is not printed and says nothing:
+     the sheet pasted to the inside of the board, marbled, so that the last thing in the hand is not a word.
+     No picture of it is kept. The colours are thrown on the bath when the page is opened, by the machine,
+     from a number it picks, and drawn off once. */
+  #endpaper { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #endpaper svg { display: block; width: 100%; height: auto; aspect-ratio: 8 / 11; border: 1px solid #263048;
+                  background: #263048; }
+  #endpaper p { font-size: 0.85rem; letter-spacing: 0; line-height: 1.55; color: #6b7388; font-style: italic;
+                margin: 0.9rem 0 0; }
+  #endpaper button { font: inherit; font-style: normal; font-size: 0.8rem; letter-spacing: 0.2em;
+                     text-transform: uppercase; color: #7fb7a4; background: none; border: 1px solid #263048;
+                     padding: 0.45rem 0.9rem; margin: 1rem 0 0; cursor: pointer; }
+  #endpaper button:hover { border-color: #7fb7a4; }
+  #endpaper button:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 2px; }
+  @media screen and (prefers-color-scheme: light) {
+    #endpaper svg { border-color: #cfc8b6; }
+    #endpaper p { color: #6a6f7d; }
+    #endpaper button { color: #2f6f5e; border-color: #cfc8b6; }
+    #endpaper button:hover { border-color: #2f6f5e; }
+  }
+  /* On paper it would be a sheet of ink pretending to be a sheet of paper. The board is left bare. */
+  @media print { #endpaper { display: none; } }
+</style>
+<svg viewBox="0 0 320 440" role="img" aria-labelledby="marbled" preserveAspectRatio="xMidYMid slice">
+  <title id="marbled">A sheet of marbled paper in the colours of the world: sea, ice, the green of the uplands, a vein of carmine. No two visitors are shown the same sheet.</title>
+  <filter id="marbling" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <!-- The bath: slow water, which decides where everything will be pushed. -->
+    <feTurbulence id="bath" type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="11" result="water"/>
+    <!-- The colours, dropped on in long streaks, the way a comb leaves them. -->
+    <feTurbulence id="drops" type="fractalNoise" baseFrequency="0.004 0.022" numOctaves="3" seed="4" result="ink"/>
+    <feDisplacementMap in="ink" in2="water" scale="170" xChannelSelector="R" yChannelSelector="G"/>
+    <!-- One reading is taken of it, and stretched, because noise left to itself keeps to the middle. -->
+    <feColorMatrix type="matrix" values="3.4 0 0 0 -1.2  3.4 0 0 0 -1.2  3.4 0 0 0 -1.2  0 0 0 0 1"/>
+    <!-- Then each depth of it is given a colour from the case, in bands, and the bands are the veins. -->
+    <feComponentTransfer>
+      <feFuncR type="discrete" tableValues=".05 .15 .50 .05 .85 .15 .61 .05 .50 .15 .85 .05 .15 .50 .05 .85 .15 .05"/>
+      <feFuncG type="discrete" tableValues=".07 .19 .72 .07 .81 .19 .23 .07 .72 .19 .81 .07 .19 .72 .07 .81 .19 .07"/>
+      <feFuncB type="discrete" tableValues=".13 .28 .64 .13 .65 .28 .23 .13 .64 .28 .65 .13 .28 .64 .13 .65 .28 .13"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="320" height="440" filter="url(#marbling)"/>
+</svg>
+<p>The endpaper. It is pasted to the inside of the back board and is the only leaf in the book with nothing
+   to say, which is why it was given all the colour. Nobody drew it. The colours were floated on a bath when
+   you opened the page and the sheet was laid on them once and lifted, and what came up is this. The one
+   before it went to somebody else.</p>
+<button type="button" id="relay" hidden>Lay another sheet</button>
+<p id="lifted" role="status" hidden></p>
+<noscript><p>Without the current the bath cannot be stirred, and every reader gets the binder's own sheet,
+   the one pulled as a specimen. It is a good sheet. It was not expected to be seen this often.</p></noscript>
+<script>
+// The marbler. Two numbers are picked, one for the water and one for the colour, and the sheet is whatever
+// they come to. Neither is written down, so a sheet that has been lifted cannot be asked for again.
+(function () {
+  var bath = document.getElementById('bath'), drops = document.getElementById('drops');
+  var again = document.getElementById('relay'), laid = document.getElementById('lifted');
+  if (!bath || !drops || !again || !laid) return;
+  var REMARKS = [
+    'Lifted. The last one is in the bin under the bench, face down, where it cannot be compared.',
+    'Lifted. There is more carmine in this one, or less. It is hard to say with the other one gone.',
+    'Lifted. The bath is skimmed between sheets with a strip of newspaper, which nobody reads first.',
+    'Lifted. A marbler is asked sooner or later to make two the same, for a pair of volumes, and says yes, and does not.',
+    'Lifted. Somewhere in this one is a shape very like a coast. It was not put there.',
+    'Lifted. The colours are the world’s own, because those were the only pots on the shelf.',
+    'Lifted. You may go on. The paper is the one thing here that does not run out; it is the patience of the bath that goes.'
+  ];
+  var pulls = 0;
+  function throwColours() {
+    bath.setAttribute('seed', 1 + Math.floor(Math.random() * 9000));
+    drops.setAttribute('seed', 1 + Math.floor(Math.random() * 9000));
+  }
+  throwColours();
+  again.hidden = false;
+  again.addEventListener('click', function () {
+    throwColours();
+    laid.hidden = false;
+    laid.textContent = REMARKS[pulls % REMARKS.length];
+    pulls++;
+  });
+})();
+</script>
+</section>
 <script>
 // The composing stick. It sets what the fount has and leaves a gap for what it has not.
 (function () {
