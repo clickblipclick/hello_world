@@ -17595,6 +17595,61 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">Going down is the same ladder. It is said to be easier, but only by people who started at
    the top.</p>
 </section>
+<aside id="verso" aria-label="a blank side">
+<style>
+  #verso { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #verso .side { display: grid; place-content: center; aspect-ratio: 5 / 7; background: #e4dcc6;
+                 box-shadow: 3px 4px 0 #070b14; }
+  #verso button { font: 0.8rem Georgia, serif; letter-spacing: 0.06em; color: #4a4636; background: none; border: 0;
+                  padding: 0.6rem 0.8rem; cursor: pointer; transition: opacity 1.6s ease; }
+  #verso button:focus-visible { outline: 1px dotted #4a4636; outline-offset: 2px; }
+  #verso button.gone { opacity: 0; cursor: default; }
+  #verso button.back { color: #7d7868; font-style: italic; transform: rotate(-1.5deg); }
+  #verso p { font-size: 0.85rem; letter-spacing: 0; line-height: 1.55; color: #6b7388; font-style: italic;
+             margin: 1.1rem 0 0; }
+  @media (prefers-reduced-motion: reduce) { #verso button { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #verso .side { background: #fbf8ee; box-shadow: 3px 4px 0 #cfc8b6; outline: 1px solid #cfc8b6; }
+    #verso p { color: #6a6f7d; }
+  }
+  @media print {
+    #verso .side { background: none; box-shadow: none; outline: 1px solid #000; }
+    #verso button, #verso p { color: #000; }
+  }
+</style>
+<div class="side"><button type="button" id="verso-says">This side has been left blank on purpose.</button></div>
+<p id="verso-note" aria-live="polite">It was blank until that was printed on it. The printer has been told, and
+   says that a side with nothing on it at all gets sent back as a mistake, and that this is the least
+   that can be put there. It is in soft pencil, if anyone feels strongly.</p>
+<script>
+(function () {
+  var says = document.getElementById('verso-says'), note = document.getElementById('verso-note'), rubs = 0;
+  var lines = [
+    'Blank now, and nobody has said so. It will not last. Somebody always comes along and wonders whether it was meant.',
+    'Somebody came along. It is in a different hand, further down than before, and it is not quite straight.',
+    'Blank again. The rubber is getting smaller, and the side is not as clean as it was the first time.',
+    'A third hand. There is no shortage of people who cannot leave a blank side alone, and you are, with respect, one of them.'
+  ];
+  var hands = ['(blank on purpose)', 'Left blank. Meant.', 'nothing here — this is correct', 'INTENTIONALLY BLANK'];
+  says.addEventListener('click', function () {
+    if (says.classList.contains('gone')) {
+      // Whoever writes it back in is never the one who printed it.
+      says.textContent = hands[(rubs - 1) % hands.length];
+      says.classList.add('back');
+      says.classList.remove('gone');
+      says.setAttribute('aria-label', says.textContent);
+      note.textContent = rubs < 2 ? lines[1] : lines[3];
+    } else {
+      rubs++;
+      says.classList.add('gone');
+      says.setAttribute('aria-label', 'A blank side. Somebody could write on it.');
+      note.textContent = rubs < 2 ? lines[0] : lines[2];
+    }
+  });
+})();
+</script>
+<noscript><p>Without scripts it cannot be rubbed out, and the side stays as blank as it says it is, which is to say not.</p></noscript>
+</aside>
 <section id="sum">
 <style>
   #sum { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
