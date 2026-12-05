@@ -19503,6 +19503,122 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">It is the only thing here that would be the same if the hours had been added in the other
    order. It begins where it ends, which the world also does, once a turn, and makes less of.</p>
 </section>
+<section id="poll">
+<style>
+  /* The polling station. One seat, five candidates, one elector. The paper takes crosses and nothing else;
+     the box takes the paper once. What was put in it is kept on the visitor's own machine, in the place
+     machines keep such things, and a machine that keeps nothing is simply let vote again, like a village
+     where the clerk has a poor memory for faces. */
+  #poll { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #poll h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #poll p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #poll p.lede { color: #6b7388; font-style: italic; }
+  #poll form { margin: 1.6rem 0 1.4rem; border: 1px solid #3a4560; background: #111a2c; }
+  #poll form > b { display: block; padding: 0.7rem 0.9rem; border-bottom: 1px solid #3a4560; font-weight: normal;
+                   font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: #6b7388; }
+  #poll label { display: grid; grid-template-columns: 1.4rem 1fr 2.4rem; gap: 0.8rem; align-items: center;
+                padding: 0.6rem 0.9rem; border-bottom: 1px solid #263048; cursor: pointer; }
+  #poll label > span:first-child { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #poll label strong { display: block; font-weight: normal; font-variant: small-caps; font-size: 1.1rem;
+                       letter-spacing: 0.06em; color: #e8e6df; }
+  #poll label i { display: block; font-size: 0.82rem; line-height: 1.4; color: #6b7388; }
+  #poll input { appearance: none; -webkit-appearance: none; width: 2.2rem; height: 2.2rem; margin: 0;
+                border: 1px solid #6b7388; background: none; cursor: pointer; position: relative; }
+  #poll input:checked::before, #poll input:checked::after { content: ""; position: absolute; left: 50%; top: 8%;
+                height: 84%; border-left: 2px solid #d9cfa6; transform: rotate(41deg); }
+  #poll input:checked::after { transform: rotate(-47deg); top: 5%; }
+  #poll input:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 2px; }
+  #poll input:disabled, #poll form:has(input:disabled) label { cursor: default; }
+  #poll button { display: block; margin: 0.9rem auto; font: 0.8rem ui-monospace, Menlo, Consolas, monospace;
+                 letter-spacing: 0.05em; color: #7fb7a4; background: none; border: 1px solid #7fb7a4;
+                 padding: 0.5em 1em; cursor: pointer; }
+  #poll button:hover, #poll button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #poll button:disabled { color: #3a4560; border-color: #3a4560; background: none; cursor: default; }
+  #poll pre { font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; margin: 0 0 1rem;
+              white-space: pre-wrap; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #poll pre:empty { display: none; }
+  #poll .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #poll h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #poll p { color: #3d4353; }
+    #poll p.lede, #poll .small, #poll label i, #poll form > b, #poll label > span:first-child { color: #6a6f7d; }
+    #poll form { background: #fbf8ef; border-color: #b9b2a0; }
+    #poll form > b, #poll label { border-color: #cfc8b6; }
+    #poll label strong { color: #1d2433; }
+    #poll input { border-color: #6a6f7d; }
+    #poll input:checked::before, #poll input:checked::after { border-color: #1d2433; }
+    #poll button { color: #2f6f5e; border-color: #2f6f5e; }
+    #poll button:hover, #poll button:focus-visible { background: #2f6f5e; color: #fff; }
+    #poll button:disabled { color: #b9b2a0; border-color: #cfc8b6; background: none; }
+    #poll pre { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #poll h2, #poll p, #poll label strong, #poll label i, #poll pre { color: #000; border-color: #000; }
+    #poll form { background: none; border-color: #000; }
+    #poll button { display: none; }
+  }
+</style>
+<h2>The by-election</h2>
+<p class="lede">There is one seat in the greeting, between the first word and the second. It has been held
+   since the beginning by a space, which was never elected to it; it was simply there when the words
+   arrived, and nobody liked to ask. A writ has now been moved. The poll is open. You are the electorate.</p>
+<form aria-label="a ballot paper for the seat between hello and world">
+<b>Mark one cross, in pencil. Vote for one candidate only.</b>
+<label><span>1</span><span><strong>Space</strong><i>The sitting member. Stands on its record, which is blank, and says so with some pride.</i></span><input type="checkbox" value="space"></label>
+<label><span>2</span><span><strong>Comma</strong><i>Has contested this seat everywhere it has ever come up. Promises a pause. Lives locally, under the other greeting.</i></span><input type="checkbox" value="comma"></label>
+<label><span>3</span><span><strong>Hyphen</strong><i>The unity candidate. Would join the two words and have done. Opponents say it has done this to others.</i></span><input type="checkbox" value="hyphen"></label>
+<label><span>4</span><span><strong>Dash</strong><i>Arrived late, with a great deal to add. No fixed address &mdash; see here.</i></span><input type="checkbox" value="dash"></label>
+<label><span>5</span><span><strong>Nobody</strong><i>Abolish the seat. Already returned, unopposed, in the address bar.</i></span><input type="checkbox" value="nobody"></label>
+<button type="submit">fold it and put it in the box</button>
+</form>
+<pre id="declared" role="status" aria-live="polite"></pre>
+<p>The count is held at once, in the same room, by the returning officer, who is also the clerk, the
+   teller for every candidate, and the box. Turnout has so far been either nothing or everybody, with no
+   known case in between. Recounts may be asked for and are always granted, there being one paper.</p>
+<p class="small">A paper with two crosses on it is spoilt. A paper with none is a view, and is counted as one.
+   The pencil is on a string. This is not a comment on you.</p>
+<script>
+  /* The count. One paper goes in; it is tipped out again, looked at, and read aloud. The winner takes the
+     seat on paper only: the greeting at the top is not at the disposal of the electorate and goes on being
+     held by the space, which is how most by-elections turn out. The paper is kept, and a second is refused. */
+  (function () {
+    var sec = document.getElementById('poll'), out = document.getElementById('declared');
+    if (!sec || !out) return;
+    var form = sec.querySelector('form'), boxes = form.querySelectorAll('input'), btn = form.querySelector('button');
+    var names = { space: 'Space', comma: 'Comma', hyphen: 'Hyphen', dash: 'Dash', nobody: 'Nobody' };
+    var reads = { space: 'hello world', comma: 'hello, world', hyphen: 'hello-world', dash: 'hello — world', nobody: 'helloworld' };
+    var KEY = 'hello-world-ballot';
+    function kept() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function keep(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    function row(name, n) { return (name + ' ................').slice(0, 16) + ' ' + n + '\n'; }
+    function declare(paper, again) {
+      var marks = paper ? paper.split('+') : [], won = marks.length === 1 ? marks[0] : null, t = '', k;
+      for (k in names) t += row(names[k], won === k ? 1 : 0);
+      t += row('Spoilt', marks.length > 1 ? 1 : 0) + row('Blank', marks.length ? 0 : 1) + '\n';
+      if (won === 'space') t += 'Space is returned. It thanks its opponents, briefly, between two words, in the usual way. The greeting reads: ' + reads.space;
+      else if (won) t += names[won] + ' is elected, one to nil, on a turnout of everybody. Had the seat been in the gift of the voters the greeting would now read: ' + reads[won] + '\n\nIt is not. The space was told the result and has declined to stand down. It has not moved since.';
+      else if (marks.length > 1) t += 'The paper has ' + marks.length + ' crosses on it and is spoilt. The officer held it up to the light to be sure. No candidate is elected. The space carries on, as it would have.';
+      else t += 'The paper was folded very neatly and has nothing on it. It is the most popular result in the history of the seat. The space takes it as an endorsement.';
+      if (again) t += '\n\nYou have voted. This is your paper, taken out of the box and read to you again.';
+      out.textContent = t;
+      for (var i = 0; i < boxes.length; i++) { boxes[i].checked = marks.indexOf(boxes[i].value) > -1; boxes[i].disabled = true; }
+      btn.disabled = true; btn.textContent = 'the poll is closed';
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var marks = [];
+      for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) marks.push(boxes[i].value);
+      var paper = marks.join('+');
+      keep(paper || 'blank');
+      declare(paper, false);
+    });
+    var old = kept();
+    if (old !== null) declare(old === 'blank' ? '' : old, true);
+  })();
+</script>
+<aside class="pencil"><span>voted Comma. the top of the page has not changed. wrote to my member, who is a space.</span></aside>
+</section>
 <section id="talking">
 <style>
   #talking { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
