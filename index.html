@@ -19416,6 +19416,79 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="palindrome">
+<style>
+  /* A poem that reads the same from either end, line by line. The switch under it turns the whole thing over,
+     and the turning is real: the last line is carried to the top and the first to the bottom. Nothing is seen
+     to happen except in the margin, where the numbers were not in on it. No script. A box is ticked, and the
+     list is told to run the other way, and does. */
+  #palindrome { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #palindrome h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                   color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #palindrome p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #palindrome p.lede { color: #6b7388; font-style: italic; }
+  #palindrome ol { display: flex; flex-direction: column; list-style: none; margin: 1.6rem 0 1.2rem; padding: 0;
+                   counter-reset: line; font-size: 1.05rem; line-height: 1.9; color: #e8e6df; }
+  #palindrome li { counter-increment: line; display: grid; grid-template-columns: 2.4rem 1fr; }
+  #palindrome li::before { content: counter(line); font: 0.7rem/2.85 ui-monospace, Menlo, Consolas, monospace;
+                           color: #4d556b; font-variant-numeric: tabular-nums; }
+  #palindrome li.hinge { color: #d9cfa6; font-style: italic; }
+  #palindrome li.hinge::before { color: #d9cfa6; font-style: normal; }
+  #palindrome:has(#palturn:checked) ol { flex-direction: column-reverse; }
+  #palindrome label { display: inline-flex; align-items: center; gap: 0.6em; font-size: 0.85rem;
+                      letter-spacing: 0.08em; color: #7fb7a4; cursor: pointer; margin: 0 0 1.4rem; }
+  #palindrome input { accent-color: #7fb7a4; width: 1em; height: 1em; margin: 0; }
+  #palindrome input:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 3px; }
+  #palindrome .was, #palindrome:has(#palturn:checked) .is { display: none; }
+  #palindrome:has(#palturn:checked) .was { display: inline; }
+  #palindrome bdo { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #palindrome .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #palindrome h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #palindrome p { color: #3d4353; }
+    #palindrome ol { color: #1d2433; }
+    #palindrome p.lede, #palindrome .small { color: #6a6f7d; }
+    #palindrome li::before { color: #a3a6ae; }
+    #palindrome li.hinge, #palindrome li.hinge::before, #palindrome bdo { color: #8a6a1f; }
+    #palindrome label { color: #2f6f5e; }
+    #palindrome input { accent-color: #2f6f5e; }
+  }
+  @media print {
+    #palindrome h2, #palindrome p, #palindrome ol, #palindrome li::before, #palindrome li.hinge,
+    #palindrome bdo, #palindrome .small { color: #000; border-color: #000; }
+    #palindrome label { display: none; }
+    #palindrome { break-inside: avoid; }
+  }
+</style>
+<h2>A palindrome</h2>
+<p class="lede">The two words are not one. Taken from the far end they come out
+   <bdo dir="rtl" title="hello world, read from the other end">hello world</bdo>, which means nothing in any
+   language spoken on the Hash, and has been tried. So the turning is done a line at a time, which is allowed.</p>
+<ol aria-label="a poem of thirteen lines that reads the same from the last line to the first">
+  <li>hello world</li>
+  <li>it was said once</li>
+  <li>and nobody answered</li>
+  <li>so it went on turning</li>
+  <li>the moon went round it</li>
+  <li>and the hours were added</li>
+  <li class="hinge">one on top of another</li>
+  <li>and the hours were added</li>
+  <li>the moon went round it</li>
+  <li>so it went on turning</li>
+  <li>and nobody answered</li>
+  <li>it was said once</li>
+  <li>hello world</li>
+</ol>
+<label><input type="checkbox" id="palturn"> turn it over</label>
+<p><span class="is">That is the poem the right way up. Turn it over and see what is lost.</span><span
+   class="was">That is the poem upside down. Every line was lifted and set down at the other end, the
+   thirteenth where the first was, and it has come to exactly what it was. Only the numbers in the margin
+   noticed, and they were never part of it.</span>
+   The seventh line does not move either way. It is the hinge, and a hinge is the one part of a door that
+   stays in the room.</p>
+<p class="small">It is the only thing here that would be the same if the hours had been added in the other
+   order. It begins where it ends, which the world also does, once a turn, and makes less of.</p>
+</section>
 <section id="talking">
 <style>
   #talking { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
@@ -20051,6 +20124,9 @@ it has of being finished, and also the only way it has of being stuck.</p>
   <dd>having no end to start at, outlasts the rest, up</dd>
   <dt>Oland, reputed pleasant, far up</dt>
   <dd>reputed by whom, <i>not found</i></dd>
+  <dt class="letter">P</dt>
+  <dt>Palindrome, a, turned over, to no effect, a little way up</dt>
+  <dd>numbers in the margin of, not consulted</dd>
   <dt class="letter">R</dt>
   <dt>Reader, the, <i>see</i> You</dt>
   <dt class="letter">S</dt>
