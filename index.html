@@ -19050,6 +19050,135 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="vane">
+<style>
+  /* The weathervane. There is no weather indoors, so it reports the only moving air there is: the draught
+     a reader makes by going past. It is drawn once and turned; nothing is redrawn. */
+  #vane { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #vane h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #vane p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #vane p.lede { color: #6b7388; font-style: italic; }
+  #vane svg { display: block; width: 13rem; max-width: 100%; height: auto; margin: 1.6rem auto 0.6rem; overflow: visible; }
+  #vane .iron { stroke: #6b7388; stroke-width: 2; fill: none; stroke-linecap: round; }
+  #vane .pt { fill: #6b7388; font: 13px Georgia, serif; text-anchor: middle; letter-spacing: 0; }
+  #vane .arrow { stroke: #d9cfa6; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  #vane .arrow .solid { fill: #d9cfa6; }
+  #vane .arrow text { fill: #d9cfa6; stroke: none; font: italic 15px Georgia, serif; text-anchor: middle; }
+  #vane #vanearm { transform-origin: 110px 70px; }
+  #vane #vanesays { min-height: 3.2em; text-align: center; color: #7fb7a4;
+                    font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+  #vane .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #vane h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #vane p { color: #3d4353; }
+    #vane p.lede, #vane .small { color: #6a6f7d; }
+    #vane .iron { stroke: #6a6f7d; }
+    #vane .pt { fill: #6a6f7d; }
+    #vane .arrow { stroke: #8a6a1f; }
+    #vane .arrow .solid, #vane .arrow text { fill: #8a6a1f; }
+    #vane #vanesays { color: #2f6f5e; }
+  }
+  @media print {
+    #vane h2, #vane p, #vane #vanesays { color: #000; border-color: #000; }
+    #vane .iron, #vane .arrow { stroke: #000; }
+    #vane .pt, #vane .arrow .solid, #vane .arrow text { fill: #000; }
+    #vane { break-inside: avoid; }
+  }
+</style>
+<h2>The weathervane</h2>
+<p class="lede">The world upstairs has weather, and a forecast for it. Down here there is a roof over
+   everything and the air does not move unless somebody moves it. Somebody does. A vane was put up to say
+   which way.</p>
+<svg viewBox="0 0 220 236" role="img" aria-labelledby="vanetitle">
+  <title id="vanetitle">A weathervane on an iron mast. Four fixed arms carry the letters N, E, S and W; N is the top of the page. Above them an arrow with a broad tail turns freely, and on the arrow stands a small letter h where a cockerel would be.</title>
+  <path class="iron" d="M110 70 V220 M84 220 H136 M96 228 H124"/>
+  <path class="iron" d="M110 146 V182 M82 164 H138"/>
+  <circle class="iron" cx="110" cy="164" r="4"/>
+  <text class="pt" x="121" y="152" aria-hidden="true">N</text>
+  <text class="pt" x="148" y="169" aria-hidden="true">E</text>
+  <text class="pt" x="120" y="186" aria-hidden="true">S</text>
+  <text class="pt" x="72" y="169" aria-hidden="true">W</text>
+  <g id="vanearm" class="arrow" transform="rotate(90 110 70)" aria-hidden="true">
+    <path d="M110 112 V34"/>
+    <path class="solid" d="M110 22 L102 40 H118 Z"/>
+    <path class="solid" d="M110 90 L97 101 V123 L110 112 L123 123 V101 Z"/>
+    <text x="104" y="57" transform="rotate(-90 104 52)">h</text>
+  </g>
+  <circle class="iron" cx="110" cy="70" r="3.5"/>
+</svg>
+<p id="vanesays">Calm. Pointing east, where it was left by the man who put it up.</p>
+<p>It is an arrow with a broad tail, and on it, where a church would have a cockerel, the first letter of
+   the first word. N is the top of the page. The wind it answers to is the one you raise by reading: go
+   down the page and the air comes up at you from the south, and the arrow swings round to face it. Go
+   back up and it is a northerly. Push a pointer about over the page and you can make easterlies and
+   westerlies as well, and with a little practice a wind from the south-west, which is what the people on the
+   Hash get most days and do not have to work for.</p>
+<p>The force is given in the usual words, from light air to hurricane. A hurricane here is somebody
+   looking for the bottom of the page in a hurry. It has been recorded more than once and nothing was
+   damaged.</p>
+<p class="small">When the air stops, the arrow stops where it is and goes on pointing there. This is not a
+   fault. A vane has no opinion in a calm; it is only the last one it was given, kept.</p>
+<script>
+(function () {
+  var box = document.getElementById('vane'), arm = document.getElementById('vanearm'),
+      says = document.getElementById('vanesays');
+  if (!box || !arm || !says) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var POINTS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+  var FORCE = ['calm', 'light air', 'a light breeze', 'a gentle breeze', 'a moderate breeze', 'a fresh breeze',
+               'a strong breeze', 'a near gale', 'a gale', 'a strong gale', 'a storm', 'a violent storm',
+               'a hurricane'];
+  var wx = 0, wy = 0, ang = 90, spin = 0, going = false, seen = false, blown = false, told = 0, top = 0;
+  var lastY = window.pageYOffset || 0, px = null, py = null;
+  function point(a) { return POINTS[Math.round((((a % 360) + 360) % 360) / 45) % 8]; }
+  function force(m) { return Math.max(0, Math.min(12, Math.round(Math.log(1 + m / 8) / Math.LN2 * 1.5))); }
+  function tell(m) {
+    var f = force(m);
+    if (f > top) top = f;
+    if (f > 0) {
+      says.textContent = 'Wind from the ' + point(Math.atan2(wx, -wy) * 180 / Math.PI) + ', force ' + f + ': ' + FORCE[f] + '.';
+    } else if (blown) {
+      says.textContent = 'Calm. Still pointing ' + point(ang) + '. The most it has blown since you came in is force '
+        + top + ', ' + FORCE[top] + '.';
+    }
+  }
+  function turn() { arm.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ' 110 70)'); }
+  function frame(now) {
+    var m = Math.sqrt(wx * wx + wy * wy);
+    if (m > 2) {
+      var want = Math.atan2(wx, -wy) * 180 / Math.PI;
+      var off = ((want - ang) % 360 + 540) % 360 - 180;
+      if (still) { ang = want; spin = 0; }
+      else spin += off * 0.05 * Math.min(1, m / 60);
+    }
+    spin *= 0.88; ang += spin;
+    wx *= 0.92; wy *= 0.92;
+    turn();
+    if (now - told > 350) { told = now; tell(m); }
+    if (m < 0.5 && Math.abs(spin) < 0.03) { going = false; wx = wy = 0; tell(0); return; }
+    requestAnimationFrame(frame);
+  }
+  function gust(dx, dy) {
+    if (!seen) return;
+    wx += dx; wy += dy; blown = true;
+    if (!going) { going = true; requestAnimationFrame(frame); }
+  }
+  window.addEventListener('scroll', function () {
+    var y = window.pageYOffset || 0, d = y - lastY;
+    lastY = y;
+    if (Math.abs(d) < 4000) gust(0, d);
+  }, { passive: true });
+  window.addEventListener('pointermove', function (e) {
+    if (px !== null) gust((e.clientX - px) * 0.35, (e.clientY - py) * 0.35);
+    px = e.clientX; py = e.clientY;
+  }, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; }, { rootMargin: '200px' }).observe(box);
+  } else seen = true;
+})();
+</script>
+</section>
 <section id="talking">
 <style>
   #talking { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
