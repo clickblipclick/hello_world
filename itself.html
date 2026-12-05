@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>itself · hello world</title>
+<style>
+/* No script. Nothing below is copied out or fetched or kept twice.
+   The page is only told to stop hiding what it usually hides,
+   and to say aloud the names it usually keeps in brackets. */
+html, head, meta, title, style, body, p { display: block; }
+html { background: #0d1321; color: #e8e6df; }
+html { font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
+html { max-width: 46rem; margin: 0 auto; padding: 3rem 1.2rem 6rem; }
+body, p { margin: 0; }
+style { white-space: pre-wrap; color: #6b7388; }
+title { color: #d9cfa6; }
+a { color: #7fb7a4; }
+::before, ::after { color: #7fb7a4; white-space: pre-wrap; }
+html::before { content: '<!doctype html>\A<html lang="en">'; }
+html::after { content: '</html>'; }
+head::before { content: '<head>'; }
+head::after { content: '</head>'; }
+meta[charset]::before { content: '<meta charset="utf-8">'; }
+meta[name]::before { content: '<meta name="viewport" content="'
+                              'width=device-width, initial-scale=1">'; }
+title::before { content: '<title>'; }
+title::after { content: '</title>'; }
+style::before { content: '<style>'; }
+style::after { content: '<\/style>'; }
+body::before { content: '<body>'; }
+body::after { content: '</body>'; }
+p::before { content: '<p>'; }
+p::after { content: '</p>'; }
+a::before { content: '<a href="./">'; }
+a::after { content: '</a>'; }
+@media screen and (prefers-color-scheme: light) {
+  html { background: #f1ecdf; color: #1d2433; }
+  style { color: #6a6f7d; }
+  title { color: #8a6a1f; }
+  a, ::before, ::after { color: #2f6f5e; }
+}
+@media print {
+  html { background: #fff; }
+  html, style, title, a, ::before, ::after { color: #000; }
+}
+</style>
+</head>
+<body>
+<p>hello world</p>
+<p>That is the page. The rest of what you see is also the page. Every mark that was sent is on show, in the order it was sent, and nothing is on show that was not sent.</p>
+<p>Ask the machine for the source and it will hand you this again, a little less carefully coloured. It is the one place in the world where looking underneath is no different from looking.</p>
+<p>The rules are the long part, and are mostly the page describing its own brackets to itself. It found this harder than saying the two words, and takes that to be the usual proportion.</p>
+<p><a href="./">hello world</a> is the other one, which keeps a good deal back.</p>
+</body>
+</html>
