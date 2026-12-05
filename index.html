@@ -18644,6 +18644,125 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="hearsay">
+<style>
+  #hearsay { max-width: 30rem; padding: 0 1.5rem 4rem; width: 100%; box-sizing: border-box; }
+  #hearsay h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #c9a0b4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #hearsay p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #hearsay p.lede { color: #6b7388; font-style: italic; }
+  #hearsay table { border-collapse: collapse; margin: 0 0 1.2rem; font-size: 0.95rem; color: #b9b6ac; }
+  #hearsay th, #hearsay td { text-align: left; font-weight: normal; padding: 0.2rem 1.2rem 0.2rem 0;
+                             border-bottom: 1px solid #263048; }
+  #hearsay th { color: #6b7388; font-style: italic; }
+  #hearsay td:first-child { font-family: ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #hearsay ol { list-style: none; margin: 0 0 1rem; padding: 0 0 0 0.9rem; border-left: 1px solid #263048;
+                min-height: 9.3rem; }
+  #hearsay li { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.95rem; line-height: 1.55;
+                color: #6b7388; overflow-wrap: anywhere; }
+  #hearsay li:first-child { color: #d9cfa6; }
+  #hearsay li.right { color: #c9a0b4; }
+  #hearsay li.right::after { content: "  \2190  word for word"; font-family: Georgia, serif; font-style: italic; }
+  #hearsay button { font: inherit; font-size: 0.9rem; letter-spacing: 0.08em; color: #c9a0b4; background: none;
+                    border: 1px solid #3a4560; border-radius: 2px; padding: 0.4rem 0.9rem; margin: 0 0.5rem 1rem 0;
+                    cursor: pointer; }
+  #hearsay button:hover, #hearsay button:focus-visible { border-color: #c9a0b4; }
+  #hearsay .count { font-variant-numeric: tabular-nums; color: #d9cfa6; }
+  #hearsay .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #hearsay h2, #hearsay li.right, #hearsay button { color: #8a4666; }
+    #hearsay h2, #hearsay th, #hearsay td, #hearsay ol { border-color: #cfc8b6; }
+    #hearsay p, #hearsay table { color: #3d4353; }
+    #hearsay p.lede, #hearsay th, #hearsay li, #hearsay .small { color: #6a6f7d; }
+    #hearsay td:first-child, #hearsay li:first-child, #hearsay .count { color: #8a6a1f; }
+    #hearsay li.right { color: #8a4666; }
+    #hearsay button { border-color: #cfc8b6; }
+    #hearsay button:hover, #hearsay button:focus-visible { border-color: #8a4666; }
+  }
+  @media (forced-colors: active) { #hearsay button { border-color: ButtonText; } }
+  @media print {
+    #hearsay h2, #hearsay p, #hearsay th, #hearsay td, #hearsay li { color: #000; border-color: #000; }
+    #hearsay button { display: none; }
+  }
+</style>
+<h2>Hearsay</h2>
+<p class="lede">Somebody was told the two words once, a long time ago, and did not write them down. What they
+   kept is not the words. It is only which letter they heard come after which.</p>
+<table>
+  <tr><th>after</th><th>they remember hearing</th></tr>
+  <tr><td>h</td><td>e</td></tr>
+  <tr><td>e</td><td>l</td></tr>
+  <tr><td>l</td><td>another l, or o, or d. They could not say which more often.</td></tr>
+  <tr><td>o</td><td>a pause, or r</td></tr>
+  <tr><td>w</td><td>o</td></tr>
+  <tr><td>r</td><td>l</td></tr>
+  <tr><td>d</td><td>nothing. That was the end of it.</td></tr>
+</table>
+<p>Asked what was said, they begin with h, being sure of that much, and go on from each letter to one they
+   remember following it, until they reach d and stop. Every step of it is faithful. Nothing is ever said
+   that was not heard.</p>
+<ol id="hearsay-said" aria-live="polite">
+  <li>held</li>
+  <li>helo world</li>
+  <li>hellorlo world</li>
+  <li>helllld</li>
+  <li>hello wo wo wo world</li>
+  <li>helorld</li>
+</ol>
+<button type="button" id="hearsay-ask">Ask them again</button>
+<button type="button" id="hearsay-many">Ask a thousand times</button>
+<p class="count" id="hearsay-count" role="status">Not asked yet. Those above are from other occasions.</p>
+<p>There are three places to go wrong at an l and two at an o, and the true account passes three of the
+   one and two of the other. One telling in a hundred and eight comes out as it went in. One in three is
+   <i>held</i>, which is the shortest thing they can say and the thing they say most.</p>
+<p class="small">There is no longest. Now and then they are caught between l and l, or go round by way of
+   the pause and the w, and it is some time before a d lets them out. They have never once said it
+   backwards, or said goodbye, or mentioned anywhere but here. They do not know another letter.</p>
+<script>
+(function () {
+  var said = document.getElementById('hearsay-said'), count = document.getElementById('hearsay-count');
+  // Read off the two words themselves, so that the memory cannot hold anything the words did not.
+  var heard = 'hello world', after = {}, i;
+  for (i = 0; i < heard.length; i++) (after[heard[i]] = after[heard[i]] || []).push(heard[i + 1] || '');
+  // l is followed by l, o and d, once each; o by the pause and by r. Nothing else has a choice.
+  var asked = 0, right = 0, helds = 0, longest = '';
+  function tell() {
+    var c = 'h', out = '';
+    while (c) { out += c; c = after[c][Math.floor(Math.random() * after[c].length)]; }
+    asked++;
+    if (out === heard) right++;
+    if (out === 'held') helds++;
+    if (out.length > longest.length) longest = out;
+    return out;
+  }
+  function show(out) {
+    var li = document.createElement('li');
+    li.textContent = out;
+    if (out === heard) li.className = 'right';
+    said.insertBefore(li, said.firstChild);
+    while (said.children.length > 6) said.removeChild(said.lastChild);
+  }
+  function report() {
+    var s = 'Asked ' + asked + (asked === 1 ? ' time. ' : ' times. ');
+    s += right === 0 ? 'Not yet word for word.' :
+         right === 1 ? 'Word for word once.' : 'Word for word ' + right + ' times.';
+    if (helds > 1) s += ' Held, ' + helds + ' times.';
+    if (asked > 20 && longest.length > 24) s += ' The longest ran to ' + longest.length + ' letters and pauses.';
+    count.textContent = s;
+  }
+  function first() { if (!asked) said.textContent = ''; }
+  document.getElementById('hearsay-ask').addEventListener('click', function () {
+    first(); show(tell()); report();
+  });
+  document.getElementById('hearsay-many').addEventListener('click', function () {
+    first();
+    // Only the last few are worth writing up, and any that came out right.
+    for (var n = 0, out; n < 1000; n++) { out = tell(); if (n > 993 || out === heard) show(out); }
+    report();
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
