@@ -18909,6 +18909,24 @@ it has of being finished, and also the only way it has of being stuck.</p>
    hurried anybody.</p>
 <div class="hands">
   <p>Signed by the page, by being here.</p>
+  <style>
+    /* The line it signed on. From reading distance it is a rule, a little rough, as ruled lines on good paper
+       are. It is not a rule. It is one sentence after another set about a pixel and a half high, the way the
+       line under a signature on a cheque is, so that a copy made of it comes out as a plain stroke and only
+       the original can be read. Nothing is scripted. It is words, drawn small, and waits to be enlarged. */
+    #will .hands svg { display: block; width: 100%; height: auto; margin: 0.1rem 0 0.5rem; color: #d9cfa6; overflow: hidden; }
+    #will .hands svg text { font: 16px Georgia, "Times New Roman", serif; letter-spacing: 0; fill: currentColor; }
+    #will .hands p.closely { font-size: 0.85rem; color: #6b7388; font-style: italic; margin: 0 0 0.9rem; }
+    @media screen and (prefers-color-scheme: light) {
+      #will .hands svg { color: #8a6a1f; }
+      #will .hands p.closely { color: #6a6f7d; }
+    }
+    @media print { #will .hands svg, #will .hands p.closely { color: #000; } }
+  </style>
+  <svg viewBox="0 0 4000 22" preserveAspectRatio="xMidYMid meet">
+    <text x="0" y="16" textLength="4000" lengthAdjust="spacingAndGlyphs">this is the line the page signed on. it is not a line. it is the small print, set at a size that keeps it out of the way of the reading, as small print is. the terms are these. the world is supplied as seen and turns at its own risk. the greeting is not a promise of anything further, though something further has, so far, always come. the moon is not included. no bequest above may be claimed while the page is still loading, which it is. whoever has brought this near enough to read is taken to have read it, and is thereby the third witness. you may let go of the glass now.</text>
+  </svg>
+  <p class="closely">The line above bears looking at closely. Closer than that.</p>
   <p>Witnessed by <i>the cursor</i>, which blinked, and by <i>the scroll bar</i>, which had come
      a long way down to do it. Both present at the same time, and neither a beneficiary.</p>
 </div>
