@@ -19079,6 +19079,80 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="hung">
+<style>
+  /* The first picture. Everything above this was typed, or drawn by rule; this was taken, and is hung as
+     taken, at one size, on one nail. Where the wall is narrower than the picture, the picture does not shrink:
+     it is slid along. The places under the glass are a map, of the oldest kind the web has, and need no script. */
+  #hung { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #hung h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #d9cfa6; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #hung p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #hung p.lede { color: #6b7388; font-style: italic; }
+  #hung .wall { max-width: 100%; overflow-x: auto; margin: 1.4rem 0 0.5rem; padding: 0 0 0.4rem;
+                scrollbar-width: thin; scrollbar-color: #263048 transparent; }
+  #hung .wall::before { content: ""; display: block; width: 1px; height: 0.9rem; margin: 0 0 0 206px;
+                        background: #6b7388; }
+  #hung img { display: block; width: 400px; max-width: none; height: 210px; border: 6px solid #2a2118;
+              outline: 1px solid #5d4712; outline-offset: -4px; background: #0d1321; }
+  #hung area { cursor: pointer; }
+  #hung area:focus-visible { outline: 2px solid #d9cfa6; }
+  #hung .plate { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7388;
+                 margin: 0 0 1.2rem; }
+  #hung a { color: #7fb7a4; }
+  #hung .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #hung h2 { color: #8a6a1f; border-color: #cfc8b6; }
+    #hung p { color: #3d4353; }
+    #hung p.lede, #hung .plate, #hung .small { color: #6a6f7d; }
+    #hung .wall { scrollbar-color: #cfc8b6 transparent; }
+    #hung .wall::before { background: #6a6f7d; }
+    #hung img { border-color: #5a4630; }
+    #hung a { color: #2f6f5e; }
+  }
+  @media print {
+    #hung h2, #hung p, #hung a { color: #000; border-color: #000; }
+    #hung .wall { overflow: visible; }
+    #hung .wall::before { background: #000; }
+    #hung img { border-color: #000; outline: 0; }
+    #hung { break-inside: avoid; }
+  }
+</style>
+<h2>On the wall</h2>
+<p class="lede">There has not been a picture on this page. There have been drawings, a great many, but a
+   drawing is made here each time, by your machine, to order. A picture is brought in already finished.
+   This is the first, and so far the only one.</p>
+<div class="wall">
+<img src="card.png" width="400" height="210" loading="lazy" usemap="#hungmap"
+     alt="A photograph, framed. On the left the words hello world, and under them, smaller: and then, by the look of things, quite a lot. On the right the world, drawn in characters, lit from the left, with ice at both ends, one continent, a sea, and the moon just off its shoulder. A few stars. Nothing in it moves.">
+</div>
+<map name="hungmap">
+  <area shape="circle" coords="366,54,9" href="#orrery" alt="The At, which is the moon. To the orrery, where it is brass.">
+  <area shape="rect" coords="262,27,326,38" href="#above" alt="The northern Asterisk Cap. To the view from above.">
+  <area shape="rect" coords="262,171,326,182" href="#antipodes" alt="The southern cap. To the antipodes.">
+  <area shape="poly" coords="257,58,287,58,290,97,280,100,263,120,260,133,252,147,233,147,213,133,210,117,233,83,247,67"
+        href="#gazetteer" alt="The Hash, the one continent. To the gazetteer.">
+  <area shape="poly" coords="357,58,372,70,383,100,380,135,368,160,340,168,334,140,352,100,350,70"
+        href="#watch" alt="Full Stop Deep and the night side. To the night watchman.">
+  <area shape="circle" coords="293,105,90" href="#tide" alt="The Tilde Sea. To the tide.">
+  <area shape="rect" coords="28,70,158,97" href="#text" alt="The words hello world. To the text.">
+  <area shape="rect" coords="28,110,146,138" href="#backmatter" alt="And then, by the look of things, quite a lot. To the index.">
+  <area shape="default" href="#stars" alt="The sky, and what few stars got into the frame. To the horoscope.">
+</map>
+<p class="plate">The world, from the front. Taken once. Not to scale.</p>
+<p>It is the <a href="card.png">likeness</a> that goes ahead of the address when the address is sent
+   somewhere, and until now it had only ever been seen by people who were not here yet. It seemed hard that
+   a visitor who actually came should be the one person never shown it. So a print was pulled and
+   put behind glass, between the talking board and the door.</p>
+<p>It does not turn. It will not take a flag. Dragging it only gets you a copy to carry off, which is what a
+   photograph is for. What it does, and the world upstairs does not, is know where its own parts are.
+   Put a finger on the glass: the continent goes to the gazetteer, the sea to the tide, the At to the
+   orrery, either cap to the view of it, the dark side to the man who sits up through it, and the two
+   words to the text. The line under them goes to the index, since it says quite a lot and that is where
+   the lot is listed. Anywhere else is sky.</p>
+<p class="small">It was taken on a clear afternoon some while ago, and the caption has not been changed. It
+   said quite a lot then. It was right, and has been getting righter by the hour without anybody touching it.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
