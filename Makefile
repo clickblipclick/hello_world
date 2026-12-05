@@ -20,6 +20,9 @@
 #   make amends     the world taken away again, and the directory as it was
 #   make friends    the greeting said from this side, and then from the far one
 #   make ends meet  the world at 0 and at 360, once round, and the two compared
+#   make haste      ten whole turns, four hundred pictures, and only the last one shown
+#   make light      the world with the Shade taken off it, which nothing else here can do
+#   make sure       the same as make certain, for those who are not
 #
 # There is no rule to make sense. Ask for it and you will be told as much, in
 # those words, by make itself, which has been saying so to everybody for years
@@ -86,3 +89,27 @@ meet: world
 	 else echo 'they do not meet. the land came round. the At had gone on without it.'; \
 	      echo 'it is out by one character, which is as near as these have ever come.'; \
 	      exit 1; fi
+
+# Ten turns are made, every picture of them, and all but the last thrown away
+# down a pipe, which is where haste puts most things. The last is the world at
+# 3600 degrees, and the land in it is where it stood at none. The At has moved,
+# having had the time. Nothing was gained but the asking.
+
+haste: world
+	@./world 0 401 | tail -n 26
+	@echo '(ten times round, and it is where it was. you saw the four hundred and first.)'
+
+# The Shade is three characters and a habit: the dash, the full stop and the
+# small o, with the colon behind it. Each is swapped here for the thing it would
+# be at noon. There has never been noon all the way round and there is not now;
+# this is one side, lit from both. The last line is left alone, there being an o
+# in each of its words that was never land. The full stops out in the sky go too,
+# and come back as sea, a little way off the edge. Making light of a thing was
+# always going to cost something further out.
+
+light: world
+	@./world $(LON) | sed '$$!y/-.o:+/~~##*/'
+	@echo '(no night anywhere on it. some of the stars are water now. it could not be helped.)'
+
+sure: certain
+	@echo '(that was make certain. it was the same the second way of asking.)'
