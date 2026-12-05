@@ -958,6 +958,7 @@ a world that will be exactly where they left it.</p>
 <small class="claim" id="said-so" role="status" hidden></small>
 <small class="claim" id="tongue" hidden></small>
 <small class="claim" id="door" hidden></small>
+<small class="claim" id="oil" role="status" hidden></small>
 <output id="fix" for="globe" aria-live="off">point at it and it will tell you where you are pointing.</output>
 </main>
 <style>
@@ -23064,5 +23065,33 @@ it has of being finished, and also the only way it has of being stuck.</p>
     figure, table, pre, svg { break-inside: avoid; }
   }
 </style>
+<script>
+  /* What the visitor is running on. Some machines will say how much they have left in them and whether they
+     are on the wall, and a world that is carried about on one ought to know what it is costing. It costs very
+     little and says so. When there is not much left, the stars are turned down, which saves nothing to speak
+     of and is done anyway, as one lowers one's voice in a house where somebody is ill. A machine that will
+     not say is not asked twice, and the line under the world stays where it was, put away. */
+  (function () {
+    var line = document.getElementById('oil'), sky = document.getElementById('sky');
+    if (!line || !navigator.getBattery) return;
+    navigator.getBattery().then(function (b) {
+      function say() {
+        var n = Math.round(b.level * 100), low = !b.charging && n < 20, t;
+        if (!isFinite(n)) return;
+        if (b.charging && n >= 100) t = 'you are full, and on the wall besides. the world has never been either.';
+        else if (b.charging) t = 'you are drawing from a wall, at ' + n + ' per cent. the world is plugged into nothing, and has been going since the start on what it was handed.';
+        else if (n > 50) t = 'you came with ' + n + ' per cent in hand. the world takes as little of it as it can: it is a few characters, redrawn.';
+        else if (n >= 20) t = n + ' per cent left to you. the world has seen, and makes no demands. it would turn slower if it knew how.';
+        else t = n + ' per cent. the stars have been turned down to save you some. go and find a wall. it will be here, in the dark it was already in.';
+        if (line.textContent !== t) line.textContent = t;
+        line.hidden = false;
+        if (sky) sky.style.opacity = low ? '0.4' : '';
+      }
+      say();
+      b.addEventListener('levelchange', say);
+      b.addEventListener('chargingchange', say);
+    }).catch(function () {});
+  })();
+</script>
 </body>
 </html>
