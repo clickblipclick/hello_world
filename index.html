@@ -19180,6 +19180,94 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="kite">
+<style>
+  /* The kite. No script flies it. It is told one thing, to keep to the top of the window for as long as there
+     is string under it, and the string is simply a tall box. Reading down the box is paying out line. */
+  #kite { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #kite h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #kite p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #kite p.lede { color: #6b7388; font-style: italic; }
+  #kite .line { position: relative; height: 150vh; min-height: 56rem; margin: 1.6rem 0 0; }
+  #kite .line::before { content: ""; position: absolute; left: 50%; top: 3rem; bottom: 0; width: 1px;
+                        background: #6b7388; }
+  #kite .line svg { position: -webkit-sticky; position: sticky; top: 1.2rem; z-index: 1; display: block;
+                    width: 4rem; height: auto; margin: 0 auto; overflow: visible;
+                    transform-origin: 50% 31%; animation: kitesway 5s ease-in-out infinite alternate; }
+  #kite .sail { fill: #7fb7a4; stroke: #7fb7a4; stroke-width: 1.5; stroke-linejoin: round; }
+  #kite .spar { stroke: #0d1321; stroke-width: 1; fill: none; opacity: 0.55; }
+  #kite .tail { stroke: #d9cfa6; stroke-width: 1.5; fill: none; stroke-linecap: round; }
+  #kite .line p { position: absolute; width: calc(50% - 2.9rem); margin: 0; font-size: 0.85rem; line-height: 1.45;
+                  font-style: italic; color: #8d94a8; }
+  #kite .line p::before { content: ""; position: absolute; top: 0.6em; width: 2rem; border-top: 1px dashed #263048; }
+  #kite .line p.lf { left: 0; text-align: right; }
+  #kite .line p.lf::before { left: calc(100% + 0.5rem); }
+  #kite .line p.rt { right: 0; }
+  #kite .line p.rt::before { right: calc(100% + 0.5rem); }
+  #kite .line p b { font-weight: normal; font-style: normal; color: #d9cfa6; }
+  #kite .reel { text-align: center; margin: 0 0 1.4rem; }
+  #kite .reel span { display: block; font: 0.8rem/1.1 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6;
+                     white-space: pre; margin-bottom: 0.7rem; }
+  #kite .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @keyframes kitesway { from { transform: rotate(-5deg) translateX(-0.25rem); }
+                        to { transform: rotate(4deg) translateX(0.3rem); } }
+  @media (prefers-reduced-motion: reduce) { #kite .line svg { animation: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #kite h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #kite p { color: #3d4353; }
+    #kite p.lede, #kite .small, #kite .line p { color: #6a6f7d; }
+    #kite .line::before { background: #6a6f7d; }
+    #kite .line p::before { border-color: #cfc8b6; }
+    #kite .sail { fill: #2f6f5e; stroke: #2f6f5e; }
+    #kite .spar { stroke: #fff; }
+    #kite .tail { stroke: #8a6a1f; }
+    #kite .line p b, #kite .reel span { color: #8a6a1f; }
+  }
+  @media print {
+    #kite h2, #kite p, #kite .line p b, #kite .reel span { color: #000; border-color: #000; }
+    #kite .line { height: 46rem; min-height: 0; }
+    #kite .line::before { background: #000; }
+    #kite .line svg { position: static; animation: none; }
+    #kite .sail { fill: #000; stroke: #000; }
+    #kite .tail { stroke: #000; }
+  }
+</style>
+<h2>The kite</h2>
+<p class="lede">The vane says there is wind down here, of a sort. Somebody took it at its word, and went
+   and found a ball of string.</p>
+<div class="line">
+<svg viewBox="0 0 64 112" role="img" aria-labelledby="kitetitle">
+  <title id="kitetitle">A kite, the plain kind, a diamond on two crossed sticks, with a tail of three bows. Its string runs straight down the page from it for a long way.</title>
+  <path class="sail" d="M32 2 L58 34 L32 78 L6 34 Z"/>
+  <path class="spar" d="M32 4 V76 M8 34 H56"/>
+  <path class="tail" d="M32 78 q12 7 3 15 q-9 8 5 17 M36 85 l7 -3 M33 96 l-7 -2 M37 105 l7 0"/>
+</svg>
+<p class="rt" style="top: 13%">The first messenger. It says <b>hello</b>. It was sent up to see whether the string
+   would take one.</p>
+<p class="lf" style="top: 26%">The second asks the kite what it can see from there. No answer has come down.
+   Messengers go the one way.</p>
+<p class="rt" style="top: 39%">Blank. Somebody wanted to know how fast a blank one would climb. The same.</p>
+<p class="lf" style="top: 51%">A knot, not a messenger. This was two strings once, and neither was long enough.</p>
+<p class="rt" style="top: 63%">A ticket, for what it does not say, from a person with nothing else in their
+   pockets and a wish to join in.</p>
+<p class="lf" style="top: 76%">This one says <b>world</b>. It went up after the first and has not caught it.
+   It gains a little in the gusts.</p>
+<p class="rt" style="top: 89%">The newest, still within reach. It says <b>more string</b>. It was written by
+   the kite's side of the argument and sent up anyway.</p>
+</div>
+<p class="reel"><span aria-hidden="true">|
+[=|=]</span>This is the end that is held. It is held by whoever is nearest to it, which at present is you.</p>
+<p>A messenger is a scrap of paper with a hole in it, threaded on the line and let go. The wind takes it up
+   to the kite and there it stays, the kite having no hands. People have always sent them, and nobody
+   has ever been able to say what for. These are the ones that were on the string when you came. They are
+   in order of going up, so the oldest is highest, and you passed it first.</p>
+<p>The kite kept over you the whole way down. That is all the flying there is: it stays at the top of your
+   window while there is string beneath it, and you have just let out all there was. Go on past the reel
+   and you have let go, in the only way the page allows, and it leaves by the top with its tail after it.
+   Come back and it is there. It will say it waited.</p>
+<p class="small">Nothing was sent up with a comma in it. The paper was checked.</p>
+</section>
 <section id="hopscotch">
 <style>
   /* A court, chalked. Ten squares, as courts have always had, which is the number of letters there were to put
