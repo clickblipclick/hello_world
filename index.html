@@ -19179,6 +19179,154 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="hopscotch">
+<style>
+  /* A court, chalked. Ten squares, as courts have always had, which is the number of letters there were to put
+     in them. Nobody arranged that. The squares are buttons, so a keyboard may hop as well as a finger. */
+  #hopscotch { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #hopscotch h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #d9cfa6; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #hopscotch p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #hopscotch p.lede { color: #6b7388; font-style: italic; }
+  #hopscotch .court { display: grid; grid-template-columns: repeat(4, 2.3rem); grid-auto-rows: 3.4rem;
+                      justify-content: center; margin: 1.6rem 0 1.2rem; }
+  #hopscotch .court button { grid-column: 2 / span 2; position: relative; margin: -1px; padding: 0;
+                             font: inherit; font-size: 1.5rem; letter-spacing: 0; text-transform: uppercase;
+                             color: #c9c6bb; background: transparent; border: 2px dashed #8f93a3;
+                             border-radius: 3px 5px 2px 6px; cursor: pointer; }
+  #hopscotch .court button.lf { grid-column: 1 / span 2; }
+  #hopscotch .court button.rt { grid-column: 3 / span 2; }
+  #hopscotch .court button.home { border-radius: 2.3rem 2.3rem 3px 4px; }
+  #hopscotch .court button sub { position: absolute; left: 0.3rem; bottom: 0.15rem; font-size: 0.6rem;
+                                 line-height: 1; color: #6b7388; font-variant-numeric: tabular-nums; }
+  #hopscotch .court button:focus-visible { outline: 2px solid #d9cfa6; outline-offset: -5px; }
+  #hopscotch .court button.trod { color: #0d1321; background: #7fb7a4; border-style: solid; border-color: #7fb7a4; }
+  #hopscotch .court button.trod sub { color: #0d1321; }
+  #hopscotch .court button.stone { color: #4d556b; }
+  #hopscotch .court button.stone::after { content: ""; position: absolute; right: 0.45rem; top: 0.5rem;
+                                          width: 0.7rem; height: 0.55rem; border-radius: 55% 45% 50% 50%;
+                                          background: #d9cfa6; }
+  #hopscotch .said { font-variant-numeric: tabular-nums; color: #d9cfa6; border-left: 1px solid #263048;
+                     padding-left: 0.9rem; min-height: 3.1em; }
+  #hopscotch .said b { font-weight: normal; letter-spacing: 0.15em; white-space: pre; }
+  #hopscotch .again { font: inherit; font-size: 0.85rem; letter-spacing: 0.08em; color: #7fb7a4; background: none;
+                      border: 1px solid #263048; border-radius: 2px; padding: 0.35rem 0.8rem; cursor: pointer; }
+  #hopscotch .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #hopscotch h2 { color: #8a6a1f; border-color: #cfc8b6; }
+    #hopscotch p { color: #3d4353; }
+    #hopscotch p.lede, #hopscotch .small, #hopscotch .court button sub { color: #6a6f7d; }
+    #hopscotch .court button { color: #3d4353; border-color: #8c8f99; }
+    #hopscotch .court button.trod { color: #fff; background: #2f6f5e; border-color: #2f6f5e; }
+    #hopscotch .court button.trod sub { color: #fff; }
+    #hopscotch .court button.stone { color: #b5b2a8; }
+    #hopscotch .court button.stone::after { background: #8a6a1f; }
+    #hopscotch .said { color: #8a6a1f; border-color: #cfc8b6; }
+    #hopscotch .again { color: #2f6f5e; border-color: #cfc8b6; }
+  }
+  @media print {
+    #hopscotch h2, #hopscotch p, #hopscotch .said, #hopscotch .court button, #hopscotch .court button sub {
+      color: #000; border-color: #000; background: none; }
+    #hopscotch .court button.stone::after, #hopscotch .again { display: none; }
+    #hopscotch { break-inside: avoid; }
+  }
+</style>
+<h2>Hopscotch</h2>
+<p class="lede">Somebody has been at the flagstones with a lump of chalk. It was not the staff. The staff
+   went out with a bucket, read what was in the squares, and came back in with the bucket full.</p>
+<div class="court" id="hopcourt" role="group" aria-label="a hopscotch court of ten squares, home at the top, the start at the bottom">
+  <button type="button" class="home" data-n="10">d<sub>10</sub></button>
+  <button type="button" data-n="9">l<sub>9</sub></button>
+  <button type="button" class="lf" data-n="7">o<sub>7</sub></button>
+  <button type="button" class="rt" data-n="8">r<sub>8</sub></button>
+  <button type="button" data-n="6">w<sub>6</sub></button>
+  <button type="button" class="lf" data-n="4">l<sub>4</sub></button>
+  <button type="button" class="rt" data-n="5">o<sub>5</sub></button>
+  <button type="button" data-n="3">l<sub>3</sub></button>
+  <button type="button" data-n="2">e<sub>2</sub></button>
+  <button type="button" data-n="1">h<sub>1</sub></button>
+</div>
+<p class="said" id="hopsaid" role="status">Ten squares, one to a letter, to be read from the bottom, which is
+   where feet start. Two places are side by side and take a foot each. The space between the words got no
+   square of its own, and falls where a hopper lands on both feet and draws breath anyway.</p>
+<p><button type="button" class="again" id="hopagain" hidden>Throw from the start again</button></p>
+<p>The rules are the old ones. The stone goes on a square and that square is not trodden on. Every other
+   square is, in order, from the bottom to home. Where two lie side by side they may be taken either foot
+   first. Then the stone goes on the next square up, and you go again. Tread out of turn and you have stepped
+   on a line, and the turn is begun over. Nobody is watching, but the chalk knows.</p>
+<p class="small">It takes ten turns, and each turn says the thing once with a different letter stepped
+   over. Children have been leaving one square out of whatever was chalked for a very long time, and
+   it has always still been understood.</p>
+<script>
+// Hopscotch. The stone climbs one square a turn. A square may be trodden when everything below it has been,
+// leaving out the stone and, for the pairs, the square beside it.
+(function () {
+  var court = document.getElementById('hopcourt'), said = document.getElementById('hopsaid'),
+      again = document.getElementById('hopagain');
+  if (!court || !said || !again) return;
+  var LETTERS = 'helloworld', BESIDE = { 4: 5, 5: 4, 7: 8, 8: 7 };
+  var ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'last'];
+  var sq = [], stone = 1, trod = {}, count = 0, done = false, i;
+  for (i = 1; i <= 10; i++) sq[i] = court.querySelector('[data-n="' + i + '"]');
+  function say(text, spelt) {
+    said.textContent = text;
+    if (spelt) { var b = document.createElement('b'); b.textContent = spelt; said.appendChild(b);
+                 said.appendChild(document.createTextNode('.')); }
+  }
+  function spelt() {
+    var s = '';
+    for (var n = 1; n <= 10; n++) s += (n === 6 ? ' ' : '') + (n === stone ? '·' : LETTERS.charAt(n - 1));
+    return s;
+  }
+  function draw() {
+    for (var n = 1; n <= 10; n++) {
+      var here = !done && n === stone;
+      sq[n].classList.toggle('stone', here);
+      sq[n].classList.toggle('trod', !!trod[n]);
+      sq[n].setAttribute('aria-pressed', trod[n] ? 'true' : 'false');
+      sq[n].setAttribute('aria-label', 'square ' + n + ', the letter ' + LETTERS.charAt(n - 1).toUpperCase() +
+        (here ? ', with the stone on it' : '') + (n === 10 ? ', home' : ''));
+    }
+    again.hidden = !done;
+  }
+  function begin() { stone = 1; trod = {}; count = 0; done = false; draw(); }
+  function open(n) {
+    for (var m = 1; m < n; m++) if (m !== stone && m !== BESIDE[n] && !trod[m]) return false;
+    return true;
+  }
+  court.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b || done) return;
+    var n = +b.getAttribute('data-n');
+    if (n === stone) { say('That one has the stone on it. Over it, not on it.'); return; }
+    if (trod[n]) { say('You are standing there already. Up is the other way.'); return; }
+    if (!open(n)) {
+      trod = {}; count = 0; draw();
+      say('Stepped on a line. Back to the bottom; the stone stays where it fell, on square ' + stone + '.');
+      return;
+    }
+    trod[n] = true; count++;
+    if (count < 9) { draw(); say('Turn ' + stone + ' of ten. Stone on square ' + stone + '. ' +
+                                 (9 - count) + (count === 8 ? ' hop' : ' hops') + ' to go.'); return; }
+    var was = spelt();
+    if (stone === 10) {
+      done = true; trod = {}; draw();
+      say('Stone on home itself, so you stopped a square short and it still read ', was);
+      said.appendChild(document.createTextNode(' Ten turns, ninety hops, every letter stepped over exactly once, ' +
+        'and it was never once mistaken for anything else. The chalk will be gone by the next rain.'));
+      return;
+    }
+    stone++; trod = {}; count = 0; draw();
+    say('Home, and turned round. With the stone on the ' + ORD[stone - 1] + ' square your feet said ', was);
+    said.appendChild(document.createTextNode(' The stone goes up one, to square ' + stone + '.'));
+  });
+  again.addEventListener('click', function () {
+    begin(); say('Chalk is cheap. The stone is back on the first square.'); sq[2].focus();
+  });
+  draw();
+})();
+</script>
+</section>
 <section id="talking">
 <style>
   #talking { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
@@ -19777,6 +19925,8 @@ it has of being finished, and also the only way it has of being stuck.</p>
   <dt>Hello, at the top</dt>
   <dd>said back, <i>see</i> Reader</dd>
   <dd>said first, at the top; has been waiting</dd>
+  <dt>Hopscotch, chalked, a little way up</dt>
+  <dd>the stone in, not to be trodden on</dd>
   <dt class="letter">I</dt>
   <dt>Index, here</dt>
   <dd>entry for itself in, here; <i>and see</i> Index</dd>
