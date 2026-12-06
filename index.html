@@ -20262,6 +20262,177 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">Let the strings go and it stops on whichever side it likes. It has no favourite. A card that
    wanted to be looked at from the front would not have let anything be painted on the back.</p>
 </section>
+<section id="nono">
+<style>
+  /* A picture sent as arithmetic: the counts of the dark squares along each row and down each column, and
+     the picture itself withheld. Seventy-five checkboxes in a form, and no script. The page knows the
+     picture only as two kinds of box, the ones that should be dark and the ones that should not, and says
+     so when none of either kind is out of place. The button is an ordinary reset. */
+  #nono { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #nono h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #nono p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #nono p.lede { color: #6b7388; font-style: italic; }
+  #nono form { margin: 1.6rem 0 1.2rem; }
+  #nono .sheet { display: grid; grid-template-columns: 4.6rem repeat(15, minmax(0, 1fr)); gap: 2px; }
+  #nono .sheet b { font: 0.7rem/1.25 ui-monospace, Menlo, Consolas, monospace; font-weight: normal;
+                   color: #d9cfa6; font-variant-numeric: tabular-nums; }
+  #nono .down { align-self: end; text-align: center; padding-bottom: 0.3rem; }
+  #nono .across { align-self: center; text-align: right; padding-right: 0.45rem; white-space: nowrap; }
+  #nono .sheet input { appearance: none; -webkit-appearance: none; margin: 0; width: 100%; aspect-ratio: 1;
+                       border: 1px solid #3a4560; border-radius: 1px; background: #151c2e; cursor: pointer;
+                       transition: background 0.5s; }
+  #nono .sheet input:checked { background: #d9cfa6; border-color: #d9cfa6; }
+  #nono .sheet input:focus-visible { outline: 2px solid #7fb7a4; outline-offset: 1px; }
+  #nono button { font: inherit; font-size: 0.85rem; letter-spacing: 0.04em; margin-top: 1rem; padding: 0.3rem 0.9rem;
+                 color: #7fb7a4; background: none; border: 1px solid #3a4560; border-radius: 2px; cursor: pointer; }
+  #nono .done { display: none; }
+  #nono:has(.sheet input):not(:has(.y:not(:checked))):not(:has(.n:checked)) .done { display: block; }
+  #nono:has(.sheet input):not(:has(.y:not(:checked))):not(:has(.n:checked)) .yet { display: none; }
+  #nono:has(.sheet input):not(:has(.y:not(:checked))):not(:has(.n:checked)) .sheet input:checked {
+    background: #7fb7a4; border-color: #7fb7a4; }
+  #nono .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  @media screen and (prefers-color-scheme: light) {
+    #nono h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #nono p { color: #3d4353; }
+    #nono p.lede, #nono .small { color: #6a6f7d; }
+    #nono .sheet b { color: #8a6a1f; }
+    #nono .sheet input { background: #f7f3e8; border-color: #cfc8b6; }
+    #nono .sheet input:checked { background: #1d2433; border-color: #1d2433; }
+    #nono button { color: #2f6f5e; border-color: #cfc8b6; }
+    #nono:has(.sheet input):not(:has(.y:not(:checked))):not(:has(.n:checked)) .sheet input:checked {
+      background: #2f6f5e; border-color: #2f6f5e; }
+  }
+  @media (prefers-reduced-motion: reduce) { #nono .sheet input { transition: none; } }
+  @media print {
+    #nono h2, #nono p, #nono .small, #nono .sheet b { color: #000; border-color: #000; }
+    #nono .sheet input { background: none !important; border-color: #000 !important; }
+    #nono button, #nono .done { display: none !important; }
+    #nono .yet { display: block !important; }
+    #nono { break-inside: avoid; }
+  }
+</style>
+<h2>By numbers</h2>
+<p class="lede">A picture, sent as arithmetic. Somebody counted the dark squares along every row and down
+   every column, wrote the counts in the margin, and then took the picture away with them.</p>
+<p>Each number is a run of dark squares, and the runs come in the order given, with at least one light
+   square between any two. A nought is a column nobody darkened at all. Touch a square to darken it, and
+   touch it again on thinking better.</p>
+<form>
+<div class="sheet">
+  <i class="corner" aria-hidden="true"></i>
+  <b class="down" aria-label="column one: 5">5</b>
+  <b class="down" aria-label="column two: 1">1</b>
+  <b class="down" aria-label="column three: 3">3</b>
+  <b class="down" aria-label="column four: none">0</b>
+  <b class="down" aria-label="column five: 5">5</b>
+  <b class="down" aria-label="column six: 1, 1, 1">1<br>1<br>1</b>
+  <b class="down" aria-label="column seven: 3, 1">3<br>1</b>
+  <b class="down" aria-label="column eight: none">0</b>
+  <b class="down" aria-label="column nine: 5">5</b>
+  <b class="down" aria-label="column ten: none">0</b>
+  <b class="down" aria-label="column eleven: 5">5</b>
+  <b class="down" aria-label="column twelve: none">0</b>
+  <b class="down" aria-label="column thirteen: 3">3</b>
+  <b class="down" aria-label="column fourteen: 1, 1">1<br>1</b>
+  <b class="down" aria-label="column fifteen: 3">3</b>
+  <b class="across" aria-label="row one: 1, 3, 1, 1">1 3 1 1</b>
+  <input type="checkbox" class="y" aria-label="row one, column one">
+  <input type="checkbox" class="n" aria-label="row one, column two">
+  <input type="checkbox" class="n" aria-label="row one, column three">
+  <input type="checkbox" class="n" aria-label="row one, column four">
+  <input type="checkbox" class="y" aria-label="row one, column five">
+  <input type="checkbox" class="y" aria-label="row one, column six">
+  <input type="checkbox" class="y" aria-label="row one, column seven">
+  <input type="checkbox" class="n" aria-label="row one, column eight">
+  <input type="checkbox" class="y" aria-label="row one, column nine">
+  <input type="checkbox" class="n" aria-label="row one, column ten">
+  <input type="checkbox" class="y" aria-label="row one, column eleven">
+  <input type="checkbox" class="n" aria-label="row one, column twelve">
+  <input type="checkbox" class="n" aria-label="row one, column thirteen">
+  <input type="checkbox" class="n" aria-label="row one, column fourteen">
+  <input type="checkbox" class="n" aria-label="row one, column fifteen">
+  <b class="across" aria-label="row two: 1, 1, 1, 1, 1">1 1 1 1 1</b>
+  <input type="checkbox" class="y" aria-label="row two, column one">
+  <input type="checkbox" class="n" aria-label="row two, column two">
+  <input type="checkbox" class="n" aria-label="row two, column three">
+  <input type="checkbox" class="n" aria-label="row two, column four">
+  <input type="checkbox" class="y" aria-label="row two, column five">
+  <input type="checkbox" class="n" aria-label="row two, column six">
+  <input type="checkbox" class="y" aria-label="row two, column seven">
+  <input type="checkbox" class="n" aria-label="row two, column eight">
+  <input type="checkbox" class="y" aria-label="row two, column nine">
+  <input type="checkbox" class="n" aria-label="row two, column ten">
+  <input type="checkbox" class="y" aria-label="row two, column eleven">
+  <input type="checkbox" class="n" aria-label="row two, column twelve">
+  <input type="checkbox" class="n" aria-label="row two, column thirteen">
+  <input type="checkbox" class="n" aria-label="row two, column fourteen">
+  <input type="checkbox" class="n" aria-label="row two, column fifteen">
+  <b class="across" aria-label="row three: 3, 3, 1, 1, 3">3 3 1 1 3</b>
+  <input type="checkbox" class="y" aria-label="row three, column one">
+  <input type="checkbox" class="y" aria-label="row three, column two">
+  <input type="checkbox" class="y" aria-label="row three, column three">
+  <input type="checkbox" class="n" aria-label="row three, column four">
+  <input type="checkbox" class="y" aria-label="row three, column five">
+  <input type="checkbox" class="y" aria-label="row three, column six">
+  <input type="checkbox" class="y" aria-label="row three, column seven">
+  <input type="checkbox" class="n" aria-label="row three, column eight">
+  <input type="checkbox" class="y" aria-label="row three, column nine">
+  <input type="checkbox" class="n" aria-label="row three, column ten">
+  <input type="checkbox" class="y" aria-label="row three, column eleven">
+  <input type="checkbox" class="n" aria-label="row three, column twelve">
+  <input type="checkbox" class="y" aria-label="row three, column thirteen">
+  <input type="checkbox" class="y" aria-label="row three, column fourteen">
+  <input type="checkbox" class="y" aria-label="row three, column fifteen">
+  <b class="across" aria-label="row four: 1, 1, 1, 1, 1, 1, 1">1 1 1 1 1 1 1</b>
+  <input type="checkbox" class="y" aria-label="row four, column one">
+  <input type="checkbox" class="n" aria-label="row four, column two">
+  <input type="checkbox" class="y" aria-label="row four, column three">
+  <input type="checkbox" class="n" aria-label="row four, column four">
+  <input type="checkbox" class="y" aria-label="row four, column five">
+  <input type="checkbox" class="n" aria-label="row four, column six">
+  <input type="checkbox" class="n" aria-label="row four, column seven">
+  <input type="checkbox" class="n" aria-label="row four, column eight">
+  <input type="checkbox" class="y" aria-label="row four, column nine">
+  <input type="checkbox" class="n" aria-label="row four, column ten">
+  <input type="checkbox" class="y" aria-label="row four, column eleven">
+  <input type="checkbox" class="n" aria-label="row four, column twelve">
+  <input type="checkbox" class="y" aria-label="row four, column thirteen">
+  <input type="checkbox" class="n" aria-label="row four, column fourteen">
+  <input type="checkbox" class="y" aria-label="row four, column fifteen">
+  <b class="across" aria-label="row five: 1, 1, 3, 1, 1, 3">1 1 3 1 1 3</b>
+  <input type="checkbox" class="y" aria-label="row five, column one">
+  <input type="checkbox" class="n" aria-label="row five, column two">
+  <input type="checkbox" class="y" aria-label="row five, column three">
+  <input type="checkbox" class="n" aria-label="row five, column four">
+  <input type="checkbox" class="y" aria-label="row five, column five">
+  <input type="checkbox" class="y" aria-label="row five, column six">
+  <input type="checkbox" class="y" aria-label="row five, column seven">
+  <input type="checkbox" class="n" aria-label="row five, column eight">
+  <input type="checkbox" class="y" aria-label="row five, column nine">
+  <input type="checkbox" class="n" aria-label="row five, column ten">
+  <input type="checkbox" class="y" aria-label="row five, column eleven">
+  <input type="checkbox" class="n" aria-label="row five, column twelve">
+  <input type="checkbox" class="y" aria-label="row five, column thirteen">
+  <input type="checkbox" class="y" aria-label="row five, column fourteen">
+  <input type="checkbox" class="y" aria-label="row five, column fifteen">
+</div>
+<button type="reset">rub it all out</button>
+</form>
+<p class="yet">The picture has not come yet. The numbers do not mind. They were finished before you got here,
+   and have nothing further to add up.</p>
+<p class="done">There. Seventy-five squares, thirty-nine of them dark, and it comes to five letters. The
+   numbers knew all along, and said only how many, never of what. It is the way numbers keep a secret:
+   they tell you everything else.</p>
+<p class="done">You have now said it a square at a time, which is slower than it has ever been said on these
+   premises. The party addressed is further up, turning. It heard the first square and has been waiting
+   politely on the other thirty-eight.</p>
+<p>The second word was counted too. It came to rather more squares than the sheet had, and the counts for it
+   are in a drawer. Nobody has complained. A greeting with nothing after it is still a greeting; it is only
+   the other way about that looks odd.</p>
+<p class="small">There is one way of doing it and no other. This was not taken on trust: every other way
+   was tried first, by something with the patience for it, and none of them added up.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -20659,6 +20830,8 @@ it has of being finished, and also the only way it has of being stuck.</p>
   <dt class="letter">N</dt>
   <dt>Nothing, put between the lines, below</dt>
   <dd>read into it, by request</dd>
+  <dt>Noughts, five, standing for columns left alone, a little way up</dt>
+  <dd>what they add up to, <i>see</i> Nothing</dd>
   <dt class="letter">O</dt>
   <dt>O, the letter, already in braille, a long way up</dt>
   <dd>having no end to start at, outlasts the rest, up</dd>
