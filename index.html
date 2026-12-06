@@ -20488,6 +20488,57 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">It says the end, at the end. That is the picture's opinion. Scroll up and it is still
    going round.</p>
 </section>
+<section id="acrostic">
+<style>
+  /* A double acrostic. Five lines: the first letters, read down, are one word, and the last letters, read
+     down, are the other. Each line is laid out in three columns so that both edges stand up straight, and
+     is given whole, once, out of sight, for anyone having it read to them. */
+  #acrostic { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #acrostic h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #acrostic p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #acrostic p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.6rem; }
+  #acrostic ol { list-style: none; margin: 0 0 1.6rem; padding: 0; }
+  #acrostic li { display: grid; grid-template-columns: auto 1fr auto; align-items: end;
+                 font-size: 1rem; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.7rem; }
+  #acrostic li b { font-weight: normal; font-size: 1.25em; line-height: 1.24; letter-spacing: 0.04em; text-transform: uppercase; color: #d9cfa6; }
+  #acrostic li b:first-of-type { align-self: start; }
+  #acrostic li b:last-of-type { text-align: right; }
+  #acrostic li span { text-align-last: right; }
+  #acrostic li i { font-style: normal; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #acrostic .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #acrostic h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #acrostic p, #acrostic li { color: #3d4353; }
+    #acrostic p.lede, #acrostic .small { color: #6a6f7d; }
+    #acrostic li b { color: #8a6d1c; }
+  }
+  @media print {
+    #acrostic h2, #acrostic p, #acrostic li, #acrostic li b, #acrostic .small { color: #000; border-color: #000; }
+    #acrostic li b { font-weight: bold; }
+    #acrostic { break-inside: avoid; }
+  }
+</style>
+<h2>An acrostic</h2>
+<p class="lede">Five lines about the world, to be read across in the usual way. Then down the left-hand
+   edge. Then, since it is there, down the right.</p>
+<ol>
+  <li><i>Half of it is always dark, and the other half is all there is to show.</i>
+      <b aria-hidden="true">h</b><span aria-hidden="true">alf of it is always dark, and the other half is all there is to sho</span><b aria-hidden="true">w</b></li>
+  <li><i>Every nine seconds it is back at the place it left nine seconds ago.</i>
+      <b aria-hidden="true">e</b><span aria-hidden="true">very nine seconds it is back at the place it left nine seconds ag</span><b aria-hidden="true">o</b></li>
+  <li><i>Land is a hash and sea is a tilde, and nobody has set foot in either.</i>
+      <b aria-hidden="true">l</b><span aria-hidden="true">and is a hash and sea is a tilde, and nobody has set foot in eithe</span><b aria-hidden="true">r</b></li>
+  <li><i>Leave, and it goes on turning, not having noticed you were here at all.</i>
+      <b aria-hidden="true">l</b><span aria-hidden="true">eave, and it goes on turning, not having noticed you were here at al</span><b aria-hidden="true">l</b></li>
+  <li><i>One ship, no port, two words. They were said once, and have stayed said.</i>
+      <b aria-hidden="true">o</b><span aria-hidden="true">ne ship, no port, two words. They were said once, and have stayed sai</span><b aria-hidden="true">d</b></li>
+</ol>
+<p>The left edge is the easy one. Any five sentences can be made to start where they are told. Making them
+   stop where they are told is another matter, and the third line was a week in getting to its last letter.</p>
+<p class="small">Nothing is spelled down the middle. It was looked into. The middle says what middles
+   generally say.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -20829,6 +20880,8 @@ it has of being finished, and also the only way it has of being stuck.</p>
    Nearly all of the directions are up.</p>
 <dl>
   <dt class="letter">A</dt>
+  <dt>Acrostic, an, double, just above</dt>
+  <dd>middle of, consulted, nothing found</dd>
   <dt>Alphabet, the, relied on throughout</dt>
   <dd>only seven letters of, strictly needed</dd>
   <dt>Answer, the mason's, <i>see</i> Thursday</dt>
