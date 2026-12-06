@@ -34,6 +34,24 @@
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
   }
 </style>
+<style>
+  /* The slip. An index higher up in the world lost its E behind a desk and has said so twice. A slip is very
+     light, and anything that cannot be found comes here in the end, this being where that is kept. */
+  #slip { position: relative; margin: 3.4rem 0 0; padding: 1rem 1.1rem 1.1rem; max-width: 19rem; background: #d9d3c0; color: #2a2a26;
+          transform: rotate(-1.6deg); box-shadow: 0 0 0 1px #0d1321, 3px 5px 0 #05080f; opacity: 0.86; }
+  #slip dl { margin: 0; font-size: 0.9rem; line-height: 1.4; }
+  #slip dt { margin-top: 0.35rem; }
+  #slip dt.letter { margin: 0 0 0.5rem; font-size: 1.5rem; color: #2f6f5e; }
+  #slip dd { margin: 0 0 0 1.4rem; color: #55534a; }
+  #slip .fluff { position: absolute; right: 0.7rem; top: 0.5rem; font: 0.7rem ui-monospace, Menlo, Consolas, monospace;
+                 color: #8d8a7c; letter-spacing: 0.3em; transform: rotate(9deg); }
+  .found { font-size: 0.9rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: no-preference) {
+    #slip { animation: settle 9s ease-in-out infinite alternate; transform-origin: 12% 0; }
+    @keyframes settle { from { transform: rotate(-1.6deg); } to { transform: rotate(-0.7deg) translateX(2px); } }
+  }
+  @media print { #slip { background: none; box-shadow: none; border: 1px solid #000; opacity: 1; } }
+</style>
 </head>
 <body>
 <main>
@@ -47,6 +65,32 @@
 <p>The usual advice to the lost is to stay where you are until somebody comes. Nobody will,
    so the advice here is different.</p>
 <p id="near"></p>
+<aside id="slip" aria-label="a slip of paper, dusty, headed with the letter E">
+<span class="fluff" aria-hidden="true">, . ,</span>
+<dl>
+  <dt class="letter">E</dt>
+  <dt>E, the letter, shut in a box for a whole account, a long way up</dt>
+  <dd>let out, briefly, because needed</dd>
+  <dd>never once thanked</dd>
+  <dt>Echo, none, the world being round, far up</dt>
+  <dd>one after all, the page having a bottom, up</dd>
+  <dt>Eclipse, monthly, punctual, far up</dt>
+  <dt>Edge, the, forty-four characters across, <i>see</i> Elsewhere</dt>
+  <dt>Elsewhere, travellers shown the way to, far up</dt>
+  <dd>and the way back, shortly afterwards</dd>
+  <dt>End, the, <i>no entry</i></dt>
+  <dt>Errata, in pencil, on the glass, up</dt>
+  <dd>one thing right in, entered for balance</dd>
+  <dt>Everything else, <i>see</i> World</dt>
+</dl>
+</aside>
+<p class="found">This was here before you were. It came in under something, as paper does, and has been
+   lying in the draught since; that is the draught moving it now. It is a slip from an index, in a careful
+   hand, and somebody will have been asked more than once where it had got to. Every direction on it says
+   up. From here nothing is up, which may be why it has stayed.</p>
+<p class="found">It has not been sent back. There is no post from nowhere, and whoever lost it would not
+   think to look in the one place that is, by definition, not looked in. You could mention it at the other
+   end. They will ask where you saw it, and you will have to say.</p>
 <footer>The world is small and round and easy to find again.
 <a href="./">It is this way.</a></footer>
 </main>
