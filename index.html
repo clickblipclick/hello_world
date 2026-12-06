@@ -20168,6 +20168,94 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <p class="small">It was taken on a clear afternoon some while ago, and the caption has not been changed. It
    said quite a lot then. It was right, and has been getting righter by the hour without anybody touching it.</p>
 </section>
+<section id="twirl">
+<style>
+  /* A thaumatrope: a card on two strings with half a picture on each face. Three radio buttons and no script.
+     The first two show a face each. The third spins the card on its strings, and the eye, which cannot keep
+     up, puts the halves together. The back is drawn upside down, as on any real one, because a card turned
+     on a level string arrives head first. Where motion is not wanted the card is held up to the light instead. */
+  #twirl { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #twirl h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #twirl p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #twirl p.lede { color: #6b7388; font-style: italic; }
+  #twirl .strings { position: relative; height: 11rem; margin: 1.8rem 0 1.4rem; perspective: 40rem; }
+  #twirl .strings::before { content: ""; position: absolute; left: 0; right: 0; top: 50%;
+                            border-top: 1px solid #4d556b; }
+  #twirl .card { position: absolute; left: 50%; top: 0; width: 11rem; height: 11rem; margin-left: -5.5rem;
+                 transform-style: preserve-3d; transition: transform 1.4s cubic-bezier(.5, 0, .3, 1); }
+  #twirl .face { position: absolute; inset: 0; border-radius: 50%; box-sizing: border-box;
+                 border: 1px solid #7fb7a4; background: #151c2e; backface-visibility: hidden;
+                 -webkit-backface-visibility: hidden; display: flex; align-items: center;
+                 font-size: 1.5rem; letter-spacing: 0.04em; color: #e8e6df; }
+  #twirl .front { justify-content: flex-start; padding-left: 1.5rem; }
+  #twirl .back { justify-content: flex-end; padding-right: 1.5rem; transform: rotateX(180deg); }
+  #twirl:has(#twirlb:checked) .card { transform: rotateX(180deg); }
+  #twirl:has(#twirlc:checked) .card { animation: twirl-spin 0.13s linear infinite; }
+  @keyframes twirl-spin { to { transform: rotateX(360deg); } }
+  #twirl fieldset { border: 0; margin: 0 0 1.4rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+  #twirl legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #twirl label { display: inline-flex; align-items: center; gap: 0.5em; font-size: 0.85rem;
+                 letter-spacing: 0.08em; color: #7fb7a4; cursor: pointer; }
+  #twirl input { accent-color: #7fb7a4; width: 1em; height: 1em; margin: 0; }
+  #twirl input:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 3px; }
+  #twirl .said { display: none; }
+  #twirl:has(#twirla:checked) .said.a, #twirl:has(#twirlb:checked) .said.b,
+  #twirl:has(#twirlc:checked) .said.c { display: block; }
+  #twirl .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) {
+    #twirl .card { transition: none; }
+    #twirl:has(#twirlc:checked) .card { animation: none; }
+    #twirl:has(#twirlc:checked) .back { transform: none; background: none; }
+  }
+  @media screen and (prefers-color-scheme: light) {
+    #twirl h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #twirl p { color: #3d4353; }
+    #twirl p.lede, #twirl .small { color: #6a6f7d; }
+    #twirl .strings::before { border-color: #a3a6ae; }
+    #twirl .face { background: #f7f3e8; border-color: #2f6f5e; color: #1d2433; }
+    #twirl label { color: #2f6f5e; }
+    #twirl input { accent-color: #2f6f5e; }
+  }
+  @media print {
+    #twirl h2, #twirl p, #twirl .small, #twirl .face { color: #000; border-color: #000; }
+    #twirl .face { background: none; }
+    #twirl .card { transform: none !important; animation: none !important; }
+    #twirl .back { transform: none; }
+    #twirl fieldset, #twirl .said { display: none !important; }
+    #twirl .said.c { display: block !important; }
+    #twirl { break-inside: avoid; }
+  }
+</style>
+<h2>The thaumatrope</h2>
+<p class="lede">A card on two strings, sold at fairs. There is half a picture on each face, and the trick is
+   that neither half has ever seen the other.</p>
+<div class="strings" role="img" aria-label="a round card on a string. one face says hello, the other says world">
+  <div class="card">
+    <div class="face front">hello</div>
+    <div class="face back">world</div>
+  </div>
+</div>
+<fieldset>
+  <legend>what to do with the card</legend>
+  <label><input type="radio" name="twirl" id="twirla" checked> this side</label>
+  <label><input type="radio" name="twirl" id="twirlb"> the other side</label>
+  <label><input type="radio" name="twirl" id="twirlc"> roll the strings</label>
+</fieldset>
+<p class="said a">This is the side that speaks first. It has kept well to the left, as though leaving room for
+   somebody, and if asked it will say it only likes the margin.</p>
+<p class="said b">This is the side that gets spoken to. It was painted upside down, so as to come round the
+   right way up, and it has stood on its head in the dark for the whole of its working life without once
+   being told what for.</p>
+<p class="said c">There. Neither of them has moved an inch towards the other. The card is going round too
+   quickly to be counted, the eye has given up counting, and what it reports instead is the pair of them
+   side by side, which is the one thing on this card that was never painted.</p>
+<p>Everywhere else on the premises the two words arrive together and nobody thinks anything of it. Here
+   they are a card's thickness apart and have not met. The greeting is all on one face and the thing
+   greeted is all on the other, and it takes somebody at the strings to introduce them.</p>
+<p class="small">Let the strings go and it stops on whichever side it likes. It has no favourite. A card that
+   wanted to be looked at from the front would not have let anything be painted on the back.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
