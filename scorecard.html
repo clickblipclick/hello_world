@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the scorecard · hello world</title>
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  h2 { font-size: 0.95rem; font-weight: normal; letter-spacing: 0.16em; text-transform: uppercase; color: #d9cfa6;
+       border-top: 1px solid #263048; padding-top: 1.6rem; margin: 2.4rem 0 0.8rem; }
+  p { line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  dl.fixture { margin: 0 0 1rem; display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem;
+               font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.02em; }
+  dl.fixture dt { color: #6b7388; }
+  dl.fixture dd { margin: 0; color: #e8e6df; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 0.9rem;
+          font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.02em; }
+  caption { text-align: left; color: #6b7388; padding: 0 0 0.4rem; font-style: italic; font-family: Georgia, serif; font-size: 0.95rem; letter-spacing: 0; }
+  th, td { text-align: left; font-weight: normal; padding: 0.22rem 0.6rem 0.22rem 0; vertical-align: baseline; }
+  thead th { color: #6b7388; border-bottom: 1px solid #263048; }
+  tbody th { color: #7fb7a4; white-space: nowrap; }
+  tbody th small { color: #6b7388; font-size: inherit; }
+  td { color: #b9b6ac; }
+  td.n, th.n { text-align: right; padding-right: 0; white-space: nowrap; }
+  .bowl td.n, .bowl th.n { padding-right: 0.6rem; }
+  .bowl td.n:last-child, .bowl th.n:last-child { padding-right: 0; }
+  td.n { color: #e8e6df; }
+  tfoot th, tfoot td { border-top: 1px solid #263048; color: #d9cfa6; }
+  tfoot tr + tr th, tfoot tr + tr td { border-top: 0; }
+  .fall { font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.02em; color: #6b7388; }
+  .result { color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; margin: 2rem 0 1.4rem; }
+  ol.notes { margin: 0 0 1rem; padding-left: 1.3rem; }
+  ol.notes li { line-height: 1.55; color: #b9b6ac; margin: 0 0 0.7rem; }
+  code { font: 0.85em ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; }
+  a { color: #7fb7a4; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1f2430; }
+    h1, a, code, tbody th { color: #2f6f5e; }
+    h2, tfoot th, tfoot td, .result { color: #8a6a1f; }
+    h2, thead th, tfoot th, tfoot td, .result { border-color: #cfc8b6; }
+    p, td, ol.notes li { color: #3d4353; }
+    td.n, dl.fixture dd { color: #1f2430; }
+    .lede, footer, caption, thead th, tbody th small, dl.fixture dt, .fall { color: #6a6f7d; }
+  }
+  @media print {
+    body { background: #fff; }
+    body, h1, h2, p, td, td.n, th, tbody th, tbody th small, thead th, tfoot th, tfoot td, caption, code, a,
+    dl.fixture dt, dl.fixture dd, .fall, .lede, .result, footer, ol.notes li { color: #000; }
+    h2, thead th, tfoot th, tfoot td, .result { border-color: #000; }
+    table, .result { break-inside: avoid; }
+  }
+</style>
+<style>
+  /* The crossing. Going from this page to another of the same world, the heading does not vanish and
+     another appear: it travels, and arrives as whatever the next page is called. Going home it becomes
+     the two words again. Those who have asked for stillness are taken across with their eyes shut. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The scorecard</h1>
+<p class="lede">The Flats are several thousand hyphens laid end to end, and there is no leveller ground anywhere.
+   It was a matter of time. The two words came to exactly eleven, counting the comma, and that settled who
+   was to be asked.</p>
+
+<dl class="fixture">
+  <dt>Match</dt><dd>The Words v. The Marks, one innings a side</dd>
+  <dt>Ground</dt><dd>The Flats, Hyphen end and the other Hyphen end</dd>
+  <dt>Toss</dt><dd>The Words, who went first, as they have since the start</dd>
+  <dt>Umpires</dt><dd><code>*</code> and <code>!</code></dd>
+  <dt>Scorer</dt><dd><code>%</code></dd>
+  <dt>Weather</dt><dd>Dittos, in rows. Dry.</dd>
+</dl>
+
+<h2>The Words</h2>
+<table>
+  <caption>First innings, in the order they are written</caption>
+  <thead><tr><th scope="col">batter</th><th scope="col">how out</th><th scope="col" class="n">runs</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">h <small>(capt.)</small></th><td>c @ b ~</td><td class="n">8</td></tr>
+    <tr><th scope="row">e</th><td>b .</td><td class="n">5</td></tr>
+    <tr><th scope="row">l</th><td>lbw b -</td><td class="n">12</td></tr>
+    <tr><th scope="row">l</th><td>lbw b -</td><td class="n">12</td></tr>
+    <tr><th scope="row">o</th><td>c " b ~</td><td class="n">15</td></tr>
+    <tr><th scope="row">, <small>(wkt)</small></th><td>not out</td><td class="n">0</td></tr>
+    <tr><th scope="row">w</th><td>run out (')</td><td class="n">23</td></tr>
+    <tr><th scope="row">o</th><td>c " b ~</td><td class="n">15</td></tr>
+    <tr><th scope="row">r</th><td>c # b :</td><td class="n">18</td></tr>
+    <tr><th scope="row">l</th><td>lbw b -</td><td class="n">12</td></tr>
+    <tr><th scope="row">d</th><td>b .</td><td class="n">4</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Extras</th><td>b 1, lb 2</td><td class="n">3</td></tr>
+    <tr><th scope="row">Total</th><td>all out, 41.2 overs</td><td class="n">127</td></tr>
+  </tfoot>
+</table>
+<p class="fall">Fall: 1-12, 2-20, 3-30, 4-46, 5-54, 6-78, 7-93, 8-111, 9-123, 10-127.</p>
+<table class="bowl">
+  <caption>The Marks, bowling</caption>
+  <thead><tr><th scope="col">bowler</th><th scope="col" class="n">o</th><th scope="col" class="n">m</th><th scope="col" class="n">r</th><th scope="col" class="n">w</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">~ <small>Tilde</small></th><td class="n">12</td><td class="n">3</td><td class="n">31</td><td class="n">3</td></tr>
+    <tr><th scope="row">. <small>Full Stop</small></th><td class="n">9.2</td><td class="n">2</td><td class="n">22</td><td class="n">2</td></tr>
+    <tr><th scope="row">- <small>Hyphen</small></th><td class="n">11</td><td class="n">4</td><td class="n">27</td><td class="n">3</td></tr>
+    <tr><th scope="row">: <small>Colon</small></th><td class="n">6</td><td class="n">0</td><td class="n">29</td><td class="n">1</td></tr>
+    <tr><th scope="row"># <small>Hash</small></th><td class="n">3</td><td class="n">0</td><td class="n">15</td><td class="n">0</td></tr>
+  </tbody>
+</table>
+
+<h2>The Marks</h2>
+<table>
+  <caption>In reply, needing 128, and a man short</caption>
+  <thead><tr><th scope="col">batter</th><th scope="col">how out</th><th scope="col" class="n">runs</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">~ <small>Tilde</small></th><td>c , b h</td><td class="n">17</td></tr>
+    <tr><th scope="row"># <small>Hash</small></th><td>lbw b d</td><td class="n">3</td></tr>
+    <tr><th scope="row">. <small>Full Stop (capt.)</small></th><td>not out</td><td class="n">11</td></tr>
+    <tr><th scope="row">@ <small>At (wkt)</small></th><td>c w b r</td><td class="n">20</td></tr>
+    <tr><th scope="row">: <small>Colon</small></th><td>not out</td><td class="n">6</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Extras</th><td>lb 1, w 2, nb 1</td><td class="n">4</td></tr>
+    <tr><th scope="row">Total</th><td>3 wickets, 19 overs</td><td class="n">61</td></tr>
+  </tfoot>
+</table>
+<p class="fall">Fall: 1-9, 2-31, 3-54. Did not bat: ^ ' + - "</p>
+<table class="bowl">
+  <caption>The Words, bowling</caption>
+  <thead><tr><th scope="col">bowler</th><th scope="col" class="n">o</th><th scope="col" class="n">m</th><th scope="col" class="n">r</th><th scope="col" class="n">w</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">h</th><td class="n">7</td><td class="n">1</td><td class="n">19</td><td class="n">1</td></tr>
+    <tr><th scope="row">d</th><td class="n">6</td><td class="n">2</td><td class="n">14</td><td class="n">1</td></tr>
+    <tr><th scope="row">r</th><td class="n">4</td><td class="n">0</td><td class="n">18</td><td class="n">1</td></tr>
+    <tr><th scope="row">e</th><td class="n">2</td><td class="n">0</td><td class="n">9</td><td class="n">0</td></tr>
+  </tbody>
+</table>
+
+<p class="result">Bad light stopped play. Match drawn, the Marks wanting 67 with six wickets standing.</p>
+
+<h2>Scorer's notes</h2>
+<ol class="notes">
+  <li>The Marks took the field with ten. Their eleventh was to have been the <code>o</code>, which is a hill and
+      has been one for some time, but it was found on the morning to be down twice in the other side's order
+      and batting at five and eight. The Marks asked for one of them back. They were told that there are
+      two and that both were needed.</li>
+  <li>The three <code>l</code>'s each made twelve and were each out leg before to the Hyphen, who bowls flat.
+      The scorer cannot tell them apart and does not think they can either. For the second and third the
+      scorer began to write a ditto in the book, and was reminded that Ditto was at mid-on, and wrote it
+      out in full.</li>
+  <li>Both <code>o</code>'s were caught by Ditto off the Tilde for fifteen. It is what Ditto is for.</li>
+  <li>The <code>w</code> was run out going for a second. It had been going for a second all afternoon, it
+      being in its name.</li>
+  <li>The comma batted for twenty-nine overs and was not out and did not score. It was not seen to
+      play a shot. It stood between whoever was in and whoever was next, and they went round it. It kept
+      wicket afterwards in the same manner and took a catch.</li>
+  <li>The Exclamation Mark had its finger up from the first ball, being made that way. It was agreed before the
+      start that this would mean nothing, and the Marks lost four appeals that they will go on thinking about.
+      At 111 it was observed to be standing on one leg, as umpires do at that score. It was observed to have
+      been standing on one leg at every other score as well.</li>
+  <li>The Caret was down to bat at six and was last seen at long-off, moving. It is the only ship and the
+      boundary is the sea. Nobody could say which side of the rope it was on when the ball went past, and
+      four was given.</li>
+  <li>The Colon came in at the fall of the third wicket. The Colon is the dusk; it is how dusk is drawn here.
+      The Words pointed this out to the umpires, who conferred, one of them with a finger up, and the
+      players came off. The Colon says it was seeing it well.</li>
+  <li>The scorer was chosen as the only mark left over. The scorer is two noughts and a stroke, and has never held
+      a number before. The totals have been added up three times and came to this twice.</li>
+</ol>
+
+<footer>
+  <p>The card may be checked: the runs add up, and so do the overs. The letters will be found to have scored
+     in a way that was decided for them a long while ago, and not by anything they did on the day.</p>
+  <p>No return fixture has been arranged. Both sides are needed at <a href="./">hello world</a>, where they have
+     gone back to standing next to one another as if none of it had been said.</p>
+</footer>
+</main>
+</body>
+</html>
