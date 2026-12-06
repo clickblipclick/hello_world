@@ -21142,6 +21142,105 @@ w over 14 o over 14 r over 10 l over 4 d
    thinks it is doing. Students who know the comma personally are asked not to bring it.</p>
 <aside class="pencil"><span>I do know the comma, a little. shall sit at the back next week and say nothing.</span></aside>
 </section>
+<section id="flow">
+<style>
+  /* The flow chart. Three questions, four things done, and a bead that goes round the only part still in
+     use: once by yes and once by no, nine seconds each, which is the time the world takes to turn. */
+  #flow { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #flow h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #flow p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #flow p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.6rem; }
+  #flow svg { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto 1.6rem; }
+  #flow svg text { font: italic 13px Georgia, serif; fill: #b9b6ac; text-anchor: middle; }
+  #flow svg text.way { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #6b7388; }
+  #flow .shape { fill: none; stroke: #7fb7a4; stroke-width: 1.2; }
+  #flow .idle { stroke: #3a4a63; }
+  #flow .line { fill: none; stroke: #6b7388; stroke-width: 1.2; }
+  #flow .tip { fill: #6b7388; }
+  #flow .spare { stroke-dasharray: 4 4; }
+  #flow .bead { fill: #d9cfa6; }
+  @media (prefers-reduced-motion: reduce) { #flow .bead { display: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #flow h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #flow p, #flow svg text { color: #3d4353; fill: #3d4353; }
+    #flow p.lede { color: #6a6f7d; }
+    #flow svg text.way { fill: #6a6f7d; }
+    #flow .shape { stroke: #2f6f5e; }
+    #flow .idle { stroke: #b9b3a1; }
+    #flow .line { stroke: #6a6f7d; }
+    #flow .tip { fill: #6a6f7d; }
+    #flow .bead { fill: #8a6a1f; }
+  }
+  @media print {
+    #flow h2, #flow p { color: #000; border-color: #000; }
+    #flow svg text, #flow svg text.way, #flow .tip { fill: #000; }
+    #flow .shape, #flow .idle, #flow .line { stroke: #000; }
+    #flow .bead { display: none; }
+    #flow svg { break-inside: avoid; }
+  }
+</style>
+<h2>The flow chart</h2>
+<p class="lede">Drawn up by the office, which was asked how the page works and prefers a diagram to an
+   answer. Diamonds are questions. Boxes are things done. Follow the arrows and do not cut corners.</p>
+<svg viewBox="0 0 440 520" role="img" aria-labelledby="flow-t flow-d">
+  <title id="flow-t">A flow chart of the page</title>
+  <desc id="flow-d">Begin. Is there a world? If no, wait, and ask again. If yes: has hello been said? If no,
+    say it. Then turn a little. Is anyone looking? If yes, turn a little. If no, turn a little. A box marked
+    end stands at the bottom with no arrow leading to it.</desc>
+  <defs>
+    <marker id="flow-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="tip" d="M0,0 L8,4 L0,8 z"/>
+    </marker>
+  </defs>
+  <rect class="shape" x="125" y="14" width="90" height="30" rx="15"/>
+  <text x="170" y="33">begin</text>
+  <path class="line" d="M170,44 V71" marker-end="url(#flow-tip)"/>
+  <path class="shape" d="M170,72 L270,110 L170,148 L70,110 z"/>
+  <text x="170" y="114">is there a world?</text>
+  <path class="line" d="M270,110 H329" marker-end="url(#flow-tip)"/>
+  <text class="way" x="299" y="104">no</text>
+  <rect class="shape idle" x="330" y="94" width="80" height="32"/>
+  <text x="370" y="114">wait</text>
+  <path class="line" d="M370,94 V58 H172" marker-end="url(#flow-tip)"/>
+  <path class="line" d="M170,148 V181" marker-end="url(#flow-tip)"/>
+  <text class="way" x="186" y="168">yes</text>
+  <path class="shape" d="M170,182 L270,220 L170,258 L70,220 z"/>
+  <text x="170" y="224">has hello been said?</text>
+  <path class="line" d="M270,220 H329" marker-end="url(#flow-tip)"/>
+  <text class="way" x="299" y="214">no</text>
+  <rect class="shape idle" x="330" y="204" width="80" height="32"/>
+  <text x="370" y="224">say it</text>
+  <path class="line" d="M370,236 V276 H172" marker-end="url(#flow-tip)"/>
+  <path class="line" d="M170,258 V293" marker-end="url(#flow-tip)"/>
+  <text class="way" x="188" y="268">yes</text>
+  <rect class="shape" x="105" y="294" width="130" height="32"/>
+  <text x="170" y="314">turn a little</text>
+  <path class="line" d="M170,326 V361" marker-end="url(#flow-tip)"/>
+  <path class="shape" d="M170,362 L270,400 L170,438 L70,400 z"/>
+  <text x="170" y="404">is anyone looking?</text>
+  <path class="line" d="M70,400 H30 V310 H104" marker-end="url(#flow-tip)"/>
+  <text class="way" x="50" y="394">yes</text>
+  <path class="line" d="M270,400 H310 V310 H236" marker-end="url(#flow-tip)"/>
+  <text class="way" x="290" y="394">no</text>
+  <rect class="shape idle spare" x="125" y="476" width="90" height="30" rx="15"/>
+  <text class="way" x="170" y="495">end</text>
+  <circle class="bead" r="3.5">
+    <animateMotion dur="18s" repeatCount="indefinite"
+                   path="M170,310 V400 H30 V310 H170 V400 H310 V310 H170"/>
+  </circle>
+</svg>
+<p>The first two questions were asked once each, at the start, and have been answered yes ever since, so
+   the boxes to their right are in mint condition. Nobody has waited. Nobody has had to say it twice. They
+   are kept on the chart because a chart that shows only what happens is a picture, and the office does
+   not draw pictures.</p>
+<p>The third question is the only one still in use. Both of its answers lead back to the same box. The
+   draughtsman queried this and was told it is correct. The bead goes round by yes and then by no, turn
+   about, nine seconds each way, and arrives at the same place looking no different.</p>
+<p>A box marked <i>end</i> came with the stencil and has been drawn in, the stencil having been paid for.
+   No arrow reaches it. The office looked for one for some time, and then went back to work.</p>
+<aside class="pencil"><span>followed it round with a finger for some minutes. I think I may be the bead.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
