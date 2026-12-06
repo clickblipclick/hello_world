@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the terms · hello world</title>
+<meta name="description" content="The terms on which the world may be looked at: fifteen clauses in a small box, and two buttons that wait until the end.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  p { line-height: 1.55; color: #b9b6ac; margin: 0 0 0.8rem; }
+  .lede, .hint, footer p { color: #6b7388; font-style: italic; }
+  .lede { margin-bottom: 2rem; }
+  /* The box is small on purpose. They always are. Eleven lines show and the rest has to be gone down for. */
+  #box { height: 17rem; overflow-y: scroll; border: 1px solid #263048; padding: 1rem 1.1rem 0.4rem;
+         scrollbar-color: #7fb7a4 #151c2e; overscroll-behavior: contain; }
+  #box:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 2px; }
+  #box h2 { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.25em; text-transform: uppercase;
+            color: #d9cfa6; margin: 0 0 1rem; }
+  #box ol { margin: 0; padding: 0 0 0 1.6rem; }
+  #box li { line-height: 1.5; font-size: 0.92rem; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #box li::marker { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #box li b { font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #e8e6df; }
+  #box .end { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.2em; color: #6b7388;
+              text-align: center; margin: 1.4rem 0 1rem; }
+  #gauge { font: 0.75rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin: 0.5rem 0 0; min-height: 1.6em; }
+  #keys { display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 1.2rem 0 1rem; }
+  button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+           background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  button:hover:enabled, button:focus-visible:enabled { background: #7fb7a4; color: #0d1321; outline: none; }
+  button:disabled { color: #3d4760; border-color: #263048; cursor: default; }
+  #ruling { min-height: 4.7em; }
+  #ruling p { color: #d9cfa6; }
+  .stamp { display: inline-block; font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.25em;
+           text-transform: uppercase; color: #d9cfa6; border: 1px solid #d9cfa6; padding: 0.4em 0.8em;
+           transform: rotate(-2deg); margin: 0.2rem 0 1rem; }
+  a { color: #7fb7a4; }
+  footer { margin-top: 2.4rem; border-top: 1px solid #263048; padding-top: 1.4rem; }
+  @media (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #23283a; }
+    h1, a { color: #2f6f5e; }
+    #box, footer { border-color: #cfc8b4; }
+    #box { scrollbar-color: #2f6f5e #e4decd; }
+    #box:focus-visible { outline-color: #2f6f5e; }
+    p, #box li { color: #3d4353; }
+    #box li b { color: #1c2030; }
+    #box h2, #ruling p, .stamp { color: #5b4a1c; }
+    .stamp { border-color: #8a6a1f; }
+    .lede, .hint, footer p, #gauge, #box .end, #box li::marker { color: #6a6f7d; }
+    button { color: #2f6f5e; border-color: #2f6f5e; }
+    button:hover:enabled, button:focus-visible:enabled { background: #2f6f5e; color: #f1ecdf; }
+    button:disabled { color: #a9a493; border-color: #cfc8b4; }
+  }
+  @media print {
+    /* On paper there is no box. The terms come out at their full length, which is how nobody has seen them. */
+    body { background: #fff; }
+    h1, p, a, #box h2, #box li, #box li b, #box .end { color: #000; }
+    #box { height: auto; overflow: visible; border-color: #000; }
+    #keys, #gauge, #ruling, .hint { display: none; }
+  }
+</style>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The terms</h1>
+<p class="lede">Everything else that is looked at through glass comes with some, and it was felt the world should
+   not be the exception. They are in a box, as is usual, and the box is too small, as is usual. The buttons
+   underneath do nothing until the bottom of it has been reached. This is so that the terms can be said to have
+   been read.</p>
+
+<div id="box" tabindex="0" role="region" aria-label="the terms, in a box that scrolls">
+<h2>Terms of looking</h2>
+<ol>
+  <li><b>Definitions.</b> &ldquo;The World&rdquo; means the round thing at the top of the main page, together with
+      its sea, its ice, and whatever light happens to be on it at the time. &ldquo;You&rdquo; means you.
+      &ldquo;We&rdquo; is used throughout for convenience and refers to nobody.</li>
+  <li><b>Grant.</b> You are granted a licence to look at the World which is non-exclusive, non-transferable, and
+      round. It lasts for as long as the looking does and may be renewed by looking again.</li>
+  <li><b>The greeting.</b> By arriving you have been greeted. The greeting is supplied as it stands, two words,
+      and no others are implied. You are under no obligation to return it, though it is noted that the World has
+      been saying it for some time and has not yet heard back.</li>
+  <li><b>The turning.</b> The World turns. This is not a service, and no level of it is promised. Should the
+      turning stop, your sole remedy is to wait.</li>
+  <li><b>The sea.</b> You may not remove the sea. You may not remove any part of the sea, in a bottle or
+      otherwise, excepting the one bottle, which was in it already.</li>
+  <li><b>Flags.</b> You may plant up to nine. A tenth is permitted on the understanding that the first then
+      falls over. A flag confers no title, no mineral rights, and no right of way, there being no ways.</li>
+  <li><b>The ship.</b> The Caret is not a party to these terms, has not read them, and cannot be made to stop.
+      Nothing in this clause should be taken as a timetable.</li>
+  <li><b>The moon.</b> The At goes behind the World at intervals. During those intervals it is not our
+      responsibility, nor, so far as can be established, anybody&rsquo;s.</li>
+  <li><b>Weather.</b> Cloud is supplied without warranty as to what is underneath it. What was underneath it
+      before is, in our experience, a fair guide.</li>
+  <li><b>The inhabitants.</b> The Commas, if any, are bound by these terms as you are. Their assent has been
+      taken from their silence, which was all they offered, and which they have kept up admirably since.</li>
+  <li><b>Liability.</b> We accept no liability for loss of time, however caused. No other loss has ever been
+      reported, and that one is reported constantly.</li>
+  <li><b>Changes.</b> These terms may be changed without notice. In practice they are added to rather than
+      taken from, that being the custom of the place, and a clause once in tends to stay.</li>
+  <li><b>Governing law.</b> These terms are governed by the law of the World, of which there is one: it goes
+      round. Any dispute is to be heard on the night side, where it is quieter, and adjourned at dawn.</li>
+  <li><b>Severance.</b> Should any clause be found unenforceable it is to be struck out, and the rest will
+      close up around the place, as the sea does.</li>
+  <li><b>Entire agreement.</b> This is all of it. You are at the bottom. The buttons will now work, and you
+      are entitled to know before you choose that they are, for every practical purpose, the same button.</li>
+</ol>
+<p class="end">* * * ends * * *</p>
+</div>
+<p id="gauge" aria-live="polite"></p>
+
+<div id="keys" hidden>
+  <button id="yes" type="button" disabled>I agree</button>
+  <button id="no" type="button" disabled>I do not agree</button>
+</div>
+<div id="ruling" aria-live="polite"></div>
+<noscript><p class="hint">Without scripts there are no buttons, and the terms are simply there, like the weather.
+   You are taken to have agreed, or not. See clause 15.</p></noscript>
+
+<p class="hint">Your answer is not kept. There is nowhere to keep it but you.</p>
+
+<footer>
+<p>Printed, the terms come out of their box and run to their full length, which is the only way to see all
+   fifteen at once. <a href="./">Back to the world</a>, on the terms above or on none.</p>
+</footer>
+</main>
+<script>
+// The box knows how far down it has been taken, and when the first move was made. That is all it knows. It
+// cannot tell reading from scrolling, and neither can any other box of terms; this one says so.
+(function () {
+  var box = document.getElementById('box'), gauge = document.getElementById('gauge'),
+      keys = document.getElementById('keys'), yes = document.getElementById('yes'),
+      no = document.getElementById('no'), ruling = document.getElementById('ruling');
+  if (!box || !gauge || !keys || !yes || !no || !ruling) return;
+  var began = 0, took = 0, deepest = 0, done = false, answers = 0;
+  var names = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
+               'twelve', 'thirteen', 'fourteen', 'fifteen'];
+  keys.hidden = false;
+  gauge.textContent = 'fifteen clauses. none passed.';
+  function span(s) {
+    if (s < 60) return (s < 2 ? 'one second' : Math.round(s) + ' seconds');
+    var m = Math.round(s / 60);
+    return m < 2 ? 'a minute' : m + ' minutes';
+  }
+  function look() {
+    if (done) return;
+    if (!began && box.scrollTop > 2) began = Date.now();
+    var room = box.scrollHeight - box.clientHeight,
+        part = room > 0 ? Math.min(1, box.scrollTop / room) : 1;
+    if (part > deepest) deepest = part;
+    if (room <= 0 || box.scrollTop >= room - 4) {
+      done = true;
+      took = began ? (Date.now() - began) / 1000 : 0;
+      yes.disabled = no.disabled = false;
+      gauge.textContent = 'fifteen clauses passed, in ' + span(took) + '. the buttons are live.';
+      return;
+    }
+    var n = Math.floor(deepest * 15);
+    gauge.textContent = 'fifteen clauses. ' + names[n] + ' passed.';
+  }
+  function rule(agreed) {
+    answers++;
+    var lines = [], p, i;
+    lines.push(agreed
+      ? 'Accepted, and entered. Nothing has changed. You may go on exactly as before, which is what you have just agreed to.'
+      : 'Declined, and entered. Nothing has changed. The World has no door to turn you back at, and had greeted you already under clause 3.');
+    if (answers === 1) {
+      lines.push(took < 20
+        ? 'You passed fifteen clauses in ' + span(took) + '. That is the usual rate, and they were drafted with it in mind.'
+        : took < 90
+          ? 'You were ' + span(took) + ' over fifteen clauses, which is long enough to have read them. This was not anticipated. Clause 11 applies.'
+          : 'You were ' + span(took) + ' over fifteen clauses. Either they were read twice or the kettle was on. Clause 11 applies in both cases.');
+    } else if (answers === 2) {
+      lines.push('You have now answered both ways, or the same way twice. Both answers stand. They do not conflict; see clause 15.');
+    } else {
+      lines.push('Answer ' + answers + '. The clerk has stopped writing them down and is looking at the sea.');
+    }
+    ruling.textContent = '';
+    p = document.createElement('p');
+    p.className = 'stamp';
+    p.textContent = agreed ? 'agreed' : 'not agreed';
+    ruling.appendChild(p);
+    for (i = 0; i < lines.length; i++) {
+      p = document.createElement('p');
+      p.textContent = lines[i];
+      ruling.appendChild(p);
+    }
+  }
+  box.addEventListener('scroll', look, { passive: true });
+  window.addEventListener('resize', look);
+  yes.addEventListener('click', function () { rule(true); });
+  no.addEventListener('click', function () { rule(false); });
+  look();
+})();
+</script>
+</body>
+</html>
