@@ -20673,6 +20673,169 @@ it has of being finished, and also the only way it has of being stuck.</p>
   })();
 </script>
 </section>
+<section id="ninemarks">
+<style>
+  /* The nine marks. The newspaper puzzle, with the digits sent home and the greeting's own marks put in their
+     places. Nothing here knows the answer. The squares are only ever compared with one another. */
+  #ninemarks { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #ninemarks h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #ninemarks p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #ninemarks p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.6rem; }
+  #ninemarks .grid { display: grid; grid-template-columns: repeat(9, 1fr); max-width: 22.5rem; margin: 0 auto 0.8rem;
+                     border: 2px solid #7fb7a4; }
+  #ninemarks .grid > * { box-sizing: border-box; min-width: 0; width: 100%; aspect-ratio: 1; margin: 0; padding: 0;
+                         border: 0 solid #263048; border-width: 0 1px 1px 0; border-radius: 0; background: none;
+                         font: 1.15rem/1 ui-monospace, Menlo, Consolas, monospace; text-align: center; }
+  #ninemarks .grid b { display: grid; place-items: center; font-weight: normal; color: #7fb7a4; }
+  #ninemarks .grid input { color: #e8e6df; caret-color: #d9cfa6; }
+  #ninemarks .grid input:focus { outline: 2px solid #d9cfa6; outline-offset: -2px; }
+  #ninemarks .grid > :nth-child(9n) { border-right-width: 0; }
+  #ninemarks .grid > :nth-child(n+73) { border-bottom-width: 0; }
+  #ninemarks .grid > :nth-child(9n+3), #ninemarks .grid > :nth-child(9n+6) { border-right: 2px solid #7fb7a4; }
+  #ninemarks .grid > :nth-child(n+19):nth-child(-n+27),
+  #ninemarks .grid > :nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid #7fb7a4; }
+  #ninemarks .grid > .bad { color: #e0907f; text-decoration: underline wavy; }
+  #ninemarks.done .grid > :nth-child(n+37):nth-child(-n+45) { color: #d9cfa6; }
+  #ninemarks .tray { display: flex; justify-content: center; gap: 0.3rem; margin: 0 0 1rem; }
+  #ninemarks .tray button { font: 1rem/1 ui-monospace, Menlo, Consolas, monospace; width: 2rem; height: 2rem; padding: 0;
+                            color: #7fb7a4; background: none; border: 1px solid #263048; border-radius: 0.2rem; cursor: pointer; }
+  #ninemarks .tray button:hover, #ninemarks .tray button:focus-visible { border-color: #7fb7a4; }
+  #ninemarks .count { font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em;
+                      color: #7fb7a4; min-height: 3.2em; text-align: center; }
+  #ninemarks .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #ninemarks h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #ninemarks p { color: #3d4353; }
+    #ninemarks p.lede, #ninemarks .small { color: #6a6f7d; }
+    #ninemarks .grid { border-color: #2f6f5e; }
+    #ninemarks .grid > * { border-color: #cfc8b6; }
+    #ninemarks .grid > :nth-child(9n+3), #ninemarks .grid > :nth-child(9n+6) { border-right-color: #2f6f5e; }
+    #ninemarks .grid > :nth-child(n+19):nth-child(-n+27),
+    #ninemarks .grid > :nth-child(n+46):nth-child(-n+54) { border-bottom-color: #2f6f5e; }
+    #ninemarks .grid b, #ninemarks .count, #ninemarks .tray button { color: #2f6f5e; }
+    #ninemarks .grid input { color: #1c2130; caret-color: #8a6a1f; }
+    #ninemarks .grid input:focus { outline-color: #8a6a1f; }
+    #ninemarks .grid > .bad { color: #a3402f; }
+    #ninemarks.done .grid > :nth-child(n+37):nth-child(-n+45) { color: #8a6a1f; }
+    #ninemarks .tray button { border-color: #cfc8b6; }
+  }
+  @media print {
+    #ninemarks h2, #ninemarks p, #ninemarks .small, #ninemarks .count { color: #000; border-color: #000; }
+    #ninemarks .grid, #ninemarks .grid > * { border-color: #000 !important; color: #000 !important; }
+    #ninemarks .tray { display: none; }
+    #ninemarks { break-inside: avoid; }
+  }
+</style>
+<h2>The nine marks</h2>
+<p class="lede">A puzzle from the back pages of a newspaper, where it is usually done in digits. The digits
+   were never doing any arithmetic there. They were only nine things that could be told apart.</p>
+<p>The greeting, written the old way with its comma and its exclamation mark, uses nine marks if nothing is
+   counted twice: h, e, l, o, the comma, w, r, d, and the exclamation mark. The space was not counted. The
+   grid has enough of those already.</p>
+<p>Each row is to hold all nine, once each. So is each column, and so is each of the nine boxes. Twenty-eight
+   are in already and are not to be argued with. The other fifty-three are yours.</p>
+<div class="grid" role="group" aria-label="a grid of nine rows and nine columns, twenty-eight squares filled">
+  <input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 1, column 1"><b>r</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 1, column 3"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 1, column 4"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 1, column 5"><b>o</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 1, column 7"><b>w</b><b>l</b>
+  <input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 2, column 1"><b>l</b><b>e</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 2, column 4"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 2, column 5"><b>d</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 2, column 7"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 2, column 8"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 2, column 9">
+  <input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 3, column 1"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 3, column 2"><b>o</b><b>h</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 3, column 5"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 3, column 6"><b>!</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 3, column 8"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 3, column 9">
+  <b>,</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 4, column 2"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 4, column 3"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 4, column 4"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 4, column 5"><b>r</b><b>o</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 4, column 8"><b>e</b>
+  <input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 5, column 1"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 5, column 2"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 5, column 3"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 5, column 4"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 5, column 5"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 5, column 6"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 5, column 7"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 5, column 8"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 5, column 9">
+  <b>r</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 6, column 2"><b>d</b><b>l</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 6, column 5"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 6, column 6"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 6, column 7"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 6, column 8"><b>,</b>
+  <input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 7, column 1"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 7, column 2"><b>,</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 7, column 4"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 7, column 5"><b>h</b><b>e</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 7, column 8"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 7, column 9">
+  <input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 8, column 1"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 8, column 2"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 8, column 3"><b>e</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 8, column 5"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 8, column 6"><b>d</b><b>,</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 8, column 9">
+  <b>e</b><b>d</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 9, column 3"><b>w</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 9, column 5"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 9, column 6"><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 9, column 7"><b>r</b><input maxlength="1" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="row 9, column 9">
+</div>
+<div class="tray" hidden></div>
+<p class="count">Fifty-three squares open. Bring a pencil, or a keyboard.</p>
+<p>There is one way of finishing it and only one. It is not kept anywhere on this page. The squares are
+   checked against each other, as they would be on paper, and not against an answer, so a mark that quarrels
+   with another in its row, its column or its box is shown as quarrelling, and nothing else is said until
+   the end. Printed out, it is the same puzzle and nobody is checking at all.</p>
+<p>The l goes in nine times, which is three times what it gets at the top of the page, and the d nine times
+   against its one. The comma and the exclamation mark, which the greeting up there goes without, get nine
+   apiece. It is the only place here where they are treated the same as everybody else, and they have been
+   told not to make anything of it.</p>
+<p class="small">One row, when it is right, is the greeting said through once with nothing repeated. It was
+   given no squares to start from. It is found last, by people who were looking for something else, and it
+   was there before any of the rest.</p>
+<script>
+  /* The nine marks. Every square is compared with the twenty it can see: eight along, eight down, and the four
+     others in its box. A full grid with no quarrels in it is the answer, there being only the one, and that is
+     how the page comes to know it: by being shown. */
+  (function () {
+    var root = document.getElementById('ninemarks');
+    if (!root || !root.querySelectorAll) return;
+    var grid = root.querySelector('.grid'), cells = grid ? grid.children : [], line = root.querySelector('.count'),
+        tray = root.querySelector('.tray'), MARKS = 'helo,wrd!', last = null, finished = false;
+    if (cells.length !== 81 || !line || !tray) return;
+    function val(c) { return c.tagName === 'B' ? c.textContent : c.value; }
+    function sees(i, j) {
+      var ri = Math.floor(i / 9), rj = Math.floor(j / 9), ci = i % 9, cj = j % 9;
+      return ri === rj || ci === cj || (Math.floor(ri / 3) === Math.floor(rj / 3) && Math.floor(ci / 3) === Math.floor(cj / 3));
+    }
+    function check() {
+      var bad = [], open = 0, n = 0, i, j, v;
+      for (i = 0; i < 81; i++) {
+        v = val(cells[i]);
+        if (!v) { open++; continue; }
+        for (j = i + 1; j < 81; j++) if (val(cells[j]) === v && sees(i, j)) bad[i] = bad[j] = true;
+      }
+      for (i = 0; i < 81; i++) {
+        cells[i].className = bad[i] ? 'bad' : '';
+        if (bad[i] && cells[i].tagName !== 'B') n++;
+      }
+      if (!open && !n) {
+        finished = true;
+        root.className = 'done';
+        line.textContent = 'done. all nine, nine times over, and no two of them in each other’s way. ' +
+          'the middle row says helo,wrd! which is the greeting, said once.';
+        return;
+      }
+      root.className = '';
+      line.textContent = (finished ? 'undone again. ' : '') + open + (open === 1 ? ' square open.' : ' squares open.') +
+        (n ? ' ' + n + (n === 1 ? ' of yours is quarrelling.' : ' of yours are quarrelling.') :
+         open < 53 ? ' no quarrels.' : '');
+    }
+    function put(c, ch) { c.value = ch; check(); }
+    function step(i, d) {
+      for (var k = 0; k < 9; k++) {
+        if ((d === 1 && i % 9 === 8) || (d === -1 && i % 9 === 0)) return;
+        i += d;
+        if (i < 0 || i > 80) return;
+        if (cells[i].tagName === 'INPUT') { cells[i].focus(); return; }
+      }
+    }
+    Array.prototype.forEach.call(cells, function (c, i) {
+      if (c.tagName !== 'INPUT') return;
+      c.addEventListener('focus', function () { last = c; if (c.select) c.select(); });
+      c.addEventListener('keydown', function (e) {
+        var k = e.key || '', d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9 }[k];
+        if (d) { e.preventDefault(); step(i, d); return; }
+        if (e.ctrlKey || e.metaKey || e.altKey || k.length !== 1) return;
+        e.preventDefault();
+        k = k.toLowerCase();
+        if (MARKS.indexOf(k) >= 0) put(c, k);
+        else if (k === ' ') put(c, '');
+      });
+      c.addEventListener('input', function () {
+        var s = c.value.toLowerCase(), ch = s.charAt(s.length - 1);
+        put(c, ch && MARKS.indexOf(ch) >= 0 ? ch : '');
+      });
+    });
+    // A tray of the nine, for hands with no comma within reach. Each goes into whichever square was last stood in.
+    MARKS.split('').forEach(function (ch) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = ch;
+      b.setAttribute('aria-label', ch === ',' ? 'comma' : ch === '!' ? 'exclamation mark' : ch);
+      b.addEventListener('click', function () { if (last) { put(last, last.value === ch ? '' : ch); last.focus(); } });
+      tray.appendChild(b);
+    });
+    tray.hidden = false;
+    check();
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
