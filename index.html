@@ -959,6 +959,7 @@ a world that will be exactly where they left it.</p>
 <small class="claim" id="tongue" hidden></small>
 <small class="claim" id="door" hidden></small>
 <small class="claim" id="oil" role="status" hidden></small>
+<small class="claim" id="carried" role="status" hidden></small>
 <output id="fix" for="globe" aria-live="off">point at it and it will tell you where you are pointing.</output>
 </main>
 <style>
@@ -23754,6 +23755,63 @@ it has of being finished, and also the only way it has of being stuck.</p>
       b.addEventListener('levelchange', say);
       b.addEventListener('chargingchange', say);
     }).catch(function () {});
+  })();
+</script>
+<style>
+  /* The stars are let go a little way and brought back, and this is the pace they are brought back at. */
+  #sky { transition: translate 0.14s linear; }
+  @media (prefers-reduced-motion: reduce) { #sky { transition: none; } }
+</style>
+<script>
+  /* Carried. The page has always supposed it stood still, and on a desk it need not: the window it is in can
+     be taken by its top edge and put down somewhere else on the glass. Nothing announces this. No event is
+     sent; a page that wants to know must keep asking where it is, so this one asks, ten times a second, and
+     only while it is being looked at. The world is on its pin and comes along. The stars were hung for where
+     the window stood: they are left behind by a little, never more than a thumb's width, and then come
+     after. A window that is only being made wider or narrower has not gone anywhere and is not counted. On a
+     telephone there is no desk to be moved across, the answer never changes, and none of this happens. */
+  (function () {
+    var sky = document.getElementById('sky'), line = document.getElementById('carried');
+    if (!sky || !line || typeof window.screenX !== 'number') return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        x = window.screenX, y = window.screenY, w = window.outerWidth, h = window.outerHeight,
+        ox = 0, oy = 0, gone = 0, told = 0, quiet = 0, times = 0, away = false;
+    function hands(px) {
+      // A hand is four inches, which is what horses are measured in, and a desk is about as wide as a horse.
+      var n = Math.round(px / 384), words = ['', 'one hand', 'two hands', 'three hands', 'four hands', 'five hands', 'six hands'];
+      return n < 1 ? 'less than a hand' : n < 7 ? words[n] : n + ' hands';
+    }
+    function say() {
+      var d = hands(gone - told), t;
+      times++;
+      if (times === 1) t = 'you moved the window, ' + d + ' or so across the desk. the world came with it, on its pin. the stars were hung for where it stood, and were a moment coming after.';
+      else if (times === 2) t = 'moved again, ' + d + '. it turned the whole way and spilled none of the sea.';
+      else if (gone > 384 * 30) t = 'that is ' + hands(gone) + ' in all, and it has still never left the desk. most voyages are like this.';
+      else if (times % 3 === 0) t = d + ' more. it does not mind where on the glass it is put. it has no view either way.';
+      else if (times % 3 === 1) t = 'set down again, ' + d + ' off. the stars have caught up and are pretending they were never behind.';
+      else t = d + ', and level the whole way. you would make a good bearer of small worlds.';
+      told = gone;
+      line.textContent = t;
+      line.hidden = false;
+    }
+    setInterval(function () {
+      var nx = window.screenX, ny = window.screenY, nw = window.outerWidth, nh = window.outerHeight,
+          dx = nx - x, dy = ny - y, sized = nw !== w || nh !== h;
+      x = nx; y = ny; w = nw; h = nh;
+      // Whatever happened while nobody was looking is not asked about.
+      if (document.hidden) { away = true; return; }
+      if (away) { away = false; return; }
+      if (!sized && (dx || dy) && Math.abs(dx) + Math.abs(dy) < 3000) {
+        ox -= dx; oy -= dy; gone += Math.sqrt(dx * dx + dy * dy); quiet = 0;
+      } else if (quiet < 99) quiet++;
+      if (ox || oy) {
+        ox *= 0.86; oy *= 0.86;
+        if (Math.abs(ox) < 0.3 && Math.abs(oy) < 0.3) ox = oy = 0;
+        if (!still) sky.style.translate = (ox || oy)
+          ? (ox * 70 / (70 + Math.abs(ox))).toFixed(1) + 'px ' + (oy * 70 / (70 + Math.abs(oy))).toFixed(1) + 'px' : '';
+      }
+      if (quiet === 9 && gone - told >= 150) say();
+    }, 100);
   })();
 </script>
 </body>
