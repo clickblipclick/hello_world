@@ -19912,6 +19912,187 @@ it has of being finished, and also the only way it has of being stuck.</p>
 })();
 </script>
 </section>
+<section id="monkey">
+<style>
+  /* The back room. Everything else on this page is done in the front, by the one hand that also draws the
+     page, between one frame and the next. This is done elsewhere, by somebody taken on for the purpose, who
+     cannot see the page and is not seen by it, and who pushes a note under the door a few times a second. */
+  #monkey { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #monkey h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #monkey p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #monkey p.lede { color: #6b7388; font-style: italic; }
+  #monkey .door { margin: 1.4rem 0 1.2rem; padding: 0.9rem 1rem 1rem; border: 1px solid #263048;
+                  border-left: 3px solid #5d4712; }
+  #monkey .sheet { margin: 0 0 0.8rem; padding: 0.5rem 0.6rem; background: #e8e6df; color: #2a2118;
+                   font: 0.8rem/1.4 ui-monospace, Menlo, Consolas, monospace; white-space: pre; overflow: hidden;
+                   display: flex; justify-content: flex-end; min-height: 1.4em; }
+  #monkey dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; margin: 0 0 0.9rem;
+               font-size: 0.9rem; color: #b9b6ac; }
+  #monkey dt { color: #6b7388; font-style: italic; }
+  #monkey dd { margin: 0; font-variant-numeric: tabular-nums; }
+  #monkey dd.best { font: 0.95rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; white-space: pre; }
+  #monkey button { font: inherit; font-size: 0.95rem; padding: 0.4rem 0.9rem; cursor: pointer;
+                   background: transparent; color: #7fb7a4; border: 1px solid #7fb7a4; border-radius: 0; }
+  #monkey button:hover, #monkey button:focus-visible { background: #7fb7a4; color: #0d1321; }
+  #monkey button[aria-pressed="true"] { border-color: #d9cfa6; color: #d9cfa6; }
+  #monkey output { display: block; margin-top: 0.8rem; font-size: 0.9rem; font-style: italic; color: #6b7388;
+                   line-height: 1.5; min-height: 3em; }
+  #monkey .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #monkey h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #monkey p, #monkey dl { color: #3d4353; }
+    #monkey p.lede, #monkey dt, #monkey output, #monkey .small { color: #6a6f7d; }
+    #monkey .door { border-color: #cfc8b6; border-left-color: #8a6a1f; }
+    #monkey .sheet { background: #fff; outline: 1px solid #cfc8b6; }
+    #monkey dd.best { color: #8a6a1f; }
+    #monkey button { color: #2f6f5e; border-color: #2f6f5e; }
+    #monkey button:hover, #monkey button:focus-visible { background: #2f6f5e; color: #fff; }
+    #monkey button[aria-pressed="true"] { border-color: #8a6a1f; color: #8a6a1f; }
+  }
+  @media print {
+    #monkey h2, #monkey p, #monkey dl, #monkey dt, #monkey dd.best, #monkey output { color: #000; border-color: #000; }
+    #monkey .door { border-color: #000; }
+    #monkey .sheet { background: none; outline: 1px solid #000; }
+    #monkey button { display: none; }
+    #monkey { break-inside: avoid; }
+  }
+</style>
+<h2>The back room</h2>
+<p class="lede">It has been said for a long time, by people who have not tried it, that a monkey at a
+   typewriter would get there in the end. There is a room behind this page with a typewriter in it. The
+   post is vacant. You may fill it.</p>
+<p>The machine has twenty-seven keys: the alphabet, small, and the long bar. The monkey has no brief. It is
+   not told what is wanted, and nobody looks over its shoulder; whatever it strikes is read afterwards, by
+   someone else, who is looking for eleven keys in a row and has been told to mention anything that starts
+   well. It works on a different part of your machine from the one that draws this page, which is why the
+   world upstairs goes on turning at the same rate while it does.</p>
+<div class="door">
+  <p class="sheet" id="mksheet" aria-hidden="true"> </p>
+  <dl>
+    <dt>keys struck</dt><dd id="mkkeys">none</dd>
+    <dt>nearest yet</dt><dd class="best" id="mkbest">···········</dd>
+    <dt>at this rate</dt><dd id="mkrate">no rate to speak of</dd>
+  </dl>
+  <button type="button" id="mkgo" aria-pressed="false" hidden>Let it in</button>
+  <output id="mksaid" for="mkgo" aria-live="polite">The room is empty and the sheet is clean. This is the only
+    moment at which the monkey and the author have done equally well.</output>
+</div>
+<noscript><p class="small">The room is kept locked where there is no script. A monkey needs something to run
+   on, and here there is nothing. The typewriter is covered.</p></noscript>
+<p>The sums are not in its favour and it has not been shown them. Each further letter takes twenty-seven
+   times as long as the one before. Six in a row is a matter of seconds, seven of a minute, eight of a tea
+   break, nine of a working day, ten of a fortnight. All eleven want about five and a half thousand million
+   million keys, which on a good machine is a year or more, with no lunch. The window would have to stay open.
+   It goes home when you look away, and starts again when asked, from where it left off, having learned nothing.</p>
+<p class="small">The greeting at the top was typed once, by somebody who knew what they meant, in eleven
+   strokes. It is the only copy on the premises that was arrived at in that way, and the back room is here
+   mostly so that this can be appreciated.</p>
+<script>
+// The back room. The monkey is a worker: a second thread, made from a few lines kept in this page and handed
+// over as a blob, since there is nowhere else to keep them. It strikes keys as fast as it can for a fifth of
+// a second, reports, and draws breath. The target has no letter that could begin it anywhere but at its
+// beginning, so reading for it is simple: a wrong key loses everything, unless the wrong key was an h.
+(function () {
+  var go = document.getElementById('mkgo'), said = document.getElementById('mksaid'),
+      sheet = document.getElementById('mksheet'), keys = document.getElementById('mkkeys'),
+      best = document.getElementById('mkbest'), rate = document.getElementById('mkrate');
+  if (!go || !window.Worker || !window.Blob || !window.URL || !URL.createObjectURL) {
+    if (said) said.textContent = 'This machine has only the one hand, and it is busy drawing the page. The post stays vacant.';
+    return;
+  }
+  var TARGET = 'hello world', ALL = Math.pow(27, 11);
+  var total = 0, most = 0, mostAt = 0, w = null, url = null, done = false;
+
+  function monkey() {
+    var T = [7, 4, 11, 11, 14, 26, 22, 14, 17, 11, 3], A = 'abcdefghijklmnopqrstuvwxyz ';
+    var n = 0, s = 0, most = 0, mostAt = 0, buf = new Uint8Array(64), halt = false;
+    function shift() {
+      var t0 = Date.now(), i, c, struck = 0, tail = '';
+      do {
+        for (i = 0; i < 262144; i++) {
+          c = (Math.random() * 27) | 0;
+          buf[i & 63] = c;
+          if (c === T[s]) {
+            s++;
+            if (s > most) { most = s; mostAt = n + struck + i + 1; }
+            if (s === 11) { halt = true; i++; break; }
+          } else s = c === 7 ? 1 : 0;
+        }
+        struck += i;
+      } while (!halt && Date.now() - t0 < 200);
+      n += struck;
+      for (i = 0; i < 64; i++) tail += A.charAt(buf[(struck + i) & 63]);
+      postMessage({ n: n, most: most, mostAt: mostAt, tail: tail, ms: Date.now() - t0, struck: struck, halt: halt });
+      if (!halt) setTimeout(shift, 30);
+    }
+    onmessage = function (e) { n = e.data.n; most = e.data.most; mostAt = e.data.mostAt; shift(); };
+  }
+
+  function count(n) {
+    if (n < 1e6) return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ',');
+    if (n < 1e9) return (n / 1e6).toFixed(1) + ' million';
+    if (n < 1e12) return (n / 1e9).toFixed(2) + ' thousand million';
+    return (n / 1e12).toFixed(2) + ' million million';
+  }
+  function span(sec) {
+    if (sec < 90) return Math.max(1, Math.round(sec)) + ' seconds';
+    if (sec < 5400) return Math.round(sec / 60) + ' minutes';
+    if (sec < 172800) return Math.round(sec / 3600) + ' hours';
+    if (sec < 63072000) return Math.round(sec / 86400) + ' days';
+    return count(Math.round(sec / 31557600)) + ' years';
+  }
+  function remark(m) {
+    if (m >= 11) return 'It has done it. Eleven keys, in order, by an animal that does not know. Nobody will believe you, and the sheet has already been pulled out and another put in.';
+    if (m === 0) return 'Nothing yet that begins with an h, which is not easy to manage for long.';
+    if (m === 1) return 'An h. It has found the right key to start on, and then, each time so far, the wrong one to go on with.';
+    if (m < 4) return '“' + TARGET.slice(0, m) + '”, and then something else. Encouraging, to anyone who has not done the sums.';
+    if (m === 4) return '“hell”. It typed that with some conviction and then moved on. No inference should be drawn.';
+    if (m === 5) return 'A whole hello. It has greeted somebody. It then struck a key that was not the long bar, and the somebody has not been identified.';
+    if (m === 6) return 'Hello, and a space after it, as though about to say to whom. It was not.';
+    if (m < 10) return '“' + TARGET.slice(0, m) + '”. This is further than was budgeted for. The reader has sat up.';
+    return 'Ten of the eleven. “hello worl”, and then not a d. There are twenty-six ways to do that and it found one.';
+  }
+  function show(d) {
+    var per = d.ms > 0 ? d.struck / d.ms * 1000 : 0;
+    total = d.n; most = d.most; mostAt = d.mostAt;
+    sheet.textContent = d.tail;
+    keys.textContent = count(total);
+    best.textContent = TARGET.slice(0, most) + '···········'.slice(most);
+    if (per > 0) rate.textContent = count(per) + ' a second; the lot, in about ' + span(ALL / per);
+    var t = remark(most) + (most > 0 && most < 11 ? ' That was at key ' + count(mostAt) + '.' : '');
+    if (said.textContent !== t) said.textContent = t;
+    if (d.halt) { done = true; stop(true); go.hidden = true; }
+  }
+  function stop(quiet) {
+    if (w) { w.terminate(); w = null; }
+    go.setAttribute('aria-pressed', 'false');
+    go.textContent = total ? 'Let it back in' : 'Let it in';
+    if (!quiet && total) said.textContent = 'Gone home, after ' + count(total) + ' keys. The nearest it came was ' +
+      (most ? '“' + TARGET.slice(0, most) + '”' : 'nowhere') + '. It was not told, and would not have minded.';
+  }
+  function start() {
+    if (done || w) return;
+    try {
+      if (!url) url = URL.createObjectURL(new Blob(['(' + monkey.toString() + ')()'], { type: 'text/javascript' }));
+      w = new Worker(url);
+    } catch (e) {
+      w = null; go.hidden = true;
+      said.textContent = 'The door will not open on this machine. The monkey has been sent away with an apology.';
+      return;
+    }
+    w.onmessage = function (e) { if (w) show(e.data); };
+    w.onerror = function () { stop(true); go.hidden = true; said.textContent = 'Something fell over in the back room. It has been closed for the day.'; };
+    w.postMessage({ n: total, most: most, mostAt: mostAt });
+    go.setAttribute('aria-pressed', 'true');
+    go.textContent = 'Send it home';
+  }
+  go.hidden = false;
+  go.addEventListener('click', function () { if (w) stop(false); else start(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && w) stop(false); });
+})();
+</script>
+</section>
 <section id="hung">
 <style>
   /* The first picture. Everything above this was typed, or drawn by rule; this was taken, and is hung as
@@ -20362,6 +20543,7 @@ it has of being finished, and also the only way it has of being stuck.</p>
   <dt class="letter">H</dt>
   <dt>Hash, the, a place, far up</dt>
   <dd>a time of day, same place</dd>
+  <dt>Hell, typed with some conviction, up</dt>
   <dt>Hello, at the top</dt>
   <dd>said back, <i>see</i> Reader</dd>
   <dd>said first, at the top; has been waiting</dd>
@@ -20373,6 +20555,8 @@ it has of being finished, and also the only way it has of being stuck.</p>
   <dt class="letter">L</dt>
   <dt>Lunch, the officer's, typed on the wrong sheet, just above</dt>
   <dt class="letter">M</dt>
+  <dt>Monkey, a, taken on without references, up</dt>
+  <dd>progress of, <i>see</i> Hell</dd>
   <dt>Moon, far up, then round the back</dt>
   <dd>accounted for, a little way up</dd>
   <dd>declines interview, just above</dd>
