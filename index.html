@@ -21241,6 +21241,164 @@ w over 14 o over 14 r over 10 l over 4 d
    No arrow reaches it. The office looked for one for some time, and then went back to work.</p>
 <aside class="pencil"><span>followed it round with a finger for some minutes. I think I may be the bead.</span></aside>
 </section>
+<section id="rorsch">
+<style>
+  /* The inkblot. Ink on one half of a sheet, the sheet folded and pressed, so that whatever is on the left
+     is on the right as well. Ten cards, each made the same way every time from nothing but its number. */
+  #rorsch { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #rorsch h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #rorsch p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #rorsch p.lede, #rorsch p.small { color: #6b7388; font-style: italic; }
+  #rorsch p.lede { margin-bottom: 1.6rem; }
+  #rorsch p.small { font-size: 0.85rem; }
+  #rorsch figure { margin: 0 auto 1.2rem; width: max-content; max-width: 100%; }
+  #rorsch pre { margin: 0; padding: 1rem 1.2rem; border: 1px solid #263048; overflow: hidden;
+              font: 12px/12px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; color: #d9cfa6;
+              background: linear-gradient(90deg, transparent calc(50% - 0.5px), #263048 calc(50% - 0.5px),
+                                          #263048 calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+  #rorsch figcaption { margin-top: 0.4rem; text-align: center; font: 0.75rem ui-monospace, Menlo, Consolas, monospace;
+                     letter-spacing: 0.1em; color: #6b7388; }
+  #rorsch .asked { text-align: center; margin: 0 0 0.6rem; }
+  #rorsch .seen { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0 0 1.2rem; }
+  #rorsch button { font: italic 0.95rem Georgia, serif; color: #7fb7a4; background: none; border: 1px solid #7fb7a4;
+                 border-radius: 2px; padding: 0.35rem 0.8rem; cursor: pointer; }
+  #rorsch button:hover, #rorsch button:focus-visible { background: rgba(127, 183, 164, 0.12); }
+  #rorsch output { display: block; min-height: 5.5em; margin: 0 0 1.2rem; padding-left: 0.9rem; border-left: 1px solid #263048;
+                 font-size: 0.95rem; line-height: 1.55; color: #d9cfa6; }
+  @media screen and (prefers-color-scheme: light) {
+    #rorsch h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #rorsch p { color: #3d4353; }
+    #rorsch p.lede, #rorsch p.small, #rorsch figcaption { color: #6a6f7d; }
+    #rorsch pre { color: #1d2433; border-color: #cfc8b6;
+                background: linear-gradient(90deg, transparent calc(50% - 0.5px), #cfc8b6 calc(50% - 0.5px),
+                                            #cfc8b6 calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+    #rorsch button { color: #2f6f5e; border-color: #2f6f5e; }
+    #rorsch button:hover, #rorsch button:focus-visible { background: rgba(47, 111, 94, 0.1); }
+    #rorsch output { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #rorsch h2, #rorsch p, #rorsch pre, #rorsch figcaption, #rorsch output { color: #000; border-color: #000; }
+    #rorsch pre { background: none; }
+    #rorsch .seen, #rorsch .asked { display: none; }
+  }
+</style>
+<h2>The inkblot</h2>
+<p class="lede">Made the usual way. Ink is let fall on one half of a sheet, the sheet is folded down the
+   middle and pressed, and whatever comes out is shown to somebody who is then asked what it is.</p>
+<p>The ink was the world's own, there being no other on the premises: hashes where it pooled, colons where
+   it ran thin, a full stop wherever it spat. There are ten cards in the box, as is traditional. The fold
+   can still be seen, and has been left in so that nobody thinks the symmetry was meant.</p>
+<figure>
+<pre id="rorsch-card" role="img" aria-label="Card one of ten: a blot of hashes, colons and full stops, the same on both sides of a fold down the middle.">                              
+         ::::::::::::         
+         :::#:##:#:::         
+       :::####::####:::       
+      :#:::########:::#:      
+      :   :########:   :      
+   .       :::##:::       .   
+           ::#::#::           
+          : :####: :          
+  ::::  ::#:######:#::  ::::  
+     :::::    ::    :::::     
+      :     ::##::     :      
+     .     ::#::#::     .     
+           :::  :::           
+      .                .      </pre>
+<figcaption id="rorsch-no">Card I of X</figcaption>
+</figure>
+<p class="asked" id="rorsch-ask" hidden>What do you see?</p>
+<div class="seen" id="rorsch-seen" hidden>
+  <button type="button" data-saw="world">a world</button>
+  <button type="button" data-saw="two">two, facing</button>
+  <button type="button" data-saw="moth">a moth</button>
+  <button type="button" data-saw="ink">ink</button>
+</div>
+<output id="rorsch-note" aria-live="polite">The doctor has the first card held up and is waiting, with the
+   pencil already on the paper, which is not as neutral as the doctor believes.</output>
+<noscript><p class="small">The other nine cards are dealt by a script, and stay in the box. The doctor
+   considers one card enough for most people and has written down that you did not ask for more.</p></noscript>
+<p>The test was given to the world first, as a courtesy. It was shown all ten and said the same thing to
+   each. This is the result the textbooks warn about, and the doctor wrote <i>perseveration</i> in the
+   margin, and then, on reflection, crossed it out: the patient knows two words and was using them
+   correctly.</p>
+<p class="small">There are no right answers. The doctor says so before every card, and writes each answer
+   down in a column anyway.</p>
+<aside class="pencil"><span>I said a moth every time. it was a moth every time. I don't see what there is to write down.</span></aside>
+<script>
+(function () {
+  var pre = document.getElementById('rorsch-card'), no = document.getElementById('rorsch-no'),
+      ask = document.getElementById('rorsch-ask'), seen = document.getElementById('rorsch-seen'),
+      note = document.getElementById('rorsch-note');
+  if (!pre || !no || !ask || !seen || !note || !Math.imul) return;
+  var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'],
+      card = 1, said = { world: 0, two: 0, moth: 0, ink: 0 }, last = '', run = 0;
+  /* One card. Four drops are let fall at the fold and wander outwards, leaving ink where they have been:
+     a hash where they went three times, a colon where they went once. Five specks are flicked on after.
+     Then the half is laid over on itself. The number of the card is the only thing that goes in, so the
+     same card is the same blot for everybody, which the doctor needs and the ink does not care about. */
+  function blot(card) {
+    var s = card * 2654435761 >>> 0, HALF = 15, ROWS = 15, g = [], x, y, i, w, rows = [];
+    function rnd() { s = (s + 0x6D2B79F5) >>> 0; var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    for (y = 0; y < ROWS; y++) { g.push([]); for (x = 0; x < HALF; x++) g[y].push(0); }
+    for (w = 0; w < 4; w++) {
+      x = 0; y = 2 + Math.floor(rnd() * (ROWS - 4));
+      for (i = 0; i < 46; i++) {
+        g[y][x]++;
+        if (rnd() < 0.5) x += rnd() < 0.58 ? 1 : -1; else y += rnd() < 0.5 ? 1 : -1;
+        x = Math.max(0, Math.min(HALF - 2, x)); y = Math.max(1, Math.min(ROWS - 2, y));
+      }
+    }
+    for (i = 0; i < 5; i++) { x = Math.floor(rnd() * HALF); y = Math.floor(rnd() * ROWS); if (!g[y][x]) g[y][x] = -1; }
+    for (y = 0; y < ROWS; y++) {
+      var half = '';
+      for (x = 0; x < HALF; x++) half += g[y][x] < 0 ? '.' : g[y][x] > 2 ? '#' : g[y][x] > 0 ? ':' : ' ';
+      rows.push(half.split('').reverse().join('') + half);
+    }
+    return rows.join('\n');
+  }
+  function line() {
+    var n = said.world + said.two + said.moth + said.ink, t;
+    if (last === 'world') t = run > 2 ? 'A world, again. That is ' + run + ' running. The doctor has stopped writing it out and is making a mark like a small o.'
+      : said.world === 1 ? 'A world. The doctor nods and writes it down. Most people say so, though most people have just come from looking at one.'
+      : 'A world. Noted. It has two of everything and a crease through the middle, but the doctor does not lead the witness.';
+    else if (last === 'two') t = run > 2 ? 'Two, facing, ' + run + ' cards together. The doctor asks, carefully, whether they seem to be getting on.'
+      : said.two === 1 ? 'Two of them, facing. The doctor asks which is saying hello and which is being said it to. You are not obliged to know.'
+      : 'Two, facing. The left one is the right one folded over. The doctor knows this and has written down "company" all the same.';
+    else if (last === 'moth') t = run > 2 ? 'A moth, ' + run + ' cards in a row. The doctor has drawn a moth in the margin, quite a good one, and looks at the card again.'
+      : said.moth === 1 ? 'A moth. The doctor writes it down without comment. There is no moth anywhere on this page, and it had to come from somewhere.'
+      : 'A moth. Nobody has ever said a butterfly. The doctor puts this down to the lighting.';
+    else t = run > 2 ? 'Ink, ' + run + ' times together. The doctor underlines the first one and writes "has met the staff".'
+      : said.ink === 1 ? 'Ink. Correct, and the one answer the test has no column for. The doctor writes it across two.'
+      : 'Ink. The doctor concedes it, and asks whether it at least looks like ink doing something.';
+    if (card === 10) {
+      t += ' That is the tenth, and the box is done. Worlds ' + said.world + ', pairs ' + said.two + ', moths ' + said.moth
+        + ', ink ' + said.ink + '. ' + (said.world + said.two === n ? 'The doctor finds you much as the world found itself.'
+          : said.ink === n ? 'The doctor finds nothing the matter with you, and seems put out.'
+          : said.moth > n / 2 ? 'The doctor recommends a lamp, kept at a distance.'
+          : 'The doctor finds you various, which is not a diagnosis, and shuffles nothing. The cards come round again in the same order.');
+    }
+    return t;
+  }
+  function show() {
+    pre.textContent = blot(card);
+    pre.setAttribute('aria-label', 'Card ' + card + ' of ten: a blot of hashes, colons and full stops, the same on both sides of a fold down the middle.');
+    no.textContent = 'Card ' + ROMAN[card] + ' of X';
+  }
+  seen.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null, saw = b && b.getAttribute('data-saw');
+    if (!saw || !(saw in said)) return;
+    said[saw]++; run = saw === last ? run + 1 : 1; last = saw;
+    note.textContent = line();
+    if (card === 10) { card = 1; said = { world: 0, two: 0, moth: 0, ink: 0 }; last = ''; run = 0; } else card++;
+    show();
+  });
+  ask.hidden = false; seen.hidden = false;
+  show();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
