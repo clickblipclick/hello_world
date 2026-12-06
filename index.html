@@ -21513,6 +21513,146 @@ w over 14 o over 14 r over 10 l over 4 d
    greeting has been said a great many times without its coming loose.</p>
 <aside class="pencil"><span>so that is where it keeps the spare.</span></aside>
 </section>
+<section id="nextdoor">
+<style>
+  /* The neighbours. The greeting written out as eighty-eight cells in a ring, lit or unlit, and then left
+     to itself. Each row is made from the row above: a cell looks at itself and at the cell on either side,
+     and a rule of eight answers says what it will be next. Nothing is decided anywhere but next door. */
+  #nextdoor { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #nextdoor h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #c9a36a; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #nextdoor p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #nextdoor p.lede, #nextdoor p.small { color: #6b7388; font-style: italic; }
+  #nextdoor p.lede { margin-bottom: 1.6rem; }
+  #nextdoor p.small { font-size: 0.85rem; }
+  #nextdoor pre { margin: 0 0 1.2rem; font: 0.62rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #c9a36a;
+                  overflow-x: auto; }
+  #nextdoor canvas { display: block; width: 100%; height: auto; margin: 0 0 0.8rem; color: #c9a36a;
+                     image-rendering: pixelated; border-top: 1px solid #c9a36a; }
+  #nextdoor .rules { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 0.9rem; }
+  #nextdoor button, #nextdoor input { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #c9a36a;
+                     background: none; border: 1px solid #263048; border-radius: 2px; padding: 0.3rem 0.55rem; }
+  #nextdoor button { cursor: pointer; }
+  #nextdoor button[aria-pressed="true"] { border-color: #c9a36a; }
+  #nextdoor input { width: 4.2rem; box-sizing: border-box; }
+  #nextdoor label { font: italic 0.85rem Georgia, serif; color: #6b7388; }
+  #nextdoor output { display: block; min-height: 3.2em; font-style: italic; line-height: 1.55; color: #d9cfa6;
+                     margin: 0 0 1rem; }
+  #nextdoor output b { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; font-style: normal; white-space: pre; }
+  @media screen and (prefers-color-scheme: light) {
+    #nextdoor h2, #nextdoor pre, #nextdoor canvas, #nextdoor button, #nextdoor input { color: #8a5a1c; }
+    #nextdoor h2, #nextdoor button, #nextdoor input { border-color: #cfc8b6; }
+    #nextdoor canvas, #nextdoor button[aria-pressed="true"] { border-color: #8a5a1c; }
+    #nextdoor p { color: #3d4353; }
+    #nextdoor p.lede, #nextdoor p.small, #nextdoor label { color: #6a6f7d; }
+    #nextdoor output { color: #8a6a1f; }
+  }
+  @media print {
+    #nextdoor h2, #nextdoor p, #nextdoor pre, #nextdoor output { color: #000; border-color: #000; }
+    #nextdoor canvas { color: #000; border-color: #000; }
+    #nextdoor .rules { display: none; }
+  }
+</style>
+<h2>The neighbours</h2>
+<p class="lede">Nobody has ever asked the greeting what happens next. It was asked here, in the only way a
+   row of letters can be asked: it was written out the long way and left alone with a rule.</p>
+<pre aria-label="hello world as eighty-eight binary digits, eight to a letter">01101000 01100101 01101100 01101100 01101111 00100000
+01110111 01101111 01110010 01101100 01100100</pre>
+<p>That is it as the machine has it: eleven letters, eight cells each, eighty-eight in a row, forty-five of
+   them lit. Bend the row round so that the d stands next to the h. Now every cell has a neighbour on each
+   side, and a rule. The rule is eight answers long. It says what a cell is to be in the next row, given what
+   it and its two neighbours are in this one, and there are two hundred and fifty-six such rules, numbered
+   from 0, which is the whole of what can be said to a cell that can only see next door.</p>
+<canvas width="440" height="600" role="img" aria-label="a pattern growing downward, row by row, from the bits of hello world"></canvas>
+<div class="rules">
+  <button type="button" data-rule="90" aria-pressed="true">90</button>
+  <button type="button" data-rule="30" aria-pressed="false">30</button>
+  <button type="button" data-rule="110" aria-pressed="false">110</button>
+  <button type="button" data-rule="204" aria-pressed="false">204</button>
+  <button type="button" data-rule="0" aria-pressed="false">0</button>
+  <label>or any other, to 255 <input type="number" min="0" max="255" step="1" inputmode="numeric" aria-label="rule number"></label>
+</div>
+<output role="status">the top row is the greeting. the rest is what follows from it, when it has been scrolled to.</output>
+<noscript><p class="small">Without scripts there is only the top row, which is printed above in noughts and
+   ones, and the reader, who may work the next one out with a pencil. Under rule 90 a cell is lit if exactly
+   one of its neighbours was. It begins 11100100.</p></noscript>
+<p>Each time it runs to the foot of the paper, the bottom row is read back as letters, in case the greeting
+   has turned into something else worth saying. It has not yet. Mostly it turns into the kind of thing a cat
+   types. Rule 204 tells every cell to stay as it is, and under it the greeting comes down the whole sheet
+   unaltered and is read back perfectly, which is what the rest of this page has been doing with it
+   all along, by other means and at more expense.</p>
+<p class="small">No cell in any row knows it is part of a letter. No letter knew it was part of a word
+   either, and the word got said. It is the same arrangement one floor down.</p>
+<aside class="pencil"><span>tried 51. it says the opposite and then takes it back, for ever.</span></aside>
+<script>
+  // The neighbours: the greeting's eighty-eight bits as the first row of a one-dimensional world.
+  (function () {
+    var sec = document.getElementById('nextdoor'), cv = sec.querySelector('canvas');
+    if (!cv.getContext) return;
+    var ctx = cv.getContext('2d'), out = sec.querySelector('output'), num = sec.querySelector('input'),
+        knobs = sec.querySelectorAll('button'), W = 88, S = 5, H = cv.height / S,
+        said = 'hello world', seed = [], row, y = 0, rule = 90, timer = 0, seen = false,
+        calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (var i = 0; i < said.length; i++)
+      for (var b = 7; b >= 0; b--) seed.push(said.charCodeAt(i) >> b & 1);
+    function paint() {
+      ctx.fillStyle = getComputedStyle(cv).color;
+      for (var x = 0; x < W; x++) if (row[x]) ctx.fillRect(x * S, y * S, S - 1, S - 1);
+    }
+    function next() {
+      var n = [];
+      for (var x = 0; x < W; x++)
+        n.push(rule >> (row[(x + W - 1) % W] * 4 + row[x] * 2 + row[(x + 1) % W]) & 1);
+      row = n; y++;
+    }
+    function read() {
+      var s = '', lit = 0;
+      for (var i = 0; i < W; i += 8) {
+        for (var c = 0, b = 0; b < 8; b++) { c = c * 2 + row[i + b]; lit += row[i + b]; }
+        s += c === 32 ? '␣' : c > 32 && c < 127 ? String.fromCharCode(c) : '·';
+      }
+      var t = 'rule ' + rule + '. at the foot of the sheet ' + lit + ' of 88 are lit';
+      if (!lit) t += ', and there is nothing to read. ';
+      else t += ', and read back as letters it says ';
+      out.textContent = t;
+      if (lit) { var m = document.createElement('b'); m.textContent = s; out.appendChild(m); out.appendChild(document.createTextNode('. ')); }
+      out.appendChild(document.createTextNode(
+        s === 'hello␣world' ? 'word for word. it was not asked to change and did not.'
+        : !lit ? 'the greeting was said once and the neighbours let it drop.'
+        : lit === W ? 'every light in the street on, and nobody saying anything.'
+        : s.indexOf('·') < 0 ? 'every one of them a letter you could type. none of them the ones wanted.'
+        : 'a dot is a thing with no letter to it. the greeting is still up at the top, where it was put.'));
+    }
+    function tick() {
+      if (y >= H - 1) { clearInterval(timer); timer = 0; read(); return; }
+      next(); paint();
+    }
+    function begin(n) {
+      rule = n; clearInterval(timer); timer = 0;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      row = seed.slice(); y = 0; paint();
+      for (var i = 0; i < knobs.length; i++)
+        knobs[i].setAttribute('aria-pressed', knobs[i].getAttribute('data-rule') === String(n) ? 'true' : 'false');
+      if (!seen) return;
+      if (calm) { while (y < H - 1) { next(); paint(); } read(); }
+      else { out.textContent = 'rule ' + rule + ', coming down.'; timer = setInterval(tick, 45); }
+    }
+    for (var k = 0; k < knobs.length; k++) knobs[k].addEventListener('click', function () {
+      num.value = ''; begin(+this.getAttribute('data-rule'));
+    });
+    num.addEventListener('change', function () {
+      var n = Math.round(+num.value);
+      if (num.value === '' || !(n >= 0 && n <= 255)) return;
+      begin(n);
+    });
+    begin(90);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, io) {
+      if (es[0].isIntersecting) { io.disconnect(); seen = true; begin(rule); }
+    }, { threshold: 0.4 }).observe(cv);
+    else { seen = true; begin(rule); }
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
