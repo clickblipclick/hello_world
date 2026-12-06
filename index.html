@@ -21024,6 +21024,110 @@ w over 14 o over 14 r over 10 l over 4 d
 })();
 </script>
 </section>
+<section id="logic">
+<style>
+  /* The logic class. One table of every way the two words could have turned out, and four arguments to be
+     marked sound or otherwise. The marking is under each, folded, and opens for anyone who asks. */
+  #logic { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #logic h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #logic p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #logic p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.6rem; }
+  #logic table { border-collapse: collapse; margin: 0 auto 1.4rem; color: #b9b6ac;
+                 font: 0.85rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  #logic caption { caption-side: bottom; padding-top: 0.6rem; font: italic 0.85rem Georgia, serif; color: #6b7388; }
+  #logic th, #logic td { padding: 0.25rem 0.7rem; text-align: center; border-bottom: 1px solid #263048; }
+  #logic th { font-weight: normal; color: #7fb7a4; }
+  #logic th:nth-child(2), #logic td:nth-child(2) { border-right: 1px solid #263048; }
+  #logic tbody tr:first-child td { color: #d9cfa6; }
+  #logic ol { margin: 0 0 1.4rem; padding: 0 0 0 1.4rem; color: #6b7388; }
+  #logic ol > li { margin: 0 0 1.3rem; padding-left: 0.3rem; }
+  #logic ol p { margin: 0; }
+  #logic ol p.so { color: #d9cfa6; margin-top: 0.2rem; }
+  #logic details { margin-top: 0.5rem; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #logic summary { cursor: pointer; font-size: 0.85rem; font-style: italic; color: #7fb7a4; }
+  #logic details p { font-size: 0.92rem; margin-top: 0.4rem; }
+  #logic details b { font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #d9cfa6; }
+  #logic .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #logic h2, #logic th, #logic summary { color: #2f6f5e; }
+    #logic h2, #logic th, #logic td, #logic details { border-color: #cfc8b6; }
+    #logic p, #logic table { color: #3d4353; }
+    #logic p.lede, #logic caption, #logic ol, #logic .small { color: #6a6f7d; }
+    #logic tbody tr:first-child td, #logic ol p.so, #logic details b { color: #8a6a1f; }
+  }
+  @media print {
+    #logic h2, #logic p, #logic table, #logic th, #logic td, #logic caption, #logic ol, #logic ol p.so,
+    #logic summary, #logic details, #logic details b, #logic .small { color: #000; border-color: #000; }
+    #logic ol > li { break-inside: avoid; }
+  }
+</style>
+<h2>The logic class</h2>
+<p class="lede">Held on the premises, there being a proposition handy. Students are reminded that an
+   argument is not improved by being true, and that the world is not to be used as a counterexample
+   without asking.</p>
+<p>Let <i>h</i> stand for &ldquo;hello is said&rdquo; and <i>w</i> for &ldquo;there is a world to say it
+   to.&rdquo; Between them they can come out four ways, and a careful person writes down all four before
+   looking up to see which one happened.</p>
+<table>
+  <caption>The top row is the one that happened. The other three are kept for completeness.</caption>
+  <thead>
+    <tr><th scope="col">h</th><th scope="col">w</th><th scope="col">h and w</th><th scope="col">h or w</th><th scope="col">if h then w</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+    <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+    <tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+    <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+  </tbody>
+</table>
+<p>The second row is a greeting with nobody to receive it, and is the only way the last column can fail.
+   The third is a world that nobody has spoken to, of which there are thought to be a great many. The
+   fourth is neither word and no world, and the last column calls it true all the same: a promise about
+   what follows hello is kept by never saying hello. This is the row the page was in before it was
+   written. It was not wrong then. It has only been more interesting since.</p>
+<p>Four arguments follow. Say of each whether the conclusion is owed, then open the marking.</p>
+<ol>
+  <li>
+    <p>Everything that goes round comes back.</p>
+    <p>The world goes round.</p>
+    <p class="so">Therefore the world comes back.</p>
+    <details><summary>the marking</summary>
+    <p><b>Valid.</b> And sound, as far as anyone has stayed to watch: it is back every nine seconds at the
+       place it left. Note that the argument would be just as valid if it were not. Validity is the shape
+       of the pipe and has no opinion about the water.</p></details>
+  </li>
+  <li>
+    <p>Whatever is greeted is somewhere.</p>
+    <p>The world is greeted.</p>
+    <p class="so">Therefore the world is somewhere.</p>
+    <details><summary>the marking</summary>
+    <p><b>Valid.</b> Students regularly complain that the conclusion does not say where. It was not asked
+       to. A conclusion delivers what the premises paid for and does not throw in directions.</p></details>
+  </li>
+  <li>
+    <p>Nobody has set foot on the land.</p>
+    <p>You are nobody the world has ever noticed.</p>
+    <p class="so">Therefore you have set foot on the land.</p>
+    <details><summary>the marking</summary>
+    <p><b>Invalid.</b> The word <i>nobody</i> is doing two jobs and being paid for one. In the first line
+       it is an absence. In the second it has been given a hat and introduced as a person. This is the
+       oldest trick in the subject, and the land has been checked regardless. It is hashes, undisturbed.</p></details>
+  </li>
+  <li>
+    <p>Some of the hashes are land.</p>
+    <p>Some of the land is in the dark.</p>
+    <p class="so">Therefore some of the hashes are in the dark.</p>
+    <details><summary>the marking</summary>
+    <p><b>Invalid,</b> and marked so over protest, because the conclusion is true: half of it is always
+       dark, hashes included. But the two <i>somes</i> were never shown to meet, and might have been
+       different parts of the country altogether. The argument has arrived at the right house by a road
+       that does not go there. Full marks are given for the house and none for the road.</p></details>
+  </li>
+</ol>
+<p class="small">Next week: whether &ldquo;hello, world&rdquo; is one statement or two, and what the comma
+   thinks it is doing. Students who know the comma personally are asked not to bring it.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -21412,6 +21516,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dt>Index, here</dt>
   <dd>entry for itself in, here; <i>and see</i> Index</dd>
   <dt class="letter">L</dt>
+  <dt>Logic, a class in, four arguments marked, just above</dt>
+  <dd>right house, wrong road, <i>no marks for the road</i></dd>
   <dt>Lunch, the officer's, typed on the wrong sheet, just above</dt>
   <dt class="letter">M</dt>
   <dt>Monkey, a, taken on without references, up</dt>
