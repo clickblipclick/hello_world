@@ -21399,6 +21399,120 @@ w over 14 o over 14 r over 10 l over 4 d
 })();
 </script>
 </section>
+<section id="plate">
+<style>
+  /* The X-ray. One film of the greeting, taken straight through. Each letter is drawn twice from the same
+     line: once wide and faint, which is the flesh, and once thin and bright, which is what holds it up.
+     The lamp behind the film is a checkbox. Nothing here is scripted. */
+  #plate { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #plate h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #8fb4c9; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #plate p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #plate p.lede, #plate p.small { color: #6b7388; font-style: italic; }
+  #plate p.lede { margin-bottom: 1.6rem; }
+  #plate p.small { font-size: 0.85rem; }
+  #plate figure { margin: 0 0 1.2rem; padding: 0.7rem; background: #1b2233; border-radius: 3px; transition: background 0.5s; }
+  #plate svg { display: block; width: 100%; height: auto; background: #05070b; border-radius: 6px; }
+  #plate .flesh { fill: none; stroke: #9fc4d8; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; opacity: 0.13; }
+  #plate .bone { fill: none; stroke: #cfe3ee; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.5;
+                 transition: opacity 0.5s; }
+  #plate .speck { fill: #e6f1f6; opacity: 0.45; transition: opacity 0.5s; }
+  #plate .speck circle { animation: plate-round 60s linear infinite; }
+  #plate .lead { fill: #e6f1f6; opacity: 0.55; font: bold 11px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.15em; }
+  #plate .edge { fill: none; stroke: #9fc4d8; stroke-width: 0.6; opacity: 0.25; }
+  @keyframes plate-round { from { transform: translateX(-2.5px); } 50% { transform: translateX(2.5px); } to { transform: translateX(-2.5px); } }
+  #plate label { display: inline-block; margin: 0 0 1rem; font-style: italic; color: #8fb4c9; cursor: pointer; }
+  #plate input { accent-color: #8fb4c9; margin: 0 0.5rem 0 0; }
+  #plate figure:has(+ label input:checked) { background: #dfe9ee; box-shadow: 0 0 2.2rem rgba(200, 225, 240, 0.25); }
+  #plate figure:has(+ label input:checked) .bone { opacity: 0.95; }
+  #plate figure:has(+ label input:checked) .speck { opacity: 1; }
+  #plate dl { margin: 0 0 1.2rem; padding-left: 0.9rem; border-left: 1px solid #263048; }
+  #plate dt { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; text-transform: uppercase;
+              color: #6b7388; margin: 0 0 0.15rem; }
+  #plate dd { margin: 0 0 0.8rem; line-height: 1.55; color: #d9cfa6; }
+  @media (prefers-reduced-motion: reduce) { #plate .speck circle { animation: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #plate h2, #plate label { color: #35627a; }
+    #plate h2 { border-color: #cfc8b6; }
+    #plate p { color: #3d4353; }
+    #plate p.lede, #plate p.small, #plate dt { color: #6a6f7d; }
+    #plate figure { background: #b9b3a3; }
+    #plate figure:has(+ label input:checked) { background: #fffdf6; box-shadow: 0 0 2.2rem rgba(120, 150, 170, 0.35); }
+    #plate input { accent-color: #35627a; }
+    #plate dl { border-color: #cfc8b6; }
+    #plate dd { color: #8a6a1f; }
+  }
+  @media print {
+    #plate h2, #plate p, #plate dt, #plate dd { color: #000; border-color: #000; }
+    #plate figure { background: none; padding: 0; }
+    #plate .bone { opacity: 1; }
+    #plate label { display: none; }
+  }
+</style>
+<h2>The X-ray</h2>
+<p class="lede">The greeting was sent down for a film. Nothing was wrong with it. It had simply never had
+   one, and the department had a plate left over at the end of the day.</p>
+<figure>
+<svg viewBox="0 0 430 180" role="img" aria-labelledby="plate-t plate-d">
+  <title id="plate-t">A radiograph of the words hello world</title>
+  <desc id="plate-d">A dark film. The eleven letters show as pale flesh with a thin bright line down the
+    middle of each. The first two round letters are empty. Inside the third, the d, is a small bright
+    dot that moves very slowly from side to side. A marker in the corner reads H W.</desc>
+  <rect class="edge" x="8" y="8" width="414" height="164" rx="5"/>
+  <defs>
+    <path id="plate-ink" d="M40,60 V120 M40,98 Q40,80 55,80 Q68,80 68,96 V120
+       M84,100 H112 Q112,80 98,80 Q84,80 84,100 Q84,120 99,120 Q108,120 112,112
+       M128,60 V120 M144,60 V120
+       M160,100 A14,20 0 1 0 188,100 A14,20 0 1 0 160,100
+       M222,80 L231,120 L240,88 L249,120 L258,80
+       M272,100 A14,20 0 1 0 300,100 A14,20 0 1 0 272,100
+       M314,80 V120 M314,96 Q316,81 332,82
+       M346,60 V120
+       M360,100 A14,20 0 1 0 388,100 A14,20 0 1 0 360,100 M388,60 V120"/>
+  </defs>
+  <use class="flesh" href="#plate-ink"/>
+  <use class="bone" href="#plate-ink"/>
+  <g class="speck"><circle cx="374" cy="101" r="2.4"/></g>
+  <text class="lead" x="20" y="28">H W</text>
+  <text class="lead" x="392" y="162">1/1</text>
+</svg>
+</figure>
+<label><input type="checkbox">hold it up to the light</label>
+<p>The patient was asked to keep still and did, having had the practice. One exposure, front to back. It
+   was not asked to breathe in. The radiographer stood behind the screen out of habit; a greeting gives
+   off nothing but itself, and that was already all over the room.</p>
+<dl>
+  <dt>h</dt>
+  <dd>One upright and one arch, joined where they should be. The arch has never borne weight and shows it.</dd>
+  <dt>e</dt>
+  <dd>Open at the front. This is the normal condition of an e and is not a wound.</dd>
+  <dt>l, l, l</dt>
+  <dd>Three, straight, no fractures. They cannot be told apart on the film, and the two that stand
+      together were marked in pencil and then the pencil was rubbed out, since it helped nobody.</dd>
+  <dt>o, o</dt>
+  <dd>Both hollow. Both clear. People expect to find something in an o and the department is used to
+      disappointing them.</dd>
+  <dt>the gap</dt>
+  <dd>Between the fifth letter and the sixth, a space, one wide. Nothing in it. A comma was asked about
+      particularly. The film shows what stops the ray and has no opinion on anything else.</dd>
+  <dt>w</dt>
+  <dd>Four struts, all sound. It is the only letter here built like a bridge and it is the only one
+      nothing crosses.</dd>
+  <dt>r</dt>
+  <dd>A short limb, ending in the air. Congenital. It has reached toward the l its whole life and the
+      distance has not changed.</dd>
+  <dt>d</dt>
+  <dd>A small round opacity inside the bowl, about the size of a full stop, not attached to anything.
+      It moves. The film was repeated to rule out dust and it had moved again.</dd>
+</dl>
+<p>The department does not say what a thing is, only where and how big. But it is round, it is in
+   the last letter of <i>world</i>, and it goes slowly from one side to the other and back, taking a minute
+   over it. Nobody downstairs has been willing to write the obvious word in the box. The box has been left
+   empty and initialled.</p>
+<p class="small">No treatment is advised. It has evidently been in there since the beginning, and the
+   greeting has been said a great many times without its coming loose.</p>
+<aside class="pencil"><span>so that is where it keeps the spare.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
