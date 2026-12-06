@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the particulars · hello world</title>
+<meta name="description" content="A world, detached, with sea views throughout. Offered by private treaty. Viewing is by looking.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  h2 { font-variant: small-caps; font-weight: normal; font-size: 1.15rem; letter-spacing: 0.06em;
+       border-top: 1px solid #263048; padding-top: 1.4rem; margin: 2rem 0 0.6rem; }
+  p { line-height: 1.55; color: #b9b6ac; margin: 0 0 0.8rem; }
+  .lede, .hint, .fig, footer p { color: #6b7388; font-style: italic; }
+  .lede { margin-bottom: 2rem; }
+  .board { border: 1px solid #d9cfa6; padding: 1.1rem 1.2rem 0.5rem; margin: 0 0 1rem; text-align: center; }
+  .board p { color: #d9cfa6; }
+  .board .big { font-size: 1.5rem; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .board .firm { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+  pre { font: 0.8rem/1.25 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; margin: 1.2rem 0 0.4rem; overflow-x: auto; }
+  pre b { font-weight: normal; color: #d9cfa6; }
+  .fig { font-size: 0.85rem; }
+  dl { margin: 0; }
+  dt { font-variant: small-caps; letter-spacing: 0.06em; margin-top: 1.1rem; }
+  dt span { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin-left: 0.6em; font-variant: normal; }
+  dd { margin: 0.25rem 0 0; line-height: 1.55; color: #b9b6ac; }
+  .desk { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: baseline; margin: 1.2rem 0 0.8rem; }
+  input { flex: 1; min-width: 6rem; padding: 0.3rem 0; font: 1rem Georgia, serif; color: #e8e6df; background: none;
+          border: 0; border-bottom: 1px solid #263048; }
+  input:focus { outline: none; border-color: #7fb7a4; }
+  button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+           background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  button:hover, button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #says { font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; min-height: 3.2em; }
+  .small { font-size: 0.8rem; line-height: 1.5; color: #6b7388; }
+  a { color: #7fb7a4; }
+  footer { margin-top: 2.4rem; border-top: 1px solid #263048; padding-top: 1.4rem; }
+  @media (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #23283a; }
+    h1, a, pre, #says { color: #2f6f5e; }
+    h2, footer, input { border-color: #cfc8b4; }
+    p, dd { color: #3d4353; }
+    .board { border-color: #8a6a1f; }
+    .board p, pre b { color: #5b4a1c; }
+    .lede, .hint, .fig, .small, footer p, dt span { color: #6a6f7d; }
+    input { color: #1c2030; }
+    input:focus { border-color: #2f6f5e; }
+    button { color: #2f6f5e; border-color: #2f6f5e; }
+    button:hover, button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+  }
+  @media print {
+    body { background: #fff; }
+    h1, h2, p, dd, dt, pre, pre b, .board p, .small, a { color: #000; border-color: #000; }
+    .desk, #says, .hint { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>the particulars</h1>
+<p class="lede">The agent has been round with a tape. The tape was in characters, which is the only unit
+that would lie flat.</p>
+
+<div class="board">
+<p class="big">For sale</p>
+<p>A WORLD. Detached. Sea views throughout.<br>By private treaty, or failing that by anyone.</p>
+<p class="firm">Stroke &amp; Hyphen · sole agents · no chain</p>
+</div>
+
+<pre aria-label="a plan of the property, with its rooms named">
+             .-''''''''''''-.
+          .-'  <b>ICE</b> (shared)   '-.
+        .'   ~ ~ ~ ~ ~ ~ ~ ~ ~    '.
+       /  ~ ~ ####### ~ ~ ~ - - -   \
+      |  ~ ~ # <b>RECEPTION</b> # ~ - - . . |
+      |  ~ ~ ### oo<b>O</b>oo :: ~ - - . .  |      <b>@</b>  outbuilding
+      |  ~ ~ ~ ####### ~ ~ - - . . . |         (no access)
+       \  ~ <b>SEA</b> ~ ~ ~ ~ <b>FLATS</b>  <b>DEEP</b>  /
+        '.   ~ ~ ~ ~ ~ - - - . .  .'
+          '-.  <b>ICE</b> (shared)   .-'
+             '-............-'
+</pre>
+<p class="fig">Not to scale. It was to scale when drawn, and then it turned.</p>
+
+<h2>The property</h2>
+<dl>
+  <dt>Situation</dt>
+  <dd>Enviably placed in the middle of the page, within easy reach of the top of it. Elsewhere is
+      close by on all sides and cannot be seen from any window, which the agent is permitted to call
+      seclusion.</dd>
+  <dt>Accommodation <span>22 × 44, widest</span></dt>
+  <dd>Arranged over one floor, which is also the outside. One principal continent, taking the light for
+      most of the day; middle country behind it, in rows; and a quantity of sea, more than is needed,
+      conveyed with the rest and not separately. The whole is deceptively spacious, in that it goes
+      round the back.</dd>
+  <dt>Character</dt>
+  <dd>Full of it. A little over seven hundred, by the agent's count, and all original. Several have
+      been replaced with identical ones, to a high standard.</dd>
+  <dt>Aspect</dt>
+  <dd>All of them, in turn. Whichever you prefer will be along presently and will not stay.</dd>
+  <dt>Services</dt>
+  <dd>Lit from the upper left, from a source not included in the sale and never located. No mains.
+      Water is laid on throughout, and off again by evening, when it goes flat. Heating has not been
+      tested, there being nobody to say whether it was cold.</dd>
+  <dt>Outbuilding <span>@</span></dt>
+  <dd>One moon, detached, of round construction. It is away behind the property at regular hours and
+      a purchaser should not expect to be shown it on demand. No way up to it has been found. It has
+      the benefit of having one side only, so that there is nothing to keep up at the rear.</dd>
+  <dt>Grounds</dt>
+  <dd>Ice to north and south, held in common with nobody. Low maintenance. It goes to plus signs on
+      the dark side and comes back, and the agent would describe this as seasonal if asked.</dd>
+  <dt>Fixtures and fittings</dt>
+  <dd>The stars are not included, being fixed to something else. Any flags found standing belong to
+      whoever stood them and go with that person, not with the property; a purchaser takes it with
+      their own or with none. The cloud is the previous weather's and will be cleared before completion,
+      or will clear.</dd>
+  <dt>Sitting tenant <span>^</span></dt>
+  <dd>One ship, in occupation of the sea, on no agreement anybody can produce. It pays nothing and
+      has never been asked. It cannot be given notice, there being no port to serve it at. Prospective
+      purchasers are advised that it turns away from land, and so has never once come to the door.</dd>
+  <dt>Rights of way</dt>
+  <dd>The public may take hold of the property and turn it, and have always done so. The right is
+      exercised lightly and the property carries on afterwards in its own direction, which the agent
+      takes to be the legal position.</dd>
+  <dt>Condition</dt>
+  <dd>Sound. In need of nothing, which a buyer wishing to make their mark should weigh carefully.
+      Some movement is noted. It is the same movement in every survey and amounts to the whole
+      property, once round, and is not thought to be getting worse.</dd>
+  <dt>Tenure</dt>
+  <dd>Freehold, so far as anything that is never still can be held. Vacant possession, as throughout.</dd>
+  <dt>Price</dt>
+  <dd>On application. No application has been received. The vendor has not been found either, and
+      it is this, more than the price, that has slowed things.</dd>
+</dl>
+
+<h2>Viewing</h2>
+<p>Strictly by looking. The agent does not attend, the property showing itself, and takes longer over it
+than an agent would: a full turn, with nothing left out and nothing pointed at.</p>
+<div class="desk">
+  <button type="button" id="view">arrange a viewing</button>
+  <input id="sum" inputmode="numeric" autocomplete="off" aria-label="an offer, in whatever you have">
+  <button type="button" id="offer">make an offer</button>
+</div>
+<p id="says" role="status" aria-live="polite"></p>
+<p class="hint">An offer may be made in any currency. None of them is accepted there.</p>
+
+<h2>The small print</h2>
+<p class="small">These particulars do not form part of any contract. Nor, so far, does anything else.
+Measurements were taken in characters and will differ with the typeface; a buyer who needs the
+property larger should stand nearer. The sea has not been inspected below the surface, the agent
+having found the surface to be all there was. Nothing here is a statement that any appliance, moon
+or tide is in working order, though they were all going when the agent left, and were not seen
+to stop.</p>
+<p class="small">Stroke &amp; Hyphen act for the vendor, if any, and in the meantime for the look of the thing.</p>
+
+<footer>
+<p>The board has been up some time. Nobody has asked for it to come down, and it is one more thing
+with writing on it, so it was allowed to stay.</p>
+<p><a href="./">Back to the world</a>, which is still on the market and has not noticed.</p>
+</footer>
+</main>
+<script>
+(function () {
+  var says = document.getElementById('says'), sum = document.getElementById('sum'),
+      views = 0, offers = 0, best = null;
+  var shown = [
+    'A viewing has been arranged. It is this one. You were let in when the page opened and have been going round since.',
+    'A second viewing, which the agent takes as interest. Nothing has been moved. It has all moved, but together.',
+    'A third. You have now seen it more times than the vendor, who has never been found on the premises.',
+    'Viewed again. The agent has stopped writing these down and started writing to head office.',
+    'Again. At this number of viewings the law in some places considers you to live there. It is not the law here. Nothing is.'
+  ];
+  document.getElementById('view').addEventListener('click', function () {
+    says.textContent = shown[Math.min(views, shown.length - 1)];
+    views++;
+  });
+  function bid() {
+    var raw = sum.value.trim(), n = parseFloat(raw.replace(/[^0-9.\-]/g, '')), t;
+    offers++;
+    if (!raw) t = 'An offer of nothing has been put to the vendor. It is the vendor’s own figure, near enough, and is being considered.';
+    else if (/^hello( world)?[.!]?$/i.test(raw)) t = 'That is not an offer. It is the asking price. The agent has gone very quiet and is looking for a pen.';
+    else if (isNaN(n)) t = 'The agent cannot put “' + raw.slice(0, 40) + '” to the vendor as a sum, and has put it in the window instead, where it looks well.';
+    else if (n < 0) t = 'You are asking to be paid to take it. The agent has seen the heating report and does not rule this out.';
+    else if (best !== null && n < best) t = 'Lower than your last. The agent admires the nerve and has left your earlier offer on the table, where it remains the highest ever received.';
+    else if (best !== null && n === best) t = 'The same again. You are now in a contested sale, against yourself, and are level.';
+    else if (best !== null) t = 'You have outbid the only other party, who was you. The earlier you has been informed and is said to be relieved.';
+    else t = 'Your offer of ' + raw.slice(0, 40) + ' has been put to the vendor. There being no vendor, it has been put down, carefully, where one would be.';
+    if (!isNaN(n) && n >= 0 && (best === null || n > best)) best = n;
+    says.textContent = t + (offers > 3 ? ' Offers on file: ' + offers + '. Accepted: none. Refused: none.' : '');
+    sum.value = '';
+  }
+  document.getElementById('offer').addEventListener('click', bid);
+  sum.addEventListener('keydown', function (e) { if (e.key === 'Enter') bid(); });
+})();
+</script>
+</body>
+</html>
