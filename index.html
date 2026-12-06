@@ -1195,6 +1195,16 @@ which is more than anyone has seen. A map has no time of day. North is up, by a 
       alike, so that for a while there is no telling which is underneath; the Caret goes in at one side and
       is not seen until it comes out at the other, and neither is a flag, though the flag is still there.
       It can only be seen by day. Whether there is cloud at night is a question for someone standing under it.</dd>
+  <dt>The Slants <span>/ / /</span></dt>
+  <dd>The lights. On the dark side, a little short of the ice, something now and then stands up out of the
+      night in strokes, all leaning the same way, as rain leans and handwriting leans. It is not rain;
+      nothing comes down. It is not writing either, though it has been read as such by people who were then
+      asked what it said. The strokes shift along while they are watched, stay half a minute or so, and are
+      taken in again from both ends. They are seen mostly in the south, which is where the world keeps its
+      dark. They do not go round with the rest: the world turns under them and they stay where the night is,
+      like something hung up in it. A world with no tilt and no seasons has no business having these, and they
+      have been let stay on the grounds that nobody could say what else they were. The Caret keeps well north
+      of them and has never logged one. It logs fair weather, and they are not weather, and they are not unfair.</dd>
   <dt>The Commas <span>, ; ,</span></dt>
   <dd>Small, curled, and fastened to the bottom, where they wait for the sentence to go on. They are under
       water nearly always and are uncovered only at the lowest of the ebb, for about as long as it takes
@@ -5945,6 +5955,7 @@ change .............. none due
   <li>Running head, the: follows the reader down; one name at a time; no folio to set beside it</li>
   <li class="gap">Seismograph, the: one visitor recorded; no earthquakes; <i>see also</i> You</li>
   <li>Sentences: end of, <i>see</i> Full Stop Deep; continuation of, <i>see</i> Commas</li>
+  <li>Slants, the: lights; southern, mostly; read once, and the reader asked what they said</li>
   <li>Somebody: no entry</li>
   <li>Spyglass, the: three draws and a cap; pointed the right way already</li>
   <li>Stereoscope, the: two worlds supplied; a third on loan from the visitor</li>
@@ -20617,7 +20628,7 @@ it has of being finished, and also the only way it has of being stuck.</p>
       }
       out += '\n';
     }
-    el.textContent = rise(bob(sail(plant(out))));
+    el.textContent = glow(rise(bob(sail(plant(out)))));
   }
   // The Dittos: weather. Cloud is a second, thinner set of waves laid over the first and let slip eastward,
   // so that it crosses land and sea alike and never sits over the same place twice in quite the same shape.
@@ -20704,6 +20715,30 @@ it has of being finished, and also the only way it has of being stuck.</p>
     if (under !== '~' && under !== '-' && under !== '.') return out;
     return out.slice(0, at) + '=' + out.slice(at + 1);
   }
+  // The Slants: the lights. They are put on last, over night sea and night land only, in the two rows short of
+  // each cap, and never over ice, a ship, an eel or a bottle. Longitude here is counted from the glass and not
+  // from the world, so they hang where the dark is and the world goes round underneath. They come up over six
+  // seconds and go down over six. Nothing sends for them. On most visits there will not have been any.
+  var lit = null, kindle = Date.now() + 25000 + Math.random() * 50000;
+  function glow(out) {
+    var now = Date.now();
+    if (!lit && now > kindle) lit = { from: now, till: now + 25000 + Math.random() * 20000, k: Math.random() * 6.28 };
+    if (!lit) return out;
+    if (now > lit.till) { lit = null; kindle = now + 70000 + Math.random() * 140000; return out; }
+    var t = (now - lit.from) / 1000, gain = Math.min(1, t / 6, (lit.till - now) / 6000);
+    var cells = out.split('');
+    for (var y = 0; y < H; y++) {
+      var ny = (y + 0.5) / H * 2 - 1, a = Math.abs(Math.asin(ny));
+      if (a < 0.8 || a > 1.25) continue;
+      for (var x = 0; x < W; x++) {
+        var nx = (x + 0.5) / W * 2 - 1, at = y * (W + 1) + x;
+        if (nx * nx + ny * ny > 1 || (cells[at] !== '.' && cells[at] !== ':')) continue;
+        var lon = Math.atan2(nx, Math.sqrt(1 - nx * nx - ny * ny));
+        if (Math.sin(lon * 7 + t * 0.9 + lit.k) * Math.cos(lon * 3 - t * 0.4 + a * 5) > 1 - gain * 0.6) cells[at] = '/';
+      }
+    }
+    return cells.join('');
+  }
   // Where the pointer rests, the world reports itself: a position, and the gazetteer's name for it.
   var fix = document.getElementById('fix'), hx = -1, hy = -1;
   var names = { '#': 'The Hash', 'o': 'Oland', ':': 'The Colons', '~': 'The Tilde Sea',
@@ -20712,6 +20747,7 @@ it has of being finished, and also the only way it has of being stuck.</p>
   names['^'] = 'The Caret. the ship. it has seen you and is pretending it has not.';
   names['"'] = 'The Dittos. cloud. whatever is under it is having weather.';
   names['='] = 'The Equals. two eels, level. you are seeing this, and will not be believed.';
+  names['/'] = 'The Slants. the lights. nothing is coming down. it only leans.';
   function point(e) {
     var r = el.getBoundingClientRect();
     hx = Math.floor((e.clientX - r.left) / r.width * W);
@@ -20906,6 +20942,7 @@ it has of being finished, and also the only way it has of being stuck.</p>
   notes['^'] = 440;
   notes['%'] = 523;
   notes['"'] = 262;
+  notes['/'] = 698;
   var parts = [[5, 2], [11, 1], [16, 0.5]], on = false;
   function listen() {
     if (!on || !ac) return;
@@ -21345,6 +21382,8 @@ it has of being finished, and also the only way it has of being stuck.</p>
   var roll = [['#', 'The Hash'], ['o', 'Oland'], [':', 'The Colons'], ['~', 'The Tilde Sea'], ['-', 'The Flats'],
               ['.', 'Full Stop Deep'], ['*', 'The Caps, lit'], ['+', 'The Caps, unlit'], ['"', 'The Dittos'],
               ['!', 'The Exclamations'], ['^', 'The Caret'], ['%', 'The Percent']];
+  // The lights are entered last and only when in: nobody is sure they are persons, and the form does not ask.
+  roll.push(['/', 'The Slants']);
   function pad(s, n, left) { s = String(s); while (s.length < n) s = left ? ' ' + s : s + ' '; return s; }
   function count() {
     var txt = globe.textContent, n = {}, all = 0, out = '', top = 0, i, c, k, bar;
