@@ -20836,6 +20836,194 @@ it has of being finished, and also the only way it has of being stuck.</p>
   })();
 </script>
 </section>
+<section id="turtle">
+<style>
+  /* A turtle with a pen, in the old schoolroom manner. It understands fd, bk, rt, lt, pu, pd, home,
+     repeat n [ ... ] and to name :arg ... end, and nothing else. The drawing below is what the program
+     as first written comes to, put here by hand so that it stands without the script; with the script,
+     the program can be altered and the turtle will do as it is told. */
+  #turtle { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #turtle h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #turtle p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #turtle p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.6rem; }
+  #turtle figure { margin: 0 0 1.2rem; }
+  #turtle svg { display: block; width: 100%; height: auto; border: 1px solid #263048; box-sizing: border-box; }
+  #turtle svg path { fill: none; stroke: #d9cfa6; stroke-width: 1.2; stroke-linecap: round; }
+  #turtle svg polygon { fill: #7fb7a4; }
+  #turtle textarea { display: block; width: 100%; box-sizing: border-box; height: 14.5rem; resize: vertical;
+                     background: #111a2c; color: #b9b6ac; border: 1px solid #263048; padding: 0.7rem;
+                     font: 0.72rem/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre; overflow: auto; }
+  #turtle textarea:focus-visible, #turtle button:focus-visible { outline: 2px solid #7fb7a4; outline-offset: 2px; }
+  #turtle .row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: baseline; margin: 0.7rem 0 1.2rem; }
+  #turtle button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; background: none; color: #7fb7a4;
+                   border: 1px solid #7fb7a4; padding: 0.3rem 0.7rem; cursor: pointer; }
+  #turtle output { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #turtle output.wrong { color: #d9cfa6; }
+  #turtle .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #turtle h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #turtle p { color: #3d4353; }
+    #turtle p.lede, #turtle .small, #turtle output { color: #6a6f7d; }
+    #turtle svg { border-color: #cfc8b6; }
+    #turtle svg path { stroke: #8a6d1c; }
+    #turtle svg polygon { fill: #2f6f5e; }
+    #turtle textarea { background: #fbf8ef; color: #3d4353; border-color: #cfc8b6; }
+    #turtle button { color: #2f6f5e; border-color: #2f6f5e; }
+    #turtle output.wrong { color: #8a6d1c; }
+  }
+  @media print {
+    #turtle h2, #turtle p, #turtle .small, #turtle output { color: #000; border-color: #000; }
+    #turtle svg { border-color: #000; }
+    #turtle svg path { stroke: #000; }
+    #turtle svg polygon { fill: #000; }
+    #turtle textarea { background: none; color: #000; border-color: #000; height: auto; }
+    #turtle button { display: none; }
+  }
+</style>
+<h2>The turtle</h2>
+<p class="lede">Everything else here was set down by something that knew its letters. This was done by
+   an animal that knows forward, back, left, right, and whether its pen is touching the floor.</p>
+<figure>
+<svg viewBox="-80 -30 160 60" role="img" aria-labelledby="turtle-t turtle-d">
+  <title id="turtle-t">hello world, as walked by a turtle</title>
+  <desc id="turtle-d">The two words in square-cornered letters made of straight strokes, with a small
+    arrowhead at the foot of the last letter where the turtle stopped, facing up the page.</desc>
+  <path d="M-55 10L-55 -10M-55 -10L-55 0M-55 0L-45 0M-45 0L-45 10M-41 5L-31 5M-31 5L-31 0M-31 0L-41 0M-41 0L-41 10M-41 10L-31 10M-27 10L-27 -10M-23 10L-23 -10M-19 10L-19 0M-19 0L-9 0M-9 0L-9 10M-9 10L-19 10M3 0L3 10M3 10L8 10M8 10L8 4M8 4L8 10M8 10L13 10M13 10L13 4M13 4L13 10M13 10L13 0M17 10L17 0M17 0L27 0M27 0L27 10M27 10L17 10M31 10L31 0M31 0L37 0M41 10L41 -10M45 10L45 0M45 0L55 0M55 0L55 10M55 10L45 10M55 10L55 -10"/>
+  <polygon points="0,-3.2 2.2,2.4 -2.2,2.4" transform="translate(45 10) rotate(0)"/>
+</svg>
+</figure>
+<p>It was taught seven letters, one at a time, and one manner of stepping sideways. It was not taught
+   the space. The space is a longer step with the pen up, which is what a space has been all along.</p>
+<textarea id="turtle-src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="The turtle's orders" aria-describedby="turtle-out">
+to h  pd fd 20 bk 10 rt 90 fd 10 rt 90 fd 10 pu rt 90 fd 10 rt 90 end
+to e  pu fd 5 pd rt 90 fd 10 lt 90 fd 5 lt 90 fd 10 lt 90 fd 10 lt 90 fd 10 pu bk 10 lt 90 end
+to l  pd fd 20 pu bk 20 end
+to o  pd repeat 4 [fd 10 rt 90] pu end
+to w  pu fd 10 pd bk 10 repeat 2 [rt 90 fd 5 lt 90 fd 6 bk 6] fd 10 pu bk 10 lt 90 fd 10 rt 90 end
+to r  pd fd 10 rt 90 fd 6 pu bk 6 lt 90 bk 10 end
+to d  o over 10 l over -10 end
+to over :n  rt 90 fd :n lt 90 end
+
+pu over -55 bk 10
+h over 14 e over 14 l over 4 l over 4 o over 22
+w over 14 o over 14 r over 10 l over 4 d
+</textarea>
+<div class="row">
+  <button type="button" id="turtle-go" hidden>walk it again, slowly</button>
+  <button type="button" id="turtle-back" hidden>put the orders back</button>
+  <output id="turtle-out" for="turtle-src">365 paces with the pen down, 336 with it up, 54 turns.</output>
+</div>
+<p>Nearly half the walk leaves no mark. That is not waste. A letter is finished by going back to where it
+   began, so that the next one can start from somewhere known, and the going back is done dry. The d is
+   an o and an l, which the turtle noticed before anyone else did.</p>
+<p>The orders can be changed. It will do whatever they say, including nothing, and including something
+   that is not the two words. Told to write something else it will write something else,
+   and it has no opinion on whether it should have been.</p>
+<p class="small">When it has finished it is facing up the page, as it was at the start, having turned
+   round exactly three times on the way. It has not been told this.</p>
+<script>
+(function () {
+  var box = document.getElementById('turtle-src'), out = document.getElementById('turtle-out');
+  var go = document.getElementById('turtle-go'), back = document.getElementById('turtle-back');
+  var svg = document.querySelector('#turtle svg');
+  if (!box || !svg) return;
+  var path = svg.querySelector('path'), beast = svg.querySelector('polygon');
+  var first = box.value, timer = 0;
+  function walk(src) {
+    var t = src.toLowerCase().replace(/;[^\n]*/g, ' ').replace(/([\[\]])/g, ' $1 ').split(/\s+/).filter(Boolean);
+    var procs = {}, x = 0, y = 0, a = 0, down = true, segs = [], inked = 0, dry = 0, turns = 0, budget = 20000;
+    function fail(m) { throw new Error(m); }
+    function num(tok, env) {
+      if (tok === undefined) fail('The turtle was waiting for a number and the page ran out.');
+      if (tok.charAt(0) === ':') { if (!(tok in env)) fail('Nobody told the turtle what ' + tok + ' is.'); return env[tok]; }
+      if (tok.charAt(0) === '-' && tok.charAt(1) === ':') return -num(tok.slice(1), env);
+      var n = Number(tok);
+      if (tok === '' || isNaN(n) || !isFinite(n)) fail('The turtle wanted a number and was given “' + tok + '”.');
+      return n;
+    }
+    function go(d) {
+      var nx = x + d * Math.sin(a * Math.PI / 180), ny = y + d * Math.cos(a * Math.PI / 180);
+      if (down) { segs.push([x, y, nx, ny]); inked += Math.abs(d); } else dry += Math.abs(d);
+      x = nx; y = ny;
+    }
+    function run(list, env, depth) {
+      if (depth > 60) fail('The turtle has been sent to ask itself too many times, and has sat down.');
+      for (var i = 0; i < list.length; i++) {
+        if (--budget < 0) fail('The turtle has had twenty thousand orders and is stopping there.');
+        var c = list[i];
+        if (c === 'fd' || c === 'forward') go(num(list[++i], env));
+        else if (c === 'bk' || c === 'back') go(-num(list[++i], env));
+        else if (c === 'rt' || c === 'right') { a += num(list[++i], env); turns++; }
+        else if (c === 'lt' || c === 'left') { a -= num(list[++i], env); turns++; }
+        else if (c === 'pu' || c === 'penup') down = false;
+        else if (c === 'pd' || c === 'pendown') down = true;
+        else if (c === 'home') { var h = Math.sqrt(x * x + y * y); if (down) { segs.push([x, y, 0, 0]); inked += h; } else dry += h; x = y = a = 0; }
+        else if (c === 'repeat') {
+          var n = num(list[++i], env);
+          if (list[++i] !== '[') fail('After repeat and a number the turtle expects a [.');
+          var d = 1, j = i + 1;
+          while (j < list.length && d) { if (list[j] === '[') d++; else if (list[j] === ']') d--; j++; }
+          if (d) fail('A [ was opened and never closed.');
+          var body = list.slice(i + 1, j - 1);
+          for (var k = 0; k < n; k++) run(body, env, depth + 1);
+          i = j - 1;
+        }
+        else if (c === 'to') {
+          var name = list[++i], ps = [], b = [];
+          if (!name) fail('To what?');
+          while (list[i + 1] && list[i + 1].charAt(0) === ':') ps.push(list[++i]);
+          while (++i < list.length && list[i] !== 'end') b.push(list[i]);
+          if (i >= list.length) fail('The lesson “' + name + '” was begun and never ended.');
+          procs[name] = { ps: ps, b: b };
+        }
+        else if (procs.hasOwnProperty(c)) {
+          var p = procs[c], e2 = {};
+          for (var q = 0; q < p.ps.length; q++) e2[p.ps[q]] = num(list[++i], env);
+          run(p.b, e2, depth + 1);
+        }
+        else fail('The turtle does not know how to “' + c + '”.');
+      }
+    }
+    var err = '';
+    try { run(t, {}, 0); } catch (ex) { err = ex.message; }
+    return { segs: segs, x: x, y: y, a: a, inked: inked, dry: dry, turns: turns, err: err };
+  }
+  function r2(n) { return Math.round(n * 100) / 100; }
+  function show(res, upto) {
+    var d = '', s = res.segs, n = upto === undefined ? s.length : upto;
+    for (var i = 0; i < n; i++) d += 'M' + r2(s[i][0]) + ' ' + r2(-s[i][1]) + 'L' + r2(s[i][2]) + ' ' + r2(-s[i][3]);
+    path.setAttribute('d', d || 'M0 0');
+    var at = n < s.length ? [s[n][0], s[n][1], Math.atan2(s[n][2] - s[n][0], s[n][3] - s[n][1]) * 180 / Math.PI]
+                          : [res.x, res.y, res.a];
+    beast.setAttribute('transform', 'translate(' + r2(at[0]) + ' ' + r2(-at[1]) + ') rotate(' + r2(at[2]) + ')');
+  }
+  function say(res) {
+    out.className = res.err ? 'wrong' : '';
+    out.textContent = res.err || (Math.round(res.inked) + ' paces with the pen down, ' + Math.round(res.dry) +
+      ' with it up, ' + res.turns + (res.turns === 1 ? ' turn.' : ' turns.'));
+  }
+  function redraw() {
+    clearInterval(timer);
+    var res = walk(box.value);
+    show(res); say(res);
+    back.hidden = box.value === first;
+    return res;
+  }
+  box.addEventListener('input', redraw);
+  go.addEventListener('click', function () {
+    var res = redraw(), n = 0;
+    if (!res.segs.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    show(res, 0);
+    timer = setInterval(function () { show(res, ++n); if (n >= res.segs.length) clearInterval(timer); },
+                        Math.max(15, Math.min(160, 6000 / res.segs.length)));
+  });
+  back.addEventListener('click', function () { box.value = first; redraw(); box.focus(); });
+  go.hidden = false;
+  redraw();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
