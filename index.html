@@ -19637,6 +19637,114 @@ it has of being finished, and also the only way it has of being stuck.</p>
 </script>
 <aside class="pencil"><span>voted Comma. the top of the page has not changed. wrote to my member, who is a space.</span></aside>
 </section>
+<section id="spot">
+<style>
+  #spot { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; counter-reset: spotted; }
+  #spot h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #spot p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #spot p.lede { color: #6b7388; font-style: italic; }
+  #spot .pair { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 0.4rem; margin: 1.2rem 0 0.6rem; }
+  #spot figure { margin: 0; }
+  #spot pre { margin: 0; font: 0.8rem/1.25 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0;
+              color: #e8e6df; width: 24ch; }
+  #spot figcaption { font-size: 0.85rem; font-style: italic; color: #6b7388; text-align: center; margin-top: 0.4rem; }
+  /* The copy does not say where to put a finger. The cursor is the same over all of it, and nothing lights
+     up for being passed over, or it would be no puzzle; a place only owns up once it has been touched. */
+  #spot .copy pre { cursor: crosshair; }
+  #spot label { cursor: inherit; border-radius: 50%; }
+  #spot input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+  #spot input:checked { counter-increment: spotted; }
+  #spot label:has(:checked) { color: #d9cfa6; outline: 1px solid #d9cfa6; outline-offset: 1px; }
+  #spot label:has(:focus-visible) { outline: 1px dashed #7fb7a4; outline-offset: 1px; }
+  #spot .tally { font-variant-numeric: tabular-nums; color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #spot .tally::before { content: "Found: " counter(spotted) " of five."; }
+  #spot ol { margin: 0 0 1.2rem; padding: 0; list-style: none; }
+  #spot li { display: none; font-size: 1rem; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.7rem;
+             padding-left: 0.9rem; border-left: 1px solid #263048; }
+  #spot li b { font-weight: normal; color: #d9cfa6; }
+  #spot:has(#spot-1:checked) .d1, #spot:has(#spot-2:checked) .d2, #spot:has(#spot-3:checked) .d3,
+  #spot:has(#spot-4:checked) .d4, #spot:has(#spot-5:checked) .d5 { display: block; }
+  #spot .all { display: none; }
+  #spot:has(input):not(:has(input:not(:checked))) .all { display: block; }
+  #spot:has(input):not(:has(input:not(:checked))) .yet { display: none; }
+  #spot .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  @media screen and (prefers-color-scheme: light) {
+    #spot h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #spot p, #spot li { color: #3d4353; }
+    #spot pre { color: #1d2433; }
+    #spot p.lede, #spot figcaption, #spot .small { color: #6a6f7d; }
+    #spot label:has(:checked), #spot .tally, #spot li b { color: #8a6a1f; outline-color: #8a6a1f; }
+    #spot label:has(:focus-visible) { outline-color: #2f6f5e; }
+    #spot .tally, #spot li { border-color: #cfc8b6; }
+  }
+  @media print {
+    #spot h2, #spot p, #spot pre, #spot li, #spot li b, #spot figcaption, #spot .tally { color: #000; border-color: #000; }
+    #spot label:has(:checked) { color: #000; outline-color: #000; }
+  }
+</style>
+<h2>Spot the difference</h2>
+<p class="lede">Two worlds. The one on the left is the world, held still for the purpose. The one on the right
+   was drawn from it by hand, the same evening, by somebody who looked up less often than they should have.
+   There are five places where the two do not agree.</p>
+<div class="pair">
+<figure>
+<pre role="img" aria-label="The world in characters: an at sign for the moon up on the right, asterisks for ice at top and bottom, a continent of hashes on the left with one hash standing a little off its south-east corner, tildes for sea with a caret in it for the ship, and full stops down the right for the night.">
+                       @
+         .*******.
+      ~~~~~~~~~~......
+    ~~~~##~~~~~~~......
+   ~~~####~~~~~~~~......
+  ~~~######~~~~~~~~......
+  ~~~#####~~~~^~~~~......
+  ~~~~###~#~~~~~~~~......
+   ~~~~##~~~~~~~~~......
+    ~~~~~~~~~~~~~......
+      ~~~~~~~~~~......
+         '*******'
+</pre>
+<figcaption>the world</figcaption>
+</figure>
+<figure class="copy">
+<pre role="group" aria-label="The copy, in characters. Five places in it are not as they are in the world, and each of the five can be marked.">
+                       <label><input type="checkbox" id="spot-1" aria-label="A place in the second world">a</label>
+         .*******.
+      ~~~~~~~~~~......
+    ~~~~##~~~~~~~......
+   ~~~####~~~~~~~~......
+  ~~~######~~~~~~~~......
+  ~~~#####~~~~<label><input type="checkbox" id="spot-2" aria-label="A place in the second world">~^</label>~~~......
+  ~~~~###~<label><input type="checkbox" id="spot-3" aria-label="A place in the second world">~</label>~~~~~~~~......
+   ~~~~##~~~~~~~~~......
+    ~~~~<label><input type="checkbox" id="spot-4" aria-label="A place in the second world">,</label>~~~~~~~~......
+      ~~~~~~~~~~......
+         '****<label><input type="checkbox" id="spot-5" aria-label="A place in the second world">+</label>**'
+</pre>
+<figcaption>the copy</figcaption>
+</figure>
+</div>
+<p>All five are in the copy, and it is the copy that takes the marking: put a finger on a place and, if it is
+   one of them, it is ringed and owns up below. <span class="yet">A place that is the same in both says
+   nothing when touched. That is the only way it has of telling you so.</span></p>
+<p class="tally" aria-live="polite"></p>
+<ol>
+  <li class="d1"><b>The moon.</b> It has been drawn as an a. An at sign is an a that has gone all the way round
+      itself, and the copyist stopped before it had.</li>
+  <li class="d2"><b>The ship.</b> The Caret is one place further east. This is not a mistake. The copy was
+      begun at the top and the ship is some way down, and by the time the pencil reached it, it had got on.</li>
+  <li class="d3"><b>The island.</b> Off the south-east of the Hash the world has one hash standing by itself,
+      and the copy has sea. It has long been said that there is one hash too many and that nobody knows
+      which. The copyist does not claim to know either. They only left one out.</li>
+  <li class="d4"><b>A comma.</b> In the Tilde Sea, low down, where the world has none. The Commas have been
+      reported before and never confirmed. This does not confirm them. It is in the copy.</li>
+  <li class="d5"><b>The ice.</b> One mark in the southern cap is a plus. An asterisk takes three strokes and a
+      plus takes two, and it was the last row, and getting late.</li>
+</ol>
+<p class="all">That is all five. Everything else agrees, and was gone over twice with a ruler: a hundred and
+   three tildes on the one side and a hundred and three on the other, though not all in the same places. If you
+   have found a sixth, it is on the left, and it is because the world would not, in the end, hold still.</p>
+<p class="small">The copy has been kept. It is the only other one there is, and the moon in it is very nearly right.</p>
+</section>
 <section id="talking">
 <style>
   #talking { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
@@ -20229,6 +20337,8 @@ it has of being finished, and also the only way it has of being stuck.</p>
   <dd>in a play, speaking, some way up</dd>
   <dd>weighed, as a courtesy, further</dd>
   <dt class="letter">D</dt>
+  <dt>Differences, five, between two worlds, up</dt>
+  <dd>a sixth, looked for, <i>no entry</i></dd>
   <dt>Door, absence of, a little way up</dt>
   <dt class="letter dusty">F</dt>
   <dt>Fable, a, told to small punctuation, up</dt>
