@@ -1466,12 +1466,12 @@ which is more than anyone has seen. A map has no time of day. North is up, by a 
    comes up in the bottom corner and turns, over whatever was there. It has no ship, no moon and no weather, those
    not being portable. Press the small world and it goes home. A few places will not let it in, and say nothing;
    they have a policy. It is the only thing here that has ever got to Elsewhere, and it does not write.
-   <span id="carried" aria-live="polite"></span></p>
+   <span id="not-here" aria-live="polite"></span></p>
 <script>
 // The link above is for carrying, not pressing. Pressed here it would only put a world under the world.
 document.getElementById('carry').addEventListener('click', function (e) {
   e.preventDefault();
-  document.getElementById('carried').textContent =
+  document.getElementById('not-here').textContent =
     'Not here. It is already here. Drag it to the bookmarks, and press it somewhere that has no world.';
 });
 </script>
@@ -4065,9 +4065,9 @@ change .............. none due
 <p>This can be put right from wherever you are standing. Type <kbd>hello</kbd>. Not into anything: just type
    it, at the page, the way it was said to you. There is nowhere for the letters to go and they will not show.
    It is listening all the same, and has been since the top.</p>
-<p><label for="said">Those without keys to hand, or who would feel foolish typing at nothing, may use the line
+<p><label for="returned">Those without keys to hand, or who would feel foolish typing at nothing, may use the line
    below. It is the same ear with a rule drawn under it.</label></p>
-<input id="said" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"
+<input id="returned" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"
        placeholder="say it here">
 <small id="owed" aria-live="off">Greetings returned so far, on this copy: none. The world is not counting. This line is.</small>
 <p>It knows a few other words, none of them long, and will not say which. Anything it does not know it takes
@@ -6076,6 +6076,25 @@ change .............. none due
       paragraphs, everything that was growing. One gap, the stick reported, the width of what you meant. It
       was a good deal wider. Nothing more will be lost that way, and what had come up in the gaps is where
       it was, having only ever been removed on your copy.</li>
+  <li><b>The quilt, and the sandglass.</b> For <del>turn it over</del> read <ins>turn it over</ins>, twice,
+      and mean a different thing each time. Both had a button so marked and so named, and the page, sent for
+      the one, brought the first it came to. A visitor who pressed the quilt's to see the stitching was
+      given a minute instead, further up and out of sight, running for nobody, while the quilt lay face up
+      and said it had been turned. The sand has been returned to the sandglass. The quilt's button is now
+      called the wrong side, which is what a quilter calls the back and what the button had been on.</li>
+  <li><b>Manners.</b> For <del>nobody has said it back</del> read <ins>nobody was heard to</ins>. The line
+      with the rule drawn under it, kept for those who would feel foolish typing at nothing, shared its
+      name with a part of the census, and the ear was held to the census. Everything said on the line was
+      said to a table of figures. The tally of greetings returned stood at none and was believed. The
+      world would like it known that it was not sulking. Those who said hello there are asked to say it
+      again; it is ready this time, and the first reply has kept.</li>
+  <li><b>The small world.</b> For <del>pressed here, it says why not</del> read <ins>pressed here, it says
+      why not, here</ins>. Its refusal had been going to a line at the top of the page, under the large
+      world, where it was shown to no one and has since been let to a remark about moving the window.
+      The refusal is now made beside the link refused. It reads the same. It was always meant kindly.</li>
+  <li><b>This slip, a third time.</b> For <del>the last</del> read <ins>the last but several</ins>. Four
+      names on the page were found to be worn by two things each. Three have been separated. The fourth
+      was a thing looking for its own name in its own source, to weigh itself, and may keep doing so.</li>
 </ul>
 <p class="tip">Tipped in loose. If it has fallen out, it was here.</p>
 </div>
@@ -16407,7 +16426,7 @@ it has of being finished, and also the only way it has of being stuck.</p>
 <noscript><p class="small">The quilt is sewn by a script, and without one it stays folded in the chest.
    It is four patches by three, and warm.</p></noscript>
 <p class="bar">
-  <button type="button" id="turn" aria-pressed="false">turn it over</button>
+  <button type="button" id="wrong-side" aria-pressed="false">turn it over</button>
   <label>the twelfth patch, cut from <input id="twelfth" maxlength="1" autocomplete="off" autocapitalize="off"
          spellcheck="false" aria-label="one letter of your own"></label>
 </p>
@@ -16418,7 +16437,7 @@ it has of being finished, and also the only way it has of being stuck.</p>
    letter it was cut from, in case it is ever unpicked and wanted again.</p>
 <script>
 (function () {
-  var svg = document.getElementById('patches'), turn = document.getElementById('turn'),
+  var svg = document.getElementById('patches'), turn = document.getElementById('wrong-side'),
       own = document.getElementById('twelfth');
   if (!svg || !svg.insertAdjacentHTML) return;
   var ground = ['#1b2540', '#31405f', '#243b3a', '#3a2f3f'];
@@ -24698,7 +24717,7 @@ w over 14 o over 14 r over 10 l over 4 d
 // Manners. The page listens for a word typed at nothing in particular, and answers the few it knows.
 // Letters typed into a box belong to the box and are let alone, except the one box kept for the purpose.
 (function () {
-  var note = document.getElementById('heardyou'), box = document.getElementById('said'),
+  var note = document.getElementById('heardyou'), box = document.getElementById('returned'),
       tally = document.getElementById('owed');
   if (!note || !tally) return;
   var typed = '', wait = null, fade = null, hellos = 0, counts = {};
