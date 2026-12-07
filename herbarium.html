@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the herbarium · hello world</title>
+<meta name="description" content="The pressed plants of hello world, mounted on six sheets. One species was found. It is shown from every side it has.">
+<link rel="icon" href="icon.svg">
+<style>
+  /* A cabinet of pressed plants. No script: a pressed thing does not move, which is the point of pressing it.
+     Each sheet is paper, the plant is drawn in the ink it left, and the label is in the corner where labels go. */
+  html { background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  body { margin: 0; }
+  main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1, h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+           color: #7fb7a4; margin: 0 0 0.6rem; }
+  h2 { border-top: 1px solid #263048; padding-top: 2rem; margin-top: 3rem; }
+  p { font-size: 1rem; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; max-width: 30rem; }
+  p.lede { color: #6b7388; font-style: italic; margin-bottom: 2rem; }
+  .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 1.4rem;
+            margin: 2.2rem 0 0; padding: 0; list-style: none; }
+  .sheets figure { margin: 0; padding: 0.7rem 0.7rem 0.8rem; background: #e9e2cf; color: #2b2a26;
+                   box-shadow: 0 1px 0 #c9c0a6, 0 0.4rem 1rem rgba(0, 0, 0, 0.35); }
+  /* Sheets are never laid quite square in the folder. */
+  .sheets li:nth-child(odd) figure { transform: rotate(-0.5deg); }
+  .sheets li:nth-child(3n) figure { transform: rotate(0.7deg); }
+  .sheets svg { display: block; width: 100%; height: auto; }
+  .plant { fill: none; stroke: #3f5a3a; stroke-width: 5; stroke-linecap: round; }
+  .plant.pale { stroke: #7d8a5c; }
+  .plant.brown { stroke: #6a5536; }
+  .strap { fill: #f6f1e2; stroke: #c9c0a6; stroke-width: 0.5; }
+  .lead { fill: none; stroke: #2b2a26; stroke-width: 0.4; }
+  .letter { font: italic 6px Georgia, serif; fill: #2b2a26; }
+  .foxing { fill: #b89a5e; opacity: 0.22; }
+  figcaption { margin-top: 0.5rem; padding-top: 0.45rem; border-top: 1px solid #b9b098;
+               font-size: 0.78rem; line-height: 1.4; }
+  figcaption b { display: block; font-weight: normal; font-variant: small-caps; letter-spacing: 0.08em; font-size: 0.9rem; }
+  figcaption i { display: block; color: #5c5848; }
+  dl { margin: 1.2rem 0 0; max-width: 30rem; }
+  dt { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; margin-top: 1rem; }
+  dd { margin: 0.2rem 0 0 1.6rem; line-height: 1.55; color: #b9b6ac; }
+  dd em { color: #d9cfa6; }
+  dd code, p code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  footer { margin-top: 3rem; font-size: 0.85rem; font-style: italic; color: #6b7388; max-width: 30rem; }
+  a { color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    html { background: #f1ecdf; color: #1d2433; }
+    h1, h2, a, dt { color: #2f6f5e; }
+    h2 { border-color: #cfc8b6; }
+    p, dd { color: #3d4353; }
+    p.lede, footer { color: #6a6f7d; }
+    dd em, dd code, p code { color: #8a6a1f; }
+    .sheets figure { background: #fbf8ee; box-shadow: 0 1px 0 #cfc8b6, 0 0.3rem 0.8rem rgba(60, 50, 20, 0.18); }
+  }
+  @media (prefers-reduced-motion: reduce) { .sheets figure { transform: none !important; } }
+  @media (forced-colors: active) {
+    .sheets figure { border: 1px solid CanvasText; box-shadow: none; }
+    .plant, .plant.pale, .plant.brown, .lead { stroke: CanvasText; }
+    .letter { fill: CanvasText; }
+    .strap, .foxing { display: none; }
+  }
+  @media print {
+    html { background: #fff; }
+    main { max-width: none; padding: 0; }
+    h1, h2, p, p.lede, dt, dd, dd em, dd code, p code, footer, a { color: #000; }
+    .sheets figure { box-shadow: none; border: 1px solid #000; background: #fff; transform: none !important;
+                     break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The herbarium</h1>
+<p class="lede">Being the plates to A Flora of the High Ground, taken out of the book and mounted, so that
+   they can be looked at without the preface.</p>
+<p>The world was collected over in one season by one person, on foot, from the front. Everything green was
+   taken up, laid between blotting sheets, and put under the heaviest book to hand, which was the Tide
+   Tables. When the sheets were opened there was one plant on every one of them. It was the same plant.</p>
+<p>It is shown here six ways. A flora ought to have more in it than this, and the collector knew it, and
+   went back twice. The six sheets are what came of going back.</p>
+
+<ul class="sheets">
+<li><figure>
+  <svg viewBox="0 0 100 120" role="img" aria-label="a hash, pressed flat, held to the sheet by two paper straps">
+    <circle class="foxing" cx="82" cy="18" r="5"/><circle class="foxing" cx="14" cy="98" r="3"/>
+    <path class="plant" d="M43 18 L35 104 M67 18 L59 104 M20 46 L84 46 M16 76 L80 76"/>
+    <rect class="strap" x="30" y="60" width="14" height="4" transform="rotate(-8 37 62)"/>
+    <rect class="strap" x="56" y="88" width="14" height="4" transform="rotate(6 63 90)"/>
+  </svg>
+  <figcaption><b>I. The habit</b>The whole plant, life size or near it, from the front.
+    <i>High ground, in full sun. Common.</i></figcaption>
+</figure></li>
+<li><figure>
+  <svg viewBox="0 0 100 120" role="img" aria-label="the same hash seen from behind, leaning the other way">
+    <circle class="foxing" cx="20" cy="22" r="4"/>
+    <path class="plant" d="M57 18 L65 104 M33 18 L41 104 M80 46 L16 46 M84 76 L20 76"/>
+    <rect class="strap" x="55" y="60" width="14" height="4" transform="rotate(8 62 62)"/>
+  </svg>
+  <figcaption><b>II. The same, from behind</b>It leans the other way. This is how the collector knew they had
+    got round it. <i>Same station, a few minutes later.</i></figcaption>
+</figure></li>
+<li><figure>
+  <svg viewBox="0 0 100 120" role="img" aria-label="a hash with its four strokes lettered a to d and its middle square lettered e">
+    <path class="plant" d="M43 18 L35 104 M67 18 L59 104 M20 46 L84 46 M16 76 L80 76"/>
+    <path class="lead" d="M42 26 L26 20 M66 26 L82 20 M24 46 L12 36 M20 76 L10 86 M51 61 L88 61"/>
+    <text class="letter" x="20" y="21">a</text><text class="letter" x="84" y="21">b</text>
+    <text class="letter" x="7" y="35">c</text><text class="letter" x="5" y="91">d</text>
+    <text class="letter" x="90" y="63">e</text>
+  </svg>
+  <figcaption><b>III. The parts</b>a, b, the uprights; c, d, the laterals; e, the cell. There are no other
+    parts. <i>The lettering took longer than the drawing.</i></figcaption>
+</figure></li>
+<li><figure>
+  <svg viewBox="0 0 100 120" role="img" aria-label="the middle square of the hash, much enlarged, with nothing in it">
+    <circle class="foxing" cx="78" cy="100" r="6"/>
+    <path class="plant" style="stroke-width: 9" d="M30 4 L24 116 M78 4 L72 116 M4 32 L96 32 M4 88 L96 88"/>
+    <path class="lead" d="M51 60 L51 60.1" style="stroke-width: 1.2; stroke-linecap: round"/>
+  </svg>
+  <figcaption><b>IV. The cell, enlarged</b>The only enclosed ground on the plant. Nothing has been found
+    living in it. The speck is on the lens. <i>&times; 4.</i></figcaption>
+</figure></li>
+<li><figure>
+  <svg viewBox="0 0 100 120" role="img" aria-label="a small plus sign, pressed, labelled as the young plant">
+    <path class="plant pale" style="stroke-width: 4" d="M50 44 L50 82 M31 63 L69 63"/>
+    <rect class="strap" x="43" y="72" width="14" height="4" transform="rotate(-4 50 74)"/>
+    <circle class="foxing" cx="18" cy="16" r="3"/><circle class="foxing" cx="86" cy="58" r="4"/>
+  </svg>
+  <figcaption><b>V. The young plant?</b>One upright, one lateral. Taken for a seedling and mounted as one.
+    It was a plus, and has been written to. <i>Kept, for the query.</i></figcaption>
+</figure></li>
+<li><figure>
+  <svg viewBox="0 0 100 120" role="img" aria-label="a hash gone brown, with one stroke come loose and lying at the foot of the sheet">
+    <path class="plant brown" d="M43 18 L35 104 M67 18 L59 92 M20 46 L84 46"/>
+    <path class="plant brown" d="M22 112 L78 109"/>
+    <rect class="strap" x="30" y="60" width="14" height="4" transform="rotate(-8 37 62)"/>
+    <circle class="foxing" cx="70" cy="70" r="7"/><circle class="foxing" cx="26" cy="30" r="4"/>
+  </svg>
+  <figcaption><b>VI. An old sheet</b>The first one pressed. A lateral has come away and lies at the foot,
+    where it is still counted. <i>Do not tilt.</i></figcaption>
+</figure></li>
+</ul>
+
+<h2>The key</h2>
+<p class="lede">For telling one plant of this world from another. It is short. Start at 1 and go where
+   you are sent.</p>
+<dl>
+  <dt>1.</dt>
+  <dd>Is it land? If it is <code>~</code> or <code>-</code> or <code>.</code> it is water, and this is not
+      the book for it. If it is land, go to 2.</dd>
+  <dt>2.</dt>
+  <dd>Four strokes, crossing in two pairs, leaning a little: <em>the hash</em>. You have finished. If it is
+      round, go to 3. If it is two dots, one over the other, go to 4.</dd>
+  <dt>3.</dt>
+  <dd>Round, and found where the light comes slanting: <em>the hash, in shade</em>. The collector entered
+      <code>o</code> as a second species and held to it for most of an afternoon. Then the afternoon moved
+      on, and the specimen on the table put out four strokes.</dd>
+  <dt>4.</dt>
+  <dd>Two dots, at the edge of the dark: <em>the hash, at dusk</em>, closed for the night. Entered as a
+      third species for rather less time. Come back in the morning and go to 2.</dd>
+</dl>
+<p style="margin-top: 1.6rem">That is the whole flora: one plant, which is three plants at any given
+   moment and one plant if you wait. Nothing on the far side was collected. It was the same far side by the
+   time anyone got there.</p>
+
+<h2>On the pressing</h2>
+<p>A hash presses well. It was flat to begin with, and gives up nothing under the book but a little of its
+   colour, which goes into the blotting sheet and stays there, the right way round on one side and the
+   wrong way round on the other. The blotting sheets were kept. Nobody has said why.</p>
+<p>No sheet has a date. The collector wrote one on the first, looked at it, and saw that it would be wrong
+   by the time the gum was dry.</p>
+
+<footer>The plants are still growing, unpressed, on <a href="./">hello world</a>, where they can be seen
+   in all three states at once by anyone willing to turn it. The book itself is on the shelf there, with the
+   plates still in it. These are the spares.</footer>
+</main>
+</body>
+</html>
