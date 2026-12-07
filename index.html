@@ -22616,6 +22616,219 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="quest">
+<style>
+  /* The adventure. Five places, two things to carry, and one door. It understands about forty words. */
+  #quest { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #quest h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #quest p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #quest p.lede { color: #6b7388; font-style: italic; }
+  #quest .log { border: 1px solid #263048; padding: 0.9rem 1rem 0.2rem; max-height: 19rem; overflow-y: auto;
+                font: 0.85rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  #quest .log p { font: inherit; color: #b9b6ac; margin: 0 0 0.7rem; }
+  #quest .log p.said { color: #d9cfa6; margin-bottom: 0.2rem; }
+  #quest .log p.said::before { content: "> "; color: #6b7388; }
+  #quest .log p.won { color: #7fb7a4; }
+  #quest .log:focus-visible { outline: 1px solid #7fb7a4; }
+  #quest form { display: flex; align-items: baseline; gap: 0.5rem; border: 1px solid #263048; border-top: 0;
+                padding: 0.5rem 1rem; margin: 0 0 1.2rem; font: 0.85rem ui-monospace, Menlo, Consolas, monospace; }
+  #quest form label { color: #6b7388; }
+  #quest form input { flex: 1; min-width: 0; font: inherit; color: #d9cfa6; background: none; border: 0;
+                      border-bottom: 1px solid transparent; padding: 0.2em 0; caret-color: #7fb7a4; }
+  #quest form input:focus { outline: none; border-bottom-color: #3a4560; }
+  #quest .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #quest h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #quest p, #quest .log p { color: #3d4353; }
+    #quest p.lede, #quest .small, #quest form label, #quest .log p.said::before { color: #6a6f7d; }
+    #quest .log, #quest form { border-color: #cfc8b6; }
+    #quest .log p.said, #quest form input { color: #8a6a1f; }
+    #quest .log p.won { color: #2f6f5e; }
+    #quest form input { caret-color: #2f6f5e; }
+    #quest form input:focus { border-bottom-color: #cfc8b6; }
+  }
+  @media print {
+    #quest h2, #quest p, #quest .log p { color: #000; border-color: #000; }
+    #quest .log { max-height: none; border-color: #000; }
+    #quest form { display: none; }
+  }
+</style>
+<h2>The adventure</h2>
+<p class="lede">Everything else here is looked at. This part is gone into. It is the same page, only you
+   are told about it a line at a time and must say where you would like to be next, in one word or two,
+   as people did when machines were hard of hearing.</p>
+<div class="log" role="log" aria-live="polite" aria-label="What has happened so far" tabindex="0">
+<p>You are at the top of a page. A world about the size of a dinner plate turns here, on nothing. Over it
+   somebody has written two words. The page goes on down, a long way.</p>
+</div>
+<form autocomplete="off">
+<label for="quest-say">&gt;</label>
+<input id="quest-say" type="text" maxlength="60" autocapitalize="off" spellcheck="false"
+       enterkeyhint="go" aria-label="What you do next">
+</form>
+<noscript><p class="small">With scripts off there is nobody in here to answer. You are at the top of a page,
+   and may go down it in the ordinary way.</p></noscript>
+<p>It knows the directions, and <i>look</i>, and <i>take</i>, and a few words more that it would rather
+   you found. The whole of it is five places and can be finished in four moves. Nobody finishes it in four
+   moves. There is a comma to be picked up on the way, and it would be strange to walk past it.</p>
+<p class="small">The score is out of one. This was thought generous at the time.</p>
+<script>
+  /* The adventure's whole mind. The map is the page: sky, top, field, turnstile, foot. The door at the foot
+     opens to the oldest word there is and lets out at the top, the page being round. Nothing is saved; shut
+     the page and the comma is back in the grass. */
+  (function () {
+    var root = document.getElementById('quest');
+    if (!root) return;
+    var log = root.querySelector('.log'), form = root.querySelector('form'), box = root.querySelector('input'),
+        at = 'top', moves = 0, score = 0, open = false, waits = 0,
+        lies = { comma: 'field', stop: 'sky' },
+        order = ['sky', 'top', 'field', 'gate', 'foot'],
+        names = { comma: 'a comma', stop: 'a full stop' },
+        rooms = {
+          sky: 'You are up among the stars, which at this range are full stops and asterisks. It is very quiet. A moon shaped like an at sign goes by without a word. The only way is down.',
+          top: 'You are at the top of a page. A world about the size of a dinner plate turns here, on nothing. Over it somebody has written two words. The page goes on down, a long way.',
+          field: 'You are in a long field of headings. They stand in a row down the page, each with a thin line over it, further than you can see. The grass between them has not been cut.',
+          gate: 'You are at a turnstile in a field, with grass on both sides of it. No arm is fitted. Above it are nine small squares. The page goes on down beyond.',
+          foot: 'You are at the foot of the page. There is a colophon, and after it nothing: the page stops the way a pier stops. Set into the last line is a small door.'
+        },
+        things = {
+          world: 'It is mostly sea. It has turned a little since you started looking at it, and will not be hurried.',
+          hello: 'Two words, lower case, no full stop. They were here before anything else was.',
+          words: 'Two words, lower case, no full stop. They were here before anything else was.',
+          moon: 'An at sign, gold. It is on its way round the back and does not stop.',
+          stars: 'Full stops, most of them, and a few asterisks. One of the full stops is loose.',
+          grass: 'Tildes, a careless visitor would say. They would be thinking of the sea.',
+          headings: 'They all begin with The, nearly. You do not have time to read them. Nobody has.',
+          turnstile: 'It would like to be sure of you. It has never been sure of anyone.',
+          squares: 'Coast, moon, sea, stars, a word, nothing, coast, a comma, a word. You have seen most of them on the way down.',
+          colophon: 'It says what the world is set in. Whatever the machine had in the case.',
+          door: 'A small door, the height of one line. No handle and no keyhole. It has the look of a door that is waiting to be spoken to.',
+          comma: 'Small, and warm from the grass. It curls the usual way. It is one of the Commas, and is being very good about this.',
+          stop: 'A full stop. It is heavier than a comma. Whatever sentence it came off is still going.',
+          me: 'You are a visitor. You have that look.'
+        },
+        seen = { world: 'top', hello: 'top', words: 'top', moon: 'sky', stars: 'sky', grass: 'field gate',
+                 headings: 'field', turnstile: 'gate', squares: 'gate', colophon: 'foot', door: 'foot' },
+        alias = { u: 'up', n: 'up', north: 'up', climb: 'up', d: 'down', s: 'down', south: 'down', descend: 'down',
+                  e: 'east', w: 'west', l: 'look', i: 'inventory', inv: 'inventory', x: 'examine', read: 'examine',
+                  get: 'take', pick: 'take', grab: 'take', put: 'drop', leave: 'drop', z: 'wait', hi: 'hello',
+                  greet: 'hello', knock: 'hello', spin: 'turn', push: 'turn', unlock: 'open', q: 'quit',
+                  exit: 'quit', hint: 'help', '?': 'help', plugh: 'xyzzy', enter: 'down', through: 'down' },
+        nouns = { star: 'stop', period: 'stop', dot: 'stop', fullstop: 'stop', point: 'stop', word: 'words',
+                  heading: 'headings', field: 'grass', gate: 'turnstile', square: 'squares', self: 'me',
+                  myself: 'me', page: 'world', globe: 'world', planet: 'world', sign: 'moon', asterisk: 'stars' };
+    function here() {
+      var t = rooms[at], k;
+      if (at === 'foot' && open) t += ' It stands open.';
+      for (k in lies) if (lies[k] === at) t += ' There is ' + names[k] + ' here' + (at === 'sky' ? ', not fastened to anything.' : '.');
+      return t;
+    }
+    function go(step) {
+      var n = order.indexOf(at) + step;
+      if (n < 0) return 'There is no further up. Above the stars the page has a top edge, and above that is whatever your window is kept in.';
+      if (n >= order.length) {
+        if (!open) return 'The page stops here. The small door in the last line is shut, and has no handle. It has the look of a door that is waiting to be spoken to.';
+        at = 'top';
+        return 'You go through the door and are at the top again. ' + here();
+      }
+      var was = at;
+      at = order[n];
+      return (was === 'gate' && step > 0 ? 'You go through the turnstile. It asks nothing. ' : '') + here();
+    }
+    function carried() {
+      var a = [], k;
+      for (k in lies) if (lies[k] === 'you') a.push(names[k]);
+      return a;
+    }
+    function hello() {
+      if (at === 'foot' && !open) {
+        open = true; score = 1; at = 'top';
+        return ['You say hello. The door has heard it before, and opens anyway. Beyond it is the world, turning, with the two words over it. You have come out where you went in. The page was round the whole time.',
+                '*** You have gone round the world *** in ' + (moves === 1 ? 'one move' : moves + ' moves') + ', scoring 1 of a possible 1. The door will stay open now. You may go on walking; it is that kind of place.'];
+      }
+      if (at === 'top') return 'You say hello. The world goes on turning, which from a world is an answer.';
+      if (at === 'sky') return 'You say hello. It does not carry. The moon was not listening and the stars are punctuation.';
+      if (at === 'gate') return 'You say hello. The turnstile says it would still like to see which squares you press.';
+      return 'You say hello. It goes a little way down the page and stops.';
+    }
+    function act(line) {
+      var w = line.toLowerCase().replace(/[^a-z? ]/g, ' ').split(/\s+/).filter(function (s) {
+            return s && !/^(the|a|an|to|at|of|go|walk|run|say|shout|whisper|in|on|with|full)$/.test(s);
+          }),
+          raw = line.toLowerCase(), v, n, a;
+      if (!w.length) return /\b(go|walk|run)\b/.test(raw) ? 'Which way? There is up, and there is down. It is a page.' : /\bsay\b/.test(raw) ? 'You say nothing, clearly.' : 'Beg pardon?';
+      v = alias[w[0]] || w[0];
+      if (v === 'take' && w[1] === 'up') w.splice(1, 1);
+      n = w[1] ? (nouns[w[1]] || w[1]) : '';
+      if (v === 'hello') return hello();
+      if (v === 'up') return go(-1);
+      if (v === 'down') return go(1);
+      if (v === 'east' || v === 'west') return 'The world turns that way and you are not on it. On a page there is up and there is down.';
+      if (v === 'look' && !n) return here();
+      if (v === 'look' || v === 'examine') {
+        if (!n) return 'Examine what?';
+        if (things[n] && (n === 'me' || lies[n] === 'you' || lies[n] === at || (seen[n] || '').indexOf(at) > -1)) return things[n];
+        return things[n] ? 'That is not here. It is somewhere else on the page.' : 'You see nothing of that kind. It is a plain sort of page.';
+      }
+      if (v === 'inventory') {
+        a = carried();
+        return a.length ? 'You are carrying ' + a.join(' and ') + '.' : 'You are carrying nothing. You came as you were.';
+      }
+      if (v === 'take') {
+        if (n === 'world') return at === 'top' ? 'It is on a pin and would rather stay. Besides, you would have nowhere to stand.' : 'It is at the top, and stays there.';
+        if (n === 'moon') return 'It is already round the back.';
+        if (n === 'hello' || n === 'words') return 'They were given to you at the start. You have had them all along.';
+        if (!lies[n]) return n ? 'That is not to be had.' : 'Take what?';
+        if (lies[n] === 'you') return 'You have it already.';
+        if (lies[n] !== at) return 'There is nothing like that within reach.';
+        lies[n] = 'you';
+        return n === 'comma' ? 'Taken. It is warm, and does not struggle. The Commas will hear of this.'
+                             : 'Taken. A sentence somewhere finds it cannot end and carries on, alarmed.';
+      }
+      if (v === 'drop') {
+        if (!lies[n]) return n ? 'You are not holding one.' : 'Drop what?';
+        if (lies[n] !== 'you') return 'You are not holding it.';
+        lies[n] = at;
+        if (n === 'comma' && at === 'sky') return 'You let go of the comma and it stays where it is put. From below it will be taken for a new star, and wished on.';
+        if (n === 'stop' && at === 'foot') return 'You set the full stop after the last line. The page was finished already. Now it knows.';
+        if (n === 'stop' && at === 'top') return 'You put the full stop after the two words. They look at it. They have managed without one all this time, and say they will keep it for best.';
+        if (n === 'comma' && at === 'top') return 'You put the comma between the two words, where some hold that it belongs. Nothing gives way. It was a matter of opinion after all.';
+        return 'Dropped. It lies in the grass, looking like part of the sentence.';
+      }
+      if (v === 'open') return at === 'foot' ? (open ? 'It is open.' : 'It has no handle. Doors of this kind are not opened. They are greeted.') : 'There is nothing here that opens.';
+      if (v === 'turn') return at === 'top' ? 'You give the world a push. It takes it, goes round a little quicker for a moment, and settles to its own speed.' : 'Nothing here turns. The turning is done at the top.';
+      if (v === 'wait') return ++waits % 3 === 0 ? 'Time passes. You are getting good at it.' : 'Time passes. The world turns a little.';
+      if (v === 'score') return 'You have scored ' + score + ' of a possible 1, in ' + moves + (moves === 1 ? ' move.' : ' moves.');
+      if (v === 'help') return 'Try up and down, look, take, drop, examine, inventory, wait, score. One other word is wanted, at the very bottom, and you have known it since before you came in.';
+      if (v === 'xyzzy') return 'Nothing happens. A hollow voice was going to say something and has thought better of it.';
+      if (v === 'quit') return 'There is no way out of here that is not also the way out of the page. You may scroll.';
+      if (v === 'eat') return n === 'comma' && lies.comma === 'you' ? 'You could not. It is looking at you.' : 'You are not as hungry as that.';
+      if (v === 'press') return at === 'gate' ? 'The squares are on the outside of this, where your hand is. In here there is only saying.' : 'Nothing here wants pressing.';
+      return 'That is not a word it has. It has about forty, and you came in knowing the best two.';
+    }
+    function put(text, cls) {
+      var p = document.createElement('p');
+      if (cls) p.className = cls;
+      p.textContent = text;
+      log.appendChild(p);
+    }
+    form.addEventListener('submit', function (e) {
+      var line = box.value.trim(), r, i;
+      e.preventDefault();
+      if (!line) return;
+      box.value = '';
+      moves++;
+      put(line, 'said');
+      r = act(line);
+      if (typeof r === 'string') put(r);
+      else for (i = 0; i < r.length; i++) put(r[i], i ? 'won' : '');
+      while (log.children.length > 60) log.removeChild(log.firstChild);
+      log.scrollTop = log.scrollHeight;
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -22959,6 +23172,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dt class="letter">A</dt>
   <dt>Acrostic, an, double, just above</dt>
   <dd>middle of, consulted, nothing found</dd>
+  <dt>Adventure, an, of five places, just above</dt>
+  <dd>finished in four moves, <i>no entry</i></dd>
   <dt>Alphabet, the, relied on throughout</dt>
   <dd>only seven letters of, strictly needed</dd>
   <dt>Answer, the mason's, <i>see</i> Thursday</dt>
