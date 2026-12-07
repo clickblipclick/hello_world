@@ -23822,6 +23822,101 @@ w over 14 o over 14 r over 10 l over 4 d
    enough to hide anything in, and it would not be the one to find out which of them the page
    could do without.</p>
 </section>
+<section id="moire">
+<style>
+  /* The tracing. Two sheets of the same rings, one laid over the other and slid a little. Each sheet is a
+     single gradient and has nothing on it but circles. The bands that appear are on neither sheet, and so
+     there is no rule here that draws them. Without scripts the upper sheet stays where it was last left. */
+  #moire { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #moire h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #moire p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #moire p.lede { color: #6b7388; font-style: italic; }
+  #moire .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #moire .table { --off: 26px; position: relative; height: 17rem; margin: 1.6rem 0 1rem; overflow: hidden;
+                  background: #ece3cb; border-radius: 1px; box-shadow: 0 0.4rem 0.9rem rgba(0,0,0,0.45);
+                  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #moire .table i { position: absolute; left: 50%; top: 50%; width: 15rem; height: 15rem; margin: -7.5rem 0 0 -7.5rem;
+                    border-radius: 50%;
+                    background: repeating-radial-gradient(circle at center, #1c1a14 0 3px, transparent 3px 8px); }
+  #moire .table i:first-child { transform: translateX(calc(var(--off) / -2)); }
+  #moire .table i + i { transform: translateX(calc(var(--off) / 2)); }
+  #moire label { display: block; font-size: 0.85rem; font-style: italic; color: #6b7388; margin: 0 0 0.3rem; }
+  #moire input { display: block; width: 100%; margin: 0.5rem 0 0; accent-color: #7fb7a4; cursor: ew-resize; }
+  #moire output { display: block; min-height: 3.1em; font-size: 0.95rem; line-height: 1.55; color: #d9cfa6;
+                  border-left: 1px solid #263048; padding-left: 0.9rem; margin: 0 0 1.2rem; }
+  @media (forced-colors: active) { #moire .table i { forced-color-adjust: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #moire h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #moire p { color: #3d4353; }
+    #moire p.lede, #moire .small, #moire label { color: #6a6f7d; }
+    #moire input { accent-color: #2f6f5e; }
+    #moire output { color: #8a6a1f; border-color: #cfc8b6; }
+    #moire .table { box-shadow: 0 0.3rem 0.6rem rgba(60,50,30,0.3); }
+  }
+  @media print {
+    #moire h2, #moire p, #moire output { color: #000; border-color: #000; }
+    #moire .table { box-shadow: none; border: 1px solid #000; }
+    #moire label { display: none; }
+  }
+</style>
+<h2>The tracing</h2>
+<p class="lede">Somebody wanted a copy of the world and had no press, so they laid a thin sheet over it and
+   went round with a pen: the edge first, then a ring inside that, and so on inward until the pen was
+   standing on the middle. Fifteen rings. It was a faithful copy and there was nothing on it.</p>
+<p>The original had been done the same way, it turned out, by somebody earlier. So there are two sheets
+   of rings, alike to the stroke, and the tracing has been left lying on top of the other, not quite
+   square.</p>
+<div class="table" role="img" aria-label="two discs of fine concentric rings, one laid over the other a little to one side. where they overlap, broad dark and pale bands curve away from the middle, though neither disc has any such bands on it"><i></i><i></i></div>
+<label hidden>slide the upper sheet.
+  <input type="range" min="0" max="80" value="26" step="1" aria-describedby="moire-said"></label>
+<output id="moire-said" role="status">The upper sheet was left a little to one side, about three rings over. The wide
+   curved bands are what you came to see. They are not on it.</output>
+<p>Look for them on either sheet alone and there are only rings. The bands are where a ring of one falls in
+   the gap of the other, and then a little further on fails to, and they belong to the disagreement and to
+   nothing else. Lay the sheets exactly true and the disagreement is over: one disc, fifteen rings, and
+   no way of telling that there were ever two.</p>
+<p>They move faster than the paper does. A push the width of one ring sends two new bands out from the
+   middle, and the hand that pushed it feels it has been exaggerated. It has. This is the only instrument
+   here that makes a small difference look larger than it is, and it was not built; it was a spoiled copy.</p>
+<p class="small">The copyist asked which sheet was the world. Nobody could say, and it has been agreed not to
+   lift the top one and find out. Both have the greeting written on the back, in the same hand, where it
+   does not interfere.</p>
+<script>
+  /* The upper sheet takes its place from the slider and from nowhere else. The bands are counted here by
+     the rule they follow, not by looking: there is nothing to look at but two gradients. */
+  (function () {
+    var sec = document.getElementById('moire');
+    if (!sec) return;
+    var table = sec.querySelector('.table'), slide = sec.querySelector('input'), said = sec.querySelector('output');
+    if (!table || !slide || !said) return;
+    var words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+    var trued = 0;
+    function tell() {
+      var d = +slide.value, rings = d / 8, t;
+      table.style.setProperty('--off', d + 'px');
+      if (d === 0) {
+        trued++;
+        t = trued > 1 ? 'True again. One disc. You know better this time, and it still does not show.'
+                      : 'True. One disc, fifteen rings, and no bands at all. There are still two sheets. You would have to be told.';
+      } else if (rings < 1) {
+        t = 'Less than a ring out. No band has formed yet, only a thickening down one side, like a world with weather coming.';
+      } else if (rings > 9.5) {
+        t = 'Ten rings over, and that is the edge of the table. The bands have gone thin and crowded and are nearly rings themselves. Any further and there would be two worlds, side by side, agreeing about nothing.';
+      } else {
+        var n = Math.floor(rings), bands = 2 * n + 1;
+        t = 'The upper sheet is ' + words[n] + (n === 1 ? ' ring' : ' rings') + ' over. About ' + bands +
+            ' pale bands fan out between the two middles' + (n >= 6 ? ', too close now to count with a finger.' : '.') +
+            (n === 1 ? ' Neither sheet has moved by more than the width of a pen.' : '');
+      }
+      said.textContent = t;
+    }
+    slide.parentNode.hidden = false;
+    slide.addEventListener('input', tell);
+    tell();
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
