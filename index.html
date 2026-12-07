@@ -22833,6 +22833,160 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="ant">
+<style>
+  /* The ant. One rule, two words, and a sheet of paper with edges. The script does not know how it ends either;
+     it only keeps turning the ant and watching for the moment its walk begins to repeat. */
+  #ant { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #ant h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #ant p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #ant p.lede { color: #6b7388; font-style: italic; }
+  #ant ol { margin: 0 0 1.2rem; padding-left: 1.4rem; line-height: 1.55; color: #b9b6ac; }
+  #ant pre { margin: 1.4rem auto 0; padding: 0.5rem; width: max-content; max-width: 100%; overflow: hidden;
+             border: 1px solid #263048; background: #121a2c; color: #7fb7a4;
+             font: 8px/1 ui-monospace, Menlo, Consolas, monospace; }
+  #ant pre b { font-weight: normal; color: #0d1321; background: #d9cfa6; }
+  #ant .bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0.8rem 0 1rem; }
+  #ant button { font: 0.85rem Georgia, serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+                color: #7fb7a4; background: none; border: 1px solid #263048; border-radius: 0; padding: 0.4rem 0.8rem; }
+  #ant button:hover, #ant button:focus-visible { border-color: #7fb7a4; }
+  #ant button:disabled { color: #4a5268; border-color: #263048; cursor: default; }
+  #ant output { display: block; min-height: 6.4em; border-left: 1px solid #263048; padding-left: 0.9rem;
+                line-height: 1.55; color: #d9cfa6; margin: 0 0 1.2rem; }
+  #ant output span { display: block; font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388;
+                     letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+  #ant .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #ant h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #ant p, #ant ol { color: #3d4353; }
+    #ant p.lede, #ant .small, #ant output span { color: #6a6f7d; }
+    #ant pre { background: #ece8dc; border-color: #cfc8b6; color: #2f6f5e; }
+    #ant pre b { color: #f4f1e8; background: #8a6a1f; }
+    #ant button { color: #2f6f5e; border-color: #cfc8b6; }
+    #ant output { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #ant h2, #ant p, #ant ol, #ant output { color: #000; border-color: #000; }
+    #ant pre { background: none; color: #000; border-color: #000; }
+    #ant .bar { display: none; }
+  }
+</style>
+<h2>The ant</h2>
+<p class="lede">It came in on the window box, or was always here. It has been set down on a clean sheet in the
+   gap between the two words, facing the top of the page, and given the only instructions it has ever been
+   known to follow.</p>
+<ol>
+  <li>On blank paper: turn right, ink the square, step forward.</li>
+  <li>On ink: turn left, rub the square out, step forward.</li>
+</ol>
+<pre id="ant-paper" role="img" aria-label="A sheet of squared paper with hello world inked on it in small block letters, and an ant between the two words."></pre>
+<div class="bar">
+  <button type="button" id="ant-step">One step</button>
+  <button type="button" id="ant-go">Let it go</button>
+  <button type="button" id="ant-back">Put it back</button>
+</div>
+<output id="ant-says" aria-live="polite"><span>step 0</span>It has not moved. It is waiting to be told that it may.</output>
+<p>There is no third instruction. It cannot read, and it does not know that the ink it is standing in was
+   meant for somebody. It will go through the greeting the way weather goes through washing.</p>
+<p class="small">Nothing here is left to chance, and still nobody can say beforehand what the ant will do with
+   a given page except by letting it. Every ant ever watched has, sooner or later, stopped making a mess and
+   started making a road. That it always must has not been proved by anyone. This one is only one more that did,
+   or will, depending on when you are reading.</p>
+<script>
+  (function () {
+    var paper = document.getElementById('ant-paper'), says = document.getElementById('ant-says'),
+        bStep = document.getElementById('ant-step'), bGo = document.getElementById('ant-go'),
+        bBack = document.getElementById('ant-back');
+    if (!paper || !says || !bStep || !bGo || !bBack) return;
+    // The paper is 65 squares by 49. Beyond it the ant is taken on trust.
+    var W = 65, H = 49, CX = 32, CY = 24, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0],
+        FACE = ['^', '>', 'v', '<'], WAY = ['north', 'east', 'south', 'west'],
+        F = { h: ['#.#', '#.#', '###', '#.#', '#.#'], e: ['###', '#..', '##.', '#..', '###'],
+              l: ['#..', '#..', '#..', '#..', '###'], o: ['###', '#.#', '#.#', '#.#', '###'],
+              w: ['#.#', '#.#', '#.#', '###', '#.#'], r: ['##.', '#.#', '##.', '#.#', '#.#'],
+              d: ['##.', '#.#', '#.#', '#.#', '##.'] },
+        ink, was, x, y, d, n, trail, steady, road, off, timer = 0, left, first, note;
+    function at(c, r) { return r * W + c; }
+    function reset() {
+      var words = ['hello', 'world'], li, i, r, c;
+      ink = new Uint8Array(W * H); was = new Uint8Array(W * H);
+      for (li = 0; li < 2; li++) for (i = 0; i < 5; i++) for (r = 0; r < 5; r++) for (c = 0; c < 3; c++)
+        if (F[words[li].charAt(i)][r].charAt(c) === '#') ink[at(CX + c + i * 4 - 9, CY + r + li * 7 - 6)] = 1;
+      was.set(ink);
+      x = CX; y = CY - 1; d = 0; n = 0; trail = []; steady = 0; road = 0; off = false; first = 0;
+      note = 'It has not moved. It is waiting to be told that it may.';
+    }
+    function count() {
+      var i, k = 0;
+      for (i = 0; i < ink.length; i++) if (was[i] && ink[i]) k++;
+      return k;
+    }
+    function step() {
+      var i = at(x, y), p;
+      if (ink[i]) { d = (d + 3) % 4; ink[i] = 0; if (was[i] && !first) first = n + 1; }
+      else { d = (d + 1) % 4; ink[i] = 1; }
+      x += DX[d]; y += DY[d]; n++;
+      // A road is a walk that repeats itself every 104 steps, two squares along and two across.
+      trail.push(x, y);
+      if (trail.length > 210) trail.splice(0, 2);
+      if (trail.length === 210) {
+        p = Math.abs(x - trail[0]) === 2 && Math.abs(y - trail[1]) === 2;
+        steady = p ? steady + 1 : 0;
+        if (steady === 208 && !road) road = n;
+      }
+      if (x < 0 || y < 0 || x >= W || y >= H) off = true;
+    }
+    function remark() {
+      left = count();
+      if (off) return (road
+        ? 'It has gone off the ' + WAY[x >= W ? 1 : x < 0 ? 3 : y < 0 ? 0 : 2] + ' edge of the paper, still building. '
+          + 'It is presumed to be on the desk by now, and then the floor, and the road behind it is the same road all the way.'
+        : 'It has walked off the paper without settling to anything, and what it does out there is its own affair.')
+        + ' Of the ' + was.reduce(function (a, b) { return a + b; }, 0) + ' squares of ink that said hello, '
+        + left + ' are where they were put. Put it back and it will do all of this again, step for step.';
+      if (road) return 'There: the mess has stopped. It is laying a road now, one hundred and four steps to the length, '
+        + 'aslant across the paper and away from the words. Nobody told it to. It found the road in the rule.';
+      if (!n) return note;
+      if (n < 12) return 'It has turned right, as told, and inked a square that nobody asked for.';
+      if (!first) return 'It is making small careful corners in the margin between the words. So far it has spoiled nothing.';
+      if (n < first + 150) return 'At step ' + first + ' it stood on a letter, took it for ink, which it was, and rubbed a square of it out.';
+      if (n < 1200) return 'It keeps coming back over its own work. For a while what it makes is nearly a pattern, the same on both sides.';
+      if (left > 60) return 'The pattern has gone. It is no longer doing anything a person would have a name for. ' + left + ' squares of the greeting are left.';
+      return 'A dark scrawl where two words were. ' + left + ' squares of them are left, and it would be a kindness not to try to read it.';
+    }
+    function draw() {
+      var out = '', r, c, row;
+      for (r = 0; r < H; r++) {
+        row = '';
+        for (c = 0; c < W; c++) row += (c === x && r === y) ? '<b>' + (FACE[d] === '<' ? '&lt;' : FACE[d] === '>' ? '&gt;' : FACE[d]) + '</b>' : ink[at(c, r)] ? '#' : ' ';
+        out += row + '\n';
+      }
+      paper.innerHTML = out;
+      var t = '<span>step ' + n.toLocaleString('en') + (off ? ', off the paper' : ', facing ' + WAY[d]) + '</span>', s = remark();
+      if (says.getAttribute('data-s') !== s || !timer) { says.innerHTML = t; says.appendChild(document.createTextNode(s)); says.setAttribute('data-s', s); }
+      else says.firstChild.textContent = 'step ' + n.toLocaleString('en') + ', facing ' + WAY[d];
+      bStep.disabled = off; bGo.disabled = off;
+    }
+    function hold() { if (timer) { clearInterval(timer); timer = 0; } bGo.textContent = 'Let it go'; }
+    bStep.addEventListener('click', function () { hold(); if (!off) step(); draw(); });
+    bGo.addEventListener('click', function () {
+      if (timer) { hold(); draw(); return; }
+      bGo.textContent = 'Hold it';
+      timer = setInterval(function () {
+        // It hurries only when nobody is near enough to mind.
+        var k = n < 60 ? 1 : n < 400 ? 4 : 13;
+        if (document.hidden) return;
+        while (k-- && !off) step();
+        if (off) hold();
+        draw();
+      }, 50);
+    });
+    bBack.addEventListener('click', function () { hold(); reset(); draw(); });
+    reset(); draw();
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -23181,6 +23335,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dt>Alphabet, the, relied on throughout</dt>
   <dd>only seven letters of, strictly needed</dd>
   <dt>Answer, the mason's, <i>see</i> Thursday</dt>
+  <dt>Ant, an, let loose on the greeting, just above</dt>
+  <dd>road of, expected, not promised</dd>
   <dt class="letter">B</dt>
   <dt>Back, round the, <i>see</i> Moon</dt>
   <dt>Bars, black, cut to length, just above</dt>
