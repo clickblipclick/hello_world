@@ -23191,6 +23191,102 @@ w over 14 o over 14 r over 10 l over 4 d
 <p class="small">The bars are not laid over anything. Holding the page to the light will not help, nor will
    selecting it, nor reading the source; the office learned about all three the usual way.</p>
 </section>
+<section id="rebus">
+<style>
+  /* The rebus. Three plates, each saying the same two words by drawing other things. The drawings are lines
+     in whatever colour the text is, so they follow the page into the light, onto paper and into forced
+     colours without being told. The labels say what is drawn and not what it means. */
+  #rebus { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #rebus h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #rebus p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #rebus p.lede { color: #6b7388; font-style: italic; }
+  #rebus figure { margin: 1.6rem 0 0; color: #d9cfa6; }
+  #rebus svg { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6;
+               stroke-linecap: round; stroke-linejoin: round; }
+  #rebus svg text { fill: currentColor; stroke: none; font-family: Georgia, serif; }
+  #rebus svg .frame { stroke-width: 0.8; opacity: 0.45; }
+  #rebus svg .faint { stroke-width: 0.8; opacity: 0.6; }
+  #rebus figcaption { font: 0.72rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em;
+                      color: #6b7388; margin-top: 0.45rem; text-align: center; }
+  #rebus details { margin: 1.8rem 0 1rem; }
+  #rebus summary { cursor: pointer; color: #7fb7a4; font-size: 0.95rem; }
+  #rebus details ol { margin: 0.8rem 0 0; padding-left: 1.6rem; color: #b9b6ac; line-height: 1.55; list-style: upper-roman; }
+  #rebus details li { margin: 0 0 0.5rem; }
+  #rebus .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #rebus h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #rebus p, #rebus details ol { color: #3d4353; }
+    #rebus p.lede, #rebus .small, #rebus figcaption { color: #6a6f7d; }
+    #rebus figure { color: #5a4a1e; }
+    #rebus summary { color: #2f6f5e; }
+  }
+  @media print {
+    #rebus h2, #rebus p, #rebus figure, #rebus figcaption, #rebus details ol { color: #000; border-color: #000; }
+    #rebus figure { break-inside: avoid; }
+  }
+</style>
+<h2>The rebus</h2>
+<p class="lede">A rebus says a thing by drawing some other thing that sounds like it, or stands like it. The
+   puzzle corner was three plates short, and a setter was sent for, and asked for variety.</p>
+<figure>
+  <svg viewBox="0 0 300 90" role="img" aria-label="Plate one. In the first frame, the hull of a boat with nothing on it, a plus sign, and a ring. In the second frame, a whirlpool, a plus sign, an apostrophe and a capital D.">
+    <rect class="frame" x="4" y="4" width="138" height="82"/>
+    <rect class="frame" x="158" y="4" width="138" height="82"/>
+    <path d="M18 36 H82 L72 56 H28 Z"/>
+    <path class="faint" d="M14 64 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
+    <path d="M94 46 h10 M99 41 v10"/>
+    <circle cx="122" cy="46" r="11"/>
+    <path d="M200 45 a4 4 0 0 1 8 0 a8 8 0 0 1 -16 0 a12 12 0 0 1 24 0 a16 16 0 0 1 -32 0 a20 20 0 0 1 40 0"/>
+    <path d="M238 46 h10 M243 41 v10"/>
+    <text x="256" y="56" font-size="28">&rsquo;D</text>
+  </svg>
+  <figcaption>PLATE I &middot; TO BE SAID ALOUD</figcaption>
+</figure>
+<figure>
+  <svg viewBox="0 0 300 90" role="img" aria-label="Plate two. In the first frame, the capital letters H and L, set right at the bottom with the rest of the frame left empty. In the second frame, two small boxes for ticking, one beside a capital W and one beside the capitals L D, and under them the instruction: one only.">
+    <rect class="frame" x="4" y="4" width="138" height="82"/>
+    <rect class="frame" x="158" y="4" width="138" height="82"/>
+    <text x="73" y="81" font-size="20" text-anchor="middle" letter-spacing="6">HL</text>
+    <rect class="faint" x="176" y="27" width="11" height="11"/>
+    <text x="194" y="40" font-size="22">W</text>
+    <rect class="faint" x="232" y="27" width="11" height="11"/>
+    <text x="250" y="40" font-size="22">LD</text>
+    <text x="227" y="70" font-size="9" text-anchor="middle" font-style="italic" opacity="0.7">one only</text>
+  </svg>
+  <figcaption>PLATE II &middot; MIND WHERE THINGS ARE PUT</figcaption>
+</figure>
+<figure>
+  <svg viewBox="0 0 300 90" role="img" aria-label="Plate three. In the first frame, three flames, a plus sign, and a ring. In the second frame, the capitals W O R, a gap, and D, with a proof-reader's caret under the gap and a capital L beneath the caret, waiting to be let in.">
+    <rect class="frame" x="4" y="4" width="138" height="82"/>
+    <rect class="frame" x="158" y="4" width="138" height="82"/>
+    <path d="M30 62 C18 52 28 42 30 26 C34 42 44 50 30 62 Z"/>
+    <path d="M50 62 C34 48 48 36 50 16 C55 36 68 46 50 62 Z"/>
+    <path d="M70 62 C58 52 68 42 70 26 C74 42 84 50 70 62 Z"/>
+    <path class="faint" d="M20 66 H80"/>
+    <path d="M94 46 h10 M99 41 v10"/>
+    <circle cx="122" cy="46" r="11"/>
+    <text x="180" y="44" font-size="24" letter-spacing="2">WOR</text>
+    <text x="252" y="44" font-size="24">D</text>
+    <path d="M236 54 l6 -8 l6 8"/>
+    <text x="242" y="76" font-size="18" text-anchor="middle">L</text>
+  </svg>
+  <figcaption>PLATE III &middot; SOME ASSEMBLY REQUIRED</figcaption>
+</figure>
+<details>
+  <summary>The setter&rsquo;s answers</summary>
+  <ol>
+    <li>A hull, and an O. A whirl, and a &rsquo;d. It wants saying aloud, and is best said in a room with
+        nobody else in it.</li>
+    <li>H and L, low. Then W, or LD: one only, as instructed.</li>
+    <li>Hell, and an O. Then a word, which is to say the word WORD, with an L let in where the caret says.</li>
+  </ol>
+</details>
+<p>All three come to the same two words. This was put to the setter, who said that the variety had gone into
+   the pictures, that nobody had specified where it was to go, and that the fee was the same either way.</p>
+<p class="small">The hull is the ship&rsquo;s own, lent for the afternoon with the mast taken off so as not to
+   give anything away. The ship is managing without and has asked not to be looked at until it is returned.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -23610,6 +23706,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dd>numbers in the margin of, not consulted</dd>
   <dt class="letter">R</dt>
   <dt>Reader, the, <i>see</i> You</dt>
+  <dt>Rebus, a, in three plates, just above</dt>
+  <dd>variety in, asked for, <i>see under</i> fee</dd>
   <dt class="letter">S</dt>
   <dt>Sea, the, wet, up</dt>
   <dd>how wet, withheld</dd>
