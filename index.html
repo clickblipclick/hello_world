@@ -960,6 +960,7 @@ a world that will be exactly where they left it.</p>
 <small class="claim" id="door" hidden></small>
 <small class="claim" id="oil" role="status" hidden></small>
 <small class="claim" id="carried" role="status" hidden></small>
+<small class="claim" id="near" role="status" hidden></small>
 <output id="fix" for="globe" aria-live="off">point at it and it will tell you where you are pointing.</output>
 </main>
 <style>
@@ -26954,6 +26955,55 @@ w over 14 o over 14 r over 10 l over 4 d
       }
       if (quiet === 9 && gone - told >= 150) say();
     }, 100);
+  })();
+</script>
+<script>
+  /* The nearer look. A visitor can bring the whole page closer, with two fingers or with the keys that make
+     everything larger, and can step back from it the same way. The world cannot tell a face from a wall, but it
+     can tell this, because the page gets narrower by exactly as much as its dots get bigger. It says so, once
+     the visitor has stopped moving. Being carried to a sharper screen also changes the dots, but leaves the
+     page as wide as it was, and is not mistaken for an approach. Nothing gets finer for being looked at
+     harder: there are only the strokes, and they were all out already. */
+  (function () {
+    var line = document.getElementById('near');
+    if (!line) return;
+    var vv = window.visualViewport;
+    function dots() { return window.devicePixelRatio || 1; }
+    function pinch() { return vv && vv.scale ? vv.scale : 1; }
+    var d0 = dots(), w0 = window.innerWidth, glass = 1, at = 1, told = 1, timer = 0, times = 0, deepest = 1;
+    function how(n) {
+      return n >= 3.9 ? 'four times' : n >= 2.9 ? 'three times' : n >= 1.9 ? 'twice' : n >= 1.4 ? 'half again' : 'a little';
+    }
+    function say() {
+      var t;
+      if (Math.abs(at - told) < 0.08) return;
+      times++;
+      if (at > deepest) deepest = at;
+      if (at > told && at >= 3.9) t = 'that is as near as it is any use coming. you are inside the stroke of one character now, and it is the same colour all the way through.';
+      else if (at > told && at > 1.05 && times === 1) t = 'you have come closer, ' + how(at) + ' as near as you stood. it is made of the same strokes close to. no finer grain was kept back for those who lean in.';
+      else if (at > told && at > 1.05) t = 'closer, ' + how(at) + ' the size it was offered at. the hashes are land from here too. they were never an approximation of anything.';
+      else if (Math.abs(at - 1) < 0.08) t = 'and back to where you stood. it was that size to itself the whole time' + (deepest >= 1.9 ? ', though it noticed the attention.' : '.');
+      else if (at < 1) t = 'you have stepped back. from there it is a smudge with a greeting over it, which is how most worlds are seen, and is not a bad likeness.';
+      else t = 'a step back, but still nearer than you came in. it has not asked you to keep your distance, and will not.';
+      told = at;
+      line.textContent = t;
+      line.hidden = false;
+    }
+    function look() {
+      var d = dots(), w = window.innerWidth;
+      // Bigger dots and a narrower page, in the same proportion, is an approach. Either one alone is something else.
+      if (d !== d0 && w > 0 && w0 > 0) {
+        var by = d / d0, lost = w0 / w;
+        if (Math.abs(by - lost) < 0.12 * by) glass *= by;
+        d0 = d;
+      }
+      w0 = w;
+      at = glass * pinch();
+      clearTimeout(timer);
+      timer = setTimeout(say, 900);
+    }
+    window.addEventListener('resize', look);
+    if (vv && vv.addEventListener) vv.addEventListener('resize', look);
   })();
 </script>
 </body>
