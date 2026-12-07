@@ -21662,6 +21662,213 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="segments">
+<style>
+  /* The display. Ten places, seven bars to a place, the kind of face a clock radio or a petrol pump has.
+     The bars are drawn in the page itself and are lit before any script arrives; the script only lets a
+     visitor put one out or light another, and keeps the count. */
+  #segments { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #segments h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #e0674a; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #segments p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #segments p.lede, #segments p.small { color: #6b7388; font-style: italic; }
+  #segments p.lede { margin-bottom: 1.6rem; }
+  #segments p.small { font-size: 0.85rem; }
+  #segments svg { display: block; width: 100%; height: auto; margin: 0 0 1rem; background: #090d17;
+                  border: 1px solid #263048; border-radius: 4px; }
+  #segments rect { fill: #1b2233; cursor: pointer; transition: fill 0.12s; }
+  #segments rect.lit { fill: #e0674a; }
+  #segments rect:focus-visible { outline: 1px solid #d9cfa6; outline-offset: 1px; }
+  #segments output { display: block; min-height: 3.2em; font-style: italic; line-height: 1.55; color: #d9cfa6;
+                     margin: 0 0 1rem; }
+  #segments table { border-collapse: collapse; margin: 0 0 1.2rem; font: 0.8rem ui-monospace, Menlo, Consolas, monospace;
+                    color: #b9b6ac; }
+  #segments th, #segments td { text-align: left; padding: 0.15rem 1.1rem 0.15rem 0; font-weight: normal; }
+  #segments th { color: #6b7388; font: italic 0.85rem Georgia, serif; }
+  #segments td:first-child { color: #e0674a; }
+  @media (prefers-reduced-motion: reduce) { #segments rect { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #segments h2 { color: #a8402a; border-color: #cfc8b6; }
+    #segments p, #segments table { color: #3d4353; }
+    #segments p.lede, #segments p.small, #segments th { color: #6a6f7d; }
+    #segments output { color: #8a6a1f; }
+    #segments td:first-child { color: #a8402a; }
+  }
+  @media print {
+    #segments h2, #segments p, #segments table, #segments td:first-child, #segments output { color: #000; border-color: #000; }
+    #segments svg { background: none; border-color: #000; }
+    #segments rect { fill: none; stroke: #bbb; stroke-width: 0.3; }
+    #segments rect.lit { fill: #000; stroke: none; }
+  }
+</style>
+<h2>The display</h2>
+<p class="lede">Seven bars to a place, and ten places. It was built for the time and for the price of petrol.</p>
+<svg viewBox="0 0 252 40" role="img" aria-label="hello world, on a display of seven bars to a letter">
+  <g aria-label="h">
+    <rect x="6" y="3" width="12" height="3" rx="1.5"><title>top</title></rect>
+    <rect x="18" y="6" width="3" height="12" rx="1.5"><title>upper right</title></rect>
+    <rect x="18" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower right</title></rect>
+    <rect x="6" y="34" width="12" height="3" rx="1.5"><title>bottom</title></rect>
+    <rect x="3" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower left</title></rect>
+    <rect x="3" y="6" width="3" height="12" rx="1.5" class="lit"><title>upper left</title></rect>
+    <rect x="6" y="18.5" width="12" height="3" rx="1.5" class="lit"><title>middle</title></rect>
+  </g>
+  <g aria-label="E">
+    <rect x="30" y="3" width="12" height="3" rx="1.5" class="lit"><title>top</title></rect>
+    <rect x="42" y="6" width="3" height="12" rx="1.5"><title>upper right</title></rect>
+    <rect x="42" y="22" width="3" height="12" rx="1.5"><title>lower right</title></rect>
+    <rect x="30" y="34" width="12" height="3" rx="1.5" class="lit"><title>bottom</title></rect>
+    <rect x="27" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower left</title></rect>
+    <rect x="27" y="6" width="3" height="12" rx="1.5" class="lit"><title>upper left</title></rect>
+    <rect x="30" y="18.5" width="12" height="3" rx="1.5" class="lit"><title>middle</title></rect>
+  </g>
+  <g aria-label="L">
+    <rect x="54" y="3" width="12" height="3" rx="1.5"><title>top</title></rect>
+    <rect x="66" y="6" width="3" height="12" rx="1.5"><title>upper right</title></rect>
+    <rect x="66" y="22" width="3" height="12" rx="1.5"><title>lower right</title></rect>
+    <rect x="54" y="34" width="12" height="3" rx="1.5" class="lit"><title>bottom</title></rect>
+    <rect x="51" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower left</title></rect>
+    <rect x="51" y="6" width="3" height="12" rx="1.5" class="lit"><title>upper left</title></rect>
+    <rect x="54" y="18.5" width="12" height="3" rx="1.5"><title>middle</title></rect>
+  </g>
+  <g aria-label="L">
+    <rect x="78" y="3" width="12" height="3" rx="1.5"><title>top</title></rect>
+    <rect x="90" y="6" width="3" height="12" rx="1.5"><title>upper right</title></rect>
+    <rect x="90" y="22" width="3" height="12" rx="1.5"><title>lower right</title></rect>
+    <rect x="78" y="34" width="12" height="3" rx="1.5" class="lit"><title>bottom</title></rect>
+    <rect x="75" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower left</title></rect>
+    <rect x="75" y="6" width="3" height="12" rx="1.5" class="lit"><title>upper left</title></rect>
+    <rect x="78" y="18.5" width="12" height="3" rx="1.5"><title>middle</title></rect>
+  </g>
+  <g aria-label="o">
+    <rect x="102" y="3" width="12" height="3" rx="1.5"><title>top</title></rect>
+    <rect x="114" y="6" width="3" height="12" rx="1.5"><title>upper right</title></rect>
+    <rect x="114" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower right</title></rect>
+    <rect x="102" y="34" width="12" height="3" rx="1.5" class="lit"><title>bottom</title></rect>
+    <rect x="99" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower left</title></rect>
+    <rect x="99" y="6" width="3" height="12" rx="1.5"><title>upper left</title></rect>
+    <rect x="102" y="18.5" width="12" height="3" rx="1.5" class="lit"><title>middle</title></rect>
+  </g>
+  <g aria-label="w">
+    <rect x="138" y="3" width="12" height="3" rx="1.5"><title>top</title></rect>
+    <rect x="150" y="6" width="3" height="12" rx="1.5" class="lit"><title>upper right</title></rect>
+    <rect x="150" y="22" width="3" height="12" rx="1.5"><title>lower right</title></rect>
+    <rect x="138" y="34" width="12" height="3" rx="1.5" class="lit"><title>bottom</title></rect>
+    <rect x="135" y="22" width="3" height="12" rx="1.5"><title>lower left</title></rect>
+    <rect x="135" y="6" width="3" height="12" rx="1.5" class="lit"><title>upper left</title></rect>
+    <rect x="138" y="18.5" width="12" height="3" rx="1.5"><title>middle</title></rect>
+  </g>
+  <g aria-label="o">
+    <rect x="162" y="3" width="12" height="3" rx="1.5"><title>top</title></rect>
+    <rect x="174" y="6" width="3" height="12" rx="1.5"><title>upper right</title></rect>
+    <rect x="174" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower right</title></rect>
+    <rect x="162" y="34" width="12" height="3" rx="1.5" class="lit"><title>bottom</title></rect>
+    <rect x="159" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower left</title></rect>
+    <rect x="159" y="6" width="3" height="12" rx="1.5"><title>upper left</title></rect>
+    <rect x="162" y="18.5" width="12" height="3" rx="1.5" class="lit"><title>middle</title></rect>
+  </g>
+  <g aria-label="r">
+    <rect x="186" y="3" width="12" height="3" rx="1.5"><title>top</title></rect>
+    <rect x="198" y="6" width="3" height="12" rx="1.5"><title>upper right</title></rect>
+    <rect x="198" y="22" width="3" height="12" rx="1.5"><title>lower right</title></rect>
+    <rect x="186" y="34" width="12" height="3" rx="1.5"><title>bottom</title></rect>
+    <rect x="183" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower left</title></rect>
+    <rect x="183" y="6" width="3" height="12" rx="1.5"><title>upper left</title></rect>
+    <rect x="186" y="18.5" width="12" height="3" rx="1.5" class="lit"><title>middle</title></rect>
+  </g>
+  <g aria-label="L">
+    <rect x="210" y="3" width="12" height="3" rx="1.5"><title>top</title></rect>
+    <rect x="222" y="6" width="3" height="12" rx="1.5"><title>upper right</title></rect>
+    <rect x="222" y="22" width="3" height="12" rx="1.5"><title>lower right</title></rect>
+    <rect x="210" y="34" width="12" height="3" rx="1.5" class="lit"><title>bottom</title></rect>
+    <rect x="207" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower left</title></rect>
+    <rect x="207" y="6" width="3" height="12" rx="1.5" class="lit"><title>upper left</title></rect>
+    <rect x="210" y="18.5" width="12" height="3" rx="1.5"><title>middle</title></rect>
+  </g>
+  <g aria-label="d">
+    <rect x="234" y="3" width="12" height="3" rx="1.5"><title>top</title></rect>
+    <rect x="246" y="6" width="3" height="12" rx="1.5" class="lit"><title>upper right</title></rect>
+    <rect x="246" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower right</title></rect>
+    <rect x="234" y="34" width="12" height="3" rx="1.5" class="lit"><title>bottom</title></rect>
+    <rect x="231" y="22" width="3" height="12" rx="1.5" class="lit"><title>lower left</title></rect>
+    <rect x="231" y="6" width="3" height="12" rx="1.5"><title>upper left</title></rect>
+    <rect x="234" y="18.5" width="12" height="3" rx="1.5" class="lit"><title>middle</title></rect>
+  </g>
+</svg>
+<output aria-live="polite">Thirty-six bars lit of seventy. A little over half the display is working, and all of the greeting.</output>
+<p>A display like this one knows ten figures perfectly and has to be talked into anything else. The greeting
+   goes onto it in whatever case will fit: a small <i>h</i>, because a capital would be taken for something
+   else; a capital <i>E</i>, because seven bars cannot make a small one without making a nine fall over; two
+   capital <i>L</i>s, because a small one is a single upright and would be read as a one, standing on the wrong
+   side. The <i>o</i>s sit low. The <i>d</i> is small for the same reason the <i>h</i> is: the capital is a
+   nought.</p>
+<p>The <i>w</i> cannot be done. It wants two valleys and there is room for one. What stands in its place is
+   three bars that do not touch, upper left, upper right and the floor, which is the mark
+   agreed on by people who have had to agree on one. Nobody reads it as a <i>w</i>. Everybody, coming to it
+   between an <i>o</i> and an <i>o</i>, knows what was meant, and the display is content to be understood
+   rather than read.</p>
+<table>
+  <tr><th>place</th><th>bars</th><th>what it would rather be</th></tr>
+  <tr><td>h</td><td>4</td><td>a 4 with its hat off</td></tr>
+  <tr><td>E</td><td>5</td><td>nothing; it is happy</td></tr>
+  <tr><td>L L L</td><td>3 each</td><td>the corner of a 0</td></tr>
+  <tr><td>o o</td><td>4 each</td><td>the lower half of an 8</td></tr>
+  <tr><td>w</td><td>3</td><td>a w</td></tr>
+  <tr><td>r</td><td>2</td><td>finished</td></tr>
+  <tr><td>d</td><td>5</td><td>a 6, seen in a mirror</td></tr>
+</table>
+<p class="small">The comma and the exclamation mark were left off. A display of this kind has a point, low on
+   the right of each place, and that is all the punctuation it was given; it is kept for money. Any bar may
+   be touched, to put it out or to light it. The display does not keep the change, and comes back as it was
+   with the page.</p>
+<script>
+  (function () {
+    var sec = document.getElementById('segments'), out = sec.querySelector('output'),
+        bars = sec.querySelectorAll('rect'), first = [], i,
+        words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'],
+        tens = ['', 'Ten', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy'],
+        teens = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    function say(n) {
+      if (n < 10) return words[n];
+      if (n < 20) return teens[n - 10];
+      return tens[Math.floor(n / 10)] + (n % 10 ? '-' + words[n % 10].toLowerCase() : '');
+    }
+    function tell() {
+      var lit = 0, off = 0, j, t;
+      for (j = 0; j < bars.length; j++) {
+        var on = bars[j].classList.contains('lit');
+        if (on) lit++;
+        if (on !== first[j]) off++;
+        bars[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      t = say(lit) + (lit === 1 ? ' bar' : ' bars') + ' lit of seventy. ';
+      if (!off) t += 'Just as it was. The greeting is all there, w and all.';
+      else if (lit === 70) t = 'All seventy. It says 8888888888, which is what every display says when it is being tested and has nothing on its mind.';
+      else if (lit === 0) t = 'No bars lit. This is how it reads from the night side, and it is still plugged in.';
+      else if (off === 1) t += 'One bar out of true. From across a forecourt nobody would know.';
+      else if (off < 6) t += say(off) + ' bars are not where they were. It is still nearer the greeting than anything else.';
+      else if (off < 20) t += say(off) + ' bars from the greeting, and beginning to look like a price.';
+      else t += say(off) + ' bars from the greeting. Whatever this says now, it says it in your hand.';
+      out.textContent = t;
+    }
+    function flip(e) {
+      if (e.type === 'keydown') {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+      }
+      this.classList.toggle('lit');
+      tell();
+    }
+    for (i = 0; i < bars.length; i++) {
+      first.push(bars[i].classList.contains('lit'));
+      bars[i].setAttribute('tabindex', '0');
+      bars[i].setAttribute('role', 'button');
+      bars[i].addEventListener('click', flip);
+      bars[i].addEventListener('keydown', flip);
+    }
+  })();
+</script>
+</section>
 <section id="reviews">
 <style>
   /* Reviews. Nothing here moves or is counted by a script. The stars are type, the average was done by hand. */
