@@ -1,0 +1,54 @@
+#EXTM3U
+#PLAYLIST:hello world, an evening of
+#
+# A programme. Everything on this site that takes time to happen, put in
+# an order, for a machine that plays one thing after another. A line that
+# begins with a hash is not played. On this world a hash is high ground,
+# and it is not played either. It is only gone over.
+#
+# The files are next door, and are asked for by name. Kept on its own in
+# some other room, this list is a bill for a concert with nobody in it.
+#
+# Doors: when you open them. Dress: as you are.
+
+# I. Overture. Eleven numbers, struck as they stood. Most of it is above
+# the end of the piano. The last note is held, there being nothing after
+# it to hurry for.
+#EXTINF:8,nobody - the greeting, in the form of keys
+world.mid
+
+# II. The world, read out sideways down a wire. Not pleasant. The loud
+# part is the Hash. Patrons with instruments that draw sound may watch.
+# The rest are thanked for their patience, which is needed for thirteen
+# seconds.
+#EXTINF:13,the world - itself, a column at a time
+world.wav
+
+# Interval. One turn, in silence. Some machines will show it and some
+# will stand and wait six seconds in the dark, which is also an interval.
+# No ices. There is ice at either end of the world, and it is not for sale.
+#EXTINF:6,the world - once round
+world.gif
+
+# III. The feature. One reel, silent, with titles. The world took no
+# direction and is very good in it.
+#EXTINF:27,the picture house - hello, world
+world.webm
+
+# IV. Encore, by no request. The same reel out of the other tin. A machine
+# that could not open the first tin has so far seen no picture at all, and
+# for that machine this is the feature, and the item above was a second
+# interval.
+#EXTINF:27,the picture house - hello, world (the other tin)
+world.mp4
+
+# That is the programme: a minute and twenty-one seconds, intervals
+# included. Set to repeat, it is the only thing here that goes round by
+# being asked to. The world does it unasked and has not noticed the
+# difference.
+#
+# Nothing in the evening is the two words said aloud by a voice. One was
+# sought. The chatter at the end of item II is the nearest there is, and
+# it was a picture at the time.
+#
+# Carriages at a minute and twenty-two.
