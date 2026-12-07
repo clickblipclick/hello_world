@@ -22987,6 +22987,124 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="vigil">
+<style>
+  /* The vigil. A machine left alone with a page puts its own light out, and the one thing a page may ask of it
+     is that it should not, for a while. The asking is done only when the visitor presses, and the machine may
+     say no. It takes its promise back by itself the moment the page is no longer in front of anyone, and the
+     page does not ask again behind the visitor's back. Nothing is counted but the minutes, and they are not kept. */
+  #vigil { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #vigil h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #vigil p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #vigil p.lede { color: #6b7388; font-style: italic; }
+  #vigil .bar { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0 1.2rem; }
+  #vigil .lamp { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1px solid #3a4560;
+                 background: none; transition: background 1.2s, box-shadow 1.2s, border-color 1.2s; }
+  #vigil.lit .lamp { background: #d9cfa6; border-color: #d9cfa6; box-shadow: 0 0 0.9rem 0.2rem rgba(217, 207, 166, 0.45); }
+  #vigil button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #vigil button:hover, #vigil button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #vigil output { display: block; min-height: 3.2em; font-size: 0.95rem; line-height: 1.55; color: #d9cfa6;
+                  border-left: 1px solid #263048; padding-left: 0.9rem; margin: 0 0 1.2rem; }
+  #vigil output:empty { display: none; }
+  #vigil .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #vigil .lamp { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #vigil h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #vigil p { color: #3d4353; }
+    #vigil p.lede, #vigil .small { color: #6a6f7d; }
+    #vigil .lamp { border-color: #b9b2a0; }
+    #vigil.lit .lamp { background: #c9952a; border-color: #8a6a1f; box-shadow: 0 0 0.9rem 0.2rem rgba(201, 149, 42, 0.4); }
+    #vigil button { color: #2f6f5e; border-color: #2f6f5e; }
+    #vigil button:hover, #vigil button:focus-visible { background: #2f6f5e; color: #fff; }
+    #vigil output { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #vigil h2, #vigil p, #vigil output { color: #000; border-color: #000; }
+    #vigil .bar { display: none; }
+  }
+</style>
+<h2>The vigil</h2>
+<p class="lede">A machine left alone with a page puts its light out after a while. It is not rudeness. It was
+   told to spare the lamp, and does. The world goes on turning in the dark, which it does not mind, having
+   turned for some time before anybody looked.</p>
+<p>If you would rather it were not left like that, you can sit up with it. Press, and your machine is asked
+   to keep its light on for as long as this page is in front of you. Nothing more is asked of the machine,
+   and nothing at all of you. You need not look. It is enough that the world could be seen if anyone did.</p>
+<div class="bar"><i class="lamp" aria-hidden="true"></i><button type="button" id="situp" aria-pressed="false" hidden>Sit up with it</button></div>
+<output id="watchkept" role="status"></output>
+<noscript><p>Without the current there is nobody to do the asking, and the lamp is your machine&rsquo;s own
+   affair. The world will be standing still in any case, and a thing standing still is easily sat up with.</p></noscript>
+<p>The promise is a small one and the machine takes it back by itself. Turn to another window, or put the
+   thing in your pocket, and the light is its own again at once. The page will not ask a second time behind
+   your back. It will tell you, when you return, how long you managed.</p>
+<p class="small">No watch is written down. There would be no telling a long vigil from a visitor who fell
+   asleep with the lamp on, and the world would rather not know which it has mostly had.</p>
+<script>
+// The vigil. One request, made on the press and not before; one release, by the hand or by the machine.
+(function () {
+  var room = document.getElementById('vigil'), btn = document.getElementById('situp');
+  var out = document.getElementById('watchkept');
+  if (!room || !btn || !out) return;
+  if (!navigator.wakeLock || !navigator.wakeLock.request) {
+    out.textContent = 'This machine does not make promises of that kind, or not to pages. It will put its ' +
+      'light out when it sees fit. You may still sit up; it will only have to be done by touching the glass now and then.';
+    return;
+  }
+  var ONES = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+              'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  var TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty'];
+  function say(n) {
+    if (n < 20) return ONES[n];
+    if (n < 60) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+    return String(n);
+  }
+  function span(ms) {
+    var m = Math.floor(ms / 60000), h = Math.floor(m / 60);
+    if (m < 1) return 'less than a minute';
+    m %= 60;
+    var mins = m ? say(m) + (m === 1 ? ' minute' : ' minutes') : '';
+    if (!h) return mins;
+    return (h === 1 ? 'an hour' : say(h) + ' hours') + (mins ? ' and ' + mins : '');
+  }
+  var lock = null, since = 0, timer = 0, byHand = false, last = '';
+  function put(s) { if (s !== last) { last = s; out.textContent = s; } }
+  function tell() { put('The light is being kept. You have sat up ' + span(Date.now() - since) + '.'); }
+  function over() {
+    var sat = span(Date.now() - since);
+    clearInterval(timer);
+    lock = null;
+    room.classList.remove('lit');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.textContent = 'Sit up with it';
+    put(byHand
+      ? 'You sat up ' + sat + ' and then said goodnight, which is the proper way to leave. Most do not sit up ' +
+        'at all, and are not thought the less of.'
+      : 'You looked away after ' + sat + ', and the machine took its promise back, as it is entitled to. ' +
+        'The world was in the dark, or might have been, for the rest. It has not mentioned it.');
+    byHand = false;
+  }
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    if (lock) { byHand = true; lock.release(); return; }
+    navigator.wakeLock.request('screen').then(function (kept) {
+      lock = kept;
+      since = Date.now();
+      room.classList.add('lit');
+      btn.setAttribute('aria-pressed', 'true');
+      btn.textContent = 'Say goodnight';
+      tell();
+      timer = setInterval(tell, 5000);
+      kept.addEventListener('release', over);
+    }, function () {
+      put('Your machine was asked, and would rather not. It is low, perhaps, or has been told to save itself. ' +
+          'That is a good reason and the world has no better one to set against it. It has been in the dark before.');
+    });
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -23419,6 +23537,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dd>promised before, same place</dd>
   <dt>Tuesday, attended on, just above</dt>
   <dt class="letter">W</dt>
+  <dt>Watch, kept, by the visitor&rsquo;s own lamp, a little way up</dt>
+  <dd>not kept, the commoner case, <i>no entry</i></dd>
   <dt>World, the, <i>passim</i></dt>
   <dd>hello to, <i>see</i> Hello</dd>
   <dd>smaller than expected, by how much struck out</dd>
