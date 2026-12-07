@@ -23586,6 +23586,173 @@ w over 14 o over 14 r over 10 l over 4 d
 </script>
 <noscript><p class="small">Without a script the hand has no warmth in it, and only the lamp will do.</p></noscript>
 </section>
+<section id="teller">
+<style>
+  /* The fortune teller. One square of paper folded into the thing children work with four fingers: four
+     flaps outside, eight numbers inside, eight fortunes under those. It opens two ways, and each way
+     shows four of the numbers. Everything it will ever say is written under its flaps before anyone
+     chooses, and is listed in the page for printers and for those without a script. */
+  #teller { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #teller h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #teller p, #teller ol { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #teller p.lede { color: #6b7388; font-style: italic; }
+  #teller .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #teller svg { display: block; width: 13rem; max-width: 70%; height: auto; margin: 1.8rem auto 1.2rem;
+                transition: transform 0.22s ease-in-out; filter: drop-shadow(0 0.4rem 0.7rem rgba(0,0,0,0.45)); }
+  #teller svg[data-way="a"] { transform: scale(0.8, 1); }
+  #teller svg[data-way="b"] { transform: scale(1, 0.8); }
+  #teller svg[data-way="shut"] { transform: scale(0.82); }
+  #teller svg polygon, #teller svg rect { fill: #ece3cb; stroke: #a8997a; stroke-width: 1; }
+  #teller svg text { font: 22px Georgia, serif; fill: #5a4a2c; text-anchor: middle; dominant-baseline: central; }
+  #teller svg .out text { font-size: 15px; letter-spacing: 0.08em; font-variant: small-caps; }
+  #teller svg[data-way="shut"] .in, #teller svg:not([data-way="shut"]) .out { display: none; }
+  #teller svg[data-way="a"] .b polygon, #teller svg[data-way="b"] .a polygon { fill: #b3a98f; }
+  #teller svg[data-way="a"] .b text, #teller svg[data-way="b"] .a text { fill: transparent; }
+  #teller svg .up polygon { fill: #f7efd9; stroke: #7a4a1c; }
+  #teller .said { min-height: 1.6em; text-align: center; color: #d9cfa6;
+                  font: 0.85rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; }
+  #teller .ask { text-align: center; color: #6b7388; font-style: italic; margin-bottom: 0.6rem; }
+  #teller .picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0 0 1.4rem; }
+  #teller button { font: 1rem Georgia, serif; font-variant: small-caps; letter-spacing: 0.08em; min-width: 3rem;
+                   padding: 0.4rem 0.9rem; color: #e8e6df; background: none; border: 1px solid #7fb7a4;
+                   border-radius: 2px; cursor: pointer; }
+  #teller button:hover, #teller button:focus-visible { background: #1a2338; }
+  #teller button:disabled { color: #6b7388; border-color: #263048; cursor: default; }
+  #teller .fortune { border-left: 1px solid #263048; padding-left: 0.9rem; color: #d9cfa6; min-height: 3.1em; }
+  #teller.live .under { display: none; }
+  @media (prefers-reduced-motion: reduce) { #teller svg { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #teller h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #teller p, #teller ol { color: #3d4353; }
+    #teller p.lede, #teller .small, #teller .ask { color: #6a6f7d; }
+    #teller .said, #teller .fortune { color: #8a6a1f; border-color: #cfc8b6; }
+    #teller button { color: #3d4353; border-color: #2f6f5e; }
+    #teller button:hover, #teller button:focus-visible { background: #e6e0cf; }
+    #teller button:disabled { color: #9a9daa; border-color: #cfc8b6; }
+    #teller svg { filter: drop-shadow(0 0.3rem 0.5rem rgba(60,50,30,0.3)); }
+  }
+  @media print {
+    #teller h2, #teller p, #teller ol { color: #000; border-color: #000; }
+    #teller svg, #teller .said, #teller .ask, #teller .picks, #teller .fortune { display: none; }
+    #teller.live .under { display: block; }
+  }
+</style>
+<h2>The fortune teller</h2>
+<p class="lede">Folded from one square of paper by someone who should have been listening. It is worked
+   with two fingers and two thumbs and has four words on the outside, which were the only four to hand.</p>
+<p>Choose a word, and it is spelled out, the paper opening one way and then the other for each letter.
+   Then choose a number from those showing, and it is counted. Then choose once more, and that flap is
+   lifted, and what is under it is yours.</p>
+<svg id="teller-paper" data-way="shut" viewBox="0 0 200 200" aria-hidden="true">
+  <g class="out">
+    <rect x="0" y="0" width="100" height="100"/><text x="50" y="50">hello</text>
+    <rect x="100" y="0" width="100" height="100"/><text x="150" y="50">world</text>
+    <rect x="0" y="100" width="100" height="100"/><text x="50" y="150">land</text>
+    <rect x="100" y="100" width="100" height="100"/><text x="150" y="150">sea</text>
+  </g>
+  <g class="in">
+    <g class="a"><polygon points="100,100 0,0 100,0"/><text x="67" y="30">1</text></g>
+    <g class="a"><polygon points="100,100 100,0 200,0"/><text x="133" y="30">2</text></g>
+    <g class="b"><polygon points="100,100 200,0 200,100"/><text x="170" y="67">3</text></g>
+    <g class="b"><polygon points="100,100 200,100 200,200"/><text x="170" y="133">4</text></g>
+    <g class="a"><polygon points="100,100 200,200 100,200"/><text x="133" y="170">5</text></g>
+    <g class="a"><polygon points="100,100 100,200 0,200"/><text x="67" y="170">6</text></g>
+    <g class="b"><polygon points="100,100 0,200 0,100"/><text x="30" y="133">7</text></g>
+    <g class="b"><polygon points="100,100 0,100 0,0"/><text x="30" y="67">8</text></g>
+  </g>
+</svg>
+<p class="said" id="teller-said" aria-hidden="true"></p>
+<p class="ask" id="teller-ask"></p>
+<div class="picks" id="teller-picks"></div>
+<p class="fortune" id="teller-fortune" aria-live="polite"></p>
+<ol class="under">
+  <li>You will be greeted. It has already happened, and the paper is taking the credit.</li>
+  <li>A small round thing will go on turning without any help from you. Let it.</li>
+  <li>You will travel no distance at all today and arrive regardless.</li>
+  <li>Somebody you have never met has said hello to you. Believe it. It was meant.</li>
+  <li>You will go further down a page than you intended, and not for the last time.</li>
+  <li>The moon will come round again. This is the safest fortune in the paper, and six is where the
+      nervous are known to look.</li>
+  <li>You will be asked to pick a number and will pick the one you always pick.</li>
+  <li>There is nothing written under this flap. The folder ran out of fortunes at seven and hoped
+      that eight would not come up. Take any of the others; they were not going to be checked.</li>
+</ol>
+<p class="small">Hello and world have five letters each, and leave the paper open the same way, so that
+   it cannot tell which of them was chosen. It has been folded and unfolded a great many times over this
+   and has reached no conclusion. Land and sea it can tell apart, which is more than can be said for
+   some of the coastline further up.</p>
+<script>
+  (function () {
+    var box = document.getElementById('teller'), paper = document.getElementById('teller-paper'),
+        said = document.getElementById('teller-said'), ask = document.getElementById('teller-ask'),
+        picks = document.getElementById('teller-picks'), out = document.getElementById('teller-fortune');
+    if (!box || !paper || !picks || !box.querySelectorAll) return;
+    var under = box.querySelectorAll('.under li'), flaps = paper.querySelectorAll('.in g'),
+        names = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'],
+        still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        way = 'shut', turns = 0, told = 0, timer = 0;
+    box.className = 'live';
+    function offer(labels, question, chosen) {
+      picks.textContent = '';
+      ask.textContent = question;
+      labels.forEach(function (label) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.addEventListener('click', function () { chosen(label); });
+        picks.appendChild(b);
+      });
+    }
+    function hush() {
+      [].forEach.call(picks.querySelectorAll('button'), function (b) { b.disabled = true; });
+    }
+    // One move of the fingers. The first opens it north and south; after that it only ever alternates.
+    function move() { way = way === 'a' ? 'b' : 'a'; paper.setAttribute('data-way', way); }
+    function count(steps, then) {
+      var i = 0;
+      hush();
+      said.textContent = '';
+      function step() {
+        if (i === steps.length) { then(); return; }
+        move();
+        said.textContent += (i ? ' · ' : '') + steps[i++];
+        timer = setTimeout(step, still ? 0 : 420);
+      }
+      step();
+    }
+    function showing() { return way === 'a' ? ['1', '2', '5', '6'] : ['3', '4', '7', '8']; }
+    function number() {
+      turns++;
+      if (turns === 1) offer(showing(), 'Now a number, from the four it is showing.', function (n) {
+        count(names.slice(0, +n), number);
+      });
+      else offer(showing(), 'And once more. This one is not counted. It is lifted.', lift);
+    }
+    function lift(n) {
+      hush();
+      told++;
+      flaps[n - 1].setAttribute('class', flaps[n - 1].getAttribute('class') + ' up');
+      said.textContent = 'under ' + names[n - 1];
+      out.textContent = under[n - 1].textContent.replace(/\s+/g, ' ');
+      offer(['fold it up'], told > 2 ? 'It will go on doing this for as long as it is asked, and the paper is getting soft at the creases.'
+                                     : 'That is the fortune. It can be folded up and asked again, and may say something else.', start);
+    }
+    function start() {
+      clearTimeout(timer);
+      way = 'shut'; turns = 0;
+      paper.setAttribute('data-way', way);
+      [].forEach.call(flaps, function (g) { g.setAttribute('class', g.getAttribute('class').replace(' up', '')); });
+      said.textContent = '';
+      if (!told) out.textContent = '';
+      offer(['hello', 'world', 'land', 'sea'], 'Choose a word.', function (w) { count(w.split(''), number); });
+    }
+    start();
+  })();
+</script>
+<noscript><p class="small">Without a script there are no fingers in it, and the paper lies flat with all
+   eight fortunes showing. Choosing is then a matter of honour.</p></noscript>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -23956,6 +24123,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dt>Fair, a, did not come back for its machine, a long way up</dt>
   <dt>Flag, the visitor&rsquo;s, where it was planted, a little way up</dt>
   <dd>none planted, <i>tick twice</i></dd>
+  <dt>Fortune, a, folded from one square of paper, just above</dt>
+  <dd>the eighth, not written, the folder having run out at seven</dd>
   <dt>Fossil, in the lower Hash, kept its appointment, up</dt>
   <dd>cannot be scratched, having been through worse</dd>
   <dt>Front, a, put on the newspaper, just above</dt>
