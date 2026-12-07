@@ -21662,6 +21662,136 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="reviews">
+<style>
+  /* Reviews. Nothing here moves or is counted by a script. The stars are type, the average was done by hand. */
+  #reviews { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #reviews h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #d9cfa6; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #reviews p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #reviews p.lede { color: #6b7388; font-style: italic; }
+  #reviews .mean { border-left: 1px solid #263048; padding-left: 0.9rem; margin: 1.4rem 0 2rem; }
+  #reviews article { margin: 0 0 2rem; }
+  #reviews .stars { font-size: 1.05rem; letter-spacing: 0.18em; color: #d9cfa6; margin: 0 0 0.15rem; white-space: nowrap; }
+  #reviews .stars i { font-style: normal; color: #3a4560; }
+  #reviews .stars b { font-weight: normal; color: #c9a0b4; }
+  #reviews .head { font-variant: small-caps; font-size: 1.15rem; letter-spacing: 0.06em; color: #e8e6df; margin: 0 0 0.3rem; }
+  #reviews .by { font-size: 0.85rem; color: #6b7388; font-style: italic; margin: -0.5rem 0 0; }
+  #reviews .house { font-size: 0.9rem; color: #6b7388; border-left: 1px solid #263048; margin: 0.8rem 0 0 0.9rem;
+                    padding-left: 0.9rem; }
+  #reviews .house::before { content: "The house replies: "; font-style: italic; color: #7fb7a4; }
+  #reviews a { color: #7fb7a4; }
+  #reviews .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #reviews h2, #reviews .stars { color: #8a6a1f; }
+    #reviews h2, #reviews .mean, #reviews .house { border-color: #cfc8b6; }
+    #reviews p { color: #3d4353; }
+    #reviews .head { color: #1c2333; }
+    #reviews p.lede, #reviews .by, #reviews .house, #reviews .small { color: #6a6f7d; }
+    #reviews .stars i { color: #cfc8b6; }
+    #reviews .stars b { color: #8a4666; }
+    #reviews a, #reviews .house::before { color: #2f6f5e; }
+  }
+  @media print {
+    #reviews h2, #reviews p, #reviews .stars, #reviews .stars i, #reviews .stars b, #reviews .head { color: #000; border-color: #000; }
+    #reviews article { break-inside: avoid; }
+  }
+</style>
+<h2>Reviews</h2>
+<p class="lede">The world has been open for some time, and people have been. A few said so afterwards, as people
+   now do, in stars. These are the ordinary five and are not to be confused with the ones overhead, which
+   are not awarded and cannot be taken back.</p>
+<p class="mean">Nine reviews. They come to three and seven-ninths out of five. Leaving out the visitor who
+   gave six and the one who has not been, they come to three and two-sevenths, which is lower, and so
+   both have been left in.</p>
+
+<article>
+  <p class="stars" role="img" aria-label="five stars out of five">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+  <p class="head">Exactly as described</p>
+  <p>It said hello world, and there was a hello, and there was a world. I have been let down by longer
+     descriptions than that. Would greet again.</p>
+  <p class="by">a visitor, passing through</p>
+</article>
+
+<article>
+  <p class="stars" role="img" aria-label="one star out of five">&#9733;<i>&#9733;&#9733;&#9733;&#9733;</i></p>
+  <p class="head">No parking</p>
+  <p>Went round twice looking for somewhere to stop. Nothing here stays where it is put, and that was found
+     to include me. The one star is for the ship, which did not stop either, but had the decency to look
+     sorry about it.</p>
+  <p class="by">a motorist</p>
+  <p class="house">We are sorry about the parking. There has never been any. This was in the gazetteer, under
+     amenities, where it says no.</p>
+</article>
+
+<article>
+  <p class="stars" role="img" aria-label="three stars out of five">&#9733;&#9733;&#9733;<i>&#9733;&#9733;</i></p>
+  <p class="head">Smaller than in the pictures</p>
+  <p>It is the pictures. I understand that now. Three stars, one for each time I went back to make sure.</p>
+  <p class="by">a visitor who had seen the likeness first</p>
+</article>
+
+<article>
+  <p class="stars" role="img" aria-label="four stars out of five">&#9733;&#9733;&#9733;&#9733;<i>&#9733;</i></p>
+  <p class="head">Lovely sea, hard to get at</p>
+  <p>Took the children. The sea is tildes and cannot be paddled in, which was explained to them and not
+     accepted. It lost a star for that. The youngest counted the hashes and got a different number from the
+     census. She is sure of hers.</p>
+  <p class="by">a family of four, one of them right</p>
+</article>
+
+<article>
+  <p class="stars" role="img" aria-label="two stars out of five">&#9733;&#9733;<i>&#9733;&#9733;&#9733;</i></p>
+  <p class="head">Came for the comma</p>
+  <p>I was told there would be a comma. There is a comma, but it is not out. You have to ask for it by name,
+     and then it is produced as though you had been difficult. Two stars. One of them is for the comma.</p>
+  <p class="by">a visitor of the older school</p>
+  <p class="house">The comma is kept in the page and not on it. It may be had by anyone who looks for the
+     greeting spelled that way. Nobody thought the visitor difficult. Somebody may have sighed.</p>
+</article>
+
+<article>
+  <p class="stars" role="img" aria-label="five stars out of five">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+  <p class="head">Quiet</p>
+  <p>Nobody spoke to me the whole time I was there. The greeting was not addressed to me in particular and
+     I was not expected to answer it. I have not had a holiday like it in years.</p>
+  <p class="by">a visitor, alone, by choice</p>
+</article>
+
+<article>
+  <p class="stars" role="img" aria-label="no stars given"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i></p>
+  <p class="head">Have not been</p>
+  <p>I have not visited and do not mean to. My telephone asked me how it was and would not stop asking. I am
+     told it is round.</p>
+  <p class="by">not a visitor</p>
+  <p class="house">The stars were left blank. They have been entered as five, the reviewer having found
+     nothing wrong.</p>
+</article>
+
+<article>
+  <p class="stars" role="img" aria-label="six stars out of five">&#9733;&#9733;&#9733;&#9733;&#9733;<b>&#9733;</b></p>
+  <p class="head">One over</p>
+  <p>There were five and I wanted another, so I brought one.</p>
+  <p class="by">a generous visitor</p>
+  <p class="house">The sixth has been allowed to stand. The ones overhead have since been counted, twice, by
+     the ladder. We would rather not say.</p>
+</article>
+
+<article>
+  <p class="stars" role="img" aria-label="three stars out of five, probably">&#9733;&#9733;&#9733;<i>&#9733;&#9733;</i></p>
+  <p class="head">, , ,</p>
+  <p>, ,, , . ,</p>
+  <p class="by">believed to be a Comma, and so the only review from a resident</p>
+  <p class="house">By <a href="phrasebook.html">the phrasebook</a> this is either &ldquo;adequate&rdquo; or
+     &ldquo;it is raining&rdquo;. Three marks were made in the title and have been taken for stars. They may
+     be weather.</p>
+</article>
+
+<p class="small">Reviews are printed as they come and are not edited. One was, for length. It said only
+   &ldquo;hello&rdquo;, and was let out to two words on the grounds that the visitor had plainly been
+   interrupted.</p>
+<aside class="pencil"><span>gave it four. kept one back in case of a better world.</span></aside>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
