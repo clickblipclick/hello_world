@@ -27384,6 +27384,26 @@ w over 14 o over 14 r over 10 l over 4 d
   }
 </style>
 <style>
+  /* The ends of lines. Nothing up to here said where a line should stop: each ran until it hit the side of
+     the column and went on below, and whatever was left at the bottom was the last line, though it were one
+     word. A compositor would have gone back up the paragraph and taken in a little here and there until the
+     word had company. The machine is now asked to do the same. It is not a new thing on the page and there
+     is nothing to find; the paragraphs are the paragraphs they were, set by somebody who looked. */
+  p, dd, li, blockquote, figcaption, td { text-wrap-style: pretty; }
+  /* A heading that goes over is cut into lines of about a length, not one long and a remnant. So are the
+     short lines under the world, which stand in the middle of the glass with nothing either side to lean on,
+     and show a ragged division more than anything else here does. */
+  h2, h3, summary, caption, main > small, .lede { text-wrap-style: balance; }
+  /* Where a speech opens a block, its opening mark stands out in the margin, so that the words begin level
+     with the words under them. Few machines will do it. Those that will not leave the mark where it was. */
+  blockquote { hanging-punctuation: first; }
+  /* Things set in the fixed face are measured by the character and are left exactly as they were cut:
+     the world is one of them, and it has no last line to be lonely on. */
+  pre, pre *, code, output, textarea { text-wrap-style: auto; }
+  /* On paper a word is not broken across the turn of a leaf if it can be helped. */
+  @media print { p, dd, li { hyphenate-limit-lines: 2; hyphenate-limit-last: always; } }
+</style>
+<style>
   /* The sheet itself. Everything above this says how the page looks on paper, and nothing said what the paper
      was to be like, so it took whatever margins the printer had lying about. Now it has its own, and in the
      margins the things a book keeps there: the title across the head of every leaf after the first, and at
