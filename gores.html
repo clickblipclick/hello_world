@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the gores · hello world</title>
+<meta name="description" content="The world, peeled and laid flat in twelve strips, to be printed, cut out and pasted round a ball. The ball is not supplied.">
+<link rel="icon" href="icon.svg">
+<style>
+  /* A sheet for scissors. The world taken off its ball in twelve strips, the way a globe-maker has it before
+     the pasting. No script: the strips were cut once and are sent as they lie. It is meant for paper. */
+  html { background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  body { margin: 0; }
+  main { max-width: 34rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+       color: #7fb7a4; margin: 0 0 0.6rem; }
+  p { font-size: 1rem; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  p.lede { color: #6b7388; font-style: italic; margin-bottom: 2rem; }
+  ol { margin: 0 0 1.4rem; padding-left: 1.3rem; color: #b9b6ac; line-height: 1.55; }
+  ol li { margin-bottom: 0.5rem; }
+  ol li::marker { color: #7fb7a4; font: 0.8rem ui-monospace, Menlo, Consolas, monospace; }
+  kbd { font: 0.85em ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  /* One hundred and forty-four characters across. Each is taken to be six tenths as wide as the type is tall,
+     and each line is set twice that deep, so that a strip twelve across and thirty-six down is as tall as six
+     of its own widths, give or take the 3.14. On the glass the type is shrunk until all twelve fit. */
+  figure { margin: 2.2rem 0 2.4rem calc(50% - 50vw + 1.5rem); width: calc(100vw - 3rem); padding: 0;
+           overflow-x: auto; text-align: center; }
+  #sheet { display: inline-block; margin: 0; text-align: left; color: #7fb7a4; user-select: none; -webkit-user-select: none;
+           font: max(5px, min(11px, calc((100vw - 3rem) / 90)))/1.2 ui-monospace, Menlo, Consolas, 'Courier New', monospace;
+           letter-spacing: 0; }
+  figcaption { margin-top: 0.9rem; font-size: 0.8rem; font-style: italic; color: #6b7388; }
+  footer { margin-top: 2.6rem; font-size: 0.85rem; font-style: italic; color: #6b7388; }
+  a { color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    html { background: #f1ecdf; color: #1d2433; }
+    h1, #sheet, a, ol li::marker { color: #2f6f5e; }
+    p, ol { color: #3d4353; }
+    p.lede, figcaption, footer { color: #6a6f7d; }
+    kbd { color: #8a6a1f; }
+  }
+  @media print {
+    /* On its side, at seven points, twelve strips come to about eight and a half inches, and go round a ball
+       a little under three inches through. Only the sheet and the steps are sent to the printer. */
+    @page { size: landscape; margin: 12mm; }
+    html { background: #fff; }
+    main { max-width: none; padding: 0; }
+    h1, p, ol, kbd, #sheet, figcaption, footer, a { color: #000; }
+    p, footer, .screen { display: none; }
+    h1 { font-size: 9pt; margin-bottom: 4pt; }
+    ol { font-size: 8pt; line-height: 1.35; margin: 0; columns: 2; column-gap: 2rem; }
+    ol li { margin-bottom: 2pt; break-inside: avoid; }
+    figure { margin: 10pt 0 8pt; width: auto; overflow: visible; }
+    #sheet { font-size: 7pt; }
+    figcaption { font-size: 7pt; margin-top: 4pt; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The gores</h1>
+<p class="lede">The world has only ever been a picture of a ball. This is the sheet for making the ball, which was
+   the part left out. Print it, on its side. A ball is wanted and is not supplied.</p>
+<p>A globe is not printed round. It is printed flat, in strips that are fat in the middle and come to nothing
+   at each end, and the strips are called gores, and somebody with a steady hand pastes them on one after
+   another until the last meets the first. Here are the world's, twelve of them, peeled off in order from
+   where it has always been agreed to begin.</p>
+<figure>
+<pre id="sheet" role="img" aria-label="twelve strips of punctuation side by side, lettered a to l, each two characters wide at the top and bottom and twelve wide in the middle, where they touch: hashes for land, tildes for sea, and stars for the ice at both ends">
+     **          **          **          **          **          **          **          **          **          **          **          **
+     **          **          **          **          **          **          **          **          **          **          **          **
+     **          **          **          **          **          **          **          **          **          **          **          **
+    ****        ****        ****        ****        ****        ****        ****        ****        ****        ****        ****        ****
+    ****        ****        ****        ****        ****        ****        ****        ****        ****        ****        ****        ****
+   ~~~~~~      ~~~~~~      ~~~~~#      ######      ####~~      ~~~~~~      ~~~~~~      ~~~~~~      ######      ###~~~      ~~~###      ##~~~~
+   ~~~~~~      ~~~~~~      ~~~~~~      ######      ####~~      ~~~~~~      ~~~~~~      ~~~~~~      ######      ###~~~      ~~~###      #~~~~~
+  ~~~~~~~~    ~~~~~~~~    ~~~~~~~~    ########    #####~~~    ~~~~~~~~    ~~~~~~~~    ~~~~~~~~    ########    #####~~~    ~~~~###~    ~~~~~~~~
+  ~~~~~~~~    ~~~~~~~~    ~~~~~~~~    ########    #####~~~    ~~~~~~~~    ~~~~~~~~    ~~~~~~~~    ########    ####~~~~    ~~~~##~~    ~~~~~~~~
+  ~~~~~~~~    ~#~~~~~~    ~~~~~~~~    ~#######    ####~~~~    ~~~~~~~~    ~~~~~~~~    ~~~~~~~~    ########    ####~~~~    ~~~##~~~    ~~~~~~~~
+ ~~~~~~~~##  #####~~~~~  ~~~~~~~~~~  ~~########  #~~~~~~~~~  ~~~~####~~  ~~~~~~~~~~  ~~~~~~~~~~  ##########  ###~~~~~~~  ~~####~~~~  ~~~~~~~~~~
+ ~~~~~~####  ######~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~########  #~~~~~~~~~  ~~~~~~~~~~  ~########~  ~~~~~~~~~~  ~~####~~~~  ~~~~~~~~~~
+ ~~~~~#####  ######~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~########  ###~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~####~~~~  ~~~~~~~~~~
+~~~~~###############~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~###############~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~######~~~~~~~~~~~~~~~~
+~~~~################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#####~~~~~~~~~~~~~~~~
+~~#################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~###############################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~####~~~~~~~~~~~~~~~~
+##################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#################################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#################################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~##
+###############~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#################################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~####
+#############~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#################################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#####
+############~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~####~~~~~~~~####################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~######
+###########~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~######
+##########~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~###############~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~######
+ ########~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~####  ##~~~~~~~~  ~~~~~~~~~~  ##########  #~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~####
+ ######~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~#######  ##~~~~~~~~  ~~~~~~~~~~  ~~########  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~###
+ ####~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ##########  ##~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~~  ~~~~~~~~~#  ##########  ~~~~~~~~~~  ~~~~~~~~##
+  ~~~~~~~~    ~~~~~~~~    ~~~###~~    ~~~~~~~#    ########    ##~~~~~~    ~~~~~~~~    ~~~~~~~~    ~~~~~###    ########    #~~~~~~~    ~~~~~~~~
+  ~~~~~~~~    ~~~~~~~~    ~######~    ~~~~~~~#    ########    ##~~~~~~    ~~~~~~~~    ~~~~~~~~    ~~~~~###    ########    ##~~~~~~    ~~~~~~~~
+  ~~~~~~~~    ~~~~~~~~    #######~    ~~~~~~##    ########    ##~~~~~~    ~~~~~~~~    ~~~~~~~~    ~~~~####    ########    ##~~~~~~    ~~~~~~~~
+   ~~~~~~      ~~~~~#      #####~      ~~~~~#      ######      #~~~~~      ~~~~~~      ~~~~~~      ~~~###      ######      ##~~~~      ~~~~~~
+   ~~~~~~      ~~~~~#      ######      ~~~~~#      ######      #~~~~~      ~~~~~~      ~~~~~~      ~~~~##      ######      ##~~~~      ~~~~~~
+    ****        ****        ****        ****        ****        ****        ****        ****        ****        ****        ****        ****
+    ****        ****        ****        ****        ****        ****        ****        ****        ****        ****        ****        ****
+     **          **          **          **          **          **          **          **          **          **          **          **
+     **          **          **          **          **          **          **          **          **          **          **          **
+     **          **          **          **          **          **          **          **          **          **          **          **
+
+     a           b           c           d           e           f           g           h           i           j           k           l
+</pre>
+<figcaption>Twelve gores, a to l. North is at the top, where the sheet has it and the world never said.</figcaption>
+</figure>
+<ol>
+  <li>Find a ball. One for tennis is near enough when the sheet is printed at the size it asks for. Measure
+      round the middle of it with the sheet itself: the twelve strips should go once about and just meet.</li>
+  <li>Cut along the outside of every strip. Do not cut them apart across the middle, where ten lines run
+      straight through from <kbd>a</kbd> to <kbd>l</kbd>. That band is the equator and it is all that is
+      holding the world together at this stage.</li>
+  <li>Paste the band round the ball first, and bring <kbd>l</kbd> back to <kbd>a</kbd>. They were neighbours
+      before the sheet was cut and will know each other.</li>
+  <li>Lay the points down one at a time towards the top, then turn it over and do the bottom. Each will meet
+      the next along the sea or along the land, and where a coast is cut by an edge it carries on the other
+      side, a character or so out. This is usual. Printed globes are no better; they are only smaller about it.</li>
+  <li>The stars go at the ends. Twelve pairs of them arrive at each pole from twelve directions and do not
+      quite agree on where it is. Press down. That is what the ice is for.</li>
+  <li>Stand it somewhere with a light up and to the left. The sheet has no shading on it. The shading was
+      never the world's; it was lent by the screen, and a made thing has to find its own.</li>
+</ol>
+<p>It will not turn. That has to be done by hand now, which is how it was done for some centuries, and
+   nobody then thought the worse of a world for needing a push.</p>
+<p>There is no ship on the sheet and no moon. The ship would not hold still to be printed. The moon is a
+   separate ball, a good deal smaller, and anyone who has got this far knows how one is made.</p>
+<p class="screen">A sheet looked at on the glass and never printed is a map, and a poor one, with twelve of
+   everything near the top. It is not wrong to leave it there. Most gores were never pasted; they are found
+   flat, in drawers, a whole world in each, waiting on a ball that was not ordered.</p>
+<footer>The round one is <a href="./">hello world</a>, and has not noticed that it has been peeled.</footer>
+</main>
+</body>
+</html>
