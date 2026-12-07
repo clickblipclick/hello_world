@@ -23754,6 +23754,74 @@ w over 14 o over 14 r over 10 l over 4 d
 <noscript><p class="small">Without a script there are no fingers in it, and the paper lies flat with all
    eight fortunes showing. Choosing is then a matter of honour.</p></noscript>
 </section>
+<section id="erasure">
+<style>
+  /* The erasure. One paragraph of the page's own, the one kept for visitors who come without scripts,
+     copied out whole and gone over with a wide pen until what is left reads as something else. Nothing
+     here is scripted. The struck words are still in the paper, under the ink, and are kept from being
+     read aloud so that a voice gets what the pen left and no more. The box underneath is a lamp. */
+  #erasure { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #erasure h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #erasure p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #erasure p.lede { color: #6b7388; font-style: italic; }
+  #erasure .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #erasure .sheet { background: #ece3cb; color: #2b2418; padding: 1.5rem 1.4rem; margin: 1.6rem 0 1rem;
+                    font: 1.05rem/2.1 Georgia, serif; border-radius: 1px; transform: rotate(-0.4deg);
+                    box-shadow: 0 0.4rem 0.9rem rgba(0,0,0,0.45); }
+  #erasure .sheet i { font-style: normal; color: transparent; background: #17130d; padding: 0.12em 0.1em;
+                      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+                      -webkit-user-select: none; user-select: none;
+                      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+                      transition: background-color 0.6s, color 0.6s; }
+  #erasure label { display: block; font-size: 0.85rem; font-style: italic; color: #6b7388; margin: 0 0 1.2rem;
+                   cursor: pointer; }
+  #erasure input { accent-color: #7fb7a4; margin: 0 0.5rem 0 0; vertical-align: -0.1em; }
+  #erasure:has(input:checked) .sheet { background: #f7efd9; }
+  #erasure:has(input:checked) .sheet i { background: rgba(23,19,13,0.2); color: #6a5a3c; }
+  #erasure .lit { display: none; }
+  #erasure:has(input:checked) .lit { display: block; }
+  @media (prefers-reduced-motion: reduce) { #erasure .sheet i { transition: none; } }
+  @media (forced-colors: active) {
+    #erasure .sheet i { color: GrayText; background: none; text-decoration: line-through; }
+  }
+  @media screen and (prefers-color-scheme: light) {
+    #erasure h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #erasure p { color: #3d4353; }
+    #erasure p.lede, #erasure .small, #erasure label { color: #6a6f7d; }
+    #erasure .sheet { box-shadow: 0 0.3rem 0.6rem rgba(60,50,30,0.3); }
+  }
+  @media print {
+    #erasure h2, #erasure p { color: #000; border-color: #000; }
+    #erasure .sheet { box-shadow: none; transform: none; border: 1px solid #000; }
+    #erasure label, #erasure .lit { display: none; }
+  }
+</style>
+<h2>The erasure</h2>
+<p class="lede">There is a paragraph on this page that most visitors are never shown. It is kept for those
+   who arrive with their scripts switched off, to explain why the world is not turning. It has been
+   copied out here in full, and then somebody went over it with a wide pen.</p>
+<p class="sheet">You have come <i aria-hidden="true">without scripts,</i> and the world has stopped
+   <i aria-hidden="true">for you</i>. It is <i aria-hidden="true">mid-</i>afternoon
+   <i aria-hidden="true">over the one big continent</i> and will stay so. The ship
+   <i aria-hidden="true">is not in the picture; it</i> was told to hold still and could not
+   <i aria-hidden="true">be found afterwards</i>. The moon is round <i aria-hidden="true">the back</i>.
+   Nothing here is broken. This is <i aria-hidden="true">simply</i> what the world is when nobody is
+   running<i aria-hidden="true"> it</i>: a drawing, and <i aria-hidden="true">below it the names.</i>
+   Those who want it to turn<i aria-hidden="true"> know what to switch on</i>. Those who
+   <i aria-hidden="true">do not</i> have<i aria-hidden="true">, uniquely,</i> a world
+   <i aria-hidden="true">that</i> will be exactly where they left it.</p>
+<label><input type="checkbox">hold it up to the light.</label>
+<p class="small lit">There it is, underneath. Ink of that kind does not take anything away; it only stands
+   in front. The ship was never lost, the moon was only round the back, and the afternoon had a continent
+   under it the whole time. Put it down again when you have seen. It reads better covered.</p>
+<p>No word was added and none was moved. Thirty-five of the ninety-nine were struck, and half of one other,
+   and what remained closed up by itself into eight sentences and a different opinion: the original was
+   an apology for a world that had stopped, and what the pen left is content that it should.</p>
+<p class="small">The pen was offered the greeting as well and declined. Two words, it said, is not
+   enough to hide anything in, and it would not be the one to find out which of them the page
+   could do without.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
