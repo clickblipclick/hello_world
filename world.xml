@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/xsl" href="world.xsl"?>
+<!--
+  The world, undressed.
+
+  This sheet says what there is and nothing about how it should look. No
+  colour is given here, no size, no order worth the name: things are put
+  down as they were come upon. A second sheet, named in the line above,
+  tells this one how to stand. A browser that still reads second sheets
+  will fetch it and show you a page. One that has given the habit up will
+  show you this, as it lies, and may say it is sorry. It need not be.
+
+  Either is the world. This is the one that would survive a fire.
+-->
+<world name="hello world" across="44" down="22" tilt="0" seasons="0">
+  <greeting>hello world</greeting>
+
+  <thing kind="land" mark="###" name="The Hash">
+    The bright uplands, wherever the light happens to fall.
+  </thing>
+  <thing kind="land" mark="ooo" name="Oland">
+    Middle country. Hills in rows. Reputed to be pleasant.
+  </thing>
+  <thing kind="land" mark=":::" name="The Colons">
+    Land at dusk, where everything is about to be explained.
+  </thing>
+  <thing kind="water" mark="~~~" name="The Tilde Sea">
+    Open water in full sun. One wavelength throughout.
+  </thing>
+  <thing kind="water" mark="---" name="The Flats">
+    The same sea, later, having given up on waves.
+  </thing>
+  <thing kind="water" mark="..." name="Full Stop Deep">
+    The night ocean. Sentences end here.
+  </thing>
+  <thing kind="ice" mark="***" name="The Asterisk Caps">
+    Both poles. Each flake a footnote to something nobody wrote down.
+  </thing>
+  <thing kind="sky" mark="@" name="The At" count="1">
+    The moon. One side, shown to everybody. Goes round the back.
+  </thing>
+  <thing kind="left" mark="!" name="The Exclamations" count="9" most="yes">
+    Flags, left by visitors. A tenth knocks the oldest over.
+  </thing>
+  <thing kind="sky" mark="' . `" name="The Apostrophes">
+    The stars. Dealt once from a fixed deck. They blink.
+  </thing>
+  <thing kind="afloat" mark="^" name="The Caret" count="1">
+    A ship, and the only one. No port, no cargo, a route of sorts.
+  </thing>
+  <thing kind="sky" mark=":." name="The Shade" per="month">
+    An eclipse. A small round night crossing the day.
+  </thing>
+  <thing kind="outside" mark="?" name="Elsewhere">
+    Everything that is not the world. None of it is listed.
+  </thing>
+  <thing kind="afloat" mark="%" name="The Percent" count="1" most="yes">
+    A bottle, when there is one. It goes where the water goes.
+  </thing>
+  <thing kind="sky" mark='" " "' name="The Dittos">
+    Weather. Cloud in rows, each mark meaning the same as the one above.
+  </thing>
+  <thing kind="sky" mark="/ / /" name="The Slants">
+    The lights. Strokes in the southern dark, all leaning one way.
+  </thing>
+  <thing kind="life" mark=", ; ," name="The Commas" confirmed="no">
+    Small, curled, fastened to the bottom. Uncovered at the lowest ebb.
+  </thing>
+  <thing kind="unsorted" mark="=" name="The Equals" confirmed="no">
+    Two short lines, lying level in open water, and then not there.
+  </thing>
+
+  <!-- Entered because the form had a place for them. -->
+  <port/>
+  <inhabitant/>
+  <news/>
+</world>
