@@ -22502,6 +22502,120 @@ w over 14 o over 14 r over 10 l over 4 d
    interrupted.</p>
 <aside class="pencil"><span>gave it four. kept one back in case of a better world.</span></aside>
 </section>
+<section id="turnstile">
+<style>
+  /* The turnstile. Nine squares and one question. The script only counts what was pressed; it keeps nobody out. */
+  #turnstile { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #turnstile h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #d9cfa6; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #turnstile p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #turnstile p.lede { color: #6b7388; font-style: italic; }
+  #turnstile fieldset { border: 1px solid #263048; margin: 1.6rem auto 1.2rem; padding: 0; max-width: 17rem; }
+  #turnstile legend { float: left; width: 100%; box-sizing: border-box; padding: 0.8rem 0.9rem; margin: 0;
+                      background: #263048; color: #e8e6df; font-size: 0.95rem; line-height: 1.35; }
+  #turnstile legend b { display: block; font-size: 1.3rem; font-weight: normal; letter-spacing: 0.04em; }
+  #turnstile .grid { clear: both; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; }
+  #turnstile label { position: relative; display: block; aspect-ratio: 1; cursor: pointer; background: #121a2c; }
+  #turnstile input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  #turnstile pre { position: absolute; inset: 0; margin: 0; display: grid; place-content: center;
+                   font: 14px/1 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; pointer-events: none;
+                   transition: scale 0.12s; }
+  #turnstile pre.sea { color: #4f6f8f; }
+  #turnstile pre.gold { color: #d9cfa6; }
+  #turnstile pre.dim { color: #8d94a8; }
+  #turnstile pre.word { color: #e8e6df; font-family: Georgia, serif; font-size: 0.95rem; }
+  #turnstile input:checked + pre { scale: 0.8; outline: 2px solid #d9cfa6; outline-offset: 0.35rem; }
+  #turnstile input:focus-visible + pre { outline: 2px solid #7fb7a4; outline-offset: -2px; }
+  #turnstile .bar { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.7rem;
+                    border-top: 1px solid #263048; font-size: 0.8rem; font-style: italic; color: #6b7388; }
+  #turnstile button { font: 0.9rem Georgia, serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+                      color: #0d1321; background: #d9cfa6; border: 0; border-radius: 0; padding: 0.45rem 1rem; }
+  #turnstile output { display: block; min-height: 4.7em; border-left: 1px solid #263048; padding-left: 0.9rem;
+                      line-height: 1.55; color: #d9cfa6; margin: 0 0 1.2rem; }
+  #turnstile .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #turnstile pre { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #turnstile h2 { color: #8a6a1f; border-color: #cfc8b6; }
+    #turnstile p { color: #3d4353; }
+    #turnstile p.lede, #turnstile .small, #turnstile .bar { color: #6a6f7d; }
+    #turnstile fieldset, #turnstile .bar, #turnstile output { border-color: #cfc8b6; }
+    #turnstile output { color: #8a6a1f; }
+  }
+  @media print {
+    #turnstile h2, #turnstile p, #turnstile output { color: #000; border-color: #000; }
+    #turnstile button { display: none; }
+  }
+</style>
+<h2>The turnstile</h2>
+<p class="lede">Most places put this at the gate. Here it was not thought of until a visitor was already
+   most of the way down, and so it stands where the thought occurred, in the middle of a field, with grass
+   on both sides. It asks what such things ask. It would like to be sure of you.</p>
+<fieldset>
+<legend>Select every square with <b>the world</b> in it<br>If there are none, press verify</legend>
+<div class="grid">
+<label><input type="checkbox" value="land" aria-label="Square one. A piece of coast, hashes with tildes to the east of them."><pre aria-hidden="true"> ##~~
+###~~
+ #~~~</pre></label>
+<label><input type="checkbox" value="moon" aria-label="Square two. An at sign by itself in the dark."><pre class="gold" aria-hidden="true">@</pre></label>
+<label><input type="checkbox" value="sea" aria-label="Square three. Open sea, three rows of tildes."><pre class="sea" aria-hidden="true">~~~~~
+~~~~~
+~~~~~</pre></label>
+<label><input type="checkbox" value="stars" aria-label="Square four. Two asterisks and three full stops, scattered."><pre class="dim" aria-hidden="true">*   .
+  .
+.   *</pre></label>
+<label><input type="checkbox" value="word" aria-label="Square five. The word world, in lower case."><pre class="word" aria-hidden="true">world</pre></label>
+<label><input type="checkbox" value="nothing" aria-label="Square six. Nothing at all."><pre aria-hidden="true"> </pre></label>
+<label><input type="checkbox" value="land" aria-label="Square seven. More coast, the hashes to the east this time."><pre aria-hidden="true">~~##
+~~###
+~~~#</pre></label>
+<label><input type="checkbox" value="comma" aria-label="Square eight. One comma, low in the square."><pre class="dim" aria-hidden="true">
+
+  ,</pre></label>
+<label><input type="checkbox" value="hello" aria-label="Square nine. The word hello, in lower case."><pre class="word" aria-hidden="true">hello</pre></label>
+</div>
+<div class="bar"><span>no arm is fitted</span><button type="button">Verify</button></div>
+</fieldset>
+<output role="status">Nothing has been verified. You are, for the moment, anybody.</output>
+<p>The squares were cut from this page with a pair of scissors and are returned to it each evening. One
+   was cut from a part with nothing on it, in fairness, so that there should be a wrong answer. Whether it
+   is one has not been settled. The part with nothing on it is a good deal of the world.</p>
+<p>The turnstile was bought to tell people from machines. It has never managed this, and no longer tries,
+   since both get every answer that there is and both were coming in regardless. It has kept the habit of
+   asking. What it sorts visitors into now is kinds, and it keeps no count of the kinds.</p>
+<p class="small">Those who would rather not be sorted may walk round. It is a turnstile in a field.</p>
+<script>
+  /* The turnstile's whole mind. It reads which squares are pressed and says what sort of visitor presses
+     those. Every answer is let through. Nothing is sent anywhere and nothing is remembered. */
+  (function () {
+    var root = document.getElementById('turnstile');
+    if (!root) return;
+    var boxes = root.querySelectorAll('input'), out = root.querySelector('output'),
+        names = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'], goes = 0;
+    function has(v) {
+      for (var i = 0; i < boxes.length; i++) if (boxes[i].checked && boxes[i].value === v) return true;
+      return false;
+    }
+    root.querySelector('button').addEventListener('click', function () {
+      var n = 0, land = 0, i, t;
+      for (i = 0; i < boxes.length; i++) if (boxes[i].checked) { n++; if (boxes[i].value === 'land') land++; }
+      goes++;
+      if (n === 0) t = 'None. This is correct. The world is at the top of the page and these are nine pictures of parts of it, or of other things. You are let through as a stickler, and there is a seat kept for you at the errata.';
+      else if (n === 9) t = 'All nine, the empty one with them. This is correct. Everything in the squares came off this page, and this page is all the world there is. You are let through as a philosopher. Mind the step; there is not one.';
+      else if (n === 2 && land === 2) t = 'The two with coast on. This is the answer the makers had in mind, which is the one a machine gives. You are let through as a machine. Machines are welcome, and have a section of their own higher up.';
+      else if (n === 3 && land === 2 && has('sea')) t = 'The coast and the sea, and nothing else. A sailor’s answer: land is what the world has at the edges. You are let through, and asked to look out for the ship, which is not in any of the squares and was not asked.';
+      else if (n === 1 && has('word')) t = 'Only the word. This is correct to the letter, five letters in fact. You are let through as a reader. The picture squares have taken it well.';
+      else if (n === 1 && has('nothing')) t = 'Only the empty square. Nobody has pressed that one alone before and the turnstile had nothing ready. You are let through while it thinks.';
+      else if (n === 1 && has('hello')) t = 'Only the hello. It is not the world. It is what was said to the world, and it has been standing next to it so long that the mistake is made daily. You are let through as a friend of both.';
+      else if (has('moon') && n < 4) t = 'The moon is not the world. It has been told this and goes round regardless, which is the same as agreeing. You are let through as a lunatic, in the old sense, which was only ever a description.';
+      else if (has('comma') && land === 0) t = 'You pressed the comma and left the coast. The Commas thank you. They have asked to be counted as world since before the turnstile was put up, and yours is the first vote. You are let through with their compliments.';
+      else if (land === 1) t = 'One coast and not the other. They are the same coast, seen going and coming back. You are let through as someone who was only here for half the turn, which is most visitors.';
+      else t = names[n].charAt(0).toUpperCase() + names[n].slice(1) + ' of the nine. The turnstile cannot say that you are wrong. It was not given the answers, only the squares. You are let through on your own recognisance.';
+      if (goes === 4) t += ' That is four times through. It only goes one way, so you have been walking round.';
+      out.textContent = t;
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
