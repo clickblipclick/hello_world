@@ -23294,6 +23294,203 @@ w over 14 o over 14 r over 10 l over 4 d
 <p class="small">The hull is the ship&rsquo;s own, lent for the afternoon with the mast taken off so as not to
    give anything away. The ship is managing without and has asked not to be looked at until it is returned.</p>
 </section>
+<section id="squared">
+<style>
+  /* The squared paper. A picture-logic puzzle: the numbers beside each row and above each column give the
+     runs of black squares in that line, in order, and nothing else is given. The page holds only the
+     numbers. The picture is not stored anywhere in it; a line is right when its runs match its numbers. */
+  #squared { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #squared h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #squared p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #squared p.lede { color: #6b7388; font-style: italic; }
+  #squared .paper { overflow-x: auto; margin: 1.4rem 0 0.6rem; padding-bottom: 0.3rem; }
+  #squared table { border-collapse: collapse; margin: 0 auto; }
+  #squared th { font: 0.62rem/1.25 ui-monospace, Menlo, Consolas, monospace; font-weight: normal; color: #d9cfa6;
+                padding: 0; white-space: nowrap; transition: opacity 0.3s; }
+  #squared th.across { text-align: right; padding-right: 0.4em; word-spacing: -0.15em; }
+  #squared th.down { vertical-align: bottom; padding-bottom: 0.3em; }
+  #squared th.down span { display: block; }
+  #squared th.agreed { opacity: 0.3; }
+  #squared td { padding: 0; border: 1px solid #263048; }
+  #squared td.fifth { border-right-color: #46557a; }
+  #squared tr.fifth td { border-bottom-color: #46557a; }
+  #squared td button { display: block; width: 0.95rem; height: 0.95rem; padding: 0; margin: 0; border: 0;
+                       background: transparent; color: #6b7388; font: 0.6rem/0.95rem ui-monospace, Menlo, Consolas, monospace;
+                       cursor: pointer; border-radius: 0; }
+  #squared td button[data-s="1"] { background: #d9cfa6; }
+  #squared td button[data-s="2"]::before { content: "\00d7"; }
+  #squared td button:focus-visible { outline: 2px solid #7fb7a4; outline-offset: -1px; }
+  #squared .say { min-height: 3.2em; color: #7fb7a4; font-style: italic; }
+  #squared .rub { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; color: #7fb7a4;
+                  background: none; border: 1px solid #263048; padding: 0.35em 0.9em; cursor: pointer; }
+  #squared .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #squared h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #squared p { color: #3d4353; }
+    #squared p.lede, #squared .small { color: #6a6f7d; }
+    #squared th { color: #5a4a1e; }
+    #squared td { border-color: #cfc8b6; }
+    #squared td.fifth { border-right-color: #8f8872; }
+    #squared tr.fifth td { border-bottom-color: #8f8872; }
+    #squared td button { color: #6a6f7d; }
+    #squared td button[data-s="1"] { background: #3d4353; }
+    #squared .say, #squared .rub { color: #2f6f5e; }
+    #squared .rub { border-color: #cfc8b6; }
+  }
+  @media print {
+    #squared h2, #squared p, #squared th { color: #000; border-color: #000; opacity: 1; }
+    #squared td, #squared td.fifth, #squared tr.fifth td { border-color: #000; }
+    #squared td button[data-s="1"] { background: none; }
+    #squared td button[data-s="2"]::before { content: none; }
+    #squared .rub, #squared .say { display: none; }
+    #squared .paper { break-inside: avoid; overflow: visible; }
+  }
+</style>
+<h2>The squared paper</h2>
+<p class="lede">A sheet of squared paper, eleven squares by twenty-one, with numbers down the side and along
+   the top. Some of the squares are to be blacked in. The numbers say how many, and in what runs, and that
+   is all they say.</p>
+<p>Beside each row, and above each column, are the lengths of the runs of black squares in that line, in the
+   order they come, with at least one white square between one run and the next. So <i>3 2</i> beside a row
+   means three black together, a gap, then two. Press a square once to black it in, again to mark it as
+   surely white, and a third time to think again. A line&rsquo;s numbers go pale when the line agrees with
+   them, which is not quite the same as the line being right.</p>
+<div class="paper" id="squared-paper"></div>
+<p class="say" id="squared-say" role="status" aria-live="polite"></p>
+<p><button type="button" class="rub" id="squared-rub">RUB IT ALL OUT</button></p>
+<noscript><p class="small">The paper is ruled by a script, and without one it stays blank. The numbers and a
+   pencil would do as well, if the numbers could be shown, which they cannot.</p></noscript>
+<p>The row with nothing beside it has nothing in it, and is the easiest line on the sheet. It was put there
+   on purpose, as encouragement, and also because something had to go between the top half and the bottom.</p>
+<p class="small">There is one way to fill the paper in and only one. This was established by trying the
+   others. Printed, the sheet comes out clean, with the numbers and no pencil marks, whatever state it was
+   left in here.</p>
+<script>
+  (function () {
+    // Clues only. Rows top to bottom, columns left to right; each string is the runs of black in that line.
+    var across = ['1 1 3 1 1 3', '1 1 1 1 1 1 1', '3 2 1 1 1 1', '1 1 1 1 1 1 1', '1 1 3 3 3 3', '',
+                  '1 1 3 2 1 2', '1 1 1 1 1 1 1 1 1', '1 1 1 1 1 2 1 1 1', '2 2 1 1 1 1 1 1 1', '1 1 3 1 1 3 2'];
+    var down = ['5 5', '1 1', '5 1', '1', '5 5', '1 1 1', '1 1 5', '1 1', '5 5', '1', '1 5', '1 1', '5 1 2', '1',
+                '1 5', '1', '5 1', '1 1', '5 5', '1 1', '3'];
+    var paper = document.getElementById('squared-paper');
+    var say = document.getElementById('squared-say');
+    if (!paper || !say) return;
+    var H = across.length, W = down.length, cells = [], heads = { r: [], c: [] }, done = false;
+    var names = ['white', 'black', 'marked white'];
+    var table = document.createElement('table');
+    var top = document.createElement('tr');
+    top.appendChild(document.createElement('th'));
+    down.forEach(function (clue, x) {
+      var th = document.createElement('th');
+      th.className = 'down'; th.scope = 'col';
+      th.setAttribute('aria-label', 'column ' + (x + 1) + ': ' + (clue || 'nothing'));
+      (clue || ' ').split(' ').forEach(function (n) {
+        var s = document.createElement('span'); s.textContent = n; th.appendChild(s);
+      });
+      heads.c.push(th); top.appendChild(th);
+    });
+    table.appendChild(top);
+    across.forEach(function (clue, y) {
+      var tr = document.createElement('tr');
+      if (y % 5 === 4 && y < H - 1) tr.className = 'fifth';
+      var th = document.createElement('th');
+      th.className = 'across'; th.scope = 'row'; th.textContent = clue || ' ';
+      th.setAttribute('aria-label', 'row ' + (y + 1) + ': ' + (clue || 'nothing'));
+      heads.r.push(th); tr.appendChild(th);
+      cells.push([]);
+      for (var x = 0; x < W; x++) {
+        var td = document.createElement('td');
+        if (x % 5 === 4 && x < W - 1) td.className = 'fifth';
+        var b = document.createElement('button');
+        b.type = 'button'; b.tabIndex = (x || y) ? -1 : 0;
+        b.dataset.s = '0'; b.dataset.x = x; b.dataset.y = y;
+        td.appendChild(b); tr.appendChild(td); cells[y].push(b);
+        label(b);
+      }
+      table.appendChild(tr);
+    });
+    paper.appendChild(table);
+
+    function label(b) {
+      b.setAttribute('aria-label', 'row ' + (+b.dataset.y + 1) + ', column ' + (+b.dataset.x + 1) + ', ' + names[+b.dataset.s]);
+    }
+    function runs(line) {
+      var out = [], n = 0;
+      line.forEach(function (b) {
+        if (b.dataset.s === '1') n++; else if (n) { out.push(n); n = 0; }
+      });
+      if (n) out.push(n);
+      return out.join(' ');
+    }
+    function column(x) { return cells.map(function (row) { return row[x]; }); }
+    function check() {
+      var right = 0, black = 0;
+      for (var y = 0; y < H; y++) {
+        var ok = runs(cells[y]) === across[y];
+        heads.r[y].classList.toggle('agreed', ok && across[y] !== '');
+        if (ok) right++;
+        cells[y].forEach(function (b) { if (b.dataset.s === '1') black++; });
+      }
+      for (var x = 0; x < W; x++) {
+        var okc = runs(column(x)) === down[x];
+        heads.c[x].classList.toggle('agreed', okc);
+        if (okc) right++;
+      }
+      if (right === H + W) {
+        if (!done) say.textContent = 'Every line agrees with its numbers. Hold the paper at arm’s length, ' +
+          'or stand back from it. It was not a surprise, but it is yours, and it took ' + black + ' squares.';
+        done = true;
+      } else {
+        done = false;
+        say.textContent = black ? (H + W - right) + ' of the ' + (H + W) + ' lines still disagree.' : '';
+      }
+    }
+    function set(b, s) { b.dataset.s = String(s); label(b); }
+    function focus(x, y) {
+      if (x < 0 || y < 0 || x >= W || y >= H) return;
+      var old = table.querySelector('button[tabindex="0"]');
+      if (old) old.tabIndex = -1;
+      cells[y][x].tabIndex = 0; cells[y][x].focus();
+    }
+    // A mouse may be dragged, laying down whatever the first square became. Fingers and keys go one at a time.
+    var laying = null, skip = false;
+    table.addEventListener('pointerdown', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b || e.pointerType !== 'mouse' || e.button !== 0) return;
+      laying = (+b.dataset.s + 1) % 3; set(b, laying); skip = true; check();
+    });
+    table.addEventListener('pointerover', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b || laying === null || !(e.buttons & 1)) return;
+      set(b, laying); check();
+    });
+    window.addEventListener('pointerup', function () { laying = null; });
+    table.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (skip) { skip = false; return; }
+      set(b, (+b.dataset.s + 1) % 3); check();
+    });
+    table.addEventListener('keydown', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      var x = +b.dataset.x, y = +b.dataset.y, k = e.key;
+      if (k === 'ArrowLeft') focus(x - 1, y);
+      else if (k === 'ArrowRight') focus(x + 1, y);
+      else if (k === 'ArrowUp') focus(x, y - 1);
+      else if (k === 'ArrowDown') focus(x, y + 1);
+      else if (k === 'x' || k === 'X') { set(b, b.dataset.s === '2' ? 0 : 2); check(); }
+      else return;
+      e.preventDefault();
+    });
+    document.getElementById('squared-rub').addEventListener('click', function () {
+      cells.forEach(function (row) { row.forEach(function (b) { set(b, 0); }); });
+      check();
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -23719,6 +23916,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dt>Sea, the, wet, up</dt>
   <dd>how wet, withheld</dd>
   <dt>Sheep, leaning, well disposed towards stone, up</dt>
+  <dt>Squares, ninety-nine, to be blacked in by number, just above</dt>
+  <dd>the other hundred and thirty-two, left alone</dd>
   <dt>Stitches, five hundred and five, counted, up</dt>
   <dd>back of, not to be looked at</dd>
   <dt>Stores, the visitor’s own, looked into, up</dt>
