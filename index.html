@@ -23491,6 +23491,101 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="lemon">
+<style>
+  /* The blank sheet. A letter written in lemon juice. The writing is all here, in the page, in brown, and
+     is kept from showing by a mask with one soft hole in it. The hole goes where the warmth goes: under a
+     pointer, under a finger, or, with the lamp lit, over the whole sheet at once. Printed, it is blank. */
+  @property --lemon-r { syntax: '<length>'; inherits: true; initial-value: 5rem; }
+  #lemon { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #lemon h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #lemon p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #lemon p.lede { color: #6b7388; font-style: italic; }
+  #lemon .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #lemon .sheet { --lemon-x: -40rem; --lemon-y: -40rem; --lemon-r: 5rem;
+                  position: relative; margin: 1.6rem 0 1rem; padding: 2.2rem 1.8rem 2.6rem;
+                  background: #ece3cb linear-gradient(178deg, rgba(255,255,255,0.35), rgba(120,90,40,0.08));
+                  box-shadow: 0 0.5rem 1.4rem rgba(0,0,0,0.45); transform: rotate(-0.6deg);
+                  cursor: crosshair; touch-action: pan-y; transition: --lemon-r 5s ease-in, background-color 5s; }
+  #lemon .sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 33%; height: 1px;
+                          background: rgba(90,70,30,0.13); box-shadow: 0 9.5rem 0 rgba(90,70,30,0.1); }
+  #lemon .juice { -webkit-mask-image: radial-gradient(circle var(--lemon-r) at var(--lemon-x) var(--lemon-y), #000 30%, transparent 100%);
+                  mask-image: radial-gradient(circle var(--lemon-r) at var(--lemon-x) var(--lemon-y), #000 30%, transparent 100%); }
+  #lemon .juice p { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 1.05rem;
+                    line-height: 1.7; color: #7a4a1c; margin: 0 0 1rem; text-shadow: 0 0 0.25em rgba(122,74,28,0.35); }
+  #lemon .juice p.one { font-size: 1.7rem; margin: 0.4rem 0 1.2rem 1.5rem; }
+  #lemon .juice p.from { text-align: right; margin-right: 1rem; }
+  #lemon .juice ::selection { background: rgba(122,74,28,0.2); color: #5a3210; }
+  #lemon .lamp { display: block; position: relative; padding-left: 2rem; color: #b9b6ac; line-height: 1.55;
+                 cursor: pointer; margin: 0 0 0.9rem; }
+  #lemon .lamp input { position: absolute; left: 0; top: 0.2em; width: 1.1rem; height: 1.1rem; margin: 0;
+                       accent-color: #d9a441; cursor: pointer; }
+  #lemon:has(.lamp input:checked) .sheet { --lemon-r: 400rem; background-color: #f0e2bd; }
+  #lemon .lit { display: none; }
+  #lemon:has(.lamp input:checked) .lit { display: inline; }
+  #lemon:has(.lamp input:checked) .unlit { display: none; }
+  @media (prefers-reduced-motion: reduce) { #lemon .sheet { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #lemon h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #lemon p, #lemon .lamp { color: #3d4353; }
+    #lemon p.lede, #lemon .small { color: #6a6f7d; }
+    #lemon .sheet { box-shadow: 0 0.4rem 1rem rgba(60,50,30,0.25); outline: 1px solid #d8cfb8; }
+  }
+  @media print {
+    #lemon h2, #lemon p, #lemon .lamp { color: #000; border-color: #000; }
+    #lemon .sheet { background: none; box-shadow: none; outline: 1px solid #000; transform: none; }
+    #lemon .juice { visibility: hidden; }
+    #lemon .lamp { display: none; }
+  }
+</style>
+<h2>The blank sheet</h2>
+<p class="lede">A sheet of paper with nothing on it, folded twice and left here. It smells very slightly
+   of lemon. Most blank paper does not.</p>
+<p>Paper of this kind wants warmth. Pass a hand over it, slowly, a little above the surface, and attend
+   to what comes up underneath. It will not all come up at once, and what has come up goes back when the
+   hand moves on, so it has to be read the way a room is read by torch.</p>
+<div class="sheet" id="lemon-sheet">
+  <div class="juice">
+    <p>To whoever is holding this to the warm,</p>
+    <p class="one">hello.</p>
+    <p>That is the whole of the message. It was thought best not to send it in the open, where it has
+       been said a good many times already and has stopped turning heads. Written like this it can be
+       said once more as though nobody had.</p>
+    <p>The rest of the sheet is instructions, a secret this size leaving room for them. If you are asked
+       what was on the paper, say it was blank. That will be true again in a moment. If you are asked
+       who sent it, say the world, which is also true and will not be believed, and so is safe.</p>
+    <p>No reply is wanted. One had arrived before this was written, which is how it was known where to
+       send it.</p>
+    <p class="from">&mdash; w.</p>
+    <p>P.S. Do not ask for a copy. There was the one lemon.</p>
+  </div>
+</div>
+<label class="lamp"><input type="checkbox" id="lemon-lamp"><span><span class="unlit">Light the lamp, and hold
+   the whole sheet to it.</span><span class="lit">The lamp is lit. Give it a moment; the corners come up
+   last. Put it out, and the sheet forgets.</span></span></label>
+<p>Juice that had been warmed used to stay brown, which was the weakness of the method: a letter could be
+   read once and was then simply a letter, lying about. This sheet has been improved in that one respect.
+   It can be read any number of times and has never yet been found with anything on it.</p>
+<p class="small">Dragging across the paper as if to select it will not bring the writing up, though it will
+   show where the writing is, which is how most secrets are lost. Printed, the sheet comes out blank, the
+   printer not being warm in the right way. That is not a fault. It is the letter, as posted.</p>
+<script>
+  (function () {
+    var sheet = document.getElementById('lemon-sheet');
+    if (!sheet) return;
+    // The warm place follows whatever is over the paper. It is left where it was last; warmth lingers.
+    function warm(e) {
+      var box = sheet.getBoundingClientRect();
+      sheet.style.setProperty('--lemon-x', (e.clientX - box.left) + 'px');
+      sheet.style.setProperty('--lemon-y', (e.clientY - box.top) + 'px');
+    }
+    sheet.addEventListener('pointermove', warm);
+    sheet.addEventListener('pointerdown', warm);
+  })();
+</script>
+<noscript><p class="small">Without a script the hand has no warmth in it, and only the lamp will do.</p></noscript>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -23883,6 +23978,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dt>Index, here</dt>
   <dd>entry for itself in, here; <i>and see</i> Index</dd>
   <dt class="letter">L</dt>
+  <dt>Lemon, a, the only one, just above</dt>
+  <dd>juice of, used for one word</dd>
   <dt>Logic, a class in, four arguments marked, just above</dt>
   <dd>right house, wrong road, <i>no marks for the road</i></dd>
   <dt>Lunch, the officer's, typed on the wrong sheet, just above</dt>
