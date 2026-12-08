@@ -25878,6 +25878,85 @@ w over 14 o over 14 r over 10 l over 4 d
    hand. Any other pairing among the seven singles gives a different tree and the same thirty-seven. The
    space, which weighs nothing on the page, comes out as the heaviest thing in the bag: four ones.</p>
 </section>
+<section id="neon">
+<style>
+  /* The sign. The greeting bent out of glass tube and hung in a window that is dark at every hour and in
+     either colour scheme, since a sign of this kind is only ever seen at night. One letter has a bad
+     electrode. There is no script: the fault is an animation, and the switch is a checkbox. Visitors who
+     have asked for stillness get the faulty letter steadily out instead of flickering. */
+  #neon { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #neon h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #neon p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #neon p.lede, #neon p.small { color: #6b7388; font-style: italic; }
+  #neon p.small { font-size: 0.85rem; }
+  #neon figure { margin: 1.2rem 0 1.4rem; }
+  #neon .pane { background: #07090f; border: 1px solid #263048; border-bottom-width: 6px; padding: 2.6rem 0.5rem 2.2rem;
+                text-align: center; position: relative; overflow: hidden; }
+  #neon .pane::before { content: ""; position: absolute; left: 12%; right: 12%; top: 0; height: 1.5rem;
+                        border-left: 1px solid #2a3040; border-right: 1px solid #2a3040; }
+  #neon .tube { font: italic 2.3rem/1 "Brush Script MT", "Segoe Script", "Snell Roundhand", cursive; letter-spacing: 0.06em;
+                color: #ffe3e6; white-space: nowrap;
+                text-shadow: 0 0 3px #fff, 0 0 9px #ff5a79, 0 0 22px #ff2d55, 0 0 46px #c2183c; }
+  #neon .tube .w { color: #e3f4ff; text-shadow: 0 0 3px #fff, 0 0 9px #58b8ff, 0 0 22px #1e90ff, 0 0 46px #1560b8; }
+  #neon .tube .bad { animation: neon-fault 11s linear infinite; }
+  @keyframes neon-fault {
+    0%, 81% { color: #ffe3e6; text-shadow: 0 0 3px #fff, 0 0 9px #ff5a79, 0 0 22px #ff2d55, 0 0 46px #c2183c; }
+    82% { color: #4a2a31; text-shadow: none; }
+    83% { color: #ffe3e6; text-shadow: 0 0 3px #fff, 0 0 9px #ff5a79, 0 0 22px #ff2d55; }
+    84%, 93% { color: #4a2a31; text-shadow: none; }
+    94% { color: #ffb9c4; text-shadow: 0 0 6px #ff5a79; }
+    95%, 96% { color: #4a2a31; text-shadow: none; }
+    97%, 100% { color: #ffe3e6; text-shadow: 0 0 3px #fff, 0 0 9px #ff5a79, 0 0 22px #ff2d55, 0 0 46px #c2183c; }
+  }
+  #neon .mains { display: flex; align-items: center; gap: 0.6rem; margin: 0.7rem 0 0; cursor: pointer;
+                 font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #neon .mains input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: #7fb7a4; cursor: pointer; }
+  #neon:has(.mains input:checked) .tube, #neon:has(.mains input:checked) .tube .w,
+  #neon:has(.mains input:checked) .tube .bad { color: #33262b; text-shadow: none; animation: none; }
+  #neon:has(.mains input:checked) .tube .w { color: #252d36; }
+  #neon .off { display: none; }
+  #neon:has(.mains input:checked) .off { display: block; }
+  #neon:has(.mains input:checked) .on { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    #neon .tube .bad { animation: none; color: #4a2a31; text-shadow: none; }
+  }
+  @media (max-width: 24rem) { #neon .tube { font-size: 1.8rem; } }
+  @media screen and (prefers-color-scheme: light) {
+    #neon h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #neon p { color: #3d4353; }
+    #neon p.lede, #neon p.small, #neon .mains { color: #6a6f7d; }
+    #neon .mains input { accent-color: #2f6f5e; }
+  }
+  @media print {
+    #neon h2, #neon p { color: #000; border-color: #000; }
+    #neon .pane { background: none; border-color: #000; }
+    #neon .tube, #neon .tube .w, #neon .tube .bad { color: #000; text-shadow: none; animation: none; }
+    #neon .mains { display: none; }
+  }
+</style>
+<h2>The sign</h2>
+<p class="lede">The greeting in glass tube, hung in the window of premises that have never been seen open.</p>
+<figure>
+  <div class="pane" role="img" aria-label="a neon sign in a dark window: hello, in red, and world in blue. the o of hello is failing, and for about a second in every eleven the sign reads hell, world">
+    <span class="tube" aria-hidden="true">hell<span class="bad">o</span>, <span class="w">world</span></span>
+  </div>
+  <label class="mains"><input type="checkbox"> the switch, by the door, marked <i>do not</i></label>
+</figure>
+<p class="on">Twelve characters make eleven pieces of glass, the space being supplied free. <i>Hello</i> and its
+   comma are filled with neon, which is red whether anyone wants it to be or not. <i>World</i> is argon with a
+   breath of mercury, which is blue. The two words are on separate transformers, so that the world could be
+   left on alone, and never has been.</p>
+<p class="on">The <i>o</i> has a tired electrode. For about a second in every eleven it goes out, and the sign
+   says something shorter to the street, and then takes it back. The glassbender was told. The glassbender
+   came, stood on the pavement through four complete cycles, said that it was the only part of the sign
+   anybody read twice, and sent an invoice for the visit.</p>
+<p class="off">Off. The glass is still there, the colour of a cold kettle element, and can be read by
+   anyone who already knows what it says. It hums for a moment after the switch, like something deciding.
+   The window now shows chiefly the visitor.</p>
+<p class="small">A tube does not get dimmer with age the way a bulb does. It lights entirely or it does not
+   light. This is thought to be why the trade never took to the comma, which at that size is all electrode.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -26315,6 +26394,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dt>Sea, the, wet, up</dt>
   <dd>how wet, withheld</dd>
   <dt>Sheep, leaning, well disposed towards stone, up</dt>
+  <dt>Sign, a, of eleven pieces of glass, just above</dt>
+  <dd>the <i>o</i> of, intermittently, <i>see</i> Errata</dd>
   <dt>Squares, ninety-nine, to be blacked in by number, just above</dt>
   <dd>the other hundred and thirty-two, left alone</dd>
   <dt>Stitches, five hundred and five, counted, up</dt>
