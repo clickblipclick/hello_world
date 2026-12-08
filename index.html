@@ -24487,6 +24487,101 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="whence">
+<style>
+  /* Where you came from. Every visitor's machine knows what town it keeps time by and will say so to any
+     page that asks. This is the only place the world asks, and it keeps the answer on your side of the glass. */
+  #whence { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #whence h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #whence p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #whence p.lede, #whence p.small { color: #6b7388; font-style: italic; }
+  #whence p.small { font-size: 0.85rem; }
+  #whence b { font-weight: normal; color: #d9cfa6; letter-spacing: 0.04em; }
+  #whence pre { font: 0.8rem/1.35 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; color: #6b7388;
+                margin: 1.4rem 0 1.4rem; overflow-x: auto; }
+  #whence pre b { color: #d9cfa6; letter-spacing: 0; }
+  @media (max-width: 26rem) { #whence pre { font-size: 0.62rem; } }
+  @media screen and (prefers-color-scheme: light) {
+    #whence h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #whence p { color: #3d4353; }
+    #whence p.lede, #whence p.small, #whence pre { color: #6a6f7d; }
+    #whence b, #whence pre b { color: #8a6a1f; }
+  }
+  @media print { #whence h2, #whence p, #whence pre, #whence b { color: #000; border-color: #000; } }
+</style>
+<h2>Where you came from</h2>
+<p class="lede">The world has never asked. It has one visitor at a time and supposed they all came from the
+   same place, that being the other side of the glass.</p>
+<p id="whence-said">You have not said where you came from, and nothing here is able to ask. The world has put
+   you down as from away, which is true of everybody and has not yet been wrong.</p>
+<pre id="whence-rule" aria-hidden="true" hidden></pre>
+<p id="whence-line" hidden></p>
+<p id="whence-hour" hidden></p>
+<p class="small">Your machine was asked what town it keeps its clock by, and told the page, and the page has
+   told you. That is as far as it went. The pencil rubs out when you leave.</p>
+<script>
+  (function () {
+    var said = document.getElementById('whence-said'), rule = document.getElementById('whence-rule'),
+        line = document.getElementById('whence-line'), hour = document.getElementById('whence-hour');
+    if (!said || !rule || !line || !hour) return;
+    var zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var now = new Date(), off = -now.getTimezoneOffset() / 60;
+    var parts = zone.split('/'), town = parts[parts.length - 1].replace(/_/g, ' '),
+        filed = parts.length > 1 ? parts[0].replace(/_/g, ' ') : '';
+    var nowhere = !zone || parts.length < 2 || /^(Etc|UTC|GMT|SystemV)$/i.test(parts[0]);
+    function b(t) { var e = document.createElement('b'); e.textContent = t; return e; }
+    function put(el, bits) {
+      el.textContent = '';
+      for (var i = 0; i < bits.length; i++) el.appendChild(typeof bits[i] === 'string' ? document.createTextNode(bits[i]) : bits[i]);
+      el.hidden = false;
+    }
+    var words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
+                 'twelve', 'thirteen', 'fourteen'];
+    function hours(n) {
+      var whole = Math.floor(n + 1e-9), rest = n - whole,
+          odd = rest > 0.7 ? 'three quarters' : rest > 0.4 ? 'a half' : rest > 0.2 ? 'a quarter' : '';
+      if (!whole) return odd === 'a half' ? 'half an hour' : odd + ' of an hour';
+      return (words[whole] || String(whole)) + (odd ? ' and ' + odd : '') + (whole === 1 && !odd ? ' hour' : ' hours');
+    }
+    var name = nowhere ? 'you' : town;
+    // The rule: one hour to every two characters, the line everyone counts from in the middle.
+    var ticks = '', at = Math.round((Math.max(-12, Math.min(12, off)) + 12) * 2), i;
+    for (i = 0; i <= 48; i++) ticks += i === 24 ? '0' : i % 2 ? ' ' : i === 0 ? 'W' : i === 48 ? 'E' : '.';
+    var start = Math.max(0, Math.min(49 - name.length, at - Math.floor(name.length / 2)));
+    put(rule, [ticks + '\n' + new Array(at + 1).join(' '), b('|'), '\n' + new Array(start + 1).join(' '), b(name)]);
+    if (nowhere) {
+      put(said, ['Your machine says it keeps its clock by ', b(zone || 'nothing'), ', which is not a town. It is an agreement. ' +
+        'The world is in sympathy: it was not a place either, until somebody said hello to it.']);
+    } else {
+      put(said, ['Your machine says you are somewhere in the neighbourhood of ', b(town),
+        filed ? ', which it files under ' + filed + '. ' : '. ',
+        'The world has no ' + town + (filed ? ' and no ' + filed : '') + '. It has looked. It has a Hash and an Oland and a quantity of sea.']);
+    }
+    var fine = Math.abs(off - Math.round(off)) > 0.01, deg = Math.round(Math.abs(off) * 15);
+    if (Math.abs(off) < 0.01) {
+      put(line, ['You are standing on the line the rest of you count from, or near enough to share its hour. ' +
+        'The world has a line there already and has written ', b(name), ' beside it in pencil, there being room.']);
+    } else {
+      put(line, ['You are ' + hours(Math.abs(off)) + (off > 0 ? ' ahead of' : ' behind') + ' the line the rest of you count from' +
+        (fine ? ', the odd part of which the world did not know was allowed. ' : '. ') +
+        'That is ' + deg + ' degrees to the ' + (off > 0 ? 'east' : 'west') + ', so it has ruled a line of its own at ' + deg + '°' + (off > 0 ? 'E' : 'W') +
+        ' and written ', b(name), ' beside it in pencil. It has not looked to see what is underneath. ' +
+        (Math.abs(off) > 12 ? 'The rule stops at twelve; the mark is on the edge of the table.' : 'The world goes on turning and the line goes round with it.')]);
+    }
+    var h = now.getHours(),
+        part = h < 5 ? 'the small hours' : h < 12 ? 'morning' : h < 14 ? 'the middle of the day' : h < 18 ? 'afternoon' : h < 22 ? 'evening' : 'night',
+        why = h < 5 ? 'It is glad of the company and will not ask what you are doing up.'
+            : h < 12 ? 'You came early. Nothing had been put out specially, but nothing had been put away.'
+            : h < 14 ? 'You have come in your dinner hour, which it takes as a compliment.'
+            : h < 18 ? 'It is the slack of the day where you are, and you have spent some of it here.'
+            : h < 22 ? 'You came after the day’s work, when you might have gone anywhere.'
+            : 'It is late there. The world keeps no hours and cannot send you to bed, but it has noticed.';
+    put(hour, ['It is ' + part + ' in ' + (nowhere ? 'the place you are not saying' : town) + '. ' + why]);
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
