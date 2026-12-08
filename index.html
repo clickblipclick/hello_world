@@ -25335,6 +25335,134 @@ w over 14 o over 14 r over 10 l over 4 d
 <p class="small">Neither party leads. This has been looked into. The world is the heavier and the At is the
    one that moves the sea, and each has taken the other to be in charge.</p>
 </section>
+<section id="filings">
+<style>
+  /* The filings. A sheet of paper, a pinch of iron, and the greeting underneath where a bar magnet would go.
+     The grains are characters, as everything here is, and each one is turned to lie along the pull at the
+     place where it fell. The sheet below was laid by hand and stands without script; with script, the
+     greeting can be slid about under the paper and the grains follow it. */
+  #filings { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #filings h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #filings p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #filings p.lede, #filings p.small { color: #6b7388; font-style: italic; }
+  #filings p.small { font-size: 0.85rem; }
+  #filings figure { margin: 1.4rem 0 1.2rem; border: 1px solid #263048; padding: 0.8rem 0 0.8rem; }
+  #filings pre { font: 11px/1 ui-monospace, Menlo, Consolas, monospace; color: #8d94a8; margin: 0 auto;
+                 width: max-content; max-width: 100%; overflow: hidden; cursor: crosshair; outline: none; }
+  #filings pre:focus-visible { outline: 1px dotted #7fb7a4; outline-offset: 4px; }
+  #filings pre b { font-weight: normal; color: #d9cfa6; }
+  #filings figcaption { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; text-align: center;
+                        margin-top: 0.7rem; padding: 0 0.6rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #filings h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #filings p { color: #3d4353; }
+    #filings p.lede, #filings p.small, #filings figcaption { color: #6a6f7d; }
+    #filings figure { border-color: #cfc8b6; }
+    #filings pre { color: #5b6170; }
+    #filings pre b { color: #8a6a1f; }
+  }
+  @media print {
+    #filings h2, #filings p, #filings pre, #filings pre b, #filings figcaption { color: #000; border-color: #000; }
+    #filings figure { border-color: #000; }
+  }
+</style>
+<h2>The filings</h2>
+<p class="lede">It was asked whether the greeting pulls. A thing that has been said so many times, by so
+   many, and always the same way round, might be expected to have taken a set. The test is an old one and
+   wants only a sheet of paper, a pinch of iron, and a tap on the edge of the table.</p>
+<figure>
+<pre id="filings-sheet" tabindex="0" role="img" aria-label="A sheet scattered with iron filings, drawn in strokes. The words hello, world lie in the middle, and the filings have lined up in curves that leave one end of the words, swing out across the sheet, and come back in at the other.">\       |  | /  /  -  \ \  |  |  |       
+ .\      |||||     ---\\\       ||//     
+    \\   ||||| ///----\\\ |||| ||/   /   
+ \  \ \ \||||||///----\\\||||||////      
+  \  \\\\\|||||////--\\\\|||||//////   / 
+      \\\\\\|||////--\\\\|||//////       
+-   -\\\\\\\\||///----\\\||////////- -  -
+- - ------\\\\|///----\\\|////------ -- -
+ -- ----------<b>hello, world</b>----------    -
+    ------////|\\\----///|\\\\------ --- 
+ -  -////////||\\\----///||\\\\\\\\- - - 
+/ / ////////|||\\\\--////|||\\\\\\\\  \  
+ //   ////|||||\\\\--////|||||\\\\\\     
+    //// ||||||\\\----///||||||\\\   \   
+ /    / | |||| \\\----/// | | | | \      
+      |  || ||  \\  -- //  ||  ||      . 
+                                         </pre>
+  <figcaption id="filings-note">the paper, after one tap</figcaption>
+</figure>
+<p>It pulls. The grains nearest the two ends stand straight out from them, like hair from a fright, and the
+   ones further off lie down along curves that leave by the <i>h</i> and come home by the <i>d</i>, or the
+   other way; the iron does not say which. Above and below the middle of the phrase they lie flat, running
+   alongside it, which is the attitude of a crowd reading over a shoulder.</p>
+<p>The comma has no effect. It was tried without. Nor is anything drawn towards the space, though it is
+   the only part of the greeting with room in it. All the pull is at the ends, where the greeting stops,
+   and that is the usual arrangement: a bar of anything is quiet along its length and urgent at the two
+   places where it has to give way to the rest of the room.</p>
+<p>The greeting may be moved about under the paper, with a pointer, a finger, or the arrow keys, and the
+   grains will come round to it. They do not hurry and they do not remember where it was. Out at the corners
+   some are too far off to have heard, and lie as they fell.</p>
+<p class="small">Which end is north has not been settled. A second greeting would settle it at once, by
+   which end it shrank from, and there is only the one.</p>
+<script>
+  /* The same sum that laid the sheet above, done again wherever the greeting is put. Two poles, one at
+     each end of the phrase; each grain takes the direction of the pull where it lies and is drawn as the
+     nearest of four strokes. A mouse drags the phrase along as it passes; a finger sets it down where it
+     touches, so that the page can still be scrolled by. */
+  (function () {
+    var sheet = document.getElementById('filings-sheet'), note = document.getElementById('filings-note');
+    if (!sheet) return;
+    var COLS = 41, ROWS = 17, cx = 20, cy = 8, moved = 0;
+    function lay(cx, cy) {
+      var word = 'hello, world', c0 = cx - 6, out = '', r, c, k;
+      // The two ends, measured in line-heights. A character is about six tenths as wide as it is tall.
+      var ax = (c0 + 0.5) * 0.6, bx = (c0 + 11.5) * 0.6, py = cy + 0.5;
+      for (r = 0; r < ROWS; r++) {
+        for (c = 0; c < COLS; c++) {
+          if (r === cy && c >= c0 && c < c0 + 12) {
+            if (c === c0) out += '<b>' + word + '</b>';
+            continue;
+          }
+          var x = (c + 0.5) * 0.6, y = r + 0.5,
+              dx1 = x - ax, dx2 = x - bx, dy = y - py,
+              d1 = Math.pow(dx1 * dx1 + dy * dy, 1.5), d2 = Math.pow(dx2 * dx2 + dy * dy, 1.5),
+              fx = dx1 / d1 - dx2 / d2, fy = dy / d1 - dy / d2,
+              pull = Math.sqrt(fx * fx + fy * fy),
+              grit = ((c * 7 + r * 13 + c * r * 3) % 11) / 11;
+          // Where the pull is weak, fewer grains are turned; the rest lie as they fell, or fell elsewhere.
+          if (pull < 0.004 + grit * 0.02) { out += grit < 0.18 ? '.' : ' '; continue; }
+          k = Math.round(Math.atan2(-fy, fx) / (Math.PI / 4));
+          out += '-/|\\'.charAt(((k % 4) + 4) % 4);
+        }
+        if (r < ROWS - 1) out += '\n';
+      }
+      return out;
+    }
+    function put(x, y) {
+      x = Math.max(6, Math.min(COLS - 6, x)); y = Math.max(0, Math.min(ROWS - 1, y));
+      if (x === cx && y === cy) return;
+      cx = x; cy = y; moved++;
+      sheet.innerHTML = lay(cx, cy);
+      if (note) note.textContent = cy === 0 || cy === ROWS - 1 ? 'at the edge of the paper, half its pull spent on the table'
+        : cx === 20 && cy === 8 ? 'back in the middle, and the grains none the wiser'
+        : moved < 12 ? 'the greeting, moved; the grains, coming round'
+        : 'it pulls the same from anywhere. this has now been checked ' + moved + ' times';
+    }
+    function at(e) {
+      var box = sheet.getBoundingClientRect();
+      put(Math.floor((e.clientX - box.left) / box.width * COLS), Math.floor((e.clientY - box.top) / box.height * ROWS));
+    }
+    sheet.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') at(e); });
+    sheet.addEventListener('click', at);
+    sheet.addEventListener('keydown', function (e) {
+      var k = e.key, dx = k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, dy = k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0;
+      if (!dx && !dy) return;
+      e.preventDefault();
+      put(cx + dx, cy + dy);
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
