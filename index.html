@@ -24566,7 +24566,9 @@ w over 14 o over 14 r over 10 l over 4 d
     } else {
       put(line, ['You are ' + hours(Math.abs(off)) + (off > 0 ? ' ahead of' : ' behind') + ' the line the rest of you count from' +
         (fine ? ', the odd part of which the world did not know was allowed. ' : '. ') +
-        'That is ' + deg + ' degrees to the ' + (off > 0 ? 'east' : 'west') + ', so it has ruled a line of its own at ' + deg + '°' + (off > 0 ? 'E' : 'W') +
+        'That is ' + deg + ' degrees to the ' + (off > 0 ? 'east' : 'west') + ', so it has ruled a line of its own at ' +
+        // Past halfway round, east comes back as west.
+        (deg > 180 ? 360 - deg : deg) + '°' + ((off > 0) === (deg <= 180) ? 'E' : 'W') +
         ' and written ', b(name), ' beside it in pencil. It has not looked to see what is underneath. ' +
         (Math.abs(off) > 12 ? 'The rule stops at twelve; the mark is on the edge of the table.' : 'The world goes on turning and the line goes round with it.')]);
     }
