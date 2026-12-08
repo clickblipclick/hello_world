@@ -3411,7 +3411,13 @@ VI    VIII  X     XII   II    IV    VI
 <p><b>Second opinion.</b> A press has returned the same verdict on the same two words every time it has
    been asked, and the party concerned has begun to find this cold. Another press is sought. It will
    agree. The advertiser knows that, and would like to hear it from somebody else.</p>
+<p><b>Light from the right.</b> By a shadow that has fallen the one way since the first morning and would
+   like to see the other side of its own hill. An afternoon would do. The light is asked not to put
+   itself out, if it would mean moving.</p>
 <h3>Situations vacant</h3>
+<p><b>Fitter of tildes.</b> The sea wears. Replacements are kept in a box round the back and want putting
+   in one at a time, between waves, so as not to show. The original sea is in the same box, underneath,
+   and is kept for best. Applicants will be asked whether they would be tempted, and should say yes.</p>
 <p><b>Lift attendant.</b> Eleven storeys, one of them with nothing on it, at which the lift stops as
    carefully as at the rest. Duties: to ask which floor and to be told a letter. Nobody has yet got out
    at the empty one. The successful candidate will hold the door there for the usual length of time.</p>
@@ -3437,7 +3443,13 @@ VI    VIII  X     XII   II    IV    VI
 <p><b>Return ticket</b> to Hello Halt, from Hello Halt. Unused, the holder having found on reaching the
    platform that they were there. Valid for one circuit. Not valid in the other direction, in which the
    train reads differently and the company accepts no responsibility for what it says.</p>
+<p><b>One hash too many.</b> It is somewhere in the continent and the seller cannot say which. The buyer
+   may choose. Whichever is taken, the seller will then know it was that one, and considers this worth
+   more than the price. Buyer to make good the coast.</p>
 <h3>Personal</h3>
+<p><b>To whoever left the glove</b> on the ice at the top. I have the right one. I am at the bottom, where
+   it was said that nobody was going to look, and nobody has. I am not cold. I would only like the pair
+   of us to be thought of as a pair. <i>Box 21.</i></p>
 <p><b>To the grey bird</b> on the brass perch. This morning you said <i>held</i>. Nobody taught you that
    one. Every step in it was a step you knew, and it was a word, and I was the only one in the room. I
    am not asking what you meant. I am asking you to say it again. <i>Box 7.</i></p>
@@ -4034,6 +4046,20 @@ change .............. none due
   <dd><i>Of an ending that had to be supplied.</i> The page did not stop, so a counter was put across it.
       Said at funerals, lightly, and at the end of long letters, where it means that the writer has
       run out and would like it to look deliberate.</dd>
+  <dt>The clerk has already looked.</dt>
+  <dd><i>To someone asking a second time.</i> From the hatch, where the shelf is short and is gone along
+      again all the same, to be civil. It is not a rebuke. It is said to mean that the answer was no and
+      that somebody minded.</dd>
+  <dt>Built to the estimate.</dt>
+  <dd><i>Of anything with no back to it.</i> The ship has one side, having only ever been going to be seen
+      from the front. Said of shop fronts and of speeches, and by the modest, of themselves, in the hope
+      of being walked round and contradicted.</dd>
+  <dt>Brought a star of their own.</dt>
+  <dd><i>Of a guest who arrives with more than was asked.</i> It is praise. The ladder, which had the
+      counting of the others afterwards, uses it differently, and is not asked to parties.</dd>
+  <dt>There is half a minute on the shelf.</dt>
+  <dd><i>To someone who says they have no time.</i> It was handed in and has not been called for. The
+      saying is offered as comfort and is taken, as a rule, by people already on their way out.</dd>
   <dt>Morning or land, whichever comes first.</dt>
   <dd><i>At parting.</i> The reply is the same words. Over the Deep they are said quietly, and the reply is
       a long pause, which is taken to be the same words.</dd>
@@ -9166,6 +9192,12 @@ ________:__|__________
         <td>The tip of a tongue. The tongue was not handed in and no questions were asked.</td></tr>
     <tr><td>014</td><td>Place in a book, one. Flat, the width of a finger. <i>The book was not with it, so it is a place in nothing in particular.</i></td>
         <td>Lying open on the ground about half way, which is where they are generally put down for a moment.</td></tr>
+    <tr><td>015</td><td>Knot, one, tied in nothing. <i>Made in a handkerchief, to remember something by. The handkerchief has gone on without it.</i></td>
+        <td>Mid-ocean, holding its shape.</td></tr>
+    <tr><td>016</td><td>Last word. Somebody was having it and left before it was finished with.</td>
+        <td>At the foot, face down, a little above where the foot is now.</td></tr>
+    <tr><td>017</td><td>Step, one. The extra one at the top of a stair, taken in the dark and not found to be there.</td>
+        <td>The north ice, where a visitor went on going up after the world had stopped.</td></tr>
   </tbody>
 </table>
 <p>To claim, describe the article at the hatch. The clerk will look on the shelf. A good description is one the
@@ -9190,7 +9222,10 @@ ________:__|__________
   if (!hatch || !claim || !clerk) return;
   var asked = 0, last = '';
   var shelf = [
-    [/comma|,/, 'Ticket 001. It is here. But the greeting has been said without it a great many times now and is used to the gap. The clerk will hold it a little longer, in case you change your mind about putting it back.'],
+    [/knot|handkerchief|hanky|reminder/, 'Ticket 015. The clerk sets it on the counter, still tied, and asks what it was to remind you of. If you can say, you did not need the knot. If you cannot, it has not worked. It is yours on either account, and the clerk has not seen that happen with anything else.'],
+    [/last word|final say|the argument/, 'Ticket 016. It is yours if you were the one having it. The clerk hands it across and says nothing afterwards, on purpose, so that it will still be the last when you get it home.'],
+    [/\bstep|stair|footing/, 'Ticket 017. It cannot be passed through the hatch, so the clerk comes round and puts it down on the floor on your side. You are advised to take it at the bottom of something this time, where there is a use for one. You go away very slightly taller than you came.'],
+    [/comma|,/,'Ticket 001. It is here. But the greeting has been said without it a great many times now and is used to the gap. The clerk will hold it a little longer, in case you change your mind about putting it back.'],
     [/exclam|!|bang|shout/, 'Ticket 002. You may have it, though you will have to carry it upright, and it makes everything you say on the way home sound more certain than it is.'],
     [/capital|\bh\b|letter/, 'Ticket 003. The clerk holds it up to the light. It is a good one. The greeting begins small on purpose, though, and you would have nowhere to put it.'],
     [/glove|mitten|hand/, 'Ticket 004, the left. It is handed across. It will not be dry by the time you get home. About the right one the clerk can only say what is on the ticket.'],
@@ -18137,6 +18172,20 @@ it has of being finished, and also the only way it has of being stuck.</p>
    moved down, respectfully, whenever the foot is. Those who scroll that far in the hope of meeting it are
    asked to accept the colophon instead, which does its best, and is not the same.</p>
 <p class="leaves">Survived by everything.</p>
+</article>
+<article>
+<h3>The Full Stop</h3>
+<p class="dates">was to have closed the greeting; has not been sent for</p>
+<p>The Full Stop was engaged to follow the second word and bring the matter to an end. It did not come,
+   and the greeting has stood open on that side ever since, like a door somebody meant to go back and
+   shut. There was no shortage. The Deep is full stops as far as a ship can sail, and sixty more are out
+   on loan to the sandglass; any one of them could have been spared. None was asked. It is thought that
+   the first to be set down after the <i>d</i> would have found itself the only one in the world with a
+   duty, and that the others, who are only night, would not have known what to say to it.</p>
+<p>Its absence is the reason for everything below. A sentence that has not been stopped may be gone on
+   with, and this one has been, at some length and in many hands, none of whom felt it was their place
+   to finish.</p>
+<p class="leaves">Remembered by the Commas, it is supposed. They would know what a pause costs.</p>
 </article>
 <p class="small">Notices for this column are taken at any hour. The subject need not exist. It is preferred.</p>
 </section>
