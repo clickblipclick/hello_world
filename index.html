@@ -24210,6 +24210,119 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="dateslip">
+<style>
+  /* The date slip. The label gummed inside the front board of a lending copy, with the dates stamped on it by
+     hand, none of them square. It is all type and borders: no picture is kept and nothing runs. The stamps
+     are turned a little each way because the hand that held the stamp was. */
+  #dateslip { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #dateslip h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #dateslip p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #dateslip p.lede { color: #6b7388; font-style: italic; }
+  #dateslip .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #dateslip .label { background: #efe9d8; color: #23262e; margin: 1.6rem auto 1.4rem; max-width: 19rem;
+                 padding: 1rem 1rem 1.3rem; box-shadow: 0 0.3rem 0.8rem rgba(0,0,0,0.45); transform: rotate(-0.6deg); }
+  #dateslip .label p { color: #23262e; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+                   text-align: center; line-height: 1.5; margin: 0 0 0.3rem; }
+  #dateslip .label p.rule { font-size: 0.62rem; letter-spacing: 0.04em; text-transform: none; font-style: italic;
+                        border-bottom: 2px solid #23262e; padding-bottom: 0.6rem; margin-bottom: 0; }
+  #dateslip ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  #dateslip li { height: 2.1rem; border-bottom: 1px solid #b9b29c; border-right: 1px solid #b9b29c;
+             display: grid; place-items: center; }
+  #dateslip li:nth-child(3n) { border-right: 0; }
+  #dateslip li span { font: bold 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em;
+                  color: #3b4a8b; opacity: 0.85; white-space: nowrap; }
+  #dateslip li:nth-child(2n) span { transform: rotate(-4deg); }
+  #dateslip li:nth-child(3n) span { transform: rotate(3deg) translateX(0.2rem); opacity: 0.6; }
+  #dateslip li:nth-child(5n) span { transform: rotate(-7deg) translateY(0.15rem); }
+  #dateslip li:nth-child(7n) span { color: #6a3b7d; }
+  #dateslip li span.red { color: #a2352b; opacity: 0.9; }
+  #dateslip li span.over { transform: rotate(178deg); }
+  #dateslip li span.faint { opacity: 0.3; }
+  #dateslip li span.box { border: 2px solid currentColor; padding: 0.05rem 0.3rem; font-size: 0.65rem; }
+  #dateslip dl { margin: 0 0 1.2rem; font-size: 0.95rem; line-height: 1.5; color: #b9b6ac; }
+  #dateslip dt { color: #d9cfa6; font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; margin-top: 0.8rem; }
+  #dateslip dd { margin: 0.15rem 0 0; }
+  @media screen and (prefers-color-scheme: light) {
+    #dateslip h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #dateslip p, #dateslip dl { color: #3d4353; }
+    #dateslip p.lede, #dateslip .small { color: #6a6f7d; }
+    #dateslip dt { color: #8a6a1f; }
+    #dateslip .label { background: #fbf8ef; box-shadow: 0 0.3rem 0.6rem rgba(60,50,30,0.3); }
+    #dateslip .label p { color: #23262e; }
+  }
+  @media print {
+    #dateslip h2, #dateslip p, #dateslip dl, #dateslip dt { color: #000; border-color: #000; }
+    #dateslip .label { background: none; box-shadow: none; border: 1px solid #000; }
+    #dateslip li span { color: #000; }
+  }
+</style>
+<h2>The date slip</h2>
+<p class="lede">Gummed inside the front board of the lending copy. The lending copy is the same as every
+   other copy, but it has been out, and this is the only part of it that shows where.</p>
+<div class="label" role="group" aria-label="A library date label, stamped by hand with eighteen dates and marks">
+  <p>Hello World Public Library</p>
+  <p>Two words &middot; one volume &middot; shelved at H</p>
+  <p class="rule">This book is to be returned on or before the last date stamped below. It is quite short.
+     Please do not say you had no time.</p>
+  <ol>
+    <li><span>14 MAR</span></li>
+    <li><span>28 MAR</span></li>
+    <li><span>11 APR</span></li>
+    <li><span>25 APR</span></li>
+    <li><span class="red">25 APR</span></li>
+    <li><span>09 MAY</span></li>
+    <li><span class="over">02 JUN</span></li>
+    <li><span>31 JUN</span></li>
+    <li><span>16 JUL</span></li>
+    <li><span class="faint">30 JUL</span></li>
+    <li><span>13 AUG</span></li>
+    <li><span class="red box">OVERDUE</span></li>
+    <li><span>29 FEB</span></li>
+    <li><span>01 MAR</span></li>
+    <li><span class="red box">RENEWED</span></li>
+    <li><span class="box">RENEWED</span></li>
+    <li><span>22 DEC</span></li>
+    <li><span></span></li>
+  </ol>
+</div>
+<p>The issue desk kept its own account of these, in pencil, on the back of the label, where borrowers were
+   not meant to look and all of them did.</p>
+<dl>
+  <dt>14 MAR to 11 APR</dt>
+  <dd>The same reader three times running, a fortnight each. Asked at the desk whether there was a sequel.
+      Was told that everything else in the building is the sequel.</dd>
+  <dt>25 APR, twice</dt>
+  <dd>Stamped in blue and then again in red by a second assistant who did not believe the first. Both were
+      right. The book was due on the 25th of April and nothing could be done to make it more so.</dd>
+  <dt>02 JUN</dt>
+  <dd>Upside down. The label was the right way up; it was the stamp that was not, and it was a Monday.</dd>
+  <dt>31 JUN</dt>
+  <dd>There is no such date. The borrower pointed this out, very civilly, and has the book still, and is
+      within their rights. Letters are sent each July and are addressed to the day itself.</dd>
+  <dt>30 JUL</dt>
+  <dd>The pad had gone dry. The date can be made out by tilting the label to the light, which the borrower
+      declined to do.</dd>
+  <dt>OVERDUE</dt>
+  <dd>Out with the moon, who takes a month over everything. The fine was reckoned at a penny a day and then
+      forgiven, since the book could be seen from the desk the whole time, being read.</dd>
+  <dt>29 FEB, 01 MAR</dt>
+  <dd>One loan. It was issued for the 29th in a year that turned out not to have one, and the desk stamped
+      the next day underneath without comment. This is the only correction on the label.</dd>
+  <dt>RENEWED, RENEWED</dt>
+  <dd>By the tide, in person, twice in the one day. It did not take the book away either time. It came in,
+      had the label stamped, and went out again, and the staff have stopped asking.</dd>
+  <dt>22 DEC</dt>
+  <dd>The shortest day, chosen by a reader who wanted to be sure of finishing.</dd>
+</dl>
+<p>The last square is empty. It is not being saved. A label has a fixed number of squares and the printer
+   reckoned eighteen loans a fair life for a book, after which it would be rebound or let go. This one cannot
+   be rebound, having no spine, and nobody has been found willing to let it go, so the square stays as it
+   is and the book is lent out now on trust, undated, to anyone who opens it.</p>
+<p class="small">You have it out at present. Nothing was stamped. It is due back whenever you look away, and
+   will be found on the shelf at H, where it was the whole time you had it.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -24570,6 +24683,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dd>in a play, speaking, some way up</dd>
   <dd>weighed, as a courtesy, further</dd>
   <dt class="letter">D</dt>
+  <dt>Date slip, a, of eighteen squares, just above</dt>
+  <dd>the thirty-first of June on, still out</dd>
   <dt>Differences, five, between two worlds, up</dt>
   <dd>a sixth, looked for, <i>no entry</i></dd>
   <dt>Door, absence of, a little way up</dt>
