@@ -25725,6 +25725,159 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="bag">
+<style>
+  /* The carpet bag. The greeting packed for travelling by the method of 1952: the letters that turn up
+     most are given the shortest names, the rare ones the long names, and no name is the beginning of
+     another, so the whole can be run together with no gaps and still be taken apart at the far end.
+     Nothing here moves. It is a drawing, a table and one line of digits. */
+  #bag { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #bag h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #bag p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #bag p.lede, #bag p.small { color: #6b7388; font-style: italic; }
+  #bag p.small { font-size: 0.85rem; }
+  #bag figure { margin: 1.2rem 0 1.4rem; }
+  #bag svg { display: block; width: 100%; height: auto; }
+  #bag svg text { font: 12px ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; }
+  #bag .limb line { stroke: #3a4560; stroke-width: 1; }
+  #bag .turn text { fill: #6b7388; font-size: 9px; }
+  #bag .fork text { fill: #7fb7a4; }
+  #bag .leaf text { fill: #d9cfa6; font-size: 15px; }
+  #bag figcaption { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; text-align: center;
+                    margin-top: 0.7rem; }
+  #bag table { border-collapse: collapse; margin: 0 auto 1.2rem; font: 0.9rem ui-monospace, Menlo, Consolas, monospace;
+               color: #b9b6ac; font-variant-numeric: tabular-nums; }
+  #bag th, #bag td { padding: 0.15rem 0.8rem; text-align: left; border-bottom: 1px solid #263048; }
+  #bag th { font-weight: normal; color: #6b7388; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  #bag td.n, #bag th.n { text-align: right; }
+  #bag td:first-child { color: #d9cfa6; }
+  #bag tfoot td { border-bottom: 0; color: #7fb7a4; }
+  #bag .packed { font: 0.95rem/1.7 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; text-align: center;
+                 overflow-wrap: anywhere; border: 1px dashed #3a4560; padding: 0.6rem 0.8rem; margin: 0 0 1.2rem; }
+  #bag .packed span { color: #6b7388; }
+  @media screen and (prefers-color-scheme: light) {
+    #bag h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #bag p, #bag table { color: #3d4353; }
+    #bag p.lede, #bag p.small, #bag figcaption, #bag th { color: #6a6f7d; }
+    #bag .limb line { stroke: #a9a290; }
+    #bag .turn text { fill: #6a6f7d; }
+    #bag .fork text { fill: #2f6f5e; }
+    #bag .leaf text { fill: #8a6a1f; }
+    #bag th, #bag td { border-color: #cfc8b6; }
+    #bag td:first-child, #bag .packed { color: #8a6a1f; }
+    #bag tfoot td { color: #2f6f5e; }
+    #bag .packed { border-color: #a9a290; }
+    #bag .packed span { color: #6a6f7d; }
+  }
+  @media print {
+    #bag h2, #bag p, #bag figcaption, #bag table, #bag th, #bag td:first-child, #bag tfoot td, #bag .packed,
+    #bag .packed span { color: #000; border-color: #000; }
+    #bag svg text { fill: #000 !important; }
+    #bag .limb line { stroke: #000; }
+  }
+</style>
+<h2>The carpet bag</h2>
+<p class="lede">The greeting, packed for a journey by someone who was told the fare went by weight.</p>
+<p>As it stands the greeting is twelve characters and each of them takes up eight bits, the comma as much
+   as the <i>w</i>, the space as much as anything. That is ninety-six. It is the ordinary way to carry
+   letters and it is wasteful in the way that giving every guest the same size of chair is wasteful.</p>
+<p>The packer counted first. There are three of <i>l</i>, two of <i>o</i>, and one each of the other seven.
+   Then the two rarest were tied together and treated as one thing, and the two rarest after that, and so
+   on, until there was a single bundle of twelve with everything hanging off it. To find a letter, start at
+   the top and go down: a nought for every turn to the left, a one for every turn to the right.</p>
+<figure>
+  <svg viewBox="0 0 350 180" role="img" aria-label="a tree, upside down as these always are: twelve at the top, dividing by twos down to nine letters at the tips, the letter l nearest the top">
+    <g class="limb">
+      <line x1="160" y1="21" x2="70" y2="41"/>
+      <line x1="160" y1="21" x2="240" y2="41"/>
+      <line x1="70" y1="57" x2="40" y2="77"/>
+      <line x1="70" y1="57" x2="100" y2="77"/>
+      <line x1="40" y1="93" x2="22" y2="113"/>
+      <line x1="40" y1="93" x2="58" y2="113"/>
+      <line x1="240" y1="57" x2="190" y2="77"/>
+      <line x1="240" y1="57" x2="290" y2="77"/>
+      <line x1="190" y1="93" x2="172" y2="113"/>
+      <line x1="190" y1="93" x2="208" y2="113"/>
+      <line x1="290" y1="93" x2="262" y2="113"/>
+      <line x1="290" y1="93" x2="318" y2="113"/>
+      <line x1="262" y1="129" x2="248" y2="149"/>
+      <line x1="262" y1="129" x2="276" y2="149"/>
+      <line x1="318" y1="129" x2="304" y2="149"/>
+      <line x1="318" y1="129" x2="332" y2="149"/>
+    </g>
+    <g class="turn">
+      <text x="108" y="34">0</text>
+      <text x="207" y="34">1</text>
+      <text x="48" y="70">0</text>
+      <text x="92" y="70">1</text>
+      <text x="24" y="106">0</text>
+      <text x="56" y="106">1</text>
+      <text x="208" y="70">0</text>
+      <text x="272" y="70">1</text>
+      <text x="174" y="106">0</text>
+      <text x="206" y="106">1</text>
+      <text x="269" y="106">0</text>
+      <text x="311" y="106">1</text>
+      <text x="248" y="142">0</text>
+      <text x="276" y="142">1</text>
+      <text x="304" y="142">0</text>
+      <text x="332" y="142">1</text>
+    </g>
+    <g class="fork">
+      <text x="160" y="16">12</text>
+      <text x="70" y="52">5</text>
+      <text x="240" y="52">7</text>
+      <text x="40" y="88">2</text>
+      <text x="190" y="88">3</text>
+      <text x="290" y="88">4</text>
+      <text x="262" y="124">2</text>
+      <text x="318" y="124">2</text>
+    </g>
+    <g class="leaf">
+      <text x="100" y="88">l</text>
+      <text x="22" y="124">w</text>
+      <text x="58" y="124">r</text>
+      <text x="172" y="124">d</text>
+      <text x="208" y="124">o</text>
+      <text x="248" y="160">h</text>
+      <text x="276" y="160">e</text>
+      <text x="304" y="160">,</text>
+      <text x="332" y="160">␣</text>
+    </g>
+  </svg>
+  <figcaption>twelve at the top. the numbers are how many characters hang below.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Character</th><th class="n">Times</th><th>Goes as</th><th class="n">Bits</th></tr></thead>
+  <tbody>
+    <tr><td>l</td><td class="n">3</td><td>01</td><td class="n">6</td></tr>
+    <tr><td>o</td><td class="n">2</td><td>101</td><td class="n">6</td></tr>
+    <tr><td>w</td><td class="n">1</td><td>000</td><td class="n">3</td></tr>
+    <tr><td>r</td><td class="n">1</td><td>001</td><td class="n">3</td></tr>
+    <tr><td>d</td><td class="n">1</td><td>100</td><td class="n">3</td></tr>
+    <tr><td>h</td><td class="n">1</td><td>1100</td><td class="n">4</td></tr>
+    <tr><td>e</td><td class="n">1</td><td>1101</td><td class="n">4</td></tr>
+    <tr><td>comma</td><td class="n">1</td><td>1110</td><td class="n">4</td></tr>
+    <tr><td>space</td><td class="n">1</td><td>1111</td><td class="n">4</td></tr>
+  </tbody>
+  <tfoot><tr><td>in all</td><td class="n">12</td><td></td><td class="n">37</td></tr></tfoot>
+</table>
+<p>No name is the start of any other name, which is the whole trick. The names can be run together without
+   a gap between them and there is still only one way to take them apart.</p>
+<p class="packed" aria-label="the greeting as thirty-seven binary digits, and three noughts of padding">1100 1101 01 01 101 1110 1111 000 101 001 01 100 <span>000</span></p>
+<p>Thirty-seven bits, where there were ninety-six. A bag is sold in whole bytes, so three noughts of tissue
+   paper go in at the end to stop it rattling, and it closes at five: <code>cd 5b de 29 60</code>. The
+   greeting now travels at well under half its weight, and the <i>l</i>, which did most of the work by
+   turning up three times, rides nearest the handle.</p>
+<p>At the other end it cannot be opened. Whoever receives five bytes reading <code>cd 5b de 29 60</code>
+   has received five bytes. To get the greeting out they need the tree, and the tree has nine letters on it
+   and eight forks, and written down as plainly as possible it comes to rather more than the fifty-nine
+   bits that were saved. The packer knows this. The tree goes in a second bag.</p>
+<p class="small">The <i>w</i> and the <i>r</i> were tied together first only because they were nearest to
+   hand. Any other pairing among the seven singles gives a different tree and the same thirty-seven. The
+   space, which weighs nothing on the page, comes out as the heaviest thing in the bag: four ones.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
