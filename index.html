@@ -23952,6 +23952,131 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="charm">
+<style>
+  /* The charm. A square of sixteen numbers that come to the same total along every row, every column and
+     both slants. The top row was not chosen; the other twelve were worked out from it. Without scripts the
+     square is all there and can be added up with a finger, which is how it was checked. */
+  #charm { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #charm h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #charm p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #charm p.lede { color: #6b7388; font-style: italic; }
+  #charm .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #charm table { border-collapse: collapse; margin: 1.6rem auto 1.2rem; background: #b08d3c;
+                 border: 3px double #3a2c0c; border-radius: 0.3rem; box-shadow: 0 0.4rem 0.9rem rgba(0,0,0,0.45);
+                 -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #charm td { width: 3.4rem; height: 3.4rem; padding: 0; text-align: center; border: 1px solid #3a2c0c;
+              font: 1.25rem/1 Georgia, 'Times New Roman', serif; color: #2a1f08;
+              font-variant-numeric: lining-nums; transition: background-color 0.25s, color 0.25s; }
+  #charm td.lit { background: #f1dc9a; color: #000; }
+  #charm td.given { font-weight: bold; }
+  #charm button { font: inherit; font-size: 0.9rem; color: #7fb7a4; background: none; border: 1px solid #263048;
+                  border-radius: 2px; padding: 0.35rem 0.8rem; margin: 0 0 0.9rem; cursor: pointer; }
+  #charm button:hover, #charm button:focus-visible { border-color: #7fb7a4; }
+  #charm output { display: block; min-height: 3.1em; font-size: 0.95rem; line-height: 1.55; color: #d9cfa6;
+                  border-left: 1px solid #263048; padding-left: 0.9rem; margin: 0 0 1.2rem; }
+  #charm dl { margin: 0 0 1rem; font-size: 0.95rem; line-height: 1.5; color: #b9b6ac; }
+  #charm dt { float: left; clear: left; width: 2.4rem; color: #d9cfa6; font-variant-numeric: lining-nums; }
+  #charm dd { margin: 0 0 0.25rem 2.4rem; }
+  @media (prefers-reduced-motion: reduce) { #charm td { transition: none; } }
+  @media (forced-colors: active) { #charm td.lit { outline: 3px solid Highlight; outline-offset: -4px; } }
+  @media screen and (prefers-color-scheme: light) {
+    #charm h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #charm p, #charm dl { color: #3d4353; }
+    #charm p.lede, #charm .small { color: #6a6f7d; }
+    #charm button { color: #2f6f5e; border-color: #cfc8b6; }
+    #charm output, #charm dt { color: #8a6a1f; }
+    #charm output { border-color: #cfc8b6; }
+    #charm table { box-shadow: 0 0.3rem 0.6rem rgba(60,50,30,0.3); }
+  }
+  @media print {
+    #charm h2, #charm p, #charm dl, #charm dt, #charm output { color: #000; border-color: #000; }
+    #charm table { background: none; box-shadow: none; }
+    #charm td.lit { background: none; }
+    #charm button { display: none; }
+  }
+</style>
+<h2>The charm</h2>
+<p class="lede">A small plate of brass, about the size of a visiting card, with a hole at one corner for a
+   cord. It was worn under the shirt by somebody who had to say the greeting in public and did not trust
+   themselves. Sixteen numbers are cut into it, four by four.</p>
+<p>The top row is only a description. The greeting is <b>2</b> words and <b>10</b> letters; and if the
+   letters are counted off along the alphabet, <i>a</i> for one and <i>z</i> for twenty-six, then
+   <i>hello</i> comes to <b>52</b> and <i>world</i> to <b>72</b>. Whoever made the plate cut those four
+   first and then had twelve places left and one idea about what to do with them.</p>
+<table aria-label="a four by four square of numbers. first row: 2, 10, 52, 72. second row: 73, 51, 7, 5. third row: 8, 4, 74, 50. fourth row: 53, 71, 3, 9.">
+  <tr><td class="given">2</td><td class="given">10</td><td class="given">52</td><td class="given">72</td></tr>
+  <tr><td>73</td><td>51</td><td>7</td><td>5</td></tr>
+  <tr><td>8</td><td>4</td><td>74</td><td>50</td></tr>
+  <tr><td>53</td><td>71</td><td>3</td><td>9</td></tr>
+</table>
+<button type="button" hidden>add it up another way</button>
+<output id="charm-said" role="status">Add any row. Then any column. Then corner to corner, either way.</output>
+<p>It is 136 each time: the four rows, the four columns, both slants. Then the four corners. Then the four
+   in the middle, and each quarter of the plate taken by itself. No number is used twice. The maker did not
+   pick 136; it is what two and ten and fifty-two and seventy-two happen to make, and the rest of the
+   plate was bent until it agreed.</p>
+<p>It is also, as it turns out, what the numbers from one to sixteen make when added together, which is
+   what an ordinary square of this size holds in all. So one line of this plate weighs as much as the whole
+   of a plain one. Nobody arranged that either. The wearer was told, and stood up straighter.</p>
+<p>The twelve that were worked out were not asked to mean anything, and some of them do regardless:</p>
+<dl>
+  <dt>8</dt><dd>is where <i>h</i> stands in the alphabet, and the greeting starts there.</dd>
+  <dt>5</dt><dd>is <i>e</i>, which comes next, and is also the length of either word.</dd>
+  <dt>4</dt><dd>is <i>d</i>, where it stops.</dd>
+  <dt>3</dt><dd>is how many times <i>l</i> is needed.</dd>
+  <dt>7</dt><dd>is how many different letters there are, once the repeats are sent home.</dd>
+  <dt>9</dt><dd>has not been accounted for. It is thought to be there to make up the total, like most of us.</dd>
+</dl>
+<p class="small">The other six stand close around fifty-two and seventy-two, one or two to either side, like
+   people who came with somebody. The charm is not known to have worked. The wearer said the greeting
+   correctly, but had always been going to.</p>
+<script>
+  /* Each way of adding is four places on the plate, counted from the top left, and a name for it. The sum
+     is taken from the plate each time and not from this list, so that if a number were ever cut wrong
+     the plate would be the one to say so. */
+  (function () {
+    var sec = document.getElementById('charm');
+    if (!sec) return;
+    var cells = sec.querySelectorAll('td'), btn = sec.querySelector('button'), said = sec.querySelector('output');
+    if (cells.length !== 16 || !btn || !said) return;
+    var ways = [
+      [[0, 1, 2, 3], 'The top row, which is the greeting described'],
+      [[0, 5, 10, 15], 'Corner to corner, downhill'],
+      [[3, 6, 9, 12], 'Corner to corner, the other way'],
+      [[0, 4, 8, 12], 'The first column'],
+      [[0, 3, 12, 15], 'The four corners, which never meet'],
+      [[5, 6, 9, 10], 'The four in the middle, which never do anything else'],
+      [[4, 5, 6, 7], 'The second row'],
+      [[0, 1, 4, 5], 'The top left quarter'],
+      [[2, 3, 6, 7], 'The top right quarter'],
+      [[1, 5, 9, 13], 'The second column'],
+      [[8, 9, 10, 11], 'The third row'],
+      [[8, 9, 12, 13], 'The bottom left quarter'],
+      [[2, 6, 10, 14], 'The third column'],
+      [[10, 11, 14, 15], 'The bottom right quarter'],
+      [[12, 13, 14, 15], 'The bottom row'],
+      [[3, 7, 11, 15], 'The last column'],
+      [[1, 2, 13, 14], 'The middle two of the top and the middle two of the bottom'],
+      [[4, 7, 8, 11], 'The middle two of each side']
+    ];
+    var at = -1;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      at = (at + 1) % ways.length;
+      var w = ways[at], nums = [], sum = 0, i;
+      for (i = 0; i < 16; i++) cells[i].classList.remove('lit');
+      for (i = 0; i < 4; i++) {
+        var c = cells[w[0][i]], n = parseInt(c.textContent, 10);
+        c.classList.add('lit'); nums.push(n); sum += n;
+      }
+      said.textContent = w[1] + ': ' + nums.join(' and ') + ' make ' + sum + '.' +
+        (at === ways.length - 1 ? ' That is eighteen ways, and the plate has more. It is a small plate. Start again if you like.' : '');
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
