@@ -117,7 +117,8 @@
    before you have finished. It does not stop the world, which is on page 101 and is not a leaf.</p>
 <p>The service is called Worldtext. It carries the news, which is that it turned; the weather, which is
    further east; the shipping, of which there is one; holidays, for those who would like to be elsewhere
-   on it; the letters it has had; and at 888 the words for those who cannot hear the
+   on it; the letters it has had; the City, where prices are; the television, meaning the picture all
+   this is tucked into the top of; and at 888 the words for those who cannot hear the
    picture, laid over it in a black box so that they can be read against anything.</p>
 <p>Forty columns was the width. The world on the main page is forty-four, and so on this service a little has
    been taken off each side. It was sea. Nobody has written in.</p>
@@ -150,8 +151,10 @@
       '{c}WIRELESS TONIGHT{w}{.}{y}107',
       '{c}HOLIDAYS{w}{.}{y}108',
       '{c}LETTERS{w}{.}{y}109',
+      '{c}CITY{w}{.}{y}110',
+      '{c}TELEVISION{w}{.}{y}111',
       '{c}SUBTITLES{w}{.}{y}888', '',
-      '{w}All other numbers are available to be', '{w}looked for.', '',
+      '{w}All other numbers may be looked for.',
       '{g}Good evening, or whatever it is there.', '{g}Here it is both.'
     ]] },
     101: { name: 'the world, as it stands', fast: [['Front', 100], ['News', 102], ['Weather', 103], ['Subtitles', 888]],
@@ -283,11 +286,56 @@
       '{m}To write to Worldtext, say it to the', '{m}set. Replies go out when they come',
       '{m}round. Some have been round already.'
     ]] },
+    110: { name: 'city', fast: [['Front', 100], ['News', 102], ['Holidays', 108], ['Television', 111]], leaves: [[
+      '{y}CITY{w}prices at the close', '',
+      '{c}HASH ORD        {w}1 #   {g}unch',
+      '{c}OLAND HILLS     {w}1 #   {g}unch',
+      '{c}TILDE SEA DEFD  {w}1 ~   {g}unch',
+      '{c}CARET SHIPPING  {w}1 ^   {g}up*',
+      '{c}DITTOS          {w}1 "   {g}same',
+      '{c}FULL STOP DEEP  {w}1 .   {r}closed', '',
+      '{w}Everything is priced in itself, there', '{w}being no money. A hash is worth a hash',
+      '{w}and has held that level all day.', '',
+      '{c}*{w}The Caret points up. It is a shape,', '{w}  not a forecast. Do not buy on it.', '',
+      '{m}The index closed at one world,', '{m}unchanged.'
+    ], [
+      '{y}CITY{w}exchange rates', '',
+      '{c}1 HELLO{w}= 1 WORLD',
+      '{c}1 DAY  {w}= 1 NIGHT, paid in arrears',
+      '{c}1 LAND {w}= the sea that goes round it',
+      '{c}1 COMMA{w}= not quoted. See{y}102', '',
+      '{w}Tourist rates are the same. There are', '{w}no tourists. See{y}108', '',
+      '{c}COMMENT',
+      '{w}Analysts say the world is fully valued.', '{w}Asked what at, they said they would',
+      '{w}have to come back to us, and went round', '{w}the back.', '',
+      '{g}Values can go round as well as round.'
+    ]] },
+    111: { name: 'television', fast: [['Front', 100], ['Wireless', 107], ['City', 110], ['Subtitles', 888]], leaves: [[
+      '{y}TELEVISION{w}on the picture tonight', '',
+      '{c} 6.00{w}The World',
+      '{c} 6.30{w}The World (rpt)',
+      '{c} 7.00{w}Round the World. As above, but', '{w}       introduced.',
+      '{c} 8.00{w}FILM: The Dark Half (cert. U)', '{w}       Nothing is seen. Suitable for',
+      '{w}       all.',
+      '{c}10.00{w}News, which is at{y}102',
+      '{c}10.05{w}The World at Night. The same', '{w}       programme with the lights off.',
+      '{c}12.00{w}Closedown. The world goes on', '{w}       being shown to an empty room.', '',
+      '{m}Subtitles for all programmes:{y}888'
+    ], [
+      '{y}TELEVISION{w}the other side', '',
+      '{w}There is one channel. Viewers who turn', '{w}over will find the back of the set,',
+      '{w}which is warm and has a label on it.', '',
+      '{c}TOMORROW{w}As tonight. The schedule was', '{w}printed once and has not been wrong.', '',
+      '{c}PICK OF THE DAY',
+      '{w}8.00, the film. A critic writes: "I', '{w}saw nothing, and would again."', '',
+      '{g}These words go out in the lines above', '{g}the picture. You are reading the part',
+      '{g}of the programme that was not meant', '{g}to be seen.'
+    ]] },
     888: { name: 'subtitles', fast: [['Front', 100], ['World', 101], ['News', 102], ['Quiz', 106]], picture: true,
       captions: ['[SEA]', 'hello', '[THE SEA CONTINUES]', 'world', '[NO APPLAUSE]', '[TURNING, QUIETLY]', '[A SHIP, FAR OFF]', '[IT TURNS AWAY]'],
       leaves: [['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']] }
   };
-  var ORDER = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 888];
+  var ORDER = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 888];
   var INK = 'rgybmcw', HEX = { K: '#000', r: '#d00', g: '#0b0', y: '#dd0', b: '#00c', m: '#c0c', c: '#0cc', w: '#ddd' };
 
   // The same few overlapping waves as the first world, and the same light from up and to the left.
