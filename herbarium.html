@@ -32,6 +32,8 @@
   .lead { fill: none; stroke: #2b2a26; stroke-width: 0.4; }
   .letter { font: italic 6px Georgia, serif; fill: #2b2a26; }
   .foxing { fill: #b89a5e; opacity: 0.22; }
+  /* What a pressed thing leaves when it was not a plant: a tide line, and the paper cockled inside it. */
+  .damp { fill: none; stroke: #a8946a; stroke-width: 0.7; stroke-dasharray: 7 1.5 3 1; opacity: 0.7; }
   figcaption { margin-top: 0.5rem; padding-top: 0.45rem; border-top: 1px solid #b9b098;
                font-size: 0.78rem; line-height: 1.4; }
   figcaption b { display: block; font-weight: normal; font-variant: small-caps; letter-spacing: 0.08em; font-size: 0.9rem; }
@@ -58,6 +60,7 @@
     .plant, .plant.pale, .plant.brown, .lead { stroke: CanvasText; }
     .letter { fill: CanvasText; }
     .strap, .foxing { display: none; }
+    .damp { stroke: CanvasText; opacity: 1; }
   }
   @media print {
     html { background: #fff; }
@@ -168,6 +171,55 @@
    wrong way round on the other. The blotting sheets were kept. Nobody has said why.</p>
 <p>No sheet has a date. The collector wrote one on the first, looked at it, and saw that it would be wrong
    by the time the gum was dry.</p>
+
+<h2>Doubtful and excluded species</h2>
+<p class="lede">A flora closes with the plants it has decided against. This one has more of those than
+   it has plants, and they are given here in the order they were given up.</p>
+<dl>
+  <dt>*</dt>
+  <dd><em>The asterisk</em>, from the far north. Six petals, white, in great numbers, and taken at once for
+      the flowering form. A specimen was lifted and put under the Tide Tables with the rest. It is ice.
+      The sheet it was pressed on is shown below, as it came out.</dd>
+  <dt>+</dt>
+  <dd><em>The plus</em>, from the far south. The same story with four petals, and the collector, having
+      learned nothing in the north, mounted it (sheet V). It has been written to. Ice does not reply, but
+      the letter was polite and has not been regretted.</dd>
+  <dt>@</dt>
+  <dd><em>The at sign.</em> Reported as a climber, on the grounds that it is seen above the high ground of
+      an evening and nothing visible holds it up. It is the moon. Not collected. The collector did not have
+      the ladder, and says so in a footnote, twice.</dd>
+  <dt>^</dt>
+  <dd><em>The caret.</em> A single shoot, found well out to sea, entered as <em>the hash, juvenile,
+      marine</em>. On the second visit it was a mile further east. A plant may lean; it may not make way.
+      Excluded, with an apology to the vessel.</dd>
+  <dt>!</dt>
+  <dd><em>The exclamation mark.</em> Upright, unbranched, one seed at the base. Never found growing wild
+      and never more than nine at once. Introduced by visitors, who plant it and go away. Admitted as a
+      garden escape that has not escaped.</dd>
+  <dt>~</dt>
+  <dd><em>The tilde.</em> Put forward by a correspondent as a seaweed. It is the sea. See the key, at 1,
+      where this was dealt with before it came up.</dd>
+  <dt>#</dt>
+  <dd><em>The other hash.</em> A count of the high ground once came out one more than the count before it,
+      and a second species was proposed to account for the difference. It has not been told from the first
+      by any character, on any sheet, in any light. Retained as doubtful. It is very likely in the plates.</dd>
+</dl>
+
+<ul class="sheets" style="max-width: 13rem">
+<li><figure>
+  <svg viewBox="0 0 100 120" role="img" aria-label="an empty sheet with a ring of dried damp in the middle and two paper straps holding nothing down">
+    <circle class="damp" cx="50" cy="58" r="21"/><circle class="damp" cx="53" cy="61" r="13"/>
+    <circle class="foxing" cx="50" cy="58" r="20"/>
+    <rect class="strap" x="38" y="44" width="14" height="4" transform="rotate(-7 45 46)"/>
+    <rect class="strap" x="49" y="70" width="14" height="4" transform="rotate(5 56 72)"/>
+    <circle class="foxing" cx="84" cy="102" r="4"/>
+  </svg>
+  <figcaption><b>Sheet withdrawn</b>The asterisk, after pressing. The straps were put on first and are
+    holding the place. <i>Not numbered. It is kept with the six and is not one of them.</i></figcaption>
+</figure></li>
+</ul>
+<p style="margin-top: 1.6rem">The stars were not considered. They were looked at, for some time, and not
+   considered.</p>
 
 <footer>The plants are still growing, unpressed, on <a href="./">hello world</a>, where they can be seen
    in all three states at once by anyone willing to turn it. The book itself is on the shelf there, with the
