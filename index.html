@@ -24584,6 +24584,135 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="yonder">
+<style>
+  /* The other one. Everything else on this page is about the world that was said hello to. This is the one
+     the visitors come from, drawn from what they let slip, with its real night laid over it as of now. */
+  #yonder { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #yonder h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #yonder p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #yonder p.lede, #yonder p.small { color: #6b7388; font-style: italic; }
+  #yonder p.small { font-size: 0.85rem; }
+  #yonder b { font-weight: normal; color: #d9cfa6; letter-spacing: 0.04em; }
+  #yonder pre { font: 0.8rem/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; color: #7fb7a4;
+               margin: 1.4rem 0 1.4rem; overflow-x: auto; }
+  #yonder pre i { font-style: normal; color: #4a5470; }
+  #yonder pre b { color: #d9cfa6; letter-spacing: 0; }
+  @media (max-width: 30rem) { #yonder pre { font-size: 0.58rem; } }
+  @media screen and (prefers-color-scheme: light) {
+    #yonder h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #yonder p { color: #3d4353; }
+    #yonder p.lede, #yonder p.small { color: #6a6f7d; }
+    #yonder pre { color: #2f6f5e; }
+    #yonder pre i { color: #9a9eaa; }
+    #yonder b, #yonder pre b { color: #8a6a1f; }
+  }
+  @media print { #yonder h2, #yonder p, #yonder pre, #yonder pre i, #yonder b { color: #000; border-color: #000; } }
+</style>
+<h2>The other one</h2>
+<p class="lede">There is said to be another world. Every visitor arrives from it and none has thought it worth
+   describing, which is how people are about where they live.</p>
+<p id="yonder-said">Without the current it cannot be drawn, because it will not keep still: half of it is always
+   in the dark and it is never the same half. It is larger than this one, and wetter, and it is behind you.</p>
+<pre id="yonder-map" role="img" hidden></pre>
+<p id="yonder-sun" hidden></p>
+<p id="yonder-lean" hidden></p>
+<p id="yonder-dark" hidden></p>
+<p class="small">Six degrees to the character, and the ice at the foot left off for want of paper. The hashes
+   are land, as they are here. The dots are night. The night is the real one, worked out from your own clock,
+   and moves a character to the left every twenty-four minutes whether or not anybody is looking.</p>
+<script>
+  (function () {
+    var said = document.getElementById('yonder-said'), map = document.getElementById('yonder-map'),
+        sun = document.getElementById('yonder-sun'), lean = document.getElementById('yonder-lean'),
+        dark = document.getElementById('yonder-dark');
+    if (!said || !map || !sun || !lean || !dark) return;
+    // Taken down from report. Top row begins at 82.5 north; each row is seven and a half degrees.
+    var LAND = [
+      '              #############                    #            ',
+      '   #### ###########  #####       ##        ############### #',
+      '# ############## #   ##   #    #############################',
+      '        ######## ###         #  #####################   #   ',
+      '         ###########         #########################      ',
+      '         #########          ##  ####################        ',
+      '          #######            ###    ############## #        ',
+      '            ##              ######################          ',
+      '             ###           #############  ## ###            ',
+      '                # ##       ###########    #    #            ',
+      '                 ####        # #######        #  #          ',
+      '                ########        #####                ##     ',
+      '                 #######        #####                       ',
+      '                  #####         #### #            #####     ',
+      '                  ####          ####             #######    ',
+      '                  ###            ##               # ###     ',
+      '                  #                                         ',
+      '                 ##                                         ',
+      '                  #                                         '];
+    var RAD = Math.PI / 180;
+    function where(now) {
+      // Day of the year, and from it how far the sun stands north or south and how fast the clock runs.
+      var n = (Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.UTC(now.getUTCFullYear(), 0, 1)) / 864e5,
+          dec = -23.44 * Math.cos(2 * Math.PI * (n + 10) / 365.24),
+          B = 2 * Math.PI * (n - 81) / 365,
+          eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B),
+          hrs = now.getUTCHours() + now.getUTCMinutes() / 60 + now.getUTCSeconds() / 3600,
+          lon = -15 * (hrs - 12 + eot / 60);
+      lon = ((lon + 540) % 360) - 180;
+      return { lat: dec, lon: lon };
+    }
+    function span(tag, t) { var e = document.createElement(tag); e.textContent = t; return e; }
+    function put(el, bits) {
+      el.textContent = '';
+      for (var i = 0; i < bits.length; i++) el.appendChild(typeof bits[i] === 'string' ? document.createTextNode(bits[i]) : bits[i]);
+      el.hidden = false;
+    }
+    function deg(v, pos, neg) { var r = Math.round(Math.abs(v)); return r + '°' + (r === 0 ? '' : v >= 0 ? pos : neg); }
+    function draw() {
+      var s = where(new Date()), sr = Math.floor((82.5 - s.lat) / 7.5), sc = Math.min(59, Math.floor((s.lon + 180) / 6)),
+          bits = [], run = '', lit = true, land = 0, unlit = 0, r, c;
+      function flush() { if (run) bits.push(lit ? run : span('i', run)); run = ''; }
+      for (r = 0; r < LAND.length; r++) {
+        for (c = 0; c < 60; c++) {
+          var la = (82.5 - (r + 0.5) * 7.5) * RAD, lo = (-180 + (c + 0.5) * 6 - s.lon) * RAD,
+              up = Math.sin(la) * Math.sin(s.lat * RAD) + Math.cos(la) * Math.cos(s.lat * RAD) * Math.cos(lo) > 0,
+              isLand = LAND[r].charAt(c) === '#';
+          if (isLand) { land++; if (!up) unlit++; }
+          if (r === sr && c === sc) { flush(); bits.push(span('b', 'o')); continue; }
+          if (up !== lit) { flush(); lit = up; }
+          run += up ? (isLand ? '#' : ' ') : (isLand ? ':' : '.');
+        }
+        run += r < LAND.length - 1 ? '\n' : '';
+      }
+      flush();
+      put(map, bits);
+      var under = LAND[sr].charAt(sc) === '#', pc = Math.round(100 * unlit / land);
+      map.setAttribute('aria-label', 'a map of the visitor’s own world in characters, with the half that is in night dotted over. ' +
+        'the sun is over ' + deg(s.lat, ' north', ' south') + ', ' + deg(s.lon, ' east', ' west') + '.');
+      put(said, ['This is it, as near as it can be got from what has been let slip. It is larger than this one, and ' +
+        'wetter, and has more than one of nearly everything. The ', span('b', 'o'), ' is its sun, which it has to share.']);
+      put(sun, ['At this minute the sun is straight above ', span('b', deg(s.lat, 'N', 'S') + ' ' + deg(s.lon, 'E', 'W')), ', which is ' +
+        (under ? 'land. Somebody there is standing on their own shadow and has probably not noticed.'
+               : 'sea. Noon is being spent on water, as most of it is.')]);
+      var a = Math.abs(s.lat);
+      put(lean, [a < 2
+        ? 'It leans, twenty-three degrees and a bit, but today it is leaning neither toward its sun nor away, and the day and the night are as near as anything the same length everywhere on it. This world manages that every day without leaning at all, and had thought it ordinary.'
+        : 'It leans, twenty-three degrees and a bit. This world stands up straight and was given to understand that was correct. Just now the other has its ' +
+          (s.lat > 0 ? 'top' : 'foot') + ' toward the sun by ' + Math.round(a) + ' degrees, so the ' + (s.lat > 0 ? 'top' : 'foot') +
+          ' has the long days and the ' + (s.lat > 0 ? 'foot' : 'top') + ' has the long nights, and at the very ' + (s.lat > 0 ? 'foot' : 'top') +
+          ' there is ' + (a > 20 ? 'a night that has gone on for weeks' : 'a night that will not lift today') +
+          '. They call this the seasons and have built a good deal on it.']);
+      put(dark, ['Of its land, ' + (pc === 0 ? 'none' : pc === 100 ? 'all' : pc + ' squares in every hundred') +
+        (pc === 100 || pc === 0 ? ' is' : ' are') + ' in the dark at present. ' +
+        (pc > 55 ? 'Most of them are asleep, then, and the rest are here.'
+                 : pc < 45 ? 'Most of them are up, then, and have things to do, and one of them is doing this.'
+                 : 'About half are up and half are not. It has never once been all of them at the same time.')]);
+    }
+    draw();
+    setInterval(function () { if (!document.hidden) draw(); }, 60000);
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
