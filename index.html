@@ -24323,6 +24323,170 @@ w over 14 o over 14 r over 10 l over 4 d
 <p class="small">You have it out at present. Nothing was stamped. It is due back whenever you look away, and
    will be found on the shelf at H, where it was the whole time you had it.</p>
 </section>
+<section id="snowflake">
+<style>
+  #snowflake { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #snowflake h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #snowflake p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #snowflake p.lede { color: #6b7388; font-style: italic; }
+  #snowflake .pane { background: #0d1321; border: 1px solid #263048; margin: 1.4rem 0 0.6rem; padding: 0.8rem;
+                     display: grid; grid-template-columns: 2fr 3fr; gap: 0.8rem; align-items: center; }
+  #snowflake svg { display: block; width: 100%; height: auto; color: #e8e6df; overflow: visible; }
+  #snowflake .folded .snip { fill: transparent; stroke: #0d1321; stroke-width: 0.6; stroke-dasharray: 1.6 1.4;
+                             cursor: pointer; pointer-events: all; }
+  #snowflake .folded .snip:hover { stroke: #c9534a; }
+  #snowflake .folded .snip.gone { stroke: #3a4560; stroke-dasharray: none; stroke-width: 0.3; }
+  #snowflake .folded .crease { stroke: #6b7388; stroke-width: 0.3; fill: none; }
+  #snowflake .keys { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1rem; }
+  #snowflake button { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; background: none;
+                      border: 1px solid #7fb7a4; min-width: 2.1em; padding: 0.4em 0.5em; cursor: pointer; }
+  #snowflake button:hover, #snowflake button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #snowflake button[aria-pressed="true"] { color: #6b7388; border-color: #3a4560; border-style: dashed; background: none; }
+  #snowflake button.fresh { margin-left: auto; letter-spacing: 0.05em; font-size: 0.8rem; }
+  #snowflake .said { min-height: 3.2em; color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #snowflake .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  @media screen and (prefers-color-scheme: light) {
+    #snowflake h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #snowflake p { color: #3d4353; }
+    #snowflake p.lede, #snowflake .small { color: #6a6f7d; }
+    #snowflake .pane { border-color: #cfc8b6; }
+    #snowflake button { color: #2f6f5e; border-color: #2f6f5e; }
+    #snowflake button:hover, #snowflake button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+    #snowflake button[aria-pressed="true"] { color: #6a6f7d; border-color: #cfc8b6; background: none; }
+    #snowflake .said { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #snowflake h2, #snowflake p, #snowflake .said { color: #000; border-color: #000; }
+    #snowflake .pane { background: none; border-color: #000; }
+    #snowflake svg { color: #000; }
+    #snowflake .keys { display: none; }
+  }
+</style>
+<h2>The paper snowflake</h2>
+<p class="lede">A round of white paper, folded in half, then in thirds, then in half again, so that twelve
+   thicknesses lie under the scissors at once. There are eleven places to cut, one for each character of the
+   greeting, the gap between the words included. The window is dark because that is what a window is for
+   at this time of year.</p>
+<div class="pane">
+  <svg class="folded" viewBox="-4 -6 108 62" role="group" aria-label="The folded paper, a narrow wedge, with eleven places marked for cutting">
+    <defs>
+      <mask id="sf-mask" maskUnits="userSpaceOnUse" x="-5" y="-5" width="110" height="60">
+        <rect x="-5" y="-5" width="110" height="60" fill="#fff"/>
+        <polygon data-cut="0" fill="#fff" points="0,0 14,0 12.1,7"/>
+        <polygon data-cut="1" fill="#fff" points="22,0 38,0 30,9"/>
+        <polygon data-cut="2" fill="#fff" points="32.9,19 46.8,27 44,15"/>
+        <polygon data-cut="3" fill="#fff" points="46,0 62,0 58,10 50,10"/>
+        <circle data-cut="4" fill="#fff" cx="62" cy="22" r="6"/>
+        <polygon data-cut="5" fill="#fff" points="57.2,33 69.3,40 70,31"/>
+        <polygon data-cut="6" fill="#fff" points="68,0 71,9 75,3 78,10 81,3 85,9 88,0"/>
+        <circle data-cut="7" fill="#fff" cx="80" cy="24" r="5"/>
+        <polygon data-cut="8" fill="#fff" points="97.3,10 94,22.5 88,15"/>
+        <polygon data-cut="9" fill="#fff" points="92.6,27.5 89.3,40 84,36"/>
+        <polygon data-cut="10" fill="#fff" points="72.7,42 83.1,48 79,38"/>
+      </mask>
+      <polygon id="sf-wedge" points="0,0 100,0 86.6,50" fill="currentColor" stroke="currentColor" stroke-width="0.3" mask="url(#sf-mask)"/>
+    </defs>
+    <use href="#sf-wedge"/>
+    <path class="crease" d="M0,-3 H100 M-1.5,-2.6 L85.1,52.6"/>
+    <polygon class="snip" data-snip="0" points="0,0 14,0 12.1,7"><title>h, the point</title></polygon>
+    <polygon class="snip" data-snip="1" points="22,0 38,0 30,9"><title>e</title></polygon>
+    <polygon class="snip" data-snip="2" points="32.9,19 46.8,27 44,15"><title>l, the first</title></polygon>
+    <polygon class="snip" data-snip="3" points="46,0 62,0 58,10 50,10"><title>l, the second</title></polygon>
+    <circle class="snip" data-snip="4" cx="62" cy="22" r="6"><title>o</title></circle>
+    <polygon class="snip" data-snip="5" points="57.2,33 69.3,40 70,31"><title>the space</title></polygon>
+    <polygon class="snip" data-snip="6" points="68,0 71,9 75,3 78,10 81,3 85,9 88,0"><title>w</title></polygon>
+    <circle class="snip" data-snip="7" cx="80" cy="24" r="5"><title>o, again</title></circle>
+    <polygon class="snip" data-snip="8" points="97.3,10 94,22.5 88,15"><title>r</title></polygon>
+    <polygon class="snip" data-snip="9" points="92.6,27.5 89.3,40 84,36"><title>l, the third</title></polygon>
+    <polygon class="snip" data-snip="10" points="72.7,42 83.1,48 79,38"><title>d</title></polygon>
+  </svg>
+  <svg class="opened" viewBox="-104 -104 208 208" role="img" aria-label="The same paper opened out flat: a six-pointed shape, with every cut repeated twelve times">
+    <use href="#sf-wedge"/>
+    <use href="#sf-wedge" transform="scale(1,-1)"/>
+    <use href="#sf-wedge" transform="rotate(60)"/>
+    <use href="#sf-wedge" transform="rotate(60) scale(1,-1)"/>
+    <use href="#sf-wedge" transform="rotate(120)"/>
+    <use href="#sf-wedge" transform="rotate(120) scale(1,-1)"/>
+    <use href="#sf-wedge" transform="rotate(180)"/>
+    <use href="#sf-wedge" transform="rotate(180) scale(1,-1)"/>
+    <use href="#sf-wedge" transform="rotate(240)"/>
+    <use href="#sf-wedge" transform="rotate(240) scale(1,-1)"/>
+    <use href="#sf-wedge" transform="rotate(300)"/>
+    <use href="#sf-wedge" transform="rotate(300) scale(1,-1)"/>
+  </svg>
+</div>
+<p class="keys">
+  <button type="button" data-key="0" aria-pressed="false" aria-label="cut at h">h</button>
+  <button type="button" data-key="1" aria-pressed="false" aria-label="cut at e">e</button>
+  <button type="button" data-key="2" aria-pressed="false" aria-label="cut at the first l">l</button>
+  <button type="button" data-key="3" aria-pressed="false" aria-label="cut at the second l">l</button>
+  <button type="button" data-key="4" aria-pressed="false" aria-label="cut at the first o">o</button>
+  <button type="button" data-key="5" aria-pressed="false" aria-label="cut at the space">&blank;</button>
+  <button type="button" data-key="6" aria-pressed="false" aria-label="cut at w">w</button>
+  <button type="button" data-key="7" aria-pressed="false" aria-label="cut at the second o">o</button>
+  <button type="button" data-key="8" aria-pressed="false" aria-label="cut at r">r</button>
+  <button type="button" data-key="9" aria-pressed="false" aria-label="cut at the third l">l</button>
+  <button type="button" data-key="10" aria-pressed="false" aria-label="cut at d">d</button>
+  <button type="button" class="fresh">a fresh sheet</button>
+</p>
+<p class="said" aria-live="polite">Nothing cut yet. Opened out it is a plain round with twelve short sides, which is what
+   a snowflake is before anything has happened to it.</p>
+<p>The letters are not cut as letters. A letter cut through twelve thicknesses comes out six times forwards
+   and six times backwards, and nobody can read a thing like that, though the w does not mind and the o
+   cannot tell. So each character was given a place on the fold and a shape that scissors can manage: the
+   two o's are holes, which is fair, and the space is a cut like any other, since scissors do not know how
+   to leave a gap except by making one.</p>
+<p>It is said that no two snowflakes are alike. There are two thousand and forty-eight of these, counting
+   the plain round and counting the one with everything cut, and a patient visitor could make them all
+   and would then have settled the question for this window at least. A cut can be put back here, which
+   is the one respect in which this is not paper.</p>
+<p class="small">The offcuts fell on the floor, eighty-five when all is cut, since a piece cut on a fold comes away double and the point comes away whole. They spelt nothing there either.</p>
+<script>
+  /* The paper snowflake. One wedge is drawn once and shown thirteen times: once folded, and twelve times
+     round the middle, every other one turned over. A cut is a shape in the mask that goes from white to
+     black, so whatever is done to the folded wedge has been done to all twelve by the time it is seen. */
+  (function () {
+    var box = document.getElementById('snowflake');
+    if (!box || !box.querySelector) return;
+    var said = box.querySelector('.said'), n = 11, cut = [], i;
+    var names = ['h', 'e', 'l', 'l', 'o', 'the space', 'w', 'o', 'r', 'l', 'd'];
+    function each(sel, fn) { Array.prototype.forEach.call(box.querySelectorAll(sel), fn); }
+    function show(k) {
+      var m = box.querySelector('[data-cut="' + k + '"]'), s = box.querySelector('[data-snip="' + k + '"]'),
+          b = box.querySelector('[data-key="' + k + '"]');
+      if (m) m.setAttribute('fill', cut[k] ? '#000' : '#fff');
+      if (s) s.setAttribute('class', cut[k] ? 'snip gone' : 'snip');
+      if (b) b.setAttribute('aria-pressed', cut[k] ? 'true' : 'false');
+    }
+    function tell(k) {
+      var c = 0, t, j;
+      for (j = 0; j < n; j++) if (cut[j]) c++;
+      if (c === 0) t = 'A fresh sheet. Opened out it is a plain round with twelve short sides, which is what a snowflake is before anything has happened to it.';
+      else if (c === n) t = 'Everything cut. Eighty-five pieces of paper went on the floor and one stayed on the window, and the one on the window is the greeting, in the sense that it is what is left when all of it has been said.';
+      else if (k === 0 && cut[0]) t = 'The point is off. That was the middle of the sheet, and now the middle is a small round of night with the rest arranged around it. Twelve thicknesses, one piece.';
+      else if (k === 5 && cut[5]) t = 'The space, cut. It is the only one of the eleven that looks the same on the paper as it did in the greeting.';
+      else if ((k === 4 || k === 7) && cut[k]) t = 'An o. Scissors cannot start in the middle of a sheet, so this one was done with a hole punch, six times over without anyone admitting it.';
+      else if (k >= 0 && !cut[k]) t = 'Put back, ' + (names[k] === 'the space' ? 'the space' : 'the ' + names[k]) + '. The pieces came up off the floor all at once. ' + c + ' of eleven still cut.';
+      else t = c + ' of eleven cut, and each of them through twelve thicknesses. ' + (c < 4 ? 'It is still mostly paper.' : c < 8 ? 'It has begun to look like weather.' : 'It is more hole than flake now, and holding.');
+      if (said) said.textContent = t;
+    }
+    function snip(k) { cut[k] = !cut[k]; show(k); tell(k); }
+    for (i = 0; i < n; i++) cut[i] = false;
+    each('[data-snip]', function (el) {
+      el.addEventListener('click', function () { snip(+el.getAttribute('data-snip')); });
+    });
+    each('[data-key]', function (el) {
+      el.addEventListener('click', function () { snip(+el.getAttribute('data-key')); });
+    });
+    var fresh = box.querySelector('.fresh');
+    if (fresh) fresh.addEventListener('click', function () {
+      for (var j = 0; j < n; j++) { cut[j] = false; show(j); }
+      tell(-1);
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
