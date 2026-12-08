@@ -25153,6 +25153,90 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="panel">
+<style>
+  /* The panel from the back of the packet. Every figure on it can be counted off the greeting with a finger:
+     twelve characters, ten letters, one comma, one space. It is printed on its own white whatever the hour,
+     as packets are. No script. */
+  #panel { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #panel h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #panel p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #panel p.lede, #panel p.small { color: #6b7388; font-style: italic; }
+  #panel p.small { font-size: 0.85rem; }
+  #panel .facts { background: #f6f3ea; color: #111; border: 2px solid #111; padding: 0.5rem 0.6rem 0.6rem;
+                  max-width: 19rem; margin: 1.4rem auto 1.4rem; font: 0.85rem/1.3 Helvetica, Arial, sans-serif;
+                  letter-spacing: 0; rotate: -0.6deg; }
+  #panel .facts h3 { font: 900 1.9rem/1 Helvetica, Arial, sans-serif; letter-spacing: -0.01em; margin: 0 0 0.2rem; }
+  #panel .facts p { font: inherit; color: #111; margin: 0; }
+  #panel .facts .serve { border-bottom: 0.6rem solid #111; padding-bottom: 0.25rem; }
+  #panel .facts .serve b { display: flex; justify-content: space-between; font-size: 0.95rem; }
+  #panel .facts .big { display: flex; justify-content: space-between; align-items: flex-end; font-weight: 900;
+                       font-size: 1.5rem; line-height: 1.1; border-bottom: 0.3rem solid #111; padding: 0.15rem 0; }
+  #panel .facts .big span { font-size: 2rem; }
+  #panel .facts .head { text-align: right; font-weight: bold; font-size: 0.72rem; padding: 0.15rem 0;
+                        border-bottom: 1px solid #111; }
+  #panel .facts dl { margin: 0; }
+  #panel .facts dl div { display: flex; justify-content: space-between; gap: 0.6rem; border-bottom: 1px solid #111;
+                         padding: 0.15rem 0; }
+  #panel .facts dt { font-weight: bold; }
+  #panel .facts dt i { font-style: normal; font-weight: normal; }
+  #panel .facts dd { margin: 0; font-weight: bold; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #panel .facts .in dt { font-weight: normal; padding-left: 1rem; }
+  #panel .facts .in2 dt { font-weight: normal; padding-left: 2rem; }
+  #panel .facts .thick { border-bottom-width: 0.6rem; }
+  #panel .facts .none dd { font-weight: normal; }
+  #panel .facts .foot { font-size: 0.68rem; line-height: 1.35; padding-top: 0.35rem; }
+  #panel .facts .ingr { font-size: 0.74rem; line-height: 1.35; border-top: 1px solid #111; margin-top: 0.4rem;
+                        padding-top: 0.35rem; text-transform: uppercase; }
+  #panel .facts .ingr b { text-transform: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #panel h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #panel p { color: #3d4353; }
+    #panel p.lede, #panel p.small { color: #6a6f7d; }
+    #panel .facts { background: #fff; }
+  }
+  @media print { #panel h2, #panel p { color: #000; border-color: #000; } #panel .facts { rotate: none; } }
+</style>
+<h2>What is in it</h2>
+<p class="lede">The law in most places is that anything offered to the public must say on the back what it is
+   made of. The world was offered to the public some time ago. This is the back.</p>
+<div class="facts" role="group" aria-label="a contents panel for the greeting, in the style of the back of a packet">
+  <h3>Greeting Facts</h3>
+  <div class="serve">
+    <p>1 serving per page, at the top</p>
+    <p><b><span>Serving size</span> <span>1 greeting (12 characters)</span></b></p>
+  </div>
+  <p class="head">Amount per serving</p>
+  <p class="big">Characters <span>12</span></p>
+  <p class="head">% of greeting*</p>
+  <dl>
+    <div><dt>Total Letters <i>10</i></dt><dd>83%</dd></div>
+    <div class="in"><dt>Vowels 3</dt><dd>25%</dd></div>
+    <div class="in2"><dt>of which the letter o 2</dt><dd>17%</dd></div>
+    <div class="in"><dt>Consonants 7</dt><dd>58%</dd></div>
+    <div class="in2"><dt>of which the letter l 3</dt><dd>25%</dd></div>
+    <div><dt>Commas <i>1</i></dt><dd>8%</dd></div>
+    <div><dt>Space <i>1</i></dt><dd>8%</dd></div>
+    <div><dt>Capitals <i>0</i></dt><dd>0%</dd></div>
+    <div class="thick"><dt>Added Exclamation <i>0</i></dt><dd>0%</dd></div>
+    <div class="none"><dt>Sea</dt><dd>to the brim</dd></div>
+    <div class="none"><dt>Moon</dt><dd>1, not included</dd></div>
+    <div class="none"><dt>Ship</dt><dd>trace</dd></div>
+    <div class="none thick"><dt>Meaning</dt><dd>not a significant source</dd></div>
+  </dl>
+  <p class="foot">* Percentages are of one greeting of twelve characters and have been rounded, so they come to
+     99. The missing hundredth is not in the packet. It was looked for.</p>
+  <p class="ingr"><b>Ingredients:</b> hello, comma, space, world (hashes, tildes, full stops), turning.
+     <b>Contains:</b> commas. <b>May contain:</b> visitors.</p>
+  <p class="foot">Made in a place that also handles moons. Contents may have turned in transit; this is the
+     product and not a fault. Best before: it has not said. Store face up, in the open, at whatever the hour is.</p>
+</div>
+<p>The comma is listed twice, once as a quantity and once as a warning, because some visitors are particular
+   about commas and would want to be told. The space is listed because it is there. It weighs nothing and takes
+   up a twelfth of the room, which is more than either the h or the w can say for themselves.</p>
+<p class="small">No serving suggestion is given. It is served the one way.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
