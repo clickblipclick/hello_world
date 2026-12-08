@@ -23,6 +23,9 @@
 #   make haste      ten whole turns, four hundred pictures, and only the last one shown
 #   make light      the world with the Shade taken off it, which nothing else here can do
 #   make sure       the same as make certain, for those who are not
+#   make out        the world from a long way off, where only the land can be made out
+#   make room       what the world takes up, counted, and the room found for it
+#   make over       the world turned over, the south uppermost, as nobody drew it
 #
 # There is no rule to make sense. Ask for it and you will be told as much, in
 # those words, by make itself, which has been saying so to everybody for years
@@ -113,3 +116,34 @@ light: world
 
 sure: certain
 	@echo '(that was make certain. it was the same the second way of asking.)'
+
+# From far enough away the sea is the first thing to go, being the colour of
+# the distance. Then the night, then the ice, then the weather, which was never
+# fixed to anything. What is left is the hashes, and they are left exactly where
+# they were. The last line is let through whole. A greeting carries further
+# than a coast; it was made to.
+
+out: world
+	@./world $(LON) | sed '$$!s/[^#]/ /g'
+	@echo '(that is all of it that can be made out from there. the rest is taken on trust.)'
+
+# The world is weighed in the only unit the machine has. The number is the
+# compiler's doing more than the world's: most of it is the apparatus for
+# starting and stopping, and the sines. The greeting is eleven of them, and
+# was eleven before there was anything round it.
+
+room: world
+	@echo "the world takes `wc -c < world | tr -d ' '` bytes, and they have been found."
+	@echo '(room was made. nothing had to be moved. there is a good deal left, if another is wanted.)'
+
+# North was put at the top by the people who lived there. The world has no
+# opinion, and turns as readily this way up. The picture is taken a line at a
+# time and handed back last line first; no character in it is touched, so the
+# stars now hang by the wrong end of their apostrophes. The greeting is not
+# turned with the rest. It was never on the world, only under it, and it is
+# under it still.
+
+over: world
+	@./world $(LON) | sed '$$d' | sed -n '1!G;h;$$p'
+	@./world $(LON) | tail -n 1
+	@echo '(the same world. the ice that was at the top is at the top. it is the other ice.)'
