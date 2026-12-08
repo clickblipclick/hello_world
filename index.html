@@ -24081,6 +24081,135 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="joined">
+<style>
+  /* Join the dots. Seventeen numbered dots on a sheet, sixteen of them in a ring. The lines are drawn into
+     the picture one at a time as the dots are taken in order; nothing is stored, so a fresh visit is a
+     fresh sheet. Without scripts it is what it always was, a puzzle for a pencil. */
+  #joined { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #joined h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #joined p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #joined p.lede { color: #6b7388; font-style: italic; }
+  #joined .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #joined svg { display: block; width: 100%; max-width: 24rem; margin: 1.4rem auto 1rem; background: #efe9d8;
+                box-shadow: 0 0.3rem 0.8rem rgba(0,0,0,0.45); touch-action: manipulation; }
+  #joined .pip { fill: #23262e; }
+  #joined .reach { fill: transparent; }
+  #joined text { font: 6px Georgia, serif; fill: #5d6170; text-anchor: middle; pointer-events: none; }
+  #joined .dot.next { cursor: pointer; }
+  #joined .dot.done text { fill: #a9a595; }
+  #joined polyline { fill: none; stroke: #3b4a6b; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  #joined button { font: inherit; font-size: 0.9rem; color: #7fb7a4; background: none; border: 1px solid #263048;
+                   padding: 0.4em 0.9em; margin: 0 0.5rem 0.8rem 0; cursor: pointer; }
+  #joined button:hover, #joined button:focus-visible { border-color: #7fb7a4; outline: none; }
+  #joined output { display: block; min-height: 3.1em; font-size: 0.95rem; line-height: 1.55; color: #d9cfa6;
+                   border-left: 1px solid #263048; padding-left: 0.9rem; margin: 0 0 1.2rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #joined h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #joined p { color: #3d4353; }
+    #joined p.lede, #joined .small { color: #6a6f7d; }
+    #joined svg { background: #fbf8ef; box-shadow: 0 0.3rem 0.6rem rgba(60,50,30,0.3); }
+    #joined button { color: #2f6f5e; border-color: #cfc8b6; }
+    #joined output { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #joined h2, #joined p, #joined output { color: #000; border-color: #000; }
+    #joined svg { background: none; box-shadow: none; border: 1px solid #000; }
+    #joined button { display: none; }
+  }
+</style>
+<h2>Join the dots</h2>
+<p class="lede">From the back pages of a children&rsquo;s annual, the only puzzle in it that nobody had
+   started. Seventeen dots, numbered. Above them, in the cheerful capitals of the period: <i>What is hiding
+   here? Take your pencil from 1 to 2, from 2 to 3, and so on until you find out!</i></p>
+<svg viewBox="0 0 240 200" role="img" aria-labelledby="joined-title">
+  <title id="joined-title">A sheet of seventeen numbered dots. Sixteen stand in a ring, numbered clockwise from the top. The seventeenth is off by itself in the top right corner.</title>
+  <polyline points=""/>
+  <g class="dot" data-n="1"><circle class="reach" cx="100.0" cy="30.0" r="9"/><circle class="pip" cx="100.0" cy="30.0" r="1.6"/><text x="100.0" y="19.0">1</text></g>
+  <g class="dot" data-n="2"><circle class="reach" cx="126.8" cy="35.3" r="9"/><circle class="pip" cx="126.8" cy="35.3" r="1.6"/><text x="132.1" y="25.4">2</text></g>
+  <g class="dot" data-n="3"><circle class="reach" cx="149.5" cy="50.5" r="9"/><circle class="pip" cx="149.5" cy="50.5" r="1.6"/><text x="159.4" y="43.6">3</text></g>
+  <g class="dot" data-n="4"><circle class="reach" cx="164.7" cy="73.2" r="9"/><circle class="pip" cx="164.7" cy="73.2" r="1.6"/><text x="177.6" y="70.9">4</text></g>
+  <g class="dot" data-n="5"><circle class="reach" cx="170.0" cy="100.0" r="9"/><circle class="pip" cx="170.0" cy="100.0" r="1.6"/><text x="184.0" y="103.0">5</text></g>
+  <g class="dot" data-n="6"><circle class="reach" cx="164.7" cy="126.8" r="9"/><circle class="pip" cx="164.7" cy="126.8" r="1.6"/><text x="177.6" y="135.1">6</text></g>
+  <g class="dot" data-n="7"><circle class="reach" cx="149.5" cy="149.5" r="9"/><circle class="pip" cx="149.5" cy="149.5" r="1.6"/><text x="159.4" y="162.4">7</text></g>
+  <g class="dot" data-n="8"><circle class="reach" cx="126.8" cy="164.7" r="9"/><circle class="pip" cx="126.8" cy="164.7" r="1.6"/><text x="132.1" y="180.6">8</text></g>
+  <g class="dot" data-n="9"><circle class="reach" cx="100.0" cy="170.0" r="9"/><circle class="pip" cx="100.0" cy="170.0" r="1.6"/><text x="100.0" y="187.0">9</text></g>
+  <g class="dot" data-n="10"><circle class="reach" cx="73.2" cy="164.7" r="9"/><circle class="pip" cx="73.2" cy="164.7" r="1.6"/><text x="67.9" y="180.6">10</text></g>
+  <g class="dot" data-n="11"><circle class="reach" cx="50.5" cy="149.5" r="9"/><circle class="pip" cx="50.5" cy="149.5" r="1.6"/><text x="40.6" y="162.4">11</text></g>
+  <g class="dot" data-n="12"><circle class="reach" cx="35.3" cy="126.8" r="9"/><circle class="pip" cx="35.3" cy="126.8" r="1.6"/><text x="22.4" y="135.1">12</text></g>
+  <g class="dot" data-n="13"><circle class="reach" cx="30.0" cy="100.0" r="9"/><circle class="pip" cx="30.0" cy="100.0" r="1.6"/><text x="16.0" y="103.0">13</text></g>
+  <g class="dot" data-n="14"><circle class="reach" cx="35.3" cy="73.2" r="9"/><circle class="pip" cx="35.3" cy="73.2" r="1.6"/><text x="22.4" y="70.9">14</text></g>
+  <g class="dot" data-n="15"><circle class="reach" cx="50.5" cy="50.5" r="9"/><circle class="pip" cx="50.5" cy="50.5" r="1.6"/><text x="40.6" y="43.6">15</text></g>
+  <g class="dot" data-n="16"><circle class="reach" cx="73.2" cy="35.3" r="9"/><circle class="pip" cx="73.2" cy="35.3" r="1.6"/><text x="67.9" y="25.4">16</text></g>
+  <g class="dot" data-n="17"><circle class="reach" cx="205" cy="38" r="9"/><circle class="pip" cx="205" cy="38" r="1.6"/><text x="205" y="28">17</text></g>
+</svg>
+<button type="button" hidden>join the next dot</button><button type="button" hidden>rub it out</button>
+<output role="status">Begin at 1. On a screen a finger will do for a pencil; touch the dots in order.</output>
+<p>The answer was printed upside down at the foot of the page, as answers were: <i>A world!</i> Which is
+   fair, though anybody could have said so before the first line was drawn. The dots were not hiding it.
+   A ring of full stops is how this one has always been made, and the pencil only fills in the part that
+   the eye had done already.</p>
+<p>Joined up, it has sixteen straight sides and sixteen corners. That is fewer than the real thing, but the
+   real thing is also made of a fixed number of marks and has never claimed to be smooth.</p>
+<p class="small">Dot 17 is joined to nothing. The instructions say to go on until you find out, and whoever
+   set the puzzle forgot that the moon would be on the sheet. Children who followed them to the letter
+   drew a line straight from the world to the moon and were marked correct. It is the only known case.</p>
+<script>
+  /* The line is one polyline and grows by a point each time the right dot is taken. Dot 16 closes the ring
+     back to dot 1, because a pencil would. Dot 17 may be taken or left; either way the sheet says something. */
+  (function () {
+    var sec = document.getElementById('joined');
+    if (!sec) return;
+    var svg = sec.querySelector('svg'), line = sec.querySelector('polyline'), said = sec.querySelector('output');
+    var btns = sec.querySelectorAll('button'), dots = sec.querySelectorAll('.dot');
+    if (!svg || !line || !said || btns.length !== 2 || dots.length !== 17) return;
+    var at = 0, pts = [], strays = 0;
+    function where(n) { var c = dots[n - 1].querySelector('.pip'); return c.getAttribute('cx') + ',' + c.getAttribute('cy'); }
+    function mark() {
+      for (var i = 0; i < 17; i++) {
+        dots[i].classList.toggle('done', i < at);
+        dots[i].classList.toggle('next', i === at);
+      }
+      line.setAttribute('points', pts.join(' '));
+      btns[0].hidden = at >= 17;
+      btns[1].hidden = at === 0;
+    }
+    function take(n) {
+      if (n <= at) { said.textContent = 'Dot ' + n + ' has been called at already. A pencil does not mind going over, but there is nothing new that way.'; return; }
+      if (n !== at + 1) {
+        strays++;
+        said.textContent = n === 17
+          ? 'That one is a long way off. It will keep. Dot ' + (at + 1) + ' is next.'
+          : 'That is dot ' + n + '. Dot ' + (at + 1) + ' comes first' + (strays > 2 ? '; the annual was strict about this, and about little else.' : '.');
+        return;
+      }
+      at = n;
+      pts.push(where(n));
+      if (n === 1) said.textContent = 'The pencil is down. Nothing to see yet, except what was there before.';
+      else if (n === 5) said.textContent = 'A quarter of the way. It could still be a plate, or a coin, or the top of a hat.';
+      else if (n === 9) said.textContent = 'Half. From here it can only be one of the round things.';
+      else if (n === 13) said.textContent = 'Three quarters. You guessed some time ago and are being polite.';
+      else if (n === 16) {
+        pts.push(where(1));
+        said.textContent = 'And back to 1, which is where the pencil wanted to go. A world, in sixteen sides. One dot is left over. The instructions do say to go on.';
+      }
+      else if (n === 17) said.textContent = 'A straight line from the world to the moon, across the top right corner. It is not in the answer at the foot of the page. It is marked correct.';
+      else said.textContent = (n - 1) + ' to ' + n + '.';
+      mark();
+    }
+    for (var i = 0; i < 17; i++) (function (g) {
+      g.addEventListener('click', function () { take(parseInt(g.getAttribute('data-n'), 10)); });
+    })(dots[i]);
+    btns[0].addEventListener('click', function () { take(at + 1); });
+    btns[1].addEventListener('click', function () {
+      at = 0; pts = []; strays = 0; mark();
+      said.textContent = 'Rubbed out. The dots are still there, and so, it has to be said, is the world.';
+    });
+    mark();
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -24444,6 +24573,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dt>Differences, five, between two worlds, up</dt>
   <dd>a sixth, looked for, <i>no entry</i></dd>
   <dt>Door, absence of, a little way up</dt>
+  <dt>Dots, seventeen, to be joined, just above</dt>
+  <dd>the last of, joined to nothing, <i>see</i> Moon</dd>
   <dt class="letter dusty">F</dt>
   <dt>Fable, a, told to small punctuation, up</dt>
   <dd>moral of, present</dd>
