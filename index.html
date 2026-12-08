@@ -26267,6 +26267,101 @@ w over 14 o over 14 r over 10 l over 4 d
 })();
 </script>
 </section>
+<nav id="webring" aria-label="the ring">
+<style>
+  /* The ring. Sites of one mind used to be joined in a circle, each with a small box at the foot of it that
+     led to the one before and the one after, so that a visitor who kept pressing the same word would be
+     handed all the way round and set down where they began. This is the box. The ring it belongs to has been
+     counted, carefully, and has one member. */
+  #webring { max-width: 24rem; width: 100%; box-sizing: border-box; padding: 0 1.5rem 7rem; text-align: center; }
+  #webring .box { border: 1px solid #263048; padding: 1.1rem 1rem 1rem; }
+  #webring .box b { display: block; font: 0.7rem ui-monospace, Menlo, Consolas, monospace; font-weight: normal;
+                 letter-spacing: 0.25em; text-transform: uppercase; color: #6b7388; margin: 0 0 0.9rem; }
+  #webring .box span { display: flex; justify-content: center; align-items: baseline; gap: 0.9rem;
+                    font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #webring a { color: #7fb7a4; text-decoration: none; padding: 0.3rem 0.1rem; }
+  #webring a:hover { text-decoration: underline; }
+  #webring a:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 2px; }
+  #webring p { font-size: 0.85rem; letter-spacing: 0; line-height: 1.55; color: #6b7388; font-style: italic;
+            margin: 0.9rem 0 0; }
+  #webring #roundlap { min-height: 2.7em; font-style: normal; color: #d9cfa6; }
+  @media screen and (prefers-color-scheme: light) {
+    #webring .box { border-color: #cfc8b6; }
+    #webring .box b, #webring .box span, #webring p { color: #6a6f7d; }
+    #webring a { color: #2f6f5e; }
+    #webring #roundlap { color: #8a6a1f; }
+  }
+  @media print { #webring { display: none; } }
+</style>
+<div class="box">
+  <b>The hello world ring</b>
+  <span><a href="./" data-way="back">&larr; previous</a> <i aria-hidden="true">o</i>
+        <a href="./" data-way="any">random</a> <i aria-hidden="true">o</i>
+        <a href="./" data-way="on">next &rarr;</a></span>
+</div>
+<p id="roundlap" role="status"></p>
+<p>This site is a member of a ring: pages that say hello to a world, joined end to end so that a caller may
+   go from each to the next and come round again. Applications to join were invited. The membership stands
+   at one. The previous site is therefore this one, and so is the next, and both links have been tested and
+   found to work. The random one is offered for those who prefer not to know in advance.</p>
+<script>
+// The ring-keeper. Hands the caller on to the next member, who is the same member, and keeps count of the laps.
+(function () {
+  var ring = document.getElementById('webring'), lap = document.getElementById('roundlap');
+  if (!ring || !lap) return;
+  var laps = 0, busy = 0;
+  var ON = [
+    'You have been handed on to the next site in the ring. It is this one. Welcome.',
+    'Next again. The site after this one turns out to be very like it, down to the visitor.',
+    'Three times round. The ring is in good repair the whole way; not one dead link was met.',
+    'Round again. At this rate you will have seen every member several times before tea.',
+    'The next site. It has asked whether you are the same caller as before, and has been told yes.'
+  ];
+  var BACK = [
+    'You have gone back to the previous site. It had not changed. It had not had time.',
+    'Back again, the long way: all the way round the ring in the wrong direction, a distance of one.',
+    'Previous once more. Going backwards round a ring of one is the same journey, but one feels it more.',
+    'The site before this one. It remembers you leaving, and is not sure that you did.'
+  ];
+  var ANY = [
+    'A member was drawn at random from the full list, fairly, and this one came up. You were set down somewhere in it.',
+    'Drawn again. The odds of this site were one in one, and it won on merit all the same.',
+    'The hat was shaken properly. There is one slip in it; it has been put back each time.'
+  ];
+  function tell(list, n) { lap.textContent = list[n % list.length]; }
+  var turns = { on: 0, back: 0, any: 0 };
+  function calm() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  ring.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-way]') : null;
+    if (!a) return;
+    e.preventDefault();
+    if (busy) return;
+    var way = a.getAttribute('data-way'), how = calm() ? 'auto' : 'smooth';
+    laps++;
+    if (way === 'any') {
+      // Somewhere in the one member: any titled part of the page, drawn from a hat.
+      var parts = document.querySelectorAll('section[id] > h2'), pick = parts[Math.floor(Math.random() * parts.length)];
+      tell(ANY, turns.any++);
+      if (pick) {
+        busy = 1;
+        setTimeout(function () { busy = 0; pick.scrollIntoView({ behavior: how, block: 'start' }); }, 2600);
+      }
+      return;
+    }
+    // Next and previous both leave by the foot of the page and arrive at the foot of the page.
+    lap.textContent = way === 'on' ? 'Leaving for the next site…' : 'Leaving for the previous site…';
+    busy = 1;
+    setTimeout(function () {
+      busy = 0;
+      if (way === 'on') tell(ON, turns.on++); else tell(BACK, turns.back++);
+      if (laps === 7) lap.textContent += ' That is seven laps. The ring has no prize for this, but it has noticed.';
+    }, 900);
+  });
+})();
+</script>
+<noscript><p>Without the current, each of the three takes you out by the door and in again at the top, which
+   is the honest way round a ring of one.</p></noscript>
+</nav>
 <script>
 // The composing stick. It sets what the fount has and leaves a gap for what it has not.
 (function () {
