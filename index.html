@@ -25576,6 +25576,155 @@ w over 14 o over 14 r over 10 l over 4 d
 <p class="small">Untick the box and the colours go back down the paper and into the word. No ink has done
    this before. It is allowed here because there was only the one strip.</p>
 </section>
+<section id="tour">
+<style>
+  /* The knight's tour. A chessboard with nothing on it, and one knight, which is set down on a square of the
+     reader's choosing and visits every other square exactly once, leaving a letter of the greeting on each.
+     It finds its way by the old rule of going next to whichever square has the fewest ways out of it, which
+     is the rule of doing the awkward corners first. The board has sixty-four squares and the greeting ten
+     letters. Nothing has been done about this. */
+  #tour { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #tour h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #tour p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #tour p.lede, #tour p.small { color: #6b7388; font-style: italic; }
+  #tour p.small { font-size: 0.85rem; }
+  #tour figure { margin: 1.2rem 0 1.4rem; }
+  #tour-board { display: grid; grid-template-columns: repeat(8, 1fr); width: min(100%, 19rem); margin: 0 auto;
+                border: 1px solid #263048; }
+  #tour-board button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 0; background: #131a2c; color: #e8e6df;
+                       font: 1rem/1 ui-monospace, Menlo, Consolas, monospace; cursor: pointer; }
+  #tour-board button.dk { background: #1c2740; }
+  #tour-board button.on { color: #d9cfa6; font-size: 1.35rem; }
+  #tour-board button.last { color: #d9692a; font-weight: bold; }
+  #tour-board button:focus-visible { outline: 2px solid #7fb7a4; outline-offset: -2px; }
+  #tour figcaption { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; text-align: center;
+                     margin-top: 0.7rem; min-height: 2.4em; }
+  @media screen and (prefers-color-scheme: light) {
+    #tour h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #tour p { color: #3d4353; }
+    #tour p.lede, #tour p.small, #tour figcaption { color: #6a6f7d; }
+    #tour-board { border-color: #a9a290; }
+    #tour-board button { background: #fbf8ee; color: #1b2030; }
+    #tour-board button.dk { background: #e4decb; }
+    #tour-board button.on { color: #8a6a1f; }
+    #tour-board button.last { color: #a8431a; }
+    #tour-board button:focus-visible { outline-color: #2f6f5e; }
+  }
+  @media print {
+    #tour h2, #tour p, #tour figcaption { color: #000; border-color: #000; }
+    #tour-board { border-color: #000; }
+    #tour-board button, #tour-board button.dk { background: none; color: #000; outline: 1px solid #999; outline-offset: -1px; }
+  }
+</style>
+<h2>The knight's tour</h2>
+<p class="lede">A board of sixty-four squares, empty, and one knight with the greeting in its saddlebag. Put
+   it down anywhere. It will call at every square once, never twice, and leave a letter at each, in order,
+   starting again from <i>h</i> whenever it runs out.</p>
+<figure>
+  <div id="tour-board" role="group" aria-label="a chessboard; choose a square to set the knight down on"></div>
+  <figcaption id="tour-says" aria-live="polite">the board, empty. the knight is in the box.</figcaption>
+</figure>
+<noscript><p class="small">The knight will not come out of its box without a script to lift it. The board is
+   under the lid with it.</p></noscript>
+<p>The knight is the only piece that cannot go straight to anything. Two along and one across is the whole
+   of what it knows, and with that it gets round the lot. Its method is not clever. At every square it looks
+   at where it could go next and picks the place with the fewest ways out, on the grounds that a square
+   like that will only be harder to reach later. Corners first, then edges, and the open middle of the board
+   kept for last, when there is nothing else left to be had.</p>
+<p>The greeting has ten letters when it travels, the space and the comma having been left at the stable.
+   Sixty-four is not a multiple of ten. The knight lays the word down six times entire and then has four
+   squares still to do, and does them, because the rule is every square, and nobody thought to make the
+   rule every word. So the tour ends four letters into a seventh greeting, wherever it began. The letters
+   are <i>h</i>, <i>e</i>, <i>l</i> and <i>l</i>. They are marked on the board in another colour, so that it
+   is clear they were noticed.</p>
+<p>A board of ten by ten would come out even. So would one of five by four, on which a knight can also make
+   the round. Neither is the board that was in the cupboard.</p>
+<p class="small">Choose another square and the knight starts over from there, the board wiped. It takes a
+   different road each time and arrives at the same four letters. Sixty-four doors have been tried.</p>
+<script>
+  /* The knight's tour. Warnsdorff's rule, 1823: go next to the square from which there are fewest onward
+     moves. Ties are settled by the order the eight moves are tried in, and if one order strands the knight
+     short of sixty-four, the next order is tried, until one of them gets it home. */
+  (function () {
+    var board = document.getElementById('tour-board'), says = document.getElementById('tour-says');
+    if (!board || !says) return;
+    var WORD = 'helloworld', FILES = 'abcdefgh';
+    var HOPS = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]];
+    var cells = [], timer = 0, focus = 0, goes = 0;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function name(i) { return FILES.charAt(i % 8) + (8 - Math.floor(i / 8)); }
+    function ways(i, seen, turn) {
+      var x = i % 8, y = Math.floor(i / 8), out = [], k, h, nx, ny;
+      for (k = 0; k < 8; k++) {
+        h = HOPS[(k + turn) % 8]; nx = x + h[0]; ny = y + h[1];
+        if (nx >= 0 && nx < 8 && ny >= 0 && ny < 8 && !seen[ny * 8 + nx]) out.push(ny * 8 + nx);
+      }
+      return out;
+    }
+    function route(start) {
+      var turn, seen, path, at, next, best, n, j, c;
+      for (turn = 0; turn < 8; turn++) {
+        seen = []; path = [start]; seen[start] = true; at = start;
+        while (path.length < 64) {
+          next = ways(at, seen, turn); best = -1; n = 9;
+          for (j = 0; j < next.length; j++) {
+            c = ways(next[j], seen, turn).length;
+            if (c < n) { n = c; best = next[j]; }
+          }
+          if (best < 0) break;
+          seen[best] = true; path.push(best); at = best;
+        }
+        if (path.length === 64) return path;
+      }
+      return path;
+    }
+    function wipe() {
+      for (var i = 0; i < 64; i++) { cells[i].textContent = ''; cells[i].classList.remove('on', 'last'); }
+    }
+    function drop(path, n) {
+      var i = path[n];
+      if (n > 0) { cells[path[n - 1]].textContent = WORD.charAt((n - 1) % 10); cells[path[n - 1]].classList.remove('on'); }
+      if (n > 60) cells[path[n - 1]].classList.add('last');
+      if (n === 64) {
+        says.textContent = 'sixty-four squares, six greetings, and four letters over. it began on ' + name(path[0]) +
+          ' and stopped on ' + name(path[63]) + (goes > 1 ? ', as it would have from anywhere.' : '.');
+        return;
+      }
+      cells[i].textContent = '♞'; cells[i].classList.add('on');
+      if (n === 0) says.textContent = 'set down on ' + name(i) + '. two along and one across.';
+      else if (n % 10 === 0) says.textContent = 'the word laid down ' + ['', 'once', 'twice', 'three times', 'four times', 'five times', 'six times'][n / 10] +
+        '. ' + (64 - n) + ' squares to go.';
+    }
+    function ride(start) {
+      var path = route(start), n = 0;
+      clearInterval(timer); wipe(); goes++;
+      if (still) { for (n = 0; n <= 64; n++) drop(path, n); return; }
+      drop(path, 0);
+      timer = setInterval(function () { n++; drop(path, n); if (n >= 64) clearInterval(timer); }, 170);
+    }
+    function build(i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.tabIndex = i === 0 ? 0 : -1;
+      b.setAttribute('aria-label', name(i));
+      if ((i % 8 + Math.floor(i / 8)) % 2) b.className = 'dk';
+      b.addEventListener('click', function () { focus = i; ride(i); });
+      board.appendChild(b); cells.push(b);
+    }
+    for (var i = 0; i < 64; i++) build(i);
+    board.addEventListener('keydown', function (e) {
+      var k = e.key, to = focus;
+      if (k === 'ArrowLeft' && focus % 8 > 0) to--;
+      else if (k === 'ArrowRight' && focus % 8 < 7) to++;
+      else if (k === 'ArrowUp' && focus > 7) to -= 8;
+      else if (k === 'ArrowDown' && focus < 56) to += 8;
+      else return;
+      e.preventDefault();
+      cells[focus].tabIndex = -1; focus = to; cells[focus].tabIndex = 0; cells[focus].focus();
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
