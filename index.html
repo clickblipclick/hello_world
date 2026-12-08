@@ -25463,6 +25463,119 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="chroma">
+<style>
+  /* The blotting paper. The greeting is written once, small, on a pencil line near the foot of a strip, and
+     the strip is stood in water. The water climbs and carries the ink up with it, each letter as far as it
+     will go. No script: the box is ticked, and the rest is the paper's doing. Every band rises on the same
+     curve as the water, so that at any moment each has gone its own fixed share of the way. */
+  #chroma { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #chroma h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #chroma p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #chroma p.lede, #chroma p.small { color: #6b7388; font-style: italic; }
+  #chroma p.small { font-size: 0.85rem; }
+  #chroma-run { width: 1.1rem; height: 1.1rem; margin: 0 0.6rem 0 0; vertical-align: -0.15em; accent-color: #7fb7a4; cursor: pointer; }
+  #chroma label { color: #d9cfa6; cursor: pointer; }
+  #chroma figure { margin: 1.2rem 0 1.4rem; }
+  #chroma .jar { position: relative; width: 11rem; height: 21rem; margin: 0 auto; border: 1px solid #263048;
+                 border-top: 0; border-radius: 0 0 0.6rem 0.6rem; overflow: hidden; }
+  #chroma .water { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: rgba(90, 150, 200, 0.28);
+                   border-top: 1px solid rgba(140, 190, 230, 0.6); transition: height 1.2s ease-in-out; }
+  #chroma .strip { position: absolute; left: 3rem; right: 3rem; top: 0; bottom: 0.4rem; background: #ece7d8;
+                   overflow: hidden; }
+  #chroma .strip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0;
+                           background: rgba(50, 80, 120, 0.16); border-top: 1px solid rgba(50, 80, 120, 0.3);
+                           transition: height 10s cubic-bezier(0.1, 0.6, 0.3, 1) 1.2s; }
+  #chroma .strip::after { content: ""; position: absolute; left: 0.5rem; right: 0.5rem; bottom: 3rem;
+                          border-top: 1px solid #9a968a; }
+  #chroma .spot, #chroma .b { position: absolute; left: 0; right: 0; bottom: 3rem; text-align: center; line-height: 1;
+                              font-family: ui-monospace, Menlo, Consolas, monospace; }
+  #chroma .spot { font-size: 0.7rem; font-weight: bold; color: #14192a; margin-bottom: 0.15rem; z-index: 1; }
+  #chroma .spot i { font-style: normal; transition: opacity 3s ease-in 1.2s; }
+  #chroma .b { font-size: 1.15rem; font-weight: bold; letter-spacing: 0.12em; opacity: 0; margin-bottom: -0.3rem;
+               text-shadow: 0 0 0.35em currentColor, 0 0.25em 0.6em currentColor;
+               transition: bottom 10s cubic-bezier(0.1, 0.6, 0.3, 1) 1.2s, opacity 2.5s ease-in 1.4s; }
+  #chroma-run:checked ~ figure .water { height: 2.2rem; }
+  #chroma-run:checked ~ figure .strip::before { height: 18rem; }
+  #chroma-run:checked ~ figure .spot i { opacity: 0; }
+  #chroma-run:checked ~ figure .b { bottom: calc(3rem + var(--rf) * 15rem); opacity: 0.9; }
+  #chroma .after, #chroma-run:checked ~ figure .before { display: none; }
+  #chroma-run:checked ~ figure .after { display: inline; }
+  #chroma figcaption { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; text-align: center;
+                       margin-top: 0.7rem; }
+  #chroma table { border-collapse: collapse; margin: 0 auto 1.2rem; font-size: 0.9rem; color: #b9b6ac; }
+  #chroma th { font-weight: normal; font-style: italic; color: #6b7388; text-align: left; }
+  #chroma th, #chroma td { padding: 0.2rem 0.8rem; border-bottom: 1px solid #263048; }
+  #chroma td:first-child { font: bold 1rem ui-monospace, Menlo, Consolas, monospace; text-align: center; }
+  #chroma td:last-child { font-variant-numeric: tabular-nums; text-align: right; }
+  @media (prefers-reduced-motion: reduce) {
+    #chroma .water, #chroma .strip::before, #chroma .spot i, #chroma .b { transition: none; }
+  }
+  @media screen and (prefers-color-scheme: light) {
+    #chroma h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #chroma p, #chroma table { color: #3d4353; }
+    #chroma p.lede, #chroma p.small, #chroma figcaption, #chroma th { color: #6a6f7d; }
+    #chroma label { color: #8a6a1f; }
+    #chroma-run { accent-color: #2f6f5e; }
+    #chroma .jar { border-color: #a9a290; }
+    #chroma .strip { background: #fbf8ee; box-shadow: 0 0 0 1px #cfc8b6; }
+    #chroma th, #chroma td { border-color: #cfc8b6; }
+  }
+  @media print {
+    #chroma h2, #chroma p, #chroma table, #chroma th, #chroma figcaption { color: #000; border-color: #000; }
+    #chroma label, #chroma-run { display: none; }
+    #chroma .jar { border-color: #000; }
+  }
+</style>
+<h2>The blotting paper</h2>
+<p class="lede">The greeting is set in black, or in what passes for black on the lamp in question. It was
+   asked what the black is made of. The method is a schoolroom one and wants a strip of blotting paper, a
+   pencil line, a jar with a finger of water in it, and ten seconds.</p>
+<input type="checkbox" id="chroma-run"><label for="chroma-run">Stand the strip in the water</label>
+<figure>
+  <div class="jar">
+    <div class="strip">
+      <span class="spot"><i>hello</i>,<i> world</i></span>
+      <span class="b" style="--rf: 0.92; color: #d9a400" aria-hidden="true">lll</span>
+      <span class="b" style="--rf: 0.8; color: #d6457a" aria-hidden="true">r</span>
+      <span class="b" style="--rf: 0.68; color: #1f8fbf" aria-hidden="true">oo</span>
+      <span class="b" style="--rf: 0.55; color: #3a9a4a" aria-hidden="true">e</span>
+      <span class="b" style="--rf: 0.43; color: #7a4fc0" aria-hidden="true">d</span>
+      <span class="b" style="--rf: 0.3; color: #d9692a" aria-hidden="true">h</span>
+      <span class="b" style="--rf: 0.14; color: #2a3f9a" aria-hidden="true">w</span>
+    </div>
+    <div class="water"></div>
+  </div>
+  <figcaption><span class="before">the strip, dry, with the greeting on the line</span><span class="after">the
+    strip, run: seven bands, and a comma where it was left</span></figcaption>
+</figure>
+<p>It was not black. It was seven colours standing in the same place, which from any distance comes to the
+   same thing. The water climbs the paper and takes the ink up with it, and each part of the ink goes as far
+   as it can be carried and no further: the slight ones a long way, the heavy ones hardly at all.</p>
+<table>
+  <tr><th>band</th><th>came out</th><th>of it</th><th>went</th></tr>
+  <tr><td>l</td><td>yellow</td><td>three</td><td>0.92</td></tr>
+  <tr><td>r</td><td>pink</td><td>one</td><td>0.80</td></tr>
+  <tr><td>o</td><td>blue</td><td>two</td><td>0.68</td></tr>
+  <tr><td>e</td><td>green</td><td>one</td><td>0.55</td></tr>
+  <tr><td>d</td><td>violet</td><td>one</td><td>0.43</td></tr>
+  <tr><td>h</td><td>orange</td><td>one</td><td>0.30</td></tr>
+  <tr><td>w</td><td>indigo</td><td>one</td><td>0.14</td></tr>
+  <tr><td>,</td><td>black</td><td>one</td><td>0.00</td></tr>
+</table>
+<p>The last column is how far each went, as a share of how far the water went. The <i>l</i> led, being the
+   least of a letter that there is, and there were three of it, so its band is the broadest on the paper. The
+   <i>w</i> barely left the line. It is the widest thing in the greeting and travels like it.</p>
+<p>The comma did not move. It was written with the rest and wetted with the rest and is where it was put,
+   in its own black, which appears to be the real thing. What will not run in water is by custom tried next
+   in spirit. The comma has asked that it not be.</p>
+<p>The space is not in the table. It was on the line with the others and is on the paper nowhere. Having
+   nothing to hold it back, it is presumed to have kept up with the water the whole way, and to be at the
+   front, or over the top of the strip and loose in the room.</p>
+<p class="small">Untick the box and the colours go back down the paper and into the word. No ink has done
+   this before. It is allowed here because there was only the one strip.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -25818,6 +25931,8 @@ w over 14 o over 14 r over 10 l over 4 d
   <dt>Bars, black, cut to length, just above</dt>
   <dd>appeals against, heard by</dd>
   <dt class="letter">C</dt>
+  <dt>Colours, seven, got out of one black, just above</dt>
+  <dd>put back, on request</dd>
   <dt>Commas, the, reported, far up</dt>
   <dd>confirmed, <i>no entry</i></dd>
   <dd>in a play, speaking, some way up</dd>
