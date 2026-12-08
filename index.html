@@ -24999,6 +24999,160 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="culture">
+<style>
+  /* The culture. The greeting is set down in cells and four rules are let loose on it, the ones a mathematician
+     wrote for a board of counters. Nothing in it is chance: it goes the same way every time, for everyone. */
+  #culture { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #culture h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #culture p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #culture p.lede, #culture p.small { color: #6b7388; font-style: italic; }
+  #culture p.small { font-size: 0.85rem; }
+  #culture pre { font: 0.68rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; color: #7fb7a4;
+                 margin: 1.4rem 0 1rem; overflow-x: auto; border: 1px solid #263048; padding: 0.3rem 0; }
+  #culture pre i { font-style: normal; color: #4a5470; }
+  @media (max-width: 30rem) { #culture pre { font-size: 0.5rem; } }
+  #culture button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                    background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; margin: 0 0.5rem 0.9rem 0; cursor: pointer; }
+  #culture button:hover, #culture button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #culture-said { min-height: 3.1em; }
+  @media screen and (prefers-color-scheme: light) {
+    #culture h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #culture p { color: #3d4353; }
+    #culture p.lede, #culture p.small { color: #6a6f7d; }
+    #culture pre { color: #2f6f5e; border-color: #cfc8b6; }
+    #culture pre i { color: #9a9eaa; }
+    #culture button { color: #2f6f5e; border-color: #2f6f5e; }
+    #culture button:hover, #culture button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+  }
+  @media print { #culture h2, #culture p, #culture pre { color: #000; border-color: #000; } #culture button { display: none; } }
+</style>
+<h2>The culture</h2>
+<p class="lede">The greeting, set down in a dish one cell to the stroke, and nobody minding it.</p>
+<p>The rules of the dish are not the world&rsquo;s. A cell with two neighbours or three goes on. A cell with
+   fewer dies of having been left, and with more, of company. An empty place with exactly three beside it
+   is filled. That is all of them, and none of them mentions what the cells happened to spell.</p>
+<pre id="culture-dish" role="img" aria-label="hello world, written in cells, in a dish seventy places wide.">
+  #            ##    ##                                  ##       #
+  #             #     #                                   #       #
+  # ##   ###    #     #    ###        #   #  ###  # ##    #    ## #
+  ##  # #   #   #     #   #   #       #   # #   # ##  #   #   #  ##
+  #   # #####   #     #   #   #       # # # #   # #       #   #   #
+  #   # #       #     #   #   #       # # # #   # #       #   #   #
+  #   #  ###   ###   ###   ###         # #   ###  #      ###   ####
+</pre>
+<p><button type="button" id="culture-go">leave it</button><button type="button" id="culture-step">one turn</button><button type="button" id="culture-again">say it again</button></p>
+<p id="culture-said" aria-live="polite">It has not been left yet. As long as somebody is holding it, it says what it was told to.</p>
+<p class="small">A hash is a cell. A dot is where one was a turn ago. The walls of the dish are the end of it;
+   whatever walks into one is not followed. It comes out the same for every visitor, so there is nothing to
+   be learned from it about you, which makes it unusual here.</p>
+<script>
+  (function () {
+    var dish = document.getElementById('culture-dish'), said = document.getElementById('culture-said'),
+        go = document.getElementById('culture-go'), step = document.getElementById('culture-step'),
+        again = document.getElementById('culture-again');
+    if (!dish || !said || !go || !step || !again) return;
+    var W = 70, H = 23, LEFT = 2, TOP = 8;
+    // Five strokes wide and seven tall, each row of a letter a number, the way a sign-maker would keep them.
+    var FACE = { h: [16, 16, 22, 25, 17, 17, 17], e: [0, 0, 14, 17, 31, 16, 14], l: [12, 4, 4, 4, 4, 4, 14],
+                 o: [0, 0, 14, 17, 17, 17, 14], w: [0, 0, 17, 17, 21, 21, 10], r: [0, 0, 22, 25, 16, 16, 16],
+                 d: [1, 1, 13, 19, 17, 17, 15] };
+    var now, was, turn, seen, timer = 0, done = false, most;
+    function count(a) { var n = 0, i; for (i = 0; i < a.length; i++) n += a[i]; return n; }
+    function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+    function sow() {
+      var text = 'hello world', i, r, c;
+      now = new Uint8Array(W * H); was = new Uint8Array(W * H);
+      for (i = 0; i < text.length; i++) {
+        var g = FACE[text.charAt(i)];
+        if (!g) continue;
+        for (r = 0; r < 7; r++) for (c = 0; c < 5; c++)
+          if (g[r] & (16 >> c)) now[(TOP + r) * W + LEFT + i * 6 + c] = 1;
+      }
+      turn = 0; seen = {}; done = false; most = count(now);
+    }
+    function show() {
+      var out = '', run = '', faint = false, r, c;
+      dish.textContent = '';
+      function flush() {
+        if (!run) return;
+        if (faint) { var e = document.createElement('i'); e.textContent = run; dish.appendChild(e); }
+        else dish.appendChild(document.createTextNode(run));
+        run = '';
+      }
+      for (r = 0; r < H; r++) {
+        for (c = 0; c < W; c++) {
+          var k = r * W + c, ch = now[k] ? '#' : was[k] ? '.' : ' ', f = ch === '.';
+          if (f !== faint) { flush(); faint = f; }
+          run += ch;
+        }
+        run += r < H - 1 ? '\n' : '';
+      }
+      flush();
+    }
+    function once() {
+      var next = new Uint8Array(W * H), r, c, dr, dc;
+      for (r = 0; r < H; r++) for (c = 0; c < W; c++) {
+        var n = 0;
+        for (dr = -1; dr <= 1; dr++) for (dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          var rr = r + dr, cc = c + dc;
+          if (rr >= 0 && rr < H && cc >= 0 && cc < W) n += now[rr * W + cc];
+        }
+        next[r * W + c] = now[r * W + c] ? (n === 2 || n === 3 ? 1 : 0) : (n === 3 ? 1 : 0);
+      }
+      was = now; now = next; turn++;
+    }
+    function tell() {
+      var n = count(now), key = Array.prototype.join.call(now, ''), t;
+      if (n > most) most = n;
+      if (n === 0) {
+        done = true;
+        t = 'After ' + plural(turn, 'turn', 'turns') + ' there is nothing in the dish. It was not unkindness. The rules were read out beforehand.';
+      } else if (seen[key] !== undefined) {
+        var round = turn - seen[key];
+        done = true;
+        t = round === 1
+          ? 'It has stopped, at turn ' + seen[key] + ', with ' + plural(n, 'cell', 'cells') + ' that will now stay exactly as they are. ' +
+            'At its fullest it was ' + most + '. None of what is left is a letter. It is, however, settled, which the greeting never was.'
+          : 'It has stopped changing its mind, since turn ' + seen[key] + ', and goes round every ' + plural(round, 'turn', 'turns') +
+            ' with ' + plural(n, 'cell', 'cells') + ' or thereabouts. At its fullest it was ' + most +
+            '. None of what is left is a letter. Something in there is still moving, though, and will be whenever anyone looks.';
+      } else {
+        seen[key] = turn;
+        t = turn === 0 ? 'It has not been left yet. As long as somebody is holding it, it says what it was told to.'
+          : turn === 1 ? 'One turn. It can still be read by anyone who knew what it said.'
+          : turn < 6 ? plural(turn, 'turn', 'turns') + ', ' + n + ' cells. The letters have begun to have opinions about each other.'
+          : turn < 40 ? plural(turn, 'turn', 'turns') + ', ' + n + ' cells. It no longer says anything, and is busier than it ever was when it did.'
+          : plural(turn, 'turn', 'turns') + ', ' + n + ' cells. Still working something out. It has not said what.';
+      }
+      // The count is only read out when it matters; a voice told every turn would never get to the end of one.
+      if (done || !timer || turn < 2) said.textContent = t; else said.firstChild.nodeValue = t;
+      if (done) halt();
+    }
+    function halt() { clearInterval(timer); timer = 0; go.textContent = done ? 'left' : 'leave it'; go.disabled = done; step.disabled = done; }
+    function tick() { if (document.hidden || done) return; once(); show(); tell(); }
+    go.addEventListener('click', function () {
+      if (timer) { halt(); return; }
+      if (done) return;
+      go.textContent = 'hold it';
+      said.setAttribute('aria-live', 'off');
+      timer = setInterval(tick, 110);
+    });
+    step.addEventListener('click', function () { if (timer) halt(); said.setAttribute('aria-live', 'polite'); tick(); });
+    again.addEventListener('click', function () {
+      done = false; halt(); sow(); show();
+      said.setAttribute('aria-live', 'polite');
+      said.textContent = 'hello world. It says so again, as if nothing had happened, and to it nothing has.';
+      seen[Array.prototype.join.call(now, '')] = 0;
+    });
+    var _tell = tell;
+    tell = function () { _tell(); if (done) said.setAttribute('aria-live', 'polite'); };
+    sow(); show(); seen[Array.prototype.join.call(now, '')] = 0;
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
