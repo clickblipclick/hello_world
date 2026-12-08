@@ -24487,6 +24487,182 @@ w over 14 o over 14 r over 10 l over 4 d
   })();
 </script>
 </section>
+<section id="doorcheck">
+<style>
+  /* The check at the door. Sites ask this at the front, before anything is shown. This one had nothing to
+     keep anybody out of, and so asks late, and lets everyone through. The picture is the world as it stands
+     when nobody is running it, cut in twelve. */
+  #doorcheck { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #doorcheck h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #doorcheck p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #doorcheck p.lede, #doorcheck p.small { color: #6b7388; font-style: italic; }
+  #doorcheck p.small { font-size: 0.85rem; }
+  #doorcheck .box { border: 1px solid #263048; padding: 0.9rem 1rem; margin: 1.4rem 0 1rem; }
+  #doorcheck label { display: flex; align-items: center; gap: 0.8rem; font: 0.9rem ui-monospace, Menlo, Consolas, monospace;
+                     color: #e8e6df; cursor: pointer; }
+  #doorcheck input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: #7fb7a4; cursor: pointer; }
+  #doorcheck .ask { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #0d1321; background: #7fb7a4;
+                    padding: 0.7rem 0.8rem; margin: 0.9rem 0 0.4rem; }
+  #doorcheck .ask b { display: block; font-weight: normal; font-size: 1.15rem; letter-spacing: 0.04em; }
+  #doorcheck .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; margin: 0 0 0.6rem; }
+  #doorcheck .tiles button { font: min(0.72rem, 2.3vw)/1 ui-monospace, Menlo, Consolas, monospace; white-space: pre;
+                             color: #7fb7a4; background: #0d1321; border: 2px solid #263048; padding: 0.3rem 0;
+                             cursor: pointer; overflow: hidden; text-align: center; }
+  #doorcheck .tiles button:hover, #doorcheck .tiles button:focus-visible { border-color: #7fb7a4; outline: none; }
+  #doorcheck .tiles button[aria-pressed="true"] { border-color: #d9cfa6; color: #d9cfa6; background: #162036; }
+  #doorcheck .foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  #doorcheck .foot span { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #doorcheck .foot button { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; background: none;
+                            border: 1px solid #7fb7a4; padding: 0.4em 1.1em; cursor: pointer; }
+  #doorcheck .foot button:hover, #doorcheck .foot button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #doorcheck .said { min-height: 3.2em; color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #doorcheck h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #doorcheck p { color: #3d4353; }
+    #doorcheck p.lede, #doorcheck p.small, #doorcheck .foot span { color: #6a6f7d; }
+    #doorcheck .box { border-color: #cfc8b6; }
+    #doorcheck label { color: #1d2433; }
+    #doorcheck input { accent-color: #2f6f5e; }
+    #doorcheck .ask { background: #2f6f5e; color: #f4f1e8; }
+    #doorcheck .foot button { color: #2f6f5e; border-color: #2f6f5e; }
+    #doorcheck .foot button:hover, #doorcheck .foot button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+    #doorcheck .said { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #doorcheck h2, #doorcheck p, #doorcheck .said { color: #000; border-color: #000; }
+    #doorcheck .box { display: none; }
+  }
+</style>
+<h2>The check at the door</h2>
+<p class="lede">Any site of this size asks its visitors, at the front, to show that they are people. This one
+   never did. It has been told that this is irregular, and has put the check in here, most of the way down,
+   where it can do no harm, and has worded it as near as it could to a question it knows the answer to.</p>
+<div class="box">
+  <label><input type="checkbox" id="dc-tick"> <span id="dc-tick-says">I am not a world</span></label>
+  <div id="dc-test" hidden>
+    <p class="ask" id="dc-ask"></p>
+    <div class="tiles" id="dc-tiles" role="group" aria-labelledby="dc-ask"></div>
+    <div class="foot"><span id="dc-count"></span><button type="button" id="dc-go">verify</button></div>
+  </div>
+</div>
+<p class="said" id="dc-said" role="status">Nothing has been asked yet. The box is there to be ticked, and has
+   been made large, the world not knowing what size of hand to expect.</p>
+<noscript><p class="small">Without scripts there is nobody on the door, and you are through. This is how it was
+   for everyone until lately.</p></noscript>
+<p class="small">No answer given here goes anywhere. The world could not use one. It has met, so far as it
+   can tell, a great many visitors and has never yet been able to say what any of them was.</p>
+<script>
+  /* The check at the door. Twelve squares of the still picture and three questions about them. Where a coast
+     or a floe only clips the corner of a square, picking it and leaving it are both taken as right, since the
+     picture is not sure either. The third question has no squares for an answer. */
+  (function () {
+    var tick = document.getElementById('dc-tick'), test = document.getElementById('dc-test'),
+        ask = document.getElementById('dc-ask'), grid = document.getElementById('dc-tiles'),
+        count = document.getElementById('dc-count'), go = document.getElementById('dc-go'),
+        said = document.getElementById('dc-said'), says = document.getElementById('dc-tick-says');
+    if (!tick || !test || !grid || !go || !said) return;
+    var ROWS = [
+      '               *************+               ',
+      '           ~~~~~~~~~~~~~~~~~ooooo           ',
+      '        ~~~~~~~~~~~~~~~~~~~~~~-oooo:        ',
+      '      ~~~~~~~~~~~~~~~~~~~~~~~~~--ooo::      ',
+      '    ~~~~~~~~~#######~~~~~~~~~~~~---oo:..    ',
+      '   ~~~~~~~~##########~~~~~~~~~~~~-----...   ',
+      '  ~~~~~~~~###########~~~~~~~~~~~~------...  ',
+      ' ~~~~~~~#############~~~~~~~~~~~~------.... ',
+      ' ~~~~~~##############~~~~~~~~~~~-------.... ',
+      '~~~~~##############~~~~~~~~~~~~~-------.....',
+      '~~~~##############~~~~~~~~~~~~~-------......',
+      '~~~#############~~~~~~~~~~~~~~--------......',
+      '~~#############~~~~~~~~~~~~~~--------.......',
+      ' ~############~~~~~~~~~~~~~---------....... ',
+      ' -~###########~~~~~~~~~~~----------........ ',
+      '  -~#########~~~~~~~~~~----------.........  ',
+      '   --oo#####~~~~~~~~-----------..........   ',
+      '    ---oooo------------------..........:    ',
+      '      ---------------------.::.......:      ',
+      '        .--------------..:::::....::        ',
+      '           ............:::::....:           '
+    ];
+    var KIND = { '#': 'land', 'o': 'land', ':': 'land', '~': 'sea', '-': 'sea', '.': 'sea', '*': 'ice', '+': 'ice' };
+    var tiles = [], t, r, c;
+    for (t = 0; t < 12; t++) {
+      var text = [], has = { land: 0, sea: 0, ice: 0 }, names = [];
+      for (r = 0; r < 7; r++) {
+        var bit = ROWS[(t >> 2) * 7 + r].substr((t & 3) * 11, 11);
+        for (c = 0; c < bit.length; c++) if (KIND[bit.charAt(c)]) has[KIND[bit.charAt(c)]]++;
+        text.push(bit);
+      }
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text.join('\n');
+      b.setAttribute('aria-pressed', 'false');
+      // Those who cannot see the square are told what is in it, which is the same test taken by ear.
+      ['ice', 'land', 'sea'].forEach(function (k) { if (has[k]) names.push((has[k] < 4 ? 'a trace of ' : '') + k); });
+      b.setAttribute('aria-label', 'square ' + (t + 1) + ' of 12: ' + names.join(', ') + ', and the dark round it');
+      grid.appendChild(b);
+      tiles.push({ el: b, has: has, on: false });
+    }
+    var ROUNDS = [
+      { want: 'land', word: 'land',
+        yes: 'Right. The o’s and the colons were land too, seen later in the day, and you were not marked down either way where the coast only clipped a corner. The coast is of two minds there itself.',
+        no: 'Not quite. Land is the hashes, and also the o’s and the colons, which are the same country with the light going. People do get this wrong. It counts for you, if anything.' },
+      { want: 'ice', word: 'ice',
+        yes: 'Right. There is only the one cap in the picture; the other was below the frame when it was taken, and is assumed.',
+        no: 'Not quite. The ice is the stars and the plus along the top edge, and nowhere else. A good deal of the rest looks cold, but that is night, which is a different thing and is not being asked about.' },
+      { want: 'ship', word: 'the ship',
+        yes: 'Right. There is no ship in it. It was told to hold still for the picture and could not be found afterwards. Picking nothing was the answer, and is the one thing a machine eager to help does not think of.',
+        no: '' }
+    ];
+    var round = 0;
+    function set(i, on) { tiles[i].on = on; tiles[i].el.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    function pose() {
+      ask.textContent = 'Pick every square with ';
+      var bold = document.createElement('b');
+      bold.textContent = ROUNDS[round].word;
+      ask.appendChild(bold);
+      ask.appendChild(document.createTextNode(' in it. If there are none, pick none.'));
+      count.textContent = (round + 1) + ' of ' + ROUNDS.length;
+      for (var i = 0; i < 12; i++) set(i, false);
+    }
+    tiles.forEach(function (tile, i) {
+      tile.el.addEventListener('click', function () { set(i, !tile.on); });
+    });
+    tick.addEventListener('change', function () {
+      if (!tick.checked) return;
+      tick.disabled = true;
+      test.hidden = false;
+      pose();
+      said.textContent = 'Thank you. It would like to take your word for it and has been told it must not. Three questions, then, about a picture of itself, which is the only subject it can mark.';
+    });
+    go.addEventListener('click', function () {
+      var q = ROUNDS[round], ok = true, wrong = -1, i, n;
+      for (i = 0; i < 12; i++) {
+        n = tiles[i].has[q.want] || 0;
+        if ((n >= 4 && !tiles[i].on) || (n === 0 && tiles[i].on)) { ok = false; if (tiles[i].on && wrong < 0) wrong = i; }
+      }
+      if (!ok) {
+        if (q.want === 'ship') {
+          var h = tiles[wrong].has, what = h.land >= h.sea && h.land >= h.ice ? 'land' : h.ice > h.sea ? 'ice' : 'sea';
+          said.textContent = 'That is not the ship. That is ' + what + ', in the shape it has always had. Look again, and bear in mind that the question allowed for there being none.';
+        } else said.textContent = q.no;
+        for (i = 0; i < 12; i++) set(i, false);
+        return;
+      }
+      if (round < ROUNDS.length - 1) {
+        said.textContent = q.yes;
+        round++;
+        pose();
+        return;
+      }
+      test.hidden = true;
+      if (says) says.textContent = 'not a world. taken on trust.';
+      said.textContent = q.yes + ' You are let through. There was nothing on the far side of this: the page was open the whole time and you had read most of it. The world still cannot tell a person from anything else and has never minded. It wanted to be looked at closely, a square at a time, and that has now been done.';
+    });
+  })();
+</script>
+</section>
 <section id="whence">
 <style>
   /* Where you came from. Every visitor's machine knows what town it keeps time by and will say so to any
