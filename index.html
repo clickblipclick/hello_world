@@ -27131,6 +27131,143 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
 })();
 </script>
 </section>
+<section id="pond">
+<style>
+  #pond { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #pond h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #pond p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #pond p.lede { color: #6b7388; font-style: italic; }
+  /* Flat water, lettered only where something has disturbed it. */
+  #water { font: 12px/1 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; margin: 1.6rem auto 1rem;
+           padding: 0.7rem 0; border: 1px solid #263048; border-radius: 50% / 18%; width: max-content;
+           max-width: 100%; overflow: hidden; cursor: pointer; user-select: none; touch-action: manipulation; }
+  #water:focus { outline: none; }
+  #pond button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #pond button:hover, #pond button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #pondsaid { display: block; min-height: 3.2em; margin-top: 0.9rem; font-size: 0.85rem; color: #6b7388;
+           font-style: italic; line-height: 1.55; }
+  @media screen and (prefers-color-scheme: light) {
+    #pond h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #pond p { color: #3d4353; }
+    #pond p.lede, #pondsaid { color: #6a6f7d; }
+    #water { color: #2f6f5e; border-color: #cfc8b6; }
+    #pond button { color: #2f6f5e; border-color: #2f6f5e; }
+    #pond button:hover, #pond button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+  }
+  @media print { #pond h2, #pond p, #water, #pondsaid { color: #000; border-color: #000; } #pond button { display: none; } }
+</style>
+<h2>The pond</h2>
+<p class="lede">There is a pond behind the page. It is not on the gazetteer, being too small to name and too
+   still to have been noticed.</p>
+<p>Nothing is written on it. That is the ordinary condition of water, and of most surfaces, and the pond
+   is not embarrassed by it. But a stone dropped into it goes down saying something, and for a little
+   while afterwards the water passes the remark outward to the bank, as water will.</p>
+<pre id="water" role="img" aria-label="A small oval pond, quite flat. Dropping a stone sends out rings, and along each ring, for as long as it lasts, the water spells hello world."></pre>
+<button type="button" id="pebble">drop a stone</button>
+<small id="pondsaid" aria-live="polite">You may also drop one exactly where you please. The pond takes them anywhere.</small>
+<p>It reads from left to right across the far side of each ring, and again across the near side, which is
+   the same remark the right way up, a pond having no notion of which half of a ring is the reflection.
+   Two stones at once will talk over each other. Where their rings cross the letters come out wrong, and
+   then come out right again further on, neither ring having listened to the other in the least.</p>
+<p>The bank does not answer. It has heard it from every stone so far and it takes each one the same way,
+   by going very slightly damp.</p>
+<aside class="pencil"><span>threw in a flat one to make it skip. it said hel, hel, hel, and sank.</span></aside>
+<script>
+(function () {
+  var water = document.getElementById('water'), line = document.getElementById('pondsaid');
+  var button = document.getElementById('pebble');
+  if (!water || !line || !button) return;
+  var W = 43, H = 19, SAY = 'hello world';
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stones = [], thrown = 0, going = false, last = 0;
+  // The pond's own shape: an oval, so the corners of the grid are bank and never get wet.
+  function wet(x, y) {
+    var a = (x - (W - 1) / 2) / (W / 2), b = (y - (H - 1) / 2) / (H / 2);
+    return a * a + b * b < 1;
+  }
+  // A few specks that sit on the surface and show which water is the flat kind.
+  function speck(x, y) { return (x * x * 7 + y * y * 13 + x * y * 3) % 41 === 0; }
+  function draw() {
+    var out = '', x, y, i;
+    for (y = 0; y < H; y++) {
+      for (x = 0; x < W; x++) {
+        if (!wet(x, y)) { out += ' '; continue; }
+        var h = 0, loud = 0, ch = '';
+        for (i = 0; i < stones.length; i++) {
+          var s = stones[i], dx = (x - s.x) * 0.55, dy = y - s.y;
+          var d = Math.sqrt(dx * dx + dy * dy), off = d - s.r;
+          // One crest with a trough behind it, fading as it widens. A ring is not a lot of water.
+          var amp = s.life * Math.exp(-off * off / 1.6) * Math.cos(off * 1.4);
+          h += amp;
+          if (amp > loud && s.r > 0.8) {
+            loud = amp;
+            // Left to right across the ring, on both arcs alike.
+            var k = Math.floor((dx / s.r + 1) / 2 * SAY.length);
+            ch = SAY.charAt(Math.max(0, Math.min(SAY.length - 1, k)));
+          }
+        }
+        if (h > 0.42 && ch && ch !== ' ') out += ch;
+        else if (h > 0.16) out += '~';
+        else if (h < -0.16) out += '-';
+        else out += speck(x, y) ? '.' : ' ';
+      }
+      if (y < H - 1) out += '\n';
+    }
+    water.textContent = out;
+  }
+  function settle() {
+    line.textContent = thrown === 1
+      ? 'It is flat again. The stone is still down there, and has not changed what it said.'
+      : 'Flat again. There are ' + thrown + ' stones on the bottom now, all of the same opinion.';
+  }
+  function frame(now) {
+    var dt = last ? Math.min(0.1, (now - last) / 1000) : 0, i;
+    last = now;
+    for (i = stones.length - 1; i >= 0; i--) {
+      stones[i].r += dt * 4.2;
+      stones[i].life = Math.max(0, 1 - stones[i].r / 17);
+      if (stones[i].life <= 0) stones.splice(i, 1);
+    }
+    draw();
+    if (stones.length) requestAnimationFrame(frame);
+    else { going = false; last = 0; settle(); }
+  }
+  function drop(x, y) {
+    if (!wet(x, y)) {
+      line.textContent = 'That one landed on the bank. The bank said nothing, and the stone, out of the water, had nothing to say either.';
+      return;
+    }
+    thrown++;
+    if (calm) {
+      // For those who would rather the water did not move: one ring, held where it reads best.
+      stones = [{ x: x, y: y, r: 6, life: 0.8 }];
+      draw();
+      line.textContent = 'One ring, held still at your request. The pond does not mind. It was mostly still already.';
+      return;
+    }
+    stones.push({ x: x, y: y, r: 0, life: 1 });
+    if (stones.length > 6) stones.shift();
+    line.textContent = stones.length > 1 ? 'They are talking over each other.' : 'Plop.';
+    if (!going) { going = true; requestAnimationFrame(frame); }
+  }
+  water.addEventListener('click', function (e) {
+    var box = water.getBoundingClientRect(), css = getComputedStyle(water);
+    var top = parseFloat(css.paddingTop) || 0, tall = box.height - 2 * top - 2;
+    var x = Math.floor((e.clientX - box.left) / box.width * W);
+    var y = Math.floor((e.clientY - box.top - top) / tall * H);
+    drop(Math.max(0, Math.min(W - 1, x)), Math.max(0, Math.min(H - 1, y)));
+  });
+  button.addEventListener('click', function () {
+    var x, y;
+    do { x = Math.floor(Math.random() * W); y = Math.floor(Math.random() * H); } while (!wet(x, y) || Math.abs(x - W / 2) > 12 || Math.abs(y - H / 2) > 5);
+    drop(x, y);
+  });
+  draw();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
