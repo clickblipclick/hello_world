@@ -1,0 +1,178 @@
+c world.cnf -- the world, as a question with one answer.
+c
+c Everything else here says the two words outright. This does not say
+c them. It lays down conditions, in the form that is handed to the
+c machines that look for a way everything asked can be true at once,
+c and leaves the words to be found by whoever goes looking.
+c
+c There are eighty-eight switches, numbered from 1. Each is on or off.
+c A line below is a demand: a number asks that its switch be on, a
+c number with a stroke before it asks that it be off, and a line is
+c content if any one thing on it is granted. Every line ends in a
+c nought, which is not a switch. It is only the full stop.
+c
+c Give it to a solver. It will say SATISFIABLE, which is the nearest
+c such a machine comes to a greeting, and then a row of eighty-eight
+c numbers, some with strokes. Take them eight at a time, read on as 1
+c and off as 0, and look the eights up in the usual table of letters.
+c
+c Or do it by hand. Nothing here needs a guess. Every line either
+c tells you a switch outright or tells you to copy one you have.
+c
+p cnf 88 112
+c
+c Switches 1 to 8. The first letter, told outright.
+-1 0
+2 0
+3 0
+-4 0
+5 0
+-6 0
+-7 0
+-8 0
+c
+c 9 to 16. The second, likewise.
+-9 0
+10 0
+11 0
+-12 0
+-13 0
+14 0
+-15 0
+16 0
+c
+c 17 to 24. The third, told once. It will be wanted again, twice,
+c and is not going to be spelled out each time.
+-17 0
+18 0
+19 0
+-20 0
+21 0
+22 0
+-23 0
+-24 0
+c
+c 25 to 32. The fourth is not told. It is only required to agree with
+c the third, switch for switch: two lines to each, one saying if that
+c then this, the other if this then that. Whatever the third is, so is
+c the fourth. This is as close as the form comes to saying ditto.
+-17 25 0
+17 -25 0
+-18 26 0
+18 -26 0
+-19 27 0
+19 -27 0
+-20 28 0
+20 -28 0
+-21 29 0
+21 -29 0
+-22 30 0
+22 -30 0
+-23 31 0
+23 -31 0
+-24 32 0
+24 -32 0
+c
+c 33 to 40. The fifth, outright.
+-33 0
+34 0
+35 0
+-36 0
+37 0
+38 0
+39 0
+40 0
+c
+c 41 to 48. The sixth place, where nothing goes. It takes eight switches
+c to say nothing, the same as to say anything, and one of them is on.
+-41 0
+-42 0
+43 0
+-44 0
+-45 0
+-46 0
+-47 0
+-48 0
+c
+c 49 to 56. The seventh, outright. A new word begins here, though the
+c switches have not been told that and would not care.
+-49 0
+50 0
+51 0
+52 0
+-53 0
+54 0
+55 0
+56 0
+c
+c 57 to 64. The eighth agrees with the fifth.
+-33 57 0
+33 -57 0
+-34 58 0
+34 -58 0
+-35 59 0
+35 -59 0
+-36 60 0
+36 -60 0
+-37 61 0
+37 -61 0
+-38 62 0
+38 -62 0
+-39 63 0
+39 -63 0
+-40 64 0
+40 -64 0
+c
+c 65 to 72. The ninth, outright.
+-65 0
+66 0
+67 0
+68 0
+-69 0
+-70 0
+71 0
+-72 0
+c
+c 73 to 80. The tenth agrees with the third, which now has two others
+c leaning on it and has not complained.
+-17 73 0
+17 -73 0
+-18 74 0
+18 -74 0
+-19 75 0
+19 -75 0
+-20 76 0
+20 -76 0
+-21 77 0
+21 -77 0
+-22 78 0
+22 -78 0
+-23 79 0
+23 -79 0
+-24 80 0
+24 -80 0
+c
+c 81 to 88. The last, outright.
+-81 0
+82 0
+83 0
+-84 0
+-85 0
+86 0
+-87 0
+-88 0
+c
+c That is all of it: a hundred and twelve demands on eighty-eight
+c switches, and exactly one way of meeting them. Two to the eighty-
+c eighth arrangements were open when the file began. One is left. A
+c solver does not find the world so much as fail to rule it out.
+c
+c To see that there is only the one, add a last line forbidding it,
+c the answer over again with every stroke changed about, and run it
+c again. It will say UNSATISFIABLE. That is not the machine being
+c difficult. It is the proof, and it is the only one of its kind the
+c world has: that given what is asked here, nothing else could have
+c been said.
+c
+c The line is not included. A file that contained it would describe
+c no world at all, and there is one, so it was left off.
