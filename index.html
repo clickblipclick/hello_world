@@ -27955,6 +27955,142 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
    which the perfumer says is true of the expensive ones as well.</p>
 <p class="small">Not tested on the Commas.</p>
 </section>
+<section id="bumps">
+<style>
+  /* The phrenologist. A head chart of the old kind: a bald round head on a stand, ruled into numbered organs,
+     and a reading underneath. No script. Rest on a line of the reading and its place on the head is marked,
+     which is done by the style sheet asking the list where the visitor is. A browser that cannot ask is
+     given the chart and the reading side by side and left to match the numbers, as in the original books. */
+  #bumps { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #bumps h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #bumps p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #bumps p.lede { color: #6b7388; font-style: italic; }
+  #bumps svg { display: block; width: 14rem; max-width: 100%; margin: 1.8rem auto 1.4rem; }
+  #bumps .skull { fill: #0a1a1a; stroke: #7fb7a4; stroke-width: 1.5; }
+  #bumps .seam { fill: none; stroke: #263048; stroke-width: 1; }
+  #bumps .stand { fill: #263048; stroke: #7fb7a4; stroke-width: 1; }
+  #bumps .organ circle { fill: transparent; stroke: none; transition: fill 0.3s; }
+  #bumps .organ text { font: 9px Georgia, serif; fill: #d9cfa6; text-anchor: middle; transition: fill 0.3s; }
+  #bumps .organ.dent circle { stroke: #6b7388; stroke-width: 0.8; stroke-dasharray: 2 2; }
+  #bumps .plate { font: italic 6px Georgia, serif; fill: #b9b6ac; text-anchor: middle; letter-spacing: 0.1em; }
+  #bumps ol { margin: 0 0 1.6rem; padding: 0 0 0 1.6rem; }
+  #bumps ol li { font-size: 0.95rem; line-height: 1.5; color: #b9b6ac; padding: 0.45rem 0 0.5rem 0.3rem;
+                 border-top: 1px solid #263048; }
+  #bumps ol li::marker { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #bumps ol b { font-weight: normal; font-variant: small-caps; letter-spacing: 0.05em; color: #e8e6df; }
+  #bumps ol i { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                margin-left: 0.4rem; }
+  #bumps ol span { display: block; }
+  #bumps ol li:hover b { color: #d9cfa6; }
+  #bumps:has(li:nth-child(1):hover) .o1 circle, #bumps:has(li:nth-child(2):hover) .o2 circle,
+  #bumps:has(li:nth-child(3):hover) .o3 circle, #bumps:has(li:nth-child(4):hover) .o4 circle,
+  #bumps:has(li:nth-child(5):hover) .o5 circle, #bumps:has(li:nth-child(6):hover) .o6 circle,
+  #bumps:has(li:nth-child(7):hover) .o7 circle, #bumps:has(li:nth-child(8):hover) .o8 circle,
+  #bumps:has(li:nth-child(9):hover) .o9 circle, #bumps:has(li:nth-child(10):hover) .o10 circle,
+  #bumps:has(li:nth-child(11):hover) .o11 circle { fill: #d9cfa6; }
+  #bumps:has(li:nth-child(1):hover) .o1 text, #bumps:has(li:nth-child(2):hover) .o2 text,
+  #bumps:has(li:nth-child(3):hover) .o3 text, #bumps:has(li:nth-child(4):hover) .o4 text,
+  #bumps:has(li:nth-child(5):hover) .o5 text, #bumps:has(li:nth-child(6):hover) .o6 text,
+  #bumps:has(li:nth-child(7):hover) .o7 text, #bumps:has(li:nth-child(8):hover) .o8 text,
+  #bumps:has(li:nth-child(9):hover) .o9 text, #bumps:has(li:nth-child(10):hover) .o10 text,
+  #bumps:has(li:nth-child(11):hover) .o11 text { fill: #0d1321; }
+  #bumps details { margin: 0 0 1.2rem; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #bumps summary { cursor: pointer; font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4; }
+  #bumps details[open] summary { color: #6b7388; margin-bottom: 0.7rem; }
+  #bumps .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #bumps h2, #bumps summary, #bumps ol i { color: #2f6f5e; }
+    #bumps h2, #bumps ol li, #bumps details { border-color: #cfc8b6; }
+    #bumps p, #bumps ol li { color: #3d4353; }
+    #bumps p.lede, #bumps .small, #bumps details[open] summary { color: #6a6f7d; }
+    #bumps ol li::marker, #bumps ol li:hover b { color: #8a6a1f; }
+    #bumps ol b { color: #1c2030; }
+    #bumps .skull { fill: #f4f0e4; stroke: #2f6f5e; }
+    #bumps .seam { stroke: #cfc8b6; }
+    #bumps .stand { fill: #cfc8b6; stroke: #2f6f5e; }
+    #bumps .organ text { fill: #8a6a1f; }
+    #bumps .plate { fill: #3d4353; }
+  }
+  @media print {
+    #bumps h2, #bumps p, #bumps ol li, #bumps ol b, #bumps ol i, #bumps summary { color: #000; border-color: #000; }
+    #bumps .skull, #bumps .stand { fill: #fff; stroke: #000; }
+    #bumps .seam { stroke: #000; }
+    #bumps .organ text, #bumps .plate { fill: #000; }
+  }
+</style>
+<h2>The phrenologist</h2>
+<p class="lede">Reads character from the bumps of the head, by thumb. Was shown the world and called it the
+   best head to come in all year: round, bald, and willing to hold still if asked.</p>
+<p>The science is not one. It was given up long ago, everywhere but here, where the sitter is a ball of
+   typed characters and cannot be harmed by a wrong opinion. The chart is the usual chart, ruled into
+   organs and each numbered where it lies. This head has eleven. The reading follows, and if you rest on
+   a line of it the place is marked.</p>
+<svg viewBox="0 0 220 200" role="img" aria-label="a bald round head on a small stand, ruled into eleven numbered regions like a phrenologist's chart. the eleventh, low down in the middle, is drawn as a dotted ring">
+  <path class="stand" d="M96 160 L92 180 H128 L124 160 Z"/>
+  <rect class="stand" x="76" y="180" width="68" height="12"/>
+  <text class="plate" x="110" y="189">h. w.</text>
+  <circle class="skull" cx="110" cy="95" r="70"/>
+  <path class="seam" d="M52.6 55 Q110 67 167.4 55 M40 95 Q110 109 180 95 M49.4 130 Q110 144 170.6 130"/>
+  <path class="seam" d="M90 60 L88 103 M130 60 L132 103 M74 102 L73 135 M110 102 V137 M146 102 L147 135 M94 137 L96 163.5 M126 137 L124 163.5"/>
+  <g class="organ o1"><circle cx="110" cy="42" r="9"/><text x="110" y="45">1</text></g>
+  <g class="organ o2"><circle cx="66" cy="78" r="9"/><text x="66" y="81">2</text></g>
+  <g class="organ o3"><circle cx="110" cy="82" r="9"/><text x="110" y="85">3</text></g>
+  <g class="organ o4"><circle cx="154" cy="78" r="9"/><text x="154" y="81">4</text></g>
+  <g class="organ o5"><circle cx="56" cy="115" r="9"/><text x="56" y="118">5</text></g>
+  <g class="organ o6"><circle cx="92" cy="120" r="9"/><text x="92" y="123">6</text></g>
+  <g class="organ o7"><circle cx="128" cy="120" r="9"/><text x="128" y="123">7</text></g>
+  <g class="organ o8"><circle cx="164" cy="115" r="9"/><text x="164" y="118">8</text></g>
+  <g class="organ o9"><circle cx="76" cy="147" r="9"/><text x="76" y="150">9</text></g>
+  <g class="organ o10"><circle cx="144" cy="147" r="9"/><text x="144" y="150">10</text></g>
+  <g class="organ o11 dent"><circle cx="110" cy="151" r="9"/><text x="110" y="154">11</text></g>
+</svg>
+<ol>
+  <li><b>Greeting</b><i>very large</i>
+      <span>At the crown, ahead of everything. The phrenologist has not met it so developed in any other
+      head, and notes that the sitter spoke first.</span></li>
+  <li><b>Constancy</b><i>large</i>
+      <span>Has gone round the one way since it was set going and has never been tempted by the other.
+      Can be dragged. Does not hold it against anyone.</span></li>
+  <li><b>Locality</b><i>small</i>
+      <span>The sense of place. Could not tell you where anything on it is. Its uplands are wherever the
+      light falls, and its names were given by people who had not been.</span></li>
+  <li><b>Time</b><i>full</i>
+      <span>Keeps a day and a night and knows which is which. Has no idea of the date and has never
+      needed one.</span></li>
+  <li><b>Tune</b><i>moderate</i>
+      <span>All its waves are of one length. This passes for an ear among those who have not got one.</span></li>
+  <li><b>Number</b><i>moderate</i>
+      <span>Counts to eleven without difficulty and to nine in flags. Shown a tenth, it lets the oldest
+      fall over and says nine again.</span></li>
+  <li><b>Secretiveness</b><i>large</i>
+      <span>More is kept folded under this head than shows on it. The phrenologist felt at least one thing
+      move, and was asked not to press.</span></li>
+  <li><b>Acquisitiveness</b><i>very large</i>
+      <span>Takes on something new by the hour and parts with almost nothing. In a person this would be a
+      worry. In a world it is called geology.</span></li>
+  <li><b>Language</b><i>large, to general surprise</i>
+      <span>Two words went in. The organ has swollen a good deal since and is warm to the touch.</span></li>
+  <li><b>Self-esteem</b><i>small</i>
+      <span>Writes its own name without a capital, and its greeting likewise. Neither has asked for one.</span></li>
+  <li><b>The Pause</b><i>wanting</i>
+      <span>Between the first word and the second, where a head of this kind should carry a small raised
+      mark, there is a dent. The thumb went straight in. The sitter did not flinch, and says it has
+      always been like that.</span></li>
+</ol>
+<p>Character, in sum: sociable, regular, vague as to place, and retentive. Suited to being visited. Not
+   to be left in charge of a comma.</p>
+<details>
+  <summary>Have your own read</summary>
+  <p>Put a hand flat on the top of your head. The phrenologist cannot see it from here; do it anyway. What
+     you can feel is the skull, which is much the same on everybody and means nothing at all. Under it,
+     somewhere, is whatever made you say hello back. That organ is not on the chart. The phrenologist has
+     felt for it on every head that came in, and has only ever found it by being greeted.</p>
+  <p class="small">You may take the hand down. There is no charge, the reading having been yours.</p>
+</details>
+<p class="small">The moon was offered a reading at half price and went round the back. The Commas were not
+   examined, no head having been produced.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
