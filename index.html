@@ -26957,6 +26957,180 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
 <p class="small">The sixth line was blank when it arrived. It has been left blank here, the page being
    unwilling to sign for anything, and it notes that it has now been four days several times over.</p>
 </section>
+<section id="fireflies">
+<style>
+  /* Fireflies. Ten of them, a letter each, in a field kept dark at all hours. Every one has its own idea of
+     when to flash and no idea of the others' until one of them goes off, at which each of the rest is put
+     forward a little, the nearly-ready ones most. That is the whole arrangement. Nobody is in charge and
+     nothing is told the time. Left to it they come into step, and the greeting, which had been arriving a
+     letter at a time in no order, arrives at once. */
+  #fireflies { max-width: 30rem; padding: 0 1.5rem 5rem; width: 100%; box-sizing: border-box; }
+  #fireflies h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #fireflies p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #fireflies p.lede { color: #6b7388; font-style: italic; }
+  #fireflies .field { position: relative; height: 9rem; margin: 1.6rem 0 1rem; overflow: hidden;
+                      background: #070b14; border: 1px solid #263048; }
+  #fireflies .field::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.1rem;
+                             border-top: 1px dotted #1b2438; background: #0a0f1b; }
+  #fireflies .field i { position: absolute; top: 0; left: 0; z-index: 1; font: 1.5rem Georgia, serif;
+                        font-style: normal; color: #f1e7a8; opacity: 0.05; will-change: opacity, transform;
+                        text-shadow: 0 0 0.35em #d9cf6a, 0 0 1em #a8b84a; }
+  #fireflies button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em;
+                      color: #7fb7a4; background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em;
+                      cursor: pointer; }
+  #fireflies button:hover, #fireflies button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #fireflies output { display: block; min-height: 3.1em; margin: 0.9rem 0 1.2rem; font-size: 0.9rem;
+                      line-height: 1.55; font-style: italic; color: #d9cfa6; }
+  #fireflies .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #fireflies h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #fireflies p { color: #3d4353; }
+    #fireflies p.lede, #fireflies .small { color: #6a6f7d; }
+    #fireflies button { color: #2f6f5e; border-color: #2f6f5e; }
+    #fireflies button:hover, #fireflies button:focus-visible { background: #2f6f5e; color: #f7f3e8; }
+    #fireflies output { color: #8a6a1f; }
+    /* The field stays dark. It is the one corner of the premises where the daylight is not let in. */
+  }
+  @media print {
+    #fireflies h2, #fireflies p, #fireflies .small, #fireflies output { color: #000; border-color: #000; }
+    #fireflies .field { background: none; border-color: #000; }
+    #fireflies .field::after { display: none; }
+    #fireflies .field i { color: #000; opacity: 1 !important; text-shadow: none; }
+    #fireflies button { display: none; }
+  }
+</style>
+<h2>The fireflies</h2>
+<p class="lede">There are ten, and they were let out separately. Each has one letter and one opinion, which
+   is about when.</p>
+<div class="field" id="ff-field" role="img"
+     aria-label="a dark field in which the ten letters of hello world flash one at a time, each at its own moment, and slowly come to flash together"></div>
+<button type="button" id="ff-clap">clap</button>
+<output id="ff-said" aria-live="polite">They have only just been let out. None of them agrees with any other yet.</output>
+<p>Nobody conducts. A firefly cannot see the field, only that somebody near it has just gone off, and when
+   that happens it brings its own flash forward a little: a good deal if it was nearly ready, hardly at all
+   if it had only just finished. That is the entire rule and each of them keeps it without knowing the
+   others do. For the first while it does no visible good. The greeting turns up in pieces, a <i>w</i> and
+   then two <i>l</i>s and an <i>o</i> a long way behind, like a word being remembered.</p>
+<p>Then two of them happen to go together, and after that they cannot be told apart and count as one, only
+   brighter, and it pulls harder than either did. A third falls in. It goes quickly at the end. There is a
+   flash with the whole of it in, in the right order, which it always was; the order was never the
+   difficulty.</p>
+<p class="small">A clap startles them and they lose the time, all ten, and have to ask round again. They
+   do not mind. It is thought that the asking is the part they came out for, and that being in step is
+   only what is left when it is done.</p>
+<script>
+// The fireflies. Each keeps a number that runs from nought to one and flashes when it gets there. A flash
+// puts every other number forward in proportion to how far on it already was. Nothing else is shared.
+(function () {
+  var field = document.getElementById('ff-field'), said = document.getElementById('ff-said'),
+      clap = document.getElementById('ff-clap');
+  if (!field || !said || !clap) return;
+  var WORD = 'hello world', flies = [], i,
+      still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (i = 0; i < WORD.length; i++) {
+    if (WORD.charAt(i) === ' ') continue;
+    var el = document.createElement('i');
+    el.textContent = WORD.charAt(i);
+    field.appendChild(el);
+    flies.push({ el: el, slot: i, at: 0, rate: 0, glow: 0, y: 0.2 + 0.5 * Math.random(),
+                 sway: Math.random() * 6.28, pace: 0.25 + 0.2 * Math.random() });
+  }
+  var N = flies.length, PUSH = 0.015, began = 0, clock = 0, inStep = 0, told = 0, claps = 0, flashes = 0;
+  function scatter() {
+    for (var k = 0; k < N; k++) {
+      flies[k].at = Math.random();
+      flies[k].rate = (1 + 0.03 * (Math.random() - 0.5)) / 1.7;   // one flash in about a second and three quarters
+    }
+    began = clock; inStep = 0; told = 0;
+  }
+  function place(f) {
+    var w = field.clientWidth, h = field.clientHeight;
+    var x = w * (0.06 + 0.8 * f.slot / (WORD.length - 1)) + 5 * Math.sin(clock * f.pace * 0.7 + f.sway * 2),
+        y = h * f.y + 9 * Math.sin(clock * f.pace + f.sway);
+    f.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+  }
+  function words(n) {
+    return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n);
+  }
+  function took(s) {
+    s = Math.round(s);
+    if (s < 50) return 'under a minute';
+    if (s < 100) return 'about a minute';
+    return 'about ' + words(Math.round(s / 60)) + ' minutes';
+  }
+  function step(dt) {
+    var k, j, due = [], gone = {}, count = 0;
+    clock += dt;
+    for (k = 0; k < N; k++) {
+      flies[k].at += flies[k].rate * dt;
+      flies[k].glow *= Math.exp(-dt / 0.3);
+      if (flies[k].at >= 1) { due.push(k); gone[k] = 1; }
+    }
+    if (due.length) {
+      while (due.length) {
+        j = due.pop(); count++;
+        flies[j].at = 0; flies[j].glow = 1;
+        for (k = 0; k < N; k++) if (!gone[k]) {
+          flies[k].at += PUSH * (0.25 + flies[k].at);
+          if (flies[k].at >= 1) { gone[k] = 1; due.push(k); }
+        }
+      }
+      flashes++;
+      if (count === N) {
+        inStep++;
+        if (inStep === 3 && !told) {
+          told = 1;
+          said.textContent = 'There. All ten at once, and three times running, which is the number after which it '
+            + 'stops being luck. It took them ' + took(clock - began) + (claps ? ' this time' : '')
+            + ' and nobody was asked to count them in.';
+        }
+      } else {
+        if (told && inStep >= 3) said.textContent = 'One of them has slipped. It will be fetched back; it is outnumbered.';
+        else if (!told && count >= 7 && Math.random() < 0.5)
+          said.textContent = words(count).charAt(0).toUpperCase() + words(count).slice(1)
+            + ' of them went together just then. The others noticed.';
+        inStep = 0;
+      }
+    }
+    for (k = 0; k < N; k++) {
+      place(flies[k]);
+      flies[k].el.style.opacity = (0.05 + 0.95 * flies[k].glow).toFixed(2);
+    }
+  }
+  scatter();
+  if (still) {
+    // Where flashing is not wanted they are all left on low, in a row, which is not agreement but looks like it.
+    for (i = 0; i < N; i++) { flies[i].y = 0.38; flies[i].pace = 0; flies[i].sway = 0; place(flies[i]); flies[i].el.style.opacity = 0.55; }
+    clap.hidden = true;
+    said.textContent = 'You have asked for things to keep still, so they have all been left on low and in a row. '
+      + 'It is not agreement, but from the path it looks like it.';
+    window.addEventListener('resize', function () { for (var k = 0; k < N; k++) place(flies[k]); });
+    return;
+  }
+  clap.addEventListener('click', function () {
+    claps++;
+    scatter();
+    for (var k = 0; k < N; k++) flies[k].glow = 1;
+    said.textContent = claps === 1
+      ? 'You clapped. They all went off at once, from fright, which does not count, and now none of them knows the time.'
+      : claps < 5 ? 'Again. They have lost it again and are asking round. They are not quicker for the practice; nothing is kept.'
+      : 'That is ' + words(claps) + ' claps. They start over each time with the same goodwill, which is more than can be said for an audience.';
+  });
+  var last = 0, seen = true;
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(field);
+  }
+  function frame(now) {
+    // They do not carry on unwatched. A firefly that nobody is in the field for is only an insect.
+    if (seen && !document.hidden && last) step(Math.min(0.05, (now - last) / 1000));
+    last = now;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -27333,6 +27507,8 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
   <dd>moral of, present</dd>
   <dd>vouched for, <i>by nobody</i></dd>
   <dt>Fair, a, did not come back for its machine, a long way up</dt>
+  <dt>Fireflies, ten, a letter each, just above</dt>
+  <dd>conductor of, sought, none found</dd>
   <dt>Flag, the visitor&rsquo;s, where it was planted, a little way up</dt>
   <dd>none planted, <i>tick twice</i></dd>
   <dt>Fortune, a, folded from one square of paper, just above</dt>
