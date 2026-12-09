@@ -26516,6 +26516,79 @@ o             </span></button>
   })();
 </script>
 </section>
+<section id="tartan">
+<style>
+  /* The tartan. A sett is a list of colours and how many threads of each, and that is all a tartan is; the
+     cloth is the list woven across itself. This one takes its list from the greeting: a colour to each letter,
+     and as many threads as the letter's place in the alphabet. It is drawn with three backgrounds and no
+     script: the weft lying across, the warp standing over it half seen, and a fine slant for the twill.
+     One thread is one pixel. The whole sett is 236 of them, there and back. */
+  #tartan { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #tartan h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #tartan p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #tartan p.lede, #tartan p.small { color: #6b7388; font-style: italic; }
+  #tartan p.small { font-size: 0.85rem; }
+  #tartan .cloth { height: 236px; margin: 1.2rem 0 1rem; border: 1px solid #263048;
+    background:
+      repeating-linear-gradient(135deg, rgba(13,19,33,0.22) 0 1px, rgba(13,19,33,0) 1px 3px),
+      repeating-linear-gradient(90deg,
+        rgba(138,106,31,0.55) 0px 8px, rgba(127,183,164,0.55) 8px 13px, rgba(47,111,94,0.55) 13px 37px, rgba(217,207,166,0.55) 37px 52px,
+        rgba(27,42,74,0.55) 52px 75px, rgba(217,207,166,0.55) 75px 90px, rgba(163,66,58,0.55) 90px 108px, rgba(47,111,94,0.55) 108px 120px,
+        rgba(232,230,223,0.55) 120px 124px, rgba(47,111,94,0.55) 124px 136px, rgba(163,66,58,0.55) 136px 154px, rgba(217,207,166,0.55) 154px 169px,
+        rgba(27,42,74,0.55) 169px 192px, rgba(217,207,166,0.55) 192px 207px, rgba(47,111,94,0.55) 207px 231px, rgba(127,183,164,0.55) 231px 236px),
+      repeating-linear-gradient(180deg,
+        #8a6a1f 0px 8px, #7fb7a4 8px 13px, #2f6f5e 13px 37px, #d9cfa6 37px 52px,
+        #1b2a4a 52px 75px, #d9cfa6 75px 90px, #a3423a 90px 108px, #2f6f5e 108px 120px,
+        #e8e6df 120px 124px, #2f6f5e 124px 136px, #a3423a 136px 154px, #d9cfa6 154px 169px,
+        #1b2a4a 169px 192px, #d9cfa6 192px 207px, #2f6f5e 207px 231px, #7fb7a4 231px 236px); }
+  #tartan .count { font: 0.85rem/1.9 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; letter-spacing: 0.04em;
+                   border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #tartan .count i { display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.25em; font-style: normal;
+                     border: 1px solid #6b7388; }
+  #tartan .count span { white-space: nowrap; margin-right: 0.7em; }
+  @media screen and (prefers-color-scheme: light) {
+    #tartan h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #tartan p { color: #3d4353; }
+    #tartan p.lede, #tartan p.small { color: #6a6f7d; }
+    #tartan .cloth, #tartan .count { border-color: #cfc8b6; }
+    #tartan .count { color: #8a6a1f; }
+  }
+  @media print {
+    #tartan h2, #tartan p, #tartan .count { color: #000; border-color: #000; }
+    #tartan .cloth { border-color: #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+<h2>The tartan</h2>
+<p class="lede">Every world of any standing has one. This world had none, and has had one made up, in the usual
+   way, from what it had about it.</p>
+<div class="cloth" role="img" aria-label="A tartan. Broad bands of navy, cream, deep green and red, with narrow
+   lines of ochre, pale green and white, crossing themselves at right angles."></div>
+<p class="count" aria-label="the thread count">
+  <span><i style="background:#8a6a1f"></i>H/8</span>
+  <span><i style="background:#7fb7a4"></i>E5</span>
+  <span><i style="background:#2f6f5e"></i>L12</span>
+  <span><i style="background:#2f6f5e"></i>L12</span>
+  <span><i style="background:#d9cfa6"></i>O15</span>
+  <span><i style="background:#1b2a4a"></i>W23</span>
+  <span><i style="background:#d9cfa6"></i>O15</span>
+  <span><i style="background:#a3423a"></i>R18</span>
+  <span><i style="background:#2f6f5e"></i>L12</span>
+  <span><i style="background:#e8e6df"></i>D/4</span>
+</p>
+<p>That is the sett, written as weavers write it: a letter for the colour and a number for the threads. Here the
+   letter is also the letter, and the number is where it stands in the alphabet, so nothing had to be decided.
+   The w comes out broadest, at twenty-three, and is given the navy, since most of a world is sea. The d is four
+   threads of white and easily missed. The first two l&rsquo;s lie side by side in the same green and cannot be
+   told apart in the cloth, which is true of them everywhere else as well.</p>
+<p>The strokes after the h and before the d mark the pivots. A tartan does not start again when it reaches the
+   end of its count; it turns round and goes back. So the cloth says hello world and then dlrow olleh, and then
+   hello world, across and down alike, for as far as there is wool. It is the only thing on this page that reads
+   the same to someone arriving from the other side.</p>
+<p class="small">It may be worn by anyone who has been greeted. No register has been troubled with it. The
+   space between the two words has no thread, having no place in the alphabet, and so the weave closes over it,
+   the way the page does.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
