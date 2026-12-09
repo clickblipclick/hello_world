@@ -27298,6 +27298,104 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
 })();
 </script>
 </section>
+<section id="overlay">
+<style>
+  /* Two sheets of glass, the greeting on each, the upper laid over the lower. The upper is set to show only
+     the difference between itself and whatever is under it. Where a letter lies on bare plate the difference
+     is the letter. Where a letter lies on the same letter the difference is none, and none is what the plate
+     is already made of. So the one thing that can take the greeting off this page is the greeting, put
+     exactly where it is. */
+  #overlay { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #overlay h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #overlay p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #overlay p.lede { color: #6b7388; font-style: italic; }
+  #overlay .plate { position: relative; height: 8rem; margin: 1.6rem 0 1rem; overflow: hidden; isolation: isolate;
+                    background: #000; border: 1px solid #263048; --dx: 23; --dy: -9; }
+  #overlay .plate span { position: absolute; left: 50%; top: 50%; white-space: nowrap; color: #fff;
+                         font: 2.1rem Georgia, serif; letter-spacing: 0.04em; user-select: none;
+                         transform: translate(-50%, -50%); }
+  /* The upper sheet is backed in black right through, so that a letter's soft edge is a grey and not a thin
+     white. Two greys the same come to nothing. Two thin whites would leave a ghost. */
+  #overlay .plate span + span { mix-blend-mode: difference; background: #000;
+                                margin: calc(var(--dy) * 1px) 0 0 calc(var(--dx) * 1px); }
+  #overlay label { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; margin: 0.5rem 0;
+                   font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4; }
+  #overlay input { width: 100%; margin: 0; accent-color: #7fb7a4; }
+  #overlay output { display: block; min-height: 3.1em; margin: 0.9rem 0 1.2rem; font-size: 0.9rem;
+                    line-height: 1.55; font-style: italic; color: #d9cfa6; }
+  @media screen and (prefers-color-scheme: light) {
+    #overlay h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #overlay p { color: #3d4353; }
+    #overlay p.lede { color: #6a6f7d; }
+    #overlay label { color: #2f6f5e; }
+    #overlay input { accent-color: #2f6f5e; }
+    #overlay output { color: #8a6a1f; }
+    /* The plate stays black. It has to: black is what nothing comes to, and the sum must have somewhere to land. */
+  }
+  @media print {
+    #overlay h2, #overlay p, #overlay output { color: #000; border-color: #000; }
+    #overlay .plate { background: none; border-color: #000; }
+    #overlay .plate span { color: #000; }
+    #overlay .plate span + span { mix-blend-mode: normal; background: none; opacity: 0.45; }
+    #overlay label { display: none; }
+  }
+</style>
+<h2>The overlay</h2>
+<p class="lede">Two sheets of glass with the same thing written on each, and a black plate to lay them on.</p>
+<p>The lower sheet is fixed. The upper one slides, and has been treated so that it does not show what is
+   written on it, only how far that differs from what lies underneath. Over bare plate it differs entirely,
+   and you can read it. Over its own letters it does not differ at all, and there is nothing to read.</p>
+<div class="plate" role="img" aria-label="A black plate carrying hello world twice in white, one copy a little up and to the right of the other. Wherever the two copies cross, the crossing is black.">
+<span>hello world</span>
+<span>hello world</span>
+</div>
+<label>across <input type="range" id="overlayx" min="-60" max="60" step="1" value="23" aria-label="slide the upper sheet across"></label>
+<label>down <input type="range" id="overlayy" min="-30" max="30" step="1" value="-9" aria-label="slide the upper sheet down"></label>
+<output id="overlaysaid" for="overlayx overlayy" aria-live="polite">Two greetings, one a little out from the other. Where they cross, the crossing is dark.</output>
+<p>Bring both to the middle and the plate is empty. Nothing has been removed. There are twice as many
+   greetings on it as a plate usually carries, each in perfect order, and the two of them agree so
+   completely that between them they have nothing to add.</p>
+<p>A hair out, either way, and what shows is neither greeting but the thin bright edge of where they
+   part company. It is quite legible. Most of what has ever been read off this page was that.</p>
+<aside class="pencil"><span>set both to nought and went for tea. came back: still nothing. took the two of them on trust.</span></aside>
+<script>
+(function () {
+  var box = document.getElementById('overlay');
+  var x = document.getElementById('overlayx'), y = document.getElementById('overlayy');
+  var said = document.getElementById('overlaysaid');
+  if (!box || !x || !y || !said) return;
+  var plate = box.querySelector('.plate');
+  var able = !window.CSS || !CSS.supports || CSS.supports('mix-blend-mode', 'difference');
+  var met = 0;
+  function way(n, plus, minus) { return n === 0 ? '' : Math.abs(n) + ' ' + (n > 0 ? plus : minus); }
+  function set() {
+    var dx = +x.value, dy = +y.value, far = Math.abs(dx) + Math.abs(dy), text;
+    plate.style.setProperty('--dx', dx);
+    plate.style.setProperty('--dy', dy);
+    if (!able) {
+      text = 'This glass has not been treated, and shows both sheets as they are. Bring them together and you will have one greeting, which is the usual number.';
+    } else if (far === 0) {
+      met++;
+      text = met > 1
+        ? 'Nothing, again. It is the same nothing as before. They have had practice.'
+        : 'Nothing. Both are still there, in full, each saying it exactly where the other is.';
+    } else if (far <= 3) {
+      text = 'Nearly. What is left is the outline of a disagreement: ' +
+             [way(dx, 'to the right', 'to the left'), way(dy, 'down', 'up')].filter(Boolean).join(' and ') + '.';
+    } else if (Math.abs(dx) > 52 || Math.abs(dy) > 26) {
+      text = 'Well apart. Two greetings, neither aware of the other, which is how they are mostly kept.';
+    } else {
+      text = 'Two greetings, one a little out from the other. Where they cross, the crossing is dark.';
+    }
+    if (said.textContent !== text) said.textContent = text;
+  }
+  x.addEventListener('input', set);
+  y.addEventListener('input', set);
+  set();
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
