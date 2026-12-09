@@ -26413,6 +26413,109 @@ o             </span></button>
   })();
 </script>
 </section>
+<section id="conjuror">
+<style>
+  /* The conjuror. A trick of the kind that works itself: the visitor keeps a finger on one letter of the
+     greeting and moves it as told, and the page, which is never told anything and has no way of seeing a
+     finger, takes letters away from under where the finger is not, until one is left. It is done with odd
+     and even and nothing else. Both o's stand on odd places. Every count asked for is odd, so the finger
+     changes sides each time, and what is struck out is always at the ends and always on the other side. */
+  #conjuror { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #conjuror h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #conjuror p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #conjuror p.lede, #conjuror p.small { color: #6b7388; font-style: italic; }
+  #conjuror p.small { font-size: 0.85rem; }
+  #conjuror .table { font: 1.7rem/1 ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; text-align: center;
+                     border: 1px solid #263048; padding: 1.4rem 0.4rem; margin: 1.2rem 0 1rem; white-space: pre; }
+  #conjuror .table b { font-weight: normal; display: inline-block; width: 1.25em; transition: color 0.6s; }
+  #conjuror .table b.gone { color: #2c3650; text-decoration: line-through; }
+  #conjuror .table b.last { color: #d9cfa6; }
+  #conjuror output { display: block; min-height: 6.3rem; font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #d9cfa6;
+                     border-left: 1px solid #263048; padding-left: 0.9rem; margin: 0 0 0.9rem; }
+  #conjuror button { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; cursor: pointer; background: #1b2a4a;
+                     color: #e8e6df; border: 0; padding: 0.5rem 0.9rem; margin: 0 0 1.2rem; }
+  #conjuror button:focus-visible { outline: 2px dashed #7fb7a4; }
+  @media (prefers-reduced-motion: reduce) { #conjuror .table b { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #conjuror h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #conjuror p { color: #3d4353; }
+    #conjuror p.lede, #conjuror p.small { color: #6a6f7d; }
+    #conjuror .table { color: #3d4353; border-color: #cfc8b6; }
+    #conjuror .table b.gone { color: #d6d0c0; }
+    #conjuror .table b.last, #conjuror output { color: #8a6a1f; }
+    #conjuror output { border-color: #cfc8b6; }
+    #conjuror button { background: #e9e4d6; color: #3d4353; }
+  }
+  @media print {
+    #conjuror h2, #conjuror p, #conjuror output, #conjuror .table { color: #000; border-color: #000; }
+    #conjuror .table b.gone { color: #999; }
+    #conjuror button { display: none; }
+  }
+</style>
+<h2>The conjuror</h2>
+<p class="lede">A trick, for one visitor and one finger. The page cannot see the finger. It asks you to keep
+   that in mind throughout, as it is the whole of the act.</p>
+<p class="table" aria-label="the greeting, ten letters in a row"><b>h</b><b>e</b><b>l</b><b>l</b><b>o</b> <b>w</b><b>o</b><b>r</b><b>l</b><b>d</b></p>
+<output id="conjuror-says">Put a finger on the glass, on either o. Do not say which. There is nobody to say it to.</output>
+<button type="button">it is there</button>
+<noscript><p>The conjuror has not come on. It is a script, and this theatre has none tonight. The letters are
+   still on the table and may be looked at.</p></noscript>
+<p>A step is from one letter to the next one still standing, to the left or to the right. You may turn round
+   as often as you like, and are advised to, since it is the only freedom on offer. The gap between the two words
+   is not a letter and costs nothing to cross. A letter that has been struck out is gone, and is not stepped on;
+   you will find it is never in the way.</p>
+<p class="small">The trick is in the comment above this section, where anyone may read it, in the way that the
+   rabbit is in the hat. Knowing does not stop it working. It has been tried on people who knew.</p>
+<script>
+  (function () {
+    var root = document.getElementById('conjuror');
+    if (!root) return;
+    var cells = root.querySelectorAll('.table b'), says = document.getElementById('conjuror-says'),
+        button = root.querySelector('button'), at = 0, shows = 0;
+    var words = ['', 'one step', '', 'three steps', '', 'five steps'];
+    // Each turn: letters to strike first (the finger is never on them), then how far to go. All the distances are odd.
+    function turns() {
+      function odd(a, b) { return Math.random() < 0.5 ? a : b; }
+      return [
+        { out: [], go: odd(3, 5), say: 'Good. Now move it %. Any way you like, there and back if you like. Count honestly; the trick has no use for the other kind of visitor.' },
+        { out: [0], go: odd(3, 5), say: 'You are not on the h. It has been taken away, and you did not feel it go. Now %.' },
+        { out: [1, 9], go: odd(1, 3), say: 'Not on the e, and not on the d. Both gone, one from each end, which is how a world is usually got smaller. Now %.' },
+        { out: [2, 8], go: odd(3, 5), say: 'Two of the l&rsquo;s were not being used. There is one left, and you may be standing on it. Do not get attached. Now %.' },
+        { out: [3, 7], go: odd(1, 3), say: 'The last l and the r, neither of them under you. Three letters remain, and two of them are where you began. Now %, and that is the end of the walking.' },
+        { out: [4, 6], go: 0, say: '' }
+      ];
+    }
+    var endings = [
+      'You are on the w. Both o&rsquo;s have been taken, the two letters you were invited to choose between, and you were on neither. The page did not see your finger. It did not need to. You may have the w; it is where the world starts.',
+      'The w again. It was told nothing this time either. You went a different way, very likely, and it made no difference, which is a thing the page finds it knows about.',
+      'The w. You may lift the finger now. It has left a mark on the glass over the one letter still standing, and that part the page did not arrange.'
+    ];
+    var act = turns();
+    function strike(list) { for (var i = 0; i < list.length; i++) cells[list[i]].className = 'gone'; }
+    button.addEventListener('click', function () {
+      if (at >= act.length) {
+        // The table is laid again, exactly as it was. The audience is the same one, and is not fooled twice, only again.
+        for (var i = 0; i < cells.length; i++) cells[i].className = '';
+        act = turns(); at = 0;
+        says.innerHTML = 'The letters are back. They always were; it is the same ten. A finger on either o, as before, or on the other one to be difficult.';
+        button.textContent = 'it is there';
+        return;
+      }
+      var t = act[at++];
+      strike(t.out);
+      if (t.go) {
+        says.innerHTML = t.say.replace('%', words[t.go]);
+        button.textContent = 'done';
+      } else {
+        cells[5].className = 'last';
+        says.innerHTML = endings[Math.min(shows++, endings.length - 1)];
+        button.textContent = 'again';
+      }
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
