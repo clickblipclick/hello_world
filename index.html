@@ -27770,6 +27770,81 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
 })();
 </script>
 </section>
+<section id="radar">
+<style>
+  /* The radar. A set that shouts in a circle and listens for what comes back. It has no moving parts on the
+     page but one: a wedge of light going round every six seconds. Each return is lit as the wedge passes its
+     bearing and then left to fade, which is all a return ever was. No script. The timing is the whole trick:
+     a thing at bearing B is given a delay of B/360 of a turn. */
+  #radar { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #radar h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #radar p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #radar p.lede { color: #6b7388; font-style: italic; }
+  #radar .scope { position: relative; width: min(18rem, 100%); aspect-ratio: 1; margin: 2rem auto 0.6rem;
+                  border-radius: 50%; border: 1px solid #7fb7a4; overflow: hidden;
+                  background:
+                    linear-gradient(#26304888, #26304888) 50% 0 / 1px 100% no-repeat,
+                    linear-gradient(#26304888, #26304888) 0 50% / 100% 1px no-repeat,
+                    repeating-radial-gradient(circle, transparent 0 calc(16.6% - 1px), #263048 calc(16.6% - 1px) 16.6%),
+                    #0a1a1a; }
+  #radar .sweep { position: absolute; inset: 0; border-radius: 50%;
+                  background: conic-gradient(transparent 0 270deg, #7fb7a411 300deg, #7fb7a466 359deg, #c9f0e0 360deg);
+                  animation: radar-turn 6s linear infinite; }
+  #radar .scope i { position: absolute; width: 0.45rem; height: 0.45rem; margin: -0.225rem; border-radius: 50%;
+                    background: #c9f0e0; box-shadow: 0 0 0.5rem #7fb7a4; opacity: 0;
+                    animation: radar-return 6s linear infinite; font-style: normal; }
+  #radar .scope .ship { left: 78.2%; top: 39.7%; animation-delay: -4.833s; }
+  #radar .scope .land { left: 27.1%; top: 82.8%; width: 3.2rem; height: 0.9rem; margin: -0.45rem -1.6rem;
+                        border-radius: 60% 40% 50% 70%; rotate: 32deg; animation-delay: -2.417s; }
+  #radar .scope .bottle { left: 59.6%; top: 61.5%; width: 0.2rem; height: 0.2rem; margin: -0.1rem;
+                          animation-delay: -3.667s; }
+  #radar .scope .commas { left: 36.6%; top: 38.7%; width: auto; height: auto; margin: -0.9rem -0.3rem;
+                          background: none; box-shadow: none; color: #c9f0e0; text-shadow: 0 0 0.5rem #7fb7a4;
+                          font: 1.3rem/1 Georgia, serif; animation: radar-doubt 18s linear infinite -12.833s; }
+  #radar .scope .you { left: 50%; top: 50%; width: 0.25rem; height: 0.25rem; margin: -0.125rem;
+                       background: #d9cfa6; box-shadow: none; opacity: 1; animation: none; }
+  #radar .rose { display: flex; justify-content: space-between; width: min(18rem, 100%); margin: 0 auto 1.6rem;
+                 font: 0.7rem ui-monospace, Menlo, Consolas, monospace; color: #3a4560; }
+  #radar dl { margin: 0 0 1.4rem; font-size: 0.95rem; line-height: 1.5; }
+  #radar dt { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; margin-top: 0.8rem; }
+  #radar dd { margin: 0.15rem 0 0; color: #b9b6ac; }
+  #radar .stopped { display: none; color: #6b7388; font-style: italic; }
+  @keyframes radar-turn { to { transform: rotate(360deg); } }
+  @keyframes radar-return { 0% { opacity: 1; } 70% { opacity: 0.12; } 100% { opacity: 0.04; } }
+  @keyframes radar-doubt { 0% { opacity: 0.8; } 20% { opacity: 0.05; } 33%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    #radar .sweep { animation: none; }
+    #radar .scope i { animation: none; opacity: 0.7; }
+    #radar .scope .commas { opacity: 0.25; }
+    #radar .stopped { display: block; }
+  }
+</style>
+<h2>The radar</h2>
+<p class="lede">The set says two words outward in every direction, and marks down where they came back from.</p>
+<p>It is the same two words. It could not be otherwise: there is only the one thing to say here, and the set
+   was built to say it very loudly and then listen very hard. Whatever is out there says it back, a little
+   late and a little fainter, and the lateness is how far away it is.</p>
+<div class="scope" role="img" aria-label="a round radar screen. a line of light sweeps round it every six seconds. it lights one small sharp return to the east north east, a long soft one to the south west, a speck to the south east, and, on one sweep in three, a faint mark shaped like a comma to the north west.">
+  <div class="sweep"></div>
+  <i class="land"></i><i class="ship"></i><i class="bottle"></i><i class="commas">,</i><i class="you"></i>
+</div>
+<div class="rose" aria-hidden="true"><span>270</span><span>range rings at one hello</span><span>090</span></div>
+<p class="stopped">You asked for things to keep still, so the sweep is stood down and the returns are left lit, as they were on its last turn. The operator calls this a photograph.</p>
+<dl>
+  <dt>070, three and a half rings</dt>
+  <dd>Hard, small, and moving a little between sweeps. The ship. It answers hello world in a voice with rivets in it.</dd>
+  <dt>215, five rings</dt>
+  <dd>A long soft return that does not move. The Hash, or the near edge of it. Land says it back slowly, a syllable to a hillside.</dd>
+  <dt>140, two rings</dt>
+  <dd>A speck, low in the water. Glass, corked. It has something written in it and is in no hurry to be read.</dd>
+  <dt>310, two rings, one sweep in three</dt>
+  <dd>Logged as weather. Logged again as a fault in the set. It is the shape of a comma, and it is there less often than it is not, which is the most that has ever been established about the Commas.</dd>
+  <dt>centre</dt>
+  <dd>You. The set cannot see what it is standing on. Everything on the glass is measured from here, and here is the one place it has no return from.</dd>
+</dl>
+<p>Switch it off and the sea is not emptier. It only goes back to being a thing nobody has asked.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
