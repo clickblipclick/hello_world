@@ -192,5 +192,31 @@
         'you have heard one real name today.');
 })();
 </script>
+<style>
+  /* Where the slip was. Paper that has lain long enough leaves its shape behind in the dust. */
+  #slip.fetched { background: none; box-shadow: none; outline: 1px dashed #263048; opacity: 1; animation: none;
+                  min-height: 9rem; display: grid; place-items: center; }
+  #slip.fetched > * { display: none; }
+  #slip.fetched::after { content: "fetched"; font: 0.7rem ui-monospace, Menlo, Consolas, monospace;
+                         letter-spacing: 0.3em; text-transform: uppercase; color: #3a4560; }
+</style>
+<script>
+// The slip, once reported at the other end, is not here any more. Somebody came for it, the only caller
+// this place has had who meant to arrive. What is left is the outline and a different account of it.
+(function () {
+  var home = false;
+  try { home = !!JSON.parse(localStorage.getItem('slip') || 'null'); } catch (e) {}
+  if (!home) return;
+  var slip = document.getElementById('slip'), found = document.querySelectorAll('.found');
+  if (!slip || found.length < 2) return;
+  slip.className = 'fetched';
+  slip.setAttribute('aria-label', 'the outline of a slip of paper that has been taken away');
+  found[0].textContent = 'There was a slip of paper here. You said so at the other end, and were believed, ' +
+    'and somebody came out after it: a person with inky cuffs who asked for it by name, found it, and stood ' +
+    'for some time looking at how much nothing there was and how little of it had been indexed.';
+  found[1].textContent = 'The square is where it lay. The draught still goes over it and has nothing to move. ' +
+    'You will find the slip where it belongs, between D and F, if you go back the way you did not come.';
+})();
+</script>
 </body>
 </html>

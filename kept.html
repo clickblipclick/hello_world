@@ -78,6 +78,10 @@ nine more on top of it.</p>
 <p class="hint">What you wrote in the margin by the list at the door, if you wrote anything. It is the only thing here in your own words.</p>
 <ul id="pencil"></ul>
 
+<h2>The slip</h2>
+<p class="hint">Whether you told the hatch where you saw the indexer&rsquo;s E. It is one word long, and the word is yes.</p>
+<ul id="slipkept"></ul>
+
 <h2>The drawer</h2>
 <p class="hint">The keeper&rsquo;s copies, for when the line is down. They are of the world and not of you, but it is
 your shelf they are taking up.</p>
@@ -212,6 +216,19 @@ The world will not notice, and will be exactly as pleased to see you.</p>
       row(drawerList, 'the drawer would not open. it is thought to be shut from your side.');
     });
   }
+
+  var slipList = document.getElementById('slipkept');
+  function slip() {
+    slipList.textContent = '';
+    if (!read('slip', null)) { row(slipList, 'nothing. either you have not seen it, or you have not said.'); return; }
+    row(slipList, 'yes. the E is in the index, on your word', 'take it back', function () {
+      try { localStorage.removeItem('slip'); } catch (e) {}
+      say('taken back. the slip is off the edge again, in its draught, and the indexer is asking where it has got to. nobody blames you. nobody knows.');
+      slip();
+    });
+  }
+  slip();
+  window.addEventListener('storage', slip);
 
   try { localStorage.getItem('flags'); }
   catch (e) { say('the shelf could not be reached. this browser is keeping its storage to itself, so nothing is held, and nothing was.'); }

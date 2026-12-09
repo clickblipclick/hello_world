@@ -27846,6 +27846,22 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
   <dt>Door, absence of, a little way up</dt>
   <dt>Dots, seventeen, to be joined, just above</dt>
   <dd>the last of, joined to nothing, <i>see</i> Moon</dd>
+  <div id="eslip" hidden>
+  <dt class="letter">E</dt>
+  <dt>E, the letter, shut in a box for a whole account, a long way up</dt>
+  <dd>let out, briefly, because needed</dd>
+  <dd>never once thanked</dd>
+  <dt>Echo, none, the world being round, far up</dt>
+  <dd>one after all, the page having a bottom, up</dd>
+  <dt>Eclipse, monthly, punctual, far up</dt>
+  <dt>Edge, the, forty-four characters across, <i>see</i> Elsewhere</dt>
+  <dt>Elsewhere, travellers shown the way to, far up</dt>
+  <dd>and the way back, shortly afterwards</dd>
+  <dt>End, the, <i>no entry</i></dt>
+  <dt>Errata, in pencil, on the glass, up</dt>
+  <dd>one thing right in, entered for balance</dd>
+  <dt>Everything else, <i>see</i> World</dt>
+  </div>
   <dt class="letter dusty">F</dt>
   <dt>Fable, a, told to small punctuation, up</dt>
   <dd>moral of, present</dd>
@@ -27957,9 +27973,91 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
    where. It seems it cannot be gone to on purpose: one arrives by asking for something that is not here,
    and the indexer, whose whole trade is in things that are, has not been able to think of anything to
    ask for.</p>
+<p id="eback" hidden>E is back. It was not found by the indexer. It was seen by a visitor, in the place
+   that is not looked in, and mentioned at the <a class="way" href="#lost">hatch</a> on the way past, which
+   is how most things of value are reported. The indexer went down for it at once and had, for the first
+   time in a working life, to ask for something that was not there. What was asked for was the slip. It
+   was the only thing the indexer could think of that was certain to be missing, and it answered to its
+   name. It is creased across the middle and has been put back between D and F without being pressed.
+   Every direction on it says up, and from where it now lies that is correct again.</p>
 <p class="small">An index is the one part of a book written by somebody who has read all of it. The indexer
    asks that this not be taken as a recommendation.</p>
 </section>
+<style>
+  /* The slip that was not behind the desk. It keeps the crease it got lying in a draught, and is the
+     colour of the paper it was found as, the others having been copied fair. */
+  #eslip:not([hidden]) { display: block; break-inside: avoid; margin: 0.9rem 0 0; padding: 0.5rem 0.6rem 0.55rem;
+                         background: #d9d3c0; color: #2a2a26; transform: rotate(-0.8deg);
+                         background-image: linear-gradient(#0000 49.4%, #0002 50%, #0000 50.6%); }
+  #backmatter #eslip dt.letter { color: #2f6f5e; margin-top: 0; }
+  #backmatter #eslip dd, #backmatter #eslip i { color: #55534a; }
+  @media (prefers-reduced-motion: reduce) { #eslip:not([hidden]) { transform: none; } }
+  @media print { #eslip:not([hidden]) { background: none; border: 1px solid #000; }
+                 #backmatter #eslip dt.letter, #backmatter #eslip dd, #backmatter #eslip i { color: #000; } }
+</style>
+<script>
+  /* The mention. The index is short of its E, and has said twice where it thinks things of that weight end
+     up. A visitor who has been off the edge may have seen it there, and can say so at the hatch of the lost
+     property, which is the one counter on the premises where a thing can be reported. The clerk has no slip
+     but has a note about one, and asks the question on the note: where was it seen? Only one answer will do,
+     and it is not written down anywhere on this page. A visitor who gives it has been there. The slip then
+     comes home and stays home, on this machine at least, under the name of slip. */
+  (function () {
+    var hatch = document.getElementById('wicket'), claim = document.getElementById('claim'),
+        clerk = document.getElementById('clerk'), slip = document.getElementById('eslip'),
+        back = document.getElementById('eback');
+    if (!hatch || !claim || !clerk || !slip || !back) return;
+    var home = false, asking = false, tries = 0;
+    function restore() { slip.hidden = false; back.hidden = false; home = true; }
+    try { if (JSON.parse(localStorage.getItem('slip') || 'null')) restore(); } catch (e) {}
+    function answer(text, link) {
+      clerk.textContent = text;
+      if (!link) return;
+      var a = document.createElement('a');
+      a.className = 'way'; a.href = '#backmatter'; a.textContent = link;
+      clerk.appendChild(a);
+      clerk.appendChild(document.createTextNode('.'));
+    }
+    // Heard ahead of the clerk's own ear, which would otherwise take any mention of a letter for ticket 003.
+    document.addEventListener('submit', function (ev) {
+      if (ev.target !== hatch) return;
+      var said = claim.value.toLowerCase().replace(/\s+/g, ' ').trim();
+      if (!said) return;
+      var about = /\bslip\b|\bindex|\bletter e\b|^(an? |the )?e$/.test(said);
+      if (!asking && !about) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (home) {
+        asking = false;
+        answer('That has gone up. The indexer came down for it in person, which the clerk had understood indexers not to do, ' +
+               'and signed for it with a cross-reference. No ticket was ever made out. It was never on this shelf; it was only ' +
+               'heard of here. It is back in ', 'the index');
+        return;
+      }
+      if (!asking) {
+        asking = true;
+        answer('Not on the shelf. But there is a note pinned inside the hatch, in a careful hand, and the clerk reads it twice. ' +
+               'Anyone who speaks of a slip is to be asked one question and the answer sent up. The question is: where did you see it?');
+        return;
+      }
+      asking = false;
+      if (/nowhere|no where|off the edge|\bedge\b|404|not found|wrong (turning|address|door|page)|elsewhere|not here|missing page|nothing here/.test(said)) {
+        restore();
+        try { localStorage.setItem('slip', 'true'); } catch (e) {}
+        answer('The clerk writes that down exactly as you gave it and does not query it, having sent a good many things in that ' +
+               'direction and never had one back. The answer goes up. There are feet on the stairs before the ink is dry. ' +
+               'The slip is home, and you may go and look at it in ', 'the index');
+        return;
+      }
+      tries++;
+      answer(tries > 1
+        ? 'The clerk sends that up as well. It comes back down. The indexer has been everywhere that can be gone to, on purpose, ' +
+          'with a torch. If you did see it, it was not in a place. Say the word slip again when you have remembered where you were.'
+        : 'The clerk sends that up. It comes back down with one line added: looked there. If you saw a slip, it was somewhere ' +
+          'that cannot be looked in, and the note would like to know the name of it. You may mention the slip again when you have it.');
+    }, true);
+  })();
+</script>
 <footer id="colophon">
 <h2>Colophon</h2>
 <p>The world is set in <span id="face">whatever monospace the machine had in the case</span>, twelve pixels
