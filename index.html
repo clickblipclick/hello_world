@@ -28091,6 +28091,120 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
 <p class="small">The moon was offered a reading at half price and went round the back. The Commas were not
    examined, no head having been produced.</p>
 </section>
+<section id="half">
+<style>
+  #half { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #half h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #half p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #half p.lede { color: #6b7388; font-style: italic; }
+  #half .way { position: relative; height: 3.2rem; margin: 1.6rem 0 0.6rem; border-bottom: 1px solid #263048;
+               font: 0.9rem/1 ui-monospace, Menlo, Consolas, monospace; }
+  #half .way b { position: absolute; right: 0; bottom: 0.4rem; font-weight: normal; color: #7fb7a4; white-space: pre; }
+  #half .way i { position: absolute; left: 0; bottom: 0.4rem; font-style: normal; color: #d9cfa6;
+                 transition: left 0.6s ease-out; }
+  #half .way span { position: absolute; left: 0; top: 0; font-size: 0.7rem; letter-spacing: 0.05em; color: #6b7388; }
+  #half .left { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #d9cfa6;
+                min-height: 4.5em; overflow-wrap: anywhere; }
+  #half .left em { display: block; font-style: normal; color: #6b7388; }
+  #half button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; margin: 0 0.6rem 1.2rem 0; cursor: pointer; }
+  #half button:hover, #half button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #half button[disabled] { border-color: #263048; color: #6b7388; background: none; cursor: default; }
+  #half .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #half .way i { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #half h2, #half .way b { color: #2f6f5e; }
+    #half h2, #half .way { border-color: #cfc8b6; }
+    #half p { color: #3d4353; }
+    #half p.lede, #half .small, #half .way span, #half .left em { color: #6a6f7d; }
+    #half .way i, #half .left { color: #8a6a1f; }
+    #half button { color: #2f6f5e; border-color: #2f6f5e; }
+    #half button:hover, #half button:focus-visible { background: #2f6f5e; color: #f4f0e4; }
+    #half button[disabled] { border-color: #cfc8b6; color: #6a6f7d; background: none; }
+  }
+  @media print {
+    #half h2, #half p, #half .way, #half .way b, #half .way i, #half .left, #half .left em { color: #000; border-color: #000; }
+    #half button { display: none; }
+  }
+</style>
+<h2>The half way</h2>
+<p class="lede">The world is one pace off. It has been one pace off the whole time you have been reading.</p>
+<p>An old argument says you cannot get there. Before you cover the pace you must cover half of it, and then
+   half of what is left, and then half of that, and there is always a half left over to be going on with.
+   The argument has been answered many times, in books. It has not often been walked. The button goes
+   half of what remains, exactly, each time, and the sum is kept honestly underneath.</p>
+<div class="way" aria-hidden="true"><span>one pace</span><i id="halfyou">&gt;</i><b>(#~)</b></div>
+<p class="left" id="halfleft" role="status" aria-live="polite">Left to go: all of it.<em>You have not set out.</em></p>
+<p><button type="button" id="halfgo">go half of what is left</button><button type="button" id="halfback" disabled>step back a pace</button></p>
+<p class="small">The moon has never tried this. It goes round instead, which is the other way of not arriving,
+   and is said to be content.</p>
+<noscript><p class="small">The walking is done by a script, and there is none running. You are a pace off, and
+   may consider that the argument has won on a technicality.</p></noscript>
+<script>
+  /* The half way. Each press covers exactly half of what is left of one pace. The distance left is a
+     half, a quarter, an eighth, and never nothing. But the place you are standing is one minus that,
+     and the machine keeping the sum has fifty-three binary places to keep it in. At the fifty-fourth
+     step the half that was left falls off the end, one minus it comes out as one, and you are there.
+     Nothing is faked: the arrival is whatever the subtraction says. */
+  (function () {
+    var you = document.getElementById('halfyou'), left = document.getElementById('halfleft'),
+        go = document.getElementById('halfgo'), back = document.getElementById('halfback');
+    if (!you || !left || !go || !back) return;
+    var PACE = 0.75, n = 0, rem = 1, there = false, trips = 0;
+    function grouped(x) { return String(x).replace(/\B(?=(\d{3})+$)/g, ','); }
+    function about(m) {
+      return m > 0.3 ? 'An arm, nearly. The world has not noticed you coming.'
+        : m > 0.15 ? 'A hand, spread.'
+        : m > 0.04 ? 'A thumb or so. You could reach out. That is not the same as going.'
+        : m > 0.01 ? 'A fingernail.'
+        : m > 0.004 ? 'A pea.'
+        : m > 0.001 ? 'A grain of rice, across.'
+        : m > 0.0005 ? 'A pinhead.'
+        : m > 0.00005 ? 'A hair, give or take a hair.'
+        : m > 0.000005 ? 'A mote of dust. Anyone watching would say you had arrived. You have not.'
+        : m > 0.0000006 ? 'About one wave of red light.'
+        : m > 0.00000009 ? 'Less than a wave of light. It can no longer be seen that you are not there. It is still so.'
+        : m > 0.000000003 ? 'A gap too narrow for a germ of the smallest kind to stand in.'
+        : m > 0.0000000003 ? 'A few atoms, side by side.'
+        : m > 0.00000000007 ? 'One atom, across.'
+        : m > 0.000000000000002 ? 'Inside the atom now, where it is mostly room. You are still crossing it by halves.'
+        : m > 0.000000000000001 ? 'One proton, across.'
+        : 'Less than a proton. There is nothing smaller in the cupboard to hold up against it, and it is not nothing.';
+    }
+    function show() {
+      you.style.left = 'calc(' + ((1 - rem) * 100).toFixed(4) + '% - ' + ((1 - rem) * 4).toFixed(2) + 'em)';
+      back.disabled = n === 0;
+      go.disabled = there;
+      if (n === 0) {
+        left.innerHTML = 'Left to go: all of it.<em>' + (trips ? 'A pace off again. The argument is as good as it was, and so is the machine.'
+                                                               : 'You have not set out.') + '</em>';
+      } else if (there) {
+        left.innerHTML = 'Left to go: one part in ' + grouped(Math.pow(2, n)) + ' of a pace, which the sum could not hold.' +
+          '<em>Arrived, at step ' + n + ', by a rounding error. The half was there to be gone; the machine had no place left ' +
+          'to write it in, and put you down as present. hello, says the world, exactly as it would have from a pace away.</em>';
+      } else {
+        left.innerHTML = 'Step ' + n + '. Left to go: one part in ' + grouped(Math.pow(2, n)) + ' of a pace.<em>' + about(rem * PACE) + '</em>';
+      }
+    }
+    go.addEventListener('click', function () {
+      if (there) return;
+      n++;
+      rem = rem / 2;
+      // The whole of the trick, and it is not one: where you stand is one minus what is left.
+      if (1 - rem === 1) { there = true; trips++; }
+      show();
+      if (there) back.focus();
+    });
+    back.addEventListener('click', function () {
+      if (n && !there) trips++;
+      n = 0; rem = 1; there = false;
+      show();
+      go.focus();
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
