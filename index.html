@@ -961,6 +961,36 @@ a world that will be exactly where they left it.</p>
 <small class="claim" id="oil" role="status" hidden></small>
 <small class="claim" id="carried" role="status" hidden></small>
 <small class="claim" id="near" role="status" hidden></small>
+<small class="claim glass" id="gamut">your screen has more colours in it than the page was written for. the world has been given one of the spare ones: a green from outside the usual box. most visitors' glass cannot show it, and they are told theirs is the same green. it is not. say nothing.</small>
+<small class="claim glass" id="bright">it can also go brighter than white, your screen. the moon was told, and has declined. it is lit by something else and takes what it is given.</small>
+<small class="claim glass" id="greys">your screen keeps no colours, only light and less light. nothing here was relying on them. the sea was always told from the land by its shape.</small>
+<small class="claim glass" id="slowglass">you are reading on slow glass, the kind that holds its picture after the lamp is out. the world goes round in jerks on it, when it goes round, and leaves a grey one behind each time. it does not mind. it has always wondered what it would be to stay put.</small>
+<style>
+  /* Four remarks about the glass, each kept for the one kind of screen it is true of and shown to no other.
+     Nothing is asked and nothing is run: the screen is put the question by the style sheet and answers for
+     itself. A screen that does not understand the question says nothing, and is told nothing. */
+  main small.glass { display: none; max-width: 26rem; padding: 0 1.5rem; text-align: center; line-height: 1.5;
+                     box-sizing: border-box; }
+  @media screen and (color-gamut: p3) {
+    #gamut { display: block; }
+    /* The spare green. Written out in the wider box's own numbers, since the usual ones cannot name it. */
+    @supports (color: color(display-p3 0 1 0)) {
+      main #globe, main #still { color: color(display-p3 0.22 0.8 0.6); }
+    }
+  }
+  @media screen and (color-gamut: p3) and (prefers-color-scheme: light) {
+    @supports (color: color(display-p3 0 1 0)) {
+      main #globe, main #still { color: color(display-p3 0 0.5 0.36); }
+    }
+  }
+  @media screen and (dynamic-range: high) { #bright { display: block; } }
+  @media screen and (monochrome) {
+    #greys { display: block; }
+    /* A screen with no colours is not shown the remark about having too many, whatever else it claims. */
+    #gamut, #bright { display: none; }
+  }
+  @media screen and (update: slow) { #slowglass { display: block; } }
+</style>
 <output id="fix" for="globe" aria-live="off">point at it and it will tell you where you are pointing.</output>
 </main>
 <style>
