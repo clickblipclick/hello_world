@@ -26274,6 +26274,145 @@ o             </span></button>
   })();
 </script>
 </section>
+<section id="gibbet">
+<style>
+  /* The guessing game. The old one, where a word is kept back as blanks and every wrong letter adds a stroke
+     to a drawing that everybody expects to end badly. Here the word is the one word the visitor certainly
+     knows, so the game cannot be lost, and the drawing, which starts exactly as that drawing always starts,
+     turns out to have been something else. Wrong letters are the only way to see it. */
+  #gibbet { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #gibbet h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #gibbet p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #gibbet p.lede, #gibbet p.small { color: #6b7388; font-style: italic; }
+  #gibbet p.small { font-size: 0.85rem; }
+  #gibbet .slate { display: grid; justify-items: center; border: 1px solid #263048; padding: 1rem 0.6rem; margin: 1.2rem 0 1rem; }
+  #gibbet svg { width: 12rem; max-width: 100%; height: auto; fill: none; stroke: #e8e6df; stroke-width: 2.5;
+                stroke-linecap: round; stroke-linejoin: round; }
+  #gibbet svg > * { opacity: 0; transition: opacity 0.5s; }
+  #gibbet svg > .in { opacity: 1; }
+  #gibbet svg .glow { stroke: #d9cfa6; stroke-width: 1; stroke-dasharray: 2 6; }
+  #gibbet svg .shade.lit { stroke: #d9cfa6; }
+  #gibbet .blanks { font: 1.5rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.35em; color: #d9cfa6;
+                    margin: 0.8rem 0 0 0.35em; white-space: pre; }
+  #gibbet .keys { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 1rem; }
+  #gibbet .keys button { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; width: 1.9rem; height: 1.9rem; cursor: pointer;
+                         background: #1b2a4a; color: #e8e6df; border: 0; padding: 0; }
+  #gibbet .keys button:disabled { background: none; color: #3a4460; cursor: default; }
+  #gibbet .keys button.hit:disabled { color: #7fb7a4; }
+  #gibbet .keys button:focus-visible { outline: 2px dashed #7fb7a4; }
+  #gibbet output { display: block; min-height: 4.7rem; font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #d9cfa6;
+                   border-left: 1px solid #263048; padding-left: 0.9rem; margin: 0 0 0.9rem; }
+  @media (prefers-reduced-motion: reduce) { #gibbet svg > * { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #gibbet h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #gibbet p { color: #3d4353; }
+    #gibbet p.lede, #gibbet p.small { color: #6a6f7d; }
+    #gibbet .slate, #gibbet output { border-color: #cfc8b6; }
+    #gibbet svg { stroke: #3d4353; }
+    #gibbet svg .glow, #gibbet svg .shade.lit { stroke: #8a6a1f; }
+    #gibbet .blanks, #gibbet output { color: #8a6a1f; }
+    #gibbet .keys button { background: #e9e4d6; color: #3d4353; }
+    #gibbet .keys button:disabled { background: none; color: #cfc8b6; }
+    #gibbet .keys button.hit:disabled { color: #2f6f5e; }
+  }
+  @media print {
+    #gibbet h2, #gibbet p, #gibbet output, #gibbet .blanks { color: #000; border-color: #000; }
+    #gibbet svg, #gibbet svg .glow, #gibbet svg .shade.lit { stroke: #000; }
+    #gibbet .slate { border-color: #000; }
+    #gibbet .keys { display: none; }
+  }
+</style>
+<h2>The guessing game</h2>
+<p class="lede">Two words are being thought of. One letter at a time. For every letter that is not in them,
+   a stroke is added to a drawing, in the usual way. The comma has been filled in as a courtesy.</p>
+<div class="slate">
+  <svg viewBox="0 0 200 180" role="img" aria-labelledby="gibbet-says">
+    <path d="M20 165H180"/>
+    <path d="M50 165V25"/>
+    <path d="M50 25H120"/>
+    <path d="M50 52L77 25"/>
+    <path d="M120 25V44"/>
+    <path class="shade" d="M111 44H129L137 58H103Z"/>
+    <circle cx="120" cy="108" r="9"/>
+    <path d="M120 117V143"/>
+    <path d="M110 165L120 143L130 165"/>
+    <path d="M120 125L109 140"/>
+    <path d="M120 125L135 107"/>
+    <path class="glow" d="M103 62L88 162M137 62L152 162M120 62V94"/>
+  </svg>
+  <p class="blanks" aria-label="five blanks, a comma, five blanks">_____, _____</p>
+</div>
+<div class="keys" role="group" aria-label="letters to guess"></div>
+<output id="gibbet-says">Nothing has been drawn yet. Nothing need be.</output>
+<p>The game is ordinarily played against somebody who does not know the word. No such person could be found.
+   Everyone who has been sat in front of it has finished in seven letters, without a mark on the slate,
+   and gone away thinking there was nothing to see.</p>
+<p class="small">There are nineteen letters that are not in it. The drawing needs twelve. The other seven
+   were going to be birds, and were given up when it was pointed out that a <i>v</i> in the sky is a letter,
+   and that it is not in it either.</p>
+<script>
+  (function () {
+    var root = document.getElementById('gibbet');
+    if (!root) return;
+    var word = 'hello, world', keys = root.querySelector('.keys'), blanks = root.querySelector('.blanks'),
+        says = document.getElementById('gibbet-says'), strokes = root.querySelectorAll('svg > *'),
+        got = {}, wrong = 0, right = 0, done = false;
+    var count = ['', 'one', 'two', 'three'];
+    var drawn = [
+      'a line along the bottom, as the rules require. it is only the ground.',
+      'an upright, set in the ground.',
+      'a beam across the top. you will have seen where this is going. so has everybody, always.',
+      'a brace in the corner, for strength. it is being built properly, whatever it is.',
+      'a short length, down from the end of the beam.',
+      'and on the end of that, a shade. it is a street lamp. it was only ever going to be a street lamp.',
+      'a head, some way below the lamp and not attached to anything.',
+      'a body under it, upright.',
+      'two legs, both on the ground that was drawn first, for this.',
+      'an arm, by the side.',
+      'the other arm, up. somebody is standing under a street lamp and waving.',
+      'the lamp is lit, so that they can be seen doing it. that is the whole picture.'
+    ];
+    function show() {
+      blanks.textContent = word.replace(/[a-z]/g, function (c) { return got[c] ? c : '_'; });
+    }
+    function guess(c, b) {
+      var n = word.split(c).length - 1, t;
+      b.disabled = true;
+      if (n) {
+        got[c] = true; right++; b.className = 'hit'; show();
+        t = 'yes. ' + c + ', ' + (n === 1 ? 'once' : n === 2 ? 'twice' : count[n] + ' times') + '.';
+        if (right === 7) {
+          done = true;
+          t = 'hello, world. you knew before the first letter. ' +
+              (wrong === 0 ? 'seven guesses, seven letters, and the slate is clean. there was a drawing. it can still be had, for the price of being wrong.'
+               : wrong < 11 ? 'the drawing stops at ' + wrong + (wrong === 1 ? ' stroke' : ' strokes') + ', unless you care to go on being wrong, which is still allowed.'
+               : 'and somebody under a lamp saw you do it.');
+        }
+      } else {
+        wrong++;
+        if (wrong <= strokes.length) {
+          strokes[wrong - 1].setAttribute('class', (strokes[wrong - 1].getAttribute('class') || '') + ' in');
+          if (wrong === strokes.length) root.querySelector('.shade').setAttribute('class', 'shade in lit');
+          t = 'no ' + c + '. ' + drawn[wrong - 1];
+        } else {
+          t = 'no ' + c + ' either. the picture is finished and has nowhere to put a wrong letter. ' +
+              (wrong === 19 ? 'that was the last of them. nineteen wrong, and nobody was hanged. nobody was ever going to be.'
+               : 'it is taken in good part.');
+        }
+        if (done && wrong === 11) t += ' they are waving at you. you had already said it.';
+      }
+      says.textContent = t;
+    }
+    'abcdefghijklmnopqrstuvwxyz'.split('').forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = c;
+      b.addEventListener('click', function () { guess(c, b); });
+      keys.appendChild(b);
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
