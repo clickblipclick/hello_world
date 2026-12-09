@@ -27396,6 +27396,115 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
 })();
 </script>
 </section>
+<section id="magic">
+<style>
+  /* Sixteen numbers in a square. Count a as one and z as twenty-six and the greeting comes to a hundred and
+     twenty-four; so does every row here, every column, both diagonals, the corners, the middle and each quarter.
+     The top row is the greeting itself, cut where the arithmetic needed it cut. */
+  #magic { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #magic h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #magic p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #magic p.lede { color: #6b7388; font-style: italic; }
+  #magic table { border-collapse: collapse; margin: 1.6rem auto 0.5rem; }
+  #magic caption { caption-side: bottom; padding-top: 0.6rem; font-size: 0.85rem; font-style: italic; color: #6b7388; }
+  #magic td, #magic th { width: 3.4rem; height: 3.4rem; padding: 0; text-align: center; border: 1px solid #263048;
+                         font: 1.15rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6;
+                         font-variant-numeric: tabular-nums; transition: background 0.25s, color 0.25s; }
+  #magic th { height: 1.6rem; border: 0; font: italic 0.85rem Georgia, serif; color: #6b7388; }
+  #magic td.in { background: #7fb7a4; color: #0d1321; }
+  #magic .ways { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0.8rem; }
+  #magic button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #magic button:hover, #magic button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #magic output { display: block; min-height: 3.2em; margin: 0 0 1.2rem; color: #d9cfa6; line-height: 1.55;
+                  font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+  #magic .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #magic h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #magic p { color: #3d4353; }
+    #magic p.lede, #magic .small, #magic caption, #magic th { color: #6a6f7d; }
+    #magic td { color: #1b2233; border-color: #cfc8b6; }
+    #magic td.in { background: #2f6f5e; color: #fff; }
+    #magic output { color: #8a6a1f; }
+    #magic button { color: #2f6f5e; border-color: #2f6f5e; }
+    #magic button:hover, #magic button:focus-visible { background: #2f6f5e; color: #fff; }
+  }
+  @media print {
+    #magic h2, #magic p, #magic td, #magic th, #magic caption, #magic output { color: #000; border-color: #000; }
+    #magic td.in { background: none; }
+    #magic .ways { display: none; }
+  }
+</style>
+<h2>The magic square</h2>
+<p class="lede">Give each letter its place in the alphabet, a as one, and add the greeting up. It comes to a
+   hundred and twenty-four. Nobody asked it to.</p>
+<p>A sum that size can be laid out in a square, and this one has been. The top row is the greeting, cut in
+   four where the arithmetic wanted it cut, which is not where anyone would pause for breath.</p>
+<table>
+  <caption>Sixteen numbers, no two alike, none of them remarkable.</caption>
+  <thead><tr><th scope="col">hell</th><th scope="col">o</th><th scope="col">w</th><th scope="col">orld</th></tr></thead>
+  <tbody>
+    <tr><td>37</td><td>15</td><td>23</td><td>49</td></tr>
+    <tr><td>50</td><td>22</td><td>12</td><td>40</td></tr>
+    <tr><td>13</td><td>39</td><td>51</td><td>21</td></tr>
+    <tr><td>24</td><td>48</td><td>38</td><td>14</td></tr>
+  </tbody>
+</table>
+<div class="ways" hidden>
+  <button type="button" data-way="row">a row</button>
+  <button type="button" data-way="col">a column</button>
+  <button type="button" data-way="diag">a diagonal</button>
+  <button type="button" data-way="odd">somewhere odd</button>
+</div>
+<output id="magicsaid" aria-live="polite"></output>
+<p>Add any row. Add any column. Go corner to corner either way, or take the four corners and leave the rest,
+   or the four in the middle, or any quarter of it as a block. It says the same thing each time, in the only
+   way a number can, which is by being the same number.</p>
+<p>The rows below the first spell nothing. They were not chosen; once the top was written they had no say
+   in the matter, and are whatever they must be for the top to be true in every direction. Most of anything
+   is like that.</p>
+<p class="small">Those with a pencil may check it. It has been checked. It will bear being checked again,
+   and is one of the few things here that would rather you did.</p>
+<script>
+// The magic square: pick a way of adding, and it lights the four and does the sum where you can see it.
+(function () {
+  var box = document.getElementById('magic'), said = document.getElementById('magicsaid');
+  if (!box || !said) return;
+  var cells = box.querySelectorAll('td'), ways = box.querySelector('.ways');
+  if (cells.length !== 16 || !ways) return;
+  var sets = {
+    row: [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15]],
+    col: [[0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15]],
+    diag: [[0, 5, 10, 15], [3, 6, 9, 12]],
+    odd: [[0, 3, 12, 15], [5, 6, 9, 10], [0, 1, 4, 5], [2, 3, 6, 7], [8, 9, 12, 13], [10, 11, 14, 15]]
+  };
+  var names = {
+    row: ['The top row, which is the greeting', 'The second row', 'The third row', 'The bottom row'],
+    col: ['The first column, under hell', 'The second column, under o', 'The third column, under w', 'The last column, under orld'],
+    diag: ['Corner to corner, downhill', 'Corner to corner, the other way'],
+    odd: ['The four corners', 'The four in the middle', 'The top left quarter', 'The top right quarter',
+          'The bottom left quarter', 'The bottom right quarter']
+  };
+  var turn = { row: 0, col: 0, diag: 0, odd: 0 }, asked = 0;
+  ways.hidden = false;
+  ways.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button');
+    if (!b) return;
+    var way = b.getAttribute('data-way'), i = turn[way] % sets[way].length, four = sets[way][i], sum = 0, parts = [];
+    turn[way]++;
+    asked++;
+    for (var c = 0; c < 16; c++) cells[c].classList.toggle('in', four.indexOf(c) !== -1);
+    four.forEach(function (c) { var n = +cells[c].textContent; sum += n; parts.push(n); });
+    said.textContent = names[way][i] + ': ' + parts.join(' + ') + ' = ' + sum + '. ' +
+      (asked === 1 ? 'Hello world.'
+       : asked === 16 ? 'It knows sixteen ways of being added and you have now asked sixteen times. It was not tempted to vary the answer.'
+       : asked > 16 ? 'Still.'
+       : asked % 5 === 0 ? 'Hello world, as before.' : 'Again.');
+  });
+})();
+</script>
+</section>
 <section id="depthless">
 <style>
   /* A picture with nothing drawn in it. Every line below is one short run of marks said over and over, ten
