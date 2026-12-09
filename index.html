@@ -27845,6 +27845,116 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
 </dl>
 <p>Switch it off and the sea is not emptier. It only goes back to being a thing nobody has asked.</p>
 </section>
+<section id="nose">
+<style>
+  /* The perfumer. The one sense the page had no way to reach, so it is done the way it is done on the back
+     of a box: three rows of words, narrowing upward, and a bottle nobody can open from here. No script.
+     The stopper is a details element, which is the nearest thing a page has to a lid. */
+  #nose { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #nose h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #nose p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #nose p.lede { color: #6b7388; font-style: italic; }
+  #nose svg { display: block; width: 7rem; margin: 2rem auto 0.4rem; }
+  #nose .glass { fill: #0a1a1a; stroke: #7fb7a4; stroke-width: 1.5; }
+  #nose .juice { fill: #d9cfa6; opacity: 0.22; }
+  #nose .cap { fill: #263048; stroke: #7fb7a4; stroke-width: 1.5; }
+  #nose .tag { fill: #e8e6df; }
+  #nose .tagged { font: 7px Georgia, serif; fill: #0d1321; text-anchor: middle; letter-spacing: 0.08em; }
+  #nose .tagged.no { font-size: 5px; font-style: italic; letter-spacing: 0; }
+  #nose ol { list-style: none; margin: 1.6rem 0 1.8rem; padding: 0; display: grid; justify-items: center; gap: 0.5rem; }
+  #nose ol li { box-sizing: border-box; border: 1px solid #263048; border-top-color: #7fb7a4; padding: 0.8rem 1rem 0.9rem;
+                font-size: 0.95rem; line-height: 1.5; color: #b9b6ac; }
+  #nose ol li:nth-child(1) { width: 62%; }
+  #nose ol li:nth-child(2) { width: 81%; }
+  #nose ol li:nth-child(3) { width: 100%; }
+  #nose ol b { display: block; font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em;
+               text-transform: uppercase; color: #d9cfa6; margin-bottom: 0.35rem; }
+  #nose ol b i { text-transform: none; letter-spacing: 0; color: #6b7388; }
+  #nose ol em { color: #e8e6df; font-style: normal; font-variant: small-caps; letter-spacing: 0.05em; }
+  #nose table { border-collapse: collapse; margin: 0 0 1.4rem; font-size: 0.95rem; color: #b9b6ac; width: 100%; }
+  #nose caption { text-align: left; font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em;
+                  text-transform: uppercase; color: #6b7388; padding-bottom: 0.4rem; }
+  #nose td { border-top: 1px solid #263048; padding: 0.35rem 0.6rem 0.35rem 0; vertical-align: top; }
+  #nose td:first-child { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; white-space: nowrap; }
+  #nose td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; }
+  #nose tfoot td { border-top-color: #7fb7a4; color: #e8e6df; }
+  #nose details { margin: 0 0 1.2rem; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #nose summary { cursor: pointer; font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4; }
+  #nose details[open] summary { color: #6b7388; margin-bottom: 0.7rem; }
+  #nose .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #nose h2, #nose summary { color: #2f6f5e; }
+    #nose h2, #nose ol li, #nose td, #nose details { border-color: #cfc8b6; }
+    #nose ol li { border-top-color: #2f6f5e; }
+    #nose p, #nose ol li, #nose table { color: #3d4353; }
+    #nose p.lede, #nose .small, #nose caption, #nose ol b i, #nose details[open] summary { color: #6a6f7d; }
+    #nose ol b, #nose td:first-child { color: #8a6a1f; }
+    #nose ol em, #nose tfoot td { color: #1c2030; }
+    #nose tfoot td { border-top-color: #2f6f5e; }
+    #nose .glass { fill: #f4f0e4; stroke: #2f6f5e; }
+    #nose .juice { fill: #8a6a1f; }
+    #nose .cap { fill: #cfc8b6; stroke: #2f6f5e; }
+    #nose .tag { fill: #fff; stroke: #cfc8b6; }
+  }
+  @media print {
+    #nose h2, #nose p, #nose ol li, #nose ol b, #nose ol b i, #nose ol em, #nose table, #nose td, #nose caption,
+    #nose summary { color: #000; border-color: #000; }
+  }
+</style>
+<h2>The perfumer</h2>
+<p class="lede">It was put to the perfumer that a screen has no smell. The perfumer said that neither has a
+   label, and went on writing one.</p>
+<p>Everything else here has been drawn, sounded, weighed or counted. This is the sense that was left over,
+   and it cannot be sent down a wire. So it is done the way it is always done for people who are not in
+   the room: three rows of words, widest at the bottom, to be read from the top in the order the thing
+   itself would leave you.</p>
+<svg viewBox="0 0 100 150" role="img" aria-label="a square-shouldered scent bottle with a round stopper, a quarter full, and a paper label that reads h w, number eleven">
+  <circle class="cap" cx="50" cy="16" r="11"/>
+  <rect class="cap" x="42" y="27" width="16" height="12"/>
+  <path class="glass" d="M40 39 h20 v8 q0 5 6 7 l14 5 q6 2 6 9 v66 q0 8 -8 8 h-56 q-8 0 -8 -8 v-66 q0 -7 6 -9 l14 -5 q6 -2 6 -7 z"/>
+  <path class="juice" d="M16 112 h68 v22 q0 6 -6 6 h-56 q-6 0 -6 -6 z"/>
+  <rect class="tag" x="29" y="74" width="42" height="28"/>
+  <text class="tagged" x="50" y="88">h. w.</text>
+  <text class="tagged no" x="50" y="97">no. eleven</text>
+</svg>
+<ol>
+  <li><b>Top <i>(gone inside a minute)</i></b>
+      <em>Cold glass</em>, which is the first thing anyone meets here. <em>Ozone</em>, as off a set that has
+      just been switched on. One drop of <em>brine</em>, taken from a tilde at the turn of the tide.</li>
+  <li><b>Heart <i>(what you came in for)</i></b>
+      <em>Pencil lead and warm dust</em>: the Hash an hour after rain. <em>Hay</em>, for Oland, on hearsay,
+      nobody having been. <em>Ink</em>, still slightly wet, though it has had time.</li>
+  <li><b>Base <i>(what is on your coat the next day)</i></b>
+      <em>Tar and rope</em>, one ship's worth and not a rope more. <em>Chalk</em>, for the moon, which when
+      pressed for a smell gave this one and would not be drawn further. And <em>a comma</em>, which could
+      not be obtained. A place is kept for it in the formula all the same.</li>
+</ol>
+<table>
+  <caption>Made up to eleven parts</caption>
+  <tbody>
+    <tr><td>l</td><td>the long note. Carries everything else.</td><td>3</td></tr>
+    <tr><td>o</td><td>round, and comes back once after you thought it had gone.</td><td>2</td></tr>
+    <tr><td>h e w r d</td><td>sharp, soft, wide, rough, and final, in that order.</td><td>1 each</td></tr>
+    <tr><td>&nbsp;</td><td>nothing at all. Holds the other ten apart. Do not leave it out.</td><td>1</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td>,</td><td>if it can ever be had.</td><td>to taste</td></tr>
+  </tfoot>
+</table>
+<details>
+  <summary>Take the stopper out</summary>
+  <p>There. Nothing has come across, and you knew it would not, and you breathed in anyway. Most people do.
+     That breath was of your own room: whatever is on the desk, the weather at your window, the cup. It is
+     now the only smell this page has ever had, and no other visitor will get the same one.</p>
+  <p class="small">Put the stopper back when you have finished. It does not keep anything in. It is only
+     that an open bottle makes the perfumer uneasy.</p>
+</details>
+<p>Lasting: as long as the tab is open. Reach: none. It does not fill a room or follow anyone down a
+   corridor. It has to be come to, and held near, and it is gone from the wrist the moment you look away,
+   which the perfumer says is true of the expensive ones as well.</p>
+<p class="small">Not tested on the Commas.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
