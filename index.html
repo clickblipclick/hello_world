@@ -26589,6 +26589,154 @@ o             </span></button>
    space between the two words has no thread, having no place in the alphabet, and so the weave closes over it,
    the way the page does.</p>
 </section>
+<section id="squeeze">
+<style>
+  /* The squeeze. Huffman's code gives the commonest letters the shortest names, by pairing off the two rarest
+     things again and again until one tree holds everything. Done to the greeting it comes to thirty-two
+     noughts and ones, which is four bytes exactly, with nothing left over and no padding wanted. The tree is
+     drawn once and does not change; the two buttons only walk it. */
+  #squeeze { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #squeeze h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #squeeze p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #squeeze p.lede, #squeeze p.small { color: #6b7388; font-style: italic; }
+  #squeeze p.small { font-size: 0.85rem; }
+  #squeeze svg { display: block; width: 100%; height: auto; margin: 1.2rem 0 0.6rem; }
+  #squeeze line { stroke: #3a4560; stroke-width: 1; }
+  #squeeze circle { fill: #0d1321; stroke: #3a4560; stroke-width: 1; }
+  #squeeze g.leaf circle { stroke: #7fb7a4; }
+  #squeeze text { font: 13px ui-monospace, Menlo, Consolas, monospace; fill: #6b7388; text-anchor: middle; }
+  #squeeze g.leaf text { fill: #d9cfa6; }
+  #squeeze text.bit { font-size: 10px; fill: #6b7388; }
+  #squeeze g.here circle { fill: #7fb7a4; stroke: #7fb7a4; }
+  #squeeze g.here text { fill: #0d1321; }
+  #squeeze .bits { font: 0.85rem/1.9 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; letter-spacing: 0.04em;
+                   border-left: 1px solid #263048; padding-left: 0.9rem; overflow-wrap: anywhere; }
+  #squeeze .bits b { font-weight: normal; color: #6b7388; }
+  #squeeze button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                    background: none; border: 1px solid #7fb7a4; padding: 0.5em 1.1em; margin-right: 0.4rem; cursor: pointer; }
+  #squeeze button:hover, #squeeze button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #squeeze output { display: block; min-height: 3.2em; margin-top: 0.9rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+  #squeeze output samp { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; font-style: normal; color: #d9cfa6; white-space: pre-wrap; }
+  @media screen and (prefers-color-scheme: light) {
+    #squeeze h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #squeeze p { color: #3d4353; }
+    #squeeze p.lede, #squeeze p.small, #squeeze output { color: #6a6f7d; }
+    #squeeze line { stroke: #b5ad98; }
+    #squeeze circle { fill: #f4f1e8; stroke: #b5ad98; }
+    #squeeze g.leaf circle { stroke: #2f6f5e; }
+    #squeeze text, #squeeze text.bit { fill: #6a6f7d; }
+    #squeeze g.leaf text, #squeeze .bits, #squeeze output samp { color: #8a6a1f; fill: #8a6a1f; }
+    #squeeze .bits { border-color: #cfc8b6; }
+    #squeeze g.here circle { fill: #2f6f5e; stroke: #2f6f5e; }
+    #squeeze g.here text { fill: #f4f1e8; }
+    #squeeze button { color: #2f6f5e; border-color: #2f6f5e; }
+    #squeeze button:hover, #squeeze button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+  }
+  @media print {
+    #squeeze h2, #squeeze p, #squeeze .bits { color: #000; border-color: #000; }
+    #squeeze line, #squeeze circle { stroke: #000; fill: #fff; }
+    #squeeze text, #squeeze g.leaf text { fill: #000; }
+    #squeeze button, #squeeze output { display: none; }
+  }
+</style>
+<h2>The squeeze</h2>
+<p class="lede">The greeting takes up eleven bytes, as it is usually kept. It can be got into four, if it is
+   allowed to bring its own alphabet.</p>
+<svg viewBox="0 0 440 222" role="img" aria-label="A branching tree of eleven. On the left, seven: the letter l,
+   then o, then h and e deepest of all. On the right, four: the space and w together, r and d together.">
+  <line x1="220" y1="20" x2="120" y2="65"/><line x1="220" y1="20" x2="330" y2="65"/>
+  <line x1="120" y1="65" x2="60" y2="110"/><line x1="120" y1="65" x2="170" y2="110"/>
+  <line x1="170" y1="110" x2="130" y2="155"/><line x1="170" y1="110" x2="210" y2="155"/>
+  <line x1="210" y1="155" x2="185" y2="200"/><line x1="210" y1="155" x2="235" y2="200"/>
+  <line x1="330" y1="65" x2="290" y2="110"/><line x1="330" y1="65" x2="380" y2="110"/>
+  <line x1="290" y1="110" x2="265" y2="155"/><line x1="290" y1="110" x2="315" y2="155"/>
+  <line x1="380" y1="110" x2="355" y2="155"/><line x1="380" y1="110" x2="405" y2="155"/>
+  <text class="bit" x="160" y="38">0</text><text class="bit" x="283" y="38">1</text>
+  <text class="bit" x="80" y="84">0</text><text class="bit" x="154" y="84">1</text>
+  <text class="bit" x="140" y="130">0</text><text class="bit" x="199" y="130">1</text>
+  <text class="bit" x="188" y="176">0</text><text class="bit" x="232" y="176">1</text>
+  <text class="bit" x="301" y="84">0</text><text class="bit" x="364" y="84">1</text>
+  <text class="bit" x="268" y="130">0</text><text class="bit" x="312" y="130">1</text>
+  <text class="bit" x="358" y="130">0</text><text class="bit" x="402" y="130">1</text>
+  <g id="sq-"><circle cx="220" cy="20" r="13"/><text x="220" y="24.5">11</text></g>
+  <g id="sq-0"><circle cx="120" cy="65" r="13"/><text x="120" y="69.5">7</text></g>
+  <g id="sq-1"><circle cx="330" cy="65" r="13"/><text x="330" y="69.5">4</text></g>
+  <g id="sq-00" class="leaf"><circle cx="60" cy="110" r="13"/><text x="60" y="114.5">l</text></g>
+  <g id="sq-01"><circle cx="170" cy="110" r="13"/><text x="170" y="114.5">4</text></g>
+  <g id="sq-010" class="leaf"><circle cx="130" cy="155" r="13"/><text x="130" y="159.5">o</text></g>
+  <g id="sq-011"><circle cx="210" cy="155" r="13"/><text x="210" y="159.5">2</text></g>
+  <g id="sq-0110" class="leaf"><circle cx="185" cy="200" r="13"/><text x="185" y="204.5">h</text></g>
+  <g id="sq-0111" class="leaf"><circle cx="235" cy="200" r="13"/><text x="235" y="204.5">e</text></g>
+  <g id="sq-10"><circle cx="290" cy="110" r="13"/><text x="290" y="114.5">2</text></g>
+  <g id="sq-11"><circle cx="380" cy="110" r="13"/><text x="380" y="114.5">2</text></g>
+  <g id="sq-100" class="leaf"><circle cx="265" cy="155" r="13"/><text x="265" y="159.5">&#9251;</text></g>
+  <g id="sq-101" class="leaf"><circle cx="315" cy="155" r="13"/><text x="315" y="159.5">w</text></g>
+  <g id="sq-110" class="leaf"><circle cx="355" cy="155" r="13"/><text x="355" y="159.5">r</text></g>
+  <g id="sq-111" class="leaf"><circle cx="405" cy="155" r="13"/><text x="405" y="159.5">d</text></g>
+</svg>
+<p>It is made from the bottom. The letters are counted, and the two that occur least are tied together and
+   counted as one thing; then the two least of what remains, and so on until there is a single knot with eleven
+   in it. Whatever is common ends up near the top, where it is quick to reach. The l, which the greeting uses
+   three times, is two turnings down. The h and the e, used once each and at the very start, are four.</p>
+<p class="bits" aria-label="the greeting, squeezed">0110<b>&middot;</b>0111<b>&middot;</b>00<b>&middot;</b>00<b>&middot;</b>010<b>&middot;</b>100<b>&middot;</b>101<b>&middot;</b>010<b>&middot;</b>110<b>&middot;</b>00<b>&middot;</b>111</p>
+<p>The dots are a kindness and are not sent. None are needed: no letter&rsquo;s name is the beginning of
+   another&rsquo;s, so a reader who starts at the top and turns as told always knows when a letter has been
+   reached. Thirty-two turnings in all. Cut into eights they are the bytes 67, 05, 2a and c7, which a machine
+   that did not have the tree would read as a small g, an old control signal called enquiry, an asterisk, and
+   a capital C with a cedilla. The enquiry was what one teleprinter sent another to ask who was there.</p>
+<p>
+  <button type="button" data-bit="0" aria-label="nought: turn left">0</button>
+  <button type="button" data-bit="1" aria-label="one: turn right">1</button>
+  <button type="button" data-bit="">start again</button>
+</p>
+<output id="sq-out" aria-live="polite">The tree can be walked with these. Nought is left and one is right.</output>
+<p class="small">It has to be admitted that the four bytes are no use without the tree, and the tree does not
+   fit in four bytes. Nothing has been saved. It has only been moved to where it is not counted. And the
+   alphabet is eight letters long, so a good many things cannot be said in it, though <i>hold</i>,
+   <i>hero</i>, <i>lowered</i> and <i>oh well</i> all can.</p>
+<script>
+  /* Two buttons and a tree. Each press is one turning; reaching a letter writes it down and returns to the top. */
+  (function () {
+    var box = document.getElementById('squeeze'), out = document.getElementById('sq-out');
+    if (!box || !out) return;
+    var leaf = { '00': 'l', '010': 'o', '0110': 'h', '0111': 'e', '100': ' ', '101': 'w', '110': 'r', '111': 'd' };
+    var path = '', said = '', spent = 0, lit = null;
+    function light() {
+      if (lit) lit.classList.remove('here');
+      lit = document.getElementById('sq-' + path);
+      if (lit && (path || spent)) lit.classList.add('here');
+    }
+    function tell() {
+      var plain = said.length * 8, t;
+      if (!spent) { out.textContent = 'Back at the top, with nothing said.'; return; }
+      out.textContent = '';
+      var s = document.createElement('samp');
+      s.textContent = said.replace(/ /g, '␣') + (path ? ' ' + path + '…' : '');
+      out.appendChild(s);
+      if (said === 'hello world' && !path) t = ' That is the greeting, in thirty-two turnings. It would have been eighty-eight the long way.';
+      else if (!said) t = ' ' + spent + (spent === 1 ? ' turning' : ' turnings') + ', and no letter yet.';
+      else if (spent < plain) t = ' ' + spent + ' turnings so far, where plain bytes would have spent ' + plain + '.';
+      else t = ' ' + spent + ' turnings so far.';
+      out.appendChild(document.createTextNode(t));
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-bit]') : null;
+      if (!b) return;
+      var bit = b.getAttribute('data-bit');
+      if (bit === '') { path = ''; said = ''; spent = 0; light(); tell(); return; }
+      path += bit; spent++;
+      light();
+      if (leaf[path] !== undefined) {
+        said += leaf[path];
+        if (said.length > 60) said = said.slice(-60);
+        path = '';
+      }
+      tell();
+    });
+  })();
+</script>
+</section>
 <section id="parted">
 <style>
   #parted { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
