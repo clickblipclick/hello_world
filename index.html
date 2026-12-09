@@ -27584,6 +27584,192 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
    said twice running, that is an edge; a patient reader can find the whole of both words that way, flat,
    with one eye shut, which is slower and is not cheating.</p>
 </section>
+<section id="tape">
+<style>
+  /* The tape. The plainest machine anyone has thought of: a strip of squares, a head that sees one square at
+     a time, and a short table saying what to do about what it sees. Everything that can be worked out at all
+     can be worked out by one of these, given enough strip. This one works out two words. */
+  #tape { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #tape h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #tape p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #tape p.lede { color: #6b7388; font-style: italic; }
+  #tape .strip { display: flex; margin: 1.8rem 0 0.4rem; padding: 0; list-style: none;
+                 font: min(1.1rem, calc((100vw - 3rem) / 22)) ui-monospace, Menlo, Consolas, monospace; }
+  #tape .strip li { flex: 1 1 0; text-align: center; padding: 0.45em 0; color: #d9cfa6;
+                    border: 1px solid #263048; border-left-width: 0; position: relative; }
+  #tape .strip li:first-child { border-left-width: 1px; }
+  #tape .strip li.blank { color: #3a4560; }
+  #tape .strip li.gap { color: #6b7388; }
+  #tape .strip li.head { background: #16203a; box-shadow: inset 0 -3px 0 #7fb7a4; }
+  #tape .strip li.head::after { content: "\25B2"; position: absolute; left: 0; right: 0; top: 100%;
+                                font-size: 0.6em; line-height: 1.8; color: #7fb7a4; }
+  #tape .strip li.off { border-style: dashed; border-right-width: 0; }
+  #tape .works { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.6rem 0 0.8rem; }
+  #tape button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; background: none;
+                 border: 1px solid #7fb7a4; padding: 0.4rem 0.7rem; cursor: pointer; }
+  #tape button:hover, #tape button:focus-visible { background: #7fb7a4; color: #0d1321; }
+  #tape button:disabled { color: #3a4560; border-color: #3a4560; background: none; cursor: default; }
+  #tape output { display: block; min-height: 3.2em; font-size: 0.95rem; line-height: 1.55; color: #d9cfa6;
+                 margin: 0 0 1.4rem; }
+  #tape table { border-collapse: collapse; width: 100%; margin: 0 0 1.4rem;
+                font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #b9b6ac; }
+  #tape caption { caption-side: bottom; text-align: left; padding-top: 0.6rem; font: italic 0.85rem Georgia, serif;
+                  color: #6b7388; }
+  #tape th { font-weight: normal; text-align: left; color: #6b7388; padding: 0.25rem 0.4rem 0.4rem 0;
+             border-bottom: 1px solid #263048; }
+  #tape td { padding: 0.25rem 0.4rem 0.25rem 0; border-bottom: 1px solid #1a2238; }
+  #tape tr.now td { color: #0d1321; background: #7fb7a4; }
+  #tape tr.now td:first-child { box-shadow: -0.4rem 0 0 #7fb7a4; }
+  #tape .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #tape h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #tape p, #tape table { color: #3d4353; }
+    #tape p.lede, #tape .small, #tape caption, #tape th, #tape .strip li.gap { color: #6a6f7d; }
+    #tape .strip li { color: #1b2233; border-color: #cfc8b6; }
+    #tape .strip li.blank { color: #cfc8b6; }
+    #tape .strip li.head { background: #e9e4d6; box-shadow: inset 0 -3px 0 #2f6f5e; }
+    #tape .strip li.head::after { color: #2f6f5e; }
+    #tape th, #tape td { border-color: #cfc8b6; }
+    #tape output { color: #8a6a1f; }
+    #tape button { color: #2f6f5e; border-color: #2f6f5e; }
+    #tape button:hover, #tape button:focus-visible { background: #2f6f5e; color: #fff; }
+    #tape button:disabled { color: #cfc8b6; border-color: #cfc8b6; background: none; }
+    #tape tr.now td { background: #2f6f5e; color: #fff; }
+    #tape tr.now td:first-child { box-shadow: -0.4rem 0 0 #2f6f5e; }
+  }
+  @media print {
+    #tape h2, #tape p, #tape table, #tape th, #tape td, #tape caption, #tape output, #tape .small,
+    #tape .strip li { color: #000; border-color: #000; background: none; box-shadow: none; }
+    #tape .works { display: none; }
+  }
+</style>
+<h2>The tape</h2>
+<p class="lede">A strip of paper ruled into squares, a head that can see one square, and a table of what to
+   do about it. Nothing simpler has been found that can still be called a machine.</p>
+<p>The head looks at the square under it. It finds its present state in the table, and the mark it sees,
+   and does what that line says: write this, step one square along, become that. Then it looks again. It
+   has no memory but the state it is in and no view but the one square, and that is enough, on paper, to
+   work out anything that can be worked out. Here it has been given a smaller job.</p>
+<ol class="strip" aria-label="the tape: twelve squares in a row, all blank to begin with">
+  <li class="blank head">&middot;</li><li class="blank">&middot;</li><li class="blank">&middot;</li><li class="blank">&middot;</li>
+  <li class="blank">&middot;</li><li class="blank">&middot;</li><li class="blank">&middot;</li><li class="blank">&middot;</li>
+  <li class="blank">&middot;</li><li class="blank">&middot;</li><li class="blank">&middot;</li><li class="blank off">&middot;</li>
+</ol>
+<div class="works" hidden>
+  <button type="button" data-do="step">one step</button>
+  <button type="button" data-do="run">let it run</button>
+  <button type="button" data-do="home">head back to the start</button>
+  <button type="button" data-do="wipe">a clean tape</button>
+</div>
+<output id="tapesaid" aria-live="polite"></output>
+<table>
+  <caption>The whole of its mind. A dot is a blank square; the open box is a space, which is not the same.</caption>
+  <thead><tr><th scope="col">in state</th><th scope="col">seeing</th><th scope="col">write</th><th scope="col">step</th><th scope="col">become</th></tr></thead>
+  <tbody>
+    <tr><td>one</td><td>&middot;</td><td>h</td><td>right</td><td>two</td></tr>
+    <tr><td>two</td><td>&middot;</td><td>e</td><td>right</td><td>three</td></tr>
+    <tr><td>three</td><td>&middot;</td><td>l</td><td>right</td><td>four</td></tr>
+    <tr><td>four</td><td>&middot;</td><td>l</td><td>right</td><td>five</td></tr>
+    <tr><td>five</td><td>&middot;</td><td>o</td><td>right</td><td>six</td></tr>
+    <tr><td>six</td><td>&middot;</td><td>&#9251;</td><td>right</td><td>seven</td></tr>
+    <tr><td>seven</td><td>&middot;</td><td>w</td><td>right</td><td>eight</td></tr>
+    <tr><td>eight</td><td>&middot;</td><td>o</td><td>right</td><td>nine</td></tr>
+    <tr><td>nine</td><td>&middot;</td><td>r</td><td>right</td><td>ten</td></tr>
+    <tr><td>ten</td><td>&middot;</td><td>l</td><td>right</td><td>eleven</td></tr>
+    <tr><td>eleven</td><td>&middot;</td><td>d</td><td>right</td><td>rest</td></tr>
+  </tbody>
+</table>
+<p>Eleven states, one for each square it means to fill, and each state knows a single letter and who to hand
+   over to. It writes l three times and does not know it has written it before; state three, state four and
+   state ten have never met. No part of it has heard of the greeting. The greeting is only what is left on
+   the paper when they have each done the one thing.</p>
+<p>The sixth square is the careful one. A blank is a square nobody has been to. A space is a square
+   somebody went to and wrote nothing in on purpose, and the machine has to make that mark like any other,
+   or the two words would run together and the tape would say something that is not quite a greeting.</p>
+<p>Notice what is missing from the table. Every line begins by seeing a blank. There is no line for a
+   state that looks down and finds a letter already there, and a machine with no line to follow does the
+   only thing left to it, which is stop. Send the head back over a tape it has finished and it reads its own
+   h and has nothing to say. It can greet an empty world. It was never told what to do about a world that
+   had been greeted already.</p>
+<p class="small">The strip is drawn twelve squares long. The real one runs on to the right for ever, blank
+   the whole way, and the machine will never need the rest of it. It stops one square past the d, looking
+   at the first of all the squares it was not asked about.</p>
+<noscript><p class="small">The head is not moving, because nothing here has been allowed to move. A pencil
+   will do: start in state one at the left, and follow the table down. It takes eleven steps and cannot
+   go wrong, there being at no point a second thing it could do.</p></noscript>
+<script>
+// The tape: a head, a table, and a strip of squares. One step is one line of the table, obeyed.
+(function () {
+  var box = document.getElementById('tape'), said = document.getElementById('tapesaid');
+  if (!box || !said) return;
+  var cells = box.querySelectorAll('.strip li'), rows = box.querySelectorAll('tbody tr'), works = box.querySelector('.works');
+  if (cells.length !== 12 || rows.length !== 11 || !works) return;
+  var names = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
+  var writes = 'hello world', tape, head, state, steps, timer = 0, runs = 0, stopped;
+  function btn(what) { return works.querySelector('[data-do="' + what + '"]'); }
+  function draw() {
+    for (var i = 0; i < 12; i++) {
+      var c = tape[i];
+      cells[i].textContent = c === '' ? '·' : c === ' ' ? '␣' : c;
+      cells[i].className = (c === '' ? 'blank' : c === ' ' ? 'gap' : '') + (i === head ? ' head' : '') + (i === 11 ? ' off' : '');
+    }
+    for (var r = 0; r < 11; r++) rows[r].classList.toggle('now', !stopped && r === state);
+    btn('step').disabled = btn('run').disabled = stopped;
+  }
+  function wipe() {
+    clearInterval(timer); timer = 0;
+    tape = []; for (var i = 0; i < 12; i++) tape.push('');
+    head = 0; state = 0; steps = 0; stopped = false;
+  }
+  function step() {
+    if (stopped) return;
+    if (state > 10) { stopped = true; }
+    else if (tape[head] !== '') {
+      stopped = true;
+      clearInterval(timer); timer = 0;
+      said.textContent = 'In state ' + names[state] + ', seeing ' + (tape[head] === ' ' ? 'a space' : tape[head]) +
+        '. There is no such line in the table. It stops, having written nothing' +
+        (steps ? ' more.' : ', and leaves the tape exactly as it found it, which says hello world.');
+    } else {
+      var ch = writes.charAt(state);
+      tape[head] = ch; head++; state++; steps++;
+      if (state > 10) {
+        stopped = true; runs++;
+        clearInterval(timer); timer = 0;
+        said.textContent = 'At rest after eleven steps. The tape reads hello world' +
+          (runs > 1 ? ', as it did the last time, by the same eleven steps in the same order.'
+                    : '. Nothing in the machine knows that.');
+      } else {
+        said.textContent = 'Step ' + steps + '. Wrote ' + (ch === ' ' ? 'a space' : ch) + ', moved right, and is now in state ' +
+          names[state] + (steps === 4 ? '. It does not remember the last l.' : '.');
+      }
+    }
+    draw();
+  }
+  works.hidden = false;
+  wipe(); draw();
+  works.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button');
+    if (!b || b.disabled) return;
+    var what = b.getAttribute('data-do');
+    if (what === 'step') { clearInterval(timer); timer = 0; step(); }
+    else if (what === 'run') { if (!timer) { step(); if (!stopped) timer = setInterval(step, 420); } }
+    else if (what === 'home') {
+      clearInterval(timer); timer = 0;
+      var had = steps > 0 || tape[0] !== '';
+      head = 0; state = 0; steps = 0; stopped = false;
+      said.textContent = had ? 'The head is back at the first square, in state one, over what it wrote. Ask it for a step.'
+                             : 'It was there already.';
+      draw();
+    } else {
+      wipe(); draw();
+      said.textContent = 'Twelve blank squares, and all the others. State one.';
+    }
+  });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
