@@ -29285,6 +29285,160 @@ d . . h | e . . .
 })();
 </script>
 </section>
+<section id="shove">
+<style>
+  /* The tray. Ten letters on twelve squares, and the two squares left over are what lets anything move. */
+  #shove { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #shove h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #shove p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #shove p.lede { color: #6b7388; font-style: italic; }
+  #shove .bed { position: relative; width: min(16rem, 100%); aspect-ratio: 4 / 3; margin: 1.8rem 0 1.2rem;
+                border: 1px solid #263048; background: #10172a; box-shadow: inset 0 0 0 4px #0b1020; }
+  #shove .bed button { position: absolute; width: 25%; height: 33.3333%; box-sizing: border-box; margin: 0; padding: 0;
+                       font: 1.5rem/1 ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; background: #18203a;
+                       border: 4px solid #0b1020; border-radius: 7px; cursor: pointer; }
+  #shove .bed button:hover, #shove .bed button:focus-visible { color: #d9cfa6; background: #1f2947; outline: none; }
+  #shove .bed button.held { cursor: default; }
+  #shove .bed.home button { color: #d9cfa6; }
+  @media (prefers-reduced-motion: no-preference) { #shove .bed button { transition: left 0.16s ease-out, top 0.16s ease-out; } }
+  #shove .shake { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #263048; padding: 0.5rem 0.9rem; cursor: pointer; margin: 0 0 1rem; }
+  #shove .shake:hover, #shove .shake:focus-visible { border-color: #7fb7a4; }
+  #shove .said { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #d9cfa6;
+                 border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #shove .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #shove h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #shove p { color: #3d4353; }
+    #shove p.lede, #shove .small { color: #6a6f7d; }
+    #shove .bed { border-color: #cfc8b6; background: #e6dfcb; box-shadow: inset 0 0 0 4px #efe9d8; }
+    #shove .bed button { color: #1d2230; background: #f7f3e8; border-color: #efe9d8; }
+    #shove .bed button:hover, #shove .bed button:focus-visible, #shove .bed.home button { color: #8a6a1f; background: #fffdf6; }
+    #shove .shake { color: #2f6f5e; border-color: #cfc8b6; }
+    #shove .said { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print { #shove h2, #shove p, #shove .said, #shove .bed button { color: #000; border-color: #000; background: none; }
+                 #shove .bed { background: none; box-shadow: none; border-color: #000; } #shove .shake { display: none; } }
+</style>
+<h2>The tray</h2>
+<p class="lede">A shallow tray of the kind sold at the seaside, four squares across and three down, with the
+   greeting in it on loose tiles. Nothing lifts out. Things can only be pushed along.</p>
+<p>Twelve squares and ten letters. A tray with every square full is a picture, not a puzzle: nothing in it can
+   go anywhere. This one moves because two squares were left empty, and they were not left empty for the
+   purpose. One is the gap between the words. The other is the place after the <i>d</i>, where an
+   exclamation mark was once expected and did not come.</p>
+<div class="bed home" role="group" aria-label="a tray of twelve squares, four across and three down, holding ten letter tiles and two empty squares">
+  <button type="button" style="left:0;top:0">h</button>
+  <button type="button" style="left:25%;top:0">e</button>
+  <button type="button" style="left:50%;top:0">l</button>
+  <button type="button" style="left:75%;top:0">l</button>
+  <button type="button" style="left:0;top:33.3333%">o</button>
+  <button type="button" style="left:50%;top:33.3333%">w</button>
+  <button type="button" style="left:75%;top:33.3333%">o</button>
+  <button type="button" style="left:0;top:66.6667%">r</button>
+  <button type="button" style="left:25%;top:66.6667%">l</button>
+  <button type="button" style="left:50%;top:66.6667%">d</button>
+</div>
+<p><button type="button" class="shake" hidden>shake the tray</button></p>
+<p class="said" role="status" aria-live="polite">In order, as it left the shop. Read along the rows and it
+   says what it always says, with a pause in the second row and another at the end.</p>
+<noscript><p class="small">The tiles want script to be pushed. Without it they stay as they were packed, which
+   is also the answer.</p></noscript>
+<p class="small">There are 19,958,400 ways for the tray to lie and one of them says anything. It is less
+   strict than that sounds. The three <i>l</i>s are not told apart, nor the two <i>o</i>s, nor for that matter
+   the two gaps, so a visitor who puts it right has put it right in one of twenty-four ways and will never
+   know which. The tray does not know either. It was shaken once before it was packed, to make sure.</p>
+<script>
+// The tray. The squares are numbered along the rows, nought to eleven. A tile next to an empty square goes
+// into it when pressed; a tile next to both goes into the nearer one in reading order. Shaking is done by
+// making a great many honest moves backwards, so that nothing is ever asked for that the tray cannot do.
+(function () {
+  var box = document.getElementById('shove');
+  if (!box) return;
+  var bed = box.querySelector('.bed'), said = box.querySelector('.said'), shake = box.querySelector('.shake'),
+      tiles = [].slice.call(bed.querySelectorAll('button')), HOME = 'hello world ', W = 4, H = 3,
+      at = [0, 1, 2, 3, 4, 6, 7, 8, 9, 10], moves = 0, shaken = false;
+  var NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  function reads() {
+    var s = '            '.split('');
+    tiles.forEach(function (t, i) { s[at[i]] = t.textContent; });
+    return s.join('');
+  }
+  function holes() {
+    var full = {}, out = [], i;
+    at.forEach(function (p) { full[p] = true; });
+    for (i = 0; i < W * H; i++) if (!full[i]) out.push(i);
+    return out;
+  }
+  function next(a, b) {
+    var ax = a % W, ay = (a - ax) / W, bx = b % W, by = (b - bx) / W;
+    return Math.abs(ax - bx) + Math.abs(ay - by) === 1;
+  }
+  function into(i) {
+    var h = holes();
+    return next(at[i], h[0]) ? h[0] : next(at[i], h[1]) ? h[1] : -1;
+  }
+  function place() {
+    var good = reads() === HOME;
+    tiles.forEach(function (t, i) {
+      var p = at[i], x = p % W, y = (p - x) / W;
+      t.style.left = (x * 25) + '%';
+      t.style.top = (y * 100 / 3).toFixed(4) + '%';
+      t.classList.toggle('held', into(i) < 0);
+      t.setAttribute('aria-label', t.textContent + ', row ' + NUM[y + 1] + ', square ' + NUM[x + 1] +
+        (into(i) < 0 ? ', held' : ', free to move'));
+    });
+    bed.classList.toggle('home', good);
+    return good;
+  }
+  function count(n) { return (n < NUM.length ? NUM[n] : String(n)) + (n === 1 ? ' push' : ' pushes'); }
+  function right() {
+    // How many tiles are on a square that wants their letter. Any l will do for any l.
+    var s = reads(), n = 0, i;
+    for (i = 0; i < s.length; i++) if (s[i] !== ' ' && s[i] === HOME[i]) n++;
+    return n;
+  }
+  function press(i) {
+    var to = into(i), n;
+    if (to < 0) {
+      said.textContent = 'That one is held on every side. Only a tile beside an empty square can go anywhere, and only into it.';
+      return;
+    }
+    at[i] = to;
+    moves++;
+    if (place()) {
+      said.textContent = shaken
+        ? 'hello world, and a gap, and a gap. Put right in ' + count(moves) + '. It does not look any different from how it left the shop, which is the idea.'
+        : 'Back where it was, after ' + count(moves) + '. Nobody had asked for it to be moved.';
+      shaken = false; moves = 0;
+      return;
+    }
+    n = right();
+    said.textContent = count(moves).replace(/^./, function (c) { return c.toUpperCase(); }) + '. It reads “' +
+      reads().replace(/ /g, '·') + '”, with ' + (n === 10 ? 'every tile' : NUM[n] + (n === 1 ? ' tile' : ' tiles')) +
+      ' on a square that wants ' + (n === 1 ? 'it' : 'them') + (n === 10 ? ' and the gaps astray.' : '.');
+  }
+  function jumble() {
+    var n = 0, last = -1, free, i;
+    while (n < 240 || reads() === HOME) {
+      free = [];
+      for (i = 0; i < tiles.length; i++) if (i !== last && into(i) >= 0) free.push(i);
+      i = free[Math.floor(Math.random() * free.length)];
+      at[i] = into(i); last = i; n++;
+    }
+    moves = 0; shaken = true;
+    place();
+    said.textContent = 'Shaken. It reads “' + reads().replace(/ /g, '·') +
+      '”, which is every letter it had and nothing it meant. Push a tile that has an empty square beside it.';
+  }
+  tiles.forEach(function (t, i) { t.addEventListener('click', function () { press(i); }); });
+  shake.addEventListener('click', jumble);
+  shake.hidden = false;
+  place();
+})();
+</script>
+</section>
 <section id="brought">
 <style>
   /* Something of yours. The one place where the visitor hands something over the counter instead of being
