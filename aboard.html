@@ -62,15 +62,19 @@
 <footer>
 <p>Nothing done here is kept. Leave, and the ship is as it was, with the match in the locker and the page of
    the log blank where you were. <a href="./">The world is over the side</a>, where it has been the whole time.</p>
+<p>What goes over the side is another matter, and was never the ship&rsquo;s to keep. The sea here is the sea
+   there. It has been known to deliver.</p>
 </footer>
 </main>
 <script>
-// The Caret, from the deck. Six places, four things, one job. A day is twenty-four moves.
+// The Caret, from the deck. Six places, five things, one job. A day is twenty-four moves.
+// The fifth thing is a bottle. It is not part of the job and scores nothing. It is the only thing aboard
+// that can leave, and it leaves the way they leave at home: as an address, with the note folded into it.
 (function () {
   var told = document.getElementById('told'), form = document.getElementById('say'), word = document.getElementById('word');
   if (!told || !form) return;
   var at = 'deck', turn = 0, lit = false, done = false, own = [], pages = [];
-  var lies = { match: 'bow', lamp: 'cabin', pencil: 'cabin' };
+  var lies = { match: 'bow', lamp: 'cabin', pencil: 'cabin', bottle: 'cabin' }, slip = '';
 
   function hour() { return turn % 24; }
   function shade() { var t = turn % 48; return t >= 28 && t <= 33; }
@@ -100,7 +104,9 @@
       return 'Low, and lit by whatever comes down the hatch. A table, and on it the log, open' +
         (lies.pencil === 'cabin' ? ', with a pencil in the fold' : '') + '. ' +
         (lies.lamp === 'cabin' ? 'A lamp hangs from a hook, unlit. ' : 'An empty hook swings from the beam. ') +
-        'There is one bunk. It has not been slept in, or it has been made very well. The hatch is up.'; } },
+        'There is one bunk. It has not been slept in, or it has been made very well. ' +
+        (lies.bottle === 'cabin' ? 'Something under it rolls an inch when the ship does, and an inch back. ' : '') +
+        'The hatch is up.'; } },
     hold: { name: 'The hold', go: { up: 'deck' }, see: function () {
       return 'There is no cargo, there being nothing to want. The hold is full of it. It has been stowed carefully and ' +
         'none of it has shifted. The ladder goes up.'; } },
@@ -166,7 +172,55 @@
 
   var WAYS = { f: 'fore', fore: 'fore', forward: 'fore', bow: 'fore', a: 'aft', aft: 'aft', back: 'aft', stern: 'aft',
                u: 'up', up: 'up', climb: 'up', d: 'down', down: 'down', below: 'down', 'in': 'in', cabin: 'in', out: 'out' };
-  var THINGS = ['match', 'lamp', 'pencil'];
+  var THINGS = ['match', 'lamp', 'pencil', 'bottle'];
+
+  // The bottle. Green glass, a cork, and a slip of paper that was in it when it was found. What is
+  // written on the slip goes overboard with it and comes up in the sea on the main page, which is
+  // the same sea. The ship keeps no copy. It did not keep the bottle either.
+  function bunk() {
+    if (at !== 'cabin') return say('The bunk is in the cabin. There is one.');
+    say(lies.bottle === 'cabin'
+      ? 'Made, and tight as a drum. Under it, against the side of the ship, there is a bottle. It rolls an inch and comes back. ' +
+        'It has been doing that for as long as the ship has been leaning, and is the only thing aboard that has been kept awake.'
+      : 'Made, and tight as a drum. There is nothing under it now, and the cabin is quieter by an inch each way.');
+  }
+  function inside() {
+    return slip ? 'The slip inside says, in pencil: “' + slip + '”'
+      : 'There is a slip of paper inside, rolled, with nothing on it. It is not ruled, so it is not the log\u2019s.';
+  }
+  function note(line) {
+    if (!has('bottle')) return say(here('bottle') ? 'The bottle is under the bunk and you are not. Take it first.'
+      : lies.bottle === 'sea' ? 'The paper went with the bottle. There was the one slip.'
+      : 'There is nothing here to put a note in. The log is not for notes; it is for the sea, and land, and the sea.'), false;
+    if (!has('pencil')) return say('The slip comes out easily enough. Then you have a slip and no pencil. It goes back in.'), false;
+    var text = line.replace(/^\s*\S+\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 140);
+    if (!text) return say('Say what the note says, after the word: note, and then the rest. A hundred and forty characters. It is not a large bottle.'), false;
+    var again = !!slip;
+    slip = text;
+    return say((again ? 'You turn the slip over, there being another side, and write: “' : 'You write, small: “') + text +
+      '” Then you roll it and work it back in past the cork, which takes longer than the writing did.'), true;
+  }
+  function overboard() {
+    if (!has('bottle')) return say(lies.bottle === 'sea' ? 'It has gone. There was the one, and you threw it well.'
+      : 'You have nothing you could spare. The match is spoken for and the sea has no use for a pencil.'), false;
+    if (at === 'cabin' || at === 'hold') return say('Not down here. The sea is kept outside the ship, by long agreement. There is a deck above.'), false;
+    if (!slip) return say('An empty bottle is only litter; that was settled at home, and holds at sea. There is a slip in it. Put something on the slip.'), false;
+    own.splice(own.indexOf('bottle'), 1); lies.bottle = 'sea';
+    say((at === 'mast' ? 'From the highest place afloat it is a long way down, being one character. ' : '') +
+        'It goes in with less of a splash than you had hoped and stands up in the water at once, a % among the tildes, ' +
+        (shade() ? 'the only thing out there that is not waiting for the light to come back.'
+          : night() ? 'and for a moment the Deep has one mark in it that is not a full stop.' : 'neck up, and bright.'));
+    say('It is going east. So is the ship, and for a while they go along together, like two people who have said goodbye ' +
+        'and then find they are walking the same way. Then the ship leans, and the bottle does not.');
+    var p = say('It is the same sea as the one at home, and it will come round. Whoever is handed this address finds it there, in theirs: ');
+    var a = document.createElement('a'), where = './#bottle=' + encodeURIComponent(slip);
+    try { a.textContent = new URL(where, location.href).href; } catch (e) { a.textContent = where; }
+    a.href = where;
+    a.style.overflowWrap = 'anywhere';
+    p.appendChild(a);
+    say('The ship has not kept a copy. It did not write the log, either; it only carries it.');
+    return true;
+  }
 
   function act(line) {
     var w = line.toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim().split(' ');
@@ -176,10 +230,25 @@
     if (v === 'go' || v === 'walk') { v = o; o = w[2] || ''; }
     if (!v) return say('The ship waits for a word. It is good at this.'), false;
     if (v === 'help' || v === 'h') {
-      say('Places: fore, aft, up, down, in, out. Things: look, take, drop, read, write, light, turn, sing, wait, have, score. ' +
+      say('Places: fore, aft, up, down, in, out. Things: look, take, drop, read, write, note, throw, light, turn, sing, wait, have, score. ' +
           'One letter will often do. There is one thing to be done aboard and the log says what.');
       return false;
     }
+    if (/^(l|look|x|examine|search)$/.test(v) && (o === 'bunk' || o === 'under' || o === 'bed')) { bunk(); return false; }
+    if (/^(read|x|examine|open|uncork)$/.test(v) && /^(bottle|note|slip|cork|paper)$/.test(o)) {
+      if (!has('bottle') && !here('bottle')) return say(lies.bottle === 'sea' ? 'It is a mile astern, or ahead. On a round sea it comes to the same.'
+        : 'There is no bottle here.'), false;
+      say((v === 'open' || v === 'uncork' ? 'The cork comes out with a small remark and goes back without one. '
+        : 'Green glass, or clear glass and a green sea behind it. Corked. ') + inside());
+      return false;
+    }
+    if (v === 'note') return note(line);
+    if (v === 'throw' || v === 'toss' || v === 'cast' || v === 'cork') {
+      if (o && !/^(bottle|note|it|overboard|away)$/.test(o)) return say('Not that. One thing aboard was made to be thrown, and it is not that.'), false;
+      return overboard();
+    }
+    if (v === 'drink') return say(has('bottle') ? 'It was empty when it came aboard, and whoever emptied it has not come forward.'
+      : 'There is water in every direction and none of it has been offered.'), false;
     if (v === 'l' || v === 'look') { look(); return false; }
     if (v === 'i' || v === 'have' || v === 'inventory') {
       say(own.length ? 'You have: ' + own.join(', ').replace('lamp', lit ? 'lamp, lit' : 'lamp') + '.' : 'You have nothing, and it is no weight at all.');
@@ -201,7 +270,8 @@
       if (o === 'nothing' && at === 'hold') return say('You take some. The hold is as full as before.'), true;
       if (THINGS.indexOf(o) < 0 || !here(o)) return say(has(o) ? 'You have it already.' : 'There is none of that here to take.'), false;
       lies[o] = 'you'; own.push(o);
-      return say(o === 'match' ? 'Taken. It weighs nothing and is the most important thing aboard.' : 'Taken.'), true;
+      return say(o === 'match' ? 'Taken. It weighs nothing and is the most important thing aboard.'
+        : o === 'bottle' ? 'Taken. It stops rolling, and you have the impression it had been counting.' : 'Taken.'), true;
     }
     if (v === 'drop' || v === 'leave') {
       if (!has(o)) return say('You are not carrying that.'), false;
