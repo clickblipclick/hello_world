@@ -28867,6 +28867,158 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="volvelle">
+<style>
+  /* The wheel chart. Card, and so the same colour at every hour, like the label and the slip. The lower disc
+     turns; the upper one has three holes in it and is otherwise only in the way, which is its work. */
+  #volvelle { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #volvelle h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #volvelle p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #volvelle p.lede { color: #6b7388; font-style: italic; }
+  #volvelle svg { display: block; width: 100%; max-width: 21rem; height: auto; margin: 1.6rem auto 1rem; overflow: visible;
+                  touch-action: none; cursor: grab; filter: drop-shadow(0 0.4rem 0.7rem rgba(0, 0, 0, 0.45)); }
+  #volvelle svg.held { cursor: grabbing; }
+  #volvelle svg text { font-family: ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; fill: #1c2233;
+                       user-select: none; -webkit-user-select: none; }
+  #volvelle #wheelunder { transform-origin: 170px 170px; transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1); }
+  #volvelle svg.held #wheelunder { transition: none; }
+  #volvelle .under { fill: #d6ceb6; stroke: #8d8a80; stroke-width: 0.6; }
+  #volvelle .card { fill: #efe9d8; stroke: #8d8a80; stroke-width: 0.6; }
+  #volvelle .edge { fill: none; stroke: #8d8a80; stroke-width: 0.6; }
+  #volvelle path.edge:last-of-type { fill: #a6402f; stroke: none; }
+  #volvelle .nick { stroke: #8d8a80; stroke-width: 1; }
+  #volvelle .name { font-size: 8.6px; letter-spacing: 0.04em; }
+  #volvelle .made { font-size: 22px; }
+  #volvelle .bring { font-size: 8.4px; }
+  #volvelle .rim { font-size: 11px; fill: #6a6f7d; }
+  #volvelle .print { font-size: 5.6px; letter-spacing: 0.22em; fill: #6a6f7d; }
+  #volvelle .print.big { font-size: 9px; letter-spacing: 0.3em; fill: #a6402f; }
+  #volvelle .rivet { fill: #b9a15a; stroke: #6f5f2c; stroke-width: 0.8; }
+  #volvelle .pin { fill: #6f5f2c; }
+  #volvelle .turn { display: flex; align-items: center; gap: 0.8rem; font-size: 0.85rem; color: #6b7388; margin: 0 0 1rem; }
+  #volvelle .turn input { flex: 1; min-width: 0; accent-color: #7fb7a4; }
+  #volvelle .said { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #d9cfa6;
+                    border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 4.5em; }
+  #volvelle .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #volvelle #wheelunder { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #volvelle h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #volvelle p { color: #3d4353; }
+    #volvelle p.lede, #volvelle .small, #volvelle .turn { color: #6a6f7d; }
+    #volvelle .turn input { accent-color: #2f6f5e; }
+    #volvelle .said { color: #8a6a1f; border-color: #cfc8b6; }
+    #volvelle svg { filter: drop-shadow(0 0.3rem 0.6rem rgba(0, 0, 0, 0.2)); }
+  }
+  @media print { #volvelle h2, #volvelle p, #volvelle .said { color: #000; border-color: #000; }
+                 #volvelle svg { filter: none; } #volvelle .turn { display: none; } }
+</style>
+<h2>The wheel</h2>
+<p class="lede">Two discs of card and a brass rivet, of the kind once given away with almanacs. The upper disc
+   has three windows cut in it. The lower one has everything written on it and is mostly covered, which is
+   the principle.</p>
+<p>It does not know where you are. Nothing made of card does. You tell it, by turning the under-disc until
+   the top window shows the place below you, and then it tells you the rest: what the place is made of, and
+   what you ought to have brought.</p>
+<svg id="wheel" viewBox="0 0 340 340" role="img" aria-labelledby="wheeltitle">
+  <title id="wheeltitle">A wheel chart: two discs of card on a rivet. Three windows are cut in the upper disc, and what shows in them changes as the lower one is turned.</title>
+  <defs><mask id="wheelcut"><circle cx="170" cy="170" r="139" fill="#fff"/><path fill="#000" d="M120.8 54A126 126 0 0 1 219.2 54L211.4 72.4A106 106 0 0 0 128.6 72.4zM145.2 77.3A96 96 0 0 1 194.8 77.3L188.1 102.4A70 70 0 0 0 151.9 102.4zM202 227.7A66 66 0 0 1 138 227.7L148.7 208.5A44 44 0 0 0 191.3 208.5z"/></mask></defs>
+  <g id="wheelunder">
+    <circle class="under" cx="170" cy="170" r="162"/>
+    <g><text class="name" x="170" y="58">The Hash</text><text class="made" x="170" y="95">#</text><text class="bring" x="170" y="228">a hat</text><text class="rim" x="170" y="22">#</text><path class="nick" d="M240.3 24L236.4 32.2"/></g>
+    <g transform="rotate(51.4 170 170)"><text class="name" x="170" y="58">Oland</text><text class="made" x="170" y="95">o</text><text class="bring" x="170" y="228">nothing</text><text class="rim" x="170" y="22">o</text><path class="nick" d="M240.3 24L236.4 32.2"/></g>
+    <g transform="rotate(102.9 170 170)"><text class="name" x="170" y="58">The Colons</text><text class="made" x="170" y="95">:</text><text class="bring" x="170" y="228">a lamp</text><text class="rim" x="170" y="22">:</text><path class="nick" d="M240.3 24L236.4 32.2"/></g>
+    <g transform="rotate(154.3 170 170)"><text class="name" x="170" y="58">The Tilde Sea</text><text class="made" x="170" y="95">~</text><text class="bring" x="170" y="228">a boat</text><text class="rim" x="170" y="22">~</text><path class="nick" d="M240.3 24L236.4 32.2"/></g>
+    <g transform="rotate(205.7 170 170)"><text class="name" x="170" y="58">The Flats</text><text class="made" x="170" y="95">-</text><text class="bring" x="170" y="228">the time</text><text class="rim" x="170" y="22">-</text><path class="nick" d="M240.3 24L236.4 32.2"/></g>
+    <g transform="rotate(257.1 170 170)"><text class="name" x="170" y="58">Full Stop Deep</text><text class="made" x="170" y="95">.</text><text class="bring" x="170" y="228">a star</text><text class="rim" x="170" y="22">.</text><path class="nick" d="M240.3 24L236.4 32.2"/></g>
+    <g transform="rotate(308.6 170 170)"><text class="name" x="170" y="58">The Asterisk Caps</text><text class="made" x="170" y="95">*</text><text class="bring" x="170" y="228">a coat</text><text class="rim" x="170" y="22">*</text><path class="nick" d="M240.3 24L236.4 32.2"/></g>
+  </g>
+  <g class="over">
+    <circle class="card" cx="170" cy="170" r="139" mask="url(#wheelcut)"/>
+    <path class="edge" d="M120.8 54A126 126 0 0 1 219.2 54L211.4 72.4A106 106 0 0 0 128.6 72.4zM145.2 77.3A96 96 0 0 1 194.8 77.3L188.1 102.4A70 70 0 0 0 151.9 102.4zM202 227.7A66 66 0 0 1 138 227.7L148.7 208.5A44 44 0 0 0 191.3 208.5z"/>
+    <text class="print" x="170" y="39">YOU ARE OVER</text>
+    <text class="print" x="170" y="116">WHICH IS MADE OF</text>
+    <text class="print" x="170" y="245">BRING</text>
+    <text class="print big" x="170" y="150">THE WORLD</text>
+    <text class="print" x="170" y="191">AT A TURN</text>
+    <path class="edge" d="M170 8l-5 -7h10z"/>
+    <circle class="rivet" cx="170" cy="170" r="5"/><circle class="pin" cx="170" cy="170" r="1.6"/>
+  </g>
+</svg>
+<p class="turn"><label for="wheelturn">turn it</label>
+   <input type="range" id="wheelturn" min="0" max="6" step="1" value="0" aria-describedby="wheelsays"></p>
+<p class="said" id="wheelsays" role="status">On the Hash the light is wherever it falls, and it will fall on you. Say hello with your eyes shut.</p>
+<p>Or take the rim between finger and thumb and pull it round. It may be let go of anywhere. It settles on
+   the nearest place by itself, there being seven places cut for it and nothing printed in between.</p>
+<p class="small">The wheel is right about everywhere, having only seven wheres to be right about. Held over
+   somewhere that is not on it, it will name one of the seven all the same, in the same hand and with the
+   same confidence. This is the known fault of card, and of the better class of expert.</p>
+<noscript><p class="small">Without scripts the rivet has been done up tight, and the wheel reads the Hash. It
+   is correct about once in seven, which is a better record than it sounds for something that cannot move.</p></noscript>
+<script>
+// The wheel. The under-disc is turned by the slider, by the arrow keys through the slider, or by hand. Let go
+// anywhere, it goes to the nearest seventh; the angle is kept whole so that it never unwinds the long way.
+(function () {
+  var svg = document.getElementById('wheel'), under = document.getElementById('wheelunder'),
+      turn = document.getElementById('wheelturn'), says = document.getElementById('wheelsays');
+  if (!svg || !under || !turn || !says) return;
+  var STEP = 360 / 7, angle = 0, grip = null;
+  var said = [
+    'On the Hash the light is wherever it falls, and it will fall on you. Say hello with your eyes shut.',
+    'Oland is reputed pleasant. Nobody the wheel knows has been. Say hello as though you had been told to expect it.',
+    'Dusk over the Colons. Whatever is said here is followed by something, colons being what they are. Leave a pause for it.',
+    'Open water in full sun. Say hello and keep a hand on the boat. The sea will say it back in pieces.',
+    'The same sea, later on. It has heard hello once today already. Say it again; it is flatter but it is not deaf.',
+    'The night ocean. Say hello quietly, and stop. Everything said over the Deep ends the same way.',
+    'Ice. Say hello with a footnote, as is the custom, and do not expect the footnote to be followed up.'
+  ];
+  function place() { return ((Math.round(-angle / STEP) % 7) + 7) % 7; }
+  function show() { under.style.transform = 'rotate(' + angle.toFixed(2) + 'deg)'; }
+  function settle() {
+    angle = Math.round(angle / STEP) * STEP;
+    var k = place();
+    show();
+    turn.value = k;
+    if (says.textContent !== said[k]) says.textContent = said[k];
+  }
+  function bearing(e) {
+    var r = svg.getBoundingClientRect();
+    return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+  }
+  turn.addEventListener('input', function () {
+    // Go round by whichever way is shorter. Card has no preference, but a thumb has.
+    var by = ((+turn.value - place()) % 7 + 7) % 7;
+    if (by > 3) by -= 7;
+    angle -= by * STEP;
+    settle();
+  });
+  svg.addEventListener('pointerdown', function (e) {
+    grip = { at: bearing(e), from: angle };
+    svg.classList.add('held');
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (!grip) return;
+    var by = bearing(e) - grip.at;
+    if (by > 180) by -= 360;
+    if (by < -180) by += 360;
+    grip.from += by;
+    grip.at = bearing(e);
+    angle = grip.from;
+    show();
+  });
+  function release() {
+    if (!grip) return;
+    grip = null;
+    svg.classList.remove('held');
+    settle();
+  }
+  svg.addEventListener('pointerup', release);
+  svg.addEventListener('pointercancel', release);
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
