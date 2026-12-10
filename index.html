@@ -28378,6 +28378,170 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
   })();
 </script>
 </section>
+<section id="norepeat">
+<style>
+  #norepeat { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #norepeat h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #norepeat p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #norepeat p.lede { color: #6b7388; font-style: italic; }
+  #norepeat table { border-collapse: collapse; margin: 1.4rem auto 1rem; border: 2px solid #4a5570; }
+  #norepeat td { width: min(2.1rem, 10vw); height: min(2.1rem, 10vw); padding: 0; border: 1px solid #263048;
+                 text-align: center; font: 1rem/1 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #norepeat td:nth-child(4) { border-right: 2px solid #4a5570; }
+  #norepeat tr:nth-child(2n) td { border-bottom: 2px solid #4a5570; }
+  #norepeat td input { display: block; width: 100%; height: 100%; box-sizing: border-box; margin: 0; padding: 0;
+                       border: 0; border-radius: 0; background: none; text-align: center; font: inherit; color: #7fb7a4;
+                       caret-color: #d9cfa6; }
+  #norepeat td input:focus { outline: 1px dotted #d9cfa6; outline-offset: -3px; }
+  #norepeat td.clash, #norepeat td.clash input { color: #d98a6a; }
+  #norepeat td.clash { background: rgba(217, 138, 106, 0.1); }
+  #norepeat .said { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #d9cfa6;
+                    border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 3em; }
+  #norepeat .said em { display: block; font-style: normal; color: #6b7388; }
+  #norepeat button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                     background: none; border: 1px solid #4a5570; padding: 0.4rem 0.8rem; cursor: pointer; }
+  #norepeat button:focus-visible { outline: 1px dotted #d9cfa6; outline-offset: 2px; }
+  #norepeat pre { font: 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; text-align: center; }
+  #norepeat .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #norepeat h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #norepeat p { color: #3d4353; }
+    #norepeat p.lede, #norepeat .small, #norepeat .said em { color: #6a6f7d; }
+    #norepeat table, #norepeat td:nth-child(4), #norepeat tr:nth-child(2n) td { border-color: #8d8a80; }
+    #norepeat td { border-color: #cfc8b6; color: #8a6a1f; }
+    #norepeat td input, #norepeat button { color: #2f6f5e; }
+    #norepeat td.clash, #norepeat td.clash input { color: #a8452a; }
+    #norepeat .said, #norepeat pre { color: #8a6a1f; border-color: #cfc8b6; }
+    #norepeat button { border-color: #8d8a80; }
+  }
+  @media print {
+    #norepeat h2, #norepeat p, #norepeat td, #norepeat td input, #norepeat .said, #norepeat pre { color: #000; border-color: #000; }
+    #norepeat button { display: none; }
+  }
+</style>
+<h2>No repeats</h2>
+<p class="lede">A square of the kind found near the back of a newspaper, usually done in numbers. This one is
+   done in what the greeting is made of, once each.</p>
+<p>Take the two words and strike out every character that has already been used. The second and third
+   <i>l</i> go, and the second <i>o</i>, and what is left is <i>helo wrd</i>: seven letters and the gap, which
+   makes eight, which happens to be what a square of this sort wants. That is the top row, and it is given.</p>
+<p>The rule is the usual one. Each of the eight goes once in every row, once in every column, and once in
+   every box of four by two. The gap counts, and is written here as a low line so that it can be told from a
+   place nobody has filled in. Press the space bar for it. It is the only time on this site that doing so
+   puts something down.</p>
+<table id="nrgrid" aria-label="a square of eight by eight, in eight boxes of four by two, partly filled in"></table>
+<p class="said" id="nrsaid" role="status" aria-live="polite">Twenty-three given. Forty-one to find.<em>There is one way to do it. Somebody checked.</em></p>
+<p><button type="button" id="nrclear">rub out what was pencilled in</button></p>
+<p class="small">It follows that the greeting cannot be written anywhere in the square, across or down. It
+   needs three of one letter and two of another, and no row will stand for it. The top row is as near as it
+   gets. Read aloud it sounds like the greeting said by someone going past on a bicycle.</p>
+<noscript><pre aria-label="the same square, to be copied out and done on paper">h e l o | _ w r d
+. _ w . | l o . .
+--------+--------
+. . . . | . . . e
+. . . . | o r . .
+--------+--------
+. . . e | . . l .
+d . . h | e . . .
+--------+--------
+. . h . | . . . _
+. . r . | . . . .</pre>
+<p class="small">The boxes are filled in by a script, and there is none running. The square above is the same
+   one, and a pencil has always been the better instrument for it.</p></noscript>
+<script>
+  /* No repeats. An eight-by-eight square in boxes of four across and two down. The eight symbols are the
+     greeting with its repeats struck out: h e l o, the gap, w r d. Twenty-three are given, and the rest
+     follow from them in exactly one way. Nothing is checked against an answer: a square that is full and
+     has no clash in it is right, there being no other way for it to be full. */
+  (function () {
+    var grid = document.getElementById('nrgrid'), said = document.getElementById('nrsaid'),
+        clear = document.getElementById('nrclear');
+    if (!grid || !said || !clear) return;
+    var GIVEN = 'helo_wrd._w.lo.........e....or.....e..l.d..he.....h...._..r.....',
+        SET = 'helowrd_', cells = [], done = false;
+    function say(a, b) { said.textContent = a; var em = document.createElement('em'); em.textContent = b; said.appendChild(em); }
+    function val(i) { return cells[i].inp ? cells[i].inp.value : cells[i].v; }
+    function name(c) { return c === '_' ? 'the gap' : c; }
+    function review(last) {
+      var i, j, bad = [], empty = 0, why = '';
+      for (i = 0; i < 64; i++) {
+        if (!val(i)) { empty++; continue; }
+        for (j = i + 1; j < 64; j++) {
+          if (val(j) !== val(i)) continue;
+          var ri = i >> 3, ci = i & 7, rj = j >> 3, cj = j & 7;
+          var where = ri === rj ? 'row' : ci === cj ? 'column' : (ri >> 1 === rj >> 1 && ci >> 2 === cj >> 2) ? 'box' : '';
+          if (where) { bad[i] = bad[j] = true; if (i === last || j === last || !why) why = name(val(i)) + ' twice in one ' + where + '.'; }
+        }
+      }
+      for (i = 0; i < 64; i++) cells[i].td.className = bad[i] ? 'clash' : '';
+      if (why) {
+        say(why, val(last) === 'l' ? 'The greeting gets away with that. The square does not.'
+               : val(last) === 'o' ? 'One o to a row. The other has to live somewhere else.'
+               : 'One of them will have to move. The given ones are not going to.');
+      } else if (!empty) {
+        done = true;
+        say('Full, and nothing twice. That is the only way it could have come out.',
+            'Sixty-four places: eight of each, the gap included. It has never been written down so many times and is not sure where to look.');
+      } else if (last >= 0 && val(last) === '_') {
+        say('A gap, put in on purpose. ' + empty + ' to find.', 'It is not the same as an empty place. It has been decided.');
+      } else {
+        say((64 - empty - 23) + ' pencilled in. ' + empty + ' to find.',
+            empty === 1 ? 'There is only one thing it can be. There was only ever one thing any of them could be.'
+            : empty <= 8 ? 'The last few go in by themselves. Let them.'
+            : 'No clashes so far, which is not the same as no mistakes.');
+      }
+    }
+    function typed(i) {
+      var inp = cells[i].inp, raw = inp.value.slice(-1).toLowerCase();
+      if (raw === ' ' || raw === '-') raw = '_';
+      if (raw && SET.indexOf(raw) < 0) {
+        inp.value = '';
+        review(-1);
+        say(raw + ' is not in the greeting.', 'Seven letters were strictly needed, and it was not one of them. No offence is meant.');
+        return;
+      }
+      inp.value = raw;
+      if (done && !raw) done = false;
+      review(i);
+    }
+    function move(i, key) {
+      var step = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : key === 'ArrowUp' ? -8 : key === 'ArrowDown' ? 8 : 0, j = i;
+      if (!step) return false;
+      // Step over the given ones; they have nothing to say to a cursor.
+      do { j += step; } while (j >= 0 && j < 64 && !cells[j].inp);
+      if (j >= 0 && j < 64 && (Math.abs(step) === 8 || j >> 3 === i >> 3)) cells[j].inp.focus();
+      return true;
+    }
+    for (var r = 0; r < 8; r++) {
+      var tr = document.createElement('tr');
+      for (var c = 0; c < 8; c++) (function (i) {
+        var td = document.createElement('td'), g = GIVEN.charAt(i), cell = { td: td, v: '', inp: null };
+        if (g !== '.') {
+          cell.v = g; td.textContent = g;
+          td.setAttribute('aria-label', 'row ' + ((i >> 3) + 1) + ', column ' + ((i & 7) + 1) + ', given: ' + name(g));
+        } else {
+          var inp = document.createElement('input');
+          inp.type = 'text'; inp.maxLength = 2; inp.autocomplete = 'off'; inp.spellcheck = false;
+          inp.setAttribute('autocapitalize', 'none');
+          inp.setAttribute('aria-label', 'row ' + ((i >> 3) + 1) + ', column ' + ((i & 7) + 1));
+          inp.addEventListener('input', function () { typed(i); });
+          inp.addEventListener('focus', function () { inp.select(); });
+          inp.addEventListener('keydown', function (e) { if (move(i, e.key)) e.preventDefault(); });
+          cell.inp = inp; td.appendChild(inp);
+        }
+        cells[i] = cell; tr.appendChild(td);
+      })(r * 8 + c);
+      grid.appendChild(tr);
+    }
+    clear.addEventListener('click', function () {
+      cells.forEach(function (cell) { if (cell.inp) cell.inp.value = ''; cell.td.className = ''; });
+      done = false;
+      say('Rubbed out. Twenty-three given, forty-one to find.', 'The given ones were in ink.');
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
