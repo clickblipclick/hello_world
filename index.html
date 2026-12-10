@@ -29798,6 +29798,83 @@ d . . h | e . . .
    cross that is let go of, which is fairer.</p>
 <p class="small">With both eyes open neither of them goes. Each eye covers for the other, and has never mentioned it.</p>
 </section>
+<section id="washing">
+<style>
+  /* The washing line. No script. Eleven pegs on a slack line, ten of them holding something, and a wind that
+     is only a rule saying how far each thing may swing. Point at one and it gets a gust to itself. */
+  #washing { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #washing h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #washing p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #washing p.lede { color: #6b7388; font-style: italic; }
+  #washing .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  #washing .yard { position: relative; height: 7rem; margin: 1.2rem 0 1.4rem; border-left: 2px solid #263048;
+                border-right: 2px solid #263048; }
+  #washing .yard svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #washing .yard path { fill: none; stroke: #6b7388; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  #washing .yard b { position: absolute; left: calc(var(--n) * 8.333%); top: calc(0.7rem + var(--sag) * 7rem);
+                  width: 1.4rem; margin-left: -0.7rem; padding-top: 0.5rem; text-align: center; font-weight: normal;
+                  font: 1.5rem/1 Georgia, serif; color: #d9cfa6; transform-origin: 50% 0;
+                  animation: washing-air calc(2.6s + var(--n) * 0.13s) ease-in-out calc(var(--n) * -0.47s) infinite alternate; }
+  #washing .yard b::before { content: ""; position: absolute; left: 50%; top: -0.3rem; width: 0.22rem; height: 0.75rem;
+                          margin-left: -0.11rem; background: #7fb7a4; border-radius: 1px; }
+  #washing .yard b.thin { animation-duration: calc(1.7s + var(--n) * 0.05s); }
+  #washing .yard b.bare { height: 0.5rem; animation: none; }
+  #washing .yard b.bare::before { background: #6b7388; }
+  #washing .yard b:hover { animation-name: washing-gust; animation-duration: 0.7s; }
+  @keyframes washing-air { from { rotate: -5deg; } to { rotate: 6deg; } }
+  @keyframes washing-gust { from { rotate: -16deg; } to { rotate: 22deg; } }
+  @media (prefers-reduced-motion: reduce) { #washing .yard b { animation: none; rotate: 2deg; } }
+  @media screen and (prefers-color-scheme: light) {
+    #washing h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #washing p { color: #3d4353; }
+    #washing p.lede, #washing .small { color: #6a6f7d; }
+    #washing .yard { border-color: #cfc8b6; }
+    #washing .yard path { stroke: #6a6f7d; }
+    #washing .yard b { color: #7a6a2b; }
+    #washing .yard b::before { background: #2f6f5e; }
+    #washing .yard b.bare::before { background: #6a6f7d; }
+  }
+  @media print {
+    #washing h2, #washing p { color: #000; border-color: #000; }
+    #washing .yard { border-color: #000; }
+    #washing .yard path { stroke: #000; }
+    #washing .yard b { color: #000; animation: none; }
+    #washing .yard b::before, #washing .yard b.bare::before { background: #000; }
+  }
+</style>
+<h2>The washing line</h2>
+<p class="lede">The greeting has been said a great many times and is put out to air once in a while, between two
+   posts, on a day with some wind in it.</p>
+<div class="yard" role="img" aria-label="A slack line between two posts with eleven pegs on it. Ten hold a letter each, spelling hello world, and swing a little. The sixth peg holds nothing.">
+  <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 24 100 4"/></svg>
+  <b style="--n:1;--sag:0.076">h</b>
+  <b style="--n:2;--sag:0.139">e</b>
+  <b style="--n:3;--sag:0.188" class="thin">l</b>
+  <b style="--n:4;--sag:0.222" class="thin">l</b>
+  <b style="--n:5;--sag:0.243">o</b>
+  <b style="--n:6;--sag:0.25" class="bare"></b>
+  <b style="--n:7;--sag:0.243">w</b>
+  <b style="--n:8;--sag:0.222">o</b>
+  <b style="--n:9;--sag:0.188">r</b>
+  <b style="--n:10;--sag:0.139" class="thin">l</b>
+  <b style="--n:11;--sag:0.076">d</b>
+</div>
+<p>Eleven pegs went out and ten came back with something on them. The sixth is the space. It was washed
+   with the rest and pegged up with the rest, and there it is, drying, as much as any of them. It is the only
+   one that does not move in the wind, having nothing for the wind to get hold of.</p>
+<p>The three <i>l</i>s are done first. There is very little to them and they go about in the least air like
+   something that wants to be off. The <i>w</i> is the last, on account of the folds, and is turned at
+   midday. The two <i>o</i>s are hung by the top, where the stroke is thinnest, and are said to come in a
+   little longer than they went out. Nobody has measured. They are put back in their places and it reads
+   the same.</p>
+<p>Point at any of them and it gets a gust to itself. This is the nearest thing to weather that a visitor
+   can make here, and it stops when you do.</p>
+<p>The line sags most in the middle, where the nothing is. That is not the weight of the space. A line
+   sags in the middle whatever is hung there, and the space has simply been given the lowest place, as it
+   is given the middle of everything, without being asked.</p>
+<p class="small">Taken in before dark. A greeting left out overnight is damp by morning and has to be said again.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
