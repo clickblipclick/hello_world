@@ -28205,6 +28205,171 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
   })();
 </script>
 </section>
+<section id="pairs">
+<style>
+  #pairs { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #pairs h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #pairs p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #pairs p.lede { color: #6b7388; font-style: italic; }
+  #pairs .baize { display: grid; grid-template-columns: repeat(6, 2.6rem); gap: 0.5rem; justify-content: center;
+                  margin: 1.6rem 0 1.2rem; padding: 0; list-style: none; }
+  /* Face down, a card shows its back, which is hatched the same on all eleven, as it has to be. */
+  #pairs .baize button { display: block; width: 2.6rem; height: 3.5rem; padding: 0; border: 1px solid #4a5570;
+                         border-radius: 0.25rem; cursor: pointer; color: transparent;
+                         font: 1.4rem/3.4rem ui-monospace, Menlo, Consolas, monospace;
+                         background: repeating-linear-gradient(45deg, #1a2438 0 0.22rem, #223050 0.22rem 0.44rem); }
+  #pairs .baize button:focus-visible { outline: 1px dotted #d9cfa6; outline-offset: 2px; }
+  #pairs .baize button.up { background: #d8cfb4; color: #2b2a26; border-color: #d8cfb4; cursor: default; }
+  #pairs .baize button.kept { background: none; color: #7fb7a4; border-color: #7fb7a4; cursor: default; }
+  #pairs .said { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #d9cfa6;
+                 min-height: 4.5em; }
+  #pairs .said em { display: block; font-style: normal; color: #6b7388; }
+  #pairs .deal { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; margin: 0 0 1.2rem; cursor: pointer; }
+  #pairs .deal:hover, #pairs .deal:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #pairs .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #pairs h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #pairs p { color: #3d4353; }
+    #pairs p.lede, #pairs .small, #pairs .said em { color: #6a6f7d; }
+    #pairs .said { color: #8a6a1f; }
+    #pairs .baize button { border-color: #a9a290;
+                           background: repeating-linear-gradient(45deg, #e4dcc6 0 0.22rem, #d2c9b0 0.22rem 0.44rem); }
+    #pairs .baize button.up { background: #fffdf5; color: #2b2a26; border-color: #6a6f7d; }
+    #pairs .baize button.kept { background: none; color: #2f6f5e; border-color: #2f6f5e; }
+    #pairs .deal { color: #2f6f5e; border-color: #2f6f5e; }
+    #pairs .deal:hover, #pairs .deal:focus-visible { background: #2f6f5e; color: #f4f0e4; }
+  }
+  @media print {
+    #pairs h2, #pairs p, #pairs .said, #pairs .said em { color: #000; border-color: #000; }
+    #pairs .baize button { background: none; border-color: #000; }
+    #pairs .deal { display: none; }
+  }
+</style>
+<h2>The pairs</h2>
+<p class="lede">A game for one, dealt from the greeting. Eleven cards, face down, to be turned up two at a
+   time and kept if they match. Nobody checked beforehand whether they do.</p>
+<p>The pack is the two words and what is between them, a card to each: ten letters and the gap, which was
+   given a card of its own so as not to be left out and has a face with nothing on it. They are shuffled
+   every time, properly. Turn any two. A pair stays up. Anything else goes back where it was, and you are
+   trusted to remember it, as the game has always trusted people.</p>
+<ol class="baize" id="pairsbaize" aria-label="eleven cards, face down, in two rows"></ol>
+<p class="said" id="pairssaid" role="status" aria-live="polite">Eleven cards down. Nothing turned.<em>It is your go. It is always your go.</em></p>
+<p><button type="button" class="deal" id="pairsdeal">gather them up and deal again</button></p>
+<p class="small">The Commas were asked to sit in and make up the numbers, there being two of them alike and
+   a third nearly. They did not come up for it. The moon was not asked. It has one face and has never
+   once turned it down.</p>
+<noscript><p class="small">The dealing is done by a script, and there is none running, so the table is bare.
+   Eleven cards, two pairs among them. You may take that on trust and call it a win.</p></noscript>
+<script>
+  /* The pairs. Eleven cards: h e l l o, the gap, w o r l d. Turn two; if they are the same they stay.
+     There are three l's and two o's and one each of everything else, so there are two pairs to be had
+     and seven cards that match nothing, one of them an l that came third. The game therefore cannot be
+     finished, and is not prevented from being played. Nothing is rigged: the shuffle is a real one and
+     the cards are where it put them. */
+  (function () {
+    var baize = document.getElementById('pairsbaize'), said = document.getElementById('pairssaid'),
+        deal = document.getElementById('pairsdeal');
+    if (!baize || !said || !deal) return;
+    var PACK = 'hello world'.split(''), cards = [], open = [], turns = 0, kept = 0, hands = 0, timer = 0;
+    function name(c) { return c === ' ' ? 'the gap' : c; }
+    function say(a, b) { said.innerHTML = a + '<em>' + b + '</em>'; }
+    function label(card, i) {
+      card.b.setAttribute('aria-label', 'card ' + (i + 1) + ', ' +
+        (card.kept ? name(card.c) + ', kept' : card.up ? name(card.c) + ', face up' : 'face down'));
+    }
+    function draw(card, i) {
+      card.b.className = card.kept ? 'kept' : card.up ? 'up' : '';
+      card.b.textContent = card.up || card.kept ? card.c : '';
+      label(card, i);
+    }
+    function back() {
+      clearTimeout(timer);
+      open.forEach(function (i) { cards[i].up = false; draw(cards[i], i); });
+      open = [];
+    }
+    function left() {
+      var n = 0;
+      cards.forEach(function (c) { if (!c.kept) n++; });
+      return n;
+    }
+    function verdict(a, b) {
+      if (a.c === b.c) {
+        kept++;
+        if (kept === 2) {
+          return ['Both pairs, in ' + turns + (turns === 1 ? ' turn.' : ' turns.') +
+            (turns === 2 ? ' That is the fewest there could be, and nobody is going to ask how.' : ''),
+            'Seven cards are still down: h, e, w, r, d, the gap, and an l that came third. Each is the only one of ' +
+            'its kind. The game is not over and is not going to be. You may go on turning them.'];
+        }
+        return a.c === 'l'
+          ? ['l and l. A pair. They stay up.', 'There is a third l in the pack. It has not been told.']
+          : ['o and o. A pair. They stay up.', 'One from each word. They had not met.'];
+      }
+      if (kept === 2) {
+        return [name(a.c) + ' and ' + name(b.c) + '. Not a pair.',
+          a.c === 'l' || b.c === 'l' ? 'The third l has now been tried against something. It took it well.'
+          : a.c === ' ' || b.c === ' ' ? 'The gap matches nothing, having nothing to match with. It goes back down and is still there.'
+          : 'They were never going to be. They go back, and ' + left() + ' cards are down, as before.'];
+      }
+      if (a.c === ' ' || b.c === ' ') {
+        return [name(a.c) + ' and ' + name(b.c) + '. Not a pair.', 'One of those was the gap. Remember where it is. It will not help.'];
+      }
+      if ('lo'.indexOf(a.c) < 0 && 'lo'.indexOf(b.c) < 0) {
+        return [a.c + ' and ' + b.c + '. Not a pair.', 'Neither has another like it anywhere on the table. This is not announced beforehand.'];
+      }
+      return [a.c + ' and ' + b.c + '. Not a pair.', 'They go back. One of them is worth remembering.'];
+    }
+    function turn(i) {
+      var card = cards[i];
+      if (card.kept || card.up) return;
+      if (open.length === 2) back();
+      card.up = true;
+      draw(card, i);
+      open.push(i);
+      if (open.length === 1) {
+        say('Turned: ' + name(card.c) + '.', card.c === ' ' ? 'A blank face. It is a card like the others and was dealt like the others.' : 'And one more.');
+        return;
+      }
+      turns++;
+      var a = cards[open[0]], b = cards[open[1]], v = verdict(a, b);
+      if (a.c === b.c) {
+        a.kept = b.kept = true;
+        draw(a, open[0]); draw(b, open[1]);
+        open = [];
+      } else {
+        // Left up long enough to be learned, then turned down again. The next card turned does it sooner.
+        timer = setTimeout(back, 2600);
+      }
+      say(v[0], v[1]);
+    }
+    function shuffle() {
+      back();
+      var order = PACK.slice(), i, j, t;
+      for (i = order.length - 1; i > 0; i--) {
+        j = Math.floor(Math.random() * (i + 1));
+        t = order[i]; order[i] = order[j]; order[j] = t;
+      }
+      baize.textContent = '';
+      cards = order.map(function (c, i) {
+        var li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button';
+        b.addEventListener('click', function () { turn(i); });
+        li.appendChild(b);
+        baize.appendChild(li);
+        var card = { c: c, b: b, up: false, kept: false };
+        label(card, i);
+        return card;
+      });
+      turns = 0; kept = 0;
+      if (hands++) say('Eleven cards down again, in a different order.', 'The same eleven. Dealing again does not add an l.');
+    }
+    deal.addEventListener('click', shuffle);
+    shuffle();
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -28655,6 +28820,8 @@ eeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~oowweeod-oo~ooww
   <dd>priests at, not asked to read</dd>
   <dt>Palindrome, a, turned over, to no effect, a little way up</dt>
   <dd>numbers in the margin of, not consulted</dd>
+  <dt>Pairs, two, and seven cards over, a little way up</dt>
+  <dd>l, the third, not yet told</dd>
   <dt class="letter">R</dt>
   <dt>Reader, the, <i>see</i> You</dt>
   <dt>Rebus, a, in three plates, just above</dt>
