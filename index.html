@@ -1058,6 +1058,29 @@ a world that will be exactly where they left it.</p>
   }, 220);
 })();
 </script>
+<div id="dedication">
+<style>
+  /* The dedication. A book has a leaf near the front with a few words on it and a great deal of nothing round
+     them, and this had none: the reader went straight from the world to its upkeep. The leaf is put in here.
+     It has no heading, because a dedication is not called one on its own page, and it does nothing at all. */
+  #dedication { min-height: 70vh; width: 100%; max-width: 30rem; box-sizing: border-box; padding: 0 1.5rem 6rem;
+                display: grid; place-content: center; justify-items: center; text-align: center; }
+  #dedication p { font-size: 1.15rem; font-style: italic; letter-spacing: 0.02em; line-height: 1.6; color: #b9b6ac;
+                  margin: 0; }
+  #dedication p + p { font-size: 0.85rem; letter-spacing: 0; color: #6b7388; margin-top: 1.1rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #dedication p { color: #3d4353; }
+    #dedication p + p { color: #6a6f7d; }
+  }
+  /* On paper the leaf is a leaf: the words a third of the way down, and the rest of the sheet left alone. */
+  @media print {
+    #dedication { min-height: 0; padding: 30vh 1.5rem 0; break-before: page; break-after: page; }
+    #dedication p, #dedication p + p { color: #000; }
+  }
+</style>
+<p>To the second visitor.</p>
+<p>The first was only seeing whether it worked,<br>and said so, and it has gone on saying it since.</p>
+</div>
 <aside id="shelved" aria-label="a note for a visitor who has taken the world home">
 <style>
   /* Off the shelf. A browser will offer, somewhere in its menus, to take this page out of the window and stand
@@ -29030,6 +29053,8 @@ d . . h | e . . .
   <dt class="letter">D</dt>
   <dt>Date slip, a, of eighteen squares, just above</dt>
   <dd>the thirty-first of June on, still out</dd>
+  <dt>Dedication, the, a long way up, before the upkeep</dt>
+  <dd>the first visitor, passed over in, <i>see</i> Hello</dd>
   <dt>Differences, five, between two worlds, up</dt>
   <dd>a sixth, looked for, <i>no entry</i></dd>
   <dt>Door, absence of, a little way up</dt>
