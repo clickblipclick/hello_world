@@ -29676,6 +29676,64 @@ d . . h | e . . .
 })();
 </script>
 </section>
+<section id="onesided">
+<style>
+  /* The half twist. A strip of paper with the greeting on it, joined end to end with one turn put in first.
+     No script: each letter is carried round by the stylesheet alone, and needs two laps to come home. */
+  #onesided { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #onesided h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #onesided p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #onesided p.lede { color: #6b7388; font-style: italic; }
+  #onesided .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  #onesided .stage { height: 13rem; margin: 0.6rem 0 1rem; perspective: 38rem; overflow: hidden; }
+  #onesided .ring { position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+                transform: rotateX(-16deg); }
+  #onesided .ring i { position: absolute; left: 50%; top: 50%; width: 1.26rem; height: 2rem; margin: -1rem 0 0 -0.63rem;
+                  box-sizing: border-box; font: 1.15rem/1.9rem Georgia, serif; font-style: normal; text-align: center;
+                  color: #d9cfa6; background: rgba(38, 48, 72, 0.82); border-top: 1px solid #7fb7a4;
+                  border-bottom: 1px solid #3f6b63;
+                  transform: rotateY(var(--a)) translateZ(7rem) rotateX(calc(var(--a) / 2));
+                  animation: band-round 64s linear infinite; }
+  #onesided .stage:hover i, #onesided .stage:active i { animation-play-state: paused; }
+  @keyframes band-round {
+    from { transform: rotateY(var(--a)) translateZ(7rem) rotateX(calc(var(--a) / 2)); }
+    to   { transform: rotateY(calc(var(--a) - 720deg)) translateZ(7rem) rotateX(calc(var(--a) / 2 - 360deg)); }
+  }
+  @media (prefers-reduced-motion: reduce) { #onesided .ring i { animation: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #onesided h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #onesided p { color: #3d4353; }
+    #onesided p.lede, #onesided .small { color: #6a6f7d; }
+    #onesided .ring i { color: #3d4353; background: rgba(226, 220, 203, 0.86); border-top-color: #2f6f5e;
+                    border-bottom-color: #a9b8ae; }
+  }
+  @media print {
+    #onesided h2, #onesided p { color: #000; border-color: #000; }
+    #onesided .ring i { animation: none; color: #000; background: none; border-color: #000; }
+  }
+</style>
+<h2>The half twist</h2>
+<p class="lede">A strip of paper was cut, long enough to take the greeting three times over. Before the ends
+   were pasted together, one of them was turned over. Nobody has owned up to it.</p>
+<div class="stage">
+<div class="ring" role="img" aria-label="A band of paper with one half twist in it, turning slowly. The words hello world are written along it three times, and pass the front first the right way up and then upside down, seen through the paper.">
+  <i style="--a:0deg">h</i><i style="--a:10deg">e</i><i style="--a:20deg">l</i><i style="--a:30deg">l</i><i style="--a:40deg">o</i><i style="--a:50deg"></i><i style="--a:60deg">w</i><i style="--a:70deg">o</i><i style="--a:80deg">r</i><i style="--a:90deg">l</i><i style="--a:100deg">d</i><i style="--a:110deg"></i>
+  <i style="--a:120deg">h</i><i style="--a:130deg">e</i><i style="--a:140deg">l</i><i style="--a:150deg">l</i><i style="--a:160deg">o</i><i style="--a:170deg"></i><i style="--a:180deg">w</i><i style="--a:190deg">o</i><i style="--a:200deg">r</i><i style="--a:210deg">l</i><i style="--a:220deg">d</i><i style="--a:230deg"></i>
+  <i style="--a:240deg">h</i><i style="--a:250deg">e</i><i style="--a:260deg">l</i><i style="--a:270deg">l</i><i style="--a:280deg">o</i><i style="--a:290deg"></i><i style="--a:300deg">w</i><i style="--a:310deg">o</i><i style="--a:320deg">r</i><i style="--a:330deg">l</i><i style="--a:340deg">d</i><i style="--a:350deg"></i>
+</div>
+</div>
+<p>It has one side now. Put a finger on the <i>h</i> and follow the paper, and you will pass the place you
+   started from on what you would have sworn was the back of it, with the greeting showing through the wrong
+   way up, and only on the second time round arrive at the <i>h</i> again. The finger never left the
+   paper. There was no edge to climb over; there is only the one edge, too, and it is twice as long as it
+   looks.</p>
+<p>So each letter here goes round twice before it is home, once to be read and once to be seen through.
+   The far side of the loop is where the turning-over is done, flat and out of the light, like most
+   turning-over. Rest a pointer on the band and it will stop where it is and let you check.</p>
+<p class="small">It was asked whether the world could be put on such a strip, to save on sides. It could not.
+   A world needs an inside to keep the warm in, and this has none, having given up the difference.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
