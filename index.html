@@ -29556,6 +29556,126 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="relief">
+<style>
+  /* The survey. The greeting taken for country and drawn the way country is drawn: by lines that each keep
+     to one height and never cross. It is worked out once, when the page arrives, and then left alone. */
+  #relief { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #relief h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #relief p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #relief p.lede { color: #6b7388; font-style: italic; }
+  #relief figure { margin: 1.8rem 0 1.4rem; }
+  #relief canvas { display: block; width: 100%; aspect-ratio: 300 / 120; border: 1px solid #263048; background: #10172a; }
+  #relief figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; color: #6b7388;
+                       font: 0.7rem/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+  #relief .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #relief h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #relief p { color: #3d4353; }
+    #relief p.lede, #relief .small, #relief figcaption { color: #6a6f7d; }
+    #relief canvas { border-color: #cfc8b6; background: #f7f3e8; }
+  }
+  @media print { #relief h2, #relief p, #relief figcaption { color: #000; border-color: #000; }
+                 #relief canvas { border-color: #000; background: none; } }
+</style>
+<h2>The survey</h2>
+<p class="lede">The seas have been named and the weather forecast, but nobody had been sent to take the
+   heights of the greeting itself. A surveyor has now walked it, end to end, with a staff and a level.</p>
+<p>The finding is that it is hill country. Each letter stands up out of the page as a rise, steepest at its
+   edges, and the page between them is not flat but shelves away gently, as ground does near anything
+   tall. The lines below each keep to one height all the way round. Where they crowd, it is steep. Where
+   there is one alone, you could walk it with a cup of tea.</p>
+<figure>
+  <canvas width="900" height="360" role="img"
+          aria-label="A contour map. The words hello world appear as eleven hills, drawn only in lines of equal height."></canvas>
+  <figcaption><span>contours at one stroke's rise &middot; every fourth drawn heavy</span><span>not to scale</span></figcaption>
+</figure>
+<p class="said" hidden>The surveyor's sheet could not be unrolled on this machine. The heights are as described,
+   and may be taken on trust, which is how most heights are taken.</p>
+<p>There are two ranges with a pass between them, where the space is. It is the lowest ground on the sheet
+   that is still between two things, and the surveyor has recommended it for a road. The two <i>o</i>s are
+   craters, each with a tarn that has no outlet. The <i>l</i>s are ridges and run north and south, three of
+   them, of which the two together make the only real valley: narrow, straight, and never in the sun.</p>
+<p class="small">A triangle marks the highest point found. It is wherever the ink lay thickest, which is seldom
+   where a reader looks first. No height is given for it, the surveyor having no sea to measure up
+   from that will stay where it is put.</p>
+<script>
+(function () {
+  var box = document.getElementById('relief');
+  if (!box) return;
+  var cv = box.querySelector('canvas'), sorry = box.querySelector('.said');
+  var W = 300, H = 120, K = 3, f = null, peak = 0, px = 0, py = 0;
+  function survey() {
+    // The ground: the greeting set in ink on a small sheet, and the ink then let run until it has slopes.
+    var off = document.createElement('canvas'), c, d, i, n, pass, x, y, a, b, s, r = 2;
+    off.width = W; off.height = H;
+    c = off.getContext('2d');
+    c.font = 'bold 62px Georgia, serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText('hello world', W / 2, H / 2, W - 16);
+    d = c.getImageData(0, 0, W, H).data;
+    a = new Float32Array(W * H); b = new Float32Array(W * H);
+    for (i = 0, n = 0; i < a.length; i++) { a[i] = d[i * 4 + 3] / 255; n += a[i]; }
+    if (!n) return null;
+    for (pass = 0; pass < 3; pass++) {
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+        for (s = 0, i = -r; i <= r; i++) s += a[y * W + Math.min(W - 1, Math.max(0, x + i))];
+        b[y * W + x] = s / (2 * r + 1);
+      }
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+        for (s = 0, i = -r; i <= r; i++) s += b[Math.min(H - 1, Math.max(0, y + i)) * W + x];
+        a[y * W + x] = s / (2 * r + 1);
+      }
+    }
+    for (i = 0; i < a.length; i++) if (a[i] > peak) { peak = a[i]; px = i % W; py = (i - px) / W; }
+    return a;
+  }
+  function draw() {
+    var c = cv.getContext('2d'), light = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches,
+        thin = light ? '#7a9c8f' : '#3f6b63', heavy = light ? '#2f6f5e' : '#7fb7a4', mark = light ? '#8a6a1f' : '#d9cfa6',
+        step = peak / 8.5, k, lv, x, y, i, p, q, t;
+    c.clearRect(0, 0, cv.width, cv.height);
+    c.lineCap = 'round';
+    for (k = 1; k * step < peak; k++) {
+      lv = (k - 0.5) * step;
+      c.beginPath();
+      // One small square of ground at a time: find where the line enters it and where it leaves.
+      for (y = 0; y < H - 1; y++) for (x = 0; x < W - 1; x++) {
+        var v = [f[y * W + x], f[y * W + x + 1], f[(y + 1) * W + x + 1], f[(y + 1) * W + x]],
+            at = [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]], cuts = [];
+        for (i = 0; i < 4; i++) {
+          p = v[i]; q = v[(i + 1) % 4];
+          if ((p < lv) !== (q < lv)) {
+            t = (lv - p) / (q - p);
+            cuts.push([at[i][0] + (at[(i + 1) % 4][0] - at[i][0]) * t, at[i][1] + (at[(i + 1) % 4][1] - at[i][1]) * t]);
+          }
+        }
+        for (i = 0; i + 1 < cuts.length; i += 2) {
+          c.moveTo(cuts[i][0] * K, cuts[i][1] * K);
+          c.lineTo(cuts[i + 1][0] * K, cuts[i + 1][1] * K);
+        }
+      }
+      c.strokeStyle = k % 4 === 0 ? heavy : thin;
+      c.lineWidth = k % 4 === 0 ? 2 : 1;
+      c.stroke();
+    }
+    c.beginPath();
+    c.moveTo(px * K, py * K - 7); c.lineTo(px * K + 6, py * K + 4); c.lineTo(px * K - 6, py * K + 4); c.closePath();
+    c.fillStyle = mark;
+    c.fill();
+  }
+  try { if (cv.getContext) f = survey(); } catch (e) { f = null; }
+  if (!f) { sorry.hidden = false; box.querySelector('figure').hidden = true; return; }
+  draw();
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: light)');
+    if (mq.addEventListener) mq.addEventListener('change', draw);
+  }
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
