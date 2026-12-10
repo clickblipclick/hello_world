@@ -28547,6 +28547,123 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="lowered">
+<style>
+  #lowered { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #lowered h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #lowered p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #lowered p.lede { color: #6b7388; font-style: italic; }
+  #lowered pre { font: 0.9rem/1.15 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; margin: 1.4rem 0 1rem;
+              text-align: center; white-space: pre; }
+  #lowered pre b { font-weight: normal; color: #d9cfa6; }
+  #lowered pre i { font-style: normal; color: #4a5570; }
+  #lowered .said { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #d9cfa6;
+                border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 4.5em; }
+  #lowered .said em { display: block; font-style: normal; color: #6b7388; }
+  #lowered button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #4a5570; padding: 0.45rem 0.9rem; cursor: pointer; }
+  #lowered button:disabled { color: #4a5570; border-color: #263048; cursor: default; }
+  #lowered button:focus-visible { outline: 1px dotted #d9cfa6; outline-offset: 2px; }
+  #lowered .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #lowered h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #lowered p { color: #3d4353; }
+    #lowered p.lede, #lowered .small, #lowered .said em { color: #6a6f7d; }
+    #lowered pre, #lowered button { color: #2f6f5e; }
+    #lowered pre b, #lowered .said { color: #8a6a1f; border-color: #cfc8b6; }
+    #lowered pre i { color: #a9a493; }
+    #lowered button { border-color: #8d8a80; }
+    #lowered button:disabled { color: #a9a493; border-color: #cfc8b6; }
+  }
+  @media print {
+    #lowered h2, #lowered p, #lowered pre, #lowered pre b, #lowered pre i, #lowered .said { color: #000; border-color: #000; }
+    #lowered button { display: none; }
+  }
+</style>
+<h2>The diving bell</h2>
+<p class="lede">Slung from a davit off the edge of the page, over water. A bell, a winch, and nine fathoms of
+   cable. The winch only pays out.</p>
+<p>Each press lowers the bell a fathom. To bring it up again there is nothing on the page to press: the way up
+   is the way you would leave any place, which is <em>back</em>. Your own back, the one that came with you, at the top
+   of the window or under your thumb. One step back is one fathom wound in.</p>
+<pre id="bellshaft" aria-hidden="true"></pre>
+<p><button type="button" id="belldown">lower a fathom</button></p>
+<p class="said" id="bellsaid" role="status" aria-live="polite"></p>
+<noscript><p class="small">The winch is seized without script. The bell hangs at the rail, dry, and the sea keeps
+   what it has.</p></noscript>
+<p class="small">If you lower it and then walk off by some other road, the cable stays paid out behind you, a fathom
+   to each step you would need to retrace. The sea does not mind. It has held on to more.</p>
+<script>
+  (function () {
+    var shaft = document.getElementById('bellshaft'), down = document.getElementById('belldown'),
+        said = document.getElementById('bellsaid');
+    if (!shaft || !down || !window.history || !history.pushState) return;
+    var CABLE = 9, deepest = 0, was = 0;
+    var FOUND = [
+      ['The bell hangs at the rail, dry. The cable is on the drum.', 'Nobody has asked the sea anything yet today.'],
+      ['One fathom. The water is the colour of the page.', 'So far it is only the page, continued downward.'],
+      ['Two. Cooler. The light comes down in slats and does not stay.', 'A tilde goes past, the real kind, with a tail.'],
+      ['Three. The greeting overhead is a shadow on the ceiling now.', 'From below, the d comes first. Nothing down here has ever read it the other way.'],
+      ['Four. If you spoke now it would stay in the bell with you.', 'It would be hello. There is not air enough for more.'],
+      ['Five. Half the cable and more. The surface is a coin up there.', 'The bell swings a little. It has not been this far in some time.'],
+      ['Six. A ledge, and on it an anchor, lost.', 'Its chain went in after it. Nobody came back for either.'],
+      ['Seven. Dark enough that the bell seems to give off a little light of its own.', 'It does not. That is you, looking.'],
+      ['Eight. Something has touched the bell and stopped touching it.', 'Not the bottom. Something on its way across.'],
+      ['Nine, and sand. That is all the cable.', 'Written in the sand, in a hand that predates the page: hello world. The tide has not been able to do anything about it.']
+    ];
+    function depth() {
+      var s = history.state;
+      return s && typeof s.bell === 'number' ? Math.max(0, Math.min(CABLE, s.bell | 0)) : 0;
+    }
+    function draw(d) {
+      var rows = ['<b>o==[====]==,</b>    ', '<i>0 ~~~~~</i><b>' + (d ? '|' : 'A') + '</b><i>~~~~~</i>  '];
+      for (var f = 1; f <= CABLE; f++) {
+        var mid = f < d ? '     <b>|</b>     ' : f === d ? '    <b>/_\\</b>    ' : '           ';
+        rows.push('<i>' + f + '</i> ' + mid + '  ');
+      }
+      rows.push('<i>  ...........</i>  ');
+      shaft.innerHTML = rows.join('\n');
+    }
+    function tell(d, rose) {
+      var a = FOUND[d][0], b = FOUND[d][1];
+      if (rose && d === 0) {
+        a = 'Up, and swung in over the rail. The cable is on the drum again.';
+        b = deepest >= CABLE ? 'Inside the bell: a little of the dark, and one grain of the sand, which is an o if you look closely and is yours.'
+          : deepest > 1 ? 'Inside the bell: ' + deepest + ' fathoms of nothing, brought up carefully.'
+          : 'The bell is barely wet. It went one fathom and thought better of it.';
+      } else if (rose) {
+        a = 'Wound in to ' + d + (d === 1 ? ' fathom.' : ' fathoms.') + ' The winch did not turn. You did that.';
+        b = 'It is lighter coming up than it has any right to be.';
+      }
+      said.textContent = a + ' ';
+      var em = document.createElement('em');
+      em.textContent = b;
+      said.appendChild(em);
+    }
+    function show(announce) {
+      var d = depth();
+      if (d > deepest) deepest = d;
+      draw(d);
+      down.disabled = d >= CABLE;
+      down.textContent = d >= CABLE ? 'no more cable' : 'lower a fathom';
+      if (announce) tell(d, d < was);
+      was = d;
+    }
+    down.addEventListener('click', function () {
+      var d = depth();
+      if (d >= CABLE) return;
+      // One entry in the visitor's own history to each fathom, so that their back is the handle. The address is left as it is.
+      try { history.pushState({ bell: d + 1 }, ''); } catch (e) { down.disabled = true; return; }
+      show(true);
+    });
+    window.addEventListener('popstate', function () { show(true); });
+    was = depth();
+    show(false);
+    tell(was, false);
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
