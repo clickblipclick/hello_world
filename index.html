@@ -29143,6 +29143,123 @@ d . . h | e . . .
 <p class="small">The seasons go back where they came from after use. The geese were not borrowed. There are
    no geese; that line took them on trust as well.</p>
 </section>
+<section id="brought">
+<style>
+  /* Something of yours. The one place where the visitor hands something over the counter instead of being
+     handed it. Whatever is brought is weighed and looked through on the visitor's own machine, and goes
+     nowhere: nothing is sent, nothing is kept, and the name on it is not read out. */
+  #brought { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #brought h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #brought p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #brought p.lede { color: #6b7388; font-style: italic; }
+  #brought .pan { display: block; position: relative; margin: 1.8rem 0 1.4rem; padding: 1.5rem 1rem;
+                  border: 1px dashed #3a4560; text-align: center; color: #7fb7a4; cursor: pointer;
+                  font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; }
+  #brought .pan input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  #brought .pan:has(input:focus-visible) { outline: 2px solid #d9cfa6; outline-offset: 3px; }
+  #brought .pan.over { border-style: solid; border-color: #7fb7a4; }
+  #brought output { display: block; }
+  #brought output p { color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #brought .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #brought h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #brought p { color: #3d4353; }
+    #brought p.lede, #brought .small { color: #6a6f7d; }
+    #brought .pan { color: #2f6f5e; border-color: #b9b19c; }
+    #brought .pan.over { border-color: #2f6f5e; }
+    #brought output p { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print { #brought h2, #brought p, #brought output p { color: #000; border-color: #000; }
+                 #brought .pan { display: none; } }
+</style>
+<h2>Something of yours</h2>
+<p class="lede">Everything else here is handed to you. This is the one counter where it goes the other way.
+   Bring a thing of your own, any thing your machine keeps in a file, and set it in the pan.</p>
+<p>The world has only one weight to put in the other pan, which is the greeting: eleven bytes, the gap
+   included, the gap weighing the same as a letter. So that is the unit, and whatever you bring is told to
+   you in greetings. Then it is gone through, once, for the two words, on the chance.</p>
+<label class="pan"><input type="file" aria-describedby="brought-terms"><span>set something in the pan</span></label>
+<output role="status" aria-live="polite"></output>
+<noscript><p class="small">The scales want script to read their own needle. Without it the pan will take
+   what you offer and say nothing, like any dish.</p></noscript>
+<p class="small" id="brought-terms">It does not leave your side of the glass. Nothing is sent and nothing is
+   kept; the pan is only looked into. Its name is not asked for, and what it says, apart from the two words,
+   is not read.</p>
+<script>
+  (function () {
+    var box = document.getElementById('brought');
+    if (!box) return;
+    var pan = box.querySelector('.pan'), input = pan.querySelector('input'), out = box.querySelector('output'),
+        word = pan.querySelector('span'), times = 0, turn = 0;
+    var UNIT = 11, REACH = 8 * 1024 * 1024, WORDS = 'hello world';
+    function n(x) { try { return x.toLocaleString(); } catch (e) { return String(x); } }
+    function kind(t) {
+      return /^image\//.test(t) ? 'a picture' : /^audio\//.test(t) ? 'a sound' : /^video\//.test(t) ? 'a moving picture'
+           : /^text\//.test(t) ? 'writing' : /pdf/.test(t) ? 'a document' : /zip|tar|compress/.test(t) ? 'a parcel, tied'
+           : /^font\//.test(t) ? 'a fount' : 'a thing of no declared kind';
+    }
+    function weigh(size, what) {
+      var whole = Math.floor(size / UNIT), over = size % UNIT;
+      if (size === 0) return 'It is ' + what + ', and it weighs nothing at all. The needle did not move. An empty thing is still a thing; it was set down carefully and that was noticed.';
+      if (size < UNIT) return 'It is ' + what + ', of ' + n(size) + (size === 1 ? ' byte' : ' bytes') + '. That is lighter than the greeting. Very little is. The pans have not stood this way round before and the world is being quiet about it.';
+      if (size === UNIT) return 'It is ' + what + ', of eleven bytes exactly. The pans are level. That has been waited for, without much hope, since the scales were put up.';
+      return 'It is ' + what + ', of ' + n(size) + ' bytes. That is ' + (whole === 1 ? 'one greeting' : n(whole) + ' greetings') +
+             (over ? ' and ' + n(over) + (over === 1 ? ' byte' : ' bytes') + ' over' : ', to the byte, with nothing over') +
+             (whole >= 1000000 ? '. The world would have to say hello once a second for ' + n(Math.round(whole / 86400)) + ' days to make it up, and has the time.'
+              : whole >= 1000 ? '. The world could not say hello that many times in an afternoon, though it would begin.'
+              : '. Not so far apart, as things go.');
+    }
+    function search(bytes) {
+      // Capitals are let through as the same letters. Nothing but these eleven is looked for.
+      var first = -1, count = 0, i, j, c;
+      for (i = 0; i + UNIT <= bytes.length; i++) {
+        for (j = 0; j < UNIT; j++) {
+          c = bytes[i + j];
+          if (c >= 65 && c <= 90) c += 32;
+          if (c !== WORDS.charCodeAt(j)) break;
+        }
+        if (j === UNIT) { if (first < 0) first = i; count++; i += UNIT - 1; }
+      }
+      return { first: first, count: count };
+    }
+    function found(r, size) {
+      var short = size > REACH ? ' Only the first eight million bytes were gone through; past that it was taken on trust.' : '';
+      if (r.count === 0) return 'The two words are not in it.' + short + ' Almost nothing has them. It is no fault in the thing, and it may have them added at any time, by you, at no charge.';
+      if (r.count === 1) return 'And the two words are in it, once, beginning at byte ' + n(r.first) + '.' + short + ' You brought a hello world to the hello world. It has been waved at from the other pan.';
+      return 'And the two words are in it ' + (r.count === 2 ? 'twice' : n(r.count) + ' times') + ', the first at byte ' + n(r.first) + '.' + short + ' That is more often than the world says them itself in a sitting. It would like to know where you got it, and will not ask.';
+    }
+    function say(lines) {
+      out.textContent = '';
+      lines.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; out.appendChild(p); });
+    }
+    function take(file) {
+      if (!file) return;
+      var mine = ++turn, first = weigh(file.size, kind(file.type || ''));
+      times++;
+      word.textContent = 'take it off and set down another';
+      if (times === 4) first += ' That is four things now. The pan is not tired. It has no other callers.';
+      if (file.size < UNIT || !file.slice || !window.FileReader) { say([first]); return; }
+      say([first, 'It is being gone through.']);
+      var reader = new FileReader();
+      reader.onload = function () {
+        if (mine !== turn) return;
+        say([first, found(search(new Uint8Array(reader.result)), file.size)]);
+      };
+      reader.onerror = function () {
+        if (mine !== turn) return;
+        say([first, 'It would not open to be gone through, and was not forced.']);
+      };
+      reader.readAsArrayBuffer(file.slice(0, REACH));
+    }
+    input.addEventListener('change', function () { take(input.files && input.files[0]); });
+    // The pan takes what is dropped in it by the input lying over it; these only show that it has seen it coming.
+    pan.addEventListener('dragenter', function () { pan.classList.add('over'); });
+    pan.addEventListener('dragleave', function () { pan.classList.remove('over'); });
+    pan.addEventListener('drop', function () { pan.classList.remove('over'); });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
