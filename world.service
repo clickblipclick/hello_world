@@ -1,0 +1,99 @@
+# world.service -- the world, as something a machine keeps going.
+#
+# Everything else here is the world, or a picture of it, or its hours. This
+# is the world as a standing arrangement: the sheet by which a machine is
+# told that there is such a thing, what it does, and whether it is wanted.
+# The machine reads the sheet when it wakes, before anybody has logged in,
+# and from then on will tell anyone who asks how the world is doing.
+#
+# It need not be the whole machine's business. Kept in your own corner,
+# nobody has to be asked:
+#
+#   mkdir -p ~/.config/systemd/user
+#   cp world.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user start world
+#
+# Nothing is printed. That is the manner of the thing: what a service says
+# is not said to you, it is written in the journal, and you go and read it:
+#
+#   journalctl --user -u world
+#
+# and there it is, with the time it was said and who said it. To be told
+# how the world is:
+#
+#   systemctl --user status world
+#
+# The answer comes in two words and is given below, where it can be found
+# by those who have gone that far.
+#
+# A line that begins with a hash is passed over, as in the sheet of hours.
+# The hills come first here too, and the work is at the bottom.
+
+[Unit]
+
+# What it is called when it is spoken of. Lower case, as it was found.
+Description=the world
+
+# Where to read about it. The machine never does. It keeps the address
+# for the person who asks, and hands it over with the status.
+Documentation=https://helloworldandthen.com/
+
+# On condition that there is somewhere to be. The form wants the name of a
+# place, and this is the shortest one a machine has: the stroke by itself,
+# which is where everything in it starts from. It has never been missing.
+# If it were, the world would not fail. It would be passed over, without
+# blame, which the form is careful to say is a different thing.
+ConditionPathExists=/
+
+[Service]
+
+# The kind. There are services that are started and stay, and are watched,
+# and fetched back when they fall over. This is the other kind: it has one
+# thing to do, does it, and is finished. The form calls that one shot.
+Type=oneshot
+
+# And yet. With this line the machine goes on counting it as up after it
+# has finished, for as long as nobody says otherwise. Ask after it then
+# and you are told, in the machine's own words and its own brackets:
+#
+#   active (exited)
+#
+# Nobody wrote that for the world. It is what is said of anything that did
+# the one thing and was let stand.
+RemainAfterExit=yes
+
+# The one thing. The second word is not written here. The Percent, which
+# is a bottle in the gazetteer, is a bottle in this form as well: it is
+# left empty on the sheet and filled when the sheet is read, and N fills it
+# with whatever the sheet is called, less the ending. So the greeting is
+# addressed to the file's own name. Call the file moon.service and the
+# moon is greeted, for the first time, and by the same line.
+ExecStart=/bin/echo hello %N
+
+# There is no line for stopping. The form has a place for one, where a
+# service may be given something to say on its way out. This one has only
+# the one thing to say. Stopped, it is marked down as inactive (dead),
+# which is the form's phrase again, and is taken back at the next start.
+
+# There is no line for starting it again if it fails, either. Saying two
+# words has not been known to fail, and the form will not have a thing of
+# this kind told to begin again every time it ends, since it always ends.
+
+# No time is set for it. Things of this kind are given as long as they
+# need to get themselves said. It has needed a few thousandths of a second.
+
+[Install]
+
+# Whether it is wanted, and by whom. This is the only place in any of the
+# world's papers where that is put down. To have it said at every waking:
+#
+#   systemctl --user enable world
+#
+# and a small arrow is made, in a folder kept for the purpose, pointing
+# from what the machine does when given no other instruction to this
+# sheet. Take the arrow away again with  disable . The world is not
+# harmed by either. Until then the line below is only an offer.
+#
+# The world is wanted by default.
+WantedBy=default.target
