@@ -457,6 +457,8 @@
   #slip { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
   #slip div { max-width: 21rem; margin: 0 auto; padding: 1.4rem 1.5rem 1.2rem; background: #e6dfc9; color: #33323a;
               transform: rotate(-1.2deg); box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.45); }
+  /* On a narrow page the slip lies straighter. A long slip set askew puts its corners over the edge. */
+  @media (max-width: 26rem) { #slip div { transform: rotate(-0.4deg); } }
   #slip h2 { font-size: 0.85rem; font-weight: normal; letter-spacing: 0.35em; text-transform: uppercase;
              text-align: center; margin: 0 0 0.9rem; }
   #slip p { font-size: 0.85rem; letter-spacing: 0; line-height: 1.5; margin: 0 0 0.7rem; }
@@ -18275,6 +18277,8 @@ it has of being finished, and also the only way it has of being stuck.</p>
   #stores pre { margin: 1.4rem 0 0.4rem; color: #5a6278; text-align: center; user-select: none;
                 font: 0.95rem/1.2 ui-monospace, Menlo, Consolas, monospace; }
   #stores pre b { font-weight: normal; color: #d9cfa6; }
+  /* A narrow hold takes the same ten casks, coopered smaller. */
+  @media (max-width: 26rem) { #stores pre { font-size: 3.4vw; } }
   #stores pre i { font-style: normal; color: #7fb7a4; }
   #stores .chalk { text-align: center; font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388;
                    letter-spacing: 0.05em; margin: 0 0 1.2rem; }
@@ -19316,6 +19320,8 @@ it has of being finished, and also the only way it has of being stuck.</p>
   #vane p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
   #vane p.lede { color: #6b7388; font-style: italic; }
   #vane svg { display: block; width: 13rem; max-width: 100%; height: auto; margin: 1.6rem auto 0.6rem; overflow: visible; }
+  /* The arm may swing out past its plate, but not past the edge of the page, where it would drag the whole page sideways after it. */
+  #vane { overflow-x: clip; }
   #vane .iron { stroke: #6b7388; stroke-width: 2; fill: none; stroke-linecap: round; }
   #vane .pt { fill: #6b7388; font: 13px Georgia, serif; text-anchor: middle; letter-spacing: 0; }
   #vane .arrow { stroke: #d9cfa6; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -26495,6 +26501,8 @@ o             </span></button>
   #conjuror .table { font: 1.7rem/1 ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; text-align: center;
                      border: 1px solid #263048; padding: 1.4rem 0.4rem; margin: 1.2rem 0 1rem; white-space: pre; }
   #conjuror .table b { font-weight: normal; display: inline-block; width: 1.25em; transition: color 0.6s; }
+  /* Ten letters abreast want more room than a narrow glass has. On one they stand closer, and are still ten. */
+  @media (max-width: 26rem) { #conjuror .table { font-size: 6vw; } }
   #conjuror .table b.gone { color: #2c3650; text-decoration: line-through; }
   #conjuror .table b.last { color: #d9cfa6; }
   #conjuror output { display: block; min-height: 6.3rem; font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #d9cfa6;
