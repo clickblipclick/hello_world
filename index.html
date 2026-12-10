@@ -28570,6 +28570,178 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="colony">
+<style>
+  /* The colony. The greeting is set down on squared paper and the paper is given one rule, the old one:
+     a mark with two or three neighbours stays, an empty square with exactly three gets a mark, and
+     everything else is rubbed out. Nothing after that is decided by anybody. */
+  #colony { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #colony h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #colony p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #colony p.lede { color: #6b7388; font-style: italic; }
+  #colony pre { font: min(0.95rem, 3.3vw)/1 ui-monospace, Menlo, Consolas, monospace; color: #263048;
+                margin: 1.4rem 0 0.6rem; white-space: pre; overflow: hidden; user-select: none; }
+  #colony pre b { font-weight: normal; color: #7fb7a4; }
+  #colony pre b.new { color: #d9cfa6; }
+  #colony .tally { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #6b7388;
+                   margin: 0 0 1rem; }
+  #colony .said { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #d9cfa6;
+                  border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 3em; }
+  #colony button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                   background: none; border: 1px solid #4a5570; padding: 0.45rem 0.9rem; margin: 0 0.4rem 0.5rem 0;
+                   cursor: pointer; }
+  #colony button:hover { border-color: #7fb7a4; }
+  #colony button:focus-visible { outline: 1px dotted #d9cfa6; outline-offset: 2px; }
+  #colony .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #colony h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #colony p { color: #3d4353; }
+    #colony p.lede, #colony .small, #colony .tally { color: #6a6f7d; }
+    #colony pre { color: #d8d2c2; }
+    #colony pre b, #colony button { color: #2f6f5e; }
+    #colony pre b.new, #colony .said { color: #8a6a1f; border-color: #cfc8b6; }
+    #colony button { border-color: #8d8a80; }
+  }
+  @media print { #colony button { display: none; } #colony pre { color: #bbb; } #colony pre b { color: #000; } }
+</style>
+<h2>The colony</h2>
+<p class="lede">The greeting, written in a hundred and nineteen marks on squared paper, and then left to
+   the neighbours.</p>
+<p>There is a rule for squared paper that was worked out with counters on a floor. A mark with two or three
+   marks touching it is kept. An empty square touched by exactly three is filled. Every other mark is lonely
+   or crowded, and is taken off. All of it happens at once, and then it happens again. Whoever wrote the first
+   sheet has no further say.</p>
+<pre id="colonygrid" aria-hidden="true">........................................
+........................................
+........................................
+.....<b>#</b>............<b>##</b>....<b>##</b>..............
+.....<b>#</b>.............<b>#</b>.....<b>#</b>..............
+.....<b>#</b>.<b>##</b>...<b>###</b>....<b>#</b>.....<b>#</b>....<b>###</b>.......
+.....<b>##</b>..<b>#</b>.<b>#</b>...<b>#</b>...<b>#</b>.....<b>#</b>...<b>#</b>...<b>#</b>......
+.....<b>#</b>...<b>#</b>.<b>#####</b>...<b>#</b>.....<b>#</b>...<b>#</b>...<b>#</b>......
+.....<b>#</b>...<b>#</b>.<b>#</b>.......<b>#</b>.....<b>#</b>...<b>#</b>...<b>#</b>......
+.....<b>#</b>...<b>#</b>..<b>###</b>...<b>###</b>...<b>###</b>...<b>###</b>.......
+........................................
+........................................
+........................................
+........................................
+........................<b>##</b>.......<b>#</b>......
+.........................<b>#</b>.......<b>#</b>......
+.....<b>#</b>...<b>#</b>..<b>###</b>..<b>#</b>.<b>##</b>....<b>#</b>....<b>##</b>.<b>#</b>......
+.....<b>#</b>...<b>#</b>.<b>#</b>...<b>#</b>.<b>##</b>..<b>#</b>...<b>#</b>...<b>#</b>..<b>##</b>......
+.....<b>#</b>.<b>#</b>.<b>#</b>.<b>#</b>...<b>#</b>.<b>#</b>.......<b>#</b>...<b>#</b>...<b>#</b>......
+.....<b>#</b>.<b>#</b>.<b>#</b>.<b>#</b>...<b>#</b>.<b>#</b>.......<b>#</b>...<b>#</b>...<b>#</b>......
+......<b>#</b>.<b>#</b>...<b>###</b>..<b>#</b>......<b>###</b>...<b>####</b>......
+........................................
+........................................
+........................................
+</pre>
+<p class="tally" id="colonytally">generation 0 &middot; 119 marks</p>
+<p class="said" id="colonysaid" role="status" aria-live="polite">The first sheet. It has not been asked to do anything yet.</p>
+<p><button type="button" id="colonystep" hidden>one generation</button><button type="button" id="colonyrun" hidden>let it run</button><button type="button" id="colonyagain" hidden>write it out again</button></p>
+<p class="small">The paper has no edge. What goes off the right comes back on the left, and the top is the
+   floor of the bottom, so nothing escapes and nothing arrives. It is a small world and a round one, and the
+   greeting was meant for it.</p>
+<p class="small">The same sheet comes out the same way every time. That is the whole of the rule&rsquo;s
+   character: it has no moods. How it ends was settled when the last stroke of the <i>d</i> was put down,
+   and is not written here.</p>
+<noscript><p class="small">Without the current the sheet stays at the first generation, which is the only
+   one anybody wrote. It can be done by hand, with a pencil and a second sheet. Allow an evening for each
+   of the first three, and then it gets quicker, because there is less.</p></noscript>
+<script>
+// The colony. One rule, applied to the whole sheet at once, on paper joined at its edges.
+(function () {
+  var pre = document.getElementById('colonygrid'), tally = document.getElementById('colonytally');
+  var said = document.getElementById('colonysaid'), one = document.getElementById('colonystep');
+  var run = document.getElementById('colonyrun'), again = document.getElementById('colonyagain');
+  if (!pre || !tally || !said || !one || !run || !again) return;
+  var W = 40, H = 24;
+  // Generation nought is read off the page itself, so that the script and the sheet cannot disagree.
+  var first = pre.textContent.replace(/\n/g, '');
+  if (first.length !== W * H) return;
+  var g, born, gen, timer = 0, settled, past;
+  function fresh() {
+    g = []; born = [];
+    for (var i = 0; i < W * H; i++) { g[i] = first.charAt(i) === '#' ? 1 : 0; born[i] = 0; }
+    gen = 0; settled = 0; past = {};
+  }
+  function count() { var n = 0; for (var i = 0; i < g.length; i++) n += g[i]; return n; }
+  function draw() {
+    var s = '', open = '';
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var i = y * W + x, kind = !g[i] ? '' : born[i] ? 'n' : 'o';
+        if (kind !== open) { s += (open ? '</b>' : '') + (kind === 'n' ? '<b class="new">' : kind === 'o' ? '<b>' : ''); open = kind; }
+        s += g[i] ? '#' : '.';
+      }
+      if (open) { s += '</b>'; open = ''; }
+      s += '\n';
+    }
+    pre.innerHTML = s;
+    var n = count();
+    tally.textContent = 'generation ' + gen + ' · ' + n + (n === 1 ? ' mark' : ' marks');
+  }
+  function remark() {
+    var n = count();
+    if (settled) return;
+    if (gen === 1) return 'One generation, and it can no longer be read. It was a greeting for exactly as long as nobody applied the rule.';
+    if (gen === 2) return 'Fewer already. The straight strokes went first. The rule has no use for a line three thick or one thin.';
+    if (gen === 3) return 'More again. It is not dying, then. It is deciding.';
+    if (gen === 10) return 'Ten. The two words have met in the middle, which they never did when they were words.';
+    if (gen === 25) return 'Nobody is steering this. Every square only ever looks at the eight around it.';
+    if (gen === 50) return 'Fifty. Some of what is here has stopped changing and is waiting to see if the rest will leave it alone.';
+    if (gen === 100) return 'A hundred. ' + n + ' marks left of a hundred and nineteen. None of them is one of the first ones, in any sense that could be checked.';
+    if (gen === 150) return 'Most of the paper is quiet. There is one argument still going on, and it is a small one.';
+    return '';
+  }
+  function tell(t) { if (t) said.textContent = t; }
+  function hold() { clearInterval(timer); timer = 0; run.textContent = 'let it run'; }
+  function step() {
+    var key = g.join('');
+    if (!(key in past)) past[key] = gen;
+    var next = [], nb = [];
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var c = 0, i = y * W + x;
+      for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++)
+        if (dx || dy) c += g[((y + dy + H) % H) * W + (x + dx + W) % W];
+      next[i] = (c === 3 || (c === 2 && g[i])) ? 1 : 0;
+      nb[i] = next[i] && !g[i] ? 1 : 0;
+    }
+    g = next; born = nb; gen++;
+    draw();
+    key = g.join('');
+    if (!settled && key in past) {
+      settled = gen;
+      var beat = gen - past[key], n = count();
+      hold();
+      tell(n === 0 ? 'Generation ' + gen + ', and the paper is clean. This was not expected, and you should check the rule.'
+         : beat === 1 ? 'Generation ' + gen + ', and nothing will move again. ' + n + ' marks, each with the right number of neighbours, for good.'
+         : 'Generation ' + gen + ', and it has been here before. Four squares of four that will never change, and three marks in a row that turn on the spot, across and down, across and down. Nineteen marks. That is what the greeting comes to when it is left alone: four full stops and something still waving.');
+      return;
+    }
+    tell(remark());
+    if (settled && timer && gen >= settled + 12) {
+      hold();
+      tell('It will do this for as long as it is asked. You have seen both halves of it. The paper has been put down.');
+    }
+  }
+  fresh();
+  one.hidden = run.hidden = again.hidden = false;
+  one.addEventListener('click', function () { hold(); step(); });
+  run.addEventListener('click', function () {
+    if (timer) { hold(); tell('Held at generation ' + gen + '. Nothing happens between generations. There is no between.'); return; }
+    run.textContent = 'hold it there';
+    timer = setInterval(step, 140);
+  });
+  again.addEventListener('click', function () {
+    hold(); fresh(); draw();
+    tell('Written out again, the same hundred and nineteen. It does not remember what became of it, which is a mercy, since it is about to happen again.');
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && timer) hold(); });
+})();
+</script>
+</section>
 <section id="lowered">
 <style>
   #lowered { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
