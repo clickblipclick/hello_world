@@ -29025,6 +29025,71 @@ d . . h | e . . .
 })();
 </script>
 </section>
+<section id="cutting">
+<style>
+  /* The cutting. A photograph as a newspaper prints one: no greys, only black dots of different sizes on a
+     regular screen. Nothing here is drawn dot by dot and nothing is scripted. There is a grey picture, laid
+     half-strength over a field of soft spots, and the whole is then forced to pure black or pure white, so that
+     each spot survives only as far out as the picture above it was dark. Newsprint, and so the same colour
+     at every hour. Close to, which is how it is first shown, it is not a picture of anything. */
+  #cutting { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #cutting h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #cutting p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #cutting p.lede { color: #6b7388; font-style: italic; }
+  #cutting .plate { position: relative; aspect-ratio: 4 / 3; overflow: hidden; margin: 1.6rem 0 0.5rem; background: #fff;
+                    filter: contrast(40) sepia(0.4) brightness(0.88); }
+  #cutting .zoom { position: absolute; inset: 0; transform: scale(7); transform-origin: 39% 31%;
+                   transition: transform 1.6s cubic-bezier(0.6, 0, 0.2, 1); }
+  #cutting .zoom::before { content: ""; position: absolute; inset: -50%; rotate: 45deg;
+                           background: radial-gradient(closest-side, #000, #fff) 0 0 / 6px 6px; }
+  #cutting .shot { position: absolute; inset: 0; opacity: 0.5; display: grid; place-content: center; justify-items: center;
+                   gap: 6%; background: linear-gradient(#d2d2d2, #f4f4f4 62%, #b4b4b4 62.5%, #dcdcdc); }
+  #cutting .ball { display: block; width: 9.5rem; max-width: 42vw; aspect-ratio: 1; border-radius: 50%; filter: blur(1px);
+                   background: radial-gradient(circle at 34% 30%, #f2f2f2, #8a8a8a 48%, #1a1a1a 78%, #000); }
+  #cutting .shot b { font: 900 2.6rem/1 Arial, Helvetica, sans-serif; letter-spacing: 0.02em; color: #0a0a0a;
+                     filter: blur(0.6px); white-space: nowrap; }
+  @media (max-width: 26rem) { #cutting .shot b { font-size: 11vw; } }
+  #cutting:has(.arm input:checked) .zoom { transform: none; }
+  #cutting .credit { font: 0.7rem/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+                     color: #6b7388; margin: 0 0 1.2rem; }
+  #cutting .arm { display: flex; align-items: center; gap: 0.7rem; color: #b9b6ac; cursor: pointer; margin: 0 0 1rem; }
+  #cutting .arm input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: #7fb7a4; cursor: pointer; }
+  #cutting .said { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em; color: #d9cfa6;
+                   border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #cutting .far, #cutting:has(.arm input:checked) .near { display: none; }
+  #cutting:has(.arm input:checked) .far { display: block; }
+  #cutting .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #cutting .zoom { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #cutting h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #cutting p, #cutting .arm { color: #3d4353; }
+    #cutting p.lede, #cutting .small, #cutting .credit { color: #6a6f7d; }
+    #cutting .arm input { accent-color: #2f6f5e; }
+    #cutting .said { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print { #cutting h2, #cutting p, #cutting .said, #cutting .credit { color: #000; border-color: #000; }
+                 #cutting .arm, #cutting .near { display: none; } #cutting .far { display: block; }
+                 #cutting .zoom { transform: none; } }
+</style>
+<h2>The cutting</h2>
+<p class="lede">The world was in the paper once. Somebody cut the photograph out and kept it, and kept it too
+   near the eye, which is how it is handed to you.</p>
+<p>A newspaper has one ink and no way of thinning it. It cannot print a grey. What it prints instead is a
+   great many black spots in strict rows, fat ones where the picture was dark and thin ones where it was pale,
+   and it leaves the grey to be made by whoever is reading, at a suitable distance, without being asked.</p>
+<div class="plate" role="img" aria-label="A newspaper photograph made entirely of black dots. Held close it is only dots. At arm's length it is a shaded ball standing on a line, with the words hello world printed under it.">
+  <div class="zoom"><div class="shot" aria-hidden="true"><i class="ball"></i><b>hello world</b></div></div>
+</div>
+<p class="credit">The world, yesterday. Photograph: staff.</p>
+<label class="arm"><input type="checkbox"> <span>hold it at arm's length</span></label>
+<p class="said near">Spots. Some larger than others. This is everything the paper knows about the world, and
+   from here it is plainly not enough.</p>
+<p class="said far">There it is. No spot was added and none was moved. The round thing and the two words are not
+   on the paper: they are done at your end, and are yours to keep.</p>
+<p class="small">Bring it close again and it goes back to being honest. The caption is set in real type, and
+   is the only part of the cutting that says the same thing at any distance.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
