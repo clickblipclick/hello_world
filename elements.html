@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the elements · hello world</title>
+<meta name="description" content="Everything the world and its greeting are made of, set out in a table by kind and by the hour, each with the number the machine keeps for it. One place has been left empty.">
+<link rel="icon" href="icon.svg">
+<style>
+  /* A wall chart. Everything on the main page is made of nineteen marks, and each mark has a number that was
+     not made up here: it is the one every machine has kept for it since before there were screens. No script.
+     The numbers are true and can be checked against any chart of the codes. */
+  html { background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  body { margin: 0; }
+  main { max-width: 34rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1, h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+           color: #7fb7a4; margin: 0 0 0.6rem; }
+  h2 { font-size: 0.85rem; margin-top: 2.4rem; }
+  p { font-size: 1rem; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  p.lede { color: #6b7388; font-style: italic; margin-bottom: 2rem; }
+  p.small { font-size: 0.85rem; font-style: italic; color: #6b7388; }
+  code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  .chart { overflow-x: auto; margin: 2rem 0 0.6rem; }
+  table { border-collapse: separate; border-spacing: 4px; margin: 0 auto; }
+  caption { caption-side: bottom; padding-top: 0.8rem; font-size: 0.8rem; font-style: italic; color: #6b7388; }
+  th { font: 0.62rem ui-monospace, Menlo, Consolas, monospace; font-weight: normal; letter-spacing: 0.12em;
+       text-transform: uppercase; color: #6b7388; padding: 0 0.2rem 0.3rem; vertical-align: bottom; }
+  th[scope="row"] { text-align: right; padding: 0 0.5rem 0 0; vertical-align: middle; white-space: nowrap; }
+  td { width: 4.2rem; height: 4.6rem; padding: 0; box-sizing: border-box; border: 1px solid #263048;
+       text-align: center; vertical-align: top; }
+  td.none { border: 0; }
+  td.gap { border-style: dashed; border-color: #6b7388; }
+  td small { display: block; text-align: left; padding: 0.25rem 0.35rem 0;
+             font: 0.62rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  td b { display: block; font: 1.5rem/1.25 ui-monospace, Menlo, Consolas, monospace; font-weight: normal;
+         color: #7fb7a4; white-space: pre; }
+  td i { display: block; font-size: 0.68rem; color: #b9b6ac; padding: 0 0.15rem; line-height: 1.2; }
+  td.sea b { color: #6fa3c7; }
+  td.ice b { color: #e8e6df; }
+  td.one b, td.say b { color: #d9cfa6; }
+  td.both { border-color: #d9cfa6; }
+  td.gap b, td.gap i { color: #6b7388; }
+  footer { margin-top: 2.6rem; font-size: 0.85rem; font-style: italic; color: #6b7388; }
+  a { color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    html { background: #f1ecdf; color: #1d2433; }
+    h1, h2, a, td b { color: #2f6f5e; }
+    p, td i { color: #3d4353; }
+    p.lede, p.small, caption, th, td small, footer, td.gap b, td.gap i { color: #6a6f7d; }
+    td { border-color: #cfc8b6; }
+    td.gap { border-color: #6a6f7d; }
+    td.sea b { color: #2c5f86; }
+    td.ice b { color: #1d2433; }
+    td.one b, td.say b, code { color: #8a6a1f; }
+    td.both { border-color: #8a6a1f; }
+  }
+  @media print {
+    html { background: #fff; }
+    main { max-width: none; padding: 0; }
+    h1, h2, p, p.lede, p.small, caption, th, td small, td b, td i, code, footer, a { color: #000 !important; }
+    td { border-color: #000; }
+    .chart { overflow: visible; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The elements</h1>
+<p class="lede">Everything on the round page is made of nineteen things. They have been sorted, as such things
+   are, into a table, and hung on the wall of a room where nobody is taught.</p>
+<p>Each has a number in its corner. The numbers were not given out here. They are the ones your machine
+   keeps for these marks and has always kept, and it would give the same nineteen numbers if asked
+   in any country. The chart only puts them where they can be seen.</p>
+<p>Across, the marks are sorted by kind. Down, they are sorted by the hour: what a thing is made of when the
+   light is on it, what it is made of as the light goes, and what it is made of in the dark. Sea is three
+   things. So is land. Nobody on the world has noticed, because nobody there has stood in two hours at once.</p>
+
+<div class="chart">
+<table>
+<caption>The world. Twelve marks and one place kept.</caption>
+<thead>
+<tr><td class="none"></td><th scope="col">Room</th><th scope="col">Waters</th><th scope="col">Lands</th><th scope="col">Ices</th><th scope="col">Singles</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">in the light</th>
+  <td><small>32</small><b> </b><i>Space</i></td>
+  <td class="sea"><small>126</small><b>~</b><i>Tilde</i></td>
+  <td><small>35</small><b>#</b><i>Hash</i></td>
+  <td class="ice"><small>42</small><b>*</b><i>Star</i></td>
+  <td class="one"><small>64</small><b>@</b><i>Moon</i></td></tr>
+<tr><th scope="row">as it goes</th>
+  <td class="none"></td>
+  <td class="sea"><small>45</small><b>-</b><i>Flat</i></td>
+  <td class="both"><small>111</small><b>o</b><i>Oland</i></td>
+  <td class="gap"><small>&nbsp;</small><b>?</b><i>not found</i></td>
+  <td class="one"><small>94</small><b>^</b><i>Caret</i></td></tr>
+<tr><th scope="row">in the dark</th>
+  <td class="none"></td>
+  <td class="sea"><small>46</small><b>.</b><i>Full stop</i></td>
+  <td><small>58</small><b>:</b><i>Colon</i></td>
+  <td class="ice"><small>43</small><b>+</b><i>Plus</i></td>
+  <td class="one"><small>33</small><b>!</b><i>Flag</i></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="chart">
+<table>
+<caption>The greeting, set apart underneath, as is the custom with a row that would make the table too wide.</caption>
+<tbody>
+<tr>
+  <td class="say"><small>104</small><b>h</b><i>Aitch</i></td>
+  <td class="say"><small>101</small><b>e</b><i>E</i></td>
+  <td class="say"><small>108</small><b>l</b><i>El</i></td>
+  <td class="say both"><small>111</small><b>o</b><i>O</i></td>
+  <td class="say"><small>119</small><b>w</b><i>Double-u</i></td>
+  <td class="say"><small>114</small><b>r</b><i>Ar</i></td>
+  <td class="say"><small>100</small><b>d</b><i>Dee</i></td>
+  <td class="say gap"><small>44</small><b>,</b><i>Comma</i></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>The place kept</h2>
+<p>Ice has two forms where sea and land have three. There is a star for ice in the light and a plus for ice in
+   the dark, and between them, where ice at dusk ought to be, the chart has a box with dashes round it.
+   Whoever drew it up left the box open, on the old principle that a gap in a good table is a thing not yet
+   found, not a fault in the table.</p>
+<p>Its properties can be given in advance. It will be paler than a star and firmer than a plus. Its number will
+   lie between 33 and 126, since everything that shows does. It will be found, if it is found, at one of the
+   two ends of the world at the moment the day leaves it, by somebody who was looking at something else.</p>
+
+<h2>The one in both</h2>
+<p>The box with the bright edge appears twice and is the same thing both times. Number 111 is land at dusk,
+   where it is called Oland, and it is also the only vowel the greeting uses twice. No other mark is found
+   both in the world and in what is said to it. The whole of the connection between the two, chemically
+   speaking, is an <code>o</code>.</p>
+
+<h2>Weights</h2>
+<p>The lightest thing that shows is the space, at 32, and it shows by not showing. The heaviest is the lit sea,
+   at 126. There is one number above that, 127, and it is not a mark. It is the instruction to rub out. So the
+   sea is the last thing there is before nothing, which anyone who has stood at the edge of one could have
+   told the makers of the code.</p>
+<p>Added up, <code>hello</code> comes to 532 and <code>world</code> to 552. The world is the heavier by twenty,
+   as it should be. The space between them is 32 and the whole greeting 1,116. With the comma in it would be
+   1,160, and that is why the comma has dashes round it as well: it is in the tables, and has a number, and has
+   not been observed at the top of the page.</p>
+<p>The capitals are not separate elements. Each is its small letter with exactly 32 taken off, which is the
+   weight of one space. A greeting shouted in capitals is therefore lighter than one said plainly, by ten
+   spaces, and this is thought to be why it carries.</p>
+
+<h2>Notes for whoever is taking the class</h2>
+<p>The letters are not hung in order of weight. In order of weight they read <code>dehlorw</code>, which was
+   tried on one visitor and did not get an answer.</p>
+<p>The last column does not keep to the rows. A moon, a ship and a flag are the same at any hour, and were put
+   down the side because there was a side.</p>
+<p>Below 32 there are thirty-two more numbers and none of them can be seen. One rings a bell. One goes back to
+   the start of the line. The world uses a single one of them, the one that ends a line and begins the next, some
+   twenty times a turn, and it is the only reason the world is round and not one long row.</p>
+<p class="small">Nothing here is radioactive. The marks do not decay. A tilde set down when the code was agreed
+   is still a tilde, number 126, and has by now outlasted most of the machines that were told about it.</p>
+<footer>The compound is <a href="./">hello world</a>. It has not been separated before and would rather be put back.</footer>
+</main>
+</body>
+</html>
