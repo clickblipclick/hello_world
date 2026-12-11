@@ -30655,6 +30655,151 @@ d . . h | e . . .
 <p class="small">The dot in the middle is not a full stop. It is where the pen was when there was no more
    paper inside the line, and it is still down.</p>
 </section>
+<section id="skipping">
+<style>
+  /* A skipping rope, turned by the two tall letters of the greeting, with the round one in the middle of it.
+     The rope is one curve whose belly goes over and under. The o gets off the ground when asked and not
+     otherwise. If the rope comes under while the o is up, that is one; if it comes under while the o is
+     standing there, that is the end of the count and the o steps out to think about it. */
+  #skipping { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #skipping h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #skipping p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #skipping p.lede { color: #6b7388; font-style: italic; }
+  #skipping .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #skipping svg { display: block; width: 100%; max-width: 24rem; height: auto; margin: 1.4rem auto 0.6rem; overflow: visible; }
+  #skipping svg text { font: 34px Georgia, serif; fill: #e8e6df; text-anchor: middle; }
+  #skipping svg path { fill: none; stroke: #d9cfa6; stroke-width: 1.6; stroke-linecap: round; }
+  #skipping svg line { stroke: #263048; stroke-width: 1; }
+  #skipping ol { list-style: none; padding: 0; margin: 1.2rem 0; text-align: center; font-style: italic;
+             line-height: 1.7; color: #8f93a3; }
+  #skipping ol li.now { color: #d9cfa6; }
+  #skipping button { display: block; margin: 0 auto 1rem; padding: 0.5em 1.6em; background: none; cursor: pointer;
+                 border: 1px solid #7fb7a4; border-radius: 2px; color: #7fb7a4; touch-action: manipulation;
+                 font: 0.85rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; }
+  #skipping button:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 3px; }
+  #skipping output { display: block; min-height: 3.2em; text-align: center; color: #7fb7a4;
+                 font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+  @media (prefers-reduced-motion: reduce) { #skipping button, #skipping output { display: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #skipping h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #skipping p { color: #3d4353; }
+    #skipping p.lede, #skipping .small, #skipping ol { color: #6a6f7d; }
+    #skipping svg text { fill: #1c2233; }
+    #skipping svg path { stroke: #8a6a1f; }
+    #skipping svg line { stroke: #cfc8b6; }
+    #skipping ol li.now { color: #8a6a1f; }
+    #skipping button, #skipping output { color: #2f6f5e; border-color: #2f6f5e; }
+  }
+  @media print {
+    #skipping h2, #skipping p, #skipping .small, #skipping ol, #skipping ol li.now { color: #000; border-color: #000; }
+    #skipping svg text { fill: #000; }
+    #skipping svg path, #skipping svg line { stroke: #000; }
+    #skipping button, #skipping output { display: none; }
+    #skipping { break-inside: avoid; }
+  }
+</style>
+<h2>The skipping rope</h2>
+<p class="lede">The greeting has two letters in it tall enough to turn a rope, standing side by side with
+   nothing to do. They have been moved apart and given the ends. The o has been sent into the middle.</p>
+<svg viewBox="0 0 300 130" role="img" aria-label="Two letter l's holding a rope between them, and an o standing where it will come down.">
+  <line x1="10" y1="112" x2="290" y2="112"/>
+  <path id="skipline" d="M44 62 Q150 -28 256 62"/>
+  <text x="38" y="110">l</text>
+  <text x="262" y="110">l</text>
+  <text id="skipo" x="150" y="110">o</text>
+</svg>
+<button type="button" id="skipjump">jump</button>
+<output id="skipsaid" for="skipjump">the rope is over the top. the first jump sets it going.</output>
+<ol id="skipchant">
+  <li>Hello, world, and turn about,</li>
+  <li>one end in and one end out.</li>
+  <li>Round the sun and round the pole,</li>
+  <li>over the hill and under the sole.</li>
+  <li>Tell me, tell me, if you can,</li>
+  <li>how many times since it began?</li>
+</ol>
+<p>That is the rhyme, and it is said one line to a turn. When the lines run out the counting starts, and
+   goes on for as long as the o keeps clear, which is the only part of the rhyme anybody has ever wanted
+   to hear. The rope gets a little quicker as the numbers get bigger. Nobody decided that. It is what
+   happens to anything two people are doing with their arms while a third is watched.</p>
+<p class="small">The h and the e were asked and said they would rather hold the coats. The other o is
+   keeping count, and is not to be trusted past thirty.</p>
+<script>
+  (function () {
+    var sec = document.getElementById("skipping"), line = document.getElementById("skipline"),
+        o = document.getElementById("skipo"), btn = document.getElementById("skipjump"),
+        said = document.getElementById("skipsaid"), chant = document.getElementById("skipchant");
+    if (!sec || !line || !o || !btn || !said || !chant || !window.requestAnimationFrame) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var lines = chant.children, names = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+          'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen',
+          'nineteen', 'twenty'],
+        turning = false, seen = true, frame = 0, last = 0, angle = Math.PI, turns = 0, best = 0, up = -1e9, UP = 460;
+    function name(n) { return n <= 20 ? names[n] : String(n); }
+    function mark(i) {
+      for (var k = 0; k < lines.length; k++) lines[k].className = k === i ? 'now' : '';
+    }
+    function draw(now) {
+      // The belly of the rope: straight up at half a turn, under the feet at none.
+      var c = Math.cos(angle), y = 62 + 90 * c, t = now - up, lift = t >= 0 && t < UP ? Math.sin(Math.PI * t / UP) * 26 : 0;
+      line.setAttribute('d', 'M44 62 Q150 ' + y.toFixed(1) + ' 256 62');
+      line.style.opacity = Math.sin(angle) > 0 ? '1' : '0.45';
+      o.setAttribute('y', (110 - lift).toFixed(1));
+    }
+    function out(now) {
+      var n = turns - lines.length;
+      turning = false; angle = Math.PI; mark(-1);
+      if (turns > best) best = turns;
+      said.textContent = turns === 0 ? 'out before the first word. the rope has gone back over the top to wait.'
+        : n <= 0 ? 'out on line ' + name(turns) + ' of the rhyme, before the counting. the tall letters have seen worse.'
+        : 'out at ' + name(n) + '. the rope does not mind. it has gone back over the top to wait.';
+      turns = 0;
+      btn.textContent = 'jump in again';
+    }
+    function tick(now) {
+      frame = 0;
+      var dt = Math.min(now - last, 60), period = Math.max(880, 1500 - 22 * turns), before = angle;
+      last = now;
+      if (turning) {
+        angle += dt * 2 * Math.PI / period;
+        if (before < 2 * Math.PI && angle >= 2 * Math.PI) {
+          angle -= 2 * Math.PI;
+          var t = now - up;
+          if (t > 30 && t < UP - 30) {
+            turns++;
+            if (turns <= lines.length) { mark(turns - 1); said.textContent = ''; }
+            else { mark(-1); said.textContent = name(turns - lines.length); }
+          } else out(now);
+        }
+      }
+      draw(now);
+      if (seen && (turning || now - up < UP)) frame = requestAnimationFrame(tick);
+    }
+    function go() { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
+    btn.addEventListener('click', function () {
+      var now = performance.now();
+      if (now - up < UP) return;
+      if (!turning) {
+        // Running in: the rope sets off from the top, and the o has three quarters of a turn to find its feet.
+        turning = true; angle = Math.PI; turns = 0; up = -1e9; btn.textContent = 'jump';
+        said.textContent = 'it is coming round. jump when it comes under.';
+        go();
+        return;
+      }
+      up = now;
+      go();
+    });
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) {
+      seen = e[e.length - 1].isIntersecting;
+      // Nobody skips unwatched. The rope is put down where it was and picked up again from the top.
+      if (!seen && turning) out(performance.now());
+      else if (seen && turning) go();
+    }).observe(sec);
+    draw(0);
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
