@@ -32173,6 +32173,158 @@ d . . h | e . . .
 <p class="small">Ten letters. The edge of a stone weathers first, being the part that sticks out, and so the
    writing goes before the stone does. The same is expected here.</p>
 </section>
+<section id="hive">
+<style>
+  /* The hive. One bee on the comb, telling the others where the world is, in the only two ways a bee has. */
+  #hive { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #hive h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #hive p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #hive p.lede { color: #6b7388; font-style: italic; }
+  #hive svg { display: block; width: 15rem; max-width: 100%; height: auto; margin: 1.6rem auto 0.8rem; overflow: hidden; }
+  #hive .cell { fill: none; stroke: #263048; stroke-width: 1; }
+  #hive .way { fill: none; stroke: #6b7388; stroke-width: 0.8; stroke-dasharray: 2 4; }
+  #hive .body { fill: #d9cfa6; }
+  #hive .band { stroke: #0d1321; stroke-width: 1.6; }
+  #hive .wing { fill: #e8e6df; opacity: 0.45; }
+  #hive .says { min-height: 6.2em; color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #hive button { display: block; margin: 0 auto 1.4rem; padding: 0.45rem 1rem; background: none; cursor: pointer;
+                 border: 1px solid #263048; color: #7fb7a4; font: 0.75rem ui-monospace, Menlo, Consolas, monospace;
+                 letter-spacing: 0.08em; }
+  #hive button:hover, #hive button:focus-visible { border-color: #7fb7a4; }
+  #hive .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #hive .small a { color: inherit; }
+  @media screen and (prefers-color-scheme: light) {
+    #hive h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #hive p { color: #3d4353; }
+    #hive p.lede, #hive .small { color: #6a6f7d; }
+    #hive .cell { stroke: #cfc8b6; }
+    #hive .way { stroke: #6a6f7d; }
+    #hive .body { fill: #b98a1c; }
+    #hive .band { stroke: #2a2416; }
+    #hive .wing { fill: #6a6f7d; }
+    #hive .says { color: #8a6a1f; border-color: #cfc8b6; }
+    #hive button { color: #2f6f5e; border-color: #cfc8b6; }
+  }
+  @media print {
+    #hive h2, #hive p { color: #000; border-color: #000; }
+    #hive button { display: none; }
+  }
+</style>
+<h2>The hive</h2>
+<p class="lede">A bee that has found something worth the trip comes home and says where it is. She has no
+   word for it and no map. She has a wall of wax in the dark, and her own feet.</p>
+<p>If the thing is close she runs in a circle, turns, and runs the circle the other way. This means only
+   <i>go out, it is right there</i>, and gives no direction, none being needed. If it is far she does
+   something better. She runs a short straight line, shaking, then circles back to where she began and runs
+   the line again. The line is the message. Its slant from straight up is the slant of the journey from the
+   sun, and the time she spends shaking is the distance: about a second for every kilometre.</p>
+<svg id="hive-comb" viewBox="0 0 200 180" role="img" aria-label="a piece of honeycomb with one bee on it, dancing">
+  <g id="hive-cells"></g>
+  <path class="way" id="hive-way" d=""/>
+  <g id="hive-bee">
+    <ellipse class="wing" cx="-2" cy="-5" rx="5" ry="2.6" transform="rotate(-25 -2 -5)"/>
+    <ellipse class="wing" cx="-2" cy="5" rx="5" ry="2.6" transform="rotate(25 -2 5)"/>
+    <ellipse class="body" cx="0" cy="0" rx="7" ry="3.6"/>
+    <line class="band" x1="-3.4" y1="-3.2" x2="-3.4" y2="3.2"/>
+    <line class="band" x1="-0.4" y1="-3.6" x2="-0.4" y2="3.6"/>
+    <line class="band" x1="2.6" y1="-3.3" x2="2.6" y2="3.3"/>
+  </g>
+</svg>
+<p class="says" id="hive-says" aria-live="polite">She has been to the world and back, and is waiting for somewhere
+   to stand. The comb is drawn by a script, and so is she.</p>
+<button type="button" id="hive-go">go where she says</button>
+<p>There is no sun on a page. But a page is lit from the top, as anyone can tell from which way its shadows
+   would fall if it had any, and the world is at the top of this one. So the journey lies straight toward the
+   light, and on the comb that is straight up. She did not have to work out an angle. It is the easiest
+   address a bee is ever given, and she dances it as carefully as any other.</p>
+<p class="small">The distance is the real one, measured down your screen from the world to this comb at the
+   size your screen draws it, and taken again whenever the page changes shape. Everything between here and
+   there is what she flew over. She has not mentioned any of it. A dance says where the flowers are, and
+   leaves the country in between to whoever goes.</p>
+<script>
+  // The hive. The distance from the globe to the comb is taken in CSS pixels and turned into metres at the
+  // ninety-six to the inch a stylesheet promises. Under fifty metres a bee does the round dance; over it,
+  // the waggle. The run is drawn slower than life, and the true length of it is said in words instead.
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg', comb = document.getElementById('hive-comb'),
+        cells = document.getElementById('hive-cells'), way = document.getElementById('hive-way'),
+        bee = document.getElementById('hive-bee'), says = document.getElementById('hive-says'),
+        go = document.getElementById('hive-go'), globe = document.getElementById('globe');
+    if (!comb || !cells || !way || !bee || !says || !go) return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var r = 11, h = r * Math.sqrt(3) / 2, row, col, k, pts, cx, cy, a;
+    for (row = -1; row < 21; row++) for (col = -1; col < 8; col++) {
+      cx = col * 3 * r + (row % 2 ? 1.5 * r : 0); cy = row * h; pts = [];
+      for (k = 0; k < 6; k++) { a = Math.PI / 3 * k; pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); }
+      var hex = document.createElementNS(NS, 'polygon');
+      hex.setAttribute('class', 'cell'); hex.setAttribute('points', pts.join(' '));
+      cells.appendChild(hex);
+    }
+    var metres = 0, far = false, RUN = 1.3, LOOP = 1.7, LAP = 2.2;
+    function measure() {
+      var top = globe ? globe.getBoundingClientRect().top : -window.pageYOffset,
+          px = Math.max(0, comb.getBoundingClientRect().top - top), t, ms;
+      metres = px * 0.0254 / 96; far = metres >= 50;
+      way.setAttribute('d', far
+        ? 'M100 125 L100 55 A35 35 0 0 1 100 125 M100 55 A35 35 0 0 0 100 125'
+        : 'M130 90 A30 30 0 1 1 70 90 A30 30 0 1 1 130 90');
+      comb.setAttribute('aria-label', 'a piece of honeycomb with one bee on it, ' + (far
+        ? 'running a short line straight up the comb, shaking as she goes, and circling back to run it again'
+        : 'running in a circle one way and then the other'));
+      if (far) {
+        ms = metres;  // a second a kilometre is a millisecond a metre
+        t = 'The world is ' + Math.round(metres) + ' metres up the page from here, which is far enough to be worth an address. ' +
+            'So this is the second dance: straight up, toward the light. Her run is shown slow. At her own speed she would shake for ' +
+            Math.round(ms) + ' thousandths of a second, about ' + Math.max(1, Math.round(ms / 67)) +
+            (Math.round(ms / 67) > 1 ? ' swings' : ' swing') + ' of her tail, and the others would get it.';
+      } else {
+        t = 'The world is ' + (metres < 10 ? metres.toFixed(1) : Math.round(metres)) + ' metres up the page from here. ' +
+            'That is close, to a bee, and so this is the first dance: round, and round the other way. Go out, it is right there. ' +
+            'A page that went on for fifty metres would get the other one.';
+      }
+      says.textContent = t;
+      if (still) place(far ? RUN / 2 : 0);
+    }
+    function at(t) {
+      var u, b;
+      if (!far) {
+        u = (t % (2 * LAP)) / LAP; b = u < 1 ? u * 2 * Math.PI : -(u - 1) * 2 * Math.PI;
+        return [100 + 30 * Math.cos(b), 90 + 30 * Math.sin(b), 0];
+      }
+      u = t % (2 * (RUN + LOOP));
+      var side = u < RUN + LOOP ? 1 : -1;
+      if (side < 0) u -= RUN + LOOP;
+      if (u < RUN) return [100, 125 - 70 * u / RUN, 1];
+      b = -Math.PI / 2 + Math.PI * (u - RUN) / LOOP;
+      return [100 + side * 35 * Math.cos(b), 90 + 35 * Math.sin(b), 0];
+    }
+    function place(t) {
+      var p = at(t), q = at(t + 0.02), turn = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI, x = p[0];
+      if (p[2]) { var s = Math.sin(t * 2 * Math.PI * 13); turn += 16 * s; x += 2.2 * s; }
+      bee.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + p[1].toFixed(1) + ') rotate(' + turn.toFixed(1) + ')');
+    }
+    var seen = true, t0 = 0;
+    if (window.IntersectionObserver) {
+      seen = false;
+      new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(comb);
+    }
+    function frame(now) {
+      if (!t0) t0 = now;
+      if (seen) place((now - t0) / 1000);
+      window.requestAnimationFrame(frame);
+    }
+    measure();
+    window.addEventListener('load', measure);
+    window.addEventListener('resize', measure);
+    if (!still && window.requestAnimationFrame) window.requestAnimationFrame(frame);
+    go.addEventListener('click', function () {
+      measure();
+      try { window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
