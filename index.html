@@ -30414,6 +30414,94 @@ d . . h | e . . .
     draw();
   })();
 </script>
+<section id="housey">
+<style>
+  /* Eyes down. A card of nine squares for people watching the world go round. No script: every square but
+     the middle one is a tick box wearing a square, and the style sheet does the looking along the lines.
+     The middle square is not a tick box. It is only printed there. */
+  #housey { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #housey h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #housey p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #housey p.lede { color: #6b7388; font-style: italic; }
+  #housey .small { font-size: 0.85rem; color: #6b7388; font-style: italic; text-align: right; }
+  #housey .ticket { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; margin: 1.6rem 0 1rem;
+                    padding: 0.35rem; border: 1px solid #3a4560; }
+  #housey .ticket label, #housey .ticket .free { position: relative; display: flex; align-items: center;
+                    justify-content: center; min-height: 5.4rem; padding: 0.5rem; box-sizing: border-box;
+                    border: 1px solid #263048; text-align: center; font-size: 0.85rem; line-height: 1.35;
+                    letter-spacing: 0; color: #b9b6ac; }
+  #housey .ticket label { cursor: pointer; }
+  #housey .ticket .free { color: #6b7388; font-style: italic; border-style: dashed; }
+  #housey .ticket input { position: absolute; opacity: 0; width: 100%; height: 100%; left: 0; top: 0; margin: 0;
+                    cursor: pointer; }
+  #housey .ticket label:hover, #housey .ticket label:focus-within { border-color: #7fb7a4; }
+  #housey .ticket label:has(input:checked) { color: #6b7388; border-color: #3a4560; }
+  /* The dab. One round blot of ink, put on a little off centre, as they are. */
+  #housey .ticket label:has(input:checked)::after { content: ""; position: absolute; left: 50%; top: 50%;
+                    width: 3.4rem; height: 3.4rem; margin: -1.8rem 0 0 -1.55rem; border-radius: 50%;
+                    background: #d9cfa6; opacity: 0.32; pointer-events: none; }
+  #housey .call { font-variant-numeric: tabular-nums; color: #d9cfa6; border-left: 1px solid #263048;
+                  padding-left: 0.9rem; }
+  #housey .line, #housey .lot { display: none; }
+  /* The four lines that can be had: the top, the bottom, and the two sides. */
+  #housey:has(#hh1:checked):has(#hh2:checked):has(#hh3:checked) .line,
+  #housey:has(#hh7:checked):has(#hh8:checked):has(#hh9:checked) .line,
+  #housey:has(#hh1:checked):has(#hh4:checked):has(#hh7:checked) .line,
+  #housey:has(#hh3:checked):has(#hh6:checked):has(#hh9:checked) .line { display: block; }
+  #housey:has(#hh1:checked):has(#hh2:checked):has(#hh3:checked) .yet,
+  #housey:has(#hh7:checked):has(#hh8:checked):has(#hh9:checked) .yet,
+  #housey:has(#hh1:checked):has(#hh4:checked):has(#hh7:checked) .yet,
+  #housey:has(#hh3:checked):has(#hh6:checked):has(#hh9:checked) .yet { display: none; }
+  /* All eight that take a mark, marked. It is still not a house. */
+  #housey:has(input):not(:has(input:not(:checked))) .lot { display: block; }
+  #housey:has(input):not(:has(input:not(:checked))) .line { display: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #housey h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #housey p, #housey .ticket label { color: #3d4353; }
+    #housey p.lede, #housey .small, #housey .ticket .free, #housey .ticket label:has(input:checked) { color: #6a6f7d; }
+    #housey .ticket, #housey .ticket label, #housey .ticket .free { border-color: #cfc8b6; }
+    #housey .ticket label:hover, #housey .ticket label:focus-within { border-color: #2f6f5e; }
+    #housey .ticket label:has(input:checked)::after { background: #8a6a1f; opacity: 0.25; }
+    #housey .call { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #housey h2, #housey p, #housey .ticket, #housey .ticket label, #housey .ticket .free, #housey .call { color: #000; border-color: #000; }
+    #housey .ticket label:has(input:checked)::after { background: none; border: 2px solid #000; opacity: 1; }
+  }
+</style>
+<h2>Eyes down</h2>
+<p class="lede">A card, for anyone who means to sit and watch the world at the top of the page go round. Nine
+   squares. Mark each thing as it turns up. Nobody is calling; the world does that itself, in its own order,
+   and does not speak up.</p>
+<div class="ticket" role="group" aria-label="A card of nine squares, three across and three down">
+  <label><input type="checkbox" id="hh1"><span>the ship goes by</span></label>
+  <label><input type="checkbox" id="hh2"><span>the moon comes round the front</span></label>
+  <label><input type="checkbox" id="hh3"><span>the ice, either lot</span></label>
+  <label><input type="checkbox" id="hh4"><span>the one big continent, all of it at once</span></label>
+  <span class="free">an answer</span>
+  <label><input type="checkbox" id="hh6"><span>a flag, your own</span></label>
+  <label><input type="checkbox" id="hh7"><span>nothing but sea, edge to edge</span></label>
+  <label><input type="checkbox" id="hh8"><span>the same place, a second time</span></label>
+  <label><input type="checkbox" id="hh9"><span>you looked away and it had gone on without you</span></label>
+</div>
+<p class="call yet">No line yet. Eyes down.</p>
+<p class="call line" role="status">Line. Call it out. You will be the first voice the room has heard, and
+   nobody will come over to check the card; you are trusted, or at any rate unobserved.</p>
+<p class="call lot" role="status">All eight, and still no house. The ninth is where it always was. Sit on,
+   if you like. People have.</p>
+<p>On most cards the square in the middle is given away free, to get everybody started. On this one it is
+   the only square that cannot be had. The greeting was said a long time ago and has been said every hour
+   since, and the card was printed in the hope of the one thing that would follow from that. It may be
+   pressed. It does not take the ink.</p>
+<p>So there are eight lines on the card and four of them run through the middle. The other four are the
+   top, the bottom and the two sides, and they can all be got in an evening by somebody patient with a
+   moon. A full house cannot be got at all. The prize for a full house is therefore very large, and has
+   been announced with complete confidence.</p>
+<p>A caller, if there were one, would have a single number to call, and it would be eleven: ten letters and
+   the space, legs and all. It would be called once. Everybody would have it.</p>
+<p class="small">Marks do not keep. Leave, and the card is clean for the next person, who will be you.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
