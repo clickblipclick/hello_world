@@ -30108,6 +30108,134 @@ d . . h | e . . .
    used more than once.</p>
 <p class="small">A child who has this by heart knows twenty-six things about the world. That is nineteen more than it knows about itself.</p>
 </section>
+<section id="zeroone">
+<style>
+  /* Number 001. None of the names in the table are written in this page. The visitor's own machine carries a
+     list of the places there are, for filling in forms, and the list begins with the whole world, numbered
+     001. The script only asks the machine what it calls number 001 in each tongue it knows, and what each
+     tongue calls itself. A machine that has no such list is shown the prose and no table. Some machines have
+     the list with number 001 cut out of it to save room. Those are told so, and shown the other end. */
+  #zeroone { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #zeroone h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #zeroone p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #zeroone p.lede { color: #6b7388; font-style: italic; }
+  #zeroone .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #zeroone .own { margin: 1.6rem 0 0.4rem; padding-left: 0.9rem; border-left: 1px solid #263048; color: #6b7388; font-style: italic; }
+  #zeroone .own b { font-weight: normal; font-style: normal; font-size: 1.5rem; color: #d9cfa6; }
+  #zeroone table { width: 100%; border-collapse: collapse; margin: 1.2rem 0 1rem; }
+  #zeroone td { padding: 0.3rem 0; border-bottom: 1px dotted #263048; vertical-align: baseline; }
+  #zeroone td:first-child { color: #6b7388; font-size: 0.9rem; }
+  #zeroone td:last-child { text-align: right; color: #e8e6df; font-size: 1.15rem; }
+  #zeroone button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                    background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; margin: 0 0 1.6rem; cursor: pointer; }
+  #zeroone button:hover, #zeroone button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #zeroone code { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    #zeroone h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #zeroone p { color: #3d4353; }
+    #zeroone p.lede, #zeroone .small, #zeroone .own, #zeroone td:first-child { color: #6a6f7d; }
+    #zeroone .own, #zeroone td { border-color: #cfc8b6; }
+    #zeroone .own b { color: #8a6a1f; }
+    #zeroone td:last-child { color: #1d2230; }
+    #zeroone button, #zeroone code { color: #2f6f5e; border-color: #2f6f5e; }
+  }
+  @media print {
+    #zeroone h2, #zeroone p, #zeroone td, #zeroone .own b, #zeroone code { color: #000 !important; border-color: #000; }
+    #zeroone button { display: none; }
+  }
+</style>
+<h2>Number 001</h2>
+<p class="lede">Whatever you are reading this on came with a list of the places there are. It is kept for
+   filling in forms. Each place has a number or a pair of letters, and the first on the list, before
+   any country, is <code>001</code>, which is all of them at once.</p>
+<p>The list also knows what each place is called by the people who do the calling, tongue by tongue. So
+   the names below were not written here. This page has only the one word for it. They were asked for,
+   just now, from your own machine, which has had them the whole time and has very likely never been
+   asked.</p>
+<p class="own" id="zeroone-own" hidden></p>
+<table id="zeroone-list" hidden aria-label="What this machine calls place number 001, in several languages, each language named in itself"><tbody></tbody></table>
+<button type="button" id="zeroone-more" hidden>ask it in some others</button>
+<p id="zeroone-none">If nothing has appeared above this line, the machine has no such list, or keeps it to
+   itself, or was not allowed to be asked. It is still in number 001. That part does not need
+   looking up.</p>
+<p>The same list ends, a long way down, at <code>ZZ</code><span id="zeroone-zz"></span>. It is kept for
+   forms that have been filled in by somebody who would not say. Nothing on this site is filed under it.
+   Everything here is at a known address, which is the first one.</p>
+<p class="small" id="zeroone-last">The machine has the world in every tongue it knows and the hello in none. That half is
+   not a place, so it is on no list, and had to be brought.</p>
+</section>
+<script>
+  /* Number 001. Asks the visitor's machine for its own name for the world, and for nothing else. */
+  (function () {
+    var own = document.getElementById('zeroone-own'), list = document.getElementById('zeroone-list'),
+        more = document.getElementById('zeroone-more'), none = document.getElementById('zeroone-none'),
+        zz = document.getElementById('zeroone-zz'), last = document.getElementById('zeroone-last');
+    if (!own || !list || typeof Intl === 'undefined' || !Intl.DisplayNames) return;
+    var tongues = ['cy', 'sw', 'ja', 'el', 'ar', 'hi', 'is', 'fi', 'tr', 'ka', 'vi', 'mi', 'he', 'ko', 'hu', 'eu',
+                   'th', 'ga', 'pl', 'hy', 'am', 'ta', 'id', 'ru', 'pt', 'zh', 'bn', 'fa', 'lt', 'yo', 'mn', 'km',
+                   'haw', 'chr', 'gd', 'et', 'ne', 'zu', 'uk', 'es', 'fr', 'de', 'it', 'nl', 'sv', 'ro', 'cs', 'mt'];
+    function ask(tongue, what, kind) {
+      try {
+        // A machine that does not have the tongue answers in another. That is not an answer and is not shown.
+        if (!Intl.DisplayNames.supportedLocalesOf([tongue]).length) return '';
+        var n = new Intl.DisplayNames([tongue], { type: kind, fallback: 'none' }).of(what);
+        return n && n !== what ? n : '';
+      } catch (e) { return ''; }
+    }
+    var mine = (navigator.languages && navigator.languages[0]) || navigator.language || 'en',
+        home = ask(mine, '001', 'region'), unknown = ask(mine, 'ZZ', 'region'), what = home ? '001' : 'ZZ';
+    if (!home && !unknown) return;
+    own.textContent = '';
+    var b = document.createElement('b');
+    b.textContent = (home || unknown).toLowerCase();
+    if (home) {
+      own.appendChild(b);
+      own.appendChild(document.createTextNode(' is what it gave first, without being told which tongue. It guessed yours.'));
+    } else {
+      // The list is here but the whole has been taken out of it. The parts were kept.
+      var fr = ask(mine, 'FR', 'region'), un = ask(mine, 'UN', 'region');
+      own.appendChild(document.createTextNode('It was asked for number 001 and had nothing under it. '
+        + (fr && un ? 'It has ' + fr + '. It has the ' + un.replace(/^the /i, '') + '. ' : '')
+        + 'The list on this machine was cut down to save room, and the whole of everything was what came out. '
+        + 'What it did keep is the far end, so that is what it was asked for instead: '));
+      own.appendChild(b);
+      list.setAttribute('aria-label', 'What this machine calls the place nobody would name, in several languages, each language named in itself');
+      if (last) last.textContent = 'This machine has neither the hello nor the world. Both had to be brought, and were, '
+        + 'and are at the top of the page, where it can look at them whenever it likes.';
+    }
+    own.hidden = false;
+    if (unknown && zz) zz.textContent = ', which it calls “' + unknown + '”';
+    var base = mine.split('-')[0], pool = [], at = 0;
+    tongues.forEach(function (t) {
+      if (t === base) return;
+      var w = ask(t, what, 'region'), self = ask(t, t, 'language');
+      if (w && self) pool.push([t, self, w]);
+    });
+    // Shuffled, so that no tongue is always first. The world is first in all of them.
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), s = pool[i]; pool[i] = pool[j]; pool[j] = s;
+    }
+    function show() {
+      var body = list.tBodies[0];
+      body.textContent = '';
+      for (var k = 0; k < 8 && k < pool.length; k++) {
+        var p = pool[(at + k) % pool.length], tr = document.createElement('tr'),
+            a = document.createElement('td'), c = document.createElement('td');
+        a.textContent = p[1]; c.textContent = p[2];
+        a.lang = c.lang = p[0]; a.dir = c.dir = 'auto';
+        tr.appendChild(a); tr.appendChild(c); body.appendChild(tr);
+      }
+      at = (at + 8) % pool.length;
+    }
+    if (pool.length) {
+      show();
+      list.hidden = false;
+      if (pool.length > 8) { more.hidden = false; more.addEventListener('click', show); }
+    }
+    none.hidden = true;
+  })();
+</script>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
