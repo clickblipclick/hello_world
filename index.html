@@ -31558,6 +31558,141 @@ d . . h | e . . .
     show((code - LO + 0.5) / (HI - LO + 1));
   })();
 </script>
+<section id="dolls">
+<style>
+  #dolls { max-width: 30rem; padding: 0 1.5rem 4rem; width: 100%; box-sizing: border-box; }
+  #dolls h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #dolls p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #dolls p.lede { color: #6b7388; font-style: italic; }
+  /* Each doll is drawn in ems and each nest is set a little smaller than the one it sits in, so the sizes
+     come out of the nesting itself and nobody had to measure eleven dolls. The words are kept in rems, at
+     the size words are everywhere else. */
+  #dolls .nest { font-size: 1rem; margin: 0 0 1.2rem; }
+  #dolls details { margin: 0; }
+  #dolls details details, #dolls details > .row { font-size: 0.89em; }
+  #dolls summary, #dolls .row { display: flex; align-items: center; gap: 1rem; padding: 0.35rem 0; list-style: none; }
+  #dolls summary { cursor: pointer; }
+  #dolls summary::-webkit-details-marker { display: none; }
+  #dolls summary:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 3px; }
+  #dolls .stand { flex: 0 0 5.2rem; display: flex; justify-content: center; }
+  #dolls .doll { position: relative; display: block; width: 4.4em; height: 6.6em; box-sizing: border-box;
+                 border: 1px solid #d9cfa6; background: #1a2338;
+                 border-radius: 50% 50% 46% 46% / 34% 34% 66% 66%; }
+  /* The seam at the waist, where it comes apart. */
+  #dolls .doll::before { content: ""; position: absolute; left: -1px; right: -1px; top: 40%; border-top: 1px solid #d9cfa6; }
+  /* The apron, and the letter on it. */
+  #dolls .doll b { position: absolute; left: 50%; top: 64%; translate: -50% -50%; width: 1.9em; height: 1.9em;
+                   font: 1.25em/1.5 ui-monospace, Menlo, Consolas, monospace; text-align: center; color: #0d1321;
+                   background: #d9cfa6; border-radius: 50%; }
+  /* The face is two dots and has no mouth. It was not asked to say anything; that was the job of the outside one. */
+  #dolls .doll i { position: absolute; left: 50%; top: 20%; translate: -50% -50%; width: 1.5em; height: 0.34em;
+                   background: radial-gradient(circle at 0.17em 50%, #d9cfa6 0.15em, transparent 0.17em),
+                               radial-gradient(circle at calc(100% - 0.17em) 50%, #d9cfa6 0.15em, transparent 0.17em); }
+  #dolls details[open] > summary .doll { border-style: dashed; border-color: #3a4560; background: none; }
+  #dolls details[open] > summary .doll::before { border-top-style: dashed; border-color: #3a4560; }
+  #dolls details[open] > summary .doll b { background: none; color: #6b7388; outline: 1px dashed #3a4560; }
+  #dolls details[open] > summary .doll i { opacity: 0.35; }
+  #dolls summary:hover .doll, #dolls summary:focus-visible .doll { border-color: #7fb7a4; }
+  #dolls .solid { background: #d9cfa6; }
+  #dolls .solid::before { display: none; }
+  #dolls .solid b { background: #0d1321; color: #d9cfa6; }
+  #dolls .solid i { filter: invert(1) hue-rotate(180deg); }
+  #dolls .says { flex: 1; font-size: 0.9rem; line-height: 1.5; color: #b9b6ac; }
+  #dolls .says .open, #dolls details[open] > summary .says .shut { display: none; }
+  #dolls details[open] > summary .says .open { display: inline; color: #6b7388; font-style: italic; }
+  #dolls .all { display: none; color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #dolls:has(details):not(:has(details:not([open]))) .all { display: block; }
+  #dolls .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #dolls h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #dolls p, #dolls .says { color: #3d4353; }
+    #dolls p.lede, #dolls .small, #dolls details[open] > summary .says .open { color: #6a6f7d; }
+    #dolls .doll { border-color: #8a6a1f; background: #e9e2cf; }
+    #dolls .doll::before { border-color: #8a6a1f; }
+    #dolls .doll b { background: #8a6a1f; color: #f4f1e8; }
+    #dolls .doll i { filter: invert(1) hue-rotate(180deg) brightness(0.7); }
+    #dolls details[open] > summary .doll, #dolls details[open] > summary .doll::before { border-color: #cfc8b6; }
+    #dolls details[open] > summary .doll b { color: #6a6f7d; outline-color: #cfc8b6; background: none; }
+    #dolls summary:hover .doll, #dolls summary:focus-visible .doll { border-color: #2f6f5e; }
+    #dolls summary:focus-visible { outline-color: #2f6f5e; }
+    #dolls .solid { background: #8a6a1f; }
+    #dolls .solid b { background: #f4f1e8; color: #8a6a1f; }
+    #dolls .solid i { filter: none; }
+    #dolls .all { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #dolls h2, #dolls p, #dolls .says { color: #000; border-color: #000; }
+    #dolls .doll, #dolls .doll::before { border-color: #000; background: none; }
+    #dolls .doll b { background: none; color: #000; outline: 1px solid #000; }
+  }
+</style>
+<h2>The dolls</h2>
+<p class="lede">A wooden figure that comes apart at the waist and has a smaller one inside it, and so on down,
+   for as long as the turner's patience held. Here it held for eleven.</p>
+<p>They are painted alike, except for what is on the apron. Press one and it opens. Press it again and it
+   closes over everything that was inside it, opened or not, which is the whole convenience of the thing.</p>
+<div class="nest">
+<details>
+<summary><span class="stand"><span class="doll" aria-hidden="true"><i></i><b>h</b></span></span>
+  <span class="says"><span class="shut">The largest, and the only one on show. It is heavier than it looks, which is the first hint.</span>
+  <span class="open">Opened. It was the one doing the greeting, and it turns out to have been mostly a lid.</span></span></summary>
+<details>
+<summary><span class="stand"><span class="doll" aria-hidden="true"><i></i><b>e</b></span></span>
+  <span class="says"><span class="shut">A little smaller, with the same look on it. It has not seen daylight before and is not remarking on it.</span>
+  <span class="open">Opened. It rattled less than the last one did.</span></span></summary>
+<details>
+<summary><span class="stand"><span class="doll" aria-hidden="true"><i></i><b>l</b></span></span>
+  <span class="says"><span class="shut">The first of three that cannot be told apart off the bench. On the bench they can: they are different sizes.</span>
+  <span class="open">Opened. There is another inside, as there was going to be.</span></span></summary>
+<details>
+<summary><span class="stand"><span class="doll" aria-hidden="true"><i></i><b>l</b></span></span>
+  <span class="says"><span class="shut">The second of the three. It fitted the first so closely that it had to be coaxed out with a thumbnail.</span>
+  <span class="open">Opened. Something in it still moves when it is tilted.</span></span></summary>
+<details>
+<summary><span class="stand"><span class="doll" aria-hidden="true"><i></i><b>o</b></span></span>
+  <span class="says"><span class="shut">Round in the apron. It is the halfway doll, near enough, and has the patience of one.</span>
+  <span class="open">Opened. What it was holding is very light.</span></span></summary>
+<details>
+<summary><span class="stand"><span class="doll" aria-hidden="true"><i></i><b></b></span></span>
+  <span class="says"><span class="shut">No letter. The apron was painted and then left empty, with the same number of coats as the rest. It is not a blank. Blanks are not sanded.</span>
+  <span class="open">Opened. Nothing fell out of it. Something was lifted out.</span></span></summary>
+<details>
+<summary><span class="stand"><span class="doll" aria-hidden="true"><i></i><b>w</b></span></span>
+  <span class="says"><span class="shut">The widest letter, on what is by now a narrow doll. A finer brush was sent for.</span>
+  <span class="open">Opened, with two fingers, there being no room for more.</span></span></summary>
+<details>
+<summary><span class="stand"><span class="doll" aria-hidden="true"><i></i><b>o</b></span></span>
+  <span class="says"><span class="shut">The same letter as three dolls ago, done smaller, by the same hand, a day later and a day more tired.</span>
+  <span class="open">Opened. The halves are the size of thimbles and are best not put down.</span></span></summary>
+<details>
+<summary><span class="stand"><span class="doll" aria-hidden="true"><i></i><b>r</b></span></span>
+  <span class="says"><span class="shut">Small enough to lose. It has been lost twice, both times inside the others, which is the best place for it.</span>
+  <span class="open">Opened. It took a pin.</span></span></summary>
+<details>
+<summary><span class="stand"><span class="doll" aria-hidden="true"><i></i><b>l</b></span></span>
+  <span class="says"><span class="shut">The third of the three. The brush for this one had four hairs.</span>
+  <span class="open">Opened, and there the opening stops.</span></span></summary>
+<div class="row"><span class="stand"><span class="doll solid" aria-hidden="true"><i></i><b>d</b></span></span>
+  <span class="says">The last. It does not open. It is one piece of wood the whole way through, and the other
+  ten were turned to go round it. There is no exclamation mark inside. People check.</span></div>
+</details>
+</details>
+</details>
+</details>
+</details>
+</details>
+</details>
+</details>
+</details>
+</details>
+</div>
+<p class="all">All ten are open and the eleventh is in the hand. Stood in a row they say it, left to right,
+   getting quieter. Put back, they say it all at once from the same place, which is how it was being said
+   the whole time, and why it carried.</p>
+<p class="small">To put them away, close the big one. It does not ask that the others be closed first, and
+   never has. Open it again and they are as you left them, having stood like that in the dark.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -31930,6 +32065,8 @@ d . . h | e . . .
   <dd>the first visitor, passed over in, <i>see</i> Hello</dd>
   <dt>Differences, five, between two worlds, up</dt>
   <dd>a sixth, looked for, <i>no entry</i></dd>
+  <dt>Dolls, eleven, one inside another, a little way up</dt>
+  <dd>the smallest of, solid, <i>see</i> D</dd>
   <dt>Door, absence of, a little way up</dt>
   <dt>Dots, seventeen, to be joined, just above</dt>
   <dd>the last of, joined to nothing, <i>see</i> Moon</dd>
