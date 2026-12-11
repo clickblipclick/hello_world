@@ -31960,6 +31960,112 @@ d . . h | e . . .
 <p class="small">A hundred and twelve syllables, of which the greeting is the first three. All may stand.
    Nobody is asked to, there being no pews to stand from, and the collection will not be taken.</p>
 </section>
+<section id="pinhole">
+<style>
+  /* The pinhole. A dark box with one hole in it and no glass. The hole is the only control: wider lets in
+     more light and less picture, narrower the reverse, and past a certain point the light itself objects. */
+  #pinhole { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #pinhole h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #pinhole p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #pinhole p.lede { color: #6b7388; font-style: italic; }
+  #pinhole .box { position: relative; margin: 1.8rem auto 0.5rem; width: 15rem; height: 11rem; background: #05070c;
+                  border: 1px solid #263048; border-left-width: 0.5rem; display: grid; place-content: center;
+                  overflow: hidden; }
+  #pinhole .hole { position: absolute; left: -0.5rem; top: 50%; width: 0.5rem; background: #e8e6df;
+                   height: 3px; transform: translateY(-50%); }
+  #pinhole pre { margin: 0; font: 11px/1 ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; text-align: center;
+                 transform: rotate(180deg); filter: blur(0.7px); opacity: 0.38; }
+  #pinhole label { display: block; text-align: center; font: 0.7rem/1.4 ui-monospace, Menlo, Consolas, monospace;
+                   letter-spacing: 0.08em; color: #6b7388; margin: 0 0 1rem; }
+  #pinhole input { display: block; width: 15rem; max-width: 100%; margin: 0.3rem auto 0; accent-color: #7fb7a4; }
+  #pinhole .plate { min-height: 4.7em; color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #pinhole .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #pinhole .small a { color: inherit; }
+  @media screen and (prefers-color-scheme: light) {
+    #pinhole h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #pinhole p { color: #3d4353; }
+    #pinhole p.lede, #pinhole .small, #pinhole label { color: #6a6f7d; }
+    #pinhole .box { border-color: #3d4353; }
+    #pinhole .plate { color: #8a6a1f; border-color: #cfc8b6; }
+    #pinhole input { accent-color: #2f6f5e; }
+  }
+  @media print {
+    #pinhole h2, #pinhole p, #pinhole label { color: #000; border-color: #000; }
+    #pinhole input { display: none; }
+  }
+</style>
+<h2>The pinhole</h2>
+<p class="lede">A box, blacked inside, with one hole in the near wall and nothing in the hole. It is the oldest
+   way of getting a picture of something without asking it to hold still, and the cheapest, there being no
+   glass to buy.</p>
+<p>The world has been stood outside it, on the left, where you cannot see it. What you can see is the far wall
+   of the box. Light goes in straight lines and the hole is small, so whatever left the top of the world
+   arrives at the bottom of the wall, and the east arrives on the west. Nobody arranged this. It is what
+   happens when a thing is let in through one door.</p>
+<div class="box">
+  <span class="hole" id="pinhole-hole"></span>
+  <pre id="pinhole-wall" role="img" aria-label="the far wall of the box: a small round world of hashes and tildes with the words hello world under it, the whole of it upside down and turned left for right, dim and a little soft">
+    .~~##~~.
+  ~~###~~~~#~~
+ ~~####~~~###~~
+ ~~~##~~~~~##~~
+  ~~~~#~~~~~~~
+    '~~~~~~'
+
+  hello world
+</pre>
+</div>
+<label for="pinhole-size">the hole
+  <input id="pinhole-size" type="range" min="1" max="100" step="1" value="9" aria-describedby="pinhole-plate"></label>
+<p class="plate" id="pinhole-plate" aria-live="polite">The hole is as it was made, with a needle, through a piece
+   of tin. The picture is dim and nearly sharp, and that is the bargain: those are the two things on offer, and
+   the hole is where you say how much of each.</p>
+<p>Make the hole wider and more light gets in, but it gets in by more than one road, and each road paints its
+   own picture a little to one side of the last. Enough of them and the wall is simply lit, which is a picture
+   of everything and so of nothing. Make it narrower and the roads agree, up to a point. Past that point the
+   light, squeezed, spreads out again on the far side, as water does coming through a gap in a harbour wall,
+   and the picture goes soft a second time for the opposite reason. There is a best size. It is not a very
+   good size. It is only better than the ones on either side of it.</p>
+<p class="small">The picture is the right way up for anyone at <a href="#antipodes">the antipodes</a>. The words
+   are not the right way round for anybody, and have been left, a box having no opinion about reading.</p>
+<script>
+  // The pinhole. Two kinds of softness, added the way independent errors add: one that grows with the hole
+  // (many roads) and one that grows as it shrinks (the spreading). Brightness goes with the area of the hole.
+  (function () {
+    var size = document.getElementById('pinhole-size'), wall = document.getElementById('pinhole-wall'),
+        hole = document.getElementById('pinhole-hole'), plate = document.getElementById('pinhole-plate');
+    if (!size || !wall || !hole || !plate) return;
+    function time(s) {
+      if (s < 1) return 'a blink';
+      if (s < 90) return Math.round(s) + ' second' + (Math.round(s) === 1 ? '' : 's');
+      return Math.round(s / 60) + ' minutes';
+    }
+    function set() {
+      var d = +size.value, roads = d * 0.06, spread = 4 / d,
+          soft = Math.sqrt(roads * roads + spread * spread),
+          light = Math.min(1, 0.22 + Math.pow(d / 30, 1.5)),
+          wait = 900 / (d * d), turns = wait / 6.5, t;
+      wall.style.filter = 'blur(' + soft.toFixed(2) + 'px)';
+      wall.style.opacity = light.toFixed(2);
+      hole.style.height = Math.max(1, Math.round(d / 3)) + 'px';
+      size.setAttribute('aria-valuetext', d < 5 ? 'a needle point' : d < 14 ? 'a needle' : d < 40 ? 'a nail' : d < 80 ? 'a thumb' : 'most of the wall');
+      if (d < 4) t = 'Hardly a hole. The light that gets through has room to spread and takes it. The picture is soft again and nearly dark';
+      else if (d < 7) t = 'A needle point. Dim, and beginning to go soft from the narrow side, which is the side nobody expects';
+      else if (d < 12) t = 'About the best size there is. Dim and nearly sharp. Every pinhole picture ever admired was taken somewhere near here, by someone patient';
+      else if (d < 30) t = 'A nail hole. Brighter, and the coast has begun to disagree with itself';
+      else if (d < 70) t = 'A thumb hole. There is plenty of light now and it has stopped saying what it is light from. The greeting is a rumour';
+      else t = 'Most of the wall is gone. This is no longer a camera. It is a box with the lid off, well lit, containing a wall';
+      t += '. A plate left in here would want ' + time(wait);
+      if (turns >= 1.5) t += ', during which the world would go round ' + (turns < 10 ? turns.toFixed(1) : Math.round(turns)) + ' times and come out as a grey ball with no coast at all.';
+      else if (turns >= 0.2) t += ', long enough for the coast to smear eastward by a sea or two.';
+      else t += ', short enough to stop the world, if there were anything left to see of it.';
+      plate.textContent = t;
+    }
+    size.addEventListener('input', set);
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
