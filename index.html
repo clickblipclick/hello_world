@@ -30888,6 +30888,131 @@ d . . h | e . . .
 <p>The second line has been left for a signature. Anyone who has read this far has stood in for the parent
    or guardian well enough, and may consider it signed.</p>
 </section>
+<section id="newton">
+<style>
+  /* The cradle. Five steel balls on ten threads, hung in a row so that they just touch. One is lifted and let
+     go; it stops dead where it lands, and the one at the far end leaves. Nothing is drawn moving that does not
+     move. It is not kept going: it is given one push and runs down, as the real one does on a desk. */
+  #newton { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #newton h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #newton p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #newton p.lede { color: #6b7388; font-style: italic; }
+  #newton svg { display: block; width: 100%; height: auto; margin: 1.4rem 0 0.6rem; overflow: visible; }
+  #newton .bar { fill: none; stroke: #6b7388; stroke-width: 3; stroke-linecap: round; }
+  #newton .foot { stroke: #263048; stroke-width: 2; }
+  #newton .thread { stroke: #6b7388; stroke-width: 0.8; }
+  #newton circle { fill: #263048; stroke: #7fb7a4; stroke-width: 1.5; }
+  #newton .glint { fill: none; stroke: #e8e6df; stroke-width: 1.2; stroke-linecap: round; opacity: 0.5; }
+  #newton text { fill: #e8e6df; font: 17px Georgia, serif; text-anchor: middle; }
+  #newton button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                   background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #newton button:hover, #newton button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #newton output { display: block; min-height: 3.2em; margin: 0.9rem 0 0; color: #6b7388; font-style: italic;
+                   line-height: 1.55; }
+  #newton output b { font-weight: normal; font-style: normal; color: #d9cfa6; font-variant-numeric: tabular-nums; }
+  @media screen and (prefers-color-scheme: light) {
+    #newton h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #newton p { color: #3d4353; }
+    #newton p.lede, #newton output { color: #6a6f7d; }
+    #newton .bar, #newton .thread { stroke: #6a6f7d; }
+    #newton .foot { stroke: #cfc8b6; }
+    #newton circle { fill: #e4dfd0; stroke: #2f6f5e; }
+    #newton .glint { stroke: #fff; opacity: 0.9; }
+    #newton text { fill: #1c2233; }
+    #newton button { color: #2f6f5e; border-color: #2f6f5e; }
+    #newton button:hover, #newton button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+    #newton output b { color: #8a6a1f; }
+  }
+  @media print {
+    #newton h2, #newton p, #newton output { color: #000; border-color: #000; }
+    #newton .bar, #newton .thread, #newton .foot, #newton circle { stroke: #000; }
+    #newton circle { fill: #fff; }
+    #newton text { fill: #000; }
+    #newton button { display: none; }
+  }
+</style>
+<h2>The cradle</h2>
+<p class="lede">An executive toy, left on the desk by whoever had the desk before. Five steel balls hang in a
+   row from a little gallows, touching. Somebody has lettered them, in a steady hand, with the first word.</p>
+<svg viewBox="0 0 320 190" role="img" aria-labelledby="newtonsaid">
+  <title id="newtonsaid">Five balls hanging in a row from a frame, lettered h, e, l, l, o. When the h is lifted and dropped it stops where it strikes, and the o swings out at the far end.</title>
+  <path class="foot" d="M40 182 H280"/>
+  <path class="bar" d="M58 182 V26 H262 V182"/>
+  <g class="ball"><path class="thread" d="M96 26 V134"/><circle cx="96" cy="150" r="16"/><path class="glint" d="M86 143 a11 11 0 0 1 7 -7"/><text x="96" y="156">h</text></g>
+  <g class="ball"><path class="thread" d="M128 26 V134"/><circle cx="128" cy="150" r="16"/><path class="glint" d="M118 143 a11 11 0 0 1 7 -7"/><text x="128" y="156">e</text></g>
+  <g class="ball"><path class="thread" d="M160 26 V134"/><circle cx="160" cy="150" r="16"/><path class="glint" d="M150 143 a11 11 0 0 1 7 -7"/><text x="160" y="156">l</text></g>
+  <g class="ball"><path class="thread" d="M192 26 V134"/><circle cx="192" cy="150" r="16"/><path class="glint" d="M182 143 a11 11 0 0 1 7 -7"/><text x="192" y="156">l</text></g>
+  <g class="ball"><path class="thread" d="M224 26 V134"/><circle cx="224" cy="150" r="16"/><path class="glint" d="M214 143 a11 11 0 0 1 7 -7"/><text x="224" y="156">o</text></g>
+</svg>
+<button type="button" id="newtonlift" hidden>Lift the h and let go</button>
+<output id="newtontold" for="newtonlift" aria-live="off">It is hanging still. It has been for some time.</output>
+<p>The <i>h</i> comes down and stops dead, as if it had been told. At the same instant the <i>o</i> leaves from
+   the other end, at the speed the <i>h</i> arrived with, having had no notice. Then it comes back and returns
+   the favour. That is the whole act. Whatever went in at one end went out at the other, all of it, less a
+   little each time for the noise.</p>
+<p>The three in the middle are the ones to watch, because there is nothing to see. Every knock goes through
+   them and they do not so much as lean. It is the usual lot of an <i>e</i> and two <i>l</i>s: the word could not
+   be passed along without them, and nobody will ever say they saw them do it.</p>
+<p>It was meant, the box said, to demonstrate the conservation of something. What it mostly demonstrates is
+   that a thing said at one end of a row arrives at the other, and that it gets quieter, and that it stops.
+   The second word was never lettered on anything. It is assumed to be wherever the knocks go.</p>
+<noscript><p>Without the current there is no hand to lift the first ball, and it hangs as you see it. This is
+   also what it does for most of the day on any desk.</p></noscript>
+<script>
+// The cradle. One number is kept: how far the swing has run down. The h is out while the cosine is above
+// nothing and the o while it is below, and each crossing is a knock. It is left to stop by itself.
+(function () {
+  var box = document.getElementById('newton'), go = document.getElementById('newtonlift'),
+      told = document.getElementById('newtontold');
+  if (!box || !go || !told || !window.requestAnimationFrame) return;
+  var balls = box.querySelectorAll('g.ball');
+  if (balls.length !== 5) return;
+  var h = balls[0], o = balls[4], calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LIFT = 36, PERIOD = 1300, FADE = 13000, REST = 0.7;
+  var t0 = 0, raf = 0, knocks = 0, side = 1, lifts = 0;
+  function hang(g, deg, x) { g.setAttribute('transform', 'rotate(' + deg.toFixed(2) + ' ' + x + ' 26)'); }
+  function say(html) { told.innerHTML = html; }
+  function words(n) { return n === 1 ? 'one knock' : n.toLocaleString('en-GB') + ' knocks'; }
+  function settle(why) {
+    cancelAnimationFrame(raf); raf = 0;
+    hang(h, 0, 96); hang(o, 0, 224);
+    go.textContent = 'Lift the h and let go';
+    told.setAttribute('aria-live', 'polite');
+    if (why === 'hand') say('Stilled with a finger, after <b>' + words(knocks) + '</b>. The middle three had not noticed it start.');
+    else say('It has run down. <b>' + words(knocks) + '</b> went through the <i>e</i> and the two <i>l</i>s, ' +
+             'none of which moved' + (lifts > 1 ? ', this time or the last.' : '. Nothing is owed. It all went into the noise.'));
+  }
+  function frame(now) {
+    var t = now - t0, amp = LIFT * Math.exp(-t / FADE), c = Math.cos(2 * Math.PI * t / PERIOD);
+    if (amp < REST) { settle('time'); return; }
+    var s = c >= 0 ? 1 : -1;
+    if (s !== side) { side = s; knocks++; say('<b>' + words(knocks) + '</b>, each a little quieter than the one before.'); }
+    hang(h, c > 0 ? amp * c : 0, 96);
+    hang(o, c < 0 ? amp * c : 0, 224);
+    raf = requestAnimationFrame(frame);
+  }
+  go.hidden = false;
+  go.addEventListener('click', function () {
+    if (raf) { settle('hand'); return; }
+    lifts++;
+    if (calm) {
+      say('You have asked for things to keep still, so it is told and not shown: the <i>h</i> falls, the <i>o</i> flies, ' +
+          'and they trade places some eighty times, more faintly, and then it hangs as you see it.');
+      return;
+    }
+    knocks = 0; side = 1;
+    told.setAttribute('aria-live', 'off');
+    say('Lifted. Let go.');
+    go.textContent = 'Still it with a finger';
+    t0 = performance.now();
+    raf = requestAnimationFrame(frame);
+  });
+  // A desk toy does not swing in an empty room. If the page is put away, it is found hanging still.
+  document.addEventListener('visibilitychange', function () { if (document.hidden && raf) settle('hand'); });
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -31251,6 +31376,8 @@ d . . h | e . . .
   <dd>confirmed, <i>no entry</i></dd>
   <dd>in a play, speaking, some way up</dd>
   <dd>weighed, as a courtesy, further</dd>
+  <dt>Cradle, a, of five balls, just above</dt>
+  <dd>middle three of, unmoved, <i>passim</i></dd>
   <dt class="letter">D</dt>
   <dt>Date slip, a, of eighteen squares, just above</dt>
   <dd>the thirty-first of June on, still out</dd>
