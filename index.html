@@ -30800,6 +30800,94 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="report">
+<style>
+  /* A school report, sent home at the end of term to nobody in particular. One row to a subject: a mark,
+     and a remark by whoever took the class. Nothing on it moves. A report is read once, standing up. */
+  #report { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #report h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #report p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #report p.lede { color: #6b7388; font-style: italic; }
+  #report .slip { border: 1px solid #263048; padding: 1.1rem 1.1rem 0.4rem; margin: 1.4rem 0 1.2rem; }
+  #report .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1.5rem; margin: 0 0 0.8rem;
+                  font: 0.78rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #6b7388; }
+  #report .head b { font-weight: normal; color: #d9cfa6; }
+  #report table { width: 100%; border-collapse: collapse; }
+  #report th, #report td { text-align: left; vertical-align: top; padding: 0.6rem 0; border-top: 1px solid #263048;
+                           line-height: 1.5; }
+  #report th { font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #e8e6df;
+               width: 7.2rem; padding-right: 0.8rem; }
+  #report td.mark { width: 2.4rem; color: #d9cfa6; font: 0.95rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
+  #report td { color: #b9b6ac; font-size: 0.95rem; }
+  #report td i { color: #6b7388; }
+  #report .form { border-top: 1px solid #263048; padding-top: 0.9rem; margin-top: 0; font-size: 0.95rem; }
+  #report .sign { display: flex; justify-content: space-between; gap: 1rem; margin: 1.6rem 0 0.9rem;
+                  font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #report .sign span { flex: 1; border-top: 1px dotted #6b7388; padding-top: 0.3rem; }
+  @media (max-width: 26rem) { #report th { width: 5.4rem; } }
+  @media screen and (prefers-color-scheme: light) {
+    #report h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #report p, #report td { color: #3d4353; }
+    #report p.lede, #report .head, #report td i, #report .sign { color: #6a6f7d; }
+    #report .slip, #report th, #report td, #report .form { border-color: #cfc8b6; }
+    #report th { color: #1c2233; }
+    #report .head b, #report td.mark { color: #8a6a1f; }
+    #report .sign span { border-color: #6a6f7d; }
+  }
+  @media print {
+    #report h2, #report p, #report th, #report td, #report td i, #report td.mark, #report .head, #report .head b,
+    #report .sign { color: #000; border-color: #000; }
+    #report .slip, #report .form, #report .sign span { border-color: #000; }
+    #report .slip { break-inside: avoid; }
+  }
+</style>
+<h2>The school report</h2>
+<p class="lede">It has never been to school, but a report came anyway at the end of term, in a brown envelope
+   addressed to the parent or guardian. There being neither, it is pinned up here, where it can be read by
+   whoever is passing.</p>
+<div class="slip">
+<p class="head"><span>Pupil: <b>world, hello</b></span><span>Form: <b>lower case</b></span><span>Number in class: <b>1</b></span><span>Position: <b>1st, and last</b></span></p>
+<table>
+  <tr><th scope="row">Geography</th><td class="mark">A</td>
+      <td>Knows its own coasts by heart and has shown no curiosity about any others. Asked to name a capital,
+          it pointed out, correctly, that it has not got one, in either sense.</td></tr>
+  <tr><th scope="row">Arithmetic</th><td class="mark">B</td>
+      <td>Can count to eleven and stops there, with the air of having finished. Rotation is done neatly and
+          without showing the working.</td></tr>
+  <tr><th scope="row">Handwriting</th><td class="mark">B+</td>
+      <td>Even, upright, and entirely somebody else's. The o is very well formed, both times.</td></tr>
+  <tr><th scope="row">Languages</th><td class="mark">C</td>
+      <td>Two words, which it has had since it arrived. It uses them on everyone, and they have not so far
+          been the wrong ones. <i>Would benefit from a third.</i></td></tr>
+  <tr><th scope="row">History</th><td class="mark">C&minus;</td>
+      <td>Recalls the present clearly. Believes it began by saying something and has been unable to supply a
+          date. The essay on causes was two words long and was, in fairness, on the subject.</td></tr>
+  <tr><th scope="row">Science</th><td class="mark">B</td>
+      <td>Day and night demonstrated to the whole class, repeatedly, whether or not asked. The moon was
+          brought in without permission and has not been taken home.</td></tr>
+  <tr><th scope="row">Music</th><td class="mark">B&minus;</td>
+      <td>Keeps time better than it keeps a tune. Will sing if pressed, and only if pressed.</td></tr>
+  <tr><th scope="row">Art</th><td class="mark">A&minus;</td>
+      <td>A self-portrait in hashes, the same one every week, each a little further round. The department
+          has stopped asking for a still life.</td></tr>
+  <tr><th scope="row">Games</th><td class="mark">&mdash;</td>
+      <td>Excused. It is, as its note says, the ball.</td></tr>
+  <tr><th scope="row">Attendance</th><td class="mark">A</td>
+      <td>Present at every register, including those taken at night and in the holidays, when no register
+          was taken.</td></tr>
+  <tr><th scope="row">Conduct</th><td class="mark">A</td>
+      <td>Greets every person who comes through the door, in the same words, before they have sat down. This
+          was put down as cheek for the first week and has since been moved to this column.</td></tr>
+</table>
+<p class="form"><b>Form teacher:</b> A steady term. It will not be hurried and cannot be kept in, having
+   nowhere else it would be let out to. It is not expected to go far, and it does not need to: it goes
+   round, which over a year comes to a good deal more. Promoted to the next form, which is this one.</p>
+<p class="sign"><span>signed, for the school</span><span>seen by parent or guardian</span></p>
+</div>
+<p>The second line has been left for a signature. Anyone who has read this far has stood in for the parent
+   or guardian well enough, and may consider it signed.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
