@@ -31187,6 +31187,217 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="tallyclerk">
+<style>
+  /* The clerk. A real machine of the oldest kind there is on paper: one strip, one place on it looked at
+     at a time, two frames of mind and a card of six rules. Nothing else is consulted. It counts the small
+     letters on the strip and writes the count to the left of them in noughts and ones, and it has to make
+     each letter a capital as it goes, because that is the only way it has of remembering which ones it has
+     done. Without the script the strip lies as it was set out and the card can still be followed by hand. */
+  #tallyclerk { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #tallyclerk h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #tallyclerk p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #tallyclerk p.lede { color: #6b7388; font-style: italic; }
+  #tallyclerk .strip { display: flex; margin: 1.6rem 0 1.5rem; border-top: 1px solid #6b7388; border-bottom: 1px solid #6b7388; }
+  #tallyclerk .strip span { flex: 1 1 0; min-width: 0; height: 2.2em; line-height: 2.2em; text-align: center; position: relative;
+                       font: 0.95rem/2.2 ui-monospace, Menlo, Consolas, monospace; color: #e8e6df;
+                       border-left: 1px solid #263048; }
+  #tallyclerk .strip span:first-child { border-left: 0; }
+  #tallyclerk .strip span.num { color: #d9cfa6; }
+  #tallyclerk .strip span.here { background: #263048; outline: 1px solid #7fb7a4; outline-offset: -1px; }
+  #tallyclerk .strip span.here::after { content: "\25B2"; position: absolute; left: 0; right: 0; top: 2.3em; font-size: 0.6rem;
+                                   line-height: 1; color: #7fb7a4; }
+  #tallyclerk table { width: 100%; border-collapse: collapse; margin: 0 0 1.2rem; font-size: 0.9rem; line-height: 1.4; color: #b9b6ac; }
+  #tallyclerk caption { caption-side: top; text-align: left; color: #6b7388; font-style: italic; padding: 0 0 0.4rem; }
+  #tallyclerk th, #tallyclerk td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem 0.35rem 0.4rem; border-top: 1px solid #263048;
+                         font-weight: normal; }
+  #tallyclerk thead th { color: #6b7388; font-style: italic; border-top: 0; }
+  #tallyclerk tbody th { color: #7fb7a4; white-space: nowrap; }
+  #tallyclerk tbody tr.now { background: #1a2338; color: #e8e6df; box-shadow: inset 2px 0 0 #7fb7a4; }
+  #tallyclerk .keys { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+  #tallyclerk button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #tallyclerk button:hover, #tallyclerk button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #tallyclerk button:disabled { color: #263048; border-color: #263048; background: none; cursor: default; }
+  #tallyclerk .tally { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin: 0 0 0.6rem; min-height: 1.3em; }
+  #tallyclerk output { display: block; min-height: 4.7em; margin: 0 0 0.9rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+  #tallyclerk label { display: block; color: #6b7388; font-style: italic; margin: 0 0 1.2rem; }
+  #tallyclerk input { font: 0.95rem ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; background: none; border: 0;
+                 border-bottom: 1px solid #6b7388; width: 8.5em; margin-left: 0.5em; padding: 0.15em 0.2em; caret-color: #7fb7a4; }
+  #tallyclerk input:focus-visible { outline: none; border-bottom-color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    #tallyclerk h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #tallyclerk p, #tallyclerk table { color: #3d4353; }
+    #tallyclerk p.lede, #tallyclerk output, #tallyclerk label, #tallyclerk caption, #tallyclerk thead th, #tallyclerk .tally { color: #6a6f7d; }
+    #tallyclerk .strip { border-color: #6a6f7d; }
+    #tallyclerk .strip span { color: #1c2233; border-color: #cfc8b6; }
+    #tallyclerk .strip span.num { color: #8a6a1f; }
+    #tallyclerk .strip span.here { background: #e2dccb; outline-color: #2f6f5e; }
+    #tallyclerk .strip span.here::after, #tallyclerk tbody th { color: #2f6f5e; }
+    #tallyclerk th, #tallyclerk td { border-color: #cfc8b6; }
+    #tallyclerk tbody tr.now { background: #e2dccb; color: #1c2233; box-shadow: inset 2px 0 0 #2f6f5e; }
+    #tallyclerk button { color: #2f6f5e; border-color: #2f6f5e; }
+    #tallyclerk button:hover, #tallyclerk button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+    #tallyclerk button:disabled { color: #cfc8b6; border-color: #cfc8b6; background: none; }
+    #tallyclerk input { color: #1c2233; border-color: #6a6f7d; caret-color: #2f6f5e; }
+  }
+  @media print {
+    #tallyclerk h2, #tallyclerk p, #tallyclerk table, #tallyclerk caption, #tallyclerk th, #tallyclerk td, #tallyclerk output, #tallyclerk .tally,
+    #tallyclerk .strip, #tallyclerk .strip span { color: #000; border-color: #000; background: none; }
+    #tallyclerk .keys, #tallyclerk label { display: none; }
+  }
+</style>
+<h2>The clerk</h2>
+<p class="lede">Before there were machines to say hello on, there was a description of one, and it was a
+   description of a clerk: somebody with a strip of paper ruled into squares, who may look at one square at
+   a time, and who has a card of rules and no opinions. Everything that has since been made to say hello
+   is this clerk again, faster. One was taken on here, at the old rate.</p>
+<p>The strip has the greeting on it. The clerk has been asked how many letters are in it, and cannot count,
+   having only two frames of mind, <em>looking</em> and <em>carrying</em>, and nowhere to keep a number
+   except the strip itself. So the number goes on the strip, to the left, in noughts and ones, and each
+   letter is made a capital once it has been counted, which is the clerk's whole memory.</p>
+<div class="strip" role="img" aria-label="A strip of seventeen squares. Five are empty, then come the letters of hello world with a low stroke for the gap, then one more empty square. The clerk is looking at the h."><span></span><span></span><span></span><span></span><span></span><span class="here">h</span><span>e</span><span>l</span><span>l</span><span>o</span><span>_</span><span>w</span><span>o</span><span>r</span><span>l</span><span>d</span><span></span></div>
+<table>
+  <caption>The card. It is the whole of the clerk. There is no seventh rule kept in a drawer.</caption>
+  <thead><tr><th scope="col">while</th><th scope="col">on seeing</th><th scope="col">the clerk</th></tr></thead>
+  <tbody>
+    <tr class="now"><th scope="row">looking</th><td>a small letter</td><td>makes it a capital, steps left, and is now carrying</td></tr>
+    <tr><th scope="row">looking</th><td>a capital, the gap, a 0 or a 1</td><td>leaves it and steps right</td></tr>
+    <tr><th scope="row">looking</th><td>an empty square</td><td>stops</td></tr>
+    <tr><th scope="row">carrying</th><td>a capital or the gap</td><td>leaves it and steps left</td></tr>
+    <tr><th scope="row">carrying</th><td>a 0 or an empty square</td><td>writes 1, steps right, and is now looking</td></tr>
+    <tr><th scope="row">carrying</th><td>a 1</td><td>writes 0 and steps left, still carrying</td></tr>
+  </tbody>
+</table>
+<div class="keys">
+  <button type="button" class="one" disabled>one step</button>
+  <button type="button" class="go" disabled>let it work</button>
+  <button type="button" class="new" disabled>a fresh strip</button>
+</div>
+<p class="tally">step 0. looking.</p>
+<output>The clerk is at the h and has not started. Followed by hand, the card ends with the strip reading
+  1010HELLO_WORLD, which is ten, and the greeting, raised.</output>
+<label>Something else for the strip<input type="text" maxlength="11" value="hello world" spellcheck="false"
+  autocomplete="off" autocapitalize="none" disabled></label>
+<p>The gap is not counted. It is a low stroke on the strip so that it cannot be taken for an empty square,
+   since an empty square is how the clerk knows the work is over, and a clerk who stopped at the gap would
+   report that the world had not been mentioned.</p>
+<p>It always stops. That is not something to be assumed of clerks in general, and there is a well-known
+   proof that no second clerk can be hired to go round and check. This one stops because the strip runs out
+   of small letters, which strips of eleven squares do.</p>
+<aside class="pencil"><span>gave it eleven letters to see it sweat. 1011. did not sweat. walked the whole strip twenty-two times without a word.</span></aside>
+<script>
+  // The clerk: two frames of mind, six rules, seventeen squares. The rules below are the card above and nothing more.
+  (function () {
+    var sec = document.getElementById('tallyclerk');
+    if (!sec) return;
+    var strip = sec.querySelector('.strip'), cells = strip.querySelectorAll('span'), rows = sec.querySelectorAll('tbody tr'),
+        tally = sec.querySelector('.tally'), out = sec.querySelector('output'), box = sec.querySelector('input'),
+        one = sec.querySelector('.one'), go = sec.querySelector('.go'), fresh = sec.querySelector('.new');
+    var HOME = 5, ROOM = 11, tape, at, mind, steps, done, timer = 0, set = 'hello world', strips = 0;
+    var names = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
+    // [row on the card, what to write (null: leave it, 'A': its capital), which way to step, frame of mind after]
+    var card = {
+      looking:  { small: [0, 'A', -1, 'carrying'], capital: [1, null, 1, 'looking'], gap: [1, null, 1, 'looking'],
+                  0: [1, null, 1, 'looking'], 1: [1, null, 1, 'looking'], empty: [2, null, 0, ''] },
+      carrying: { capital: [3, null, -1, 'carrying'], gap: [3, null, -1, 'carrying'],
+                  0: [4, '1', 1, 'looking'], empty: [4, '1', 1, 'looking'], 1: [5, '0', -1, 'carrying'] }
+    };
+    function kind(c) {
+      return c === '' ? 'empty' : c === '_' ? 'gap' : c === '0' || c === '1' ? c : c >= 'a' && c <= 'z' ? 'small' : 'capital';
+    }
+    function rule() { return card[mind][kind(tape[at])]; }
+    function draw() {
+      var i, r = done ? null : rule(), said = [];
+      for (i = 0; i < cells.length; i++) {
+        cells[i].textContent = tape[i];
+        cells[i].className = (i === at ? 'here' : '') + (tape[i] === '0' || tape[i] === '1' ? ' num' : '');
+        said.push(tape[i] === '' ? 'empty' : tape[i] === '_' ? 'gap' : tape[i]);
+      }
+      for (i = 0; i < rows.length; i++) rows[i].className = (done ? i === 2 : r && r[0] === i) ? 'now' : '';
+      strip.setAttribute('aria-label', 'The strip, square by square: ' + said.join(', ') + '. The clerk is at square ' + (at + 1) + '.');
+      tally.textContent = 'step ' + steps + '. ' + (done ? 'stopped.' : mind + '.');
+      one.disabled = go.disabled = done;
+    }
+    function lay(text) {
+      var i;
+      clearInterval(timer); timer = 0;
+      go.textContent = 'let it work';
+      set = text;
+      tape = [];
+      for (i = 0; i < cells.length; i++) tape.push('');
+      for (i = 0; i < text.length && i < ROOM; i++) tape[HOME + i] = text.charAt(i) === ' ' ? '_' : text.charAt(i);
+      at = HOME; mind = 'looking'; steps = 0; done = false;
+      draw();
+    }
+    function finish() {
+      var n = set.replace(/ /g, '').length, bits = tape.slice(0, HOME).join(''), shown = tape.join('').replace(/_/g, ' ').slice(bits.length);
+      done = true;
+      clearInterval(timer); timer = 0;
+      go.textContent = 'let it work';
+      draw();
+      if (!n) {
+        out.textContent = steps
+          ? 'Stopped after ' + steps + (steps === 1 ? ' step' : ' steps') + '. Gaps only, and the gap is not counted. Nothing is written, which in noughts and ones is how nothing is written.'
+          : 'An empty strip. The clerk looked at one empty square, found the rule for it, and stopped, in no steps. It is the fastest the work has ever been done and the answer is correct.';
+      } else if (set === 'hello world') {
+        out.textContent = 'Stopped, after ' + steps + ' steps. The strip reads 1010 and then HELLO WORLD: ten, in the only numerals the ' +
+          'clerk could afford, and the greeting somewhat raised. Nobody asked for it louder. It is what being counted does to a word.';
+      } else {
+        out.textContent = 'Stopped, after ' + steps + ' steps. The strip reads ' + bits + ' and then ' + shown.replace(/^ +| +$/g, '') + ': ' +
+          names[n] + (n === 1 ? ' letter' : ' letters') + ', as the clerk writes ' + (n === 1 ? 'one' : 'it') + '. The clerk does not know what the ' +
+          'letters said and was not asked.';
+      }
+    }
+    function step() {
+      var r, c;
+      if (done) return;
+      r = rule();
+      if (!r || !r[3]) { finish(); return; }
+      c = tape[at];
+      if (r[1] === 'A') tape[at] = c.toUpperCase(); else if (r[1]) tape[at] = r[1];
+      at += r[2]; mind = r[3]; steps++;
+      draw();
+    }
+    one.addEventListener('click', function () {
+      if (timer) { clearInterval(timer); timer = 0; go.textContent = 'let it work'; }
+      step();
+      if (!done) out.textContent = mind === 'carrying'
+        ? 'Carrying one to the left-hand end, past everything already done.'
+        : 'Looking for a small letter. Capitals are finished business and are stepped over.';
+    });
+    go.addEventListener('click', function () {
+      if (timer) {
+        clearInterval(timer); timer = 0; go.textContent = 'let it work';
+        out.textContent = 'Stopped where it stood, at step ' + steps + ', still ' + mind + '. It has not lost its place. The place is all it has.';
+        return;
+      }
+      go.textContent = 'hold it there';
+      out.textContent = 'Working. Each letter costs a walk to the far end and back, and the walks get longer.';
+      timer = setInterval(step, 130);
+    });
+    fresh.addEventListener('click', function () {
+      strips++;
+      lay(set);
+      out.textContent = strips === 1
+        ? 'A fresh strip, with the same thing on it in small letters. The used one goes in the basket with the capitals still on.'
+        : 'Another strip. The clerk does not remember the last one and will arrive at the same number by the same steps.';
+    });
+    box.addEventListener('input', function () {
+      var clean = box.value.toLowerCase().replace(/[^a-z ]/g, '').slice(0, ROOM);
+      if (clean !== box.value) box.value = clean;
+      lay(clean);
+      out.textContent = clean
+        ? 'Set out on the strip in small letters. Only the twenty-six and the gap can be had; the clerk has no rule for anything else and would stand there.'
+        : 'An empty strip. It can be worked, briefly.';
+    });
+    box.disabled = fresh.disabled = false;
+    lay(set);
+    out.textContent = 'The clerk is at the h and has not started.';
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
