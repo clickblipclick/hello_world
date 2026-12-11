@@ -32066,6 +32066,113 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="ogham">
+<style>
+  /* The stone. The greeting cut on the corner of a standing stone in the oldest letters of Ireland, which are
+     nothing but strokes counted off an edge. It is read from the ground upward. Nothing moves; stones do not. */
+  #ogham { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #ogham h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #ogham p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #ogham p.lede { color: #6b7388; font-style: italic; }
+  #ogham svg { display: block; width: 11rem; max-width: 100%; height: auto; margin: 2.2rem auto 0.6rem; }
+  #ogham .rock { fill: #1b2436; stroke: #34405c; stroke-width: 1.5; }
+  #ogham .far { fill: #151d2d; stroke: none; }
+  #ogham .arris { stroke: #34405c; stroke-width: 1.5; fill: none; }
+  #ogham .cut path { stroke: #d9cfa6; stroke-width: 3; stroke-linecap: round; fill: none; }
+  #ogham .cut path.v { stroke-width: 4.5; }
+  #ogham .cut text { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #6b7388; text-anchor: middle; }
+  #ogham .turf { stroke: #7fb7a4; stroke-width: 1.5; stroke-linecap: round; fill: none; }
+  #ogham .foot { text-align: center; font-size: 0.85rem; color: #6b7388; font-style: italic; margin-bottom: 2.2rem; }
+  #ogham table { border-collapse: collapse; margin: 0.4rem 0 1.6rem; font-size: 0.95rem; color: #b9b6ac; }
+  #ogham th { font-weight: normal; text-align: left; font-variant: small-caps; letter-spacing: 0.06em;
+              color: #e8e6df; padding: 0.25rem 1.2rem 0.25rem 0; vertical-align: top; white-space: nowrap; }
+  #ogham td { padding: 0.25rem 0; line-height: 1.45; }
+  #ogham .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #ogham h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #ogham p, #ogham table { color: #3d4353; }
+    #ogham th { color: #1d2230; }
+    #ogham p.lede, #ogham .small, #ogham .foot { color: #6a6f7d; }
+    #ogham .rock { fill: #d8d3c4; stroke: #a59f8e; }
+    #ogham .far { fill: #c9c3b2; }
+    #ogham .arris { stroke: #a59f8e; }
+    #ogham .cut path { stroke: #3d4353; }
+    #ogham .cut text { fill: #6a6f7d; }
+    #ogham .turf { stroke: #2f6f5e; }
+  }
+  @media print {
+    #ogham h2, #ogham p, #ogham table, #ogham th { color: #000; border-color: #000; }
+    #ogham .rock, #ogham .far { fill: none; stroke: #000; }
+    #ogham .arris, #ogham .cut path, #ogham .turf { stroke: #000; }
+    #ogham .cut text { fill: #000; }
+  }
+</style>
+<h2>The stone</h2>
+<p class="lede">Everything else here is kept on glass, which is not known to last. One copy of the greeting
+   has therefore been cut in stone, on the corner of a pillar, in the letters that were made for corners.</p>
+<svg viewBox="0 0 200 520" role="img" aria-label="A standing stone seen corner on. Up its edge, from the ground to the top, groups of short strokes are cut: one to the left, four notches, two to the right, two to the right, two notches; then three to the right, two notches, five slanting across, two to the right, two to the left. Beside each group a small letter gives its reading: h, e, l, l, o, w, o, r, l, d.">
+  <path class="rock" d="M52 498 L44 300 L50 120 L66 52 L100 30 L132 48 L148 118 L156 300 L150 498 Z"/>
+  <path class="far" d="M100 31 L131 49 L147 118 L155 300 L149 497 L100 497 Z"/>
+  <path class="arris" d="M100 30 V498"/>
+  <g class="cut">
+    <text x="158" y="456">h</text>
+    <path d="M100 452 H70"/>
+    <text x="158" y="425">e</text>
+    <path class="v" d="M93 435 H107"/>
+    <path class="v" d="M93 426 H107"/>
+    <path class="v" d="M93 417 H107"/>
+    <path class="v" d="M93 408 H107"/>
+    <text x="158" y="390">l</text>
+    <path d="M100 391 H130"/>
+    <path d="M100 382 H130"/>
+    <text x="158" y="364">l</text>
+    <path d="M100 365 H130"/>
+    <path d="M100 356 H130"/>
+    <text x="158" y="338">o</text>
+    <path class="v" d="M93 339 H107"/>
+    <path class="v" d="M93 330 H107"/>
+    <text x="158" y="294">w</text>
+    <path d="M100 299 H130"/>
+    <path d="M100 290 H130"/>
+    <path d="M100 281 H130"/>
+    <text x="158" y="263">o</text>
+    <path class="v" d="M93 264 H107"/>
+    <path class="v" d="M93 255 H107"/>
+    <text x="158" y="224">r</text>
+    <path d="M70 246 L130 230"/>
+    <path d="M70 237 L130 221"/>
+    <path d="M70 228 L130 212"/>
+    <path d="M70 219 L130 203"/>
+    <path d="M70 210 L130 194"/>
+    <text x="158" y="178">l</text>
+    <path d="M100 179 H130"/>
+    <path d="M100 170 H130"/>
+    <text x="158" y="152">d</text>
+    <path d="M100 153 H70"/>
+    <path d="M100 144 H70"/>
+  </g>
+  <path class="turf" d="M20 498 H180 M34 498 l-4 -9 M40 498 l1 -11 M47 498 l4 -8 M152 498 l-3 -9 M160 498 l1 -12 M167 498 l5 -8"/>
+</svg>
+<p class="foot">Begin at the grass and read upward. The small letters are not on the stone.</p>
+<p>The alphabet is ogham, and it needs no curves, which is why it suited a chisel. A corner of the stone
+   serves as the line, and a letter is a count of strokes off it:</p>
+<table>
+  <tr><th>to the left</th><td>one for <i>h</i>, two for <i>d</i></td></tr>
+  <tr><th>to the right</th><td>two for <i>l</i>, three for the letter called <i>fern</i>, the alder</td></tr>
+  <tr><th>slanting across</th><td>five for <i>r</i></td></tr>
+  <tr><th>notches on the edge</th><td>two for <i>o</i>, four for <i>e</i></td></tr>
+</table>
+<p>There is no W in it. The cutters had the sound, though, at the time the stones were raised: it was what
+   the alder letter stood for, before the language wore it down to an F. The first sound of
+   <i>world</i> is accordingly an alder, and is spelled rightly for the fifth century, which is when a stone
+   like this would have been wanted.</p>
+<p>Such stones nearly all say the same thing, which is a name, and under the name the claim that somebody was
+   here and was somebody&rsquo;s. This one names no one. It says what the page says, in twenty-five strokes,
+   and the page is welcome to the claim.</p>
+<p class="small">Ten letters. The edge of a stone weathers first, being the part that sticks out, and so the
+   writing goes before the stone does. The same is expected here.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
