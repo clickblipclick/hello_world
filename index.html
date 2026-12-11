@@ -31013,6 +31013,180 @@ d . . h | e . . .
 })();
 </script>
 </section>
+<section id="lamppost">
+<style>
+  /* Hangman, played for the only two words there are. The frame is drawn a stroke at a time for each wrong
+     letter, as the game requires, but what the frame turns out to be for is a lamp. Six wrong and it is lit.
+     Without the script the lamp stands finished and burning and the words are written out under it, which
+     is the end of the game shown without the game. */
+  #lamppost { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #lamppost h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #lamppost p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #lamppost p.lede { color: #6b7388; font-style: italic; }
+  #lamppost svg { display: block; width: 100%; max-width: 20rem; height: auto; margin: 1.4rem auto 0.4rem; overflow: visible; }
+  #lamppost svg * { fill: none; stroke: #6b7388; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #lamppost svg .ground { stroke: #263048; }
+  #lamppost svg .chain { stroke-dasharray: 1 5; stroke-width: 2.5; }
+  #lamppost svg .pane { stroke-width: 0.8; }
+  #lamppost svg .flame { fill: #d9cfa6; stroke: #d9cfa6; stroke-width: 1; }
+  #lamppost svg .glow { fill: #d9cfa6; stroke: none; opacity: 0.09; }
+  #lamppost svg .not { display: none; }
+  #lamppost svg.lit .frame { stroke: #d9cfa6; }
+  #lamppost .word { font: 1.5rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.3em; text-align: center;
+                    color: #e8e6df; margin: 0.6rem 0 1.4rem; white-space: pre; padding-left: 0.3em; }
+  #lamppost .word.lit i { font-style: normal; color: #d9cfa6; }
+  #lamppost .keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; margin: 0 0 1rem; }
+  #lamppost button { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; background: none;
+                     border: 1px solid #7fb7a4; width: 2.1em; height: 2.1em; padding: 0; cursor: pointer; }
+  #lamppost button.again { width: auto; padding: 0 1em; letter-spacing: 0.05em; }
+  #lamppost button:hover, #lamppost button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #lamppost button:disabled { color: #263048; border-color: #263048; background: none; cursor: default; }
+  #lamppost button.was:disabled { color: #d9cfa6; border-color: #6b7388; }
+  #lamppost output { display: block; min-height: 4.7em; margin: 0 0 0.9rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+  @media screen and (prefers-color-scheme: light) {
+    #lamppost h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #lamppost p { color: #3d4353; }
+    #lamppost p.lede, #lamppost output { color: #6a6f7d; }
+    #lamppost svg * { stroke: #6a6f7d; }
+    #lamppost svg .ground { stroke: #cfc8b6; }
+    #lamppost svg .flame { fill: #c9962b; stroke: #c9962b; }
+    #lamppost svg .glow { fill: #c9962b; opacity: 0.14; }
+    #lamppost svg.lit .frame { stroke: #8a6a1f; }
+    #lamppost .word { color: #1c2233; }
+    #lamppost .word.lit i { color: #8a6a1f; }
+    #lamppost button { color: #2f6f5e; border-color: #2f6f5e; }
+    #lamppost button:hover, #lamppost button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+    #lamppost button:disabled { color: #cfc8b6; border-color: #cfc8b6; background: none; }
+    #lamppost button.was:disabled { color: #8a6a1f; border-color: #6a6f7d; }
+  }
+  @media print {
+    #lamppost h2, #lamppost p, #lamppost output, #lamppost .word, #lamppost .word.lit i { color: #000; border-color: #000; }
+    #lamppost svg *, #lamppost svg.lit .frame { stroke: #000; }
+    #lamppost svg .flame { fill: #000; }
+    #lamppost svg .glow, #lamppost .keys { display: none; }
+  }
+</style>
+<h2>Hangman</h2>
+<p class="lede">The game where a word is kept back and a frame is built, a stroke for every wrong letter, until
+   something hangs from it. It is played here with the only two words in the house, which makes it the
+   easiest game of it ever set, and nobody is to be hanged. The joiner was told as much and built the frame
+   regardless. He said it would come in for something.</p>
+<svg class="lit" viewBox="0 0 320 200" role="img" aria-labelledby="lamppostsaid">
+  <title id="lamppostsaid">A post with an arm, and a lantern hanging from the arm by a chain. It is drawn one part at a time, and the lantern is lit when the sixth part goes in.</title>
+  <path class="ground" d="M50 188 H270"/>
+  <g><path d="M110 188 V34"/><path d="M96 188 H124"/></g>
+  <g><path d="M110 34 H200"/><path d="M110 64 L140 34"/></g>
+  <g><path class="chain" d="M200 37 V70"/></g>
+  <g><path class="frame" d="M180 84 L200 72 L220 84 Z"/><path class="frame" d="M184 84 V126 H216 V84"/><path class="frame" d="M196 126 V132 H204 V126"/></g>
+  <g><path class="pane" d="M195 84 V126"/><path class="pane" d="M205 84 V126"/></g>
+  <g><circle class="glow" cx="200" cy="106" r="62"/><circle class="glow" cx="200" cy="106" r="36"/><path class="flame" d="M200 96 C206 106 205 116 200 118 C195 116 194 106 200 96 Z"/></g>
+</svg>
+<p class="word lit" aria-live="off"><i>hello</i> <i>world</i></p>
+<div class="keys"></div>
+<output>The lamp stands as the game leaves it when it has gone as badly as it can. It is not a bad end. With
+   the page's script running there would be letters here to choose from, and the end could be earned.</output>
+<p>There are nineteen wrong letters to be had and only six are needed, so it is not hard to lose on purpose.
+   It is the one game here in which that is rewarded with a light.</p>
+<script>
+  /* The frame goes up in six strokes: post, arm, chain, lantern, glass, flame. Seven letters are right and
+     nineteen are not. Nothing is timed, nothing is kept, and the answer is the same every game. */
+  (function () {
+    var sec = document.getElementById('lamppost');
+    if (!sec) return;
+    var svg = sec.querySelector('svg'), parts = svg.querySelectorAll('g'), word = sec.querySelector('.word'),
+        keys = sec.querySelector('.keys'), out = sec.querySelector('output'),
+        answer = 'hello world', tried, wrong, over, games = 0;
+    var right = {
+      h: 'An h, once, at the front, where it has stood since before anything else was here.',
+      e: 'An e, once. The commonest letter there is, and it was only wanted the one time.',
+      l: 'An l, three times. It is the letter this place can best spare.',
+      o: 'An o, twice, and both of them round. One has been lent to the cradle and came back.',
+      w: 'A w, once, starting the second word, which is the larger of the two in every way but length.',
+      r: 'An r, once, well inland.',
+      d: 'A d, once, and last. Somebody has to be.'
+    };
+    var strokes = [
+      'A post goes up.',
+      'An arm on the post, and a brace to hold it.',
+      'A chain from the arm, with nothing on it yet.',
+      'A lantern on the chain, dark.',
+      'Glass in the lantern. One more and that is the game.'
+    ];
+    function show() {
+      var s = '', i, c, left = 0;
+      for (i = 0; i < answer.length; i++) {
+        c = answer.charAt(i);
+        if (c === ' ') s += ' ';
+        else if (tried[c]) s += c;
+        else if (over) s += '<i>' + c + '</i>';
+        else { s += '_'; left++; }
+      }
+      word.innerHTML = s;
+      word.className = 'word' + (wrong >= 6 ? ' lit' : '');
+      for (i = 0; i < parts.length; i++) parts[i].setAttribute('class', i < wrong ? '' : 'not');
+      svg.setAttribute('class', wrong >= 6 ? 'lit' : '');
+      return left;
+    }
+    function finish(text) {
+      var b = keys.querySelectorAll('button'), i;
+      over = true;
+      for (i = 0; i < b.length; i++) b[i].disabled = true;
+      show();
+      out.textContent = text;
+      var again = document.createElement('button');
+      again.type = 'button'; again.className = 'again'; again.textContent = 'again';
+      again.addEventListener('click', start);
+      keys.appendChild(again);
+      again.focus();
+    }
+    function guess(c, btn) {
+      if (over || tried[c]) return;
+      tried[c] = true;
+      btn.disabled = true;
+      if (answer.indexOf(c) < 0) {
+        wrong++;
+        if (wrong >= 6) {
+          finish('No ' + c + ' either, and that is six. The flame goes in and the lamp is lit, which is all that was ever ' +
+                 'going to hang here. By it you can read what you were after.');
+          return;
+        }
+        show();
+        out.textContent = 'No ' + c + ' in it. ' + strokes[wrong - 1];
+        return;
+      }
+      btn.className = 'was';
+      if (show() > 0) { out.textContent = right[c]; return; }
+      finish(wrong === 0
+        ? 'All eleven places, and not a stroke drawn. You knew it in the dark. Most do; it is written at the top of the page.'
+        : wrong === 1
+          ? 'All eleven places, with one wrong on the way. A post stands on its own with nothing to hold up. The joiner says it will come in for something.'
+          : 'All eleven places, with ' + ['', '', 'two', 'three', 'four', 'five'][wrong] + ' wrong on the way. The frame is left as it ' +
+            'stands, unfinished and unlit. Nothing needed reading.');
+    }
+    function start() {
+      var i, b;
+      tried = {}; wrong = 0; over = false; games++;
+      keys.textContent = '';
+      for (i = 0; i < 26; i++) {
+        b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = String.fromCharCode(97 + i);
+        b.setAttribute('aria-label', 'the letter ' + b.textContent);
+        b.addEventListener('click', (function (c, btn) { return function () { guess(c, btn); }; })(b.textContent, b));
+        keys.appendChild(b);
+      }
+      show();
+      out.textContent = games === 1
+        ? 'Two words, eleven places, seven different letters. Choose one.'
+        : 'The frame is taken down and the words are covered again. They are the same words. Choose a letter.';
+      if (games > 1) keys.querySelector('button').focus();
+    }
+    word.setAttribute('aria-live', 'polite');
+    start();
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -31426,6 +31600,9 @@ d . . h | e . . .
   <dt>Gap, the, not to be confused with a space, <i>nothing filed</i></dt>
   <dt>Greeting, <i>see</i> Hello</dt>
   <dt class="letter">H</dt>
+  <dt>Hangman, a game of, just above</dt>
+  <dd>nobody hanged at, <i>see</i> Lamp</dd>
+  <dd>lost on purpose, for the light</dd>
   <dt>Hash, the, a place, far up</dt>
   <dd>a time of day, same place</dd>
   <dt>Hell, typed with some conviction, up</dt>
@@ -31438,6 +31615,8 @@ d . . h | e . . .
   <dt>Index, here</dt>
   <dd>entry for itself in, here; <i>and see</i> Index</dd>
   <dt class="letter">L</dt>
+  <dt>Lamp, a, hung where a man was expected, just above</dt>
+  <dd>lit by six mistakes, no fewer</dd>
   <dt>Later, now arrived, <i>see</i> Chain</dt>
   <dt>Lemon, a, the only one, just above</dt>
   <dd>juice of, used for one word</dd>
