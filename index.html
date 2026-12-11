@@ -1861,6 +1861,47 @@ document.getElementById('carry').addEventListener('click', function (e) {
    nobody asked for. It runs a minute and twenty-one seconds. A machine told to repeat it will give the same
    evening again for as long as it is left on, and the notes in the margin, which begin with a hash, will be
    passed over each time, as high ground generally is by those with somewhere to be.</p>
+<p class="wire">While it plays, the recording is announced. A device that keeps a small notice of whatever is
+   sounding, on the locked glass or up beside the clock or under a key with a triangle on it, has been told what
+   to write there: the title, which is the two words; the performer, which is the world, in its only appearance;
+   and the collection it is taken from, which is this page, there being no other. A picture is supplied. The
+   keys for the next piece and the one before have both been answered, and both lead back to the start of this
+   one, the catalogue being what it is. When the thirteen seconds are up the notice is taken down again, so
+   that nothing is left claiming to be on when it is not.</p>
+<script>
+// The notice. Tells whatever keeps the device's now-playing slip what is on, for as long as it is on.
+(function () {
+  var tape = document.querySelector('#ear audio');
+  if (!tape || !('mediaSession' in navigator) || !window.MediaMetadata) return;
+  var ms = navigator.mediaSession;
+  function again() { tape.currentTime = 0; }
+  function keys(on) {
+    // Next and previous are the same piece. A key that leads nowhere is worse than one that leads back.
+    ['nexttrack', 'previoustrack'].forEach(function (k) {
+      try { ms.setActionHandler(k, on ? again : null); } catch (e) {}
+    });
+  }
+  tape.addEventListener('play', function () {
+    ms.metadata = new MediaMetadata({
+      title: 'hello world',
+      artist: 'the world',
+      album: 'hello world (the whole of it, read out sideways)',
+      artwork: [
+        { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }
+      ]
+    });
+    ms.playbackState = 'playing';
+    keys(true);
+  });
+  tape.addEventListener('pause', function () { if (!tape.ended) ms.playbackState = 'paused'; });
+  tape.addEventListener('ended', function () {
+    ms.metadata = null;
+    ms.playbackState = 'none';
+    keys(false);
+  });
+})();
+</script>
 </section>
 <section id="touch">
 <h2>By touch</h2>
