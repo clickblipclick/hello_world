@@ -31877,6 +31877,89 @@ d . . h | e . . .
 })();
 </script>
 </section>
+<section id="hymn">
+<style>
+  /* The hymn. A board on the wall with the number up, and four verses under it. Nothing moves and nothing
+     can be pressed; the singing, if any, is done on the visitor's side of the glass. */
+  #hymn { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #hymn h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #hymn p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #hymn p.lede { color: #6b7388; font-style: italic; }
+  #hymn .board { width: 7.5rem; margin: 2.2rem auto 0.6rem; padding: 0.7rem 0.7rem 0.5rem; box-sizing: border-box;
+                 background: #2a1f17; border: 1px solid #4a3828; border-radius: 0.6rem 0.6rem 2px 2px;
+                 box-shadow: inset 0 0 0 3px #20170f; }
+  #hymn .board b { display: block; text-align: center; font: 0.62rem/1 Georgia, serif; letter-spacing: 0.3em;
+                   text-indent: 0.3em; text-transform: uppercase; color: #a08a66; margin-bottom: 0.5rem; }
+  #hymn .board span { display: flex; justify-content: center; gap: 3px; height: 1.9rem; margin-bottom: 0.3rem;
+                      border-bottom: 2px solid #4a3828; padding-bottom: 2px; box-sizing: border-box; }
+  #hymn .board i { width: 1.15rem; background: #ece6d4; color: #1d2230; border-radius: 1px;
+                   font: bold 1.3rem/1.55rem Georgia, serif; font-style: normal; text-align: center; }
+  #hymn .hung { text-align: center; font-size: 0.85rem; color: #6b7388; font-style: italic; margin-bottom: 2.2rem; }
+  #hymn .tune { font: 0.7rem/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em;
+                text-transform: uppercase; color: #6b7388; margin: 0 0 1.2rem 3.2rem; }
+  #hymn ol { margin: 0 0 1.2rem; padding: 0 0 0 3.2rem; }
+  #hymn li { font-size: 1.1rem; line-height: 1.7; color: #e8e6df; margin: 0 0 1.3rem; padding-left: 0.4rem; }
+  #hymn li::marker { font-size: 0.8rem; color: #6b7388; }
+  #hymn li span { display: block; padding-left: 1.4rem; }
+  #hymn .amen { margin: 0 0 2.4rem 3.6rem; font-size: 1.1rem; font-style: italic; color: #6b7388; }
+  #hymn .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #hymn h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #hymn p { color: #3d4353; }
+    #hymn li { color: #1d2230; }
+    #hymn p.lede, #hymn .small, #hymn .hung, #hymn .tune, #hymn .amen, #hymn li::marker { color: #6a6f7d; }
+    #hymn .board { background: #5a4330; border-color: #3f2e20; box-shadow: inset 0 0 0 3px #4d3927; }
+    #hymn .board b { color: #e2d3b0; }
+    #hymn .board span { border-color: #3f2e20; }
+  }
+  @media print {
+    #hymn h2, #hymn p, #hymn li, #hymn .tune, #hymn .amen { color: #000; border-color: #000; }
+    #hymn .board { background: none; box-shadow: none; border-color: #000; }
+    #hymn .board b { color: #000; }
+    #hymn .board span { border-color: #000; }
+    #hymn .board i { background: none; color: #000; }
+  }
+</style>
+<h2>The hymn</h2>
+<p class="lede">A place that is visited at all hours ends by having something sung in it. There was nothing to
+   sing. This has been supplied, and the number put up on the board, so that anyone coming in late can find
+   the place.</p>
+<div class="board" role="img" aria-label="A wooden hymn board with three rails. The top rail holds one card, the number 1. The other two rails are empty.">
+  <b>Hymns</b>
+  <span><i>1</i></span>
+  <span></span>
+  <span></span>
+</div>
+<p class="hung">The board has three rails. One card was cut.</p>
+<p class="tune">1 &middot; Tune: Sandbag &middot; C.M.</p>
+<ol>
+  <li>Hello, small world, that turns alone
+      <span>in tildes for a sea,</span>
+      with hashes where the land is shown
+      <span>and nothing else to be.</span></li>
+  <li>An at sign answers for the moon
+      <span>and goes behind by day;</span>
+      nobody asks it back too soon,
+      <span>and no one bids it stay.</span></li>
+  <li>One ship is out, and makes no port,
+      <span>there being none to make;</span>
+      her voyage of the longer sort
+      <span>leaves hardly any wake.</span></li>
+  <li>Two words were all that it was told,
+      <span>and those it tells again;</span>
+      it has not, though the page grows old,
+      <span>been heard to say amen.</span></li>
+</ol>
+<p class="amen">(Here the visitor may say it.)</p>
+<p>The metre is the common one, eight beats and six and eight and six, and is called common because so much
+   else was written to it. This is a convenience. No tune was composed, the name above being only a name; but
+   a great many tunes already in circulation will carry these words without alteration, and the visitor very
+   likely knows one. It should be taken at a walking pace. The world goes round in its own time regardless and
+   will not be found to be keeping yours.</p>
+<p class="small">A hundred and twelve syllables, of which the greeting is the first three. All may stand.
+   Nobody is asked to, there being no pews to stand from, and the collection will not be taken.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
