@@ -30239,6 +30239,181 @@ d . . h | e . . .
     none.hidden = true;
   })();
 </script>
+<section id="shunt">
+<style>
+  #shunt { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #shunt h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #shunt p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #shunt p.lede { color: #6b7388; font-style: italic; }
+  /* The tray. Six across and two down, which is twelve places for eleven tiles. */
+  #shunt-tray { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 6px; margin: 1.6rem 0 1rem;
+                border: 1px solid #3a4560; border-radius: 4px; background: #0a0f1a; }
+  #shunt-tray button { aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid #7fb7a4; border-radius: 3px;
+                       background: #141c2e; color: #d9cfa6; font: 1.5rem Georgia, serif; cursor: pointer; }
+  #shunt-tray button:hover, #shunt-tray button:focus-visible { background: #1c2740; outline: 1px solid #d9cfa6; }
+  /* The gap is not a tile. It has no edge and cannot be picked up. */
+  #shunt-tray button.gap { border-color: transparent; background: none; cursor: default; outline: none; }
+  #shunt-tray button.home { border-color: #d9cfa6; }
+  #shunt-muddle { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #shunt-muddle:hover, #shunt-muddle:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #shunt-says { display: block; min-height: 3.2em; margin: 0.9rem 0 1.2rem; color: #d9cfa6; line-height: 1.55;
+                border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #shunt .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #shunt h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #shunt p { color: #3d4353; }
+    #shunt p.lede, #shunt .small { color: #6a6f7d; }
+    #shunt-tray { background: #e4dfd0; border-color: #cfc8b6; }
+    #shunt-tray button { background: #f7f4ea; color: #3d4353; border-color: #2f6f5e; }
+    #shunt-tray button:hover, #shunt-tray button:focus-visible { background: #fff; outline-color: #8a6a1f; }
+    #shunt-tray button.home { border-color: #8a6a1f; }
+    #shunt-tray button.gap { background: none; border-color: transparent; }
+    #shunt-muddle { color: #2f6f5e; border-color: #2f6f5e; }
+    #shunt-muddle:hover, #shunt-muddle:focus-visible { background: #2f6f5e; color: #f7f4ea; }
+    #shunt-says { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media print {
+    #shunt h2, #shunt p, #shunt-says { color: #000; border-color: #000; }
+    #shunt-tray, #shunt-tray button { background: none; color: #000; border-color: #000; }
+    #shunt-tray button.gap { border-color: transparent; }
+    #shunt-muddle { display: none; }
+  }
+</style>
+<h2>The tray</h2>
+<p class="lede">Eleven tiles in a tray made for twelve. Nothing can be lifted out. A tile next to the empty
+   place may be pushed into it, and that is the only thing that can ever be done.</p>
+<p>Ten of the tiles have a letter each. The eleventh has nothing on it and is the space, which is a tile
+   like the others and takes up as much room as an <i>h</i>. The twelfth place is the gap. The gap is not
+   a space. A space is something that was put there.</p>
+<div id="shunt-tray" role="group" aria-label="A tray of sliding tiles, six across and two down">
+  <button type="button">h</button><button type="button">e</button><button type="button">l</button>
+  <button type="button">l</button><button type="button">o</button><button type="button" aria-label="the blank tile"></button>
+  <button type="button">w</button><button type="button">o</button><button type="button">r</button>
+  <button type="button">l</button><button type="button">d</button><button type="button" class="gap" aria-label="the gap"></button>
+</div>
+<button type="button" id="shunt-muddle" hidden>muddle it</button>
+<output id="shunt-says" for="shunt-tray" aria-live="polite">It is in order, and stays in order on a page that cannot
+   run it. A tray that will not slide is a sign.</output>
+<p>Trays of this kind are usually sold with numbers, and with numbers exactly half of all the muddles
+   there are can never be put right, however long anyone pushes. They are a single exchange away from
+   order and the tray has no move that makes a single exchange. This tray has no such muddles. It has
+   three of one letter and two of another, and any two of those may be exchanged by doing nothing at
+   all.</p>
+<p class="small">So there are twelve ways for these tiles to be right, and nobody reading the tray could
+   say which one they were looking at. The tray can. It will mention it once and not hold it against
+   anybody.</p>
+</section>
+<script>
+  /* The tray. Eleven tiles, one gap, and the only move there is. Each tile remembers where it began, which
+     the reader cannot see and the greeting does not depend on. */
+  (function () {
+    var tray = document.getElementById('shunt-tray'), muddle = document.getElementById('shunt-muddle'),
+        says = document.getElementById('shunt-says');
+    if (!tray || !muddle || !says) return;
+    var cells = tray.querySelectorAll('button'), W = 6, N = 12, at = [], moves = 0, muddled = false, done = 0;
+    if (cells.length !== N) return;
+    // at[place] is the tile lying there. A tile is its letter and its first place. The gap is null.
+    'hello world'.split('').forEach(function (c, i) { at.push({ c: c, home: i }); });
+    at.push(null);
+    function gap() { return at.indexOf(null); }
+    function draw() {
+      for (var i = 0; i < N; i++) {
+        var t = at[i], b = cells[i];
+        b.textContent = t && t.c !== ' ' ? t.c : '';
+        b.className = t ? (muddled && t.home === i ? 'home' : '') : 'gap';
+        if (!t) { b.setAttribute('aria-label', 'the gap'); b.tabIndex = -1; }
+        else { b.tabIndex = 0; if (t.c === ' ') b.setAttribute('aria-label', 'the blank tile'); else b.removeAttribute('aria-label'); }
+      }
+    }
+    // Pushing a tile pushes everything between it and the gap, as it would under a thumb.
+    function push(i) {
+      var g = gap(), step, n = 0;
+      if (i === g) return 0;
+      if (Math.floor(i / W) === Math.floor(g / W)) step = i < g ? -1 : 1;
+      else if (i % W === g % W) step = i < g ? -W : W;
+      else return 0;
+      while (g !== i) { at[g] = at[g + step]; at[g + step] = null; g += step; n++; }
+      return n;
+    }
+    function reading() { return at.map(function (t) { return t ? t.c : '_'; }).join(''); }
+    function right() { var r = reading(); return r === 'hello world_' ? 1 : r === 'hello_world ' ? 2 : 0; }
+    function strangers() {
+      var n = 0;
+      for (var i = 0; i < N; i++) if (at[i] && at[i].home !== i && at[i].c !== ' ') n++;
+      return n;
+    }
+    function num(n) { return ['no', 'one', 'two', 'three', 'four', 'five'][n] || String(n); }
+    function report() {
+      var how = right(), s, n;
+      if (!muddled) return;
+      if (!how) {
+        says.textContent = moves + (moves === 1 ? ' push.' : ' pushes.') + (moves === 40 ? ' It is under no obligation to come out.'
+          : moves === 100 ? ' A hundred. The letters are all still here, which is most of what a greeting needs.' : '');
+        return;
+      }
+      done++;
+      n = strangers();
+      s = 'Hello world, in ' + moves + (moves === 1 ? ' push. ' : ' pushes. ');
+      if (how === 2) s += 'The gap is in the middle and the blank tile has gone to the end. It reads the same. '
+        + 'A space and nothing at all are told apart only by the tray. ';
+      if (n === 0) s += 'Every letter is back on the place it started from, which was not asked for and is one way in twelve.';
+      else s += num(n).charAt(0).toUpperCase() + num(n).slice(1) + ' of the letters ' + (n === 1 ? 'is' : 'are')
+        + ' not where ' + (n === 1 ? 'it' : 'they') + ' began. ' + (n === 1 ? 'Another like it is' : 'Others like them are')
+        + ' standing in, and the greeting has not noticed and has no means of noticing.';
+      if (done > 1) s += ' That is ' + num(done) + ' times it has been put right.';
+      says.textContent = s;
+      muddled = false;
+      muddle.textContent = 'muddle it again';
+      draw();
+    }
+    function shake() {
+      var last = -1, i, g, near, pick;
+      do {
+        for (i = 0; i < 90; i++) {
+          g = gap(); near = [];
+          if (g % W > 0) near.push(g - 1);
+          if (g % W < W - 1) near.push(g + 1);
+          near.push(g < W ? g + W : g - W);
+          near = near.filter(function (p) { return p !== last; });
+          pick = near[Math.floor(Math.random() * near.length)];
+          last = g;
+          push(pick);
+        }
+      } while (right());
+      moves = 0; muddled = true;
+      says.textContent = 'Muddled, by ninety pushes of the ordinary kind, so there is a way back. It need not be the same way.';
+      draw();
+    }
+    for (var k = 0; k < N; k++) (function (i) {
+      cells[i].addEventListener('click', function () {
+        if (!muddled) { if (at[i]) says.textContent = 'It is in order. Pushing a tile now would only be undoing it by hand, and there is a button for that.'; return; }
+        var n = push(i);
+        if (!n) { if (at[i]) says.textContent = 'That one has nowhere to go. Only tiles in line with the gap can move, and they move towards it.'; return; }
+        moves += n; draw(); report();
+      });
+    })(k);
+    // The arrow keys push whichever tile can go that way. There is never more than one.
+    tray.addEventListener('keydown', function (ev) {
+      var g = gap(), from = -1;
+      if (!muddled) return;
+      if (ev.key === 'ArrowLeft' && g % W < W - 1) from = g + 1;
+      else if (ev.key === 'ArrowRight' && g % W > 0) from = g - 1;
+      else if (ev.key === 'ArrowUp' && g < W) from = g + W;
+      else if (ev.key === 'ArrowDown' && g >= W) from = g - W;
+      if (from < 0) return;
+      ev.preventDefault();
+      moves += push(from); draw();
+      if (cells[g]) cells[g].focus();
+      report();
+    });
+    muddle.addEventListener('click', shake);
+    muddle.hidden = false;
+    says.textContent = 'It is in order. It can be muddled, and then it is yours.';
+    draw();
+  })();
+</script>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -30647,6 +30822,7 @@ d . . h | e . . .
   <dd>what came after him, <i>see</i> Fable</dd>
   <dt>Furniture, moved, <i>see</i> the note below</dt>
   <dt class="letter">G</dt>
+  <dt>Gap, the, not to be confused with a space, <i>nothing filed</i></dt>
   <dt>Greeting, <i>see</i> Hello</dt>
   <dt class="letter">H</dt>
   <dt>Hash, the, a place, far up</dt>
@@ -30712,6 +30888,8 @@ d . . h | e . . .
   <dt class="letter">T</dt>
   <dt>Thursday, promised, up</dt>
   <dd>promised before, same place</dd>
+  <dt>Tiles, eleven, in a tray for twelve, just above</dt>
+  <dd>twelfth, never supplied, <i>see</i> Gap</dd>
   <dt>Tuesday, attended on, just above</dt>
   <dt class="letter">W</dt>
   <dt>Watch, kept, by the visitor&rsquo;s own lamp, a little way up</dt>
