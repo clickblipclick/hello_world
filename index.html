@@ -30533,6 +30533,109 @@ d . . h | e . . .
    the space, legs and all. It would be called once. Everybody would have it.</p>
 <p class="small">Marks do not keep. Leave, and the card is clean for the next person, who will be you.</p>
 </section>
+<section id="gyre">
+<style>
+  /* One sentence written round and round, from the rim to the middle, on a single line that never lifts.
+     No script. The line is drawn once, out of sight, and the words are set along it from the far end, so
+     that whatever the lettering of the house, the last two words land in the middle and the first ones
+     take their chance at the edge. It turns against the clock so that the top of it reads forwards. */
+  #gyre { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #gyre h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #gyre p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #gyre p.lede { color: #6b7388; font-style: italic; }
+  #gyre .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #gyre svg { display: block; width: 100%; max-width: 26rem; height: auto; margin: 1.6rem auto 1rem; overflow: visible; }
+  #gyre .turn { transform-origin: 180px 180px; animation: gyre 150s linear infinite; }
+  #gyre text { font: 13px Georgia, serif; fill: #b9b6ac; }
+  #gyre text .last { fill: #d9cfa6; font-style: italic; }
+  #gyre circle { fill: #d9cfa6; }
+  @keyframes gyre { to { transform: rotate(-360deg); } }
+  #gyre:has(#gyrestill:checked) .turn { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { #gyre .turn { animation: none; } #gyre label { display: none; } }
+  #gyre label { display: inline-flex; align-items: center; gap: 0.6em; font-size: 0.85rem;
+                letter-spacing: 0.08em; color: #7fb7a4; cursor: pointer; margin: 0 0 1.4rem; }
+  #gyre input { accent-color: #7fb7a4; width: 1em; height: 1em; margin: 0; }
+  #gyre input:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 3px; }
+  @media screen and (prefers-color-scheme: light) {
+    #gyre h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #gyre p { color: #3d4353; }
+    #gyre p.lede, #gyre .small { color: #6a6f7d; }
+    #gyre text { fill: #3d4353; }
+    #gyre text .last, #gyre circle { fill: #8a6a1f; }
+    #gyre label { color: #2f6f5e; }
+    #gyre input { accent-color: #2f6f5e; }
+  }
+  @media print {
+    #gyre h2, #gyre p, #gyre .small { color: #000; border-color: #000; }
+    #gyre text, #gyre text .last, #gyre circle { fill: #000; }
+    #gyre .turn { animation: none; }
+    #gyre label { display: none; }
+    #gyre { break-inside: avoid; }
+  }
+</style>
+<h2>The spiral</h2>
+<p class="lede">A letter from somebody who had one sheet of paper and did not care to waste the corners.
+   It starts at the rim and is read inwards. There is no second line to drop down to; there is only the
+   first, which keeps going.</p>
+<svg viewBox="0 0 360 360" role="img" aria-labelledby="gyretext">
+  <defs>
+    <path id="gyreline" fill="none"
+          d="M180.0 24.0
+           L207.1 26.9 233.2 34.5 257.5 46.4 279.2 62.4 297.8 81.8 312.6 104.1 323.3 128.5 329.6 154.4
+           L331.2 180.8 328.2 207.1 320.8 232.3 309.0 255.8 293.5 276.8 274.5 294.6 252.8 308.9
+           L229.1 319.1 204.0 325.0 178.4 326.5 153.0 323.4 128.6 316.0 105.9 304.5 85.7 289.3 68.5 270.9
+           L54.9 249.8 45.1 226.8 39.6 202.4 38.3 177.6 41.4 153.1 48.7 129.5 60.0 107.7 74.8 88.2
+           L92.7 71.7 113.2 58.7 135.5 49.4 159.1 44.1 183.0 43.1 206.7 46.2 229.5 53.4 250.5 64.5
+           L269.2 78.9 285.0 96.3 297.5 116.1 306.4 137.8 311.3 160.5 312.1 183.7 308.9 206.5 301.8 228.4
+           L291.1 248.6 277.0 266.6 260.2 281.7 240.9 293.7 220.0 302.1 198.1 306.6 175.8 307.3
+           L153.7 304.1 132.7 297.2 113.3 286.7 96.1 273.0 81.6 256.7 70.2 238.1 62.3 217.9 58.0 196.7
+           L57.5 175.2 60.7 154.1 67.5 133.9 77.7 115.3 91.0 98.8 106.8 84.9 124.7 74.1 144.2 66.6
+           L164.6 62.6 185.2 62.3 205.6 65.5 224.9 72.2 242.7 82.1 258.5 94.9 271.7 110.2 282.0 127.5
+           L289.0 146.2 292.7 165.8 293.0 185.7 289.7 205.1 283.2 223.7 273.6 240.7 261.2 255.7
+           L246.4 268.3 229.8 278.0 211.8 284.7 193.0 288.1 174.0 288.2 155.3 284.9 137.6 278.6
+           L121.4 269.2 107.1 257.3 95.2 243.1 86.0 227.1 79.7 209.8 76.6 191.8 76.6 173.7 79.8 155.9
+           L86.0 139.0 95.1 123.6 106.6 110.0 120.2 98.7 135.5 90.0 152.1 84.1 169.2 81.3 186.6 81.4
+           L203.5 84.6 219.6 90.6 234.3 99.3 247.1 110.4 257.8 123.5 266.0 138.1 271.4 153.9 274.1 170.3
+           L273.8 186.8 270.7 202.9 264.8 218.1 256.4 232.0 245.8 244.2 233.3 254.2 219.3 261.9
+           L204.3 267.0 188.7 269.4 173.1 269.0 157.8 265.9 143.4 260.2 130.3 252.2 118.8 242.1
+           L109.4 230.1 102.2 216.8 97.5 202.6 95.3 187.8 95.8 173.0 98.8 158.5 104.3 144.9 112.0 132.6
+           L121.7 121.8 133.0 113.0 145.6 106.3 159.1 102.0 173.1 100.0 187.1 100.6 200.7 103.5
+           L213.5 108.8 225.0 116.1 235.1 125.3 243.3 136.1 249.6 148.0 253.5 160.8 255.2 173.9
+           L254.6 187.1 251.7 199.8 246.7 211.8 239.7 222.6 231.0 232.0 220.9 239.7 209.6 245.4
+           L197.7 249.0 185.3 250.5 173.0 249.8 161.1 247.0 149.9 242.2 139.8 235.6 131.1 227.4
+           L124.1 217.9 118.8 207.3 115.5 196.1 114.2 184.6 114.9 173.1 117.6 162.0 122.2 151.7
+           L128.5 142.3 136.2 134.3 145.1 127.8 154.9 123.0 165.4 120.0 176.1 118.9 186.7 119.7
+           L197.0 122.3 206.5 126.6 215.1 132.5 222.5 139.7 228.4 148.0 232.7 157.1 235.4 166.8
+           L236.3 176.7 235.5 186.5 233.0 195.9 229.0 204.7 223.5 212.5 216.8 219.2 209.1 224.6
+           L200.7 228.5 191.8 230.8 182.7 231.6 173.8 230.7 165.2 228.4 157.2 224.6 150.1 219.5
+           L144.1 213.3 139.3 206.3 135.8 198.6 133.7 190.5 133.2 182.2 134.0 174.1 136.3 166.3
+           L139.8 159.2 144.4 152.8 150.1 147.4 156.5 143.1 163.5 140.1 170.8 138.3 178.2 137.9
+           L185.5 138.8 192.5 140.9 198.8 144.1 204.5 148.4 209.2 153.5 213.0 159.3 215.6 165.5
+           L217.0 172.0 217.3 178.6 216.5 185.1 214.5 191.2 211.6 196.8 207.7 201.7 203.2 205.8
+           L198.0 209.0 192.5 211.2 186.8 212.4 181.0 212.6 175.4 211.7 170.1 209.9 165.3 207.3
+           L161.1 203.9 157.6 199.9 154.9 195.4 153.1 190.6 152.2 185.6 152.2 180.7 153.0 175.9
+           L154.6 171.4 157.0 167.4 159.9 163.9 163.4 161.1 167.2 158.9 171.3 157.5 175.4 156.9
+           L179.5 156.9 183.5 157.7 187.1 159.2"/>
+  </defs>
+  <g class="turn">
+    <text id="gyretext"><textPath href="#gyreline" startOffset="100%" text-anchor="end">Begin here, at the edge, where there is the most room, and go round the way a clock does. This was written by someone with one sheet and a great deal to say, who would not turn over because there was no other side. Each time round is shorter than the last, which is true of most things that are kept up, and the turns get tighter to make up for it, and then cannot. You will have noticed by now that you are turning your head, or the thing in your hand, or that it is turning for you; any of the three is the world’s doing. Nearer the middle there is less to say and less to say it on, and it is a mercy the two run out together. What was all of this leading in to? Only what the page started with, and it will just fit: <tspan
+       class="last">hello world</tspan></textPath></text>
+    <circle cx="180" cy="180" r="1.6"/>
+  </g>
+</svg>
+<label><input type="checkbox" id="gyrestill"> hold it still</label>
+<p>It goes round once in two and a half minutes, against the clock, so that the words along the top travel
+   the way words should. That is slower than anybody reads. The writer could not have known how fast you
+   would be and allowed for somebody careful. If you get ahead of it you will have to tip your head, and
+   then the page, and at about the fourth time round you will find you have stopped doing either and
+   are reading upside down without complaint. People can. It is only never asked of them.</p>
+<p>A straight line of this would run to something over three thousand units of whatever the sheet is
+   measured in, and you would have had to walk along it. Wound up it takes no more room than the world at
+   the top of the page, and is about the same shape, and has the same habit.</p>
+<p class="small">The dot in the middle is not a full stop. It is where the pen was when there was no more
+   paper inside the line, and it is still down.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
