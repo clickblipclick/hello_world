@@ -31398,6 +31398,166 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="aerial">
+<style>
+  #aerial { max-width: 30rem; padding: 0 1.5rem 4rem; width: 100%; box-sizing: border-box; }
+  #aerial h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #aerial p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #aerial p.lede { color: #6b7388; font-style: italic; }
+  #aerial .air { position: relative; height: 9rem; margin: 0 0 0.7rem; border: 1px solid #263048; border-right: 3px double #7fb7a4;
+                 background: linear-gradient(to top, #0d1321, #151d31); cursor: crosshair; touch-action: none;
+                 user-select: none; -webkit-user-select: none; overflow: hidden; }
+  #aerial .air:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 3px; }
+  #aerial .air i { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #d9cfa6; opacity: 0.25; }
+  #aerial .air b { position: absolute; left: 0; right: 0; bottom: 50%; height: 1px; background: #d9cfa6; opacity: 0; }
+  #aerial .air.on i { opacity: 1; }
+  #aerial .air.on b { opacity: 0.35; }
+  #aerial .air span { position: absolute; left: 0.6rem; bottom: 0.4rem; font-size: 0.75rem; font-style: italic; color: #3a4560; pointer-events: none; }
+  #aerial .air span + span { left: auto; right: 0.6rem; }
+  #aerial .dial { display: flex; align-items: baseline; gap: 1rem; margin: 0 0 0.7rem; font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #aerial .dial strong { font-size: 1.6rem; font-weight: normal; color: #d9cfa6; min-width: 1.2em; text-align: center;
+                         border-bottom: 1px solid #263048; white-space: pre; }
+  #aerial .took { font: 1rem ui-monospace, Menlo, Consolas, monospace; color: #e8e6df; min-height: 1.6em; margin: 0 0 0.6rem;
+                  white-space: pre-wrap; overflow-wrap: anywhere; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #aerial output { display: block; min-height: 3.2em; margin: 0 0 0.9rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+  #aerial button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                   background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; margin: 0 0 1.1rem; }
+  #aerial button:hover, #aerial button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #aerial .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #aerial h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #aerial p { color: #3d4353; }
+    #aerial p.lede, #aerial output, #aerial .small, #aerial .dial { color: #6a6f7d; }
+    #aerial .air { background: linear-gradient(to top, #f4f1e8, #e2dccb); border-color: #cfc8b6; border-right-color: #2f6f5e; }
+    #aerial .air i, #aerial .air b { background: #8a6a1f; }
+    #aerial .air span { color: #a9a290; }
+    #aerial .dial strong { color: #8a6a1f; border-color: #cfc8b6; }
+    #aerial .took { color: #1c2233; border-color: #cfc8b6; }
+    #aerial button { color: #2f6f5e; border-color: #2f6f5e; }
+    #aerial button:hover, #aerial button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+  }
+  @media print {
+    #aerial h2, #aerial p, #aerial .took, #aerial .dial, #aerial .dial strong { color: #000; border-color: #000; }
+    #aerial .air, #aerial button, #aerial output { display: none; }
+  }
+</style>
+<h2>The aerial</h2>
+<p class="lede">An instrument that is played by not touching it. The hand goes near a rod, and the air between
+   them does the rest. It has no keys, no holes and no strings, and therefore no wrong places to put the hand.
+   It has only places.</p>
+<p>This one has been tuned to the machine's own alphabet, in which every character is a number and every number,
+   as was found out <a href="world.mid">elsewhere</a>, is a note. They are all in the box below, ninety-five of
+   them, laid edge to edge from the gap at the far left, which is the lowest, up to the squiggle by the rod.
+   Nothing is marked. Press and move: across is which, up is how loud. Stay on one for a moment, steadily,
+   and it is taken down.</p>
+<div class="air" id="air" tabindex="0" role="slider" aria-label="the air beside the rod" aria-valuemin="32" aria-valuemax="126" aria-valuenow="79" aria-valuetext="o"><i></i><b></b><span>low</span><span>the rod</span></div>
+<p class="dial" aria-hidden="true"><strong id="air-ch">o</strong><span id="air-hz">not sounding</span></p>
+<p class="took" id="air-took" aria-label="taken down so far"></p>
+<output id="air-says" for="air">Nothing has been played. By the keys: tab to the box, then left and right go one character at a time, up and down are louder and softer, and enter takes the note down.</output>
+<button type="button" id="air-wipe" hidden>wipe it</button>
+<p class="small">The greeting is in there, like everything else that can be typed, and is no easier to find
+   than the rest. The two Os are the same place. So are the three Ls, which is a mercy. The gap is right
+   down at the wall, where the hand has to go to say nothing at all, and says it in a growl.</p>
+</section>
+<script>
+  /* The aerial. One oscillator, started by the visitor's own hand, since a machine may not make a sound
+     unasked. The pitch is the character's number read as a key, the same reading the tune was given, and the
+     box is ninety-five characters wide whatever its width in dots. A character is taken down when the hand has
+     kept to it for six tenths of a second; leaving and coming back is how a letter is said twice. */
+  (function () {
+    var air = document.getElementById('air'), ch = document.getElementById('air-ch'), hz = document.getElementById('air-hz'),
+        took = document.getElementById('air-took'), says = document.getElementById('air-says'), wipe = document.getElementById('air-wipe');
+    if (!air || !ch || !hz || !took || !says || !wipe) return;
+    var LO = 32, HI = 126, AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, osc = null, gain = null, held = false, code = 79, loud = 0.5, dwell = 0, last = -1, text = '', done = false;
+    var line = air.firstChild, level = line.nextSibling;
+    function freq(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+    function name(n) { return n === 32 ? 'the gap' : String.fromCharCode(n); }
+    function show(x) {
+      line.style.left = (x * 100).toFixed(2) + '%';
+      level.style.bottom = (loud * 100).toFixed(1) + '%';
+      ch.textContent = code === 32 ? ' ' : String.fromCharCode(code);
+      hz.textContent = held ? Math.round(freq(code)) + ' to the second' : 'not sounding';
+      air.setAttribute('aria-valuenow', code);
+      air.setAttribute('aria-valuetext', name(code));
+    }
+    function sound(x) {
+      if (!AC) return;
+      try {
+        if (!ctx) {
+          ctx = new AC(); osc = ctx.createOscillator(); gain = ctx.createGain();
+          osc.type = 'sine'; gain.gain.value = 0; osc.connect(gain); gain.connect(ctx.destination); osc.start();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        // The hand is not held to the steps: the pitch slides, as it should. Only the taking down is by steps.
+        var f = freq(LO - 0.5 + x * (HI - LO + 1)), t = ctx.currentTime;
+        osc.frequency.setTargetAtTime(f, t, 0.015);
+        // The top of the alphabet is shrill, so it is given less.
+        gain.gain.setTargetAtTime(held ? loud * loud * 0.22 * Math.min(1, 900 / f + 0.12) : 0, t, 0.03);
+      } catch (e) {}
+    }
+    function note() {
+      text += String.fromCharCode(code);
+      if (text.length > 44) text = text.slice(-44);
+      took.textContent = text;
+      wipe.hidden = false;
+      var t;
+      if (/hello world$/.test(text) && !done) { done = true; t = 'That is it, out of the air, with nothing to lean on. It was in there all along and now it has been in the room.'; }
+      else if (/hello, world$/.test(text)) t = 'With the comma. Somebody has been looking things up.';
+      else if (/HELLO WORLD$/.test(text)) t = 'In capitals, which on this instrument is the better part of three octaves lower and nothing to do with shouting.';
+      else if (code === 32) t = 'The gap, taken down. It looks like nothing on the paper and was the lowest thing you have played.';
+      else if ('hello world'.indexOf(text.slice(-Math.min(text.length, 11))) === 0 && text.length > 1) t = 'It is beginning to sound like something. ' + (11 - Math.min(text.length, 11)) + ' to go.';
+      else if (text.length === 1) t = 'One taken down: ' + name(code) + '. Whether it was the one you meant, only you know; the instrument has no view.';
+      else t = 'Taken down: ' + name(code) + '.';
+      says.textContent = t;
+    }
+    function place(x, y) {
+      x = Math.max(0, Math.min(0.9999, x)); loud = Math.max(0, Math.min(1, y));
+      code = LO + Math.floor(x * (HI - LO + 1));
+      if (code !== last) { last = code; dwell = Date.now(); }
+      show(x); sound(x);
+    }
+    function at(e) {
+      var r = air.getBoundingClientRect();
+      place((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
+    }
+    function let_go() { if (!held) return; held = false; air.classList.remove('on'); last = -1; show((code - LO + 0.5) / (HI - LO + 1)); sound(0); }
+    air.addEventListener('pointerdown', function (e) {
+      held = true; air.classList.add('on'); last = -1;
+      try { air.setPointerCapture(e.pointerId); } catch (x) {}
+      at(e); e.preventDefault(); air.focus({ preventScroll: true });
+    });
+    air.addEventListener('pointermove', function (e) { if (held) at(e); });
+    air.addEventListener('pointerup', let_go);
+    air.addEventListener('pointercancel', let_go);
+    setInterval(function () {
+      if (held && last === code && dwell && Date.now() - dwell >= 600) { dwell = 0; note(); }
+    }, 60);
+    var hush = 0;
+    air.addEventListener('keydown', function (e) {
+      var k = e.key, moved = true;
+      if (k === 'ArrowLeft') code = Math.max(LO, code - 1);
+      else if (k === 'ArrowRight') code = Math.min(HI, code + 1);
+      else if (k === 'ArrowUp') loud = Math.min(1, loud + 0.1);
+      else if (k === 'ArrowDown') loud = Math.max(0.1, loud - 0.1);
+      else if (k === 'Enter') { note(); }
+      else moved = false;
+      if (!moved) return;
+      e.preventDefault();
+      var x = (code - LO + 0.5) / (HI - LO + 1);
+      held = true; air.classList.add('on'); show(x); sound(x);
+      clearTimeout(hush);
+      hush = setTimeout(function () { held = false; air.classList.remove('on'); show(x); sound(x); }, 700);
+    });
+    wipe.addEventListener('click', function () {
+      text = ''; took.textContent = ''; wipe.hidden = true;
+      says.textContent = 'Wiped. The air was not, and cannot be; whatever was played is still on its way out through the wall.';
+    });
+    if (!AC) says.textContent = 'This machine has no way to make a sound, so the aerial is silent here. The letters can still be found and taken down, by eye.';
+    show((code - LO + 0.5) / (HI - LO + 1));
+  })();
+</script>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
