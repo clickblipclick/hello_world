@@ -32608,6 +32608,105 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="sieve">
+<style>
+  /* The sieve. Every number a character could be, shaken five times, to see which of the eleven stays in. */
+  #sieve { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #sieve h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #sieve p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #sieve p.lede { color: #6b7388; font-style: italic; }
+  #sieve ol { list-style: none; display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px;
+              margin: 1.6rem 0 1rem; padding: 0; }
+  #sieve li { aspect-ratio: 1; display: grid; place-content: center; border: 1px solid #263048; color: #6b7388;
+              font: 0.6rem ui-monospace, Menlo, Consolas, monospace; transition: opacity 0.6s, transform 0.6s; }
+  #sieve li.letter { color: #d9cfa6; border-color: #d9cfa6; font-size: 0.85rem; }
+  #sieve li.through { opacity: 0.16; transform: translateY(3px); border-style: dotted; }
+  #sieve li.mesh { color: #7fb7a4; border-color: #7fb7a4; }
+  #sieve button { display: block; margin: 0 auto 1.2rem; padding: 0.45rem 1rem; background: none; cursor: pointer;
+                  border: 1px solid #263048; color: #7fb7a4; min-width: 9rem;
+                  font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; }
+  #sieve button:hover, #sieve button:focus-visible { border-color: #7fb7a4; }
+  #sieve .said { padding-left: 0.9rem; border-left: 1px solid #263048; min-height: 3.1em; }
+  #sieve .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #sieve li { transition: none; } #sieve li.through { transform: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #sieve h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #sieve p { color: #3d4353; }
+    #sieve p.lede, #sieve .small, #sieve li { color: #6a6f7d; }
+    #sieve li, #sieve .said { border-color: #cfc8b6; }
+    #sieve li.letter { color: #8a6a1f; border-color: #8a6a1f; }
+    #sieve li.mesh { color: #2f6f5e; border-color: #2f6f5e; }
+    #sieve button { color: #2f6f5e; border-color: #cfc8b6; }
+  }
+  @media print {
+    #sieve h2, #sieve p, #sieve li { color: #000; border-color: #000; }
+    #sieve button { display: none; }
+  }
+</style>
+<h2>The sieve</h2>
+<p class="lede">A character is kept as a number, and a number either comes apart into smaller ones or it
+   does not. Nobody chose the eleven with this in mind.</p>
+<p>Below is every number from 2 to 127, which is all the room the old alphabet has. The ones the greeting
+   uses are shown as their letters, and the space as a dot, since it is a number like the rest. The sieve is
+   the one Eratosthenes kept: shake it by two and every further multiple of two drops through, then by three,
+   and so on. Five shakes are enough for a tray this size.</p>
+<ol id="sieve-tray" aria-label="the numbers 2 to 127, in fourteen columns"></ol>
+<button type="button" id="sieve-go">shake by 2</button>
+<p class="said" id="sieve-said" role="status" aria-live="polite">Nothing has been shaken yet. All eleven are
+   in the tray, the three <i>l</i>s in one square and the two <i>o</i>s in another, as they always were.</p>
+<noscript><p class="small">The tray is laid out by a script, and scripts are off here, so take it on trust:
+   seven of the eleven go at the first shake, both <i>o</i>s at the second, the <i>w</i> at the fourth, and
+   the <i>e</i>, which is 101, stays in.</p></noscript>
+<p class="small">What is left at the end is thirty numbers and one letter. A capital <i>H</i> would have
+   gone at the first shake and a capital <i>W</i> at the second, so nothing is lost by the page keeping its
+   voice down. The comma, where there is one, is 44, and does not last either.</p>
+<script>
+  // The sieve. One square per number; a shake marks the further multiples of the next prime as fallen through.
+  // The squares stay where they are, faint, so the gaps can be read. Nothing is kept afterwards.
+  (function () {
+    var tray = document.getElementById('sieve-tray'), go = document.getElementById('sieve-go'),
+        said = document.getElementById('sieve-said');
+    if (!tray || !go || !said) return;
+    var text = 'hello world', letters = {}, cells = {}, primes = [2, 3, 5, 7, 11], at = 0, n, i;
+    for (i = 0; i < text.length; i++) letters[text.charCodeAt(i)] = text.charAt(i);
+    for (n = 2; n <= 127; n++) {
+      var li = document.createElement('li');
+      if (letters[n]) {
+        li.className = 'letter';
+        li.textContent = n === 32 ? '·' : letters[n];
+        li.title = String(n);
+        li.setAttribute('aria-label', (n === 32 ? 'the space' : 'the letter ' + letters[n]) + ', ' + n);
+      } else li.textContent = String(n);
+      tray.appendChild(li);
+      cells[n] = li;
+    }
+    var lines = [
+      'Two. Half the tray goes at once, and seven of the eleven with it: the <i>h</i>, all three <i>l</i>s, the <i>r</i>, the <i>d</i> and the space between the words. The space was 32, which is nothing but twos.',
+      'Three. Both <i>o</i>s drop through, being three thirty-sevens. They went together, as they would.',
+      'Five. Nothing of the greeting falls. The <i>d</i> would have, being a hundred, but it left two shakes ago by another hole.',
+      'Seven. The <i>w</i> goes, which had sat through three shakes looking like a prime. It is seven seventeens.',
+      'Eleven. One number falls, 121, and no letter. The <i>e</i> is still in the tray. It is 101, and nothing goes into it but itself and one. Of everything the page says to the world, that is the only part that cannot be taken to pieces.'
+    ];
+    function reset() {
+      for (var k in cells) cells[k].classList.remove('through', 'mesh');
+      at = 0;
+      go.textContent = 'shake by 2';
+      said.innerHTML = 'The tray is full again. Shaking it a second time gives the same answer, which is the point of a sieve.';
+    }
+    go.addEventListener('click', function () {
+      if (at >= primes.length) { reset(); return; }
+      var p = primes[at], k;
+      for (k in cells) cells[k].classList.remove('mesh');
+      cells[p].classList.add('mesh');
+      for (k = p * 2; k <= 127; k += p) cells[k].classList.add('through');
+      said.innerHTML = lines[at];
+      at++;
+      go.textContent = at < primes.length ? 'shake by ' + primes[at] : 'fill the tray';
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
