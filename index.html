@@ -34007,6 +34007,149 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="cobweb">
+<style>
+  /* The cobweb. Ten spokes, one for each letter, and a sector left open where the space is. */
+  #cobweb { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #cobweb h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #cobweb p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #cobweb p.lede, #cobweb .small { color: #6b7388; font-style: italic; }
+  #cobweb .small { font-size: 0.85rem; }
+  #websvg { display: block; width: 100%; max-width: 20rem; margin: 1.6rem auto 1.2rem; overflow: visible; touch-action: pan-y; }
+  #websvg line { stroke: #8d94a8; stroke-width: 0.6; stroke-linecap: round; }
+  #websvg line.spoke { stroke: #6b7388; stroke-width: 0.8; }
+  #websvg line.new { stroke: #e8e6df; }
+  #websvg text { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: #7fb7a4; text-anchor: middle; dominant-baseline: central; }
+  #webspider { fill: #d9cfa6; transition: transform 0.55s ease-in-out; }
+  #websaid { border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 3.2em; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { #webspider { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #cobweb h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #cobweb p { color: #3d4353; }
+    #cobweb p.lede, #cobweb .small { color: #6a6f7d; }
+    #websvg line { stroke: #8a8576; }
+    #websvg line.spoke { stroke: #6a6f7d; }
+    #websvg line.new { stroke: #1d2230; }
+    #websvg text { fill: #2f6f5e; }
+    #webspider { fill: #8a6a1f; }
+    #websaid { border-color: #cfc8b6; }
+  }
+  @media print { #cobweb h2, #cobweb p { color: #000; border-color: #000; }
+                 #websvg line { stroke: #000; } #websvg text, #webspider { fill: #000; } }
+</style>
+<h2>The cobweb</h2>
+<p class="lede">Nobody dusts up here. Something small has taken the corner between the odometer and the door, and
+   is putting up a web in it while you read. It works only when somebody is in. It is not known what it expects
+   to catch, as nothing else on the page flies low enough.</p>
+<svg id="websvg" viewBox="-160 -160 320 320" role="img" aria-labelledby="webtitle">
+  <title id="webtitle">An orb web being spun: ten spokes, each ending in a letter of hello world, and an open sector where the space would be</title>
+  <g id="webthreads"></g>
+  <circle id="webspider" r="3.2"></circle>
+</svg>
+<p id="websaid">Nothing is up yet. It is sitting in the middle, which is not yet the middle of anything.</p>
+<p>The spokes go up first, one to each letter. No spoke goes to the space, there being nothing out there to
+   tie it to, and so the finished web has a sector missing, the way some real ones do. Then the catching thread
+   goes round, ring by ring, turning back at the open edge every time rather than cross it.</p>
+<p>You may put a hand through it. It comes apart where it is touched and nowhere else, and the mending is done
+   before anything new, without comment and without looking up.</p>
+<p class="small">One hundred threads in all: ten spokes, ninety rungs. A web left alone here is finished in a
+   little over a minute. A web is not usually left alone.</p>
+<noscript><p class="small">Without a script nothing spins. The corner is empty and, for once, clean.</p></noscript>
+<script>
+  (function () {
+    var svg = document.getElementById('websvg'), g = document.getElementById('webthreads'),
+        spider = document.getElementById('webspider'), said = document.getElementById('websaid');
+    if (!svg || !g || !spider || !said || !svg.createSVGPoint) return;
+    var NS = 'http://www.w3.org/2000/svg', WORD = 'hello world', N = WORD.length, RINGS = 10, REACH = 132;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var jobs = [], todo = [], mend = [], up = 0, torn = 0, mended = 0, done = false, last = null, k, r, t;
+    function at(i, d) {                          // a point d out along the spoke for letter i
+      var a = (i / N) * 2 * Math.PI - Math.PI / 2;
+      return [Math.cos(a) * d, Math.sin(a) * d];
+    }
+    for (k = 0; k < N; k++) {
+      if (WORD.charAt(k) === ' ') continue;
+      jobs.push({ a: [0, 0], b: at(k, REACH), spoke: true });
+      t = document.createElementNS(NS, 'text');
+      r = at(k, REACH + 14);
+      t.setAttribute('x', r[0].toFixed(1)); t.setAttribute('y', r[1].toFixed(1));
+      t.textContent = WORD.charAt(k);
+      svg.appendChild(t);
+    }
+    // The rungs. Every other ring is laid the other way round, as the spider turns back at the open sector.
+    for (r = 1; r <= RINGS; r++) {
+      var ring = [], d = 20 + r * (REACH - 26) / RINGS;
+      for (k = 0; k < N; k++) {
+        var j = (k + 1) % N;
+        if (WORD.charAt(k) === ' ' || WORD.charAt(j) === ' ') continue;
+        ring.push({ a: at(k, d), b: at(j, d) });
+      }
+      // start each ring at the edge of the gap
+      while (ring[0].a[0] !== at(6, d)[0]) ring.push(ring.shift());
+      if (r % 2 === 0) ring.reverse().forEach(function (s) { var x = s.a; s.a = s.b; s.b = x; });
+      jobs = jobs.concat(ring);
+    }
+    for (k = 0; k < jobs.length; k++) todo.push(k);
+    function put(n) {
+      var s = jobs[n], l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', s.a[0].toFixed(1)); l.setAttribute('y1', s.a[1].toFixed(1));
+      l.setAttribute('x2', s.b[0].toFixed(1)); l.setAttribute('y2', s.b[1].toFixed(1));
+      l.setAttribute('class', s.spoke ? 'spoke new' : 'new');
+      if (last) last.setAttribute('class', last.getAttribute('class').replace(/ ?new/, ''));
+      g.appendChild(l); s.line = l; last = l; up++;
+      spider.style.transform = 'translate(' + s.b[0].toFixed(1) + 'px,' + s.b[1].toFixed(1) + 'px)';
+    }
+    function say() {
+      var t, left = jobs.length - up;
+      if (!left) {
+        t = 'It is finished: one hundred threads, and the gap where the space is. ' +
+            (torn ? 'It was put up ' + (mended === 1 ? 'once' : mended + ' times') + ' more than it needed to be, in places. ' : '') +
+            'The spider has gone to the middle to wait. So far the only thing it has caught is your attention.';
+      } else if (mend.length) {
+        t = 'It has stopped what it was doing and gone back. ' + (mend.length === 1 ? 'One thread' : mend.length + ' threads') +
+            ' to mend before anything new goes up.';
+      } else if (up <= 10) {
+        t = up + (up === 1 ? ' spoke' : ' spokes') + ' up of ten. A spoke is not sticky. It is what the spider walks on.';
+      } else {
+        t = up + ' threads up of a hundred, ' + left + ' to go.' +
+            (torn ? ' Torn so far: ' + torn + '. Mended: ' + mended + '.' : ' Nothing has been through it yet.');
+      }
+      said.textContent = t;
+    }
+    function step() {
+      if (document.hidden) return;
+      if (mend.length) { put(mend.shift()); mended++; }
+      else if (todo.length) put(todo.shift());
+      else if (!done) {
+        done = true;
+        if (last) last.setAttribute('class', last.getAttribute('class').replace(/ ?new/, ''));
+        spider.style.transform = 'translate(0px,0px)';
+      } else return;
+      say();
+    }
+    function tear(e) {
+      var p = svg.createSVGPoint(), m = svg.getScreenCTM(), n, s, mx, my;
+      if (!m) return;
+      p.x = e.clientX; p.y = e.clientY; p = p.matrixTransform(m.inverse());
+      for (n = 10; n < jobs.length; n++) {         // the spokes hold. only the rungs give
+        s = jobs[n];
+        if (!s.line) continue;
+        mx = (s.a[0] + s.b[0]) / 2 - p.x; my = (s.a[1] + s.b[1]) / 2 - p.y;
+        if (mx * mx + my * my > 64) continue;
+        if (s.line === last) last = null;
+        g.removeChild(s.line); s.line = null; up--; torn++; done = false;
+        mend.push(n);
+      }
+      if (mend.length) say();
+    }
+    svg.addEventListener('pointermove', tear);
+    svg.addEventListener('pointerdown', tear);
+    if (still) { while (todo.length) put(todo.shift()); step(); }
+    setInterval(step, still ? 1500 : 650);
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
