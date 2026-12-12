@@ -33191,6 +33191,123 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="pangram">
+<style>
+  /* The whole alphabet. Twenty-six small lamps and one line to write on. */
+  #pangram { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #pangram h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #pangram p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #pangram p.lede { color: #6b7388; font-style: italic; }
+  #pangram .lamps { display: grid; grid-template-columns: repeat(13, 1fr); gap: 0.3rem 0; margin: 1.6rem 0 1rem;
+                    font: 1rem ui-monospace, Menlo, Consolas, monospace; text-align: center; }
+  #pangram .lamps span { color: #3a4560; transition: color 0.4s; }
+  #pangram .lamps span.lit { color: #d9cfa6; }
+  #pangram .lamps span.own { color: #7fb7a4; }
+  #pangram textarea { display: block; width: 100%; box-sizing: border-box; min-height: 4.4em; resize: vertical;
+                      margin: 0 0 1rem; padding: 0.6rem 0.7rem; background: none; border: 1px solid #263048;
+                      color: #e8e6df; font: 1.05rem/1.5 Georgia, serif; }
+  #pangram textarea:focus-visible { outline: none; border-color: #7fb7a4; }
+  #pangram .do { display: flex; justify-content: center; gap: 0.8rem; margin: 0 0 1.2rem; }
+  #pangram .do button { padding: 0.45rem 1rem; background: none; cursor: pointer; border: 1px solid #263048;
+                        color: #7fb7a4; font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; }
+  #pangram .do button:hover, #pangram .do button:focus-visible { border-color: #7fb7a4; }
+  #pangram .said { padding-left: 0.9rem; border-left: 1px solid #263048; min-height: 3.1em; }
+  #pangram .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #pangram h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #pangram p { color: #3d4353; }
+    #pangram p.lede, #pangram .small { color: #6a6f7d; }
+    #pangram .lamps span { color: #cfc8b6; }
+    #pangram .lamps span.lit { color: #8a6a1f; }
+    #pangram .lamps span.own { color: #2f6f5e; }
+    #pangram textarea { color: #1c2333; border-color: #cfc8b6; }
+    #pangram .said { border-color: #cfc8b6; }
+    #pangram .do button { color: #2f6f5e; border-color: #cfc8b6; }
+  }
+  @media print {
+    #pangram h2, #pangram p, #pangram .lamps span.lit, #pangram .lamps span.own, #pangram textarea { color: #000; border-color: #000; }
+    #pangram .do { display: none; }
+  }
+</style>
+<h2>The whole alphabet</h2>
+<p class="lede">The greeting gets by on seven letters: d, e, h, l, o, r and w. The other nineteen have
+   never been asked. Some of them have been waiting since the alphabet was settled.</p>
+<p>A sentence that finds work for all twenty-six is called a pangram, and the best known of them concerns
+   a fox. Below is a line to write on, with the greeting already in it, and above the line a lamp for each
+   letter, lit when the letter has been given something to do. Carry on from where it stops. The greeting
+   may be left in or struck out; its seven lamps burn a different colour for as long as it stays.</p>
+<div class="lamps" id="pangram-lamps" aria-hidden="true"></div>
+<textarea id="pangram-line" aria-label="A line to finish, beginning hello world" spellcheck="false">hello world</textarea>
+<p class="do"><button type="button" id="pangram-lend">lend it one</button>
+   <button type="button" id="pangram-back">back to seven</button></p>
+<p class="said" id="pangram-said" role="status" aria-live="polite">Seven lit and nineteen dark. Wanted:
+   a, b, c, f, g, i, j, k, m, n, p, q, s, t, u, v, x, y and z.</p>
+<p class="small">No sense is required of the sentence, only attendance. The hard ones are j, q, x and z,
+   which turn up for almost nothing and have to be sent for by name; a jackdaw or a quiz will usually
+   fetch two at once. The record for brevity is twenty-six letters exactly, and every sentence that holds
+   it reads like something found in a drain.</p>
+<script>
+  // The whole alphabet. A lamp per letter, lit by whatever is on the line. Accents are taken off before the
+  // count, so that an é may stand in for an e, but nothing else is forgiven.
+  (function () {
+    var lamps = document.getElementById('pangram-lamps'), line = document.getElementById('pangram-line'),
+        lend = document.getElementById('pangram-lend'), back = document.getElementById('pangram-back'),
+        said = document.getElementById('pangram-said');
+    if (!lamps || !line || !lend || !back || !said) return;
+    var abc = 'abcdefghijklmnopqrstuvwxyz', own = 'dehlorw', spans = [], lent = 0, i, s;
+    var loans = [
+      'hello world, quoth six vexed jackdaws, fumbling zip by zip',
+      'hello world, said the lazy fox, jumping quickly over a damp bench',
+      'hello world: by jove, frizzy quacks plight me six gnus',
+      'hello world, and five boxing wizards jumped quickly at it'
+    ];
+    for (i = 0; i < 26; i++) {
+      s = document.createElement('span');
+      s.textContent = abc.charAt(i);
+      lamps.appendChild(s);
+      spans.push(s);
+    }
+    function plain(t) {
+      t = t.toLowerCase();
+      return t.normalize ? t.normalize('NFD') : t;
+    }
+    function list(a) {
+      return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    }
+    function num(n) {
+      return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+              'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one',
+              'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six'][n];
+    }
+    function read() {
+      var t = plain(line.value), kept = t.indexOf('hello world') >= 0, want = [], used = 0, n = 0, c, k;
+      for (k = 0; k < t.length; k++) { c = t.charAt(k); if (c >= 'a' && c <= 'z') n++; }
+      for (k = 0; k < 26; k++) {
+        c = abc.charAt(k);
+        if (t.indexOf(c) >= 0) { used++; spans[k].className = kept && own.indexOf(c) >= 0 ? 'own' : 'lit'; }
+        else { want.push(c); spans[k].className = ''; }
+      }
+      if (!n) said.textContent = 'All dark. Twenty-six letters at liberty and the line empty. It was not like this before the greeting, whatever anyone says.';
+      else if (!want.length && n === 26) said.textContent = 'All twenty-six, once each, and not one to spare. Whatever that says, it is a record, and should be written down somewhere other than here.';
+      else if (!want.length) said.textContent = 'All twenty-six lit, in ' + n + ' letters' + (kept ? ', and the greeting still standing at the front of them. ' : '. The greeting was let go to manage it, and has taken that well. ') +
+        (n < 40 ? 'That is tight work.' : n < 70 ? 'A fair length for a full house.' : 'Some of them were asked more often than was strictly kind.');
+      else if (want.length === 1) said.textContent = 'Twenty-five lit. Only ' + want[0] + ' is still in the dark, and knows it.';
+      else said.textContent = num(used).charAt(0).toUpperCase() + num(used).slice(1) + ' lit and ' + num(want.length) + ' dark. Wanted: ' + list(want) + '.';
+    }
+    line.addEventListener('input', read);
+    lend.addEventListener('click', function () {
+      line.value = loans[lent++ % loans.length];
+      read();
+    });
+    back.addEventListener('click', function () {
+      line.value = 'hello world';
+      read();
+    });
+    read();
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
