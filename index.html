@@ -32325,6 +32325,136 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="concordance">
+<style>
+  /* The concordance. Every place a word stands, with a little of what stands on either side of it, the word
+     itself kept in one column down the middle. The first two lines are set by hand and are complete. The rest
+     are not kept anywhere: the page is read through when asked, and six places drawn from what is found. */
+  #concordance { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #concordance h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                    color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #concordance p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #concordance p.lede { color: #6b7388; font-style: italic; }
+  #concordance ol { list-style: none; margin: 1.6rem 0; padding: 0.4rem 0; border-top: 1px solid #263048;
+                    border-bottom: 1px solid #263048; }
+  #concordance li { margin: 0.7rem 0; }
+  #concordance .line { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 0.6em; white-space: pre;
+                       font: 0.72rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #8d94a8;
+                       text-decoration: none; }
+  #concordance .line span { overflow: hidden; min-width: 0; }
+  #concordance .line span:first-child { display: flex; justify-content: flex-end; }
+  #concordance .line b { font-weight: normal; color: #e8e6df; border-bottom: 1px solid #7fb7a4; }
+  #concordance a.line:hover b, #concordance a.line:focus-visible b { color: #7fb7a4; }
+  #concordance a.line:focus-visible { outline: 1px dotted #d9cfa6; outline-offset: 3px; }
+  #concordance li small { display: block; margin: 0.1rem 0 0; text-align: center; font-size: 0.7rem;
+                          font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: #6b7388; }
+  #concordance button { font: inherit; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+                        color: #7fb7a4; background: none; border: 1px solid #263048; padding: 0.45rem 0.9rem;
+                        margin: 0 0 1.2rem; cursor: pointer; }
+  #concordance button:hover { border-color: #7fb7a4; }
+  #concordance button:focus-visible { outline: 2px solid #d9cfa6; outline-offset: 2px; }
+  #concordance .count { min-height: 1.55em; font-variant-numeric: tabular-nums; }
+  #concordance .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #concordance h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #concordance p { color: #3d4353; }
+    #concordance ol { border-color: #cfc8b6; }
+    #concordance .line { color: #6a6f7d; }
+    #concordance .line b { color: #1d2230; border-color: #2f6f5e; }
+    #concordance a.line:hover b, #concordance a.line:focus-visible b { color: #2f6f5e; }
+    #concordance p.lede, #concordance .small, #concordance li small { color: #6a6f7d; }
+    #concordance button { color: #2f6f5e; border-color: #cfc8b6; }
+    #concordance button:hover { border-color: #2f6f5e; }
+  }
+  @media print {
+    #concordance h2, #concordance p, #concordance ol, #concordance .line, #concordance .line b,
+    #concordance li small { color: #000; border-color: #000; }
+    #concordance button { display: none; }
+  }
+</style>
+<h2>The concordance</h2>
+<p class="lede">A concordance lists every place a word is used, so that a reader who remembers the word and
+   not the place can be shown to it. The great ones took a lifetime and a room of slips. This text was two
+   words long when the work was begun, and the work was finished before lunch.</p>
+<ol aria-label="The concordance to the original text, complete in two lines">
+  <li><span class="line"><span></span><b>hello</b><span>world</span></span><small>Hello &middot; once</small></li>
+  <li><span class="line"><span>hello</span><b>world</b><span></span></span><small>World &middot; once</small></li>
+</ol>
+<p>That is the whole of it, and it has the rare merit among works of reference of being longer than the
+   thing referred to. Each word is its own neighbour's only context. A scholar wanting to know in what
+   company <i>world</i> is found may be told: in <i>hello</i>'s, always, and on the right.</p>
+<p>Then the page went on, and the two words with it, into rooms where nobody was counting. No slips are
+   kept for those. The page can be read through again from the top, though, which takes it a moment, and six
+   places drawn from wherever the words now stand.</p>
+<p><button type="button" id="concordance-draw">Read it through</button></p>
+<p class="count" id="concordance-count" role="status" aria-live="polite"></p>
+<ol id="concordance-found" aria-label="Six places drawn from the page" hidden></ol>
+<noscript><p class="small">The reading is done by a script, and scripts are off here, so the two lines above
+   are all the concordance there is. They were all there was to begin with.</p></noscript>
+<p class="small">Each line drawn leads back to the room it was found in. The count is of the page as printed,
+   including what is folded away and has not yet been opened, and not including this room, which a concordance
+   leaves out on the ground that it would otherwise have to list itself.</p>
+<script>
+// The concordance. Walks the text of every room but this one, once, when the button is first pressed, and
+// keeps where each "hello" and each "world" stands. After that a press only draws six more from the same slips.
+(function () {
+  var btn = document.getElementById('concordance-draw'), out = document.getElementById('concordance-found'),
+      count = document.getElementById('concordance-count'), slips = null, tally = { hello: 0, world: 0 }, rooms = 0;
+  if (!btn || !out || !count || !document.createTreeWalker) return;
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, TEXTAREA: 1, SVG: 1, svg: 1 };
+  function read() {
+    slips = [];
+    var places = document.querySelectorAll('main, section[id]');
+    for (var i = 0; i < places.length; i++) {
+      var place = places[i];
+      if (place.id === 'concordance') continue;
+      var walker = document.createTreeWalker(place, NodeFilter.SHOW_TEXT, null), node, parts = [];
+      while ((node = walker.nextNode())) {
+        var up = node.parentNode;
+        if (up && SKIP[up.nodeName]) continue;
+        parts.push(node.nodeValue);
+      }
+      var text = parts.join(' ').replace(/\s+/g, ' '), re = /\b(hello|world)\b/gi, m, any = false;
+      var head = place.querySelector && place.querySelector('h2');
+      var name = head ? head.textContent.replace(/\s+/g, ' ').trim() : 'The top of the page';
+      while ((m = re.exec(text))) {
+        tally[m[1].toLowerCase()]++;
+        any = true;
+        slips.push({ id: place.id, name: name, left: text.slice(Math.max(0, m.index - 40), m.index),
+                     word: m[0], right: text.slice(m.index + m[0].length, m.index + m[0].length + 40) });
+      }
+      if (any) rooms++;
+    }
+  }
+  function say(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ','); }
+  function draw() {
+    if (!slips) read();
+    while (out.firstChild) out.removeChild(out.firstChild);
+    if (!slips.length) { count.textContent = 'Read through. Neither word was found, which is a finding.'; return; }
+    count.textContent = 'Read through. Hello stands ' + say(tally.hello) + ' times and world ' + say(tally.world) +
+      ' times, in ' + say(rooms) + ' rooms. ' + (tally.hello === tally.world ? 'They have kept level.' :
+      tally.hello > tally.world ? 'The greeting is ahead.' : 'There is more world than greeting.');
+    var pool = slips.slice(), want = Math.min(6, pool.length);
+    for (var k = 0; k < want; k++) {
+      var slip = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+      var li = document.createElement('li'), a = document.createElement(slip.id ? 'a' : 'span'),
+          l = document.createElement('span'), b = document.createElement('b'), r = document.createElement('span'),
+          where = document.createElement('small');
+      a.className = 'line';
+      if (slip.id) a.href = '#' + slip.id;
+      l.textContent = slip.left; b.textContent = slip.word; r.textContent = slip.right;
+      where.textContent = slip.name;
+      a.appendChild(l); a.appendChild(b); a.appendChild(r);
+      li.appendChild(a); li.appendChild(where);
+      out.appendChild(li);
+    }
+    out.hidden = false;
+    btn.textContent = 'Draw six more';
+  }
+  btn.addEventListener('click', draw);
+})();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
