@@ -50,7 +50,7 @@ equator and laid out straight so that it can be raced on. It is thirty squares f
 <noscript><p class="lede">You have come without scripts, so nobody here will throw the die for you. The board
 is the line of characters in the rules, read left to right. Bring a die, two crumbs and a third crumb for the
 ship. The rules do not need a machine and are below.</p></noscript>
-<pre id="board" aria-label="the track round the middle of the world, with two pieces and a ship on it"></pre>
+<pre id="board" aria-label="the track round the middle of the world, with two pieces and a ship on it, and a moon over it"></pre>
 <output id="die" aria-live="off"></output>
 <p id="tale" aria-live="polite">Two pieces have been set down at the post where longitude starts. They are
 a lowercase i and a lowercase j, the j being an i with further to go down. The i throws first, having less to carry.</p>
@@ -77,6 +77,12 @@ again has been round the world, and wins. Nothing is won.</p>
   <dd>The ship moves one square east after every throw, whoever threw. End a throw on its square and you are
       taken aboard and carried until land is in sight, which is the square before the next Hash, where it
       puts you down and turns away. If land is already in sight you are put down at once, with an apology.</dd>
+  <dt>@ &nbsp;the At</dt>
+  <dd>The moon, which is not on the board but over it, and is the one thing here that goes west. It moves one
+      square after every turn, against the traffic. A piece that finds the At overhead when its throw comes
+      due is in the Shade, takes it for night, and sleeps through the throw. The At has moved on by the time
+      it wakes, and owes nothing. It does not cross the post, and nobody has ever slept there. Without a
+      machine, keep its place with a thumbnail, there being no fourth crumb.</dd>
 </dl>
 <p>The die is marked in Deeps, there being no other way to write a small number here. A visitor alone may
 play both hands. They will win, and also lose, and should decide beforehand which they came for.</p>
@@ -93,8 +99,9 @@ play both hands. They will win, and also lose, and should decide beforehand whic
   var board = document.getElementById('board'), die = document.getElementById('die');
   var tale = document.getElementById('tale'), btn = document.getElementById('throw');
   var pos, ship, who, over;
+  var moon;
 
-  function reset() { pos = [0, 0]; ship = 15; who = 0; over = false; }
+  function reset() { pos = [0, 0]; ship = 15; moon = 23; who = 0; over = false; }
 
   function row(p, tag) {
     var at = Math.min(pos[p], N), s = '';
@@ -104,13 +111,30 @@ play both hands. They will win, and also lose, and should decide beforehand whic
   function show() {
     var sea = '';
     for (var k = 0; k < N; k++) sea += k === ship ? '<i>^</i>' : ' ';
-    board.innerHTML = row(0, 'b') + '\n' + row(1, 'b') + '\n' + T.replace(/"/g, '&quot;') + '|\n' + sea + ' \n' +
+    var sky = '';
+    for (var m = 0; m <= N; m++) sky += m === moon ? '<i>@</i>' : ' ';
+    board.innerHTML = sky + '\n' + row(0, 'b') + '\n' + row(1, 'b') + '\n' + T.replace(/"/g, '&quot;') + '|\n' + sea + ' \n' +
       '<u>' + 'W' + new Array(N).join(' ') + 'E</u>';
     btn.textContent = over ? 'set them down again' : 'throw for ' + NAME[who];
   }
 
+  // The At goes west, one square a turn, from the far post to the near one and round again. It is never over
+  // the post itself, so that nobody is put to sleep before they have set out.
+  function wane() { moon = moon - 1 < 1 ? N - 1 : moon - 1; }
+
   function turn() {
     if (over) { reset(); die.textContent = ''; tale.textContent = 'Both pieces are back at the post. Neither remembers going round. The i throws first.'; show(); return; }
+    if (pos[who] > 0 && pos[who] === moon) {
+      // The Shade. No die is thrown, so the ship has nothing to follow and stays where it is. The moon goes on.
+      die.textContent = '';
+      tale.textContent = 'The At is over the ' + NAME[who] + ', which takes it for night and sleeps through its throw. ' +
+        'Nothing is thrown, and the Caret, having no throw to follow, lies to. The At moves off west. The ' +
+        NAME[1 - who] + ', in broad day, is to throw.';
+      wane();
+      who = 1 - who;
+      show();
+      return;
+    }
     var n = 1 + Math.floor(Math.random() * 6), me = NAME[who], from = pos[who], s = from + n, again = false;
     var say = 'The ' + me + ' throws ' + WORD[n - 1] + '. ';
     die.textContent = FACE[n - 1];
@@ -139,6 +163,9 @@ play both hands. They will win, and also lose, and should decide beforehand whic
       ship = ship + 1 >= N ? 1 : ship + 1;
       if (!again) who = 1 - who;
       say += 'The Caret moves up one, to nobody in particular.';
+      wane();
+      var next = NAME[who];
+      if (pos[who] > 0 && pos[who] === moon) say += ' The At comes over the ' + next + ', which was about to throw and will not.';
     }
     tale.textContent = say;
     show();
