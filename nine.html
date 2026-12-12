@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nine · hello world</title>
+<meta name="description" content="The greeting with its comma in has nine different marks in it. Nine is the number these squares want.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  kbd { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; border: 1px solid #263048;
+        padding: 0.05em 0.4em; white-space: pre; }
+  #nine { display: grid; grid-template-columns: repeat(9, 1fr); width: 100%; max-width: 24rem; margin: 2rem auto 1rem;
+          border: 2px solid #7fb7a4; box-sizing: border-box; }
+  #nine input { box-sizing: border-box; width: 100%; aspect-ratio: 1; min-width: 0; margin: 0; padding: 0;
+                border: 0; border-right: 1px solid #263048; border-bottom: 1px solid #263048; border-radius: 0;
+                background: none; color: #e8e6df; text-align: center; caret-color: #7fb7a4;
+                font: clamp(0.9rem, 4.6vw, 1.3rem)/1 ui-monospace, Menlo, Consolas, monospace; }
+  #nine input:nth-child(9n) { border-right: 0; }
+  #nine input:nth-child(n+73) { border-bottom: 0; }
+  #nine input:nth-child(3n):not(:nth-child(9n)) { border-right: 2px solid #7fb7a4; }
+  #nine input:nth-child(n+19):nth-child(-n+27), #nine input:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid #7fb7a4; }
+  #nine input[readonly] { color: #d9cfa6; background: rgba(217, 207, 166, 0.07); cursor: default; }
+  #nine input:focus { outline: 2px solid #d9cfa6; outline-offset: -2px; }
+  #nine input.twice { color: #e08a78; text-decoration: underline wavy; }
+  #nine.done input { color: #7fb7a4; }
+  #nine.done input:nth-child(n+37):nth-child(-n+45) { color: #f3e9c0; background: rgba(127, 183, 164, 0.14); }
+  #says { display: block; min-height: 4.8em; text-align: center; font-style: italic; line-height: 1.55; color: #6b7388; }
+  #nine.done + #says { color: #d9cfa6; }
+  button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+           background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  button:hover, button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  .tools { text-align: center; margin: 0 0 2.4rem; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+  @media (prefers-color-scheme: light) {
+    body { background: #f4f1e8; color: #1c1c1c; }
+    p { color: #3c3a35; }
+    h1, a { color: #2f6b58; }
+    .lede, footer, #says { color: #6a6f7d; }
+    kbd { color: #8a6a1f; border-color: #cfc8b6; }
+    #nine, #nine input:nth-child(3n):not(:nth-child(9n)),
+    #nine input:nth-child(n+19):nth-child(-n+27), #nine input:nth-child(n+46):nth-child(-n+54) { border-color: #2f6b58; }
+    #nine input { color: #1c1c1c; border-color: #cfc8b6; caret-color: #2f6b58; }
+    #nine input[readonly] { color: #8a6a1f; background: rgba(138, 106, 31, 0.07); }
+    #nine input:focus { outline-color: #8a6a1f; }
+    #nine input.twice { color: #9a3b2e; }
+    #nine.done input { color: #2f6b58; }
+    #nine.done input:nth-child(n+37):nth-child(-n+45) { color: #000; background: rgba(47, 107, 88, 0.14); }
+    #nine.done + #says { color: #8a6a1f; }
+    button { color: #2f6b58; border-color: #2f6b58; }
+    button:hover, button:focus-visible { background: #2f6b58; color: #f4f1e8; }
+  }
+  @media print {
+    /* On paper it is a puzzle for a pencil. What was typed is not printed; only what was given. */
+    body { background: #fff; }
+    h1, p, .lede, footer, a, kbd { color: #000; }
+    #nine, #nine input { border-color: #000 !important; }
+    #nine input { color: transparent; background: none; }
+    #nine input[readonly] { color: #000; font-weight: bold; }
+    #says, .tools { display: none; }
+  }
+</style>
+<style>
+  /* The crossing, as on the other pages: the heading travels and arrives as the next page's name. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Nine</h1>
+<p class="lede">Somebody counted the greeting, with its comma in, and it came to nine different marks. There is a
+   kind of square that has been waiting for exactly nine of anything.</p>
+<p>The marks are <kbd>h</kbd> <kbd>e</kbd> <kbd>l</kbd> <kbd>o</kbd> <kbd>w</kbd> <kbd>r</kbd> <kbd>d</kbd>, the
+   comma <kbd>,</kbd> and the gap <kbd>&#x2423;</kbd>, which is typed with the long key and counts as a mark here,
+   having held the two words apart all this time without being thanked. The second <i>l</i>, the third, and the
+   other <i>o</i> were sent home. One of each is the whole idea.</p>
+<p>Each row is to have all nine, once. So is each column, and each of the nine boxes. The ones already in are
+   in for good.</p>
+<div id="nine" role="group" aria-label="a square of eighty-one cells, nine by nine, in nine boxes"></div>
+<output id="says" for="nine" aria-live="polite">twenty-four are given. the middle row was given none, and has its reasons.</output>
+<p class="tools"><button type="button" id="rub" hidden>rub it all out</button></p>
+<noscript>
+<p>Without scripts there is no square to type into, but there is still a puzzle. Rule nine by nine on paper and
+   copy these in, row by row, a dot for an empty cell and an underline for the gap:</p>
+<pre>
+. . l   . . .   w . .
+, o .   . r .   . d .
+. w .   o . .   l . .
+
+. . .   d . .   . e .
+. . .   . . .   . . .
+d . .   , w .   h . o
+
+o . .   . . .   e . .
+_ . r   . . o   . . .
+. , .   l . r   . . .
+</pre>
+</noscript>
+<p>Nothing is timed and nothing is scored. A mark put twice where it may go only once turns red and is left
+   there; the square does not take it back for you. What you have put in is kept on this machine, for when
+   you come back, and nowhere else.</p>
+<footer>There is one way to fill it and no second. It is not a hard square as these go, but it is not polite
+   either. <a href="./">hello world</a> is the easier version, with the answer written in at the top.</footer>
+</main>
+<script>
+  (function () {
+    // Eighty-one cells. The given ones, and the one filling that fits them. The filling was checked to be the
+    // only one, by a machine that tried all the others so that nobody else would have to.
+    var GIVEN = '..l...w..,o..r..d..w.o..l.....d...e..........d..,w.h.oo.....e.. .r..o....,.l.r...',
+        WHOLE = 'rdle ,woh,ohwrl deew ohdlr,l ,dohrewwhorled, dre,w hloold ,wehr erhdo,wlh,wlero d',
+        MARKS = 'helowrd, ', GAP = '␣', KEY = 'hello-world-nine';
+    var box = document.getElementById('nine'), says = document.getElementById('says'),
+        rub = document.getElementById('rub'), cells = [], i;
+    var NAMES = { h: 'h', e: 'e', l: 'l', o: 'o', w: 'w', r: 'r', d: 'd', ',': 'the comma', ' ': 'the gap' };
+    function shown(ch) { return ch === ' ' ? GAP : ch; }
+    function meant(v) { return v === GAP ? ' ' : v; }
+    function label(n, ch, given) {
+      var where = 'row ' + (Math.floor(n / 9) + 1) + ', column ' + (n % 9 + 1);
+      return where + (given ? ', given: ' + NAMES[ch] : ch ? ': ' + NAMES[ch] : ', empty');
+    }
+    for (i = 0; i < 81; i++) {
+      var c = document.createElement('input'), g = GIVEN.charAt(i);
+      c.type = 'text'; c.maxLength = 1; c.autocomplete = 'off'; c.spellcheck = false;
+      c.setAttribute('autocapitalize', 'none'); c.setAttribute('autocorrect', 'off');
+      c.setAttribute('enterkeyhint', 'next');
+      if (g !== '.') { c.value = shown(g); c.readOnly = true; }
+      c.setAttribute('aria-label', label(i, g === '.' ? '' : g, g !== '.'));
+      box.appendChild(c); cells.push(c);
+    }
+    function grid() {
+      var s = '';
+      for (var n = 0; n < 81; n++) s += cells[n].value ? meant(cells[n].value) : '.';
+      return s;
+    }
+    function keep() { try { localStorage.setItem(KEY, grid()); } catch (e) {} }
+    function look() {
+      var s = grid(), n, m, clash = 0, empty = 0, mine = 0;
+      for (n = 0; n < 81; n++) {
+        var ch = s.charAt(n), twice = false;
+        if (ch === '.') empty++;
+        else {
+          if (!cells[n].readOnly) mine++;
+          for (m = 0; m < 81 && !twice; m++) {
+            if (m === n || s.charAt(m) !== ch) continue;
+            var sameRow = Math.floor(m / 9) === Math.floor(n / 9), sameCol = m % 9 === n % 9,
+                sameBox = Math.floor(m / 27) === Math.floor(n / 27) && Math.floor(m % 9 / 3) === Math.floor(n % 9 / 3);
+            if (sameRow || sameCol || sameBox) twice = true;
+          }
+        }
+        cells[n].classList.toggle('twice', twice && !cells[n].readOnly);
+        if (twice && !cells[n].readOnly) clash++;
+      }
+      var done = s === WHOLE;
+      box.classList.toggle('done', done);
+      rub.hidden = mine === 0;
+      var t;
+      if (done) t = 'that is all eighty-one, and the only way they go. now read the middle row, which you put in yourself: '
+                  + 'whorled, and then the comma, and then the gap. it is what the world is, said with what the greeting had lying about.';
+      else if (clash) t = clash === 1 ? 'one mark is somewhere its like already is. it has gone red about it.'
+                                      : clash + ' marks are where their like already is. they know.';
+      else if (!empty) t = 'full, and nothing clashes, and yet it is not the one. this cannot happen. you have done it anyway.';
+      else if (!mine) t = 'twenty-four are given. the middle row was given none, and has its reasons.';
+      else if (empty === 1) t = 'one cell left. it has no choice in the matter and neither have you.';
+      else if (empty <= 9) t = empty + ' to go. from here it mostly fills itself, and lets you hold the pencil.';
+      else if (empty <= 30) t = empty + ' to go. the gap is the one people leave till last, as usual.';
+      else t = empty + ' empty. so far nothing is where it should not be.';
+      if (says.textContent !== t) says.textContent = t;
+    }
+    function step(n, by) {
+      var to = n + by;
+      if (to < 0 || to > 80) return;
+      if (Math.abs(by) === 1 && Math.floor(to / 9) !== Math.floor(n / 9)) return;
+      cells[to].focus();
+    }
+    function put(n, ch) {
+      var c = cells[n];
+      if (c.readOnly) return;
+      c.value = ch ? shown(ch) : '';
+      c.setAttribute('aria-label', label(n, ch, false));
+      keep(); look();
+    }
+    box.addEventListener('keydown', function (ev) {
+      var n = cells.indexOf(ev.target), k = ev.key;
+      if (n < 0 || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9 }[k];
+      if (move) { ev.preventDefault(); step(n, move); return; }
+      if (k === 'Backspace' || k === 'Delete') { ev.preventDefault(); put(n, ''); return; }
+      if (k === 'Enter') { ev.preventDefault(); step(n, 1); return; }
+      if (k && k.length === 1) {
+        // One key, one mark. The square is not typed along like a line; it is filled a cell at a time.
+        ev.preventDefault();
+        var ch = k.toLowerCase();
+        if (MARKS.indexOf(ch) >= 0) put(n, ch);
+      }
+    });
+    // Keyboards that send no keys, only text: whatever arrives is cut down to the last mark that belongs.
+    box.addEventListener('input', function (ev) {
+      var n = cells.indexOf(ev.target);
+      if (n < 0 || cells[n].readOnly) return;
+      var v = meant(cells[n].value).toLowerCase(), ch = '';
+      for (var j = v.length - 1; j >= 0 && !ch; j--) if (MARKS.indexOf(v.charAt(j)) >= 0) ch = v.charAt(j);
+      put(n, ch);
+    });
+    box.addEventListener('focusin', function (ev) { if (ev.target.select && !ev.target.readOnly) ev.target.select(); });
+    rub.addEventListener('click', function () {
+      for (var n = 0; n < 81; n++) if (!cells[n].readOnly) { cells[n].value = ''; cells[n].setAttribute('aria-label', label(n, '', false)); }
+      keep(); look();
+      says.textContent = 'rubbed out. the given ones stayed, being in ink.';
+    });
+    try {
+      var was = localStorage.getItem(KEY);
+      if (was && was.length === 81) {
+        for (i = 0; i < 81; i++) {
+          var w = was.charAt(i);
+          if (!cells[i].readOnly && MARKS.indexOf(w) >= 0) { cells[i].value = shown(w); cells[i].setAttribute('aria-label', label(i, w, false)); }
+        }
+      }
+    } catch (e) {}
+    look();
+  })();
+</script>
+</body>
+</html>
