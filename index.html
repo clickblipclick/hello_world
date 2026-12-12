@@ -33015,6 +33015,177 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="mending">
+<style>
+  /* The mending. Eleven rows of fourteen threads; the dim ones are spare. */
+  #mending { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #mending h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #mending p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #mending p.lede { color: #6b7388; font-style: italic; }
+  #mending .cloth { margin: 1.6rem 0 1.2rem; font: 0.85rem ui-monospace, Menlo, Consolas, monospace; }
+  #mending .row { display: grid; grid-template-columns: repeat(7, 1fr) 0.7rem repeat(7, 1fr) 2.2rem;
+                  align-items: center; margin-bottom: 2px; }
+  #mending .row button { background: none; border: 0; border-bottom: 1px solid #263048; padding: 0.3rem 0;
+                         color: #e8e6df; font: inherit; cursor: pointer; }
+  #mending .row button.spare { color: #56607a; }
+  #mending .row button.cut { color: #d9cfa6; border-bottom-style: dashed; border-bottom-color: #d9cfa6; }
+  #mending .row button.sewn { border-bottom-color: #7fb7a4; }
+  #mending .row button:hover, #mending .row button:focus-visible { border-bottom-color: #7fb7a4; outline: none; }
+  #mending .row b { grid-column: 16; text-align: right; font-weight: normal; color: #7fb7a4; font-size: 1.05rem; }
+  #mending .row b.off { color: #d9cfa6; }
+  #mending .do { display: flex; justify-content: center; gap: 0.8rem; margin: 0 0 1.2rem; }
+  #mending .do button { padding: 0.45rem 1rem; background: none; cursor: pointer; border: 1px solid #263048;
+                        color: #7fb7a4; font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; }
+  #mending .do button:hover, #mending .do button:focus-visible { border-color: #7fb7a4; }
+  #mending .said { padding-left: 0.9rem; border-left: 1px solid #263048; min-height: 4.6em; }
+  #mending .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #mending h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #mending p { color: #3d4353; }
+    #mending p.lede, #mending .small { color: #6a6f7d; }
+    #mending .row button { color: #1c2333; border-color: #cfc8b6; }
+    #mending .row button.spare { color: #a39d8d; }
+    #mending .row button.cut, #mending .row b.off { color: #8a6a1f; border-bottom-color: #8a6a1f; }
+    #mending .row button.sewn { border-bottom-color: #2f6f5e; }
+    #mending .row b { color: #2f6f5e; }
+    #mending .said { border-color: #cfc8b6; }
+    #mending .do button { color: #2f6f5e; border-color: #cfc8b6; }
+  }
+  @media print {
+    #mending h2, #mending p, #mending .row button, #mending .row b { color: #000; border-color: #000; }
+    #mending .do { display: none; }
+  }
+</style>
+<h2>The mending</h2>
+<p class="lede">Anything sent far enough arrives a little wrong. The usual provision is to send more than
+   was said, so that what arrives can be checked against itself.</p>
+<p>Here the greeting is laid out as threads, each a one or a nought, four to the half letter. To every four
+   have been added three spare, the dim ones, which say nothing new: each only records whether a certain
+   three of its neighbours come to odd or to even. Eighty-eight threads carry the greeting and sixty-six
+   watch them.</p>
+<p>Press a thread to cut it. The letter at the end of its row is read straight off the bright threads, and
+   will be whatever is left. Then ask for the mending.</p>
+<div class="cloth" id="mending-cloth"></div>
+<p class="do"><button type="button" id="mending-go">mend</button>
+   <button type="button" id="mending-new">lay it out afresh</button></p>
+<p class="said" id="mending-said" role="status" aria-live="polite">Whole, so far: a hundred and fifty-four
+   threads and every sum among them comes out even. It has been laid out to be cut.</p>
+<p class="small">The mender is not told what the greeting was. It has the threads and its sums, which can
+   find one cut in any seven and say which. Cut two in the same seven and the sums still come out with an
+   answer, a third thread that had done nothing, and that one is turned over instead. The work is done
+   with the same care either way. The scheme is Mr Hamming's, of 1950, who had grown tired of a machine
+   that could tell it had gone wrong and then only stopped.</p>
+<script>
+  // The mending. Each half letter is four threads with three spare, in the order spare, spare, bright, spare,
+  // bright, bright, bright. The mend looks at nothing but the threads: three sums give a number from nought
+  // to seven, and anything but nought is the place of the thread to turn over. The greeting is kept here
+  // only so the report can say whether the mend came out right. The mender does not get to see it.
+  (function () {
+    var cloth = document.getElementById('mending-cloth'), go = document.getElementById('mending-go'),
+        fresh = document.getElementById('mending-new'), said = document.getElementById('mending-said');
+    if (!cloth || !go || !fresh || !said) return;
+    var meant = 'hello world', sevens = [], ends = [], cuts = 0;
+    function seven(n) {   // four bits in, seven threads out
+      var d = [n >> 3 & 1, n >> 2 & 1, n >> 1 & 1, n & 1];
+      return [d[0] ^ d[1] ^ d[3], d[0] ^ d[2] ^ d[3], d[0], d[1] ^ d[2] ^ d[3], d[1], d[2], d[3]];
+    }
+    function half(s) { return s.bits[2] << 3 | s.bits[4] << 2 | s.bits[5] << 1 | s.bits[6]; }
+    function where(s) {   // nought if the sums agree, otherwise the place, counting from one
+      var c = s.bits;
+      return (c[0] ^ c[2] ^ c[4] ^ c[6]) + 2 * (c[1] ^ c[2] ^ c[5] ^ c[6]) + 4 * (c[3] ^ c[4] ^ c[5] ^ c[6]);
+    }
+    function reads() {
+      var out = '', i, code;
+      for (i = 0; i < meant.length; i++) {
+        code = half(sevens[2 * i]) << 4 | half(sevens[2 * i + 1]);
+        out += code === 32 ? ' ' : code > 32 && code < 127 ? String.fromCharCode(code) : '·';
+      }
+      return out;
+    }
+    function show() {
+      var now = reads(), i;
+      for (i = 0; i < meant.length; i++) {
+        ends[i].textContent = now.charAt(i) === ' ' ? '␣' : now.charAt(i);
+        ends[i].className = now.charAt(i) === meant.charAt(i) ? '' : 'off';
+      }
+      return now;
+    }
+    function name(k, bit) {
+      return (k === 0 || k === 1 || k === 3 ? 'spare thread, ' : 'thread, ') + (bit ? 'one' : 'nought');
+    }
+    function turn(s, k, cls) {
+      s.bits[k] ^= 1;
+      s.btns[k].textContent = s.bits[k];
+      s.btns[k].classList.remove('cut', 'sewn');
+      if (cls) s.btns[k].classList.add(cls);
+      s.btns[k].setAttribute('aria-label', name(k, s.bits[k]));
+    }
+    function lay() {
+      var i, j, k, row, s, b, gap, end, code;
+      cloth.textContent = ''; sevens = []; ends = []; cuts = 0;
+      for (i = 0; i < meant.length; i++) {
+        code = meant.charCodeAt(i);
+        row = document.createElement('div'); row.className = 'row';
+        for (j = 0; j < 2; j++) {
+          s = { bits: seven(j ? code & 15 : code >> 4), btns: [] };
+          for (k = 0; k < 7; k++) {
+            b = document.createElement('button'); b.type = 'button';
+            b.textContent = s.bits[k];
+            if (k === 0 || k === 1 || k === 3) b.className = 'spare';
+            b.setAttribute('aria-label', name(k, s.bits[k]));
+            b.addEventListener('click', (function (s, k) { return function () {
+              turn(s, k, 'cut'); cuts++;
+              var now = show();
+              said.textContent = now === meant
+                ? (cuts === 1 ? 'One cut, and in a spare thread, so the greeting reads as it did. The sums no longer ' +
+                                'agree, all the same. Something knows.'
+                              : cuts + ' cuts now, and it still reads true, which is luck or a spare thread. ' +
+                                'The sums are not fooled.')
+                : 'It reads “' + now + '” now. ' + (cuts === 1 ? 'One cut did that.' : cuts + ' cuts so far.') +
+                  ' Nothing has been mended yet.';
+            }; })(s, k));
+            s.btns.push(b); row.appendChild(b);
+          }
+          sevens.push(s);
+          if (!j) { gap = document.createElement('span'); row.appendChild(gap); }
+        }
+        end = document.createElement('b'); ends.push(end); row.appendChild(end);
+        cloth.appendChild(row);
+      }
+      show();
+    }
+    go.addEventListener('click', function () {
+      var found = 0, i, at, now;
+      for (i = 0; i < sevens.length; i++) {
+        at = where(sevens[i]);
+        if (at) { turn(sevens[i], at - 1, 'sewn'); found++; }
+      }
+      now = show(); cuts = 0;
+      if (!found) {
+        said.textContent = now === meant
+          ? 'Every sum comes out even. There is nothing here to mend, and the mender has gone over all twenty-two ' +
+            'sevens to be sure.'
+          : 'Every sum comes out even, so there is nothing to mend. It reads “' + now + '”, and as far as ' +
+            'the threads can tell it always did.';
+      } else if (now === meant) {
+        said.textContent = (found === 1 ? 'One thread was out, and has been turned back.'
+                                        : found + ' threads were out, and have been turned back.') +
+          ' Found by the sums alone, and it reads “' + now + '” again. Nobody looked at what it was meant to say.';
+      } else {
+        said.textContent = (found === 1 ? 'One thread turned over' : found + ' threads turned over') +
+          ', every sum comes out even, and it reads “' + now + '”. Two cuts fell in the same seven, and ' +
+          'the sums pointed at a thread that had done nothing. The mender is satisfied. It has no way not to be.';
+      }
+    });
+    fresh.addEventListener('click', function () {
+      lay();
+      said.textContent = 'Laid out afresh from the greeting itself, which is the one remedy the mender is not allowed.';
+    });
+    lay();
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
