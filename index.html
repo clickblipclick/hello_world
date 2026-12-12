@@ -32707,6 +32707,100 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="selfcount">
+<style>
+  /* The sentence that counts itself. No moving parts but one button, and the button only checks. */
+  #selfcount { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #selfcount h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #selfcount p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #selfcount p.lede { color: #6b7388; font-style: italic; }
+  #selfcount blockquote { margin: 1.6rem 0; padding: 0 0 0 0.9rem; border-left: 1px solid #d9cfa6; }
+  #selfcount blockquote p { color: #d9cfa6; font-size: 1.05rem; line-height: 1.7; margin: 0; }
+  #selfcount button { display: block; margin: 0 auto 1.2rem; padding: 0.45rem 1rem; background: none; cursor: pointer;
+                      border: 1px solid #263048; color: #7fb7a4; min-width: 9rem;
+                      font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; }
+  #selfcount button:hover, #selfcount button:focus-visible { border-color: #7fb7a4; }
+  #selfcount .said { padding-left: 0.9rem; border-left: 1px solid #263048; min-height: 3.1em; }
+  #selfcount .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #selfcount h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #selfcount p { color: #3d4353; }
+    #selfcount p.lede, #selfcount .small { color: #6a6f7d; }
+    #selfcount blockquote { border-color: #8a6a1f; }
+    #selfcount blockquote p { color: #8a6a1f; }
+    #selfcount .said { border-color: #cfc8b6; }
+    #selfcount button { color: #2f6f5e; border-color: #cfc8b6; }
+  }
+  @media print {
+    #selfcount h2, #selfcount p, #selfcount blockquote p { color: #000; border-color: #000; }
+    #selfcount button { display: none; }
+  }
+</style>
+<h2>The sentence that counts itself</h2>
+<p class="lede">Most of what is said about the greeting is said from outside it. This was an attempt to have
+   it said from inside, by a sentence that would vouch for every letter it spent.</p>
+<blockquote><p id="selfcount-line">this sentence says hello world, and to say it takes six a's, two c's, four
+   d's, twenty-four e's, six f's, two g's, six h's, twelve i's, two k's, six l's, twelve n's, ten o's, seven
+   r's, thirty-three s's, nineteen t's, four u's, seven v's, eight w's, five x's and five y's.</p></blockquote>
+<p>It is true, and it is true of nothing else. Change one number and the letters in the new number put
+   three others out; mend those and the first is wrong again. The sentence was not written so much as
+   shaken until it stopped contradicting itself, which took some thousands of tries and no skill.</p>
+<button type="button" id="selfcount-go">count them</button>
+<p class="said" id="selfcount-said" role="status" aria-live="polite">Nobody has checked it yet on this visit.
+   It does not mind being checked. It is the only thing on the page that has put its sums in writing.</p>
+<p class="small">The greeting by itself needs seven different letters. To say so honestly took twenty, and
+   a hundred and eighty in all. There is no <i>b</i> in it, nor <i>j</i>, <i>m</i>, <i>p</i>, <i>q</i> or
+   <i>z</i>, and it could not mention this without being wrong. That is left to this paragraph, which
+   counts nothing and can say what it likes.</p>
+<script>
+  // The sentence that counts itself. The button reads the sentence off the page, counts its letters, reads its
+  // claims, and compares the two. The right answer is not kept anywhere here: if the sentence is ever
+  // altered, this will find it out, and say which letter gave it away.
+  (function () {
+    var line = document.getElementById('selfcount-line'), go = document.getElementById('selfcount-go'),
+        said = document.getElementById('selfcount-said');
+    if (!line || !go || !said) return;
+    var small = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
+                 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'],
+        tens = { twenty: 20, thirty: 30, forty: 40, fifty: 50 }, goes = 0;
+    function value(word) {
+      var parts = word.split('-'), n = small.indexOf(parts[0]);
+      if (n < 0) n = tens[parts[0]] || 0;
+      return parts[1] ? n + small.indexOf(parts[1]) : n;
+    }
+    go.addEventListener('click', function () {
+      var text = line.textContent.toLowerCase().replace(/\s+/g, ' '), found = {}, claimed = {}, total = 0,
+          wrong = [], re = /([a-z]+(?:-[a-z]+)?) ([a-z])(?:'s)?(?=[,. ])/g, m, i, c;
+      for (i = 0; i < text.length; i++) {
+        c = text.charAt(i);
+        if (c >= 'a' && c <= 'z') { found[c] = (found[c] || 0) + 1; total++; }
+      }
+      // The claims begin after "takes"; before that the sentence is only talking.
+      var claims = text.slice(text.indexOf('takes'));
+      while ((m = re.exec(claims))) if (value(m[1]) > 0) claimed[m[2]] = value(m[1]);
+      for (c in found) if (found[c] !== claimed[c]) wrong.push(c);
+      for (c in claimed) if (!found[c]) wrong.push(c);
+      goes++;
+      if (wrong.length) {
+        said.textContent = 'Counted, and it does not come out. The trouble is at the letter ' + wrong[0] +
+          ': the sentence owns to ' + (claimed[wrong[0]] || 'none') + ' and has ' + (found[wrong[0]] || 'none') +
+          '. Somebody has been at it since it was settled.';
+      } else if (goes === 1) {
+        said.textContent = 'Counted just now, here, letter by letter: ' + total + ' of them, in ' +
+          Object.keys(found).length + ' kinds, and every kind comes to what the sentence said it would. ' +
+          'The s is the one to watch, at ' + found.s + '. Most of those are the sentence saying how many there are.';
+      } else if (goes === 2) {
+        said.textContent = 'Counted again. The same ' + total + '. It was not going to have changed, but a second ' +
+          'count is how a first one is believed.';
+      } else {
+        said.textContent = 'Counted ' + goes + ' times now, and right each time. It would be a poor sentence that ' +
+          'was true only when nobody looked.';
+      }
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
