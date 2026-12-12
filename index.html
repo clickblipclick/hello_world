@@ -33308,6 +33308,124 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="looped">
+<style>
+  /* The string game. One loop of string, two pairs of hands, and seven figures that can only be made by
+     taking the last one off somebody else. The world is the somebody else. */
+  #looped { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #looped h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #looped p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #looped p.lede { color: #6b7388; font-style: italic; }
+  #looped svg { display: block; width: 100%; height: auto; margin: 1.4rem 0 0.4rem; }
+  #looped svg path { fill: none; stroke: #d9cfa6; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+                     transition: opacity 0.35s; }
+  #looped svg.changing path { opacity: 0; }
+  #looped svg circle { fill: #7fb7a4; transition: fill 0.35s, opacity 0.35s; }
+  #looped svg.yours circle { fill: #e8e6df; }
+  #looped svg.down circle { opacity: 0; }
+  #looped .who { font: 0.7rem/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em;
+                 text-transform: uppercase; color: #6b7388; text-align: center; margin: 0 0 1rem; }
+  #looped .do { display: flex; justify-content: center; margin: 0 0 1.2rem; }
+  #looped .do button { padding: 0.45rem 1rem; background: none; cursor: pointer; border: 1px solid #263048;
+                       color: #7fb7a4; font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; }
+  #looped .do button:hover, #looped .do button:focus-visible { border-color: #7fb7a4; }
+  #looped .do button:disabled { color: #3a4560; cursor: default; border-color: #263048; }
+  #looped .said { padding-left: 0.9rem; border-left: 1px solid #263048; min-height: 4.6em; }
+  #looped .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #looped svg path, #looped svg circle { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #looped h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #looped p { color: #3d4353; }
+    #looped p.lede, #looped .small, #looped .who { color: #6a6f7d; }
+    #looped svg path { stroke: #8a6a1f; }
+    #looped svg circle { fill: #2f6f5e; }
+    #looped svg.yours circle { fill: #1c2333; }
+    #looped .said { border-color: #cfc8b6; }
+    #looped .do button { color: #2f6f5e; border-color: #cfc8b6; }
+    #looped .do button:disabled { color: #b5ae9c; border-color: #cfc8b6; }
+  }
+  @media print {
+    #looped h2, #looped p { color: #000; border-color: #000; }
+    #looped svg path { stroke: #000; }
+    #looped svg circle { fill: #000; }
+    #looped .do { display: none; }
+  }
+</style>
+<h2>The string game</h2>
+<p class="lede">A loop of string, knotted once, and a game that cannot be played alone. One player holds a
+   figure; the other takes it off, and in the taking it becomes the next. The world has been holding the
+   first figure for some time.</p>
+<p>It has no hands. It has been managing with six full stops, three a side, and they are shown below in
+   its colour. When the string is on yours, the stops change colour and are yours for the duration. Nothing
+   is asked of you but to take it when it is offered. The world will take it back without being asked,
+   after a decent interval, since that is the game.</p>
+<svg id="looped-fig" viewBox="0 0 300 180" role="img" aria-labelledby="looped-who">
+  <path id="looped-string" d=""/>
+  <circle cx="40" cy="40" r="3"/><circle cx="40" cy="90" r="3"/><circle cx="40" cy="140" r="3"/>
+  <circle cx="260" cy="40" r="3"/><circle cx="260" cy="90" r="3"/><circle cx="260" cy="140" r="3"/>
+</svg>
+<p class="who" id="looped-who">the cradle, held by the world</p>
+<p class="do"><button type="button" id="looped-take">take it</button></p>
+<p class="said" id="looped-said" role="status" aria-live="polite">The cradle: two long strings and two
+   crossings between them. It is the figure everybody can make and the only one the world could start
+   by itself. It has been holding it out since.</p>
+<p class="small">The string is the same length in every figure, which is the whole of the trick and may be
+   checked by anyone with a ruler and no friends. The knot is always somewhere. A good player keeps it out
+   of the crossings; the world keeps it behind the middle stop on the left, and you were too polite to look.</p>
+<script>
+  // The string game. Seven figures in the old order and then the loop, which is what is left when the
+  // last one is taken wrong, as it always is. The world's turns are taken on a timer. Yours are not.
+  (function () {
+    var fig = document.getElementById('looped-fig'), string = document.getElementById('looped-string'),
+        who = document.getElementById('looped-who'), take = document.getElementById('looped-take'),
+        said = document.getElementById('looped-said');
+    if (!fig || !string || !who || !take || !said) return;
+    var rails = 'M40 40H260M40 140H260';
+    var figs = [
+      { name: 'the cradle', d: rails + 'M40 65L150 115M40 115L150 65M150 65L260 115M150 115L260 65',
+        say: 'The cradle again, on the world’s side, exactly as it was. Either the string remembers or the world does. It is held out.' },
+      { name: 'the soldier’s bed', d: rails + 'M40 62L260 118M40 118L260 62',
+        say: 'You have it. This one is the soldier’s bed: the two crossings pulled out into one long one. It is not comfortable and was not meant to be. Hold still.' },
+      { name: 'the candles', d: rails + 'M40 76H260M40 104H260',
+        say: 'The world has taken it, by the corners, and it has come out as the candles: four strings side by side and nothing crossing anything. It is the calmest of them. It is offered.' },
+      { name: 'the manger', d: 'M40 86H260M40 94H260M40 40L150 140L260 40M40 140L150 40L260 140',
+        say: 'Yours. The manger, which is the cradle turned over, so that whatever was in it has gone on the floor. Nothing was in it. Hold still.' },
+      { name: 'the diamonds', d: rails + 'M40 90L150 40L260 90L150 140ZM95 90L150 65L205 90L150 115Z',
+        say: 'Taken. The diamonds: one inside the other and neither worth anything. The world holds this one a little wider than it needs to. It is offered.' },
+      { name: 'the cat’s eye', d: 'M40 40L260 140M40 140L260 40M95 90L150 50L205 90L150 130ZM40 90H95M205 90H260',
+        say: 'Yours. The cat’s eye, and it is looking at you, which is the first thing on this page to do so on purpose. Hold still. Try not to blink first.' },
+      { name: 'the fish in a dish', d: 'M40 82H260M40 98H260M62 90L150 46L238 90L150 134ZM40 40L62 90L40 140M260 40L238 90L260 140',
+        say: 'Taken. The fish in a dish: a diamond lying on two strings. This is as far as the game is known to go. There is a way to take it off and nobody agrees what it is. It is offered anyway.' },
+      { name: 'the loop', d: 'M150 34A56 56 0 1 0 150.1 34Z',
+        say: 'It came apart in your hands, as it does in everyone’s, and what is left is the string: one loop, laid down. From above it is an o. The greeting has two of those and did not need a third, but there it is.' }
+    ];
+    var at = 0, timer = 0;
+    function show(quiet) {
+      var f = figs[at], yours = at % 2 === 1, down = at === 7;
+      string.setAttribute('d', f.d);
+      fig.setAttribute('class', down ? 'down' : yours ? 'yours' : '');
+      who.textContent = down ? 'the loop, put down' : f.name + ', held by ' + (yours ? 'you' : 'the world');
+      take.textContent = down ? 'wind it on again' : yours ? 'the world is reaching' : 'take it';
+      take.disabled = yours && !down;
+      if (!quiet) said.textContent = f.say;
+    }
+    function turn() {
+      at = (at + 1) % 8;
+      fig.setAttribute('class', fig.getAttribute('class') + ' changing');
+      setTimeout(function () {
+        show();
+        if (at % 2 === 1 && at !== 7) timer = setTimeout(turn, 4200);
+      }, 350);
+    }
+    take.addEventListener('click', function () {
+      clearTimeout(timer);
+      turn();
+    });
+    show(true);
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
