@@ -38248,5 +38248,61 @@ d . . h | e . . .
     if (vv && vv.addEventListener) vv.addEventListener('resize', look);
   })();
 </script>
+<style>
+  /* The flick book. A long book gets one sooner or later: somebody with a pencil and the outer corner of every
+     leaf, drawing the same small thing a little further along each time. It has no heading and is in neither
+     index. It is in the margin, where there is a margin, and it does nothing unless the leaves are going by. */
+  #flick { position: fixed; right: 0.9rem; top: 58%; z-index: 3; margin: 0; padding: 0.45rem 0.55rem 0.35rem;
+           font: 11px/1.25 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; white-space: pre;
+           color: #8d94a8; border-top: 1px solid #263048; border-left: 1px solid #263048;
+           pointer-events: none; opacity: 0; display: none; }
+  #flick.thumbed { opacity: 0.85; }
+  #flick b { font-weight: normal; color: #d9cfa6; }
+  #flick u { text-decoration: none; color: #7fb7a4; }
+  #flick s { text-decoration: none; color: #6b7388; font-size: 9px; }
+  @media screen and (min-width: 46rem) { #flick { display: block; } }
+  @media (prefers-reduced-motion: no-preference) { #flick { transition: opacity 0.8s; } }
+  @media screen and (prefers-color-scheme: light) {
+    #flick { color: #6a6f7d; border-color: #cfc8b4; }
+    #flick b { color: #8a6a1f; }
+    #flick u { color: #2f6f5e; }
+    #flick s { color: #8b8672; }
+  }
+</style>
+<pre id="flick" aria-hidden="true"></pre>
+<script>
+  /* One drawing to a leaf, and a leaf is taken to be ninety pixels, about the thickness of a thumb's patience.
+     Nothing here keeps time. The picture is worked out from how far down the reader is and from nothing else,
+     so going back up runs it backwards, as it would, and stopping stops it, and the same place in the book
+     always has the same drawing in its corner. The ship takes sixteen leaves to reach land and come away. The
+     moon takes forty-eight to cross and go round behind. Whoever drew it could not get the waves to keep still. */
+  (function () {
+    var book = document.getElementById('flick');
+    if (!book) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { book.remove(); return; }
+    var LEAF = 90, WIDE = 11, last = -1, due = false;
+    function draw(n) {
+      var f = n % 48, t = n % 16, ship = t < 8 ? t : 15 - t, moon = f < 44 ? f >> 2 : -1,
+          sky = '', sea = '', c, leaf = 'leaf ' + n;
+      for (c = 0; c < WIDE; c++) {
+        sky += c === moon ? '<b>@</b>' : c === 2 ? "'" : c === 8 ? '.' : c === 5 && n % 7 === 0 ? '`' : ' ';
+        sea += c > 8 ? '<u>#</u>' : c === ship ? '<b>^</b>' : (c + 4800 - n) % 4 === 0 ? '-' : '~';
+      }
+      while (leaf.length < WIDE) leaf = ' ' + leaf;
+      book.innerHTML = sky + '\n' + sea + '\n<s>' + leaf + '</s>';
+    }
+    function turn() {
+      due = false;
+      var y = window.pageYOffset || 0, n = Math.floor(y / LEAF);
+      // The first screenful is the cover, and nobody draws on the cover.
+      book.classList.toggle('thumbed', y > window.innerHeight * 0.9);
+      if (n !== last) { last = n; draw(n); }
+    }
+    window.addEventListener('scroll', function () {
+      if (!due) { due = true; (window.requestAnimationFrame || setTimeout)(turn); }
+    }, { passive: true });
+    turn();
+  })();
+</script>
 </body>
 </html>
