@@ -33872,6 +33872,141 @@ d . . h | e . . .
 <p class="small">It was tried again the other way, from the far end, starting with what had arrived. It
    came through all eleven untouched, and each of them said afterwards that it had been meant for them.</p>
 </section>
+<section id="odometer">
+<style>
+  /* The odometer. Ten lettered wheels and a gap. It goes on one place a second and is in no hurry about it. */
+  #odometer { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #odometer h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #odometer p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #odometer p.lede, #odometer .small { color: #6b7388; font-style: italic; }
+  #odometer .small { font-size: 0.85rem; }
+  #odowheels { display: flex; justify-content: center; gap: 2px; margin: 1.8rem 0 1.2rem; padding: 0.7rem 0.5rem;
+               border: 1px solid #263048; border-radius: 4px; background: #0a0f1a; }
+  #odowheels span { display: block; width: 1.5rem; height: 2.1rem; overflow: hidden; background: #1a2236;
+                    border-radius: 2px; box-shadow: inset 0 0.5rem 0.4rem -0.3rem #05080f, inset 0 -0.5rem 0.4rem -0.3rem #05080f; }
+  /* The gap. No wheel was ever fitted here, and the casing was cut for eleven. */
+  #odowheels span.gap { background: none; box-shadow: none; border-bottom: 1px dotted #263048; box-sizing: border-box; }
+  #odowheels b { display: block; height: 2.1rem; font: 1.15rem/2.1rem ui-monospace, Menlo, Consolas, monospace;
+                 font-weight: normal; text-align: center; color: #e8e6df; }
+  #odowheels span.roll b { animation: odoroll 0.35s ease-in-out both; }
+  /* The last wheel is the only one most visitors will ever see move, and has been painted accordingly. */
+  #odowheels span:last-child b { color: #d9cfa6; }
+  #odowheels.home b { color: #7fb7a4; }
+  @keyframes odoroll { from { transform: translateY(0); } to { transform: translateY(-2.1rem); } }
+  @media (prefers-reduced-motion: reduce) { #odowheels span.roll b { animation-duration: 0.01s; } }
+  #odosaid { font-variant-numeric: tabular-nums; border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 4.6em; }
+  #odometer button { font: 0.85rem Georgia, serif; font-style: italic; color: #7fb7a4; background: none;
+                     border: 1px solid #263048; border-radius: 3px; padding: 0.35rem 0.8rem; margin: 0 0.5rem 0.9rem 0; cursor: pointer; }
+  #odometer button:hover, #odometer button:focus-visible { border-color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    #odometer h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #odometer p { color: #3d4353; }
+    #odometer p.lede, #odometer .small { color: #6a6f7d; }
+    #odowheels { background: #e4decd; border-color: #cfc8b6; }
+    #odowheels span { background: #f6f2e6; box-shadow: inset 0 0.5rem 0.4rem -0.3rem #cfc8b6, inset 0 -0.5rem 0.4rem -0.3rem #cfc8b6; }
+    #odowheels span.gap { background: none; box-shadow: none; border-color: #b9b29f; }
+    #odowheels b { color: #1d2230; }
+    #odowheels span:last-child b { color: #8a6a1f; }
+    #odowheels.home b { color: #2f6f5e; }
+    #odosaid { border-color: #cfc8b6; }
+    #odometer button { color: #2f6f5e; border-color: #cfc8b6; }
+  }
+  @media print { #odometer h2, #odometer p, #odowheels b { color: #000 !important; border-color: #000; }
+                 #odowheels, #odowheels span { background: none; box-shadow: none; border-color: #000; }
+                 #odometer button { display: none; } }
+</style>
+<h2>The odometer</h2>
+<p class="lede">It came off something that was broken up for parts, and nobody wrote down what. The wheels
+   are lettered where figures would be, a to z, ten of them, with a gap in the casing after the fifth.
+   It was set to nothing and screwed to the page, and it goes on one place for every second you stay.</p>
+<div id="odowheels" role="img" aria-label="ten small windows in a row with a gap after the fifth, each showing the letter a."></div>
+<p id="odosaid">It reads aaaaa aaaaa, which is where it starts for everybody. It does not carry on from
+   the last visitor. It has no way to, and the last visitor did not stay long enough to matter.</p>
+<p><button type="button" id="odowind">Wind it on</button><button type="button" id="odozero" hidden>Set it back to nothing</button></p>
+<p>An instrument like this does not choose what it says. It says everything, in order, one reading at a
+   time, and the greeting is in there with the rest: reading number 38,933,758,647,189, a little over a
+   quarter of the way round. Left to itself it gets there in about one million two hundred and thirty-four
+   thousand years, shows it for one second, and goes on to <i>hello worle</i> without remark.</p>
+<p>The reading before it is <i>hello worlc</i>. Nobody has made a page for that one, though it is exactly as
+   far from nothing, give or take a second, and the wheels turn to it just as readily.</p>
+<p class="small">Winding on is done with a key through the back and is, strictly, tampering. It puts the
+   wheels ten short of the place and leaves the last ten to you. The full round is 141,167,095,653,376
+   readings, after which it shows aaaaa aaaaa again and has, as far as it can tell, never been anywhere.</p>
+<script>
+  (function () {
+    var box = document.getElementById('odowheels'), said = document.getElementById('odosaid'),
+        wind = document.getElementById('odowind'), zero = document.getElementById('odozero');
+    if (!box || !said || !wind || !zero) return;
+    var W = 10, ROUND = Math.pow(26, W), HOME = 38933758647189, YEAR = 31557600;
+    var n = 0, own = 0, wound = false, seen = 0, wheels = [], shown = [], i, s;
+    for (i = 0; i < W; i++) {
+      if (i === 5) { s = document.createElement('span'); s.className = 'gap'; box.appendChild(s); }
+      s = document.createElement('span');
+      s.innerHTML = '<b>a</b>';
+      box.appendChild(s); wheels.push(s); shown.push('a');
+    }
+    function letters(v) {                       // the reading, as ten letters, most significant first
+      var out = [], k;
+      for (k = 0; k < W; k++) { out.unshift(String.fromCharCode(97 + v % 26)); v = Math.floor(v / 26); }
+      return out;
+    }
+    function text(a) { return a.slice(0, 5).join('') + ' ' + a.slice(5).join(''); }
+    function commas(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, ','); }
+    function draw(roll) {
+      var a = letters(n), k, w;
+      for (k = 0; k < W; k++) {
+        if (a[k] === shown[k]) continue;
+        w = wheels[k];
+        w.classList.remove('roll');
+        if (roll) {                             // the old letter goes up and out, the new one follows it in
+          w.innerHTML = '<b></b><b></b>';
+          w.firstChild.textContent = shown[k]; w.lastChild.textContent = a[k];
+          void w.offsetWidth; w.classList.add('roll');
+        } else { w.innerHTML = '<b></b>'; w.firstChild.textContent = a[k]; }
+        shown[k] = a[k];
+      }
+      box.classList.toggle('home', n === HOME);
+      box.setAttribute('aria-label', 'ten small windows in a row with a gap after the fifth. they read ' + text(a) + '.');
+    }
+    function say() {
+      var left = (HOME - n + ROUND) % ROUND, t;
+      if (n === HOME) {
+        t = 'It reads hello world. This is the one second in four and a half million years, and you are looking at it. ' +
+            'The wheels have not slowed down. They were not told.';
+      } else if (seen && n > HOME && n - HOME <= 30) {
+        t = 'It reads ' + text(letters(n)) + '. That was it, ' + (n - HOME) + (n - HOME === 1 ? ' second' : ' seconds') +
+            ' ago. The next time is in ' + commas(left) + ' readings, or about ' + commas(left / YEAR) +
+            ' years. You saw it ' + (seen === 1 ? 'once' : seen + ' times') + ', which is ' +
+            (seen === 1 ? 'once' : seen + ' times') + ' more than the wheels did.';
+      } else if (left <= 10) {
+        t = 'It reads ' + text(letters(n)) + '. ' + (left === 1 ? 'One more.' : left + ' to go.') +
+            ' Only the last wheel is moving, as usual. It is the same wheel that has done nearly all the work since the beginning.';
+      } else {
+        t = 'It reads ' + text(letters(n)) + '. ' + (own === 1 ? 'One second' : commas(own) + ' seconds') +
+            ' of yours ' + (own === 1 ? 'is' : 'are') + ' on it' + (wound ? ', and a good deal that was not yours' : '') +
+            '. There are ' + commas(left) + ' readings to go before the one you came for, which at this rate is about ' +
+            commas(left / YEAR) + ' years.' + (own > 25 && !wound ? ' The second wheel has moved. You may not have noticed. It does not get many chances.' : '');
+      }
+      said.textContent = t;
+    }
+    setInterval(function () {
+      if (document.hidden) return;              // it counts the seconds you stay, and looking away is not staying
+      n = (n + 1) % ROUND; own++;
+      if (n === HOME) seen++;
+      draw(true); say();
+    }, 1000);
+    wind.addEventListener('click', function () {
+      n = HOME - 10; wound = true; zero.hidden = false;
+      draw(false); say();
+    });
+    zero.addEventListener('click', function () {
+      n = 0; wound = false; own = 0; zero.hidden = true;
+      draw(false); say();
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -34331,6 +34466,8 @@ d . . h | e . . .
   <dt class="letter">O</dt>
   <dt>O, the letter, already in braille, a long way up</dt>
   <dd>having no end to start at, outlasts the rest, up</dd>
+  <dt>Odometer, an, lettered, off something else, just above</dt>
+  <dd>tampering with, by key, permitted</dd>
   <dt>Oland, reputed pleasant, far up</dt>
   <dd>reputed by whom, <i>not found</i></dd>
   <dt class="letter">P</dt>
