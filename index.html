@@ -34150,6 +34150,147 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="porthole">
+<style>
+  /* The porthole. A round glass with the world in it, which can be unshipped and carried off the page: the browser
+     is asked to float it over whatever else you are doing. A browser that will not let glass out of its frame
+     keeps it here, where it is still a porthole. */
+  #porthole { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #porthole h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #porthole p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #porthole p.lede, #porthole .small { color: #6b7388; font-style: italic; }
+  #porthole .small { font-size: 0.85rem; }
+  #portglass { display: block; width: 15rem; max-width: 100%; aspect-ratio: 1; height: auto; margin: 1.8rem auto 1.4rem;
+               border-radius: 50%; border: 0.55rem solid #8a6a2c; outline: 1px solid #4a3a18;
+               box-shadow: inset 0 0 1.2rem #000, 0 0.3rem 0.9rem #0008; background: #070b14; box-sizing: border-box; }
+  /* While it is out, the frame it came from is left on the wall with nothing in it. */
+  #porthole.out #portglass { opacity: 0.18; border-style: dashed; box-shadow: none; }
+  #portvid { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  #portsaid { border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 3.1em; }
+  #porthole button { font: 0.85rem Georgia, serif; font-style: italic; color: #7fb7a4; background: none;
+                     border: 1px solid #263048; border-radius: 3px; padding: 0.35rem 0.8rem; margin: 0 0.5rem 0.9rem 0; cursor: pointer; }
+  #porthole button:hover, #porthole button:focus-visible { border-color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    #porthole h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #porthole p { color: #3d4353; }
+    #porthole p.lede, #porthole .small { color: #6a6f7d; }
+    #portsaid, #porthole button { border-color: #cfc8b6; }
+    #porthole button { color: #2f6f5e; }
+  }
+  @media print { #porthole { display: none; } }
+</style>
+<h2>The porthole</h2>
+<p class="lede">Everything else here has to be come to. This is the one fitting that was made to be taken away:
+   a round of glass in a brass ring, with the world on the far side of it, as seen from a ship that is not
+   in the picture because you are on it.</p>
+<canvas id="portglass" width="360" height="360" role="img" aria-label="The world, seen through a round brass porthole that rolls a little."></canvas>
+<video id="portvid" muted playsinline aria-hidden="true" tabindex="-1"></video>
+<p><button type="button" id="portgo" hidden>Unship the porthole</button></p>
+<p id="portsaid" role="status">It rolls a little. That is the ship, not the world. The world has never rolled in its life.</p>
+<p>Unshipped, it leaves the page and sits in a corner of your screen, on top of whatever you go and do next:
+   your letters, your sums, other people&rsquo;s worlds. It may be dragged about and made larger. It will not
+   make the world any nearer.</p>
+<p>One thing should be said before you rely on it. The world is only turned while somebody has this page in
+   front of them; that was the arrangement from the start, and a hole in the wall does not change it. Put the
+   page behind another and the glass will go on rolling, for the ship is yours, but what you see through it
+   is the world held at the moment you looked away, waiting, with its hello half said.</p>
+<p class="small">The ring is brass and has eight bolts. Seven are drawn. The eighth is the one you would
+   have undone.</p>
+<script>
+  (function () {
+    var sec = document.getElementById('porthole'), cv = document.getElementById('portglass'),
+        vid = document.getElementById('portvid'), go = document.getElementById('portgo'),
+        said = document.getElementById('portsaid'), globe = document.getElementById('globe');
+    if (!cv || !cv.getContext || !globe) return;
+    var g = cv.getContext('2d'), S = 360, C = S / 2, R = 158, seen = false, out = false, timer = null, t = 0, kept = '',
+        still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var INK = { '#': '#7fd9a8', 'o': '#5fae8a', ':': '#3f6f66', '~': '#6fa3d9', '-': '#4d77a8', '.': '#34507a',
+                '*': '#f2f0e8', '+': '#b9b6ac', '"': '#e8e6df', '!': '#d9cfa6' };
+    function paint() {
+      var txt = globe.textContent || kept, rows, y, x, ch, held = document.hidden;
+      if (txt) kept = txt;
+      rows = kept.split('\n');
+      t += 1;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.fillStyle = '#3a2c12'; g.fillRect(0, 0, S, S);
+      // the glass
+      g.save();
+      g.beginPath(); g.arc(C, C, R, 0, 6.2832); g.clip();
+      g.fillStyle = '#070b14'; g.fillRect(0, 0, S, S);
+      g.translate(C, C);
+      if (!still) { g.rotate(Math.sin(t / 9) * 0.07); g.translate(0, Math.cos(t / 13) * 5); }
+      g.font = '11px ui-monospace, Menlo, Consolas, monospace'; g.textBaseline = 'middle'; g.textAlign = 'center';
+      for (y = 0; y < rows.length && y < 22; y++) {
+        for (x = 0; x < rows[y].length && x < 44; x++) {
+          ch = rows[y].charAt(x);
+          if (ch === ' ') continue;
+          g.fillStyle = INK[ch] || '#d9cfa6';
+          g.fillText(ch, (x - 21.5) * 6.2, (y - 10.5) * 12.4);
+        }
+      }
+      g.restore();
+      // a little light on the glass, and the word, when the world is being held
+      g.save();
+      g.beginPath(); g.arc(C, C, R, 0, 6.2832); g.clip();
+      g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 14;
+      g.beginPath(); g.arc(C, C, R - 22, 3.5, 4.5); g.stroke();
+      if (held) {
+        g.fillStyle = 'rgba(7,11,20,0.72)'; g.fillRect(0, C + 96, S, 40);
+        g.fillStyle = '#d9cfa6'; g.font = 'italic 13px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText('held. nobody is at the page.', C, C + 116);
+      }
+      g.restore();
+      // the ring, and seven bolts
+      g.strokeStyle = '#8a6a2c'; g.lineWidth = 18; g.beginPath(); g.arc(C, C, R + 9, 0, 6.2832); g.stroke();
+      g.strokeStyle = '#c9a24a'; g.lineWidth = 1.5; g.beginPath(); g.arc(C, C, R + 1, 0, 6.2832); g.stroke();
+      for (x = 0; x < 7; x++) {
+        y = x * 0.7854 - 1.5708 + 0.7854;
+        g.fillStyle = '#c9a24a'; g.beginPath(); g.arc(C + Math.cos(y) * (R + 9), C + Math.sin(y) * (R + 9), 4, 0, 6.2832); g.fill();
+        g.fillStyle = '#4a3a18'; g.fillRect(C + Math.cos(y) * (R + 9) - 3, C + Math.sin(y) * (R + 9) - 0.5, 6, 1);
+      }
+    }
+    function run() {
+      var want = seen || out;
+      if (want && !timer) { paint(); timer = setInterval(paint, 180); }
+      else if (!want && timer) { clearInterval(timer); timer = null; }
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; run(); }).observe(cv);
+    } else { seen = true; run(); }
+    paint();
+    if (!(cv.captureStream && vid.requestPictureInPicture && document.pictureInPictureEnabled)) {
+      said.textContent = 'It rolls a little. That is the ship, not the world. In this browser the glass is ' +
+        'fixed in its frame and will not come away, so it must be looked through from here, like a window.';
+      return;
+    }
+    go.hidden = false;
+    go.addEventListener('click', function () {
+      if (out) { if (document.exitPictureInPicture) document.exitPictureInPicture().catch(function () {}); return; }
+      out = true; run();
+      try {
+        if (!vid.srcObject) vid.srcObject = cv.captureStream(8);
+        vid.play().then(function () { return vid.requestPictureInPicture(); }).catch(stuck);
+      } catch (e) { stuck(); }
+    });
+    function stuck() {
+      out = false; run(); sec.classList.remove('out');
+      said.textContent = 'It would not come away. Somebody has painted over the bolts. It is still a porthole where it is.';
+    }
+    vid.addEventListener('enterpictureinpicture', function () {
+      out = true; run(); sec.classList.add('out'); go.textContent = 'Ship it again';
+      said.textContent = 'It is out. Look in the corner of your screen. The frame here has been left on the wall ' +
+        'so that there is somewhere to bring it back to. You may go now and take it with you.';
+    });
+    vid.addEventListener('leavepictureinpicture', function () {
+      out = false; run(); sec.classList.remove('out'); go.textContent = 'Unship the porthole';
+      try { vid.pause(); } catch (e) {}
+      said.textContent = 'Back in its frame, and bolted. It saw whatever you were doing out there, and it has ' +
+        'no opinion. It is glass.';
+    });
+  })();
+</script>
+</section>
 <section id="wallpaper">
 <style>
   /* The wallpaper. Four papers and the plaster, one over another. No script: each sheet is a tick box, and a ticked sheet is torn off. */
