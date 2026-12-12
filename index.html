@@ -32455,6 +32455,156 @@ d . . h | e . . .
 })();
 </script>
 </section>
+<section id="stopwatch">
+<style>
+  /* The stopwatch. Times the visitor saying the two words aloud, and says what else went on meanwhile. */
+  #stopwatch { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #stopwatch h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #stopwatch p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #stopwatch p.lede { color: #6b7388; font-style: italic; }
+  #stopwatch svg { display: block; width: 11rem; max-width: 100%; height: auto; margin: 1.6rem auto 0.6rem; }
+  #stopwatch .case { fill: none; stroke: #6b7388; stroke-width: 1.5; }
+  #stopwatch .crown { fill: #6b7388; }
+  #stopwatch .tick { stroke: #6b7388; stroke-width: 0.7; }
+  #stopwatch .tick.sec { stroke: #e8e6df; stroke-width: 1.2; }
+  #stopwatch text { font: 9px Georgia, serif; fill: #b9b6ac; text-anchor: middle; }
+  #stopwatch .hand { stroke: #d9cfa6; stroke-width: 1.2; stroke-linecap: round; }
+  #stopwatch .pin { fill: #d9cfa6; }
+  #stopwatch .read { text-align: center; color: #d9cfa6; font: 1.1rem ui-monospace, Menlo, Consolas, monospace;
+                     font-variant-numeric: tabular-nums; margin-bottom: 0.8rem; }
+  #stopwatch button { display: block; margin: 0 auto 1.4rem; padding: 0.45rem 1rem; background: none; cursor: pointer;
+                      border: 1px solid #263048; color: #7fb7a4; min-width: 7rem;
+                      font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; }
+  #stopwatch button:hover, #stopwatch button:focus-visible { border-color: #7fb7a4; }
+  #stopwatch ul { list-style: none; margin: 0 0 1.2rem; padding: 0 0 0 0.9rem; border-left: 1px solid #263048;
+                  line-height: 1.55; color: #b9b6ac; }
+  #stopwatch li { margin: 0 0 0.5rem; }
+  #stopwatch li b { font-weight: normal; color: #d9cfa6; font-variant-numeric: tabular-nums; }
+  #stopwatch .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #stopwatch h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #stopwatch p, #stopwatch ul { color: #3d4353; }
+    #stopwatch p.lede, #stopwatch .small { color: #6a6f7d; }
+    #stopwatch .case, #stopwatch .tick { stroke: #6a6f7d; }
+    #stopwatch .crown { fill: #6a6f7d; }
+    #stopwatch .tick.sec { stroke: #1d2230; }
+    #stopwatch text { fill: #3d4353; }
+    #stopwatch .hand { stroke: #8a6a1f; }
+    #stopwatch .pin { fill: #8a6a1f; }
+    #stopwatch .read, #stopwatch li b { color: #8a6a1f; }
+    #stopwatch ul { border-color: #cfc8b6; }
+    #stopwatch button { color: #2f6f5e; border-color: #cfc8b6; }
+  }
+  @media print {
+    #stopwatch h2, #stopwatch p, #stopwatch ul, #stopwatch li b { color: #000; border-color: #000; }
+    #stopwatch button { display: none; }
+  }
+</style>
+<h2>The stopwatch</h2>
+<p class="lede">Everything on this page has been said by the page. Nobody has yet timed it being said by
+   a person, out loud, in a room.</p>
+<p>The procedure is the one used at sports days. Press the button and begin at once. Say <i>hello,
+   world</i>, both words, at the pace you would use on someone you were moderately glad to see. Press again
+   on the <i>d</i>. The dial goes round once in five seconds, which is more than anyone should need.</p>
+<svg id="stopwatch-face" viewBox="0 0 120 132" role="img" aria-label="a stopwatch with one hand, standing at nought">
+  <rect class="crown" x="55" y="2" width="10" height="9" rx="1.5"/>
+  <circle class="case" cx="60" cy="72" r="56"/>
+  <g id="stopwatch-ticks"></g>
+  <line class="hand" id="stopwatch-hand" x1="60" y1="80" x2="60" y2="26"/>
+  <circle class="pin" cx="60" cy="72" r="2"/>
+</svg>
+<p class="read" id="stopwatch-read" aria-hidden="true">0.00</p>
+<button type="button" id="stopwatch-go">start</button>
+<ul id="stopwatch-said" role="status" aria-live="polite" hidden></ul>
+<noscript><p class="small">The watch is wound by a script, and scripts are off here, so it stands at
+   nought. Say it anyway. It will have taken about a second, and the rest can be worked out on paper.</p></noscript>
+<p class="small">The sums are the ordinary ones: the equator's speed, the orbit's, light's, and the rate at
+   which people are born, which is an estimate and does not pause while you speak. Nothing is listening. The
+   watch takes your word for it that anything was said at all, as a watch must.</p>
+<script>
+  // The stopwatch. Two presses and the time between them. The hand is drawn while it runs, unless motion is
+  // not wanted, in which case it stands still and jumps to the answer. Nothing is kept afterwards.
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg', ticks = document.getElementById('stopwatch-ticks'),
+        hand = document.getElementById('stopwatch-hand'), read = document.getElementById('stopwatch-read'),
+        go = document.getElementById('stopwatch-go'), said = document.getElementById('stopwatch-said'),
+        face = document.getElementById('stopwatch-face');
+    if (!ticks || !hand || !read || !go || !said) return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var now = function () { return window.performance && performance.now ? performance.now() : Date.now(); };
+    for (var i = 0; i < 50; i++) {
+      var a = i / 50 * 2 * Math.PI, s = Math.sin(a), c = -Math.cos(a), whole = i % 10 === 0;
+      var t = document.createElementNS(NS, 'line');
+      t.setAttribute('class', whole ? 'tick sec' : 'tick');
+      t.setAttribute('x1', (60 + s * 52).toFixed(1)); t.setAttribute('y1', (72 + c * 52).toFixed(1));
+      t.setAttribute('x2', (60 + s * (whole ? 46 : 49)).toFixed(1)); t.setAttribute('y2', (72 + c * (whole ? 46 : 49)).toFixed(1));
+      ticks.appendChild(t);
+      if (whole) {
+        var n = document.createElementNS(NS, 'text');
+        n.setAttribute('x', (60 + s * 39).toFixed(1)); n.setAttribute('y', (75 + c * 39).toFixed(1));
+        n.textContent = i ? String(i / 10) : '5';
+        ticks.appendChild(n);
+      }
+    }
+    var began = 0, running = false;
+    function show(sec) {
+      hand.setAttribute('transform', 'rotate(' + (sec / 5 * 360 % 360).toFixed(1) + ' 60 72)');
+      read.textContent = sec.toFixed(2);
+    }
+    function frame() {
+      if (!running) return;
+      show((now() - began) / 1000);
+      window.requestAnimationFrame(frame);
+    }
+    function num(x, places) {
+      var parts = x.toFixed(places).split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+$)/g, ',');
+      return parts.join('.');
+    }
+    function line(html) { var li = document.createElement('li'); li.innerHTML = html; said.appendChild(li); }
+    function report(sec) {
+      while (said.firstChild) said.removeChild(said.firstChild);
+      said.hidden = false;
+      if (face) face.setAttribute('aria-label', 'a stopwatch with one hand, stopped at ' + sec.toFixed(2) + ' seconds');
+      if (sec < 0.3) {
+        line('<b>' + sec.toFixed(2) + ' seconds.</b> That was not a greeting. That was two presses of a button, ' +
+             'and the world did not catch a word of it. The watch is ready when you are.');
+        return;
+      }
+      if (sec > 60) {
+        line('<b>' + num(sec, 0) + ' seconds.</b> The watch was left running, or the greeting came with a speech. ' +
+             'The hand went round ' + num(Math.floor(sec / 5), 0) + ' times and stopped counting what it passed.');
+        return;
+      }
+      var born = Math.round(sec * 4.2);
+      line('<b>' + sec.toFixed(2) + ' seconds</b>, by this watch.');
+      line('While you said it the world turned <b>' + num(sec * 465.1, 0) + ' metres</b> at its waist, so the ' +
+           'hello was said in one place and the world arrived in another.');
+      line('It also went <b>' + num(sec * 29.78, 1) + ' kilometres</b> along its year, carrying you, the room and ' +
+           'the watch, none of which was consulted.');
+      line('Light, set off at your first press, would have been round the world <b>' + num(sec * 7.48, 1) +
+           ' times</b> before you got to the comma.');
+      line(born < 1 ? 'Nobody was born in that time, by the usual estimate, which makes it one of the quieter intervals on record.' :
+           'About <b>' + born + (born === 1 ? ' person was' : ' people were') + '</b> born in that time, by the usual ' +
+           'estimate. ' + (born === 1 ? 'It has' : 'They have') + ' not heard it yet. Somebody will have to say it again.');
+      line(sec < 0.9 ? 'That is brisk. It is how the words are said by people with a second greeting to get to.' :
+           sec < 1.8 ? 'That is about the going rate. The page says it rather faster, but the page does not mean it as much.' :
+           sec <= 5 ? 'That is unhurried. A greeting said at that pace is usually followed by the offer of a chair.' :
+           'The hand went round more than once. It is counted all the same; a slow hello is still one hello.');
+    }
+    go.addEventListener('click', function () {
+      if (!running) {
+        running = true; began = now(); go.textContent = 'stop'; said.hidden = true; show(0);
+        if (!still && window.requestAnimationFrame) window.requestAnimationFrame(frame);
+      } else {
+        var sec = (now() - began) / 1000;
+        running = false; go.textContent = 'again'; show(sec); report(sec);
+      }
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
