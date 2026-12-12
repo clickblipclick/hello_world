@@ -33689,6 +33689,125 @@ d . . h | e . . .
 <p class="small">Nobody wrote the second one. It was scraped off the glass before the hundred and
    twenty-eighth row, where there would have been two again, further apart.</p>
 </section>
+<section id="capsule">
+<style>
+  /* The capsule. It keeps one small record on the visitor's own machine and nowhere else: when it went down,
+     what hour that was, and how wide the window stood. It will not come up inside a day and a night. */
+  #capsule { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #capsule h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #capsule p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #capsule p.lede, #capsule .small { color: #6b7388; font-style: italic; }
+  #capsule .small { font-size: 0.85rem; }
+  #capsule .ground { border-left: 1px solid #263048; padding-left: 0.9rem; color: #d9cfa6; }
+  #capsule ul { margin: 0 0 1.2rem; padding: 0 0 0 1.2rem; color: #b9b6ac; line-height: 1.55; }
+  #capsule li { margin: 0 0 0.4rem; }
+  #capsule button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                    background: none; border: 1px solid #263048; padding: 0.5rem 0.9rem; margin: 0 0 1.2rem; cursor: pointer; }
+  #capsule button:hover { border-color: #7fb7a4; }
+  #capsule button:focus-visible { outline: 1px dashed #7fb7a4; outline-offset: 3px; }
+  @media screen and (prefers-color-scheme: light) {
+    #capsule h2, #capsule button { color: #2f6f5e; border-color: #cfc8b6; }
+    #capsule p, #capsule ul { color: #3d4353; }
+    #capsule p.lede, #capsule .small { color: #6a6f7d; }
+    #capsule .ground { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media (forced-colors: active) { #capsule button { border-color: ButtonText; } }
+  @media print { #capsule h2, #capsule p, #capsule ul { color: #000; border-color: #000; } #capsule button { display: none; } }
+</style>
+<h2>The capsule</h2>
+<p class="lede">Everything else here can be had at once, by anyone, for the trouble of scrolling. This is the one
+   thing that cannot. It has to be put in the ground and left, and the ground is yours, not the world's.</p>
+<p>The rule is a day and a night. Nothing buried here comes up sooner, and no amount of standing over it
+   helps. What goes in is not much: the greeting, a note of the hour, and the width of the window you were
+   looking through, since that is the only thing about you the page can honestly claim to have seen.</p>
+<p class="ground" id="capground" aria-live="polite">The ground cannot be opened without a script, and none is running. The capsule
+   has been left on the surface, where it is at least easy to find.</p>
+<ul id="capfound" hidden></ul>
+<button type="button" id="capspade" hidden>bury it</button>
+<p class="small">It is kept on your own machine and is never sent anywhere. Clearing out the browser digs it up
+   and throws it away without reading it, which is how most capsules end.</p>
+<script>
+  (function () {
+    var ground = document.getElementById('capground'), found = document.getElementById('capfound'),
+        spade = document.getElementById('capspade'), KEY = 'capsule', WAIT = 24 * 60 * 60 * 1000;
+    var small = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+                 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+    var tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+    var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    function words(n) {
+      if (n < 20) return small[n];
+      if (n < 100) return tens[Math.floor(n / 10)] + (n % 10 ? '-' + small[n % 10] : '');
+      return String(n);
+    }
+    function count(n, thing) { return words(n) + ' ' + thing + (n === 1 ? '' : 's'); }
+    function hour(h) {
+      var part = h < 5 ? 'at night' : h < 12 ? 'in the morning' : h < 18 ? 'in the afternoon' : h < 22 ? 'in the evening' : 'at night';
+      return 'a little after ' + (h === 0 ? 'midnight' : h === 12 ? 'noon' : small[h % 12] + ' ' + part);
+    }
+    function span(ms) {
+      var h = Math.floor(ms / 3600000), d = Math.floor(h / 24);
+      h -= d * 24;
+      if (!d) return h ? count(h, 'hour') : 'less than an hour';
+      return count(d, 'day') + (h ? ' and ' + count(h, 'hour') : '');
+    }
+    function read() {
+      try {
+        var c = JSON.parse(localStorage.getItem(KEY));
+        return c && typeof c.t === 'number' && c.t <= Date.now() ? c : null;
+      } catch (e) { return null; }
+    }
+    function item(text) { var li = document.createElement('li'); li.textContent = text; found.appendChild(li); }
+    function show() {
+      var c = read(), left = c ? c.t + WAIT - Date.now() : 0;
+      found.hidden = true;
+      if (!c) {
+        ground.textContent = 'The ground is undisturbed. Nothing of yours is under it.';
+        spade.textContent = 'bury it';
+        spade.hidden = false;
+      } else if (left > 0) {
+        ground.textContent = 'It is down. It went in ' + hour(c.h) + ', on a ' + days[c.d] + ', and may come up in ' +
+          (left < 3600000 ? 'under an hour' : 'about ' + count(Math.ceil(left / 3600000), 'hour')) +
+          '. Until then there is nothing here to see, which is the whole of the design.';
+        spade.hidden = true;
+      } else {
+        ground.textContent = 'It is ready. It has been down ' + span(Date.now() - c.t) + ', and the earth over it has settled.';
+        spade.textContent = 'dig it up';
+        spade.hidden = false;
+      }
+    }
+    function open(c) {
+      var now = window.innerWidth, was = c.w;
+      found.textContent = '';
+      item('One greeting, two words, eleven letters. It is exactly as it was packed, and reads the same as the one at the top, which was not buried and has been out in all weathers.');
+      item('A note of the hour: ' + hour(c.h) + ', on a ' + days[c.d] + '.');
+      item('The width of your window then, ' + was + ' pixels. It is ' + (now === was ? 'the same now, to the pixel. You have not moved the furniture.'
+        : now + ' now, ' + (now > was ? 'which is wider. You have come up in the world.' : 'which is narrower. These things happen.')));
+      item('The time it was down, ' + span(Date.now() - c.t) + ', of which it noticed none.');
+      found.hidden = false;
+      ground.textContent = 'Up it comes. Inside, in the order they were put in:';
+      spade.textContent = 'bury it again';
+    }
+    spade.addEventListener('click', function () {
+      var c = read(), at = new Date();
+      if (c && c.t + WAIT <= Date.now() && found.hidden) {
+        open(c);
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        return;
+      }
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ t: at.getTime(), h: at.getHours(), d: at.getDay(), w: window.innerWidth }));
+        if (!read()) throw 0;
+        show();
+      } catch (e) {
+        ground.textContent = 'The ground here will not take a spade: this browser keeps nothing. The capsule has been left on the surface, where it is at least easy to find.';
+        spade.hidden = true;
+      }
+    });
+    show();
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -34044,6 +34163,8 @@ d . . h | e . . .
   <dt>Bars, black, cut to length, just above</dt>
   <dd>appeals against, heard by</dd>
   <dt class="letter">C</dt>
+  <dt>Capsule, a, buried in the reader's own ground, just above</dt>
+  <dd>dug up early, <i>no entry</i></dd>
   <dt>Chain, the, not to be broken, just above</dt>
   <dd>broken, <i>see</i> Later</dd>
   <dt>Colours, seven, got out of one black, just above</dt>
