@@ -34150,6 +34150,95 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="wallpaper">
+<style>
+  /* The wallpaper. Four papers and the plaster, one over another. No script: each sheet is a tick box, and a ticked sheet is torn off. */
+  #wallpaper { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #wallpaper h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #wallpaper p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #wallpaper p.lede, #wallpaper .small { color: #6b7388; font-style: italic; }
+  #wallpaper .small { font-size: 0.85rem; }
+  #wallpaper form { margin: 0; }
+  #wall { position: relative; height: 17rem; margin: 1.6rem 0 1.2rem; overflow: hidden; border: 1px solid #263048;
+          background: #d8d0c0 radial-gradient(circle at 30% 60%, #cbc2b0 0 18%, transparent 45%); }
+  #wall .plaster { position: absolute; left: 9%; bottom: 14%; margin: 0; transform: rotate(-4deg);
+                   font: italic 1.15rem/1.3 "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; color: #6f6a60; }
+  #wall .plaster b { display: block; font-weight: normal; font-size: 0.8rem; color: #8b8578; }
+  #wall label { position: absolute; inset: 0; cursor: pointer; clip-path: polygon(0 -100%, 200% 100%, 0 100%);
+                transition: clip-path 1.1s cubic-bezier(.5, 0, .3, 1); }
+  #wall label:has(input:checked) { clip-path: polygon(0 100%, 0 100%, 0 100%); }
+  #wall label:has(input:focus-visible) { outline: 2px solid #d9cfa6; outline-offset: -5px; }
+  #wall input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  /* The dog-ear, top right, where a thumbnail would start. */
+  #wall label::after { content: ""; position: absolute; right: 0; top: 0; border-style: solid; border-width: 0 0 1.5rem 1.5rem;
+                       border-color: transparent transparent #efe8d8 transparent; filter: drop-shadow(-1px 1px 1px #0006); }
+  /* Lining paper, and under it the news of the day it went up. */
+  #wp4 { z-index: 1; background: #e6dcc3 repeating-linear-gradient(0deg, #0000 0 0.5rem, #8b82701f 0.5rem 0.56rem); }
+  #wp4 span { position: absolute; inset: 1.2rem 1rem auto; columns: 3; column-gap: 0.8rem; column-rule: 1px solid #8b827055;
+              font: 0.68rem/1.5 Georgia, serif; color: #6f675a; }
+  /* A stripe: every l in it, stood up and repeated to the picture rail. */
+  #wp3 { z-index: 2; background: #e9dcc8 repeating-linear-gradient(90deg, #7d2f3a 0 0.3rem, #e9dcc8 0.3rem 0.9rem,
+         #7d2f3a 0.9rem 1.2rem, #e9dcc8 1.2rem 2.4rem, #b98f5a 2.4rem 2.5rem, #e9dcc8 2.5rem 3.6rem); }
+  /* The loud one: both o's, very large, in a half-drop. */
+  #wp2 { z-index: 3; background-color: #c8742a;
+         background-image: radial-gradient(circle, #c8742a 0 22%, #5a3418 23% 34%, #f0d9a8 35% 46%, #5a3418 47% 52%, transparent 53%),
+                           radial-gradient(circle, #c8742a 0 22%, #5a3418 23% 34%, #f0d9a8 35% 46%, #5a3418 47% 52%, transparent 53%);
+         background-size: 5rem 5rem; background-position: 0 0, 2.5rem 2.5rem; }
+  /* The present paper. The whole of it, small, in a sprig. */
+  #wp1 { z-index: 4; background-color: #24423c; background-size: 6rem 4rem;
+         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cg font-family='Georgia,serif' font-style='italic' font-size='15' fill='%239cc7b6' text-anchor='middle'%3E%3Ctext x='30' y='24'%3Ehello%3C/text%3E%3Ctext x='90' y='64'%3Eworld%3C/text%3E%3C/g%3E%3Cg fill='none' stroke='%23d9cfa6' stroke-width='.8' opacity='.7'%3E%3Cpath d='M90 30q-8-10 0-18q8 8 0 18zM30 70q-8-10 0-18q8 8 0 18z'/%3E%3Cpath d='M60 0v12M60 68v12M0 40h8M112 40h8'/%3E%3C/g%3E%3C/svg%3E"); }
+  #wallpaper .said { border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 4.7em; display: none; }
+  #wallpaper .s0 { display: block; }
+  #wallpaper:has(#wpi1:checked) .s0, #wallpaper:has(#wpi2:checked) .s1,
+  #wallpaper:has(#wpi3:checked) .s2, #wallpaper:has(#wpi4:checked) .s3 { display: none; }
+  #wallpaper:has(#wpi1:checked):not(:has(#wpi2:checked)) .s1, #wallpaper:has(#wpi2:checked):not(:has(#wpi3:checked)) .s2,
+  #wallpaper:has(#wpi3:checked):not(:has(#wpi4:checked)) .s3, #wallpaper:has(#wpi4:checked) .s4 { display: block; }
+  #wallpaper button { font: 0.85rem Georgia, serif; font-style: italic; color: #7fb7a4; background: none;
+                      border: 1px solid #263048; border-radius: 2px; padding: 0.35rem 0.8rem; cursor: pointer; }
+  #wallpaper button:hover, #wallpaper button:focus-visible { border-color: #7fb7a4; }
+  @media (prefers-reduced-motion: reduce) { #wall label { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #wallpaper h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #wallpaper p { color: #3d4353; }
+    #wallpaper p.lede, #wallpaper .small { color: #6a6f7d; }
+    #wall, #wallpaper .said, #wallpaper button { border-color: #cfc8b6; }
+    #wallpaper button { color: #2f6f5e; }
+  }
+  @media print { #wallpaper h2, #wallpaper p { color: #000; border-color: #000; } #wallpaper button { display: none; } }
+</style>
+<h2>The wallpaper</h2>
+<p class="lede">This room has been done up more than once, and nobody who did it ever stripped the wall first.
+   The corner by the window has lifted. You are not supposed to pick at it.</p>
+<form>
+<div id="wall">
+  <p class="plaster">hello world<b>papered this room, the two of us, a wet Tuesday<br>9 rolls &mdash; 1 over &mdash; do not use the paste in the blue tin</b></p>
+  <label id="wp1"><input type="checkbox" id="wpi1" aria-label="Pull off the green paper"></label>
+  <label id="wp2"><input type="checkbox" id="wpi2" aria-label="Pull off the orange paper"></label>
+  <label id="wp3"><input type="checkbox" id="wpi3" aria-label="Pull off the striped paper"></label>
+  <label id="wp4"><input type="checkbox" id="wpi4" aria-label="Pull off the lining paper"><span>WORLD STILL TURNING. Sources close to the axis confirmed last night that it
+    intends to go on. HELLO SAID AGAIN. The greeting, first heard some time ago, was repeated at the usual hour to a
+    crowd of one. MOON SEEN. A moon was seen. It is believed to be the same moon. WEATHER: some, locally. Outlook:
+    further. LOST: a space, between two words, answers to nothing. WANTED: paperhanger, own brush, must not read
+    the walls. LATE NEWS: none had come in as this edition was pasted up, face to the wall, where it would keep.</span></label>
+</div>
+<p class="said s0">On top: a dark green sprig, both words in it, quite small. Chosen by someone careful. It goes
+   with everything else here, which is how you can tell it is the newest.</p>
+<p class="said s1">Under the green: orange, and brown, and rings. Only the o&rsquo;s were kept, and they were kept
+   large. Somebody was very pleased with this for about six years.</p>
+<p class="said s2">Under the orange: a stripe. Every upright in it is an l, three to the word and no end to the
+   roll. It was hung by a person who owned a plumb line and it is still dead straight.</p>
+<p class="said s3">Under the stripe: lining paper, and through the lining paper, newsprint. It was put up to
+   level the wall and not to be read, and it has been read anyway, by you, just now, sideways.</p>
+<p class="said s4">Plaster. In pencil, low down, where a skirting board would have hidden it. Whoever wrote it
+   did not expect it to be seen again and wrote it all the same, which is the usual way with that sentence.</p>
+<p><button type="reset">Paper over it</button></p>
+</form>
+<p>Each paper says the same two words and none of them agrees about which part matters. The green one took
+   everything. The orange took the round letters, the stripe the tall ones. The newspaper took it as news.</p>
+<p class="small">Four papers at a fortieth of an inch each have made the room a twentieth of an inch smaller
+   each way than the room that was built. The world, being papered on the outside, has gone the other way.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -34646,6 +34735,8 @@ d . . h | e . . .
   <dd>twelfth, never supplied, <i>see</i> Gap</dd>
   <dt>Tuesday, attended on, just above</dt>
   <dt class="letter">W</dt>
+  <dt>Wallpaper, four of, a little way up</dt>
+  <dd>picked at, by the visitor, <i>see</i> You</dd>
   <dt>Watch, kept, by the visitor&rsquo;s own lamp, a little way up</dt>
   <dd>not kept, the commoner case, <i>no entry</i></dd>
   <dt>World, the, <i>passim</i></dt>
