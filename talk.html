@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the talk · hello world</title>
+<meta name="description" content="A talk about two words, in nine slides, as given to a room. What was on the screen is above the line on each; what was said is below it.">
+<style>
+  /* Nothing here is scripted. A slide is a screenful, and the page is only asked to stop at each one,
+     the way a lecturer stops, and wait to be moved on. Space, the arrows, a wheel or a thumb will do it. */
+  html { scroll-snap-type: y mandatory; }
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; counter-reset: slide; }
+  section { min-height: 100vh; min-height: 100svh; box-sizing: border-box; scroll-snap-align: start; position: relative;
+            display: grid; grid-template-rows: 1fr auto; padding: 2.5rem 1.5rem 3.2rem;
+            border-bottom: 1px solid #263048; counter-increment: slide; }
+  section::after { content: counter(slide) " of 9"; position: absolute; right: 1.5rem; bottom: 1.2rem;
+                   font: 0.7rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  .shown { display: grid; place-content: center; justify-items: center; text-align: center; }
+  h1, h2 { font-weight: normal; margin: 0 0 1.2rem; letter-spacing: 0.04em; font-size: clamp(1.8rem, 7vw, 3.6rem); }
+  h2 { color: #7fb7a4; }
+  .shown p { margin: 0; font-size: clamp(1rem, 3.2vw, 1.5rem); line-height: 1.6; color: #b9b6ac; }
+  .shown ol, .shown ul { margin: 0; padding: 0 0 0 1.4em; text-align: left;
+                         font-size: clamp(1.1rem, 4vw, 1.9rem); line-height: 1.7; color: #e8e6df; }
+  .shown ul { list-style: square; }
+  .shown li::marker { color: #7fb7a4; }
+  .shown pre { margin: 0; text-align: left; font: clamp(0.85rem, 3.2vw, 1.4rem)/1.5 ui-monospace, Menlo, Consolas, monospace;
+               color: #b9b6ac; }
+  .shown pre b { font-weight: normal; color: #7fb7a4; }
+  .shown pre i { font-style: normal; color: #d9cfa6; }
+  .shown a { color: #e8e6df; text-decoration-color: #6b7388; text-underline-offset: 0.25em; }
+  .said { max-width: 34rem; margin: 2rem auto 0; padding-top: 0.9rem; border-top: 1px solid #263048;
+          font-size: 0.9rem; line-height: 1.55; font-style: italic; color: #6b7388; }
+  .said a { color: #7fb7a4; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    section, .said { border-color: #cfc8b6; }
+    h2, .shown pre b, .said a { color: #2f6f5e; }
+    .shown li::marker { color: #2f6f5e; }
+    .shown p, .shown pre { color: #3d4353; }
+    .shown ol, .shown ul, .shown a { color: #1d2433; }
+    .shown pre i { color: #8a6a1f; }
+    .said, section::after { color: #6a6f7d; }
+  }
+  /* Printed, it is the handout: a slide to a sheet, with what was said underneath, as these are always
+     given out, at the door, afterwards, to people already leaving. */
+  @media print {
+    html { scroll-snap-type: none; }
+    body { background: #fff; }
+    section { min-height: 0; height: 100vh; break-after: page; border: 0; }
+    section:last-child { break-after: auto; }
+    body, h2, .shown p, .shown pre, .shown pre b, .shown pre i, .shown ol, .shown ul, .shown a, .said, .said a,
+    section::after { color: #000; }
+    .said { border-color: #000; }
+  }
+</style>
+</head>
+<body>
+<main>
+<section>
+  <div class="shown">
+    <h1>hello world</h1>
+    <p>a talk</p>
+  </div>
+  <p class="said">Good afternoon. Can everyone see the screen. It is given here as it was given: what was put
+     up is above the line, and what was said is below it, where the speaker kept it. Move on when you
+     are ready. The speaker always did, and was usually alone in that.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>What we will cover</h2>
+    <ol>
+      <li>hello</li>
+      <li>world</li>
+      <li>Questions</li>
+    </ol>
+  </div>
+  <p class="said">There is a good deal to get through. The third item has been allowed the same time as the
+     other two together, which experience has shown to be generous.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>1. hello</h2>
+    <ul>
+      <li>Five letters</li>
+      <li>Said first</li>
+      <li>Not yet answered</li>
+    </ul>
+  </div>
+  <p class="said">It is addressed to the world and to whoever is in the room, and makes no distinction,
+     which saves it a second slide. The last point is under review. Somebody at the back is thought
+     to have nodded.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>2. world</h2>
+    <ul>
+      <li>Also five letters</li>
+      <li>Round</li>
+      <li>Not to scale</li>
+    </ul>
+  </div>
+  <p class="said">The speaker had hoped to bring it. It would not come off the page it is on, and turns
+     there still, and so the room was asked to picture it. This took less time than had been
+     set aside.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>The figures</h2>
+<pre aria-label="A bar chart of the letters in hello world. l, three. o, two. h, e, w, r and d, one each. The space, one, drawn as an empty bar.">l <b>###</b> 3
+o <b>##</b>  2
+h <b>#</b>   1
+e <b>#</b>   1
+w <b>#</b>   1
+r <b>#</b>   1
+d <b>#</b>   1
+  <i>_</i>   1</pre>
+  </div>
+  <p class="said">As you can see. The l leads comfortably and has done since the beginning. The bottom bar is
+     the space, which there is one of, and which is drawn to the same scale as the others. Year on year
+     these numbers are flat, and the speaker is the only person in this line of work who says so with pride.</p>
+</section>
+<section>
+  <div class="shown" aria-label="This slide is blank.">
+    <p>&nbsp;</p>
+  </div>
+  <p class="said">This is the space. It was given a slide of its own because it has a place of its own, between
+     the other two, and holds it without help. The speaker stood beside this one for some time and
+     said nothing, and it was afterwards the part most often mentioned.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>To take away</h2>
+    <ul>
+      <li>hello</li>
+      <li>world</li>
+    </ul>
+  </div>
+  <p class="said">If you remember only two things. They are in the order given and should be kept in it. The
+     other way round is a different talk, given elsewhere, to the world, by somebody leaving.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>3. Questions</h2>
+  </div>
+  <p class="said">There was one, which was whether this was the room for the other talk. It was not. The
+     gentleman stayed anyway, having sat down, and is the nod referred to earlier. Questions nobody
+     asked had been prepared for and are kept on the main page, where they have their answers with
+     them and want for nothing.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>Thank you</h2>
+    <p><a href="./">hello world</a></p>
+  </div>
+  <p class="said">That is the way out, and also the subject. The slides will not be sent round afterwards.
+     They are here, and have been the whole time, and stay up after the room is empty, the lamp
+     being nobody's job to put out.</p>
+</section>
+</main>
+</body>
+</html>
