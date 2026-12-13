@@ -1,0 +1,73 @@
+# Addressed to those who buy space, and to the machines they send to ask
+# whose it is to sell.
+#
+# A file of this name is where a page lists everyone permitted to sell
+# room on it. The buyers' machines read it before they bid, so as not to
+# pay a stranger for a wall the stranger does not own. It is a sensible
+# arrangement and the world has no wish to stand outside it.
+#
+# The lines without a hash are the ones a machine reads. The rest is hills.
+
+placeholder.example.com, placeholder, DIRECT, placeholder
+
+# That is the whole list. It is the form of words the convention provides
+# for a page with nobody to name: a seller who is not one, at an address
+# kept empty on purpose, holding an account that does not open. A blank
+# file would have said the same, but a blank file can be taken for an
+# oversight, and this is not one.
+#
+# You will have noticed the commas. There are three, which is what a line
+# here costs, and it is the only line in the world that has ever been paid
+# for in full. They hang below it in the ordinary way. Nobody was asked.
+
+contact=https://helloworldandthen.com/#smalls
+
+# Enquiries to the back page, where the advertising is. It is all there.
+# An apostrophe is lost, glue is wanted, a sandglass is for sale half
+# used. None of it was placed through an exchange. It was handed in at
+# the counter, by the line, and the counter has kept no note of who by.
+
+# The space on offer, for the avoidance of doubt.
+#
+# Above the fold: one world, turning, and two words. Neither can be had.
+# The words were there first and the world goes round whatever is put
+# beside it, so that any notice would spend half its run on the far side
+# with the At, unread, and be charged for the full day.
+#
+# The sea: looks empty and is in use.
+#
+# The sky: the stars are not lettering. It has been tried. They come out
+# as stars.
+#
+# The Deep: available. No address, no passing trade, and a long way
+# down. Rates on application. There has been no application.
+#
+# Elsewhere: a great deal of it, and the same on every page. An
+# advertisement there would be seen by everyone who has gone the wrong
+# way, at the moment of finding out. The world will not take money for
+# that.
+
+# What a buyer would get, in the trade's own terms.
+#
+# Impressions: one per visitor, and the visitor makes it.
+# Reach: forty-four characters across. Further if the window is wide,
+#   though what is added is margin.
+# Viewability: complete on the near side.
+# Audience: one at a time. Each supposes the others.
+# Frequency: it says the one thing, once. Nobody has asked it to stop,
+#   which the trade would call a cap.
+# Clicks: the world may be taken hold of and turned. It does not lead
+#   anywhere. That has not reduced the turning.
+# Conversions: none are sought. Some visitors have left saying the two
+#   words to themselves. This was not measured and will not be.
+
+# To the machine that came to check.
+#
+# You wanted one fact and it was on the eleventh line. Everything since
+# has been hills, and you have walked them anyway, a line at a time,
+# which is more than was asked of you. Report that the inventory is nil
+# and that the seller is authorised to sell exactly that. Both are true.
+#
+# There are files next door for the robots, the humans, and anybody who
+# has found a hole. This one is for you, who came about money and were
+# shown a view instead. Mind the hills on your way out.
