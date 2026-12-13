@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>luck · hello world</title>
+<meta name="description" content="What is held to be unlucky on a small world made of punctuation, and what is done about it. Twelve observances, none of them tested.">
+<style>
+  /* Nothing on this page is scripted. A page about luck that did things by itself would only start talk. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  #held { list-style: none; margin: 2.6rem 0; padding: 0; counter-reset: held; }
+  #held li { counter-increment: held; margin: 0 0 2rem; padding-left: 2.6rem; position: relative; }
+  #held li::before { content: counter(held, lower-roman) '.'; position: absolute; left: 0; top: 0.15rem; width: 2rem;
+                     text-align: right; font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #held b { display: block; font-weight: normal; font-size: 1.15rem; color: #e8e6df; margin-bottom: 0.3rem; }
+  #held span { display: block; line-height: 1.55; color: #b9b6ac; }
+  #held code, p code { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  /* The last one was not in the first draft and has been set a little apart, where it can be denied. */
+  #held li:last-child { margin-top: 3rem; }
+  #held li:last-child b { font-style: italic; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a { color: #2f6f5e; }
+    .lede, footer, #held li::before { color: #6a6f7d; }
+    p, #held span { color: #3d4353; }
+    #held b { color: #1d2433; }
+    #held code, p code { color: #8a6a1f; }
+  }
+  @media print {
+    body { background: #fff; }
+    h1, p, a, .lede, footer, #held b, #held span, #held code, p code, #held li::before { color: #000 !important; }
+    #held li { break-inside: avoid; }
+  }
+</style>
+<style>
+  /* The crossing, as on the other pages: the heading travels rather than vanishing. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Luck</h1>
+<p class="lede">What is held to be unlucky here, and what is done about it.</p>
+<p>The world goes round once in a little under nine seconds, and has therefore had a very great many days.
+   Nothing has happened on any of them. This is not put down to chance. It is put down to precautions, which
+   are set out below as they were collected, from nobody, there being nobody, though all of them were
+   already being observed.</p>
+<p>None has been tested. To test one it would have to be left off, and no volunteer has been found.</p>
+<ol id="held">
+<li><b>Never finish counting the Apostrophes.</b>
+    <span>There are seventy. Everybody knows there are seventy, and it is unlucky to arrive at it. One
+    counts to sixty-nine and looks at something else. The one left over is understood to be on watch, and
+    a watch that has been counted in is off duty.</span></li>
+<li><b>A flag planted at dusk is owed another.</b>
+    <span>A flag put in as the line goes over belongs half to the day and half to the night, and neither
+    will look after it. The visitor plants a second in full light, somewhere near, for company. The second
+    flag is not owed anything. It has been asked.</span></li>
+<li><b>The two words are not said backwards.</b>
+    <span>Nothing is known to happen. It is only felt that to hear them properly the world would have to go
+    round the other way, and that it might oblige, and that nine seconds is not long to change one's
+    mind in. Those who have said <code>dlrow olleh</code> aloud report nothing, and report it quickly.</span></li>
+<li><b>Greet the At at the front; do not ask at the back.</b>
+    <span>The moon goes round behind for reasons of its own. It is civil to nod when it returns and unlucky
+    to enquire. A visitor who asked was not answered, and says the next night was four seconds long, which
+    it would have been in any case.</span></li>
+<li><b>The Caret is not wished a good voyage.</b>
+    <span>It has only ever had the one, and that one is not over. To wish it well is to suggest there will
+    be another, and so that this one ends. The proper thing to say to the ship is <q>as before</q>. The
+    ship says nothing, which is taken as the same remark.</span></li>
+<li><b>The short wave is not pointed out.</b>
+    <span>The waves of the Tilde Sea are all one length. Now and then one comes through flat and a little
+    short. It is a hyphen and it is doing its best. To point at it is unlucky, chiefly for the hyphen.</span></li>
+<li><b>Touch hash.</b>
+    <span>Where others touch wood, land being scarce here, one touches the Hash: on the screen, when it is
+    round the front, or failing that the key. Waiting for it to come round is part of the observance and
+    takes at most nine seconds. A visitor in a hurry may touch the sea instead and have the luck
+    arrive later, by ship.</span></li>
+<li><b>Dittos over the Caps: the same again.</b>
+    <span>Cloud standing on the ice means that tomorrow will be like today. This has never been wrong. It
+    is held to be a good omen by those who liked today, and no other party has come forward.</span></li>
+<li><b>A sentence is not left on a comma.</b>
+    <span>The Commas are fastened underneath, and a sentence stopped on one is thought to be left open
+    like a hatch. It should be closed with a full stop, or failing that with anything. The lullaby, which
+    stops on nothing at all, is excused on the ground that somebody finishes it every morning.</span></li>
+<li><b>One does not blink in the odd part of the ninth second.</b>
+    <span>The world takes a little under nine seconds, and it is in the little-under that things would
+    happen, if they did. Nobody knows when it begins. Visitors therefore blink when they like and have so
+    far been spared, which is thought to show how well the rule works.</span></li>
+<li><b>To ask for the world again is to doubt it.</b>
+    <span>It comes anyway, and holds nothing against the asker, and says so at the door. Old hands reload
+    with a word of greeting first. There are two that will do.</span></li>
+<li><b>It is unlucky to read a list of this kind to the end.</b>
+    <span>This one was added. The list came to eleven, and eleven is the number here: ten letters and the
+    gap between the two words. It is not unlucky. It is taken, and nothing else is to come in elevens. So
+    a twelfth was supplied, and this is the one that was thought of. It applies from the next list.</span></li>
+</ol>
+<p>Good luck is not much gone in for. A thing that goes round the same way every nine seconds has no great
+   use for it, and what there is has been left with the gap in the greeting, which nobody put there on
+   purpose and without which there would be one word. Visitors may take some. It is the space bar, and it is
+   the largest thing on the keyboard for a reason.</p>
+<p>No charm is sold. A visitor who wants something to carry may have the full stop from the end of this
+   sentence. It has been replaced.</p>
+<footer>Nothing has happened while you were reading. You see how it works.
+<a href="./">The world is where it was.</a></footer>
+</main>
+</body>
+</html>
