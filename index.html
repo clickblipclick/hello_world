@@ -34531,6 +34531,116 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="syntax">
+<style>
+  /* The grammar. A language with one sentence in it, written out in the notation used for languages with more. */
+  #syntax { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #syntax h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #syntax p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #syntax p.lede, #syntax .small { color: #6b7388; font-style: italic; }
+  #syntax .small { font-size: 0.85rem; }
+  #syntax pre { font: 0.82rem/1.7 ui-monospace, Menlo, Consolas, monospace; color: #b9b6ac; margin: 0 0 0.9rem;
+                padding: 0.7rem 0.9rem; border: 1px solid #263048; overflow-x: auto; }
+  #syntax pre b { font-weight: normal; color: #7fb7a4; }
+  #syntax pre i { font-style: normal; color: #d8b45a; }
+  #synform { min-height: 3.6em; border-left: 1px solid #263048; padding-left: 0.9rem; white-space: pre-wrap;
+             font: 0.9rem/1.8 ui-monospace, Menlo, Consolas, monospace; }
+  #synform b { font-weight: normal; color: #7fb7a4; }
+  #synform b.next { border-bottom: 1px dashed #7fb7a4; }
+  #synform i { font-style: normal; color: #d8b45a; }
+  #syntax p button { font: 0.85rem Georgia, serif; font-style: italic; color: #7fb7a4; background: none;
+                     border: 1px solid #263048; padding: 0.3rem 0.8rem; margin-right: 0.4rem; cursor: pointer; }
+  #syntax p button:hover, #syntax p button:focus-visible { border-color: #7fb7a4; }
+  #syntax p button:disabled { color: #6b7388; cursor: default; border-color: #263048; }
+  @media screen and (prefers-color-scheme: light) {
+    #syntax h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #syntax p, #syntax pre { color: #3d4353; }
+    #syntax p.lede, #syntax .small { color: #6a6f7d; }
+    #syntax pre, #synform, #syntax p button { border-color: #cfc8b6; }
+    #syntax pre b, #synform b, #syntax p button { color: #2f6f5e; }
+    #synform b.next { border-color: #2f6f5e; }
+    #syntax pre i, #synform i { color: #8a6a1f; }
+    #syntax p button:disabled { color: #6a6f7d; border-color: #cfc8b6; }
+  }
+  @media print { #syntax h2, #syntax p, #syntax pre, #syntax pre b, #syntax pre i { color: #000; border-color: #000; }
+                 #syntax p button { display: none; } }
+</style>
+<h2>The grammar</h2>
+<p class="lede">A grammar is a set of rules from which every sentence of a language can be made, and nothing
+   that is not one. It is usually wanted for languages with more sentences than this.</p>
+<pre aria-label="The grammar, in seven rules"><b>&lt;greeting&gt;</b> ::= <b>&lt;hail&gt;</b> <b>&lt;gap&gt;</b> <b>&lt;whom&gt;</b>
+<b>&lt;hail&gt;</b>     ::= <i>"h"</i> <i>"e"</i> <b>&lt;ells&gt;</b> <b>&lt;o&gt;</b>
+<b>&lt;ells&gt;</b>     ::= <b>&lt;l&gt;</b> <b>&lt;l&gt;</b>
+<b>&lt;gap&gt;</b>      ::= <i>" "</i>
+<b>&lt;whom&gt;</b>     ::= <i>"w"</i> <b>&lt;o&gt;</b> <i>"r"</i> <b>&lt;l&gt;</b> <i>"d"</i>
+<b>&lt;l&gt;</b>        ::= <i>"l"</i>
+<b>&lt;o&gt;</b>        ::= <i>"o"</i></pre>
+<p>There is no bar anywhere in it. A bar means <em>or</em>, and nothing here is ever one thing or another.
+   There is no rule that mentions itself, so nothing can go on for ever, and no rule that may come to nothing,
+   so nothing can be left out. The l and the o were given rules of their own because they are needed in both
+   words, and it seemed wrong to have each word keep a private supply.</p>
+<p id="synform" role="status" aria-live="polite"><b class="next">&lt;greeting&gt;</b></p>
+<p><button type="button" id="synstep">Apply a rule</button><button type="button" id="synback" disabled>Start again</button></p>
+<p id="synsaid" class="small">Nothing has been derived yet. The symbol underlined is the one that goes next: always
+   the leftmost, which is the convention, and which here makes no difference, there being nowhere else to end up.</p>
+<p class="small">A grammar is tested by giving it sentences it ought to refuse. This one was given <q>hello</q>,
+   <q>world hello</q>, <q>helo world</q> and <q>hello, world</q>, and refused all four without a reason, which is
+   the only way a grammar can. The last was appealed. The Commas were told that they are not in the language,
+   and said that they had never claimed to be, only to be near it.</p>
+<script>
+  /* The grammar. The rules above are kept here a second time, as the thing that is actually run, and the
+     button rewrites the leftmost symbol that still has a rule until none is left. It takes ten rewritings.
+     It would take ten by any other order as well, and come to the same eleven characters. */
+  (function () {
+    var form = document.getElementById('synform'), step = document.getElementById('synstep'),
+        back = document.getElementById('synback'), said = document.getElementById('synsaid');
+    if (!form || !step || !back || !said) return;
+    var RULES = { greeting: ['<hail>', '<gap>', '<whom>'], hail: ['h', 'e', '<ells>', '<o>'], ells: ['<l>', '<l>'],
+                  gap: [' '], whom: ['w', '<o>', 'r', '<l>', 'd'], l: ['l'], o: ['o'] },
+        REMARK = { greeting: 'The whole of it is divided into three, one of which is nothing.',
+                   hail: 'The first word is opened. Two of its letters are settled at once and the rest put off.',
+                   ells: 'The double l turns out to be two single ones standing close.',
+                   l: 'An l. It is the same rule each time and has no memory of having been used.',
+                   o: 'An o, from the common supply.',
+                   gap: 'The gap becomes a space. It is the only rule whose result cannot be seen, and the sentence does not parse without it.',
+                   whom: 'The second word is opened. It borrows two letters and brings three of its own.' },
+        first = said.textContent, line, n;
+    function name(s) { return s.length > 1 && s.charAt(0) === '<' ? s.slice(1, -1) : ''; }
+    function show() {
+      var html = '', due = true, run = '';
+      function flush() { if (run) { html += '<i>"' + run + '"</i> '; run = ''; } }
+      line.forEach(function (s) {
+        if (!name(s)) { run += s; return; }
+        flush();
+        html += '<b' + (due ? ' class="next"' : '') + '>&lt;' + name(s) + '&gt;</b> ';
+        due = false;
+      });
+      flush();
+      form.innerHTML = html.trim();
+      return due;
+    }
+    function reset() {
+      line = ['<greeting>']; n = 0; show();
+      step.disabled = false; back.disabled = true; said.textContent = first;
+    }
+    step.addEventListener('click', function () {
+      var i = 0, sym, done;
+      while (i < line.length && !name(line[i])) i++;
+      if (i === line.length) return;
+      sym = name(line[i]);
+      line.splice.apply(line, [i, 1].concat(RULES[sym]));
+      n++; done = show(); back.disabled = false;
+      said.textContent = 'Step ' + n + '. ' + REMARK[sym] + (done
+        ? ' Nothing is left that has a rule. That is a sentence of the language, and since it is the only one, ' +
+          'you have now derived everything that can be said in it. Starting again gives it again.' : '');
+      if (done) step.disabled = true;
+    });
+    back.addEventListener('click', function () { reset(); step.focus(); });
+    reset();
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -34948,6 +35058,8 @@ d . . h | e . . .
   <dt>Furniture, moved, <i>see</i> the note below</dt>
   <dt class="letter">G</dt>
   <dt>Gap, the, not to be confused with a space, <i>nothing filed</i></dt>
+  <dt>Grammar, a, of one sentence, just above</dt>
+  <dd>second sentence of, <i>no entry</i></dd>
   <dt>Greeting, <i>see</i> Hello</dt>
   <dt class="letter">H</dt>
   <dt>Hangman, a game of, just above</dt>
