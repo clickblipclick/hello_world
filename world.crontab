@@ -111,6 +111,28 @@ MAILTO=""
 # pending.
 0 12 30 2 *     : go to elsewhere. come back with a list.
 
+# --- by the year ------------------------------------------------------------
+
+# The twenty-first of December, in the middle of the afternoon. On the upper
+# half it is the shortest day there is, and the lamp is wanted before anyone
+# has finished with the light. The sheet cannot say half a world. The lower
+# half is sent the same order and makes what it can of it.
+0 15 21 12 *    : light the lamp early. it is the long night. it gets shorter from here.
+
+# The twenty-first of June. The same task the other way up, for the same
+# reason, with the same apology owed in the other direction.
+0 21 21 6 *     : light the lamp late. the upper half is still reading by the day.
+
+# The twenty-ninth of February, at midnight. Three years in four the machine
+# comes to this line, finds no such day, and goes on without remark. In the
+# fourth it finds one. It sits a single day short of the task that is never
+# reached, and is the nearest the sheet has come to finding out.
+0 0 29 2 *      : a day has turned up. turn through it like any other. do not keep it.
+
+# The last minute of the year. Everything that can be counted is counted and
+# carried over to a year that has the same figures in it already.
+59 23 31 12 *   : carry forward. one world. one moon. as brought down.
+
 # --- the bottle -------------------------------------------------------------
 
 # Thrown in on the first of the year. The command takes whatever is handed to
