@@ -33900,6 +33900,124 @@ d . . h | e . . .
 <p class="small">It was tried again the other way, from the far end, starting with what had arrived. It
    came through all eleven untouched, and each of them said afterwards that it had been meant for them.</p>
 </section>
+<section id="reserve">
+<style>
+  /* The reserve. A sight glass let into the side of the page, showing how much is left of whatever the
+     visitor's machine runs on, since that is what the world is running on too while it is here. */
+  #reserve { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #reserve h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #reserve p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #reserve p.lede, #reserve .small { color: #6b7388; font-style: italic; }
+  #reserve .small { font-size: 0.85rem; }
+  #resglass { display: flex; align-items: center; gap: 0.7rem; margin: 1.8rem 0 1.2rem;
+              font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #resglass i { flex: 1; display: block; height: 1.3rem; border: 1px solid #263048; border-radius: 0.65rem;
+                background: #0a0f1a; overflow: hidden; position: relative; }
+  /* What is in the glass. It is the colour of the sea because that was the colour there was. */
+  #resglass b { display: block; height: 100%; width: 0; background: #7fb7a4; opacity: 0.75;
+                transition: width 1.5s ease-in-out, background-color 1.5s; }
+  #resglass.low b { background: #d9cfa6; }
+  #resglass.mains b { opacity: 1; }
+  /* Unread, the glass is hatched, as a gauge is drawn in a manual before anything has been put in it. */
+  #resglass.unread i { background: repeating-linear-gradient(-45deg, #0a0f1a 0 5px, #151d30 5px 10px); }
+  @media (prefers-reduced-motion: reduce) { #resglass b { transition: none; } }
+  #ressaid { border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 4.6em; font-variant-numeric: tabular-nums; }
+  @media screen and (prefers-color-scheme: light) {
+    #reserve h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #reserve p { color: #3d4353; }
+    #reserve p.lede, #reserve .small, #resglass { color: #6a6f7d; }
+    #resglass i { background: #e4decd; border-color: #cfc8b6; }
+    #resglass.unread i { background: repeating-linear-gradient(-45deg, #e4decd 0 5px, #f6f2e6 5px 10px); }
+    #resglass b { background: #2f6f5e; }
+    #resglass.low b { background: #8a6a1f; }
+    #ressaid { border-color: #cfc8b6; }
+  }
+  @media print { #reserve h2, #reserve p { color: #000 !important; border-color: #000; }
+                 #resglass { display: none; } }
+</style>
+<h2>The reserve</h2>
+<p class="lede">A world on a page has no fuel of its own. It turns on whatever the machine in front of you
+   turns on, and stops when that does, without notice and in mid-greeting. It seemed fair to fit a glass.</p>
+<div id="resglass" class="unread" role="img" aria-label="a sight glass lying on its side, not yet read.">
+  <span>E</span><i><b></b></i><span>F</span>
+</div>
+<p id="ressaid">The glass has not been read. Reading it means asking your machine a personal question,
+   and the page is working up to it.</p>
+<p>The world is not the heavy item. It is ten letters and a space, and most of what your machine is
+   spending just now it is spending on the lamp behind them. Turning the lamp down would help. The world
+   would rather you did not, but it understands that it is not the one paying.</p>
+<p class="small">The figure is read off your machine and shown to you and to nobody else. It is not kept,
+   sent, or remembered, and the world, which is told, forgets it by the next turn. Some machines decline to
+   answer. This is thought good manners among them and is not held against anyone here.</p>
+<script>
+  (function () {
+    var glass = document.getElementById('resglass'), said = document.getElementById('ressaid');
+    if (!glass || !said) return;
+    var fill = glass.querySelector('b'), TURN = 6.5;
+    function commas(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, ','); }
+    function span(s) {                          // a length of time, said the long way
+      var h = Math.floor(s / 3600), m = Math.round((s - h * 3600) / 60), out = [];
+      if (m === 60) { h++; m = 0; }
+      if (h) out.push(h === 1 ? 'an hour' : h + ' hours');
+      if (m || !h) out.push(m === 1 ? 'a minute' : m + ' minutes');
+      return out.join(' and ');
+    }
+    function declined() {
+      glass.setAttribute('aria-label', 'a sight glass lying on its side. it could not be read.');
+      said.textContent = 'Your machine was asked what it has left and declined to say. The glass stays as it ' +
+        'was drawn. The world goes on turning on whatever it is, and takes the silence, as it takes most ' +
+        'things, to mean plenty.';
+    }
+    function read(cell) {
+      var pc = Math.round(cell.level * 100), left = cell.dischargingTime, up = cell.chargingTime, t;
+      glass.classList.remove('unread');
+      glass.classList.toggle('low', !cell.charging && pc <= 15);
+      glass.classList.toggle('mains', cell.charging);
+      fill.style.width = pc + '%';
+      glass.setAttribute('aria-label', 'a sight glass lying on its side, ' + pc + ' parts in a hundred full.');
+      if (cell.charging && pc >= 100) {
+        t = 'The glass is full and your machine is on the mains. The world is therefore plugged into a wall ' +
+            'somewhere, which it had not expected, and may turn for as long as somebody pays the bill.';
+      } else if (cell.charging) {
+        t = 'The glass stands at ' + pc + ' parts in a hundred and is rising' +
+            (isFinite(up) && up > 0 ? ', and should be full in ' + span(up) : '') +
+            '. Your machine is on the mains. The world is being turned by a wire in a wall and has decided not to ask where the wire goes.';
+      } else if (isFinite(left) && left > 0) {
+        t = 'The glass stands at ' + pc + ' parts in a hundred and is falling. Your machine thinks that will last ' +
+            span(left) + '. At six and a half seconds a turn, that is ' + commas(left / TURN) +
+            ' more turns of the world, of which you will see about half, the rest being on the far side.' +
+            (pc <= 15 ? ' It would say something if it were you. It is not, and it has only the one thing to say.' : '');
+      } else {
+        t = 'The glass stands at ' + pc + ' parts in a hundred. Your machine has not offered an opinion on how ' +
+            'long that is. The world has none either, having never yet been present for the end of one.' +
+            (pc <= 15 ? ' It may be about to be.' : '');
+      }
+      said.textContent = t;
+    }
+    if (!navigator.getBattery) { declined(); return; }
+    var asked = false;
+    function ask() {
+      if (asked) return;
+      asked = true;
+      navigator.getBattery().then(function (cell) {
+        var again = function () { read(cell); };
+        ['levelchange', 'chargingchange', 'dischargingtimechange', 'chargingtimechange'].forEach(function (e) {
+          cell.addEventListener(e, again);
+        });
+        read(cell);
+      }, declined);
+    }
+    // It is not asked until the glass is actually being looked at. A visitor who never comes this far is never asked.
+    if ('IntersectionObserver' in window) {
+      var watch = new IntersectionObserver(function (seen) {
+        if (seen.some(function (s) { return s.isIntersecting; })) { watch.disconnect(); ask(); }
+      });
+      watch.observe(glass);
+    } else ask();
+  })();
+</script>
+</section>
 <section id="odometer">
 <style>
   /* The odometer. Ten lettered wheels and a gap. It goes on one place a second and is in no hurry about it. */
