@@ -38445,5 +38445,70 @@ d . . h | e . . .
     turn();
   })();
 </script>
+<style>
+  /* The lights. They hang along the top of the sky, behind the stars, and only after dark. */
+  #aurora { position: absolute; left: 0; right: 0; top: 3%; margin: 0; overflow: hidden; text-align: center;
+            font: inherit; white-space: pre; opacity: 0; transition: opacity 6s ease-in-out;
+            color: #6fd3a0; background: linear-gradient(#9a7fd6, #6fd3a0 55%, #a8e6b4);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  @media (prefers-reduced-motion: reduce) { #aurora { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #aurora { background-image: linear-gradient(#7a5fb8, #2f8f6a 55%, #3f9f70); }
+  }
+</style>
+<script>
+  /* The lights. A world this far up the page ought to have them, and has, but they keep the hours the real
+     ones keep: they are not lit while it is day where the visitor is, by the visitor's own clock, the page
+     having no other. Between nine at night and five in the morning a curtain is let down along the top of the
+     sky, violet at the hem it hangs from and green where it ends, made of the upright marks, which were the
+     only ones tall enough. How strong it is on a given night is settled by the date and by nothing else, so
+     that everyone who is up that night is under the same display, and a few nights in every month it is
+     hardly there at all, and nobody is told which. It is not announced. Nothing under the world remarks on
+     it. It moves slowly and is put out when the page is not being looked at, there being no one to move for. */
+  (function () {
+    var sky = document.getElementById('sky');
+    if (!sky) return;
+    var ROWS = 6, veil = document.createElement('pre'), timer = 0, t0 = Date.now(),
+        still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    veil.id = 'aurora';
+    sky.insertBefore(veil, sky.firstChild);
+    function dark() { var h = new Date().getHours(); return h >= 21 || h < 5; }
+    function strength() {
+      // The same for every visitor on the same night; a night runs from noon to noon, so that it does not
+      // change its mind at twelve with everybody watching.
+      var d = new Date(Date.now() - 432e5), n = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate();
+      n = (n * 2654435761) % 4294967296;
+      return 0.12 + (n % 1000) / 1000 * 0.5;
+    }
+    function hang() {
+      var cols = Math.min(160, Math.max(20, Math.floor(sky.offsetWidth / 7.3) - 2)),
+          t = still ? 7 : (Date.now() - t0) / 1000, rows = [], r, c;
+      for (r = 0; r < ROWS; r++) rows.push('');
+      for (c = 0; c < cols; c++) {
+        // Where the curtain ends over this column, and how far up it can be seen from there.
+        var fold = Math.sin(c * 0.11 + t * 0.07) + Math.sin(c * 0.043 - t * 0.045 + 2) + 0.6 * Math.sin(c * 0.29 + t * 0.13),
+            hem = Math.round(3.4 + fold * 0.9),
+            tall = 2 + Math.round(1.5 + 1.5 * Math.sin(c * 0.071 + t * 0.09 + 1)),
+            thin = Math.sin(c * 0.017 + t * 0.021) + Math.sin(c * 0.6 + t * 0.3) * 0.25 < -0.55;
+        for (r = 0; r < ROWS; r++) {
+          var up = hem - r;
+          rows[r] += thin || up < 0 || up >= tall ? ' ' : up === 0 ? '!' : up < tall - 2 ? '|' : up < tall - 1 ? ':' : '.';
+        }
+      }
+      veil.textContent = rows.join('\n');
+    }
+    function tend() {
+      var lit = dark() && !document.hidden;
+      veil.style.opacity = lit ? strength().toFixed(2) : '';
+      if (lit && !timer) { hang(); if (!still) timer = setInterval(hang, 450); }
+      else if (!lit && timer) { clearInterval(timer); timer = 0; }
+    }
+    tend();
+    // Nine o'clock arrives without an event of its own, so it is looked for, once a minute.
+    setInterval(tend, 60000);
+    document.addEventListener('visibilitychange', tend);
+    window.addEventListener('resize', function () { if (dark()) hang(); });
+  })();
+</script>
 </body>
 </html>
