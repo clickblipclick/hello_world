@@ -34938,6 +34938,35 @@ d . . h | e . . .
   window.addEventListener('pageshow', function (e) { if (e.persisted) arrive('back_forward'); });
 })();
 </script>
+<p class="small" id="doors" hidden>The eighth item was written by someone who took it that there was a way.
+   The window keeps a count of the doors it has been through, this one included, and will give the count to
+   anybody who asks, though not the names. It has been asked. <span id="doorsays" role="status"></span></p>
+<script>
+// The way back, measured. A window will not say where it has been, only how many places, and it stops
+// counting at fifty. That is enough to tell a visitor who came down a long corridor from one who was
+// set down here out of nothing, with no corridor behind them at all.
+(function () {
+  var line = document.getElementById('doors'), says = document.getElementById('doorsays');
+  if (!line || !says) return;
+  var n;
+  try { n = window.history.length; } catch (e) { return; }
+  if (typeof n !== 'number' || !(n >= 1)) return;
+  var WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  var behind = n - 1, count = behind < WORDS.length ? WORDS[behind] : String(behind);
+  says.textContent = n === 1 ? 'The count is one, and this is it. There is nothing behind you: the window was ' +
+      'opened and the world was already in it. The way back is the way you came, and you did not come by any. ' +
+      'Tick the eighth item regardless. Knowing there is no way is a kind of knowing it.'
+    : n === 2 ? 'The count is two. One door behind you, and then wherever you were before there were doors. ' +
+      'It is a short way and you could walk it with the lamp out.'
+    : n >= 50 ? 'The count is fifty, which is where the window gives up counting and says fifty to everything. ' +
+      'You have come a long way to be said hello to. Nobody here would ask you to go back down all of it; ' +
+      'the eighth item only wants to know that you could.'
+    : 'The count is ' + n + ': this door and ' + count + ' behind it. Some of them may have been this door ' +
+      'again, gone through twice, which the window counts and the list does not mind. The other way up, ' +
+      'it is ' + count + ' steps and then the place you started, which will have kept.';
+  line.hidden = false;
+})();
+</script>
 <p class="small" id="word" hidden>The fifth item has one exception, and it is the address. There is more than one
    of that; there is one for everybody, and taking yours leaves the pile the same height.
    <button type="button" id="take">take the address with you</button>
