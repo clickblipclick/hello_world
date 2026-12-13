@@ -34964,6 +34964,136 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="changes">
+<style>
+  #changes { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #changes h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #changes p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #changes p.lede, #changes .small { color: #6b7388; font-style: italic; }
+  #changes .small { font-size: 0.85rem; }
+  #changes ol { list-style: none; margin: 1.4rem 0 1.2rem; padding: 0; counter-reset: row -1; }
+  #changes li { counter-increment: row; display: grid; grid-template-columns: 1.6rem 8.2rem 1fr;
+                align-items: baseline; padding: 0.12rem 0; }
+  #changes li::before { content: counter(row); font: 0.7rem ui-monospace, Menlo, Consolas, monospace; color: #3a4560; }
+  #changes li:first-child::before, #changes li:last-child::before { content: ""; }
+  #changes code { font: 1.15rem/1.3 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.55em; color: #b9b6ac; }
+  /* The treble is followed down the page in another colour, as it is in the books, so its road can be seen. */
+  #changes code b { font-weight: normal; color: #d9cfa6; }
+  #changes code i { font-style: normal; transition: color 0.5s; }
+  #changes code i.struck, #changes code b.struck { color: #7fb7a4; transition: none; }
+  #changes li span { font-size: 0.85rem; font-style: italic; color: #6b7388; }
+  #changes li.rounds code { border-bottom: 1px solid #263048; }
+  #ringit { font: 0.85rem Georgia, serif; font-style: italic; color: #7fb7a4; background: none;
+            border: 0; border-bottom: 1px solid #263048; padding: 0 0 0.1rem; cursor: pointer; }
+  #ringit:hover, #ringit:focus-visible { border-color: #7fb7a4; outline: none; }
+  #rungsaid { border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 1.55em; }
+  @media screen and (prefers-color-scheme: light) {
+    #changes h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #changes p, #changes code { color: #3d4353; }
+    #changes p.lede, #changes .small, #changes li span { color: #6a6f7d; }
+    #changes li::before { color: #b0a994; }
+    #changes code b { color: #8a6a1f; }
+    #changes code i.struck, #changes code b.struck, #ringit { color: #2f6f5e; }
+    #changes li.rounds code, #ringit, #rungsaid { border-color: #cfc8b6; }
+  }
+  @media print { #changes h2, #changes p, #changes code, #changes code b, #changes li span, #changes li::before
+                 { color: #000; border-color: #000; }
+                 #ringit, #rungsaid { display: none; } }
+</style>
+<h2>The changes</h2>
+<p class="lede">There is a tower, or there are five ropes hanging where a tower would stand, and a letter on the
+   end of each. Ringers do not play tunes. They ring every order they can reach, each bell moving one place at
+   a time, and then they bring it home.</p>
+<p>The band is <b>w</b>, o, r, l and d. The treble is the w, being the lightest, and its road is marked. The
+   method is the plainest there is. It is called a plain hunt, and nothing is hunted.</p>
+<ol id="peal" aria-label="A plain hunt on five, eleven rows, beginning and ending in rounds">
+  <li class="rounds"><code><b>w</b><i>o</i><i>r</i><i>l</i><i>d</i></code><span>Rounds. This is how they are found.</span></li>
+  <li><code><i>o</i><b>w</b><i>l</i><i>r</i><i>d</i></code><span>A bird gets in at once. Towers have them.</span></li>
+  <li><code><i>o</i><i>l</i><b>w</b><i>d</i><i>r</i></code><span></span></li>
+  <li><code><i>l</i><i>o</i><i>d</i><b>w</b><i>r</i></code><span></span></li>
+  <li><code><i>l</i><i>d</i><i>o</i><i>r</i><b>w</b></code><span>The treble arrives at the back and lies there.</span></li>
+  <li><code><i>d</i><i>l</i><i>r</i><i>o</i><b>w</b></code><span>Half way. The world, from the other side.</span></li>
+  <li><code><i>d</i><i>r</i><i>l</i><b>w</b><i>o</i></code><span>It does not stay.</span></li>
+  <li><code><i>r</i><i>d</i><b>w</b><i>o</i><i>l</i></code><span></span></li>
+  <li><code><i>r</i><b>w</b><i>d</i><i>l</i><i>o</i></code><span></span></li>
+  <li><code><b>w</b><i>r</i><i>l</i><i>d</i><i>o</i></code><span>One pull short. Everyone can hear it coming.</span></li>
+  <li class="rounds"><code><b>w</b><i>o</i><i>r</i><i>l</i><i>d</i></code><span>Rounds. That&rsquo;s all.</span></li>
+</ol>
+<p><button type="button" id="ringit">Take hold</button></p>
+<p id="rungsaid" aria-live="polite">The ropes are up. Nobody has hold of them.</p>
+<p>Nobody arranged the sixth row. Hunt five bells plainly and the half way point is always the band turned
+   about; it is in the method and would have happened to any five letters. It happened to these.</p>
+<p>The hello was not rung. It has two l&rsquo;s, which would be two bells of one note, and when they changed
+   places no one below could know it had been done. The ringers would know. It was thought unfair to ask it of
+   them, and the hello stood at the foot of the stairs and held the coats.</p>
+<p class="small">Ten changes is not a peal. A peal is five thousand and takes three hours, and there are only
+   a hundred and twenty orders the world can be put in, of which this visits ten. The other hundred and ten
+   are up there, unrung. Most of them are not words. One of them is the bird.</p>
+<script>
+  /* The ringing. Five notes going down from the treble, G to C, a row at a time and a gap after every second
+     row, which is the handstroke lead and is the only rest a ringer gets. Nothing sounds until a rope is
+     taken, and if the visitor's machine has no bells the rows are still gone through in silence, lit one
+     letter at a time, which is how a method is learned anyway. */
+  (function () {
+    var peal = document.getElementById('peal'), pull = document.getElementById('ringit'),
+        said = document.getElementById('rungsaid');
+    if (!peal || !pull || !said) return;
+    var NOTE = { w: 783.99, o: 698.46, r: 659.25, l: 587.33, d: 523.25 }, BEAT = 0.27,
+        rows = peal.querySelectorAll('code'), ctx = null, timers = [], going = false;
+    function clear() {
+      timers.forEach(clearTimeout); timers = [];
+      peal.querySelectorAll('.struck').forEach(function (el) { el.classList.remove('struck'); });
+    }
+    function strike(el, when) {
+      if (ctx) {
+        try {
+          var o = ctx.createOscillator(), g = ctx.createGain(), o2 = ctx.createOscillator(), g2 = ctx.createGain(),
+              f = NOTE[el.textContent] || 440, t = ctx.currentTime + when;
+          o.type = 'sine'; o.frequency.value = f;
+          // A bell is not one note. A little of the one above it is let in, slightly out, and dies sooner.
+          o2.type = 'sine'; o2.frequency.value = f * 2.4;
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+          g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.05, t + 0.008);
+          g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+          o.connect(g); g.connect(ctx.destination); o2.connect(g2); g2.connect(ctx.destination);
+          o.start(t); o2.start(t); o.stop(t + 1.4); o2.stop(t + 0.5);
+        } catch (e) {}
+      }
+      timers.push(setTimeout(function () { el.classList.add('struck'); }, when * 1000));
+      timers.push(setTimeout(function () { el.classList.remove('struck'); }, when * 1000 + 420));
+    }
+    function stand(words) {
+      going = false; clear();
+      pull.textContent = 'Take hold';
+      said.textContent = words;
+    }
+    pull.addEventListener('click', function () {
+      if (going) {
+        if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
+        stand('Stand. The bells are set where they were, mouth up, which is how a bell waits.');
+        return;
+      }
+      var AC = window.AudioContext || window.webkitAudioContext, when = 0.15, r, c, bells;
+      try { ctx = AC ? new AC() : null; } catch (e) { ctx = null; }
+      going = true; clear();
+      pull.textContent = 'Stand';
+      said.textContent = ctx ? 'Look to. Treble’s going. She’s gone.'
+                             : 'Look to. There are no bells in this machine, so it is rung on the ropes alone.';
+      for (r = 0; r < rows.length; r++) {
+        bells = rows[r].children;
+        for (c = 0; c < bells.length; c++) { strike(bells[c], when); when += BEAT; }
+        if (r % 2 === 1) when += BEAT;
+      }
+      timers.push(setTimeout(function () {
+        if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
+        stand('That’s all. Ten changes and home, and the world is where it was. It usually is.');
+      }, when * 1000 + 1300));
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
