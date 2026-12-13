@@ -1,0 +1,87 @@
+# world.magic -- the world, as something to be recognised.
+#
+# Everything else here is the world, or a way of saying it. This says
+# nothing. It is the sheet a machine is given so that it can be handed a
+# thing it has never seen and tell you what the thing is: where to look,
+# what to look for, and what to call it if that is found. The machine has
+# a long sheet of its own, with the pictures and the sounds and the
+# formats on it. Put this one in its place:
+#
+#   file -m world.magic *
+#
+# and it knows five kinds of thing, and sorts by those. It no longer asks
+# what a file is made of. It asks what the file says.
+#
+# The columns are: how far in to start; the manner of looking; what is
+# looked for; and the answer. A line that begins with a greater-than is
+# only asked once the line above it has been answered yes. A space inside
+# the thing looked for has a stroke put before it, or the machine takes
+# the phrase to have ended there. So the two words do not appear side by
+# side anywhere on this sheet in the plain way, and the sheet, shown to
+# itself, is told as much. Try it.
+#
+# A line that begins with a hash is passed over, as elsewhere.
+
+
+# The first kind. The two words, side by side, with the one gap, anywhere
+# in the first million characters and in any mixture of capitals. This is
+# asked before anything else, and the line under it says so, the machine
+# otherwise preferring to ask its short questions last.
+
+0	search/1048576/c	hello\ world	the world
+!:strength +200
+>0	string/c	hello\ world	\b, said first and before anything
+>0	search/1048576	HELLO\ WORLD	\b, in capitals at one point (it is not shouting)
+>0	search/1048576/c	hello,\ world	\b, and with the comma in there as well
+
+
+# The second kind. The customary greeting and no plain one: the comma has
+# come between them, and whatever else came with it.
+
+0	search/1048576/c	hello,\ world	the world, said the customary way, and leaning a little
+!:strength +185
+
+
+# The third kind. One of the two words and not, so far, the other; or
+# both, apart. The form has no way to say "and not", so it is done by
+# asking for the other word afterwards and keeping a line for when the
+# answer is no. That line is called default, and is the nearest the form
+# comes to a shrug.
+
+0	search/1048576/c	hello	a greeting
+!:strength +170
+>0	search/1048576/c	world	\b, and a world, further off; they have not been introduced
+>0	default	x	\b, with nobody there to take it
+
+0	search/1048576/c	world	a world, not yet greeted
+!:strength +160
+
+
+# The fourth kind. The same eleven, set down as the numbers they are kept
+# under, two figures to a letter. A person reading it sees no greeting.
+# The machine does not see anything else.
+
+0	search/1048576/c	68656c6c6f20776f726c64	the world, in figures
+!:strength +100
+
+
+# The fifth kind. Anything with so much as one character in it that was
+# none of the above. The full stop means: whatever is there. It is asked
+# last, and the line under it is what keeps it last.
+
+0	regex/1l	.	Elsewhere
+!:strength -200
+
+
+# There is no line for a file with nothing in it. None was needed. The
+# machine sees to those before it has opened any sheet, and what it calls
+# them is: empty.
+#
+# Nor is there one for the likenesses, the sounds, or anything else that
+# is not writing. Every line above is a question about writing, and the
+# machine does not put such questions to a thing it cannot read. It says:
+# data. Some of those have the words in them all the same, and were not
+# asked.
+#
+# After each answer the machine adds, from habit, what the thing is
+# written in. That is its own remark and is not on this sheet.
