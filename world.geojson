@@ -1,0 +1,252 @@
+{
+  "type": "FeatureCollection",
+  "name": "hello world",
+  "description": "The gazetteer, with positions. Nobody has been there, so the positions are provisional. The world is drawn at nought north, nought east, having declined to say where it is.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "hello world",
+        "mark": "o",
+        "about": "The whole of it, as seen from one side. Drawn one degree in radius, which is generous. It has no coordinates of its own, never having been anywhere, and so it has been entered at nought north, nought east, which is where a map puts whatever arrives without an address. There is a good deal there already. It will not be noticed.",
+        "radius_in_degrees": 1,
+        "radius_in_characters": 20,
+        "surveyed": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [1.0, 0.0], [0.996, 0.087], [0.985, 0.174], [0.966, 0.259], [0.94, 0.342], [0.906, 0.423],
+            [0.866, 0.5], [0.819, 0.574], [0.766, 0.643], [0.707, 0.707], [0.643, 0.766], [0.574, 0.819],
+            [0.5, 0.866], [0.423, 0.906], [0.342, 0.94], [0.259, 0.966], [0.174, 0.985], [0.087, 0.996],
+            [0.0, 1.0], [-0.087, 0.996], [-0.174, 0.985], [-0.259, 0.966], [-0.342, 0.94], [-0.423, 0.906],
+            [-0.5, 0.866], [-0.574, 0.819], [-0.643, 0.766], [-0.707, 0.707], [-0.766, 0.643], [-0.819, 0.574],
+            [-0.866, 0.5], [-0.906, 0.423], [-0.94, 0.342], [-0.966, 0.259], [-0.985, 0.174], [-0.996, 0.087],
+            [-1.0, 0.0], [-0.996, -0.087], [-0.985, -0.174], [-0.966, -0.259], [-0.94, -0.342], [-0.906, -0.423],
+            [-0.866, -0.5], [-0.819, -0.574], [-0.766, -0.643], [-0.707, -0.707], [-0.643, -0.766], [-0.574, -0.819],
+            [-0.5, -0.866], [-0.423, -0.906], [-0.342, -0.94], [-0.259, -0.966], [-0.174, -0.985], [-0.087, -0.996],
+            [-0.0, -1.0], [0.087, -0.996], [0.174, -0.985], [0.259, -0.966], [0.342, -0.94], [0.423, -0.906],
+            [0.5, -0.866], [0.574, -0.819], [0.643, -0.766], [0.707, -0.707], [0.766, -0.643], [0.819, -0.574],
+            [0.866, -0.5], [0.906, -0.423], [0.94, -0.342], [0.966, -0.259], [0.985, -0.174], [0.996, -0.087],
+            [1.0, 0.0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Hash",
+        "mark": "###",
+        "about": "Bright uplands. The outline is where the light fell on the afternoon this was drawn. It has moved since; apply to the land, which has also moved."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.057, 0.22], [-0.067, 0.304], [-0.135, 0.362], [-0.201, 0.399], [-0.254, 0.437], [-0.315, 0.464],
+            [-0.38, 0.461], [-0.443, 0.455], [-0.521, 0.464], [-0.612, 0.452], [-0.664, 0.384], [-0.642, 0.29],
+            [-0.597, 0.22], [-0.589, 0.164], [-0.602, 0.092], [-0.583, 0.017], [-0.524, -0.03], [-0.454, -0.057],
+            [-0.38, -0.079], [-0.303, -0.067], [-0.251, -0.004], [-0.23, 0.07], [-0.196, 0.114], [-0.12, 0.15],
+            [-0.057, 0.22]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Oland",
+        "mark": "ooo",
+        "about": "Middle country. Rounded hills in rows. The surveyor reports that it is pleasant and that this cannot be shown in coordinates."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [0.571, -0.12], [0.547, -0.062], [0.524, -0.008], [0.484, 0.034], [0.431, 0.055], [0.383, 0.076],
+            [0.33, 0.117], [0.259, 0.146], [0.193, 0.118], [0.165, 0.045], [0.162, -0.023], [0.143, -0.07],
+            [0.111, -0.12], [0.103, -0.181], [0.125, -0.238], [0.158, -0.292], [0.201, -0.343], [0.264, -0.368],
+            [0.33, -0.343], [0.378, -0.299], [0.423, -0.281], [0.491, -0.281], [0.56, -0.253], [0.587, -0.189],
+            [0.571, -0.12]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Colons",
+        "mark": ":::",
+        "about": "Land at dusk, or it was. A small piece, kept on the sheet because it was there when the sheet was made."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [0.718, 0.36], [0.697, 0.395], [0.684, 0.431], [0.668, 0.478], [0.624, 0.497], [0.58, 0.474],
+            [0.547, 0.452], [0.512, 0.434], [0.49, 0.4], [0.478, 0.36], [0.472, 0.313], [0.5, 0.276],
+            [0.548, 0.27], [0.583, 0.261], [0.622, 0.237], [0.667, 0.244], [0.696, 0.28], [0.715, 0.318],
+            [0.718, 0.36]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Asterisk Caps, north",
+        "mark": "***",
+        "about": "Ice. Each flake a footnote. The edge is drawn straight because nobody went to look."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [0.572, 0.82], [0.486, 0.874], [0.395, 0.919], [0.3, 0.954], [0.202, 0.979], [0.101, 0.995],
+            [0.0, 1.0], [-0.101, 0.995], [-0.202, 0.979], [-0.3, 0.954], [-0.395, 0.919], [-0.486, 0.874],
+            [-0.572, 0.82], [0.572, 0.82]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Asterisk Caps, south",
+        "mark": "***",
+        "about": "Ice again, and the same remark. This is the end where the world keeps its dark."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.572, -0.82], [-0.486, -0.874], [-0.395, -0.919], [-0.3, -0.954], [-0.202, -0.979], [-0.101, -0.995],
+            [-0.0, -1.0], [0.101, -0.995], [0.202, -0.979], [0.3, -0.954], [0.395, -0.919], [0.486, -0.874],
+            [0.572, -0.82], [-0.572, -0.82]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Tilde Sea",
+        "mark": "~~~",
+        "about": "Open water in full sun. A sea is given here as a single point, on the grounds that a sea is whatever is left, and what is left has no outline of its own."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.05, -0.42]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Full Stop Deep",
+        "mark": "...",
+        "about": "Entered at the middle for want of anywhere better. It is on the other side. A map of one side cannot show it and has put down a point where it would be if the world were not in the way.",
+        "depth": "one pause"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [0.0, 0.0]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Caret",
+        "mark": "^",
+        "about": "A ship, and the only one. This is a stretch of its track: east until it sights Oland, then away. The crew regard this as a route, and it is given here as one.",
+        "port": null,
+        "cargo": null
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-0.72, -0.3], [-0.5, -0.36], [-0.28, -0.31], [-0.06, -0.37], [0.08, -0.3], [-0.06, -0.5], [-0.3, -0.56], [-0.52, -0.5]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The At",
+        "mark": "@",
+        "about": "The moon. Shown where it stood at the time of drawing, which is outside the world, as it should be. It will have gone round behind by now and will be back, looking the same."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [1.42, 0.31]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Apostrophes",
+        "mark": "' . `",
+        "about": "Stars. Nine of them, the ones that fitted on the sheet. They are the same for everyone. Occasionally one of them leaves; the count is not affected, though this file would be."
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": [[-1.55, 0.82], [-1.31, -0.64], [1.18, -0.9], [1.62, 0.95], [-0.2, 1.33], [0.44, -1.4], [-1.71, 0.05], [1.27, 1.24], [0.93, -1.52]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Exclamations",
+        "mark": "!",
+        "about": "Flags. Each is kept only by the person who planted it, and the surveyor planted none. The list is therefore empty, and is included so that it can be seen to be empty."
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "coordinates": []
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Commas",
+        "mark": ", ; ,",
+        "about": "Reported once, at the lowest of the ebb, about here. They have not confirmed it. The position is given to three places of decimals out of politeness."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.6, -0.08]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Elsewhere",
+        "mark": "?",
+        "about": "Everything that is not the world: the entire map, with a hole in it one degree across. There is a great deal of it and none of it is listed. It is the largest feature in this file and the least described.",
+        "listed": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]
+          ],
+          [
+            [1.0, 0.0], [0.996, -0.087], [0.985, -0.174], [0.966, -0.259], [0.94, -0.342], [0.906, -0.423],
+            [0.866, -0.5], [0.819, -0.574], [0.766, -0.643], [0.707, -0.707], [0.643, -0.766], [0.574, -0.819],
+            [0.5, -0.866], [0.423, -0.906], [0.342, -0.94], [0.259, -0.966], [0.174, -0.985], [0.087, -0.996],
+            [-0.0, -1.0], [-0.087, -0.996], [-0.174, -0.985], [-0.259, -0.966], [-0.342, -0.94], [-0.423, -0.906],
+            [-0.5, -0.866], [-0.574, -0.819], [-0.643, -0.766], [-0.707, -0.707], [-0.766, -0.643], [-0.819, -0.574],
+            [-0.866, -0.5], [-0.906, -0.423], [-0.94, -0.342], [-0.966, -0.259], [-0.985, -0.174], [-0.996, -0.087],
+            [-1.0, 0.0], [-0.996, 0.087], [-0.985, 0.174], [-0.966, 0.259], [-0.94, 0.342], [-0.906, 0.423],
+            [-0.866, 0.5], [-0.819, 0.574], [-0.766, 0.643], [-0.707, 0.707], [-0.643, 0.766], [-0.574, 0.819],
+            [-0.5, 0.866], [-0.423, 0.906], [-0.342, 0.94], [-0.259, 0.966], [-0.174, 0.985], [-0.087, 0.996],
+            [0.0, 1.0], [0.087, 0.996], [0.174, 0.985], [0.259, 0.966], [0.342, 0.94], [0.423, 0.906],
+            [0.5, 0.866], [0.574, 0.819], [0.643, 0.766], [0.707, 0.707], [0.766, 0.643], [0.819, 0.574],
+            [0.866, 0.5], [0.906, 0.423], [0.94, 0.342], [0.966, 0.259], [0.985, 0.174], [0.996, 0.087],
+            [1.0, 0.0]
+          ]
+        ]
+      }
+    }
+  ]
+}
