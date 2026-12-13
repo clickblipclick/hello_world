@@ -35561,6 +35561,90 @@ d . . h | e . . .
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && thread) drop(); });
 })();
 </script>
+<section id="shell">
+<style>
+  /* The shell. It is grown a line at a time at the lip, each mark settled by the three above it. */
+  #shell { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #shell h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #shell p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #shell p.lede { color: #6b7388; font-style: italic; }
+  #shell pre { font: 8px/1 ui-monospace, Menlo, Consolas, monospace; font-size: min(8px, calc((100vw - 3rem) / 53));
+               color: #d9cfa6; margin: 1.6rem 0 1.2rem; overflow: hidden; }
+  #shell pre i { font-style: normal; color: #7fb7a4; }
+  #shell button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #shell button:hover, #shell button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #shell button[disabled] { opacity: 0.4; cursor: default; background: none; color: #7fb7a4; }
+  #shell output { display: block; min-height: 1.2em; margin: 0.8rem 0 1.4rem; color: #6b7388;
+                  font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+  #shell .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #shell h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #shell p { color: #3d4353; }
+    #shell pre { color: #7a6a2b; }
+    #shell pre i, #shell button, #shell button[disabled] { color: #2f6f5e; border-color: #2f6f5e; }
+    #shell button:hover, #shell button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+    #shell button[disabled] { background: none; color: #2f6f5e; }
+    #shell p.lede, #shell .small, #shell output { color: #6a6f7d; }
+  }
+  @media print { #shell button, #shell output { display: none; }
+                 #shell h2, #shell p, #shell pre, #shell pre i { color: #000; border-color: #000; } }
+</style>
+<h2>The shell</h2>
+<p class="lede">There is a sea snail that paints its shell as it builds it, a line at a time along the lip,
+   and has no plan for the whole. Each speck of colour is decided by the three specks just behind it and by
+   nothing else. This one was started off with the greeting.</p>
+<pre id="whorls" aria-label="The greeting as eighty-eight marks in a row, and under it the pattern grown from them"><i>.##.#....##..#.#.##.##...##.##...##.####..#......###.###.##.####.###..#..##.##...##..#..</i>
+</pre>
+<p><button type="button" id="lip">grow eight lines</button></p>
+<output id="girth" for="lip" aria-live="polite">The first line is the greeting itself: eleven letters, eight marks to a letter.</output>
+<p>The top line is not decoration. It is <em>hello world</em> as the machine holds it, a mark for every one
+   and a dot for every nought, and the space in the middle is there too, the eight that are nearly all dots.
+   Below that the snail's rule is applied: a mark is laid where the one above-left differs from whether
+   either of the other two is set. That is the entire rule, and it fits on a fingernail. What it makes of the
+   greeting does not fit anywhere.</p>
+<p>The shell is a cone, so the row has no ends. The last mark is the neighbour of the first, round the back,
+   where the moon goes.</p>
+<p class="small">It comes out the same for everyone, every time; nothing in it is left to chance, however it
+   looks. The greeting cannot be read back out of the lower lines. It has been asked. The snail stops at
+   eighty-eight lines, which makes the shell as long as it is round, and is a reasonable size for a snail.</p>
+<script>
+  /* The shell. Rule thirty, as the books number it, on a ring of eighty-eight cells: eleven letters at eight
+     bits apiece. The first row is already in the page for anyone without scripts, and is read from there
+     rather than worked out again, so that the two cannot disagree. */
+  (function () {
+    var pre = document.getElementById('whorls'), lip = document.getElementById('lip'),
+        girth = document.getElementById('girth');
+    if (!pre || !lip || !pre.firstChild) return;
+    var seed = pre.firstChild.textContent, W = seed.length, FULL = 88, row = [], lines = 0, c;
+    for (c = 0; c < W; c++) row.push(seed.charAt(c) === '#' ? 1 : 0);
+    function grow() {
+      var next = [], out = '', n = 0;
+      for (c = 0; c < W; c++) {
+        // Left, exclusive-or, centre-or-right. The ring closes on itself.
+        next[c] = row[(c + W - 1) % W] ^ (row[c] | row[(c + 1) % W]);
+        out += next[c] ? '#' : ' ';
+        n += next[c];
+      }
+      row = next;
+      lines++;
+      pre.appendChild(document.createTextNode(out + '\n'));
+      return n;
+    }
+    lip.addEventListener('click', function () {
+      var n = 0, k;
+      for (k = 0; k < 8 && lines < FULL; k++) n = grow();
+      girth.textContent = lines + ' lines grown. The newest has ' + n + ' marks in it out of ' + W + '.';
+      if (lines >= FULL) {
+        lip.disabled = true;
+        lip.textContent = 'full grown';
+        girth.textContent += ' The snail has stopped.';
+      }
+    });
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
