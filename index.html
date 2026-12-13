@@ -34767,6 +34767,72 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="theorem">
+<style>
+  /* The theorem. Nothing here moves and nothing is pressed. It is a proof, and a proof is finished or it is not one. */
+  #theorem { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #theorem h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #theorem p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #theorem p.lede, #theorem .small { color: #6b7388; font-style: italic; }
+  #theorem .small { font-size: 0.85rem; }
+  #theorem p b { font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #7fb7a4; }
+  #theorem p.stated { font-style: italic; border-left: 1px solid #7fb7a4; padding-left: 0.9rem; }
+  #theorem p.stated b { font-style: normal; }
+  #theorem ol { margin: 0 0 0.9rem; padding: 0; list-style: none; counter-reset: struck; }
+  #theorem li { counter-increment: struck; display: grid; grid-template-columns: 2.2rem 7.2rem 1fr; gap: 0 0.5rem;
+                align-items: baseline; padding: 0.3rem 0; border-bottom: 1px solid #1a2236;
+                font-size: 0.9rem; line-height: 1.45; color: #b9b6ac; }
+  #theorem li::before { content: counter(struck, lower-roman) "."; color: #6b7388; font-style: italic; text-align: right; }
+  #theorem code { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; white-space: pre; }
+  #theorem code s { color: #6b7388; text-decoration-color: #c9705f; }
+  #theorem .done { text-align: right; color: #7fb7a4; margin-top: -0.6rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #theorem h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #theorem p, #theorem li { color: #3d4353; }
+    #theorem p.lede, #theorem .small, #theorem li::before, #theorem code s { color: #6a6f7d; }
+    #theorem p b, #theorem .done { color: #2f6f5e; }
+    #theorem p.stated { border-color: #2f6f5e; }
+    #theorem li { border-color: #e2dccb; }
+    #theorem code { color: #6b4d00; }
+  }
+  @media print { #theorem h2, #theorem p, #theorem p b, #theorem li, #theorem li::before, #theorem code, #theorem code s,
+                 #theorem .done { color: #000; border-color: #000; } }
+</style>
+<h2>The theorem</h2>
+<p class="lede">It has been said on this page a good many times that nothing can be taken away from the greeting.
+   Nobody had proved it. This has now been done, and it took less paper than was set aside.</p>
+<p><b>Definition.</b> To <em>strike</em> a character is to remove it and close up the gap, so that no one
+   passing would know. What is left is called the remainder.</p>
+<p class="stated"><b>Theorem.</b> Strike any one character from the greeting, and the remainder does not say
+   hello to the world.</p>
+<p><b>Proof.</b> By exhaustion, the greeting being short and the author not. There are eleven characters and
+   so eleven cases, taken in order.</p>
+<ol aria-label="The eleven cases">
+  <li><code><s>h</s>ello world</code><span>Still a greeting, but from someone who has not come all the way in.</span></li>
+  <li><code>h<s>e</s>llo world</code><span>Cannot be said. It can only be coughed.</span></li>
+  <li><code>he<s>l</s>lo world</code><span>Greets the world, and misspells doing it.</span></li>
+  <li><code>hel<s>l</s>o world</code><span>As the case before. See the lemma.</span></li>
+  <li><code>hell<s>o</s> world</code><span>Two words, both real. A description, not a greeting, and not a kind one.</span></li>
+  <li><code>hello<s> </s>world</code><span>The remainder is one word, and there is no such word.</span></li>
+  <li><code>hello <s>w</s>orld</code><span>Greets something. It is not known what an orld is, or whether it answers.</span></li>
+  <li><code>hello w<s>o</s>rld</code><span>Can still be read, which is worse. Counted as a failure on principle.</span></li>
+  <li><code>hello wo<s>r</s>ld</code><span>A wold is a stretch of open upland. It is greeted correctly. It is not the world.</span></li>
+  <li><code>hello wor<s>l</s>d</code><span>Greets half of itself.</span></li>
+  <li><code>hello worl<s>d</s></code><span>Stops before the end, as if called away.</span></li>
+</ol>
+<p>In no case does the remainder say hello to the world.</p>
+<p class="done" aria-label="Which was to be shown">&#8718;</p>
+<p><b>Lemma.</b> Cases iii and iv have the same remainder. <b>Proof.</b> An l is an l.</p>
+<p><b>Corollary.</b> There are eleven ways to strike a character and only ten ways to be one short. It
+   follows that if an l is ever missing, neither of them can be shown to be the one that went, and the one
+   that stayed cannot be shown to have stayed.</p>
+<p><b>Remark.</b> The converse fails. Characters can be added to the greeting without harm, and a comma has
+   offered. The theorem is silent on commas.</p>
+<p class="small">The proof was sent to a journal. The referee asked whether the result was new. The author
+   replied that it was not, but that until now it had only been true by accident. It was returned with case
+   viii circled and the words <q>I could read this</q> in the margin, which the author considers to be the point.</p>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -35259,6 +35325,8 @@ d . . h | e . . .
   <dt>Stores, the visitor’s own, looked into, up</dt>
   <dd>the world’s, none</dd>
   <dt class="letter">T</dt>
+  <dt>Theorem, a, proved in eleven cases, just above</dt>
+  <dd>read by the referee, against advice</dd>
   <dt>Thursday, promised, up</dt>
   <dd>promised before, same place</dd>
   <dt>Tiles, eleven, in a tray for twelve, just above</dt>
