@@ -34641,6 +34641,109 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="fuses">
+<style>
+  /* The fuse box. Eleven lamps, one to a character, wired so that no switch minds only its own business. */
+  #fuses { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #fuses h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #fuses p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #fuses p.lede, #fuses .small { color: #6b7388; font-style: italic; }
+  #fuses .small { font-size: 0.85rem; }
+  #fusebank { display: flex; gap: 0.25rem; margin: 1.4rem 0 1.2rem; }
+  #fusebank button { flex: 1 1 0; min-width: 0; padding: 0.7rem 0; cursor: pointer; background: none;
+                     font: 1.2rem ui-monospace, Menlo, Consolas, monospace; color: #3a4560;
+                     border: 1px solid #263048; border-bottom-width: 3px; transition: color 0.2s, border-color 0.2s; }
+  #fusebank button[aria-pressed="true"] { color: #f0dc8c; border-color: #d8b45a; text-shadow: 0 0 0.6em #d8b45a; }
+  #fusebank button:focus-visible { outline: 1px dashed #7fb7a4; outline-offset: 2px; }
+  #fusesaid { border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 3.1em; }
+  #fusetrip { font: 0.85rem Georgia, serif; font-style: italic; color: #7fb7a4; background: none;
+              border: 1px solid #263048; padding: 0.3rem 0.8rem; cursor: pointer; }
+  #fusetrip:hover, #fusetrip:focus-visible { border-color: #7fb7a4; }
+  @media (prefers-reduced-motion: reduce) { #fusebank button { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #fuses h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #fuses p { color: #3d4353; }
+    #fuses p.lede, #fuses .small { color: #6a6f7d; }
+    #fusebank button { color: #cfc8b6; border-color: #cfc8b6; }
+    #fusebank button[aria-pressed="true"] { color: #6b4d00; border-color: #8a6a1f; text-shadow: none; background: #f3e3ae; }
+    #fusesaid, #fusetrip { border-color: #cfc8b6; }
+    #fusetrip { color: #2f6f5e; }
+  }
+  @media print { #fuses h2, #fuses p { color: #000; border-color: #000; }
+                 #fusebank button { color: #000; border-color: #000; text-shadow: none; }
+                 #fusetrip { display: none; } }
+</style>
+<h2>The fuse box</h2>
+<p class="lede">The greeting has eleven lamps, one behind each character, and a switch under each lamp. Whoever
+   wired it was paid by the yard and saved where they could.</p>
+<div id="fusebank" role="group" aria-label="Eleven switches, one under each character of hello world"></div>
+<p id="fusesaid" role="status" aria-live="polite">All eleven are out, which is how it was found. Each switch
+   works its own lamp and the lamp on either side of it, turning on whatever is off and off whatever is on.
+   The two at the ends have only one neighbour and do not seem to mind.</p>
+<p><button type="button" id="fusetrip">Trip the fuses</button></p>
+<p class="small">The sixth lamp is behind the space. It lights like the others and shows nothing, there being
+   nothing in front of it to show, so a small mark has been put there to say whether it is on. An electrician
+   who came to look found that eight of the switches, thrown together in any order, change nothing at all, and
+   charged for the visit.</p>
+<script>
+  /* The fuse box. A row of eleven lamps in which each switch turns over itself and its neighbours. Whatever
+     state the fuses are tripped into is reached by throwing switches from the fully lit row, so it can
+     always be got back; `need` remembers which switches would do it. There are always exactly two such
+     sets, differing by the eight switches that together do nothing, and the shorter is reported at the end. */
+  (function () {
+    var bank = document.getElementById('fusebank'), said = document.getElementById('fusesaid'),
+        trip = document.getElementById('fusetrip');
+    if (!bank || !said || !trip) return;
+    var TEXT = 'hello world', N = TEXT.length, IDLE = [1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1],
+        lamps = [], need = [], keys = [], thrown = 0, par = 4, i;
+    function count(a) { return a.reduce(function (s, v) { return s + v; }, 0); }
+    function shortest() { var k = count(need.map(function (v, j) { return v ^ IDLE[j]; })); return Math.min(count(need), k); }
+    function flip(j) { for (var d = -1; d <= 1; d++) if (j + d >= 0 && j + d < N) lamps[j + d] ^= 1; need[j] ^= 1; }
+    function show() {
+      keys.forEach(function (b, j) {
+        b.setAttribute('aria-pressed', lamps[j] ? 'true' : 'false');
+        if (TEXT.charAt(j) === ' ') b.textContent = lamps[j] ? '•' : '·';
+      });
+    }
+    function word(n) { return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'][n] || String(n); }
+    function tell() {
+      var lit = count(lamps);
+      if (lit === N) {
+        said.textContent = 'All eleven are lit, and it says hello world as brightly as it ever has. That took ' +
+          word(thrown) + (thrown === 1 ? ' throw' : ' throws') + (thrown <= par ? ', which is as few as it can be done in.'
+          : '; it could have been done in ' + word(par) + ', by someone who had seen the wiring.') +
+          ' Any switch you touch now will put two or three of them out.';
+      } else {
+        said.textContent = (lit === 0 ? 'All eleven are out.' : lit === 1 ? 'One lamp is lit.'
+          : word(lit).charAt(0).toUpperCase() + word(lit).slice(1) + ' lamps are lit.') + ' ' +
+          (thrown === 0 ? 'Nothing has been thrown yet.' : word(thrown).charAt(0).toUpperCase() + word(thrown).slice(1) +
+          (thrown === 1 ? ' switch has' : ' switches have') + ' been thrown.') +
+          (lit === N - 1 ? ' One short is the worst place to be, since nothing here changes only one.' : '');
+      }
+    }
+    for (i = 0; i < N; i++) (function (j) {
+      var b = document.createElement('button'), c = TEXT.charAt(j);
+      b.type = 'button'; b.textContent = c === ' ' ? '·' : c;
+      b.setAttribute('aria-label', 'Switch ' + (j + 1) + ', under ' + (c === ' ' ? 'the space' : 'the ' + c));
+      b.addEventListener('click', function () { flip(j); thrown++; show(); tell(); });
+      bank.appendChild(b); keys.push(b);
+      lamps.push(0); need.push(j % 3 === 1 ? 1 : 0);
+    })(i);
+    show();
+    trip.addEventListener('click', function () {
+      var j;
+      do {
+        for (j = 0; j < N; j++) { lamps[j] = 1; need[j] = 0; }
+        for (j = 0; j < N; j++) if (Math.random() < 0.5) flip(j);
+      } while (count(lamps) > N - 3);
+      thrown = 0; par = shortest(); show(); tell();
+      said.textContent = 'There was a small noise. ' + said.textContent.replace(' Nothing has been thrown yet.', '') +
+        ' It can be put right from here, as it always can, though the box does not say how.';
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
