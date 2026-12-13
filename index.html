@@ -35328,6 +35328,128 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="matches">
+<style>
+  #matches { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #matches h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #matches p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #matches p.lede, #matches .small { color: #6b7388; font-style: italic; }
+  #matches .small { font-size: 0.85rem; }
+  #matchbox { display: block; width: 100%; height: auto; margin: 1.6rem 0 1.2rem; overflow: visible; }
+  #matchbox line { stroke-linecap: round; }
+  #matchbox .hit { stroke: transparent; stroke-width: 11; pointer-events: stroke; }
+  #matchbox .char { stroke: #454b5c; stroke-width: 1.3; opacity: 0; }
+  #matchbox .wood { stroke: #d9cfa6; stroke-width: 2.6; stroke-linecap: butt; }
+  #matchbox .head { fill: #c0503a; }
+  #matchbox .flame { fill: #f2a23a; pointer-events: none; }
+  #matchbox .m { cursor: pointer; outline: none; }
+  #matchbox .m:focus-visible .wood, #matchbox .m:hover .wood { stroke: #f0e8c8; }
+  /* A spent match is not a button any more, and does not pretend to be. */
+  #matchbox .m.lit, #matchbox .m.spent { cursor: default; }
+  #matchbox .m.lit .char, #matchbox .m.spent .char { opacity: 1; }
+  #matchbox .m.lit .head, #matchbox .m.spent .head { fill: #454b5c; }
+  #matchbox .m.spent .wood { opacity: 0; }
+  #matchsaid { border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 1.55em; }
+  @media screen and (prefers-color-scheme: light) {
+    #matches h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #matches p { color: #3d4353; }
+    #matches p.lede, #matches .small { color: #6a6f7d; }
+    #matchbox .wood { stroke: #b89a5a; }
+    #matchbox .m:focus-visible .wood, #matchbox .m:hover .wood { stroke: #8a6a1f; }
+    #matchbox .char { stroke: #55585f; }
+    #matchbox .m.lit .head, #matchbox .m.spent .head { fill: #55585f; }
+    #matchsaid { border-color: #cfc8b6; }
+  }
+  @media print { #matches h2, #matches p { color: #000; border-color: #000; }
+                 #matchbox .wood { stroke: #000; } #matchbox .head { fill: #000; } #matchsaid { display: none; } }
+</style>
+<h2>The matches</h2>
+<p class="lede">A box was found in a drawer with fifteen left in it. Fifteen is what a hello comes to, laid
+   out square on a table, if nobody is fussy about the E.</p>
+<svg id="matchbox" viewBox="0 0 292 64" role="group" aria-label="The word hello, laid out in fifteen matches">
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="10" y1="15" x2="10" y2="49"/><line class="char" x1="10" y1="15" x2="10" y2="49"/><line class="wood" x1="10" y1="15" x2="10" y2="49"/><circle class="head" cx="10" cy="15" r="2.6"/><circle class="flame" cx="10" cy="15" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="50" y1="49" x2="50" y2="15"/><line class="char" x1="50" y1="49" x2="50" y2="15"/><line class="wood" x1="50" y1="49" x2="50" y2="15"/><circle class="head" cx="50" cy="49" r="2.6"/><circle class="flame" cx="50" cy="49" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="13" y1="32" x2="47" y2="32"/><line class="char" x1="13" y1="32" x2="47" y2="32"/><line class="wood" x1="13" y1="32" x2="47" y2="32"/><circle class="head" cx="13" cy="32" r="2.6"/><circle class="flame" cx="13" cy="32" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="68" y1="49" x2="68" y2="15"/><line class="char" x1="68" y1="49" x2="68" y2="15"/><line class="wood" x1="68" y1="49" x2="68" y2="15"/><circle class="head" cx="68" cy="49" r="2.6"/><circle class="flame" cx="68" cy="49" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="71" y1="12" x2="105" y2="12"/><line class="char" x1="71" y1="12" x2="105" y2="12"/><line class="wood" x1="71" y1="12" x2="105" y2="12"/><circle class="head" cx="71" cy="12" r="2.6"/><circle class="flame" cx="71" cy="12" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="71" y1="32" x2="99" y2="32"/><line class="char" x1="71" y1="32" x2="99" y2="32"/><line class="wood" x1="71" y1="32" x2="99" y2="32"/><circle class="head" cx="71" cy="32" r="2.6"/><circle class="flame" cx="71" cy="32" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="105" y1="52" x2="71" y2="52"/><line class="char" x1="105" y1="52" x2="71" y2="52"/><line class="wood" x1="105" y1="52" x2="71" y2="52"/><circle class="head" cx="105" cy="52" r="2.6"/><circle class="flame" cx="105" cy="52" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="126" y1="15" x2="126" y2="49"/><line class="char" x1="126" y1="15" x2="126" y2="49"/><line class="wood" x1="126" y1="15" x2="126" y2="49"/><circle class="head" cx="126" cy="15" r="2.6"/><circle class="flame" cx="126" cy="15" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="129" y1="52" x2="163" y2="52"/><line class="char" x1="129" y1="52" x2="163" y2="52"/><line class="wood" x1="129" y1="52" x2="163" y2="52"/><circle class="head" cx="129" cy="52" r="2.6"/><circle class="flame" cx="129" cy="52" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="184" y1="15" x2="184" y2="49"/><line class="char" x1="184" y1="15" x2="184" y2="49"/><line class="wood" x1="184" y1="15" x2="184" y2="49"/><circle class="head" cx="184" cy="15" r="2.6"/><circle class="flame" cx="184" cy="15" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="187" y1="52" x2="221" y2="52"/><line class="char" x1="187" y1="52" x2="221" y2="52"/><line class="wood" x1="187" y1="52" x2="221" y2="52"/><circle class="head" cx="187" cy="52" r="2.6"/><circle class="flame" cx="187" cy="52" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="245" y1="12" x2="279" y2="12"/><line class="char" x1="245" y1="12" x2="279" y2="12"/><line class="wood" x1="245" y1="12" x2="279" y2="12"/><circle class="head" cx="245" cy="12" r="2.6"/><circle class="flame" cx="245" cy="12" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="282" y1="15" x2="282" y2="49"/><line class="char" x1="282" y1="15" x2="282" y2="49"/><line class="wood" x1="282" y1="15" x2="282" y2="49"/><circle class="head" cx="282" cy="15" r="2.6"/><circle class="flame" cx="282" cy="15" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="279" y1="52" x2="245" y2="52"/><line class="char" x1="279" y1="52" x2="245" y2="52"/><line class="wood" x1="279" y1="52" x2="245" y2="52"/><circle class="head" cx="279" cy="52" r="2.6"/><circle class="flame" cx="279" cy="52" r="0"/></g>
+  <g class="m" tabindex="0" role="button" aria-label="A match, not struck"><line class="hit" x1="242" y1="49" x2="242" y2="15"/><line class="char" x1="242" y1="49" x2="242" y2="15"/><line class="wood" x1="242" y1="49" x2="242" y2="15"/><circle class="head" cx="242" cy="49" r="2.6"/><circle class="flame" cx="242" cy="49" r="0"/></g>
+</svg>
+<p id="matchsaid" aria-live="polite">Fifteen matches, none struck. They may be struck. It is what they are for.</p>
+<p>A match is struck at the head and burns the one way, toward whoever is holding it, which here is the
+   table. What is left is the same length and says the same thing. It is thinner about it.</p>
+<p>The world was not laid out. It wants an R and a D, and a match does not bend; it was tried with one, and
+   then there were fifteen. The W could have been managed. It was felt that a W by itself on a table would
+   only raise questions.</p>
+<p class="small">Each is struck once. Coming back to the page finds the box full again and all fifteen in
+   their places, which is not how matches are, and is the one thing here a real drawer cannot do.</p>
+<script>
+  /* The matches. Each is three lines lying on one another: one too wide to see, for the finger; the charred
+     stick, which is there from the start and not shown; and the wood, which is shortened from the head end as
+     the flame goes along it. Nothing catches from anything else. They were laid with gaps at the corners for
+     that reason, by someone who had done this before. */
+  (function () {
+    var box = document.getElementById('matchbox'), said = document.getElementById('matchsaid');
+    if (!box || !said) return;
+    var all = box.querySelectorAll('.m'), struck = 0, out = 0, BURN = 3600,
+        still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven',
+               'Twelve', 'Thirteen', 'Fourteen', 'Fifteen'];
+    function report() {
+      var left = all.length - struck;
+      said.textContent =
+        out === all.length ? 'All fifteen. It still says hello. It says it in charcoal now, which keeps better than wood.'
+        : left === 0 ? 'The last one is going. There is nothing more to strike, and the box can be put back in the drawer.'
+        : struck === 1 ? 'One struck. Fourteen left. The first is always for seeing whether they are damp.'
+        : NUM[struck] + ' struck, ' + NUM[left].toLowerCase() + ' left.' + (left === 1 ? ' Somebody always leaves one.' : '');
+    }
+    function finish(m, flame) {
+      flame.setAttribute('r', 0);
+      m.classList.remove('lit'); m.classList.add('spent');
+      m.setAttribute('aria-label', 'A match, burnt out');
+      out++; report();
+    }
+    function strike(m) {
+      if (m.classList.contains('lit') || m.classList.contains('spent')) return;
+      var wood = m.querySelector('.wood'), flame = m.querySelector('.flame'),
+          x1 = +wood.getAttribute('x1'), y1 = +wood.getAttribute('y1'),
+          x2 = +wood.getAttribute('x2'), y2 = +wood.getAttribute('y2'), t0 = 0;
+      m.classList.add('lit'); m.setAttribute('aria-disabled', 'true');
+      m.setAttribute('aria-label', 'A match, burning');
+      m.removeAttribute('tabindex');
+      struck++; report();
+      if (still || !window.requestAnimationFrame) { finish(m, flame); return; }
+      (function burn(now) {
+        if (!t0) t0 = now;
+        var t = Math.min(1, (now - t0) / BURN), x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+        wood.setAttribute('x1', x); wood.setAttribute('y1', y);
+        flame.setAttribute('cx', x); flame.setAttribute('cy', y - 1.5);
+        // It flares when struck, settles, and gutters at the end, as they do.
+        flame.setAttribute('r', (t < 0.08 ? 4.6 : 3.1 * (1 - t * t * 0.7)) + Math.sin(now / 47) * 0.5);
+        if (t < 1) requestAnimationFrame(burn); else finish(m, flame);
+      })(performance.now());
+    }
+    box.addEventListener('click', function (e) {
+      var m = e.target.closest ? e.target.closest('.m') : null;
+      if (m) strike(m);
+    });
+    box.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var m = e.target.closest ? e.target.closest('.m') : null;
+      if (m) { e.preventDefault(); strike(m); }
+    });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
@@ -35891,6 +36013,8 @@ d . . h | e . . .
   <dd>right house, wrong road, <i>no marks for the road</i></dd>
   <dt>Lunch, the officer's, typed on the wrong sheet, just above</dt>
   <dt class="letter">M</dt>
+  <dt>Matches, fifteen, a hello laid out in, just above</dt>
+  <dd>struck twice, <i>see</i> Reload</dd>
   <dt>Monkey, a, taken on without references, up</dt>
   <dd>progress of, <i>see</i> Hell</dd>
   <dt>Moon, far up, then round the back</dt>
