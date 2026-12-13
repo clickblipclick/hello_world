@@ -34380,6 +34380,157 @@ d . . h | e . . .
 <p class="small">Four papers at a fortieth of an inch each have made the room a twentieth of an inch smaller
    each way than the room that was built. The world, being papered on the outside, has gone the other way.</p>
 </section>
+<section id="fridge">
+<style>
+  /* The fridge door. Plastic letters with magnets in the back, which go where they are put and are read back by rows. */
+  #fridge { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #fridge h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #fridge p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #fridge p.lede, #fridge .small { color: #6b7388; font-style: italic; }
+  #fridge .small { font-size: 0.85rem; }
+  #frdoor { position: relative; height: 15rem; margin: 0 0 0.9rem; border: 1px solid #263048; border-radius: 0.9rem;
+            background: linear-gradient(100deg, #dedbd0, #eceae1 30%, #e3e0d6); overflow: hidden; touch-action: pan-y; }
+  #frdoor::before { content: ""; position: absolute; left: 0.7rem; top: 22%; bottom: 22%; width: 0.45rem;
+                    border-radius: 0.3rem; background: #b9b6ac; box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25); }
+  #frdoor button { position: absolute; width: 2.2rem; height: 2.6rem; margin: -1.3rem 0 0 -1.1rem; padding: 0;
+                   border: 0; background: none; cursor: grab; touch-action: none; user-select: none;
+                   font: bold min(2.3rem, 8.5vw)/2.6rem Verdana, Arial, sans-serif; text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.22); }
+  #frdoor button.held { cursor: grabbing; z-index: 2; text-shadow: 3px 6px 3px rgba(0, 0, 0, 0.25); }
+  #frdoor button:focus-visible { outline: 2px dashed #263048; outline-offset: 1px; }
+  #frdoor .r { color: #c4402f; } #frdoor .b { color: #2d5fa8; } #frdoor .y { color: #d19a12; } #frdoor .g { color: #2f8a5b; }
+  #frdoor .seven { transform: rotate(180deg); text-shadow: -1px -2px 0 rgba(0, 0, 0, 0.22); }
+  #frsaid { border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 3.1em; }
+  #fridge > p button { font: 0.85rem Georgia, serif; font-style: italic; color: #7fb7a4; background: none;
+                       border: 1px solid #263048; padding: 0.3rem 0.8rem; cursor: pointer; }
+  #fridge > p button:hover, #fridge > p button:focus-visible { border-color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    #fridge h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #fridge p { color: #3d4353; }
+    #fridge p.lede, #fridge .small { color: #6a6f7d; }
+    #frdoor, #frsaid, #fridge > p button { border-color: #cfc8b6; }
+    #frdoor { background: linear-gradient(100deg, #f4f2ea, #fdfcf7 30%, #f6f4ec); }
+    #fridge > p button { color: #2f6f5e; }
+  }
+  @media print { #fridge h2, #fridge p { color: #000; border-color: #000; } #fridge > p button { display: none; } }
+</style>
+<h2>The fridge door</h2>
+<p class="lede">A set of magnetic letters has one of each and nothing over. The greeting wants three l&rsquo;s and
+   two o&rsquo;s. It was put up anyway, on the day the fridge came, and has been there since at the height of
+   whoever did it.</p>
+<div id="frdoor" role="group" aria-label="A fridge door with thirteen magnetic letters on it. Each can be moved.">
+  <button type="button" class="r" data-c="h" style="left: 17%; top: 30%">h</button>
+  <button type="button" class="y" data-c="e" style="left: 25%; top: 31%">e</button>
+  <button type="button" class="b" data-c="l" style="left: 32%; top: 29%">l</button>
+  <button type="button" class="g" data-c="l" style="left: 38%; top: 30%">l</button>
+  <button type="button" class="r" data-c="o" style="left: 46%; top: 31%">o</button>
+  <button type="button" class="b" data-c="w" style="left: 60%; top: 30%">w</button>
+  <button type="button" class="y" data-c="o" style="left: 69%; top: 29%">o</button>
+  <button type="button" class="g" data-c="r" style="left: 76%; top: 31%">r</button>
+  <button type="button" class="r seven" data-c="l" aria-label="7, upside down" style="left: 82%; top: 30%">7</button>
+  <button type="button" class="b" data-c="d" style="left: 89%; top: 30%">d</button>
+  <button type="button" class="g" data-c="q" style="left: 24%; top: 82%">q</button>
+  <button type="button" class="y" data-c="x" style="left: 33%; top: 85%">x</button>
+  <button type="button" class="b" data-c="z" style="left: 41%; top: 81%">z</button>
+</div>
+<p id="frsaid" aria-live="polite">The door says: hello world. Lower down, out of the way: qxz.</p>
+<p><button type="button" id="frback" hidden>Put it back as it was</button></p>
+<p>It took two sets and part of a third. The second set gave an l and an o. The third l is a seven from the box
+   of numbers, turned over, and has passed for an l with everyone except the people who were told. Take hold of
+   a letter and put it somewhere else; or, with the keys, go to it and use the arrows.</p>
+<p>The q, the x and the z have never been asked for. They are kept low on the door, where the letters go that
+   small hands can reach, and they have been arranged a great deal more often than the greeting has.</p>
+<p class="small">Three sets is seventy-eight letters, less the twelve on the door, the seven not being one. The
+   other sixty-six are under the fridge. Nobody put them there. It is where they go.</p>
+<script>
+  (function () {
+    var door = document.getElementById('frdoor'), said = document.getElementById('frsaid'),
+        back = document.getElementById('frback');
+    if (!door || !said || !door.getBoundingClientRect) return;
+    var mags = [].slice.call(door.querySelectorAll('button')), home = [], touched = false;
+    mags.forEach(function (m) { home.push([parseFloat(m.style.left), parseFloat(m.style.top)]); });
+
+    function place(m, x, y) {
+      m.style.left = Math.max(4, Math.min(96, x)).toFixed(1) + '%';
+      m.style.top = Math.max(9, Math.min(91, y)).toFixed(1) + '%';
+    }
+
+    // Read the door the way a person does: top row first, left to right, a wide gap taken for a space.
+    function read() {
+      var box = door.getBoundingClientRect(), rem = parseFloat(getComputedStyle(door).fontSize) || 16,
+          all = mags.map(function (m) {
+            return { c: m.getAttribute('data-c'), x: parseFloat(m.style.left) / 100 * box.width,
+                     y: parseFloat(m.style.top) / 100 * box.height };
+          }).sort(function (a, b) { return a.y - b.y; }), rows = [], row = null;
+      all.forEach(function (a) {
+        if (!row || a.y - row.y > rem * 1.7) { row = { y: a.y, of: [] }; rows.push(row); }
+        row.of.push(a);
+      });
+      return rows.map(function (r) {
+        var s = '', last = null;
+        r.of.sort(function (a, b) { return a.x - b.x; }).forEach(function (a) {
+          if (last !== null && a.x - last > box.width * 0.115) s += ' ';
+          s += a.c; last = a.x;
+        });
+        return s;
+      });
+    }
+
+    function tell() {
+      var rows = read(), top = rows[0], rest = rows.slice(1), flat = rows.join(' ');
+      if (rows.length === 2 && top === 'hello world' && rest[0] === 'qxz') {
+        said.textContent = 'The door says: hello world. Lower down, out of the way: qxz.' +
+          (touched ? ' As it was. Nobody will know.' : '');
+      } else if (top === 'hello world') {
+        said.textContent = 'The door says: hello world. Below that: ' + rest.join(', then ') +
+          '. The top row has not been disturbed, which is the rule of the house.';
+      } else if (flat.replace(/ /g, '').length === 13 && rows.length === 1) {
+        said.textContent = 'The door says, on one line: ' + top + '. Everything it has, all at once.';
+      } else {
+        said.textContent = 'The door now says: ' + rows.join(' / ') + '. It will go on saying that until somebody ' +
+          (/hello/.test(flat) ? 'needs the l’s.' : /world/.test(flat) ? 'wants the milk.' : 'notices.');
+      }
+      back.hidden = !touched;
+    }
+
+    mags.forEach(function (m) {
+      var grip = null;
+      m.addEventListener('pointerdown', function (e) {
+        var box = m.getBoundingClientRect();
+        grip = [e.clientX - (box.left + box.width / 2), e.clientY - (box.top + box.height / 2)];
+        m.classList.add('held');
+        if (m.setPointerCapture) m.setPointerCapture(e.pointerId);
+        e.preventDefault(); m.focus();
+      });
+      m.addEventListener('pointermove', function (e) {
+        if (!grip) return;
+        var box = door.getBoundingClientRect();
+        place(m, (e.clientX - grip[0] - box.left) / box.width * 100, (e.clientY - grip[1] - box.top) / box.height * 100);
+      });
+      function drop() {
+        if (!grip) return;
+        grip = null; m.classList.remove('held'); touched = true; tell();
+      }
+      m.addEventListener('pointerup', drop);
+      m.addEventListener('pointercancel', drop);
+      m.addEventListener('keydown', function (e) {
+        var dx = e.key === 'ArrowLeft' ? -2 : e.key === 'ArrowRight' ? 2 : 0,
+            dy = e.key === 'ArrowUp' ? -3 : e.key === 'ArrowDown' ? 3 : 0;
+        if (!dx && !dy) return;
+        e.preventDefault();
+        place(m, parseFloat(m.style.left) + dx, parseFloat(m.style.top) + dy);
+        touched = true; tell();
+      });
+    });
+
+    back.addEventListener('click', function () {
+      mags.forEach(function (m, i) { place(m, home[i][0], home[i][1]); });
+      tell();
+    });
+    window.addEventListener('resize', function () { if (touched) tell(); });
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
