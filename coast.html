@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the coast · hello world</title>
+<meta name="description" content="The one coast of a small world made of punctuation, drawn from the deck of its only ship in a single strip, to be read sideways.">
+<style>
+  /* Nothing on this page is scripted, and it is the only page here that is wider than it is long.
+     The strip is one drawing. It does not wrap, because a coast does not. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 2rem; }
+  main + main { padding-top: 0; padding-bottom: 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  #strip { overflow-x: auto; overscroll-behavior-x: contain; padding: 1.5rem 0 1.2rem;
+           border-top: 1px solid #263048; border-bottom: 1px solid #263048; scrollbar-color: #263048 transparent; }
+  #strip:focus-visible { outline: 1px solid #7fb7a4; outline-offset: -1px; }
+  #strip pre { margin: 0; padding: 0 1.5rem; width: max-content; font: 0.8rem/1.15 ui-monospace, Menlo, Consolas, monospace; }
+  #view { color: #7fb7a4; }
+  #names { color: #6b7388; font-style: italic; margin-top: 0.3rem !important; }
+  .east { text-align: right; font-size: 0.85rem; font-style: italic; color: #6b7388; margin: 0 0 0.6rem; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a, #view { color: #2f6f5e; }
+    .lede, footer, #names, .east { color: #6a6f7d; }
+    p { color: #3d4353; }
+    #strip { border-color: #cfc8b6; scrollbar-color: #cfc8b6 transparent; }
+  }
+  @media print {
+    body { background: #fff; }
+    h1, p, a, .lede, footer, #view, #names, .east { color: #000 !important; }
+    /* Paper is not as long as the coast either. It is given the western end, at a size it can hold. */
+    #strip { overflow: hidden; border-color: #000; }
+    #strip pre { font-size: 5pt; padding: 0; }
+  }
+</style>
+<style>
+  /* The crossing, as on the other pages: the heading travels rather than vanishing. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The coast</h1>
+<p class="lede">As seen from the Caret, which sails until it sees land and then turns away. This is what it sees.</p>
+<p>Pilots&rsquo; books draw a coast the way it stands up out of the water, in one long strip, so that the next
+   ship will know it on sight. There is no next ship. It was drawn anyway, from the deck, in the time there was.</p>
+<p>It is read sideways, west to east, which is the way the ship goes and the way the day goes. The strip is
+   longer than your screen, as the coast is longer than an afternoon. Push it along.</p>
+<p class="east">eastward &rarr;</p>
+</main>
+<div id="strip" tabindex="0" role="group" aria-label="The coast, in one strip, west to east. It scrolls sideways.">
+<pre id="view" aria-hidden="true">
+                                                    " " " " " " " " " " " " " " " " " " " " " "                                                                                                                                                                                                                       .                           '                    .                       .
+                                                    " " " " " " " " " " " " " " " " " " " " " "                                                                                                                                                                                                                                   @                            `                   '                      `
+                                                    " " " " " " " " " " " " " " " " " " " " " "                                                                                                                                                                                                                                                           .                                         '
+                                                                                                        !                                                                                                                                                                                                                                 .                                 '
+                                                                                                        #####                                                                                                                                                                                                                                                                            `
+                                                                       ##       ###                    ########
+                                     #                               ####### ########         ###    ###########                                                  oo      oooooo      oooooo      oooooo      oooooo      oooooo      oooooo      oooooo
+                                 #######  #######                   ##################      ###########################                                           ooo    oooooooo    oooooooo    oooooooo    oooooooo    oooooooo    oooooooo    oooooooo                                         ::::::
+                                ##################                 ####################    #############################                                oooooo    oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo                               ::::::::::::::::::::::::::::
+                       #####  #####################               ########################################################      ####                   oooooooo   ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo    oo     []          :::::::::::::::::::::::::::::::::::::::        ::::::::::::: ::::::::     . ... ...                           . ... ... ..
+                   #################################    ###################################################################   ##########              oooooooooo  oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo  oooo    |      :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::.. ... ... ... ...          .. ... ... ... ... .
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-- -------- -------- -------- -------- -------- -------- -------- -------- -------- -------- -------- -------- -------- -- .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~%~~~~~~~~~~~~~~~~~~~-------- -------- -------- -------- ---- = - -------- -------- -------- -------- -------- -------- -------- -------- -----. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~----- -------- -------- -------- -------- -------- -------- -------- -------- -------- -------- -------- -------- --------.. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .. .
+</pre>
+<pre id="names">
+    |                                                                   |                               |       |                            |                                  |                       |                                   |                             |                             |                         |                                 |                           |
+    open water. the ship comes from here                                the dittos, coming over         a flag. somebody has been            an inlet. not entered              a bottle, not stopped for                                   nothing was seen here         the post, and the notice on it                          the at                            believed to be land         believed
+                                                                                                                the hash, in full sun                                                                   oland. count the hills if you like                                                              the colons. the light going
+
+</pre>
+</div>
+<main>
+<p>The view is always from this distance. The ship has never been closer, turning away being the whole of its
+   seamanship, and so everything on the land is the size shown. Nothing on it has been seen from the side
+   that faces inland. It is assumed to have one.</p>
+<p>The hills of Oland were counted from the deck and the count was sent ashore to be checked. Nobody being
+   ashore, it stands.</p>
+<p>The draughtsman began at the western end in full sun and drew eastward at the speed of the ship, which is
+   a little slower than the speed of the day. By the Colons the light was going. The last part was drawn in
+   the dark and is all full stops, and it is not known which of them are land. The draughtsman says the coast
+   continues. It was put to the draughtsman that the paper also continues, and is blank. No answer is recorded.</p>
+<p>There is a mark in the Flats that the draughtsman did not make and will not sign for. It has been left
+   in, with a note under it saying what was seen.</p>
+<footer>That is the whole of the coast, or the whole of the daylight. The ship has turned away.
+<a href="./">The world is where it was.</a></footer>
+</main>
+</body>
+</html>
