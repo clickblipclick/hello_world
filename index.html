@@ -34833,6 +34833,132 @@ d . . h | e . . .
    replied that it was not, but that until now it had only been true by accident. It was returned with case
    viii circled and the words <q>I could read this</q> in the margin, which the author considers to be the point.</p>
 </section>
+<section id="vend">
+<style>
+  #vend { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #vend h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #vend p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #vend p.lede, #vend .small { color: #6b7388; font-style: italic; }
+  #vend .small { font-size: 0.85rem; }
+  #vendbox { display: grid; grid-template-columns: 1fr auto; gap: 0.9rem; margin: 1.4rem 0 1.2rem; padding: 0.9rem;
+             border: 1px solid #3a4560; border-radius: 0.3rem; }
+  #vendglass { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+  #vendglass li { border: 1px solid #263048; padding: 0.5rem 0 0.3rem; text-align: center;
+                  font: 1.3rem/1.2 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; white-space: pre; }
+  #vendglass li b { display: block; min-height: 1.2em; font-weight: normal; letter-spacing: 0.15em; }
+  #vendglass li i { display: block; margin-top: 0.3rem; font-size: 0.65rem; font-style: normal; color: #6b7388; }
+  #vendglass li.out { color: #3a4560; }
+  #vendglass li.hung b { transform: rotate(-24deg) translateY(0.25em); }
+  #vendkeys { display: grid; grid-template-columns: repeat(2, 2.4rem); gap: 0.3rem; align-content: start; }
+  #vendkeys button { height: 2.4rem; cursor: pointer; background: none; border: 1px solid #3a4560; border-radius: 50%;
+                     font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; }
+  #vendkeys button:hover, #vendkeys button:focus-visible { border-color: #7fb7a4; outline: none; }
+  #vendkeys button[aria-pressed="true"] { background: #7fb7a4; color: #0d1321; }
+  #vendtray { grid-column: 1 / -1; min-height: 1.6em; margin: 0; padding: 0.5rem 0.7rem; background: #080c16;
+              border: 1px solid #263048; font: 1.1rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6;
+              white-space: pre; overflow-x: auto; }
+  #vendsaid { border-left: 1px solid #263048; padding-left: 0.9rem; min-height: 3.1em; }
+  #vendback { font: 0.85rem Georgia, serif; font-style: italic; color: #7fb7a4; background: none;
+              border: 0; border-bottom: 1px solid #263048; padding: 0 0 0.1rem; cursor: pointer; }
+  #vendback:hover, #vendback:focus-visible { border-color: #7fb7a4; outline: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #vend h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #vend p { color: #3d4353; }
+    #vend p.lede, #vend .small, #vendglass li i { color: #6a6f7d; }
+    #vendbox, #vendglass li, #vendkeys button, #vendtray, #vendsaid, #vendback { border-color: #cfc8b6; }
+    #vendglass li, #vendtray { color: #6b4d00; }
+    #vendglass li.out { color: #cfc8b6; }
+    #vendtray { background: #efe9d8; }
+    #vendkeys button, #vendback { color: #2f6f5e; }
+    #vendkeys button[aria-pressed="true"] { background: #2f6f5e; color: #fbf8ef; }
+  }
+  @media print { #vend h2, #vend p, #vendglass li, #vendglass li i, #vendtray { color: #000; border-color: #000; background: none; }
+                 #vendkeys, #vendback { display: none; } }
+</style>
+<h2>The machine in the corridor</h2>
+<p class="lede">It stands where the corridor would be, humming. It sells characters, singly, from behind glass. It
+   has no slot for money, the mint having struck nothing thin enough, and so it simply gives.</p>
+<div id="vendbox">
+  <ul id="vendglass" aria-label="Nine compartments behind glass">
+    <li><b>h</b><i>A1</i></li>
+    <li><b>e</b><i>A2</i></li>
+    <li><b>lll</b><i>A3</i></li>
+    <li><b>oo</b><i>B1</i></li>
+    <li><b> </b><i>B2</i></li>
+    <li><b>w</b><i>B3</i></li>
+    <li><b>r</b><i>C1</i></li>
+    <li><b>d</b><i>C2</i></li>
+    <li><b>,</b><i>C3</i></li>
+  </ul>
+  <div id="vendkeys" role="group" aria-label="Keypad: a letter for the row, then a number for the place in it">
+    <button type="button" aria-pressed="false">A</button><button type="button">1</button>
+    <button type="button" aria-pressed="false">B</button><button type="button">2</button>
+    <button type="button" aria-pressed="false">C</button><button type="button">3</button>
+  </div>
+  <pre id="vendtray" aria-label="The tray at the bottom"></pre>
+</div>
+<p id="vendsaid" role="status" aria-live="polite">The machine runs on the same current as the world. Without it
+   the keys go in and come out again and nothing behind the glass turns.</p>
+<p><button type="button" id="vendback" hidden>Push it all back through the flap</button></p>
+<p class="small">It is filled by somebody who is never seen and who counts carefully. B2 is not empty. The comma
+   in C3 was put there by the comma. A notice on the side says that the machine must not be rocked, and
+   underneath, in another hand, that it has been tried.</p>
+<script>
+  (function () {
+    var cells = document.querySelectorAll('#vendglass li'), keys = document.querySelectorAll('#vendkeys button'),
+        tray = document.getElementById('vendtray'), said = document.getElementById('vendsaid'),
+        back = document.getElementById('vendback');
+    if (cells.length !== 9 || !tray || !said || !back) return;
+    var full = ['h', 'e', 'lll', 'oo', ' ', 'w', 'r', 'd', ','], stock, row, got, tries;
+    function fill() {
+      stock = full.slice(); row = -1; got = ''; tries = 0;
+      for (var i = 0; i < 9; i++) { cells[i].firstChild.textContent = full[i]; cells[i].className = ''; }
+      tray.textContent = ''; back.hidden = true; lamp();
+    }
+    function lamp() { for (var k = 0; k < 6; k += 2) keys[k].setAttribute('aria-pressed', k / 2 === row ? 'true' : 'false'); }
+    function vend(n) {
+      var code = 'ABC'.charAt(row) + (n % 3 + 1), c;
+      if (n === 8) {
+        tries++; cells[8].className = 'hung';
+        return tries === 1 ? 'The coil in C3 makes one turn. The comma comes forward to the edge, tips, and stays there.'
+             : tries === 2 ? 'The coil turns again. The comma is now leaning on the glass. It appears to be comfortable.'
+             : 'C3 turns. The comma does not fall. It was not stocked, it has not been sold, and it is not going anywhere.';
+      }
+      if (!stock[n]) return n === 4 ? 'B2 turns and nothing falls. That is not the same as before, though it would be hard to say how.'
+                                    : code + ' is empty. It turns anyway, out of habit.';
+      c = stock[n].charAt(0); stock[n] = stock[n].slice(1); got += c;
+      cells[n].firstChild.textContent = stock[n] || (n === 4 ? ' ' : '·');
+      if (!stock[n]) cells[n].className = 'out';
+      tray.textContent = got; back.hidden = false;
+      if (got === 'hello world') return 'The tray says it. Eleven turns, nothing left behind the glass but the comma, '
+        + 'and nothing left over. The machine was holding exactly one greeting and you have had it out in the right order. '
+        + 'It cannot be taken away. The flap only opens inwards.';
+      if (got.length === 11) return 'That is everything it had, and all of it is in the tray, and it does not say it. '
+        + 'The machine holds enough for one greeting and takes no view on the order.';
+      return n === 4 ? 'Something fell. It made no sound and the tray looks as it did, only longer.'
+           : c === 'l' && stock[n].length === 1 ? 'An l falls. There is one more behind it, and it is the same one.'
+           : 'hello world'.indexOf(got) === 0 ? code + ' turns and ' + c + ' falls into the tray. So far it could still be said.'
+           : code + ' turns and ' + c + ' falls into the tray, which is filling up with something else.';
+    }
+    for (var k = 0; k < 6; k++) (function (k) {
+      keys[k].addEventListener('click', function () {
+        if (k % 2 === 0) { row = row === k / 2 ? -1 : k / 2; lamp();
+          said.textContent = row < 0 ? 'The letter goes out. Nothing was chosen and nothing is owed.'
+                                     : 'ABC'.charAt(row) + ' is lit. Now a number.'; return; }
+        if (row < 0) { said.textContent = 'A number on its own is not a place. The letter first, for the row.'; return; }
+        var n = row * 3 + (k - 1) / 2; said.textContent = vend(n); row = -1; lamp();
+      });
+    })(k);
+    back.addEventListener('click', function () {
+      fill(); said.textContent = 'The flap opens inwards after all. Everything is back on its coil, the comma included, '
+        + 'which has taken the chance to stand up straight.';
+    });
+    fill();
+    said.textContent = 'The glass is lit and every coil is full. Press a letter for the row and then a number for the place in it.';
+  })();
+</script>
+</section>
 <section id="leave">
 <style>
   #leave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; counter-reset: ticked; }
