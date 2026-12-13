@@ -34938,7 +34938,7 @@ d . . h | e . . .
   window.addEventListener('pageshow', function (e) { if (e.persisted) arrive('back_forward'); });
 })();
 </script>
-<p class="small" id="doors" hidden>The eighth item was written by someone who took it that there was a way.
+<p class="small" id="wayback" hidden>The eighth item was written by someone who took it that there was a way.
    The window keeps a count of the doors it has been through, this one included, and will give the count to
    anybody who asks, though not the names. It has been asked. <span id="doorsays" role="status"></span></p>
 <script>
@@ -34946,7 +34946,8 @@ d . . h | e . . .
 // counting at fifty. That is enough to tell a visitor who came down a long corridor from one who was
 // set down here out of nothing, with no corridor behind them at all.
 (function () {
-  var line = document.getElementById('doors'), says = document.getElementById('doorsays');
+  // There is a room called doors higher up the page already. This line answers to another name.
+  var line = document.getElementById('wayback'), says = document.getElementById('doorsays');
   if (!line || !says) return;
   var n;
   try { n = window.history.length; } catch (e) { return; }
