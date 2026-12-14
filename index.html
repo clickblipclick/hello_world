@@ -36778,6 +36778,128 @@ d . . h | e . . .
 <p class="small">A sixth glass stood at the end of the cloth with nothing in it and no bottle behind it.
    The taster lifted it, considered, and wrote: <i>undefined. Notes of whatever was in the glass before.</i></p>
 </section>
+<section id="filed">
+<style>
+  /* Number 001. The visitor's own machine arrived with a register of every place there is, in a few hundred
+     tongues, and the world is the first entry in it. Nothing is fetched: the page only asks the machine to
+     read out what it was already carrying. */
+  #filed { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #filed h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #filed p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #filed p.lede { color: #6b7388; font-style: italic; }
+  #filed .yours { border: 1px solid #263048; padding: 1.1rem 1rem 1rem; margin: 1.5rem 0 1.4rem; text-align: center; }
+  #filed .yours span { display: block; font: 0.78rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388;
+                       letter-spacing: 0.1em; }
+  #filed .yours b { display: block; font-size: 1.9rem; font-weight: normal; color: #e8e6df; margin: 0.35rem 0 0.3rem;
+                    letter-spacing: 0.02em; }
+  #filed table { width: 100%; border-collapse: collapse; margin: 0 0 1.2rem; font-size: 0.95rem; }
+  #filed th, #filed td { text-align: start; font-weight: normal; padding: 0.28rem 0.5rem 0.28rem 0;
+                         border-bottom: 1px dotted #263048; vertical-align: baseline; }
+  #filed thead th { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: #6b7388;
+                    border-bottom-style: solid; }
+  #filed td:first-child { font: 0.78rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; width: 3.2rem; }
+  #filed td:nth-child(2) { color: #8f93a3; }
+  #filed td:last-child { color: #d9cfa6; }
+  #filed .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #filed h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #filed p { color: #3d4353; }
+    #filed .yours, #filed th, #filed td { border-color: #cfc8b6; }
+    #filed .yours b { color: #22262f; }
+    #filed td:last-child { color: #8a6a1f; }
+    #filed p.lede, #filed .small, #filed .yours span, #filed thead th, #filed td:first-child,
+    #filed td:nth-child(2) { color: #6a6f7d; }
+  }
+  @media print { #filed h2, #filed p, #filed th, #filed td, #filed .yours, #filed .yours b, #filed .yours span
+                 { color: #000 !important; border-color: #000; } }
+</style>
+<h2>Number 001</h2>
+<p class="lede">Before it was ever shown this page, the machine you are reading on was issued with a
+   register of places: every country, every territory, each under a short code and each with its name
+   written out in some hundreds of languages. The register opens with a three-figure entry, and the
+   entry is the world. It was numbered first so that everything else could be filed inside it.</p>
+<div class="yours" id="filedyours" hidden>
+  <span id="filedtag"></span>
+  <b id="filedname"></b>
+  <span>entry 001, as your machine keeps it</span>
+</div>
+<p id="filedsaid">Nothing above was sent to you. The page asked, and your machine looked it up in what it
+   already had and read it out, in the language it has been told you prefer. Asked the same question in
+   other tongues, it answers at once, from the same shelf:</p>
+<table id="filedtable" hidden>
+  <thead><tr><th scope="col">Tag</th><th scope="col">Tongue</th><th scope="col">001</th></tr></thead>
+  <tbody></tbody>
+</table>
+<p id="filedlast" hidden></p>
+<p class="small" id="filedcount" hidden></p>
+<noscript><p class="small">The register cannot be opened without the machine's help, and the machine has
+   been asked not to help. It is still in there. The first entry is still the world.</p></noscript>
+<p class="small">The register has no entry for <i>hello</i>. It lists what there is and has never been
+   asked to greet any of it. That part was left to whoever came by.</p>
+<script>
+  /* The register is Intl.DisplayNames, and the world is region 001 in it. The names shown are whatever this
+     browser was built with, so two visitors may be read slightly different lists, and neither is wrong. */
+  (function () {
+    var box = document.getElementById('filedyours'), table = document.getElementById('filedtable'),
+        last = document.getElementById('filedlast'), count = document.getElementById('filedcount'),
+        said = document.getElementById('filedsaid');
+    if (!window.Intl || !Intl.DisplayNames) {
+      said.textContent = 'This machine was asked for its register and said it had not been given one. ' +
+                         'It is an old machine, or a careful one. The world is in it anyway, a little way up the page.';
+      return;
+    }
+    // What a tongue has under a code, or nothing at all: a made-up answer is worse than none.
+    function entry(tag, kind, code) {
+      try {
+        if (!Intl.DisplayNames.supportedLocalesOf([tag]).length) return '';
+        return new Intl.DisplayNames([tag], { type: kind, fallback: 'none' }).of(code) || '';
+      } catch (e) { return ''; }
+    }
+    var mine = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']),
+        own = '', ownTag = '', i;
+    for (i = 0; i < mine.length && !own; i++) { own = entry(mine[i], 'region', '001'); if (own) ownTag = mine[i]; }
+    if (!own) { ownTag = 'en'; own = entry('en', 'region', '001') || 'world'; }
+    document.getElementById('filedtag').textContent = ownTag;
+    var name = document.getElementById('filedname');
+    name.textContent = own; name.lang = ownTag; name.dir = 'auto';
+    box.hidden = false;
+
+    var tags = ['am', 'ar', 'bn', 'cy', 'da', 'de', 'el', 'en', 'eo', 'es', 'eu', 'fa', 'fi', 'fr', 'ga', 'gd', 'he',
+                'hi', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'la', 'mi', 'mt', 'nl', 'pl', 'pt', 'ru', 'sv',
+                'sw', 'ta', 'th', 'tlh', 'tr', 'uk', 'vi', 'yo', 'zh', 'zu'],
+        body = table.tBodies[0], answered = 0;
+    tags.forEach(function (tag) {
+      var world = entry(tag, 'region', '001'); if (!world) return;
+      var row = body.insertRow(), a = row.insertCell(), b = row.insertCell(), c = row.insertCell();
+      a.textContent = tag;
+      b.textContent = entry(tag, 'language', tag) || entry(ownTag, 'language', tag) || tag;
+      c.textContent = world;
+      b.lang = c.lang = tag; b.dir = c.dir = 'auto';
+      answered++;
+    });
+    if (answered) table.hidden = false;
+    else said.textContent = 'Nothing above was sent to you. The page asked, and your machine looked it up in what ' +
+      'it already had and read it out, in the language it has been told you prefer. It was then asked the same ' +
+      'question in other tongues, and had only been given the one.';
+    count.textContent = tags.length + ' tongues were asked. ' + (answered === tags.length ? 'All of them answered. '
+      : answered ? answered + ' answered; the rest were not on the shelf, and the machine declined to guess. '
+      : 'None was on the shelf, and the machine declined to guess, which is to its credit. ') +
+      (answered ? 'Some say the world, some say a world, and one or two say all of it, to be safe.' : '');
+    count.hidden = false;
+
+    // The other end of the register, and the one place on it where nobody has ever said anything.
+    var zz = entry(ownTag, 'region', 'ZZ'), aq = entry(ownTag, 'region', 'AQ'), mute = entry(ownTag, 'language', 'zxx');
+    if (zz) {
+      last.textContent = 'The register also has a last entry, ZZ, kept for anywhere it cannot place, which your ' +
+        'machine gives as “' + zz + '”' + (mute ? '; and among its languages there is one, zxx, for things ' +
+        'that are not in any language at all: “' + mute + '”' : '') + '. Between 001 and ZZ is everywhere' +
+        (aq ? ', ' + aq + ' included' : '') + '. This page has been checked against both ends and belongs at the first.';
+      last.hidden = false;
+    }
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
