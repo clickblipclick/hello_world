@@ -41250,5 +41250,75 @@ d . . h | e . . .
     wait();
   })();
 </script>
+<style>
+  #sky u { position: absolute; left: 0; top: 0; text-decoration: none; white-space: pre; opacity: 0;
+           transition: opacity 9s ease-in-out; }
+  @media not screen { #sky u { display: none; } }
+</style>
+<script>
+  /* The bow. The nights have had everything so far: the stars, the curtain, the ones that fall. This is the
+     day's, and there is one of it. Some time after a visitor has arrived by daylight, and not soon, a bow
+     may stand over the world for about a minute and go. It is in seven bands, as they are, and since
+     nothing here has ever been told apart by colour they are told apart by their marks, the heaviest on
+     the outside and the faintest within, where a bow is faintest too. Often it is only a part: one foot,
+     or the top with nothing holding it up. Its ends are never seen to touch anything, there being nothing
+     for them to touch.
+     A bow is not a thing in a place. It is an angle, kept between a light, some rain and somebody looking,
+     and nobody else can stand in it. So this one is not dealt from the seed the stars were dealt from, and
+     is not the same for everyone. The light is the one you are reading by. The rain is not shown. There is
+     one to a visit at the most, most visits have none, and a visitor who looks away for the minute has not
+     missed it, in the strict sense, it having not been there for them. */
+  (function () {
+    var sky = document.getElementById('sky'), world = document.getElementById('globe');
+    if (!sky || !world) return;
+    var MARKS = '#%=+:-.', seen = false;
+    function day() { var h = new Date().getHours(); return h >= 7 && h < 17; }
+    function bow() {
+      var gw = world.offsetWidth, cx = world.offsetLeft + gw / 2, cy = world.offsetTop + world.offsetHeight / 2,
+          R = Math.min(gw * 0.95, cy - 6);
+      // It needs a world to stand over and some sky to stand in, and goes without if it has neither.
+      if (gw < 100 || R < gw * 0.7) return false;
+      var u = document.createElement('u');
+      u.textContent = '##########';
+      sky.appendChild(u);
+      var cw = u.offsetWidth / 10, ch = u.offsetHeight;
+      if (!cw || !ch) { sky.removeChild(u); return false; }
+      // Which part of it is there: all of it, the western foot, the eastern foot, or the crown alone.
+      var part = Math.random(), lo = 0, hi = Math.PI;
+      if (part < 0.2) lo = Math.PI * 0.55;
+      else if (part < 0.4) hi = Math.PI * 0.45;
+      else if (part < 0.55) { lo = Math.PI * 0.28; hi = Math.PI * 0.72; }
+      var rows = [], r, c, nr = Math.ceil(R / ch), nc = Math.ceil(2 * R / cw);
+      for (r = 0; r < nr; r++) {
+        var line = '';
+        for (c = 0; c < nc; c++) {
+          var x = (c + 0.5) * cw - R, y = R - (r + 0.5) * ch, k = Math.floor((R - Math.sqrt(x * x + y * y)) / ch),
+              a = Math.atan2(y, x), edge = Math.min(a - lo, hi - a) / 0.3;
+          // Toward its ends it thins and gives out, a mark at a time.
+          line += k >= 0 && k < 7 && edge > 0 && Math.random() < edge * 1.15 ? MARKS.charAt(k) : ' ';
+        }
+        rows.push(line.replace(/ +$/, ''));
+      }
+      u.textContent = rows.join('\n');
+      u.style.left = (cx - R).toFixed(1) + 'px';
+      u.style.top = (cy - R).toFixed(1) + 'px';
+      u.offsetWidth;
+      u.style.opacity = '0.42';
+      setTimeout(function () {
+        u.style.opacity = '0';
+        setTimeout(function () { if (u.parentNode) sky.removeChild(u); }, 9500);
+      }, 50000 + Math.random() * 40000);
+      return true;
+    }
+    function wait(ms) {
+      setTimeout(function () {
+        if (seen) return;
+        if (day() && !document.hidden && bow()) { seen = true; return; }
+        wait(60000 + Math.random() * 240000);
+      }, ms);
+    }
+    wait(90000 + Math.random() * 390000);
+  })();
+</script>
 </body>
 </html>
