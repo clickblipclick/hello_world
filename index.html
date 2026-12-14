@@ -36250,6 +36250,136 @@ d . . h | e . . .
 <p class="small">The comma between the two words was asked to take part and pointed out, correctly, that
    it has no letters at all and would have had to come before the beginning.</p>
 </section>
+<section id="appointed">
+<style>
+  /* The appointment. A time of day is asked for and written in the visitor's own book, on the visitor's
+     side of the glass; the world keeps no diary and could not be trusted with one. */
+  #appointed { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #appointed h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #appointed p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #appointed p.lede { color: #6b7388; font-style: italic; }
+  #appointed form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin: 1.5rem 0 1.2rem; }
+  #appointed label { font-size: 0.95rem; color: #b9b6ac; }
+  #appointed input { font: 1rem ui-monospace, Menlo, Consolas, monospace; color: #e6dfc4; background: transparent;
+                     border: 0; border-bottom: 1px solid #6b7388; padding: 0.2rem 0.1rem; color-scheme: dark; }
+  #appointed button { font: 0.9rem Georgia, serif; color: #7fb7a4; background: none; border: 1px solid #263048;
+                      padding: 0.3rem 0.8rem; cursor: pointer; }
+  #appointed button:hover, #appointed button:focus-visible { border-color: #7fb7a4; }
+  #appointed .card { border: 1px solid #263048; padding: 1rem 1.1rem 0.2rem; margin: 0 0 1.2rem; }
+  #appointed .card p { color: #e6dfc4; }
+  #appointed .card p.kept { font-size: 1.6rem; letter-spacing: 0.04em; text-align: center; color: #e8e6df;
+                            margin: 0.4rem 0 1rem; }
+  #appointed .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #appointed h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #appointed p, #appointed label { color: #3d4353; }
+    #appointed input { color: #22262f; border-color: #6a6f7d; color-scheme: light; }
+    #appointed button { color: #2f6f5e; border-color: #cfc8b6; }
+    #appointed .card { border-color: #cfc8b6; }
+    #appointed .card p, #appointed .card p.kept { color: #22262f; }
+    #appointed p.lede, #appointed .small { color: #6a6f7d; }
+  }
+  @media print { #appointed h2, #appointed p, #appointed .card p { color: #000; border-color: #000; }
+                 #appointed form { display: none; } #appointed .card { border-color: #000; } }
+</style>
+<h2>The appointment</h2>
+<p class="lede">The world may be seen at any hour without notice, and nearly always is. It has never once
+   been expected anywhere, or expected anyone. This can be put right.</p>
+<p>Name a time of day. The world will be here at that time, and so, it is hoped, will you. It asks you to
+   understand that it cannot come to the door, having no door and being unable to leave off turning, and
+   that when the moment arrives it will show its gladness in the only way open to it, which is to say what
+   it was already saying.</p>
+<form hidden>
+  <label for="appointed-at">Expect me at</label>
+  <input type="time" id="appointed-at" required>
+  <button type="submit">make the appointment</button>
+  <button type="button" hidden>call it off</button>
+</form>
+<div class="card" role="status" hidden></div>
+<noscript><p class="small">The appointments book is kept by a script, and the script is not in today. You
+   may still turn up at a time of your own choosing and tell nobody; the world will be just as much here.</p></noscript>
+<p class="small">The appointment is daily, there being no way to tell a world which day you meant. Five
+   minutes' grace is allowed, on either party's clock, of which there is one, and it is yours.</p>
+<script>
+  /* The appointment. A time is kept in the visitor's own storage, with the moment it first falls due, the
+     day it was last kept, and how many times. Nothing rings. The card is looked at again every quarter of
+     a minute while the page is being looked at, and says one of four things: that you are expected, that
+     you are here, that you were here, or that you were not. */
+  (function () {
+    var sec = document.getElementById('appointed');
+    if (!sec) return;
+    var form = sec.querySelector('form'), at = form.querySelector('input'), off = form.querySelector('button[type="button"]'),
+        card = sec.querySelector('.card'), GRACE = 5 * 60000, book = null, shown = '';
+    try { book = JSON.parse(localStorage.getItem('appointed') || 'null'); } catch (e) {}
+    if (!book || !/^\d\d:\d\d$/.test(book.t || '')) book = null;
+    form.hidden = false;
+    function save() { try { book ? localStorage.setItem('appointed', JSON.stringify(book)) : localStorage.removeItem('appointed'); } catch (e) {} }
+    function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+    function due() { var d = new Date(), p = book.t.split(':'); d.setHours(+p[0], +p[1], 0, 0); return d.getTime(); }
+    function span(ms) {
+      var m = Math.max(1, Math.round(ms / 60000)), h = Math.floor(m / 60), out = [];
+      m -= h * 60;
+      if (h) out.push(h + (h === 1 ? ' hour' : ' hours'));
+      if (m || !h) out.push(m + (m === 1 ? ' minute' : ' minutes'));
+      return out.join(' and ');
+    }
+    function times(n) { return n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times'; }
+    function say(key, lines, kept) {
+      if (key === shown) return;
+      shown = key;
+      card.textContent = '';
+      lines.forEach(function (line, i) {
+        var p = document.createElement('p');
+        if (kept && i === 0) p.className = 'kept';
+        p.textContent = line;
+        card.appendChild(p);
+      });
+      card.hidden = !lines.length;
+    }
+    function look() {
+      off.hidden = !book;
+      if (!book) { say('none', []); return; }
+      var now = Date.now(), t = due(), late = now - t;
+      if (now < book.from || late < 0) {
+        var wait = (now < book.from ? book.from : t) - now;
+        say('due' + Math.round(wait / 60000), ['You are expected at ' + book.t + ', which is in ' + span(wait) + '.',
+          'The world is not getting ready. It looks now exactly as it will then, and has asked that this not be taken ' +
+          'as indifference.']);
+      } else if (late < GRACE && book.kept !== today()) {
+        book.kept = today(); book.n = (book.n || 0) + 1; save();
+        look();
+      } else if (book.kept === today()) {
+        say('kept' + (late < GRACE), late < GRACE
+          ? ['hello world', 'It is ' + book.t + ' and you are here, and so is it. That is the whole of the appointment. ' +
+             'It has been kept ' + times(book.n) + ', and stands again for tomorrow.']
+          : ['Kept, at ' + book.t + ' today, by both parties. Kept ' + times(book.n) + ' in all. It stands again for tomorrow, ' +
+             'at the same time, the world having no other time free and no other time taken.']);
+      } else {
+        say('missed' + Math.round(late / 60000), ['You were expected at ' + book.t + '. The world waited ' + span(late) +
+          ', which it did by turning, and is waiting still, in the same manner.',
+          'Nothing is held against you. It was said at the hour all the same, to the room. The appointment stands for tomorrow.']);
+      }
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!/^\d\d:\d\d/.test(at.value)) return;
+      book = { t: at.value.slice(0, 5), kept: '', n: 0 };
+      // An appointment made for a time already gone by today is for tomorrow, and nobody has missed anything.
+      var t = due();
+      book.from = t < Date.now() - GRACE ? t + 864e5 : t;
+      save(); shown = ''; look();
+    });
+    off.addEventListener('click', function () {
+      book = null; save(); at.value = ''; shown = ''; look();
+    });
+    if (book) at.value = book.t;
+    look();
+    setInterval(function () { if (!document.hidden) look(); }, 15000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) look(); });
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
