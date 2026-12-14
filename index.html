@@ -36380,6 +36380,132 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="folded">
+<style>
+  /* The folded strip. A strip of paper with the greeting on it, a word at each end, is folded in half and
+     in half again, always the same way, and then let open until every crease stands at a right angle. The
+     figure is not stored anywhere; it is worked out from the number of folds each time it is asked for. */
+  #folded { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #folded h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #folded p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #folded p.lede { color: #6b7388; font-style: italic; }
+  #folded svg { display: block; width: 100%; height: auto; aspect-ratio: 1; margin: 1.4rem 0 1rem; }
+  #folded svg path { fill: none; stroke: #d9cfa6; stroke-linejoin: round; stroke-linecap: round;
+                     vector-effect: non-scaling-stroke; stroke-width: 1.4; }
+  #folded svg circle { fill: #7fb7a4; }
+  #folded svg text { fill: #7fb7a4; font-family: Georgia, serif; font-style: italic; }
+  #folded .hands { display: flex; flex-wrap: wrap; gap: 0.6rem 0.9rem; margin: 0 0 1.1rem; }
+  #folded button { font: 0.9rem Georgia, serif; color: #7fb7a4; background: none; border: 1px solid #263048;
+                   padding: 0.45em 0.9em; cursor: pointer; }
+  #folded button:hover, #folded button:focus-visible { border-color: #7fb7a4; outline: none; }
+  #folded button:disabled { color: #6b7388; cursor: default; border-color: #263048; }
+  #folded output { display: block; min-height: 3.1em; font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace;
+                   letter-spacing: 0.04em; color: #d9cfa6; margin: 0 0 1.2rem; }
+  #folded .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #folded h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #folded p { color: #3d4353; }
+    #folded svg path { stroke: #7a6a2b; }
+    #folded svg circle, #folded svg text { fill: #2f6f5e; }
+    #folded button { color: #2f6f5e; border-color: #cfc8b6; }
+    #folded button:disabled { color: #6a6f7d; }
+    #folded output { color: #7a6a2b; }
+    #folded p.lede, #folded .small { color: #6a6f7d; }
+  }
+  @media print { #folded h2, #folded p, #folded output { color: #000; border-color: #000; }
+                 #folded svg path { stroke: #000; } #folded svg circle, #folded svg text { fill: #000; }
+                 #folded .hands { display: none; } }
+</style>
+<h2>The folded strip</h2>
+<p class="lede">Take a long strip of paper. Write <i>hello</i> at one end and <i>world</i> at the other.
+   Fold it in half, so that the two words meet. Fold what you have in half again, the same way. Go on
+   until the paper refuses.</p>
+<p>Then let go of it, and open every crease to a square corner and no further. What stands on the table
+   is drawn below. The paper here does not refuse until the twelfth fold, which is five or six more than
+   any paper you have.</p>
+<svg id="folded-figure" role="img" aria-labelledby="folded-says" viewBox="0 0 10 10"></svg>
+<div class="hands">
+  <button type="button" id="folded-more">Fold it again</button>
+  <button type="button" id="folded-less">Undo a fold</button>
+  <button type="button" id="folded-flat">Lay it flat</button>
+</div>
+<output id="folded-says" aria-live="polite">The strip is lying flat, with a word at each end, waiting for a pair of hands.</output>
+<p>It turns left and right in an order that looks like indecision and is not: the middle crease always
+   turns one way, and each half is the fold before, one of them walked backwards. It comes back to
+   corners it has already visited and touches them, and it never once crosses itself, which is more than
+   can be said for most routes between two words. The corners are drawn a little cut so that this can be
+   checked.</p>
+<p>Every fold brings <i>hello</i> and <i>world</i> closer together across the table, while the way
+   between them along the paper stays exactly as long as it was. At twelve folds the paper would be
+   four thousand and ninety-six sheets thick, and the comma, which was written in the middle, is under
+   all of them.</p>
+<p class="small">Given folds without end the strip would stop being a line and fill in a piece of the
+   table completely, with a coastline to it. This has been looked into and the supply of folds is
+   limited to twelve.</p>
+<script>
+  (function () {
+    var svg = document.getElementById('folded-figure'), says = document.getElementById('folded-says'),
+        more = document.getElementById('folded-more'), less = document.getElementById('folded-less'),
+        flat = document.getElementById('folded-flat');
+    if (!svg || !says || !more) return;
+    var NS = 'http://www.w3.org/2000/svg', MOST = 12, folds = 0,
+        words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+    try { folds = Math.min(MOST, Math.max(0, parseInt(sessionStorage.getItem('folded'), 10) || 0)); } catch (e) {}
+    function draw() {
+      var n = 1 << folds, x = 0, y = 0, dx = 1, dy = 0, pts = [[0, 0]], i, t;
+      for (i = 1; i <= n; i++) {
+        x += dx; y += dy; pts.push([x, y]);
+        if (i < n) {
+          // The crease after the i-th length: which way it turns is settled by the bit above i's lowest set bit.
+          t = ((i & -i) << 1) & i ? 1 : -1;
+          var ox = dx; dx = -dy * t; dy = ox * t;
+        }
+      }
+      var minx = 0, maxx = 0, miny = 0, maxy = 0;
+      for (i = 0; i <= n; i++) {
+        minx = Math.min(minx, pts[i][0]); maxx = Math.max(maxx, pts[i][0]);
+        miny = Math.min(miny, pts[i][1]); maxy = Math.max(maxy, pts[i][1]);
+      }
+      var size = Math.max(maxx - minx, maxy - miny, 1) * 1.36,
+          cx = (minx + maxx) / 2, cy = (miny + maxy) / 2, cut = folds ? 0.22 : 0, d = 'M0 0';
+      for (i = 1; i < n; i++) {
+        var a = pts[i - 1], b = pts[i], c = pts[i + 1];
+        d += 'L' + (b[0] + (a[0] - b[0]) * cut).toFixed(2) + ' ' + (b[1] + (a[1] - b[1]) * cut).toFixed(2) +
+             'L' + (b[0] + (c[0] - b[0]) * cut).toFixed(2) + ' ' + (b[1] + (c[1] - b[1]) * cut).toFixed(2);
+      }
+      d += 'L' + pts[n][0] + ' ' + pts[n][1];
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.setAttribute('viewBox', [cx - size / 2, cy - size / 2, size, size].join(' '));
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d);
+      svg.appendChild(path);
+      [[pts[0], 'hello'], [pts[n], 'world']].forEach(function (end, k) {
+        var dot = document.createElementNS(NS, 'circle'), label = document.createElementNS(NS, 'text');
+        dot.setAttribute('cx', end[0][0]); dot.setAttribute('cy', end[0][1]); dot.setAttribute('r', size * 0.011);
+        // The labels are kept from sitting on each other when the ends come close: one above, one below.
+        label.setAttribute('x', end[0][0]); label.setAttribute('y', end[0][1] + size * (k ? 0.062 : -0.03));
+        label.setAttribute('font-size', size * 0.042); label.setAttribute('text-anchor', 'middle');
+        label.textContent = end[1];
+        svg.appendChild(dot); svg.appendChild(label);
+      });
+      var apart = 100 * Math.pow(Math.SQRT1_2, folds);
+      says.textContent = folds === 0
+        ? 'No folds. No creases. The two words are as far apart as the paper allows.'
+        : words[folds].charAt(0).toUpperCase() + words[folds].slice(1) + (folds === 1 ? ' fold, ' : ' folds, ') +
+          (n - 1) + (n === 2 ? ' crease, ' : ' creases, ') + n + ' thicknesses in the hand. Across the table the two words are now ' +
+          (apart >= 10 ? apart.toFixed(0) : apart.toFixed(1)) + ' per cent of the strip apart; along the paper, 100.';
+      more.disabled = folds >= MOST; less.disabled = flat.disabled = folds <= 0;
+      if (folds >= MOST) says.textContent += ' The paper refuses.';
+      try { sessionStorage.setItem('folded', folds); } catch (e) {}
+    }
+    more.addEventListener('click', function () { if (folds < MOST) { folds++; draw(); } });
+    less.addEventListener('click', function () { if (folds > 0) { folds--; draw(); } });
+    flat.addEventListener('click', function () { folds = 0; draw(); });
+    draw();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
