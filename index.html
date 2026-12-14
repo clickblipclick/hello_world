@@ -37162,6 +37162,135 @@ d . . h | e . . .
 <p class="small">The line about the comma is the only one that is not about anything moving. It was
    placed third and comes back second from the end, which is as far as it has ever been asked to go.</p>
 </section>
+<section id="msg">
+<style>
+  /* The poster. One sheet, pinned up crooked, with a fringe of nine tabs cut along the bottom for taking. */
+  #msg { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #msg h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #msg p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #msg p.lede { color: #6b7388; font-style: italic; }
+  #msg .sheet { position: relative; max-width: 19rem; margin: 2.2rem auto 2rem; padding: 1.6rem 0 0;
+                background: #e9e2cf; color: #23201a; transform: rotate(-1.4deg);
+                box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.45); }
+  #msg .sheet::before { content: ""; position: absolute; left: 50%; top: 0.45rem; width: 0.6rem; height: 0.6rem;
+                        margin-left: -0.3rem; border-radius: 50%; background: #a8332e;
+                        box-shadow: 0.08rem 0.12rem 0 rgba(0, 0, 0, 0.35); }
+  #msg .sheet h3 { margin: 0.4rem 0 0; font: bold 2.6rem/1 Georgia, serif; letter-spacing: 0.18em;
+                   text-indent: 0.18em; text-align: center; color: #a8332e; }
+  #msg .sheet p { color: inherit; font-size: 0.9rem; line-height: 1.45; margin: 0 1.3rem 0.7rem; }
+  #msg .sheet p.what { font-size: 1.3rem; text-align: center; font-style: italic; margin: 0.3rem 1.3rem 0.9rem;
+                       padding-bottom: 0.8rem; border-bottom: 3px double #23201a; }
+  #msg .sheet b { font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; }
+  #msg .fringe { display: flex; margin-top: 1.1rem; border-top: 1px dashed #8d8672; }
+  #msg .fringe button { flex: 1 1 0; min-width: 0; height: 7.4rem; padding: 0.5rem 0; margin: 0; cursor: pointer;
+                        writing-mode: vertical-rl; font: 0.72rem ui-monospace, Menlo, Consolas, monospace;
+                        letter-spacing: 0.04em; color: #23201a; background: #e9e2cf; border: 0;
+                        border-left: 1px dashed #8d8672; border-radius: 0; transform-origin: 50% 0; }
+  #msg .fringe button:first-child { border-left: 0; }
+  #msg .fringe button:hover, #msg .fringe button:focus-visible { background: #d9cfa6; outline: none; }
+  #msg .fringe button.gone { visibility: hidden; animation: msgfall 0.7s ease-in; }
+  @keyframes msgfall { 0% { visibility: visible; transform: none; opacity: 1; }
+                       25% { visibility: visible; transform: rotate(7deg); opacity: 1; }
+                       100% { visibility: visible; transform: translateY(9rem) rotate(38deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #msg .fringe button.gone { animation: none; } }
+  #msg output { display: block; min-height: 3.2em; font-size: 0.85rem; line-height: 1.55; color: #7fb7a4;
+                font-family: ui-monospace, Menlo, Consolas, monospace; margin: 0 0 0.9rem; }
+  #msg .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #msg h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #msg p { color: #3d4353; }
+    #msg p.lede, #msg .small { color: #6a6f7d; }
+    #msg .sheet { background: #fbf8ee; box-shadow: 0 0.3rem 0.9rem rgba(40, 30, 10, 0.25); outline: 1px solid #cfc8b6; }
+    #msg .fringe button { background: #fbf8ee; }
+    #msg .fringe button:hover, #msg .fringe button:focus-visible { background: #efe7cf; }
+    #msg output { color: #2f6f5e; }
+  }
+  @media (forced-colors: active) { #msg .sheet { border: 1px solid; } #msg .fringe button { border-left: 1px dashed; } }
+  @media print { #msg h2, #msg p, #msg .small, #msg output { color: #000; border-color: #000; }
+                 #msg .sheet { box-shadow: none; outline: 1px solid #000; transform: none; } }
+</style>
+<h2>The poster</h2>
+<p class="lede">It went up overnight, on the only upright thing there was. Nobody saw who pinned it. The
+   pin is red, and it is not straight, and both of those are usual.</p>
+<div class="sheet">
+  <h3>MISSING</h3>
+  <p class="what">one reply</p>
+  <p><b>Sent for</b> some time ago by a greeting of two words, in good faith and in a clear voice. It has
+     not arrived.</p>
+  <p><b>Description:</b> none can be given. Believed short. May itself begin with hello, which will make it
+     hard to tell from the thing that is looking for it.</p>
+  <p><b>Last seen:</b> never. Enquiries have started from there.</p>
+  <p><b>If found:</b> there is no need to bring it anywhere. Say it. That is all that was ever wanted
+     of it.</p>
+  <p><b>Reward:</b> the greeting owns two words and a comma and is at present using all three.</p>
+  <div class="fringe" id="msgfringe">
+    <button type="button">hello, world</button>
+    <button type="button">hello, world</button>
+    <button type="button">hello, world</button>
+    <button type="button">hello, world</button>
+    <button type="button">hello, world</button>
+    <button type="button">hello, world</button>
+    <button type="button">hello, world</button>
+    <button type="button">hello, world</button>
+    <button type="button">hello, world</button>
+  </div>
+</div>
+<output id="msgsaid" aria-live="polite">Nine tabs along the bottom, cut ready. None taken.</output>
+<noscript><p class="small">The tabs are cut but will not come away: tearing wants a script, and you have
+   asked for none. The poster can be read where it hangs.</p></noscript>
+<p>Most posters of this kind put a telephone number on the tabs. This one has no number to give, so each
+   tab carries the greeting instead, in order that whoever comes across a reply will know what it was a
+   reply to. A tab you tear off goes into your pocket, or into what your machine keeps for one: it is
+   the last thing you copied, until you copy something else.</p>
+<p class="small">When the ninth tab has gone, somebody comes round and pins up a fresh sheet. They have
+   not been seen either. It is thought they are not the same somebody, and that the two have never met.</p>
+<script>
+  (function () {
+    var fringe = document.getElementById('msgfringe'), said = document.getElementById('msgsaid');
+    if (!fringe || !said) return;
+    var tabs = fringe.getElementsByTagName('button'), n = tabs.length, taken = 0, fresh = false, i;
+    var WORDS = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'All nine'];
+    try { taken = parseInt(localStorage.getItem('tabs'), 10) || 0; } catch (e) {}
+    // A sheet with nothing left to take has been replaced by the time anyone comes back to it.
+    if (taken >= (1 << n) - 1) { taken = 0; fresh = true; keep(); }
+    function keep() { try { localStorage.setItem('tabs', String(taken)); } catch (e) {} }
+    function count() { var c = 0, j; for (j = 0; j < n; j++) if (taken & (1 << j)) c++; return c; }
+    function tell() {
+      var c = count();
+      said.textContent = c === 0
+        ? (fresh ? 'A fresh sheet, pinned a little differently from the last. Nine tabs, none taken.'
+                 : 'Nine tabs along the bottom, cut ready. None taken.')
+        : c === n
+          ? 'All nine taken. What is left is a notice nobody can act on, which is still a notice. ' +
+            'It will have been seen to by the time you are next here.'
+          : WORDS[c] + ' taken, ' + WORDS[n - c].toLowerCase() + ' left. ' +
+            (c === 1 ? 'The one you took says what all of them say.'
+                     : 'A poster with tabs gone looks as though people care, and gets read more for it.');
+    }
+    function mark(b, j, quiet) {
+      b.classList.add('gone'); b.disabled = true;
+      if (quiet) b.style.animation = 'none';
+      b.setAttribute('aria-label', 'tab ' + (j + 1) + ', torn off');
+    }
+    for (i = 0; i < n; i++) {
+      tabs[i].setAttribute('aria-label', 'tear off tab ' + (i + 1) + ' of ' + n + ', which reads hello, world');
+      if (taken & (1 << i)) mark(tabs[i], i, true);
+    }
+    fringe.addEventListener('click', function (ev) {
+      var b = ev.target, j;
+      if (!b || b.tagName !== 'BUTTON' || b.disabled) return;
+      for (j = 0; j < n; j++) if (tabs[j] === b) break;
+      taken |= 1 << j;
+      mark(b, j, false);
+      keep();
+      try { navigator.clipboard.writeText('hello, world').catch(function () {}); } catch (e) {}
+      tell();
+    });
+    tell();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -37366,6 +37495,9 @@ d . . h | e . . .
   <dd class="late">ship seen from, not in the picture, <i>see</i> You</dd>
   <dt class="letter">R</dt>
   <dt>Reader, the, <i>see</i> You</dt>
+  <dt class="late">Reply, a, missing, poster for, just above</dt>
+  <dd class="late">description of, none</dd>
+  <dd class="late">whether this is it, <i>no</i></dd>
   <dt>Rebus, a, in three plates, just above</dt>
   <dd>variety in, asked for, <i>see under</i> fee</dd>
   <dt>Referees, two, sent the whole of it, just above</dt>
