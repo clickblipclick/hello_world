@@ -69,6 +69,24 @@
     .sheets figure { box-shadow: none; border: 1px solid #000; background: #fff; transform: none !important;
                      break-inside: avoid; }
   }
+  /* The loans book: ruled, in one hand, with a column for the day a sheet came home. */
+  table.loans { border-collapse: collapse; margin: 1.4rem 0 0; max-width: 34rem; width: 100%; font-size: 0.9rem; }
+  table.loans caption { caption-side: bottom; text-align: left; padding-top: 0.7rem; font-size: 0.85rem;
+                        font-style: italic; color: #6b7388; }
+  table.loans th { font: 0.72rem ui-monospace, Menlo, Consolas, monospace; font-weight: normal; letter-spacing: 0.12em;
+                   text-transform: uppercase; text-align: left; color: #7fb7a4; padding: 0 0.8rem 0.5rem 0; }
+  table.loans td { vertical-align: top; line-height: 1.5; color: #b9b6ac; padding: 0.55rem 0.8rem 0.55rem 0;
+                   border-top: 1px solid #263048; }
+  table.loans td:first-child { white-space: nowrap; color: #d9cfa6; }
+  table.loans td:last-child { padding-right: 0; }
+  table.loans s { color: #6b7388; }
+  @media screen and (prefers-color-scheme: light) {
+    table.loans th { color: #2f6f5e; }
+    table.loans td { color: #3d4353; border-color: #cfc8b6; }
+    table.loans td:first-child { color: #8a6a1f; }
+    table.loans caption, table.loans s { color: #6a6f7d; }
+  }
+  @media print { table.loans th, table.loans td, table.loans td:first-child, table.loans caption { color: #000; } }
 </style>
 </head>
 <body>
@@ -220,6 +238,44 @@
 </ul>
 <p style="margin-top: 1.6rem">The stars were not considered. They were looked at, for some time, and not
    considered.</p>
+
+<h2>The loans book</h2>
+<p class="lede">A herbarium lends. Sheets go out by post to anyone with a reason and a flat enough
+   envelope, and are written down when they leave and again when they come home. The book is given here
+   entire. It did not take long to copy.</p>
+<table class="loans">
+  <thead><tr><th scope="col">Sheet</th><th scope="col">To whom, and why</th><th scope="col">Returned</th></tr></thead>
+  <tbody>
+  <tr><td>I</td>
+      <td>A printer, who wanted to see a hash that had not come out of a case of type.</td>
+      <td>Yes, with a proof of it tucked in behind. The proof is sharper. It has not been mounted.</td></tr>
+  <tr><td>II</td>
+      <td>The same printer, a week on, having been told there was a back.</td>
+      <td>Yes. No proof this time, and no letter. It is thought the back was a disappointment.</td></tr>
+  <tr><td>III</td>
+      <td>A school, for the lettering.</td>
+      <td>Yes. There is now an <i>f</i>, in a different ink, pointing at nothing. It has been left. It may
+          know something.</td></tr>
+  <tr><td>IV</td>
+      <td>An optician, to settle whether the speck is on the lens.</td>
+      <td>Yes. It is on the lens. The optician&rsquo;s lens, that is. Ours was sent back clean, with a note
+          saying whose the speck had been all along.</td></tr>
+  <tr><td>V</td>
+      <td>The far south, at its own request, or at any rate nobody else&rsquo;s.</td>
+      <td>Came back damp. Came back, however, which is more than the letter did.</td></tr>
+  <tr><td>VI</td>
+      <td><s>A museum of old things.</s> Refused. The label says do not tilt, and the post tilts.</td>
+      <td>Never left. Entered anyway, so that every numbered sheet has a line and nobody goes looking.</td></tr>
+  <tr><td>&mdash;</td>
+      <td>The withdrawn sheet, asked for by a glaciologist.</td>
+      <td>Sent. Returned by the next post marked <i>nothing enclosed</i>. Sent again with a covering note
+          to say that was the specimen. Not yet returned, and not yet chased.</td></tr>
+  </tbody>
+  <caption>Seven entries, six sheets out, five home, nothing lost. The collector would like it noted that the plant was
+     at no point away from home: it was on the high ground the whole time, and was seen there.</caption>
+</table>
+<p style="margin-top: 1.6rem">Borrowers are asked to keep sheets flat, dry, and out of the sun, which is
+   the one thing the plant itself has never been asked to do.</p>
 
 <footer>The plants are still growing, unpressed, on <a href="./">hello world</a>, where they can be seen
    in all three states at once by anyone willing to turn it. The book itself is on the shelf there, with the
