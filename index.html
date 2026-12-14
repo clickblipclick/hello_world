@@ -37304,6 +37304,132 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="ldt">
+<style>
+  /* The lie detector. A pen, a strip of paper going by, and four questions the page can be asked. */
+  #ldt { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #ldt h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #ldt p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #ldt p.lede { color: #6b7388; font-style: italic; }
+  #ldt svg { display: block; width: 100%; height: auto; margin: 1.4rem 0 0.8rem; border: 1px solid #263048;
+             background: repeating-linear-gradient(90deg, transparent 0 19px, #1a2236 19px 20px); }
+  #ldt polyline { fill: none; stroke: #d9cfa6; stroke-width: 1.2; stroke-linejoin: round; }
+  #ldt line { stroke: #7fb7a4; stroke-width: 1; stroke-dasharray: 2 3; }
+  #ldt .asks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+  #ldt button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; background: none;
+                border: 1px solid #263048; padding: 0.45rem 0.7rem; cursor: pointer; }
+  #ldt button:hover, #ldt button:focus-visible { border-color: #7fb7a4; }
+  #ldt button:disabled { color: #6b7388; cursor: default; border-color: #263048; }
+  #ldt output { display: block; min-height: 4.6em; font-size: 1rem; line-height: 1.55; color: #d9cfa6; }
+  #ldt .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #ldt h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #ldt p { color: #3d4353; }
+    #ldt p.lede, #ldt .small, #ldt button:disabled { color: #6a6f7d; }
+    #ldt svg { border-color: #cfc8b6;
+               background: repeating-linear-gradient(90deg, transparent 0 19px, #e2dccb 19px 20px); }
+    #ldt polyline { stroke: #5c4a12; }
+    #ldt line { stroke: #2f6f5e; }
+    #ldt button { color: #2f6f5e; border-color: #cfc8b6; }
+    #ldt output { color: #5c4a12; }
+  }
+  @media print { #ldt .asks { display: none; } #ldt h2, #ldt p, #ldt output, #ldt .small { color: #000; } }
+</style>
+<h2>The lie detector</h2>
+<p class="lede">The page has agreed to be wired up. A band goes round it somewhere about the comma, the
+   paper runs from right to left, and the pen writes down how steady the page is being. It has not been
+   told what the questions are.</p>
+<svg id="ldtstrip" viewBox="0 0 480 120" role="img" aria-label="a strip of paper with a pen trace running across it">
+  <polyline id="ldtpen" points="0,60 480,60"/>
+</svg>
+<div class="asks" id="ldtasks">
+  <button type="button" data-q="0">Is your name hello, world?</button>
+  <button type="button" data-q="1">Did you mean it?</button>
+  <button type="button" data-q="2">Do you mind that nobody answers?</button>
+  <button type="button" data-q="3">Is anybody there?</button>
+</div>
+<output id="ldtsaid" aria-live="polite">The pen is down and the paper is running. Nothing has been asked.</output>
+<noscript><p class="small">The paper is not running: the motor is a script, and you have asked for none.
+   The line you see is the page at rest, which is the truth as far as it goes.</p></noscript>
+<p>A machine like this does not know what is true. It knows what a body does when it is asked a thing
+   it would rather not be asked, and a page has very little body to do it with. What moves the pen here
+   is the only part that can move: the small breath between the two words.</p>
+<p class="small">Results from this instrument are not accepted anywhere, and that includes here. A
+   question may be put again, and the answer will be the same, though the pen will not draw it the
+   same way twice. That is the pen's affair.</p>
+<script>
+  (function () {
+    var pen = document.getElementById('ldtpen'), strip = document.getElementById('ldtstrip'),
+        asks = document.getElementById('ldtasks'), said = document.getElementById('ldtsaid');
+    if (!pen || !strip || !asks || !said) return;
+    // What the page says, how hard the pen jumps when it says it, and what the examiner writes down.
+    var Q = [
+      ['Yes.', 0.05, 'Steady as a shelf. It has been called nothing else since the first line was written.'],
+      ['Yes.', 0.1, 'Hardly a tremor. It said it to everybody at once and has not taken it back.'],
+      ['No.', 1, 'The pen leaves the middle of the paper and is some time finding it again. ' +
+                 'The examiner writes nothing in the margin, out of tact.'],
+      ['Yes.', 0, 'The pen does not move at all. The machine can only measure the one who answers, ' +
+                  'and on this question the answer is not the page’s to give. It was asked of you.']
+    ];
+    var N = 160, ys = [], t = 0, jolt = 0, since = 999, marks = [], busy = false, i,
+        still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (i = 0; i < N; i++) ys.push(60);
+    function step() {
+      t++; since++;
+      // At rest: a slow breath and a little grain. After a question: a burst that dies away.
+      var y = 60 + Math.sin(t / 9) * 3 + (Math.random() - 0.5) * 1.6;
+      if (since < 70) {
+        var fade = Math.exp(-since / 16);
+        y += jolt * fade * (Math.sin(since * 1.1) * 38 + (Math.random() - 0.5) * 22);
+      }
+      ys.push(Math.max(6, Math.min(114, y))); ys.shift();
+      for (i = marks.length - 1; i >= 0; i--) {
+        marks[i].n--;
+        if (marks[i].n < 0) { strip.removeChild(marks[i].el); marks.splice(i, 1); }
+        else { var x = (marks[i].n * 480 / (N - 1)).toFixed(1);
+               marks[i].el.setAttribute('x1', x); marks[i].el.setAttribute('x2', x); }
+      }
+    }
+    function draw() {
+      var s = '';
+      for (i = 0; i < N; i++) s += (i * 480 / (N - 1)).toFixed(1) + ',' + ys[i].toFixed(1) + ' ';
+      pen.setAttribute('points', s);
+    }
+    function ask(k) {
+      var el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      el.setAttribute('y1', 0); el.setAttribute('y2', 120);
+      strip.insertBefore(el, pen);
+      marks.push({ el: el, n: N - 1 });
+      jolt = Q[k][1]; since = 0;
+      said.textContent = '“' + Q[k][0] + '”';
+      busy = true; lock(true);
+      // Somebody who cannot have the paper moving gets the whole answer drawn at once.
+      if (still) { for (i = 0; i < 75; i++) step(); draw(); }
+      setTimeout(function () {
+        said.textContent = '“' + Q[k][0] + '” ' + Q[k][2];
+        busy = false; lock(false);
+      }, still ? 600 : 3200);
+    }
+    function lock(on) {
+      var b = asks.getElementsByTagName('button');
+      for (i = 0; i < b.length; i++) b[i].disabled = on;
+    }
+    asks.addEventListener('click', function (ev) {
+      var b = ev.target;
+      if (busy || !b || b.tagName !== 'BUTTON') return;
+      ask(parseInt(b.getAttribute('data-q'), 10));
+    });
+    if (still) { for (i = 0; i < N; i++) step(); draw(); return; }
+    setInterval(function () {
+      if (document.hidden) return;
+      var r = strip.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      step(); draw();
+    }, 50);
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
