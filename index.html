@@ -36696,6 +36696,88 @@ d . . h | e . . .
 })();
 </script>
 </section>
+<section id="tasting">
+<style>
+  /* The tasting. Five glasses of the same greeting, poured from five bottles, with the notes that were taken.
+     Nothing here moves and nothing is asked of the reader, who has had enough to do further up. */
+  #tasting { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #tasting h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #tasting p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #tasting p.lede { color: #6b7388; font-style: italic; }
+  #tasting ol { list-style: none; margin: 1.6rem 0 1.2rem; padding: 0; }
+  #tasting li { display: grid; grid-template-columns: 2.6rem 1fr; column-gap: 1rem; margin: 0 0 1.5rem; }
+  /* The glass: a bowl, a stem and a foot, made of borders. How full it is was the pourer's decision. */
+  #tasting .glass { position: relative; width: 2.2rem; height: 3.6rem; margin-top: 0.3rem; }
+  #tasting .glass::before { content: ""; position: absolute; left: 0; top: 0; width: 2.2rem; height: 2rem;
+                            box-sizing: border-box; border: 1px solid #6b7388; border-top-color: transparent;
+                            border-radius: 0 0 1.1rem 1.1rem;
+                            background: linear-gradient(to top, var(--wine) var(--fill), transparent var(--fill)); }
+  #tasting .glass::after { content: ""; position: absolute; left: 50%; top: 2rem; width: 1.4rem; height: 1.4rem;
+                           margin-left: -0.7rem; box-sizing: border-box; border-bottom: 1px solid #6b7388;
+                           background: linear-gradient(#6b7388, #6b7388) center / 1px 100% no-repeat; }
+  #tasting h3 { font-size: 1rem; font-weight: normal; color: #d9cfa6; margin: 0 0 0.15rem; letter-spacing: 0; }
+  #tasting h3 small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #tasting code { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.78rem;
+                  letter-spacing: 0; color: #8f93a3; margin: 0 0 0.35rem; white-space: pre-wrap; }
+  #tasting li p { font-size: 0.94rem; margin: 0; }
+  #tasting .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #tasting h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #tasting p { color: #3d4353; }
+    #tasting h3 { color: #8a6a1f; }
+    #tasting code, #tasting h3 small, #tasting p.lede, #tasting .small { color: #6a6f7d; }
+  }
+  @media print { #tasting h2, #tasting p, #tasting h3, #tasting h3 small, #tasting code { color: #000; border-color: #000; }
+                 #tasting .glass::before { background: none; border-color: #000; border-top-color: transparent; } }
+</style>
+<h2>The tasting</h2>
+<p class="lede">Five glasses were set out on a white cloth, each poured from a different bottle and all of
+   them said to contain the same thing. The notes are given as they were taken, in the order of pouring.
+   There was a bucket. It was not used, out of politeness.</p>
+<ol>
+  <li><span class="glass" style="--wine: #c9b458; --fill: 38%" aria-hidden="true"></span>
+    <div><h3>The C <small>laid down in the seventies</small></h3>
+    <code>main() { printf("hello, world\n"); }</code>
+    <p>Pale straw, very clear. Lower case throughout and a comma where a comma goes. Dry, with nothing
+       added and nothing explained. The finish is a single newline, which arrives exactly when it is
+       sent for. Every other bottle on the table is an answer to this one. A small pour, and enough.</p></div></li>
+  <li><span class="glass" style="--wine: #7fb7a4; --fill: 52%" aria-hidden="true"></span>
+    <div><h3>The BASIC <small>a table wine, numbered on the neck</small></h3>
+    <code>10 PRINT "HELLO WORLD"
+20 GOTO 10</code>
+    <p>Served loud. All capitals on the nose and the comma has been lost somewhere in the cellar. Sweet,
+       uncomplicated, and it does not finish: the taster put the glass down at the fortieth mouthful
+       and it was still going. Drunk young by nearly everybody, and remembered fondly for that reason
+       rather than any other.</p></div></li>
+  <li><span class="glass" style="--wine: #8a3b3b; --fill: 86%" aria-hidden="true"></span>
+    <div><h3>The Java <small>a big red, from a very large estate</small></h3>
+    <code>public class Hello { public static void main(String[] args) {
+  System.out.println("Hello, World!"); } }</code>
+    <p>A great deal of glass. Heavy oak, and one must get through a class, a method and the whole of
+       the standard library before any fruit is reached, though it is there and it is sound. An
+       exclamation mark on the finish that nobody asked for. Will keep for decades. Has been told so.</p></div></li>
+  <li><span class="glass" style="--wine: #d9cfa6; --fill: 30%" aria-hidden="true"></span>
+    <div><h3>The Python <small>unoaked, bottled this morning</small></h3>
+    <code>print("Hello, World!")</code>
+    <p>Almost water-white. One line, no cork, and it was ready before the glass was. Clean and
+       agreeable and gone at once. The taster wrote <i>is that all</i> and then, underneath, on
+       reflection, <i>yes, and quite right</i>. Significant white space, as the label says, though on
+       this occasion there was none to signify.</p></div></li>
+  <li><span class="glass" style="--wine: #4a5268; --fill: 64%" aria-hidden="true"></span>
+    <div><h3>The assembler <small>unfiltered, from the bare rock</small></h3>
+    <code>mov rax, 1 ; mov rdi, 1 ; lea rsi, [msg] ; mov rdx, 13 ; syscall</code>
+    <p>Opaque. Mineral in the strict sense. The taster is required to count the letters personally
+       and hand the number over before anything is poured, and on being one short received the
+       greeting without its last mark, which is the bottle's idea of a lesson. Not for the table.
+       Greatly admired by the people who made the table.</p></div></li>
+</ol>
+<p>The panel was asked which glass held the real one and could not agree. It did agree, unanimously and
+   without being asked, that the comma is the vintage: where it is present the greeting is addressed to
+   somebody, and where it has been left out the two words are only standing next to each other.</p>
+<p class="small">A sixth glass stood at the end of the cloth with nothing in it and no bottle behind it.
+   The taster lifted it, considered, and wrote: <i>undefined. Notes of whatever was in the glass before.</i></p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -36932,6 +37014,8 @@ d . . h | e . . .
   <dt class="late">Table, a, round, the greeting seated at, a little way up</dt>
   <dd class="late">comma, the, regrets of, received</dd>
   <dd class="late">place not laid for, noticed</dd>
+  <dt>Tasting, a, of five glasses, just above</dt>
+  <dd>sixth glass at, empty, <i>see</i> Nothing</dd>
   <dt>Theorem, a, proved in eleven cases, just above</dt>
   <dd>read by the referee, against advice</dd>
   <dt>Thursday, promised, up</dt>
