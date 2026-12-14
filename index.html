@@ -230,6 +230,7 @@
                      color: #6b7388; text-align: left; padding: 0 0.8rem 0.6rem 0; border-bottom: 1px solid #263048; }
   #beside tbody th { font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; text-align: left;
                      color: #e8e6df; white-space: nowrap; }
+    #ajar i { font-style: normal; }
   #beside tbody th, #beside td { padding: 0.6rem 0.8rem 0.6rem 0; vertical-align: top; border-bottom: 1px solid #263048; }
   #beside td { font-size: 0.9rem; color: #b9b6ac; width: 38%; }
   #beside td:first-of-type { color: #d9cfa6; }
@@ -994,7 +995,49 @@ a world that will be exactly where they left it.</p>
   @media screen and (update: slow) { #slowglass { display: block; } }
 </style>
 <output id="fix" for="globe" aria-live="off">point at it and it will tell you where you are pointing.</output>
+<small class="claim" id="sash">or shut the window nearly all the way, from the bottom up, and see what the page keeps hold of.</small>
 </main>
+<div id="ajar" aria-hidden="true">
+<style>
+  /* The window, nearly shut. Nothing here is scripted and nothing is measured: the style sheet is asked how
+     tall the opening is, and answers. Down to a slit, the page lets go of everything it has and keeps one
+     line in the gap, since one line is what it started with. Narrower still and it lets go of the remark.
+     Narrowest of all there is room for one word, and the world is left outside on the sill. Open the window
+     again and all of it is where it was; none of it was told. Phones lying on their sides are taller than
+     this and are not troubled. */
+  #ajar { display: none; }
+  /* The invitation is only made to windows that have a sash to pull: not to paper, and not to a thumb. */
+  @media not screen, (max-height: 19.99rem), (hover: none), (pointer: coarse) { #sash { display: none; } }
+  @media screen and (max-height: 8rem) {
+    #ajar { display: grid; place-content: center; justify-items: center; position: fixed; inset: 0;
+            z-index: 2147483000; background: #0d1321; text-align: center; padding: 0 1rem; overflow: hidden; }
+    #ajar b { font-weight: normal; font-size: min(1.6rem, 42vh); line-height: 1.1; letter-spacing: 0.04em;
+              color: #e8e6df; white-space: nowrap; }
+    #ajar i { font-style: normal; }
+    #ajar span { font-size: min(0.75rem, 13vh); line-height: 1.3; font-style: italic; color: #6b7388;
+                 max-width: 34rem; margin-top: 0.25rem; }
+  }
+  @media screen and (max-height: 4.5rem) {
+    #ajar b { font-size: min(1.6rem, 70vh); }
+    #ajar span { display: none; }
+  }
+  @media screen and (max-height: 1.6rem) {
+    /* One word. The other is not gone. It is the wider of the two by a letter's breadth and was asked to wait. */
+    #ajar i { display: none; }
+    #ajar b { font-size: 86vh; line-height: 1; }
+  }
+  @media screen and (max-height: 8rem) and (prefers-color-scheme: light) {
+    #ajar { background: #f1ecdf; }
+    #ajar b { color: #1d2433; }
+    #ajar span { color: #6a6f7d; }
+  }
+  @media (forced-colors: active) { #ajar { background: Canvas; } #ajar b, #ajar span { color: CanvasText; } }
+  @media print { #ajar { display: none; } }
+</style>
+<b>hello<i> world</i></b>
+<span>the window is nearly shut, and this is what the page keeps when it can keep one line. the rest is
+   below the sill, turning, and has not noticed. lower, and this goes too.</span>
+</div>
 <style>
   /* The lights. Not weather, not stars: strokes hung from the top of the first screen, some nights and not others. */
   #borealis { position: absolute; left: 0; top: 0; margin: 0; z-index: -1; pointer-events: none; overflow: hidden;
