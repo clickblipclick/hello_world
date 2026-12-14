@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the table · hello world</title>
+<meta name="description" content="A talking board with seven letters on it, those being all the letters there are here. Ask it anything. It answers with what it has.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  /* The board. Two words above, seven letters in a bow, two words below, and nothing else, the maker having
+     looked through the case and found nothing else that had ever been said. */
+  #board { position: relative; margin: 2.4rem 0 1.2rem; padding: 1.3rem 1rem 1.1rem; border: 1px solid #263048;
+           border-radius: 0.5rem; background: #111a2c; user-select: none; overflow: hidden; }
+  #board div { display: flex; justify-content: space-between; }
+  #board span { font-variant: small-caps; letter-spacing: 0.18em; color: #d9cfa6; padding: 0.3rem 0.5rem; }
+  #board .bow { justify-content: space-around; margin: 1.6rem 0 1.8rem; }
+  #board .bow span { font: 1.7rem Georgia, serif; letter-spacing: 0; padding: 0.2rem 0.4rem; }
+  #board .bow span:nth-child(1), #board .bow span:nth-child(7) { transform: translateY(1.1rem); }
+  #board .bow span:nth-child(2), #board .bow span:nth-child(6) { transform: translateY(0.4rem); }
+  #board .bow span:nth-child(4) { transform: translateY(-0.25rem); }
+  #board span.lit { color: #f4e9b8; text-shadow: 0 0 0.6em #d9cfa6; }
+  /* The pointer. A ring with a little tail, so that it has a front, and so that it can be said to be facing. */
+  #pointer { position: absolute; left: 0; top: 0; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem;
+             box-sizing: border-box; border: 1px solid #7fb7a4; border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+             background: rgba(127, 183, 164, 0.08); pointer-events: none; transform: translate(50cqw, 3rem); }
+  #board { container-type: inline-size; }
+  @media (prefers-reduced-motion: no-preference) {
+    #pointer { transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.3, 1); }
+    #board span { transition: color 0.4s, text-shadow 0.4s; }
+  }
+  form { display: flex; gap: 0.6rem; margin: 0 0 1.4rem; }
+  input { flex: 1; min-width: 0; font: 1rem Georgia, serif; color: #e8e6df; background: none; border: 0;
+          border-bottom: 1px solid #263048; padding: 0.4em 0; caret-color: #7fb7a4; }
+  input:focus { outline: none; border-bottom-color: #7fb7a4; }
+  input::placeholder { color: #6b7388; font-style: italic; }
+  button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+           background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  button:hover, button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #sitting { list-style: none; margin: 0 0 2.4rem; padding: 0; min-height: 3.2rem; }
+  #sitting li { margin: 0 0 0.9rem; padding-left: 0.9rem; border-left: 1px solid #263048; }
+  #sitting i { display: block; color: #6b7388; }
+  #sitting b { display: block; min-height: 1.3em; font: 0.95rem ui-monospace, Menlo, Consolas, monospace;
+               letter-spacing: 0.3em; color: #d9cfa6; text-transform: uppercase; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a { color: #2f6f5e; }
+    .lede, footer, #sitting i { color: #6a6f7d; }
+    p { color: #3d4353; }
+    #board { background: #e9e2d0; border-color: #cfc8b4; }
+    #board span, #sitting b { color: #7a6a2b; }
+    #board span.lit { color: #1d2433; text-shadow: 0 0 0.6em #e0b64a; }
+    #pointer { border-color: #2f6f5e; background: rgba(47, 111, 94, 0.08); }
+    input { color: #1d2433; border-bottom-color: #cfc8b4; caret-color: #2f6f5e; }
+    input:focus { border-bottom-color: #2f6f5e; }
+    #sitting li { border-left-color: #cfc8b4; }
+    button { color: #2f6f5e; border-color: #2f6f5e; }
+    button:hover, button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+  }
+  @media print {
+    body { background: #fff; }
+    form, #pointer { display: none; }
+    h1, p, a, .lede, footer, #board span, #sitting i, #sitting b { color: #000 !important; }
+    #board { background: none; border-color: #000; }
+  }
+</style>
+<style>
+  /* The crossing, as on the other pages: the heading travels rather than vanishing. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The table</h1>
+<p class="lede">A board for asking. It has seven letters, which is all of them.</p>
+<p>Boards of this kind are sold with the whole alphabet on, and the numbers, and a word at the top for
+   arriving and a word at the bottom for going. This one was made here. It has the seven letters the
+   greeting uses, a <i>yes</i>, a <i>no</i>, and the two words. The second word is where the going one
+   would be. Nothing on it is for leaving by, and whatever is asked for at this table has so far stayed.</p>
+<p>Put a question. The pointer will go where it goes. Nobody's fingers are on it, which those who have sat
+   at other tables will recognise as the usual claim.</p>
+<div id="board" role="img" aria-label="a talking board: yes and no at the top, the letters h, e, l, o, w, r and d in a bow across the middle, hello and world at the bottom, and a ring-shaped pointer resting above the letters">
+  <div><span data-at="yes">yes</span><span data-at="no">no</span></div>
+  <div class="bow"><span data-at="h">h</span><span data-at="e">e</span><span data-at="l">l</span><span data-at="o">o</span><span data-at="w">w</span><span data-at="r">r</span><span data-at="d">d</span></div>
+  <div><span data-at="hello">hello</span><span data-at="world">world</span></div>
+  <b id="pointer"></b>
+</div>
+<form id="ask">
+  <input id="q" type="text" maxlength="120" autocomplete="off" placeholder="Is anybody there?" aria-label="your question">
+  <button type="submit">ask</button>
+</form>
+<ol id="sitting" aria-live="polite"></ol>
+<noscript><p>With scripting off the pointer stays where it was put. The sceptics said it would, and are
+   welcome to the point.</p></noscript>
+<p>It should be said that the answers are short. Whatever is on the other side has seven letters to work
+   with and no <i>a</i>, no <i>n</i> and no <i>s</i>, so that it cannot say <i>and</i>, cannot say
+   <i>never</i>, and cannot make a plural. It cannot spell its own name unless its name is one of very few.
+   It has not complained. It cannot spell <i>complain</i>.</p>
+<p>The same question gets the same answer, at any hour, from any chair. This is held to be evidence, though
+   the two sides have not agreed of what.</p>
+<footer>The sitting is closed by leaving. The board has no word for it and will not notice.
+<a href="./">The world is in the next room, going round.</a></footer>
+</main>
+<script>
+  /* Nothing is consulted. The answer is worked out from the question and from nothing else, which is why it
+     does not change, and every answer is spelled from the seven letters painted on the board, because the
+     pointer has nowhere else to go. A doubled letter is shown the way it is on any board: the pointer backs
+     off a little and comes to it again. */
+  (function () {
+    var board = document.getElementById('board'), pointer = document.getElementById('pointer'),
+        form = document.getElementById('ask'), q = document.getElementById('q'),
+        sitting = document.getElementById('sitting'), timer = 0, lit = null, owed = null;
+    if (!board || !pointer || !form) return;
+    var KEYED = [[/\b(good\s*bye|bye|farewell|leave|leaving|go now)\b/, 'WORLD'],
+                 [/^\s*(hello|hullo|hallo|hi|hey)\b/, 'HELLO'],
+                 [/\b(any(body|one)|some(body|one)) (there|here|home)\b/, 'YES'],
+                 [/^\s*who\b/, 'we'], [/^\s*where\b/, 'here'], [/^\s*how\b/, 'well'],
+                 [/^\s*why\b/, 'oh'], [/^\s*when\b/, 'hold'], [/^\s*what\b/, 'word'], [/^\s*which\b/, 'whole']],
+        ASKED = /^\s*(is|are|am|was|were|do|does|did|will|would|can|could|shall|should|may|might|must|has|have|had)\b/,
+        LOOSE = ['HELLO', 'WORLD', 'hold', 'lower', 'whole', 'well', 'reword', 'who', 'oh', 'here', 'dwell',
+                 'hollow', 'elder', 'whorled', 'rowed', 'lo', 'do', 'he', 'old', 'door', 'role', 'held'];
+    function sum(s) { var n = 7, i; for (i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) % 65521; return n; }
+    function answer(s) {
+      var i, plain = s.toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!plain) return 'HELLO';
+      for (i = 0; i < KEYED.length; i++) if (KEYED[i][0].test(plain)) return KEYED[i][1];
+      if (ASKED.test(plain)) return sum(plain) % 5 < 3 ? 'YES' : 'NO';
+      return LOOSE[sum(plain) % LOOSE.length];
+    }
+    function rest() {
+      if (lit) lit.classList.remove('lit');
+      lit = null;
+      pointer.style.transform = '';
+    }
+    function go(at, nudge) {
+      var el = board.querySelector('[data-at="' + at + '"]');
+      if (!el) return;
+      var a = el.getBoundingClientRect(), b = board.getBoundingClientRect(),
+          x = a.left - b.left + a.width / 2, y = a.top - b.top + a.height / 2 + (nudge ? 22 : 0);
+      pointer.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      if (lit) lit.classList.remove('lit');
+      lit = nudge ? null : el;
+      if (lit) lit.classList.add('lit');
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearTimeout(timer);
+      // A question put before the last was answered does not lose the last its answer. It is given at once.
+      if (owed) { owed[0].textContent = owed[1]; owed = null; }
+      var asked = q.value.trim(), said = answer(asked), steps = [], i,
+          li = document.createElement('li'), was = document.createElement('i'), out = document.createElement('b');
+      // A word painted on the board is pointed at whole. Anything else is gone through a letter at a time.
+      if (said === said.toUpperCase()) steps.push([said.toLowerCase(), false, said.toLowerCase()]);
+      else for (i = 0; i < said.length; i++) {
+        if (i && said[i] === said[i - 1]) steps.push([said[i], true, '']);
+        steps.push([said[i], false, said[i]]);
+      }
+      was.textContent = asked || '(nothing was asked)';
+      li.appendChild(was); li.appendChild(out);
+      sitting.insertBefore(li, sitting.firstChild);
+      while (sitting.children.length > 4) sitting.removeChild(sitting.lastChild);
+      q.value = '';
+      owed = [out, said.toLowerCase()];
+      (function next() {
+        var s = steps.shift();
+        if (!s) { owed = null; timer = setTimeout(rest, 2600); return; }
+        go(s[0], s[1]);
+        timer = setTimeout(function () { out.textContent += s[2]; next(); }, s[1] ? 420 : 950);
+      })();
+    });
+    window.addEventListener('resize', function () {
+      clearTimeout(timer);
+      if (owed) { owed[0].textContent = owed[1]; owed = null; }
+      rest();
+    });
+  })();
+</script>
+</body>
+</html>
