@@ -36549,6 +36549,153 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="griddler">
+<style>
+  /* The squares. A picture puzzle of the counting kind: the numbers say how many squares in a row stand
+     together, and nothing else is told. The picture is small and has exactly one answer; this was checked. */
+  #griddler { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #griddler h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #griddler p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #griddler p.lede { color: #6b7388; font-style: italic; }
+  #griddler .sheet { overflow-x: auto; margin: 1.4rem 0 0.8rem; padding-bottom: 0.4rem; }
+  #griddler table { border-collapse: collapse; margin: 0 auto; font-family: ui-monospace, Menlo, Consolas, monospace;
+                    font-size: 0.7rem; letter-spacing: 0; color: #6b7388; }
+  #griddler th { font-weight: normal; padding: 0; }
+  #griddler th.across { text-align: right; white-space: nowrap; padding-right: 0.4rem; }
+  #griddler th.down { vertical-align: bottom; line-height: 1.15; padding-bottom: 0.25rem; }
+  #griddler th.met { color: #7fb7a4; }
+  #griddler td { padding: 0; border: 1px solid #263048; }
+  #griddler td button { display: block; width: 1.15rem; height: 1.15rem; padding: 0; margin: 0; border: 0;
+                        background: transparent; color: #4a5268; font: inherit; line-height: 1.15rem;
+                        cursor: pointer; border-radius: 0; }
+  #griddler td button[data-s="1"] { background: #e6dfc4; }
+  #griddler td button[data-s="2"]::before { content: "\00d7"; }
+  #griddler td button:focus-visible { outline: 2px solid #7fb7a4; outline-offset: -2px; }
+  #griddler .done td button[data-s="1"] { background: #7fb7a4; }
+  #griddler .done td button[data-s="2"]::before { content: ""; }
+  #griddler .tools { text-align: center; margin: 0 0 1.2rem; }
+  #griddler .tools button { font: inherit; font-size: 0.85rem; color: #7fb7a4; background: none;
+                            border: 1px solid #263048; border-radius: 2px; padding: 0.25rem 0.8rem; cursor: pointer; }
+  #griddler .said { min-height: 1.6em; text-align: center; color: #e6dfc4; }
+  #griddler .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #griddler h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #griddler p { color: #3d4353; }
+    #griddler p.lede, #griddler .small, #griddler table { color: #6a6f7d; }
+    #griddler td, #griddler .tools button { border-color: #cfc8b6; }
+    #griddler td button[data-s="1"] { background: #22262f; }
+    #griddler th.met, #griddler .tools button { color: #2f6f5e; }
+    #griddler .done td button[data-s="1"] { background: #2f6f5e; }
+    #griddler .said { color: #22262f; }
+  }
+  @media print { #griddler { display: none; } }
+</style>
+<h2>The squares</h2>
+<p class="lede">Nineteen squares across and five down, all of them empty. The numbers at the edge say how
+   many filled squares stand together in that line, in order, with at least one gap between each group.
+   They do not say where.</p>
+<p>Press a square once to fill it. Press it again to mark it with a cross, meaning you are sure it is
+   empty, which is a different thing from not having got round to it. A third press takes it all back.
+   A line's numbers turn green when the line agrees with them, though a line can agree and still be wrong.</p>
+<div class="sheet"><table id="griddlersheet" aria-label="a puzzle grid, nineteen squares by five, with counts along the top and down the left side"></table></div>
+<p class="tools"><button type="button" id="griddlerclear">Rub it all out</button></p>
+<p class="said" id="griddlersaid" role="status" aria-live="polite"></p>
+<noscript><p class="small">The grid is drawn by a script, and without one there is only the frame it would
+   have hung in. The answer is five letters long and you have read it already.</p></noscript>
+<p>Four of the columns have no number at all. They are the easiest part of the puzzle and also the most
+   useful: cross them out first and what is left falls into five boxes, each three squares wide, and
+   after that it is mostly a matter of being stubborn.</p>
+<p class="small">The comma and the second word were left off the sheet. With the comma drawn in, the
+   numbers allow two different pictures, and a puzzle with two answers is only a rumour. The comma took
+   this as a compliment.</p>
+<script>
+// The squares. The picture is kept here as rows of marks; the counts are worked out from it, never typed.
+(function () {
+  var want = ["X.X.XXX.X...X...XXX",
+              "X.X.X...X...X...X.X",
+              "XXX.XX..X...X...X.X",
+              "X.X.X...X...X...X.X",
+              "X.X.XXX.XXX.XXX.XXX"];
+  var sheet = document.getElementById("griddlersheet");
+  var said = document.getElementById("griddlersaid");
+  var wipe = document.getElementById("griddlerclear");
+  if (!sheet || !said || !wipe) return;
+  var R = want.length, C = want[0].length, cells = [], rowHeads = [], colHeads = [];
+  function runs(marks) {
+    var out = [], n = 0;
+    for (var i = 0; i <= marks.length; i++) {
+      if (marks[i]) n++; else { if (n) out.push(n); n = 0; }
+    }
+    return out;
+  }
+  function wantedRow(r) { return runs(want[r].split("").map(function (c) { return c === "X"; })); }
+  function wantedCol(c) { return runs(want.map(function (row) { return row.charAt(c) === "X"; })); }
+  function hasRow(r) { return runs(cells[r].map(function (b) { return b.dataset.s === "1"; })); }
+  function hasCol(c) { return runs(cells.map(function (row) { return row[c].dataset.s === "1"; })); }
+  var names = ["empty", "filled", "crossed out"];
+  function label(b, r, c) {
+    b.setAttribute("aria-label", "row " + (r + 1) + ", column " + (c + 1) + ", " + names[+b.dataset.s]);
+  }
+  function look() {
+    var all = true, any = false, r, c, ok;
+    for (r = 0; r < R; r++) {
+      ok = hasRow(r).join() === wantedRow(r).join();
+      rowHeads[r].className = "across" + (ok ? " met" : "");
+      if (!ok) all = false;
+    }
+    for (c = 0; c < C; c++) {
+      ok = hasCol(c).join() === wantedCol(c).join();
+      colHeads[c].className = "down" + (ok ? " met" : "");
+      if (!ok) all = false;
+      for (r = 0; r < R; r++) if (cells[r][c].dataset.s === "1") any = true;
+    }
+    sheet.className = all ? "done" : "";
+    said.textContent = all ? "There it is. It was the first thing this page ever said."
+                           : (any ? "" : "Nothing yet. Nineteen by five is ninety-five squares, and forty-eight of them stay empty.");
+  }
+  var top = sheet.insertRow();
+  top.appendChild(document.createElement("th"));
+  for (var c = 0; c < C; c++) {
+    var h = document.createElement("th");
+    h.scope = "col";
+    h.innerHTML = wantedCol(c).join("<br>") || "&nbsp;";
+    if (!wantedCol(c).length) h.setAttribute("aria-label", "none");
+    colHeads.push(h); top.appendChild(h);
+  }
+  for (var r = 0; r < R; r++) {
+    var tr = sheet.insertRow(), rh = document.createElement("th");
+    rh.scope = "row"; rh.textContent = wantedRow(r).join(" ");
+    rowHeads.push(rh); tr.appendChild(rh); cells.push([]);
+    for (c = 0; c < C; c++) {
+      var b = document.createElement("button");
+      b.type = "button"; b.dataset.s = "0"; b.dataset.r = r; b.dataset.c = c;
+      label(b, r, c);
+      tr.insertCell().appendChild(b); cells[r].push(b);
+    }
+  }
+  sheet.addEventListener("click", function (e) {
+    var b = e.target;
+    if (b.tagName !== "BUTTON") return;
+    b.dataset.s = String((+b.dataset.s + 1) % 3);
+    label(b, +b.dataset.r, +b.dataset.c);
+    look();
+  });
+  sheet.addEventListener("keydown", function (e) {
+    var b = e.target, step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (b.tagName !== "BUTTON" || !step) return;
+    var r = +b.dataset.r + step[0], c = +b.dataset.c + step[1];
+    if (r < 0 || r >= R || c < 0 || c >= C) return;
+    e.preventDefault(); cells[r][c].focus();
+  });
+  wipe.addEventListener("click", function () {
+    cells.forEach(function (row, r) { row.forEach(function (b, c) { b.dataset.s = "0"; label(b, r, c); }); });
+    look();
+  });
+  look();
+})();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
