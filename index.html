@@ -37014,6 +37014,102 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="sfl">
+<style>
+  /* The sunflower. Three hundred and sixty seeds, each a character of the greeting, each laid a fixed part
+     of a turn on from the one before and a little further out. The visitor may change the part. */
+  #sfl { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #sfl h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #sfl p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #sfl p.lede { color: #6b7388; font-style: italic; }
+  #sfl svg { display: block; width: 100%; max-width: 24rem; height: auto; margin: 1.4rem auto 1rem; }
+  #sfl svg text { font: 10px ui-monospace, Menlo, Consolas, monospace; fill: #d9cfa6; text-anchor: middle;
+                  dominant-baseline: central; }
+  #sfl svg text.husk { fill: #6b7388; }
+  #sfl svg circle { fill: none; stroke: #263048; }
+  #sfl .turn { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0 0 0.9rem;
+               font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; }
+  #sfl .turn input { flex: 1 1 10rem; accent-color: #7fb7a4; }
+  #sfl .turn button { font: inherit; color: inherit; background: none; border: 1px solid #263048;
+                      border-radius: 2px; padding: 0.3rem 0.6rem; cursor: pointer; }
+  #sfl .turn button:hover, #sfl .turn button:focus-visible { border-color: #7fb7a4; }
+  #sfl output { display: block; min-height: 4.7em; }
+  #sfl .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #sfl h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #sfl p { color: #3d4353; }
+    #sfl p.lede, #sfl .small, #sfl svg text.husk { color: #6a6f7d; fill: #6a6f7d; }
+    #sfl svg text { fill: #8a6a1f; }
+    #sfl svg circle, #sfl .turn button { stroke: #cfc8b6; border-color: #cfc8b6; }
+    #sfl .turn { color: #2f6f5e; }
+    #sfl .turn input { accent-color: #2f6f5e; }
+  }
+  @media print { #sfl h2, #sfl p, #sfl .small { color: #000; border-color: #000; }
+                 #sfl svg text { fill: #000; } #sfl .turn { display: none; } }
+</style>
+<h2>The sunflower</h2>
+<p class="lede">A sunflower sets its seeds one at a time from the middle, each a fixed part of a turn on
+   from the last, and pushes the older ones outward. It knows one number and nothing else. This one
+   has been given the greeting for seed, and you have been given the number.</p>
+<svg id="sflhead" viewBox="0 0 400 400" role="img" aria-labelledby="sflsaid"><circle cx="200" cy="200" r="194"/></svg>
+<div class="turn">
+  <label for="sflturn">turn</label>
+  <input id="sflturn" type="range" min="0" max="180" step="0.1" value="137.5">
+  <button type="button" data-turn="137.5">the plant's</button>
+  <button type="button" data-turn="30">a twelfth</button>
+</div>
+<p><output id="sflsaid" for="sflturn">The head is set by a script, a seed at a time, and without one there
+   are no seeds: three hundred and sixty would have been laid here, the greeting thirty times over,
+   each 137.5 degrees on from the last.</output></p>
+<p>The plant's own number is about 137.5 degrees, which is the turn that never comes back to where it
+   has been. It is the worst possible number for reading by and the best for getting seeds in, and
+   the plant has never been asked to choose between the two. Any neat fraction of a circle makes
+   spokes with bare ground between them; a twelfth of a turn makes twelve, and since the greeting is
+   twelve characters long with its space, every spoke is a single letter all the way out.</p>
+<p class="small">The space is a seed like the others and takes up the same room. It is shown as a
+   husk. Thirty of them are in the head, and at the plant's own turn no two are neighbours.</p>
+<script>
+  (function () {
+    var head = document.getElementById('sflhead'), turn = document.getElementById('sflturn'),
+        said = document.getElementById('sflsaid');
+    if (!head || !turn || !head.namespaceURI) return;
+    var WORDS = 'hello, world', N = 360, seeds = [], i, t;
+    for (i = 0; i < N; i++) {
+      t = document.createElementNS(head.namespaceURI, 'text');
+      t.textContent = WORDS.charAt(i % 12) === ' ' ? '·' : WORDS.charAt(i % 12);
+      if (WORDS.charAt(i % 12) === ' ') t.setAttribute('class', 'husk');
+      head.appendChild(t);
+      seeds.push(t);
+    }
+    function remark(deg) {
+      if (deg === 137.5) return 'The plant’s own turn. No seed stands behind another, the head is full to the rim, and the greeting cannot be read in any direction.';
+      if (deg === 30) return 'A twelfth of a turn. Twelve spokes of one letter each, and the greeting read once round the rim, clockwise from the top. Most of the head is bare.';
+      if (deg === 0) return 'No turn at all. Every seed is laid on the one before, in a single row, and the greeting is read outward from the middle thirty times.';
+      if (deg === 180) return 'Half a turn. Two rows, back to back: every other character on one side, and the ones between on the other.';
+      if (deg === 90 || deg === 60 || deg === 120 || deg === 45 || deg === 72)
+        return 'A neat part of a circle. Spokes, ' + (deg === 120 ? 3 : 360 / deg) + ' of them, and bare ground between. A plant that grew like this would go hungry.';
+      if (Math.abs(deg - 137.5) < 1.5) return 'Close to the plant’s own turn, and not close enough: the seeds have fallen into arms, with room wasted between them.';
+      return 'The seeds fall into arms, as they do at nearly every turn but one.';
+    }
+    function set() {
+      var deg = Math.round(parseFloat(turn.value) * 10) / 10, a = deg * Math.PI / 180, n, r;
+      for (n = 0; n < N; n++) {
+        r = 9.9 * Math.sqrt(n + 0.4);
+        // Seed nought stands at the top, and the rest go round the way a clock does.
+        seeds[n].setAttribute('x', (200 + r * Math.sin(n * a)).toFixed(1));
+        seeds[n].setAttribute('y', (200 - r * Math.cos(n * a)).toFixed(1));
+      }
+      said.textContent = deg.toFixed(1) + '° from each seed to the next. ' + remark(deg);
+    }
+    turn.addEventListener('input', set);
+    Array.prototype.forEach.call(document.querySelectorAll('#sfl button[data-turn]'), function (b) {
+      b.addEventListener('click', function () { turn.value = b.getAttribute('data-turn'); set(); });
+    });
+    set();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -37248,6 +37344,8 @@ d . . h | e . . .
   <dd class="late">anything said, taken on trust</dd>
   <dt>Stores, the visitor’s own, looked into, up</dt>
   <dd>the world’s, none</dd>
+  <dt class="late">Sunflower, a, seeded with the greeting thirty times over, just above</dt>
+  <dd class="late">twelfth of a turn, a, tried on, declined by the plant</dd>
   <dt class="letter">T</dt>
   <dt class="late">Table, a, round, the greeting seated at, a little way up</dt>
   <dd class="late">comma, the, regrets of, received</dd>
