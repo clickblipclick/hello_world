@@ -37516,6 +37516,121 @@ d . . h | e . . .
 <p class="small">A seventh system, said to be better than all of these, was explained to the compiler once
    on a train. It began with a number.</p>
 </section>
+<section id="dreamt">
+<style>
+  /* The dream. Half the world is always in the dark, and this was taken down from that half. It is all
+     here when the page opens, and begins to go as soon as somebody is looking at it, a word at a time and
+     in no order, the way these do. A few words stay where they were. Nobody chooses which. */
+  #dreamt { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #dreamt h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #dreamt p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #dreamt p.lede, #dreamt p.after { color: #6b7388; font-style: italic; }
+  #dreamt b { font-weight: normal; }
+  #dreamt .told span { transition: opacity 2.4s ease-in-out; }
+  #dreamt .told span.gone { opacity: 0; }
+  #dreamt p.after { min-height: 4.7em; margin-top: 1.4rem; }
+  #dreamt button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                   background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #dreamt button:hover, #dreamt button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #dreamt h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #dreamt p { color: #3d4353; }
+    #dreamt p.lede, #dreamt p.after { color: #6a6f7d; }
+    #dreamt button { color: #2f6f5e; border-color: #2f6f5e; }
+    #dreamt button:hover, #dreamt button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+  }
+  /* Paper does not forget. Printed, it is all there, and the button is not. */
+  @media print { #dreamt h2, #dreamt p { color: #000; border-color: #000; }
+                 #dreamt .told span.gone { opacity: 1; } #dreamt button, #dreamt p.after { display: none; } }
+</style>
+<h2>The dream</h2>
+<p class="lede">Half of this world is in the dark at any hour, and a thing half in the dark is taken to be
+   half asleep. What follows was got down from the night side as it came round into the morning. It should
+   be read promptly. These do not keep.</p>
+<div class="told">
+<p>It was the world, but it was also <b>a room</b>, the way it is in these. The sea had been taken up for
+   cleaning and was hanging over the back of a chair, and under where it had been there was only the page,
+   which nobody had ever said was white.</p>
+<p><b>The moon</b> came in without going round. It had been an At all this while and nobody had once asked it
+   at what. It said it was at home, and <b>sat down</b> in the ocean, and was a much smaller letter after
+   that.</p>
+<p>Then there was a visitor, and the visitor was leaving, and the greeting had to be said before they went.
+   But it was <b>late</b>, and the letters were in the wrong order, or in the right order for some other
+   word, and the two that are alike had been put in separate drawers and would not answer to the one name.
+   Somebody counted them. There were ten, then eleven, then a number that was <b>a colour</b>.</p>
+<p>The ship was there. It was sailing over the land, which was no trouble to it, and the hills went up and
+   down beneath it like <b>breathing</b>. Every flag that had ever been planted was back, all at once, far more
+   than may stand, and none of them fell. They were all leaning the same way, toward somebody round the
+   back who was about to speak.</p>
+<p>And they did speak. It was <b>one word</b>, quite ordinary, the kind said on coming in. Everything turned
+   to hear it, which is why it turns.</p>
+</div>
+<aside class="pencil"><span>mine had the chair in it too. not the same chair.</span></aside>
+<p class="after" aria-live="polite"></p>
+<p><button type="button" hidden>Tell it again</button></p>
+<noscript><p class="lede">Without scripts it stays. This is the only copy of it that has.</p></noscript>
+<script>
+  (function () {
+    var sec = document.getElementById('dreamt');
+    if (!sec || !document.createTreeWalker) return;
+    var told = sec.querySelector('.told'), after = sec.querySelector('p.after'), again = sec.querySelector('button'),
+        words = [], texts = [], walker = document.createTreeWalker(told, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = walker.nextNode())) if (n.parentNode.nodeName !== 'B') texts.push(n);
+    // Every word gets a place of its own, so that when it goes the ones round it do not close up.
+    texts.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function (bit) {
+        if (!bit) return;
+        if (/^\s+$/.test(bit)) { frag.appendChild(document.createTextNode(' ')); return; }
+        var s = document.createElement('span');
+        s.textContent = bit;
+        frag.appendChild(s);
+        words.push(s);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    var tellings = 0, going = false,
+        LEFT = ['That is what there is of it by breakfast. The rest was better. It is no use asking the world, ' +
+                'which is round the other side by now and having the next one.',
+                'It went quicker that time. They do. What is told twice is being remembered, and remembering ' +
+                'is the slower hand and holds less.',
+                'The same seven things. It may be that they were all there was, and the rest was put in round ' +
+                'them afterwards, by whoever was telling it.'];
+    function forget() {
+      if (going) return;
+      going = true;
+      var order = words.slice(), i, j, w, gap = tellings ? 60 : 230;
+      for (i = order.length - 1; i > 0; i--) {
+        j = Math.floor(Math.random() * (i + 1)); w = order[i]; order[i] = order[j]; order[j] = w;
+      }
+      (function next() {
+        if (!order.length) {
+          setTimeout(function () {
+            after.textContent = LEFT[Math.min(tellings, LEFT.length - 1)];
+            tellings++; going = false; again.hidden = false;
+          }, 2600);
+          return;
+        }
+        // Not while nobody is looking. It waits to be watched going.
+        if (!document.hidden) order.pop().className = 'gone';
+        setTimeout(next, gap * (0.5 + Math.random()));
+      })();
+    }
+    again.addEventListener('click', function () {
+      if (going) return;
+      again.hidden = true; after.textContent = '';
+      words.forEach(function (s) { s.className = ''; });
+      setTimeout(forget, 5000);
+    });
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); setTimeout(forget, 9000); }
+    }, { threshold: 0.35 });
+    io.observe(told);
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -37607,6 +37722,8 @@ d . . h | e . . .
   <dt>Door, absence of, a little way up</dt>
   <dt>Dots, seventeen, to be joined, just above</dt>
   <dd>the last of, joined to nothing, <i>see</i> Moon</dd>
+  <dt class="late">Dream, a, got down from the night side, just above</dt>
+  <dd class="late">rest of, better, <i>no entry</i></dd>
   <div id="eslip" hidden>
   <dt class="letter">E</dt>
   <dt>E, the letter, shut in a box for a whole account, a long way up</dt>
