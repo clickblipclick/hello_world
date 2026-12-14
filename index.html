@@ -40787,5 +40787,70 @@ d . . h | e . . .
     window.addEventListener('resize', function () { if (dark()) hang(); });
   })();
 </script>
+<style>
+  #sky s { position: absolute; left: 0; top: 0; text-decoration: none; white-space: pre; color: #d9cfa6;
+           opacity: 0; transform-origin: 100% 50%; will-change: transform, opacity; }
+  @media screen and (prefers-color-scheme: light) { #sky s { color: #8a6a1f; } }
+  @media not screen { #sky s { display: none; } }
+</style>
+<script>
+  /* Falling stars. On any night one may cross the sky above the world, seldom, from anywhere to anywhere, and
+     a visitor who stays ten minutes after dark has a fair chance of one and no promise. But on the nights
+     when the real sky has a shower at its height, the page has it too: the Quadrantids in the first days of
+     January, the Lyrids in April, the Eta Aquariids in May, the Perseids in August, the Orionids in October,
+     the Leonids in November and the Geminids in the middle of December. On those nights they come a couple
+     to the minute, and they all fall away from one place in the sky, a different place for each shower, as
+     the real ones do; those that start near it are short and those that start far from it are long, which is
+     also as it is. The place is not marked. None of it is announced, there is nothing to press, and nobody
+     is told to wish. A visitor who has asked for stillness is not shown any, a falling star that stays
+     where it is being only a scratch. */
+  (function () {
+    var sky = document.getElementById('sky');
+    if (!sky || !sky.animate) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // The evening each shower is at its best, month counted from nought, and where in the sky it falls from,
+    // as fractions of the sky across and down.
+    var SHOWERS = [[0, 3, 0.62, 0.08], [3, 21, 0.3, 0.12], [3, 22, 0.3, 0.12], [4, 5, 0.85, 0.5],
+                   [7, 11, 0.42, 0.1], [7, 12, 0.42, 0.1], [9, 21, 0.7, 0.3], [10, 17, 0.15, 0.35],
+                   [11, 13, 0.55, 0.18], [11, 14, 0.55, 0.18]];
+    function dark() { var h = new Date().getHours(); return h >= 18 || h < 6; }
+    function tonight() {
+      // A night runs from noon to noon, and belongs to the evening it began on.
+      var d = new Date(Date.now() - 432e5), i;
+      for (i = 0; i < SHOWERS.length; i++) if (SHOWERS[i][0] === d.getMonth() && SHOWERS[i][1] === d.getDate()) return SHOWERS[i];
+      return null;
+    }
+    function fall() {
+      var w = sky.offsetWidth, h = sky.offsetHeight, from = tonight(),
+          x = w * (0.05 + Math.random() * 0.9), y = h * (0.04 + Math.random() * 0.5), a, len;
+      if (from) {
+        var dx = x - w * from[2], dy = y - h * from[3], far = Math.sqrt(dx * dx + dy * dy);
+        a = Math.atan2(dy, dx);
+        len = Math.min(340, 50 + far * 0.45);
+      } else {
+        a = Math.PI * (0.15 + Math.random() * 0.7);
+        len = 90 + Math.random() * 200;
+      }
+      var star = document.createElement('s'), deg = (a * 180 / Math.PI).toFixed(1),
+          at = function (d) {
+            return 'translate(' + (x + Math.cos(a) * d).toFixed(1) + 'px,' + (y + Math.sin(a) * d).toFixed(1) +
+                   'px) translate(-100%,-50%) rotate(' + deg + 'deg)';
+          };
+      star.textContent = len > 200 ? '.  . ..--==*' : len > 110 ? '. ..--=*' : '..-*';
+      sky.appendChild(star);
+      star.animate([{ transform: at(0), opacity: 0 }, { transform: at(len * 0.35), opacity: 0.9, offset: 0.3 },
+                    { transform: at(len), opacity: 0 }],
+                   { duration: 420 + len * 1.6, easing: 'ease-in' }).onfinish = function () { sky.removeChild(star); };
+    }
+    function wait() {
+      var gap = tonight() ? 12000 + Math.random() * 40000 : 200000 + Math.random() * 600000;
+      setTimeout(function () {
+        if (dark() && !document.hidden && sky.offsetHeight > 120) fall();
+        wait();
+      }, gap);
+    }
+    wait();
+  })();
+</script>
 </body>
 </html>
