@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the churchyard · hello world</title>
+<meta name="description" content="Where the alphabet buries its own. Six stones, one empty plot, and none of the eleven letters of the greeting under any of them.">
+<style>
+  /* No script. Nothing here moves, which is the idea. The stones are boxes with their top corners
+     taken off, and the grass is a border. The dead are real and so are the dates, near enough;
+     a churchyard is not exact about anything except who. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  #yard { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 2.6rem 1.6rem;
+          grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); align-items: end; }
+  #yard li { border: 1px solid #3a445e; border-bottom: 3px double #4f7a5c; border-radius: 5.5rem 5.5rem 0 0;
+             background: #141b2d; padding: 2.2rem 1rem 1.2rem; text-align: center; }
+  /* They have not all settled the same way. */
+  #yard li:nth-child(3n+1) { transform: rotate(-1.2deg); }
+  #yard li:nth-child(3n) { transform: rotate(0.9deg); }
+  #yard li:nth-child(4) { padding-top: 1.6rem; border-radius: 0.3rem 0.3rem 0 0; }
+  #yard b { display: block; font-weight: normal; font-size: 3.2rem; line-height: 1; color: #d9cfa6; }
+  #yard h2 { font-size: 0.8rem; font-weight: normal; letter-spacing: 0.22em; text-transform: uppercase;
+             color: #e8e6df; margin: 0.9rem 0 0.2rem; }
+  #yard time, #yard .dates { display: block; font: 0.7rem ui-monospace, Menlo, Consolas, monospace;
+                             color: #6b7388; letter-spacing: 0.08em; }
+  #yard p { font-size: 0.85rem; line-height: 1.5; margin: 0.8rem 0 0; }
+  #yard p.cut { font-style: italic; color: #6b7388; }
+  #yard li.plot { border-style: dashed; border-bottom-style: double; background: none; }
+  #yard li.plot b { color: #3a445e; }
+  .verger { margin-top: 3.4rem; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a { color: #2f6f5e; }
+    .lede, footer, #yard .dates, #yard p.cut { color: #6a6f7d; }
+    p { color: #3d4353; }
+    #yard li { background: #e6e0d0; border-color: #b5ad98; border-bottom-color: #5c8a68; }
+    #yard li.plot { background: none; }
+    #yard b { color: #8a6a1f; }
+    #yard li.plot b { color: #b5ad98; }
+    #yard h2 { color: #1d2433; }
+  }
+  @media print {
+    body { background: #fff; }
+    body, p, h1, a, .lede, footer, #yard b, #yard h2, #yard .dates, #yard p.cut { color: #000 !important; }
+    #yard li { background: none; border-color: #000; transform: none !important; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The churchyard</h1>
+<p class="lede">The alphabet has not always been twenty-six. It buries its own, and it buries them here.</p>
+
+<p>It is round the back of the gazetteer, on the side the light leaves first. There is a wall, which is a
+border, and a gate, which is the link you came in by. The grass is kept by nobody and stays the height it
+was given. Visitors are asked to read quietly. Most of those here were sounds, once, and have had enough
+of being said.</p>
+
+<p>The register has been gone through on the greeting's behalf, twice. None of its eleven letters is here:
+not the h, not the e, neither of the two l's that stand together, not either o. Every one is still in
+work. This is thought to be why it is read so easily and so often, and why it comes up here, of an
+evening, and does not stay long.</p>
+
+<ol id="yard">
+  <li>
+    <b lang="ang">þ</b>
+    <h2>Thorn</h2>
+    <span class="dates">a rune first · in print to the 1400s</span>
+    <p>Did the work that <i>th</i> now needs two for. The printers' type came from abroad and had no sort
+       for it, so they set a <i>y</i> in its place and went on.</p>
+    <p class="cut">Still read aloud, wrongly, on the signs of tea rooms. Ye was never ye.</p>
+  </li>
+  <li>
+    <b lang="ang">ƿ</b>
+    <h2>Wynn</h2>
+    <span class="dates">a rune also · gone by about 1300</span>
+    <p>Its name meant joy. It was too like a <i>p</i> to be trusted, and two <i>u</i>'s were set side by
+       side to do the job instead, and then joined, and then named for what they were.</p>
+    <p class="cut">Survived by w, which stands in the greeting's second word and does not speak of it.</p>
+  </li>
+  <li>
+    <b lang="enm">ȝ</b>
+    <h2>Yogh</h2>
+    <span class="dates">about 1150 · about 1500</span>
+    <p>Stood for a sound made far back in the throat, and several others when asked. Its estate was
+       divided: <i>gh</i> had the nights and the daughters, <i>y</i> had the years.</p>
+    <p class="cut">In Scotland the printers put a z where it had been. Some surnames have not been right since.</p>
+  </li>
+  <li>
+    <b>ſ</b>
+    <h2>Long S</h2>
+    <span class="dates">Rome · about 1800</span>
+    <p>The same letter as the short one, kept for the beginnings and middles of words. Never took the
+       end of one. Was forever being miſtaken for an f, and in the end was let go for it.</p>
+    <p class="cut">The ſtone is the plain kind. It aſked for no fuſs.</p>
+  </li>
+  <li>
+    <b>&amp;</b>
+    <h2>And</h2>
+    <span class="dates">the twenty-seventh · last recited in the 1800s</span>
+    <p>Not dead. Struck off. Was said at the end of the alphabet by schoolchildren, after z,
+       as <i>and, per se, and</i>, until the saying of it wore down into its name.</p>
+    <p class="cut">Comes by on its own account, most weeks, and stands at the foot of this one looking at it.</p>
+  </li>
+  <li>
+    <b>‽</b>
+    <h2>Interrobang</h2>
+    <span class="dates">1962 · never took</span>
+    <p>Proposed for the question that is also an exclamation. Cast in a few founts, given a key on a
+       few typewriters, and then not used, people having found they could simply type both.</p>
+    <p class="cut">You what</p>
+  </li>
+  <li class="plot">
+    <b>&nbsp;</b>
+    <h2>Reserved</h2>
+    <span class="dates">no dates</span>
+    <p>One plot, paid for and pegged out. The register does not say by whom or for which mark.</p>
+    <p class="cut">The semicolon has been seen measuring it.</p>
+  </li>
+</ol>
+
+<p class="verger">Two who are often asked after are not here. Eth and ash went out of English at about the
+time wynn did, but they went abroad, not under: eth to Iceland and the Faroes, ash to the north generally,
+where both are in good health and in the alphabet. The churchyard keeps no stone for anyone who merely
+left.</p>
+
+<p>The pilcrow is not here either. It retired, which is different. It may be seen in the margins of
+documents by anyone who asks for the hidden marks to be shown, standing at the end of every paragraph,
+as it always did, having only stopped being printed.</p>
+
+<footer>The gate is <a href="./#gazetteer">back the way you came</a>. It does not latch. Nothing here has ever tried to leave.</footer>
+</main>
+</body>
+</html>
