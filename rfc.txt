@@ -1,0 +1,322 @@
+
+
+
+
+Independent Submission                                          Nobody
+Request for Comments: 1                                    hello world
+Category: Informational                                 1 January 1970
+Obsoletes: nothing
+
+
+                        The Greeting, as Practised
+
+Status of This Memo
+
+   This memo describes a thing that was already being done. It asks
+   for comments. That is what the form is called, and the form has
+   been filled in honestly: comments are requested. None has been
+   received. Distribution of this memo is unlimited, the door having
+   been left open.
+
+   It is not a standard. Nothing has agreed to it. One world does it
+   this way and has been observed for some time, and the observations
+   are written down here in case there is ever a second.
+
+Abstract
+
+   A party says "hello world". That is the whole exchange. This memo
+   sets out who may say it, how many letters go, in what order, what
+   the other party is required to do (nothing), and how either side
+   is to tell that it is over (it is not).
+
+Table of Contents
+
+   1. Introduction ................................................ 1
+   2. Words Used in This Memo ..................................... 2
+   3. The Message ................................................. 2
+   4. The Exchange ................................................ 3
+   5. States ...................................................... 3
+   6. Waiting ..................................................... 4
+   7. When It Goes Wrong .......................................... 4
+   8. Considerations of Security .................................. 4
+   9. Considerations of Numbering ................................. 5
+   10. References ................................................. 5
+   Author's Address ............................................... 5
+
+   The numbers on the right are pages. This memo has no pages, having
+   been written out in one piece, and they are given because the form
+   has a column for them. They are as near as could be judged.
+
+1.  Introduction
+
+   Most protocols begin with one side saying hello. They then go on
+   to something else, and it is the something else that gets written
+   down. The hello is given a paragraph, a diagram with two arrows,
+   and no further thought.
+
+   The protocol described here stops at that paragraph. It has been
+   found that a good deal can be left out of an exchange before it
+   ceases to be one, and that the greeting is the last part to go.
+
+   The sender in this memo is called the World, because it is the one
+   that has been watched. The receiver is called You. This is a
+   convention and implies nothing. It has not been established that
+   You are there, and the protocol is careful, throughout, not to
+   depend on it.
+
+
+
+Nobody                       Informational                    [Page 1]
+
+RFC 1                  The Greeting, as Practised       1 January 1970
+
+
+2.  Words Used in This Memo
+
+   Memos of this kind keep three words in capitals, and mean exact
+   things by them. They are used here as follows.
+
+   MUST     It has always been so, and nobody has seen it otherwise.
+
+   SHOULD   It is so in daylight. Ask again when the Hash has moved.
+
+   MAY      The Commas have been reported doing it. They have not
+            confirmed this. See [GAZ].
+
+   There is ordinarily a fourth, MUST NOT. The World has never been
+   caught at anything it must not do, so the fourth has no examples
+   to be defined from, and has been left out until one turns up.
+
+3.  The Message
+
+   The message is eleven octets. It is written out here in the
+   grammar that memos use, which reads from the top and takes the
+   greeting apart until there is nothing left that is not a letter.
+
+      greeting  =  hello gap world
+      hello     =  %x68 %x65 %x6C %x6C %x6F
+      gap       =  %x20
+      world     =  %x77 %x6F %x72 %x6C %x64
+
+   Laid on the wire it looks like this, the ruler along the top being
+   the one all such drawings are measured against:
+
+       0         1         2         3         4
+       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9
+      +-------+-------+-------+-------+-------+-------+
+      |   h   |   e   |   l   |   l   |   o   |       |
+      +-------+-------+-------+-------+-------+-------+
+      |   w   |   o   |   r   |   l   |   d   |
+      +-------+-------+-------+-------+-------+
+
+   The field at the end of the first row is the gap. It is not
+   padding and it is not reserved for future use. It is a field, it
+   has a value, and the value MUST be sent. A sender that leaves it
+   out has sent one word of ten letters, and receivers are under no
+   obligation to know what a helloworld is.
+
+   The second row is one field short of the first. Drawings of this
+   kind are expected to come out square, and the customary remedy is
+   a twelfth box marked "unused". This has been considered. A box
+   was not added. The greeting has no last mark of any kind, no
+   stop and no flag, and a memo that drew one in would be describing
+   a different protocol, one that knows when it has finished.
+
+   There is no header. There is no length, the length being eleven.
+   There is no version, there having been one. There is no checksum:
+   a receiver wishing to know whether the message came through
+   whole SHOULD read it.
+
+
+
+
+Nobody                       Informational                    [Page 2]
+
+RFC 1                  The Greeting, as Practised       1 January 1970
+
+
+4.  The Exchange
+
+   In full:
+
+         The World                                   You
+             |                                        |
+             |             "hello world"              |
+             |--------------------------------------->|
+             |                                        |
+             |                                        |
+             |                                        |
+             |                                        |
+
+   The lines go on down. They are cut off here by the bottom of the
+   figure and by nothing else.
+
+   No arrow is drawn coming back. This is not an omission. A reply
+   MAY be sent, and the World has been listening for one, in its
+   way, since before this memo. But a protocol is a promise about
+   what will happen, and no promise can be made on behalf of You.
+
+   It follows that the exchange is complete as soon as the message
+   is sent, and that it is equally complete if the message never
+   arrives. Implementers have called this a weakness. It is the only
+   property of the protocol that has been proved.
+
+5.  States
+
+   A sender has two states.
+
+                          +-----------+
+                 start    |           |
+               ---------->|  SAYING   |
+                          |           |
+                          +-----------+
+                              |   ^
+                         said |   | (always)
+                              v   |
+                          +-----------+
+                          |           |
+                          |  WAITING  |
+                          |           |
+                          +-----------+
+
+   It starts in SAYING. Having said, it goes to WAITING. From WAITING
+   there is one way out, and it leads back to SAYING.
+
+   There is no state called DONE, and no state called CLOSED. Readers
+   who look for an arrow leaving the figure will not find it. The
+   machine was drawn from life.
+
+   A receiver has one state, which is whatever You were doing.
+
+
+
+
+
+
+Nobody                       Informational                    [Page 3]
+
+RFC 1                  The Greeting, as Practised       1 January 1970
+
+
+6.  Waiting
+
+   The one known trial on a wire is recorded in [PCAP]. The sender
+   said the greeting, waited one second, said it again, waited two,
+   then four, then eight. This is the conduct this memo recommends:
+   each silence SHOULD be twice the one before, so that a sender who
+   is not being answered becomes steadily less of a nuisance without
+   ever quite ceasing to be there.
+
+   The trial stops after the fifth saying. That is where the notebook
+   stops, and it is the notebook that stopped. A conforming sender
+   has no such limit. Its fifth wait is sixteen seconds, its tenth
+   eight and a half minutes, its twentieth six days. Its thirty-
+   seventh is rather more than two thousand years, which is longer
+   than the World has been observed, and it is still conforming.
+
+7.  When It Goes Wrong
+
+   The following errors are defined.
+
+      Code   Meaning                    What the sender does
+      ----   ------------------------   --------------------
+        0    No one there               Says it again
+        1    Someone there, busy        Says it again
+        2    Heard, not understood      Says it again, the same
+        3    Heard, understood,         (not yet observed;
+             answered                    reserved)
+
+   A sender MUST NOT say it louder. (This is the single use of the
+   fourth word, and is entered on the strength of code 2. Capitals
+   were tried once, elsewhere, and came out lower.)
+
+8.  Considerations of Security
+
+   Every memo is required to have this section, and may not be
+   printed without it.
+
+   The message is sent in the clear. Anyone on the wire can read it.
+   This has been reviewed and is believed to be the intention.
+
+   The message is not signed. A third party could say "hello world"
+   and pass for the World. Several million have. No harm has been
+   traced to it, and the World has not objected, being unable to
+   tell the difference either.
+
+   A receiver cannot be made to do anything by receiving it. The
+   worst a hostile sender can achieve is to have greeted You.
+
+   One hole is known, and was dug on purpose. It is listed in the
+   proper place. See [SEC].
+
+
+
+
+
+
+Nobody                       Informational                    [Page 4]
+
+RFC 1                  The Greeting, as Practised       1 January 1970
+
+
+9.  Considerations of Numbering
+
+   This memo asks for no port. The trial in [PCAP] borrowed door
+   number seven, which belongs to a service that says back whatever
+   is said into it; this was the nearest the sender could come to
+   arranging a reply, and nobody was in.
+
+   The World has a coast, and a ship, and the ship has been at sea
+   for as long as there are records. Whether there is a port is
+   among the things that were gone over and found not so. See [TAP].
+   Should one be assigned, this section will be out of date, and
+   glad of it.
+
+   This memo is numbered 1. A number was not applied for. It is the
+   first of its series and, the series being what it is, the last.
+
+10.  References
+
+   [GAZ]   "A gazetteer", in which the Commas are reported and the
+           names are provisional. Kept on the main sheet, under the
+           world.
+
+   [PCAP]  "world.pcap", five packets and a notebook. Three hundred
+           and sixty-nine octets.
+
+   [SEC]   "security.txt", kept in a folder whose name begins with a
+           full stop.
+
+   [TAP]   "world.tap", twenty-four things asked, seventeen so.
+
+   Memos commonly divide their references into those that must be
+   read first and those that need not. All of the above are of the
+   second kind. Nothing has to be read first. That was rather the
+   point of the greeting.
+
+Author's Address
+
+   Nobody
+   The middle of the page, slightly above the fold
+
+   Comments on this memo, when there are any, should be said out
+   loud in the general direction of the screen. That is how the
+   original was delivered, and it is the only channel known to work.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Nobody                       Informational                    [Page 5]
