@@ -38552,6 +38552,116 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="beneath">
+<style>
+  /* The row beneath. The greeting put into noughts and ones along the top, and under it row after row,
+     each made from the one above by a single rule about three neighbours. The row is a ring: the last
+     mark sits next to the first, the world being round. The box stays dark; it is a slate. */
+  #beneath { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #beneath h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #beneath p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #beneath p.lede { color: #6b7388; font-style: italic; }
+  #beneath canvas { display: block; width: 100%; aspect-ratio: 88 / 89; margin: 1.5rem 0 0.7rem;
+                    background: #070b14; border: 1px solid #263048; border-radius: 3px; image-rendering: pixelated; }
+  #beneath p.pick { font: 0.8rem/2.2 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #beneath button, #beneath input { font: inherit; color: #7fb7a4; background: none; border: 1px solid #263048;
+                                    border-radius: 3px; padding: 0.2rem 0.55rem; margin-right: 0.3rem; }
+  #beneath button { cursor: pointer; }
+  #beneath button[aria-pressed="true"] { color: #d9cfa6; border-color: #d9cfa6; }
+  #beneath input { width: 4.2em; }
+  #beneath p.reads { font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; min-height: 4.8em;
+                     white-space: pre-wrap; }
+  @media screen and (prefers-color-scheme: light) {
+    #beneath h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #beneath p { color: #3d4353; }
+    #beneath p.lede, #beneath p.pick { color: #6a6f7d; }
+    #beneath canvas, #beneath button, #beneath input { border-color: #cfc8b6; }
+    #beneath button, #beneath input, #beneath p.reads { color: #2f6f5e; }
+    #beneath button[aria-pressed="true"] { color: #8a6a1f; border-color: #8a6a1f; }
+  }
+  @media print { #beneath h2, #beneath p, #beneath p.reads { color: #000; border-color: #000; }
+                 #beneath p.pick { display: none; } }
+</style>
+<h2>The row beneath</h2>
+<p class="lede">For finding out what the greeting comes to, if it is left to its neighbours.</p>
+<p>Underneath, the greeting is eighty-eight marks: eleven letters at eight apiece, each mark there or
+   not there. They are set out along the top of the slate. Every row below is copied from the row
+   above it by a clerk who may look at only three marks at a time, the one overhead and the one on
+   either side of that, and who has been given a rule saying what to put for each of the eight things
+   three marks can be. There are two hundred and fifty-six such rules. The clerk has no view on them.</p>
+<canvas width="528" height="534" role="img" aria-label="A dark slate, eighty-eight marks wide. The top row is the greeting in noughts and ones. Each row beneath is worked out from the row above."></canvas>
+<p class="pick">rule <input type="number" min="0" max="255" value="90" aria-label="rule number, 0 to 255">
+   <button type="button" data-rule="90">90</button><button type="button" data-rule="30">30</button><button type="button" data-rule="110">110</button><button type="button" data-rule="150">150</button><button type="button" data-rule="170">170</button><button type="button" data-rule="204">204</button><button type="button" data-rule="0">0</button></p>
+<p class="reads" role="status"></p>
+<noscript><p class="lede">Without scripts the clerk has not come in, and the slate has only its top row,
+   which you will have to imagine: 01101000 01100101 01101100 01101100 01101111 00100000 01110111
+   01101111 01110010 01101100 01100100. Any rule you like may be worked below it by hand.</p></noscript>
+<p>Most rules make short work of it. Some make lace of it, and one or two make weather. A few do
+   nothing whatever, and the greeting goes down the slate like a stripe in a deckchair. And there are
+   rules that only pass every mark along to the next desk, so that the greeting sets off sideways
+   round the world and, the world being eighty-eight marks about, is home on the eighty-eighth row.
+   The slate has eighty-nine, so that it can be seen coming in.</p>
+<p>The bottom row is read back as letters, for anyone hoping it has become a different sentence. It has
+   not yet. Where the clerk has gone on past the foot of the slate and found the greeting again, the
+   row is given; where twenty thousand rows went by without it, that is given too, and the clerk went
+   home.</p>
+<script>
+  // The clerk. Eight cases, one bit of the rule's number for each: that is the whole of the training.
+  (function () {
+    var sec = document.getElementById('beneath');
+    if (!sec) return;
+    var cv = sec.querySelector('canvas'), ctx = cv.getContext && cv.getContext('2d'),
+        box = sec.querySelector('input'), reads = sec.querySelector('.reads'), buttons = sec.querySelectorAll('button');
+    if (!ctx) return;
+    var SAID = 'hello world', N = 88, ROWS = 89, C = 6, first = [], i, b;
+    for (i = 0; i < SAID.length; i++) for (b = 7; b >= 0; b--) first.push(SAID.charCodeAt(i) >> b & 1);
+    function next(r, rule) {
+      var o = new Array(N), k;
+      // The ring: the first mark's left-hand neighbour is the last mark.
+      for (k = 0; k < N; k++) o[k] = rule >> (r[(k + N - 1) % N] << 2 | r[k] << 1 | r[(k + 1) % N]) & 1;
+      return o;
+    }
+    function same(r) { for (var k = 0; k < N; k++) if (r[k] !== first[k]) return false; return true; }
+    function letters(r) {
+      var t = '', k, j, c;
+      for (k = 0; k < N; k += 8) { c = 0; for (j = 0; j < 8; j++) c = c << 1 | r[k + j]; t += c > 32 && c < 127 ? String.fromCharCode(c) : c === 32 ? ' ' : '·'; }
+      return t;
+    }
+    function work(rule) {
+      var r = first, y, x, home = 0, n, left = 0, text;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (y = 0; y < ROWS; y++) {
+        // The greeting is in the yellow chalk wherever it turns up; everything else is in the green.
+        ctx.fillStyle = same(r) ? '#d9cfa6' : '#5f9d8a';
+        for (x = 0; x < N; x++) if (r[x]) ctx.fillRect(x * C, y * C, C - 1, C - 1);
+        if (y < ROWS - 1) r = next(r, rule);
+      }
+      for (x = 0; x < N; x++) left += r[x];
+      text = 'rule ' + rule + '. row 88 reads: "' + letters(r) + '"\n' +
+             (left === 0 ? 'nothing is left of it.' : left === N ? 'every mark is made. it says nothing, at full strength.' : left + ' marks of 88 still standing.') + '\n';
+      // Past the foot of the slate, in the clerk's own time.
+      for (n = 89; n <= 20000 && !home; n++) { r = next(r, rule); if (same(r)) home = n; }
+      r = first;
+      for (n = 1; n < 89; n++) { r = next(r, rule); if (same(r)) { home = n; break; } }
+      text += home === 1 ? 'the greeting is on every row. this rule is the one about leaving well alone.'
+            : home ? 'the greeting is first seen again on row ' + home + (home > 88 ? ', below the slate.' : '.')
+            : 'the greeting was not seen again in twenty thousand rows.';
+      reads.textContent = text;
+      for (n = 0; n < buttons.length; n++) buttons[n].setAttribute('aria-pressed', String(+buttons[n].getAttribute('data-rule') === rule));
+    }
+    function set(v) {
+      v = Math.round(+v);
+      if (!(v >= 0 && v <= 255)) return;
+      box.value = v;
+      work(v);
+    }
+    for (i = 0; i < buttons.length; i++) buttons[i].addEventListener('click', function () { set(this.getAttribute('data-rule')); });
+    box.addEventListener('input', function () { if (box.value !== '') set(box.value); });
+    set(90);
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -38778,6 +38888,9 @@ d . . h | e . . .
   <dt class="late">Row, a, of eleven, the greeting said down, a little way up</dt>
   <dd class="late">bird, a, got into, at the seventh, still asked after</dd>
   <dd class="late">said back up, arrived whole</dd>
+  <dt>Row, the, beneath, by rule, just above</dt>
+  <dd>clerk for, views of, <i>none</i></dd>
+  <dd>home on the eighty-eighth, <i>see</i> Round, the world being</dd>
   <dt class="letter">S</dt>
   <dt>Sea, the, wet, up</dt>
   <dd>how wet, withheld</dd>
