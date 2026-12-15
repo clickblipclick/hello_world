@@ -38395,6 +38395,154 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="chamber">
+<style>
+  /* The cloud chamber. A dark box of damp air, in which anything that passes leaves a line of mist behind
+     it for a few seconds. The box stays dark whatever the page is doing: it is lined with black velvet. */
+  #chamber { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #chamber h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #chamber p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #chamber p.lede { color: #6b7388; font-style: italic; }
+  #chamber canvas { display: block; width: 100%; aspect-ratio: 300 / 190; margin: 1.5rem 0 0.7rem;
+                    background: #070b14; border: 1px solid #263048; border-radius: 3px; }
+  #chamber p.tally { font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; min-height: 3.2em; }
+  #chamber p.tally span { color: #6b7388; }
+  @media screen and (prefers-color-scheme: light) {
+    #chamber h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #chamber p { color: #3d4353; }
+    #chamber p.lede, #chamber p.tally span { color: #6a6f7d; }
+    #chamber canvas { border-color: #cfc8b6; }
+    #chamber p.tally { color: #2f6f5e; }
+  }
+  @media print { #chamber h2, #chamber p, #chamber p.tally, #chamber p.tally span { color: #000; border-color: #000; } }
+</style>
+<h2>The cloud chamber</h2>
+<p class="lede">For seeing what a thing gives off, by the trail it leaves in damp air.</p>
+<p>It was wondered whether the greeting gives anything off. It has been said a great many times and is
+   no shorter, which argues that it does not; but nobody had looked. So a speck of it was put on the
+   head of a pin, and the pin was stood in a box of cold wet air lined with black velvet, and the lid
+   was put on, and somebody was left to watch.</p>
+<canvas width="600" height="380" role="img" aria-label="A dark box with a pin standing in the middle of it. Short trails of mist start at the head of the pin and go off in all directions, and fade. Looked at closely, each trail is one letter of the greeting, over and over."></canvas>
+<p class="tally"><span>Nothing yet. The air is settling.</span></p>
+<noscript><p class="lede">Without scripts the lid stays on, and what the greeting does in the dark is its
+   own affair.</p></noscript>
+<p>It gives off letters. They come away one at a time and in no order, and each leaves behind it a line
+   of itself. The short thick trails are the letter going off whole. It does not get far. The long thin
+   ones that wander are the same letter said under the breath, which carries further and is knocked
+   about by everything it meets.</p>
+<p>Now and then a line of dots comes straight down through the box from somewhere overhead, taking no
+   notice of the pin. Those are not the greeting's. They were on their way through before the box was
+   built and would have come through the page just the same, and through you.</p>
+<p>The watcher keeps a count by letter. Given long enough l comes out ahead, and then o, there being
+   three of the one and two of the other. The space between the words has never been seen to leave a
+   trail. Either it gives nothing off, or it gives off space, and the box is full of that already.</p>
+<p>The speck was weighed afterwards and had lost nothing. It is the opinion of the watcher that the
+   letters are not coming off the greeting at all but out of it, and that it has more.</p>
+<script>
+  (function () {
+    var sec = document.getElementById('chamber');
+    if (!sec || !sec.querySelector || !window.requestAnimationFrame) return;
+    var cv = sec.querySelector('canvas'), tally = sec.querySelector('p.tally'),
+        ctx = cv && cv.getContext && cv.getContext('2d');
+    if (!ctx || !tally) return;
+    var W = 300, H = 190, G = 'helloworld', ORDER = 'helowrd', MONO = 'ui-monospace, Menlo, Consolas, monospace',
+        still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        tracks = [], count = {}, total = 0, strays = 0, next = 0, running = false, seen = true;
+    function fit() {
+      var d = Math.min(window.devicePixelRatio || 1, 3), w = Math.max(1, Math.round((cv.clientWidth || W) * d));
+      if (cv.width !== w) { cv.width = w; cv.height = Math.round(w * H / W); }
+      ctx.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    }
+    // A letter leaves the pin. Said aloud it goes straight and stops soon; under the breath it wanders.
+    function emit(t) {
+      var ch = G.charAt(Math.floor(Math.random() * G.length)), loud = Math.random() < 0.45,
+          a = Math.random() * Math.PI * 2, x = W / 2, y = H / 2, pts = [],
+          n = loud ? 4 + Math.floor(Math.random() * 3) : 10 + Math.floor(Math.random() * 14), step = loud ? 8 : 6, i;
+      for (i = 0; i < n; i++) {
+        x += Math.cos(a) * step; y += Math.sin(a) * step;
+        if (!loud) a += (Math.random() - 0.5) * 0.9;
+        pts.push([x, y]);
+      }
+      tracks.push({ ch: ch, loud: loud, pts: pts, t0: t, life: loud ? 3400 : 4400 });
+      count[ch] = (count[ch] || 0) + 1; total++;
+    }
+    // Something from overhead, which was not asked and does not stop.
+    function stray(t) {
+      var x = 20 + Math.random() * (W - 40), a = Math.PI / 2 + (Math.random() - 0.5) * 0.8, y = -3, pts = [];
+      while (y < H + 3) { pts.push([x, y]); x += Math.cos(a) * 5; y += Math.sin(a) * 5; }
+      tracks.push({ ch: '·', stray: true, pts: pts, t0: t, life: 2400 });
+      strays++;
+    }
+    function report() {
+      var parts = [], best = '', top = 0, tie = false, i, c, n, why;
+      for (i = 0; i < ORDER.length; i++) {
+        c = ORDER.charAt(i); n = count[c] || 0;
+        parts.push(c + ' ' + n);
+        if (n > top) { top = n; best = c; tie = false; } else if (n === top) tie = true;
+      }
+      if (!total) why = 'Nothing from the pin yet.';
+      else if (tie) why = 'Nothing is ahead.';
+      else if (best === 'l') why = 'l is ahead, there being three of it.';
+      else if (best === 'o') why = 'o is ahead, there being two of it, and some luck.';
+      else why = best + ' is ahead, which is luck. There is only one of it.';
+      tally.textContent = parts.join('  ');
+      var s = document.createElement('span');
+      s.textContent = why + (strays ? ' From overhead: ' + strays + '.' : '');
+      tally.appendChild(document.createElement('br'));
+      tally.appendChild(s);
+    }
+    function draw(t) {
+      var i, j, tr, age, k, shown, p;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = 1; ctx.fillStyle = '#3a4460';
+      ctx.fillRect(W / 2 - 0.5, H / 2, 1, H / 2);
+      ctx.beginPath(); ctx.arc(W / 2, H / 2, 1.8, 0, Math.PI * 2); ctx.fill();
+      for (i = tracks.length - 1; i >= 0; i--) {
+        tr = tracks[i]; age = t - tr.t0;
+        if (age > tr.life) { tracks.splice(i, 1); continue; }
+        k = 1 - age / tr.life;
+        shown = still ? tr.pts.length : Math.min(tr.pts.length, Math.ceil(age / (tr.stray ? 4 : tr.loud ? 28 : 12)));
+        ctx.font = tr.stray ? '8px ' + MONO : tr.loud ? 'bold 10px ' + MONO : '6.5px ' + MONO;
+        ctx.fillStyle = tr.stray ? '#8d94a8' : tr.loud ? '#d9cfa6' : '#7fb7a4';
+        ctx.globalAlpha = k * (tr.stray ? 0.7 : tr.loud ? 0.95 : 0.7);
+        // The mist is made of droplets, and droplets sink, some faster than others.
+        for (j = 0; j < shown; j++) { p = tr.pts[j]; ctx.fillText(tr.ch, p[0], p[1] + age * 0.0022 * (1 + (j % 3) * 0.5)); }
+      }
+      ctx.globalAlpha = 1;
+    }
+    function frame(t) {
+      if (!seen || document.hidden) { running = false; return; }
+      if (t >= next) {
+        if (Math.random() < 0.12) stray(t); else emit(t);
+        next = t + 300 + Math.random() * 1300;
+        report();
+      }
+      draw(t);
+      window.requestAnimationFrame(frame);
+    }
+    function wake() { if (!running && !still && seen && !document.hidden) { running = true; window.requestAnimationFrame(frame); } }
+    // Where movement is unwelcome there is a photograph instead: one plate, exposed once, and left.
+    function plate() {
+      var i;
+      tracks = [];
+      for (i = 0; i < 7; i++) emit(-900);
+      stray(-900);
+      fit(); draw(0); report();
+    }
+    fit();
+    if (still) { plate(); window.addEventListener('resize', function () { fit(); draw(0); }); return; }
+    window.addEventListener('resize', fit);
+    document.addEventListener('visibilitychange', wake);
+    if (window.IntersectionObserver) {
+      seen = false;
+      new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; if (seen) { fit(); wake(); } }).observe(cv);
+    }
+    draw(0); wake();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -38461,6 +38609,8 @@ d . . h | e . . .
   <dd>dug up early, <i>no entry</i></dd>
   <dt>Chain, the, not to be broken, just above</dt>
   <dd>broken, <i>see</i> Later</dd>
+  <dt>Chamber, a, of cold wet air, just above</dt>
+  <dd>space, the, trail of, looked for, <i>no entry</i></dd>
   <dt class="late">Cobweb, a, of a hundred threads, just above</dt>
   <dd class="late">sector of, left open, there being nothing out there to tie to</dd>
   <dd class="late">anything caught in, <i>no entry</i></dd>
