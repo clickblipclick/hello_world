@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the record · hello world</title>
+<meta name="description" content="The world, pressed. A seven-inch record that goes round once in nine seconds, two hundred turns to a side, with the greeting split across the two of them.">
+<style>
+  /* No script. The record goes round because a rule tells it to, once in nine seconds, which is the speed
+     it was cut at and the speed of the thing it was cut from. Turning it over is a tick in a box. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  h2 { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; letter-spacing: 0.08em;
+       margin: 0; padding: 0.7rem 0; border-top: 1px solid #2a3247; display: flex; justify-content: space-between; gap: 1rem; }
+  h2 span { color: #6b7388; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  #flip { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .deck { position: relative; width: min(100%, 17rem); margin: 0 auto 1rem; }
+  /* The grooves are rings, and a ring going round looks the same as a ring keeping still. They are turned
+     anyway. Only the label gives it away, which is true of the other kind of record too. */
+  .disc { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+          background: radial-gradient(circle, transparent 0 39%, #05070c 39% 41%, transparent 41% 54.5%, #05070c 54.5% 55.5%,
+                        transparent 55.5% 61%, #05070c 61% 62%, transparent 62% 68%, #05070c 68% 100%),
+                      repeating-radial-gradient(circle, #10141f 0 1px, #1b2132 1px 2px);
+          animation: day 9s linear infinite; }
+  @keyframes day { to { transform: rotate(360deg); } }
+  /* The light does not go round with it. */
+  .deck::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+                 background: conic-gradient(from 20deg, transparent 0 8%, rgba(232, 230, 223, 0.13) 13%, transparent 19% 58%,
+                               rgba(232, 230, 223, 0.09) 63%, transparent 69%);
+                 -webkit-mask: radial-gradient(circle, transparent 0 28%, #000 28%); mask: radial-gradient(circle, transparent 0 28%, #000 28%); }
+  .label { width: 38%; aspect-ratio: 1; border-radius: 50%; background: #7fb7a4; color: #0d1321; position: relative;
+           display: grid; place-content: center; text-align: center; font: 0.5rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+           letter-spacing: 0.08em; }
+  .label b { display: block; font: 1rem/1.1 Georgia, serif; letter-spacing: 0.04em; margin-bottom: 1.1rem; }
+  .label::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9%; aspect-ratio: 1; margin: -4.5% 0 0 -4.5%;
+                  border-radius: 50%; background: #0d1321; }
+  .label .b, #flip:checked ~ .deck .label .a { display: none; }
+  #flip:checked ~ .deck .label .b { display: block; }
+  #flip:checked ~ .deck .label { background: #d9cfa6; }
+  .turn { text-align: center; margin: 0 0 2.4rem; font-size: 0.85rem; }
+  .turn label { color: #7fb7a4; font-style: italic; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  #flip:focus-visible ~ .turn label { outline: 1px dashed #7fb7a4; outline-offset: 3px; }
+  .side ol { margin: 0 0 2rem; padding: 0; list-style: none; counter-reset: band; }
+  .side li { counter-increment: band; display: grid; grid-template-columns: 1.6rem 1fr auto; column-gap: 0.4rem;
+             padding: 0.55rem 0; border-top: 1px solid #1b2337; }
+  .side li::before { content: counter(band) '.'; font: 0.8rem/1.9 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  .side li i { font-style: normal; color: #e8e6df; }
+  .side li time { font: 0.8rem/1.9 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  .side li small { grid-column: 2 / 4; color: #6b7388; font-style: italic; font-size: 0.85rem; line-height: 1.5; }
+  #two, #flip:checked ~ #one { display: none; }
+  #flip:checked ~ #two { display: block; }
+  .etch { font: 0.7rem/1.8 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; letter-spacing: 0.03em; text-align: center;
+          margin: 2rem 0; overflow-wrap: anywhere; }
+  .after { font-size: 0.9rem; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { .disc { animation: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a, .turn label { color: #2f6f5e; }
+    h2, .side li time { color: #8a6a1f; } h2 { border-color: #cfc8b6; }
+    .lede, footer, h2 span, .side li::before, .side li small, .etch { color: #6a6f7d; }
+    p { color: #3d4353; }
+    .side li { border-color: #ddd6c4; } .side li i { color: #1d2433; }
+    .label::after { background: #f1ecdf; }
+  }
+  @media print {
+    body { background: #fff; }
+    body, p, h1, h2, h2 span, a, .lede, footer, .etch, .side li i, .side li time, .side li small, .side li::before { color: #000 !important; }
+    .deck, .turn { display: none; }
+    /* Paper has both sides at once, which a record has too, and never where the needle is. */
+    #one, #two, #flip:checked ~ #one { display: block; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The record</h1>
+<p class="lede">The world, pressed. Seven inches across, black, and a hole in the middle to find it by.</p>
+
+<input type="checkbox" id="flip" aria-label="turn the record over">
+<div class="deck" aria-hidden="true">
+  <div class="disc">
+    <div class="label">
+      <b class="a">hello</b><b class="b">world</b>
+      <span class="a">SIDE ONE</span><span class="b">SIDE TWO</span>
+      <span>6&#8532; R.P.M.</span>
+    </div>
+  </div>
+</div>
+<p class="turn"><label for="flip">turn it over</label></p>
+
+<section class="side" id="one">
+<h2>Side one: hello <span>200 turns &middot; 30:00</span></h2>
+<ol>
+  <li><i>Hello</i> <time datetime="PT9S">0:09</time>
+      <small>One turn. The word is over in the first second of it and the rest is the room it was said in.</small></li>
+  <li><i>The Hash by Morning</i> <time datetime="PT6M45S">6:45</time>
+      <small>Recorded walking east, to stay in it. The footsteps are the percussion and were not meant to be.</small></li>
+  <li><i>Left at the Bracket</i> <time datetime="PT4M30S">4:30</time>
+      <small>Traditional, Oland. There are thirty verses, one to a hill, and they are the same verse.</small></li>
+  <li><i>Forty Seconds of Sea</i> <time datetime="PT36S">0:36</time>
+      <small>It runs thirty-six. The sea was willing to go on, but a band has to end where a turn ends, and four turns was the nearest.</small></li>
+  <li><i>The Colons</i> <time datetime="PT7M30S">7:30</time>
+      <small>An introduction. It is about to get to the tune throughout.</small></li>
+  <li><i>Flats</i> <time datetime="PT10M30S">10:30</time>
+      <small>One note, held, later in the afternoon. Nobody is credited with holding it.</small></li>
+</ol>
+</section>
+
+<section class="side" id="two">
+<h2>Side two: world <span>200 turns &middot; 30:00</span></h2>
+<ol>
+  <li><i>World</i> <time datetime="PT9S">0:09</time>
+      <small>One turn. Whoever said it had to wait for the record to be turned over, and can be heard having waited.</small></li>
+  <li><i>The Caret, Outward</i> <time datetime="PT9M">9:00</time>
+      <small>A shanty for a crew that was not near enough to count. It turns away at the first sight of a chorus.</small></li>
+  <li><i>Look Up</i> <time datetime="PT3M">3:00</time>
+      <small>The At, solo. Half of it is silence, that being the half it spends round the back.</small></li>
+  <li><i>Asterisk Caps</i> <time datetime="PT6M">6:00</time>
+      <small>Instrumental. Marked <q>cold</q> in the score, and no colder than the rest of the record.</small></li>
+  <li><i>Full Stop Deep</i> <time datetime="PT11M42S">11:42</time>
+      <small>A long pause, then the next band, or morning, whichever comes first.</small></li>
+  <li><i>hello world</i> <time datetime="PT9S">0:09 &amp;c.</time>
+      <small>The last groove is cut as a ring and does not lead anywhere. The two words, together for the only time, once a turn, until the arm is lifted.</small></li>
+</ol>
+</section>
+
+<p>Most records are cut to go round thirty-three and a third times in a minute. This one was cut from the
+   world, which goes round once in nine seconds and could not be hurried for the session. That comes to six
+   and two-thirds turns a minute: exactly a fifth of the usual. Nobody worked it out beforehand. The usual
+   speed was simply found, afterwards, to have been five of the world's all along.</p>
+<p>So it is a small record that plays for half an hour a side. It has the two hundred turns any seven-inch
+   has at the slow speed, and takes five times as long over each. Every band is a whole number of days
+   long, a day being one turn, and each side comes to thirty minutes to the second. This was not arranged
+   either. It is what happens when everything is measured in the same nine seconds.</p>
+<p>The greeting is on both sides, a word to each, which is how it came to be released as a double A-side
+   with nothing on the back. A listener who wants it said in one go must turn the record over between the
+   words, and nobody has yet done that in the time; or else let side two play out to the ring at the end,
+   where it is said whole and does not stop.</p>
+
+<p class="etch">scratched in the run-out of side one: SAID ONCE<br>scratched in the run-out of side two: IT TURNED</p>
+
+<p class="after">Played at thirty-three it is all over in six minutes and the sea comes out as a kettle. Played at
+   forty-five it is a wasp. At seventy-eight the whole of side one is a remark, and the remark is not
+   <i>hello</i>. The sleeve says not to, and the sleeve is plain white with a round hole cut in it, so that
+   the label can be read from outside and what the sleeve says can not.</p>
+<p class="after">There is no player for it. No turntable goes that slowly without stopping, and the ones that
+   were slowed by hand went at the speed of the hand. The record is therefore played here, by the page, which
+   can turn anything once in nine seconds and has had the practice. It makes no sound. That is not the
+   record's fault: a groove needs a needle, and the needle was the one thing not in the case.</p>
+<p class="after">Where movement is not wanted the record is held still. It is the same record held still, with
+   the first second of side one under the place the needle would be.</p>
+
+<footer>What the world sends out when it is not being played is picked up
+<a href="./#wireless">on the wireless</a>.</footer>
+</main>
+</body>
+</html>
