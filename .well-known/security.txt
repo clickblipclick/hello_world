@@ -89,3 +89,9 @@ Hiring: https://helloworldandthen.com/departures.html
 # None is paid, there being nothing to pay with and nothing to want.
 # A finder may plant a flag on what they found. That is the whole of the
 # bounty, and it has never been disputed.
+#
+#
+# PASSWORDS
+#
+# There are none. Anything sent to change one arrives next door, at
+# https://helloworldandthen.com/.well-known/change-password/ and is told.
