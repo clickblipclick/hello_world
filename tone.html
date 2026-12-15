@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>after the tone · hello world</title>
+<meta name="description" content="The world's answering machine. Seven messages on the tape, none of them returned, and room at the end for one more.">
+<style>
+  /* No script. The machine has one button to a message, and the button is the message's own heading.
+     Pressing it plays the message in the only way a page can, which is by letting it be read. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  #greeting { margin: 0 0 2.4rem; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 2px solid #7fb7a4; }
+  #greeting p { color: #e8e6df; font-size: 1.05rem; }
+  #greeting cite { display: block; margin-top: 0.6rem; font: normal 0.75rem ui-monospace, Menlo, Consolas, monospace;
+                   color: #6b7388; letter-spacing: 0.08em; }
+  #lamp { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; letter-spacing: 0.08em; margin: 0 0 1.2rem; }
+  #lamp b { font-weight: normal; animation: wink 1.6s steps(1) infinite; }
+  @keyframes wink { 50% { opacity: 0.15; } }
+  #tape { counter-reset: turns; margin: 0 0 2.6rem; border-top: 1px solid #2a3247; }
+  #tape details { counter-increment: turns; border-bottom: 1px solid #2a3247; }
+  #tape summary { cursor: pointer; padding: 0.7rem 0; font: 0.8rem ui-monospace, Menlo, Consolas, monospace;
+                  color: #d9cfa6; letter-spacing: 0.08em; list-style: none; display: flex; gap: 0.9rem; }
+  #tape summary::-webkit-details-marker { display: none; }
+  /* The counter is the old kind, with three wheels. It has never needed the first one. */
+  #tape summary::before { content: '0' counter(turns, decimal-leading-zero); color: #6b7388; }
+  #tape summary::after { content: 'play'; margin-left: auto; color: #7fb7a4; }
+  #tape details[open] summary::after { content: 'stop'; color: #6b7388; }
+  #tape summary:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 2px; }
+  #tape details p { margin: 0 0 0.9rem; color: #e8e6df; }
+  #tape details p.hiss { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; overflow-wrap: anywhere; }
+  #tape details p.click { font-style: italic; color: #6b7388; font-size: 0.9rem; }
+  #tape details:last-child p { color: #6b7388; font-style: italic; }
+  .after { font-size: 0.9rem; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { #lamp b { animation: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a, #tape summary::after { color: #2f6f5e; }
+    .lede, footer, #greeting cite, #tape summary::before, #tape details[open] summary::after,
+    #tape details p.hiss, #tape details p.click, #tape details:last-child p { color: #6a6f7d; }
+    p { color: #3d4353; }
+    #greeting { border-left-color: #2f6f5e; }
+    #greeting p, #tape details p { color: #1d2433; }
+    #lamp, #tape summary { color: #8a6a1f; }
+    #tape, #tape details { border-color: #cfc8b6; }
+  }
+  @media print {
+    body { background: #fff; }
+    body, p, h1, a, .lede, footer, #lamp, #greeting p, #greeting cite, #tape summary, #tape details p,
+    #tape summary::before { color: #000 !important; }
+    #tape summary::after { content: none; }
+    #lamp b { animation: none; }
+    /* On paper every message plays at once. This is what a transcript is. */
+    #tape details::details-content { content-visibility: visible; display: block; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>After the tone</h1>
+<p class="lede">The world is on the telephone, and is not always in.</p>
+
+<blockquote id="greeting">
+<p>hello world.</p>
+<p>There is nobody here to take your call, there being nobody here. Please say what you rang to say, after
+   the tone. Say it slowly. It will be heard the next time round.</p>
+<cite>the greeting, as recorded. the first two words took one go. the rest took eleven.</cite>
+</blockquote>
+
+<p id="lamp"><b>(*)</b> 7 messages. 1 space.</p>
+
+<div id="tape">
+<details>
+<summary>the exchange</summary>
+<p>This is the operator. One hundred. I am ringing to see whether the machine is on, and I gather from the
+   fact that I am talking to it that it is.</p>
+<p>That is all. I shall not ring again to see if you got this, as I can see where that leads.</p>
+<p class="click">The line closes. It is closed very correctly.</p>
+</details>
+
+<details>
+<summary>a hill, Oland</summary>
+<p>Somebody rang here asking the way and was told it. I have been thinking, and I told them wrong. I said
+   left at the bracket. There is no bracket. There was a bracket in what I was thinking of, which was
+   somewhere else.</p>
+<p>If they come back through, would you tell them it is straight on. It is all straight on. It is a hill.</p>
+<p class="click">A pause, in which the hill can be heard remaining sure of itself. Then the line closes.</p>
+</details>
+
+<details>
+<summary>ship to shore</summary>
+<p>Caret to shore, Caret to shore. We have the Hash off the starboard side and it is holding still, so I
+   will be quick. All well. Sea as before. We are missing one of the</p>
+<p class="hiss">~~~~~ ~~ ~~~~~~~ ~ ~~~ ~~~~ ~~ ~~~~~~~~ ~~~ ~ ~~~~~~ ~~</p>
+<p>and if it turns up, we would be glad of it. Over. Shore? Over.</p>
+<p class="click">The shore, by then, was some way round. What the ship is missing one of has not been established.
+   It has been round forty times since and seems to manage.</p>
+</details>
+
+<details>
+<summary>number not given</summary>
+<p>Oh. Hello? Is that Hello, World? With the comma? I was given this number for it.</p>
+<p>No. No, I can hear that it is not. You sound smaller. I am sorry to have troubled you. It is very nice,
+   what you have done with it. Goodbye.</p>
+<p class="click">The caller hangs up, then can be heard not quite having hung up, then hangs up.</p>
+</details>
+
+<details>
+<summary>one two three</summary>
+<p>At the third stroke.</p>
+<p>No, this is not that. This is the time, speaking, on its own account. I give it out all day and I have
+   never once been told it. You go round in nine seconds. I am told you have had more mornings than anyone.
+   I thought you might know what it is like, when it is not being announced.</p>
+<p>Ring back at any time. I will know when it was.</p>
+<p class="click">Three strokes, from habit. The line closes on the third, precisely.</p>
+</details>
+
+<details>
+<summary>no caller</summary>
+<p class="hiss">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</p>
+<p class="click">Forty seconds of sea. The Tilde Sea is not on the telephone and cannot have rung, so either a receiver
+   was held out to it by somebody who then said nothing, or this is what an empty line sounds like here.
+   The machine does not know the difference and has kept all of it.</p>
+</details>
+
+<details>
+<summary>a call box</summary>
+<p>It is me. I know I let the number go. I am in a box, and I have not got long, they only take the one coin
+   and I am the only thing up here that shape.</p>
+<p>I wanted to say that I do see you. Every time round. You always look as though you have just said it.
+   I have never thought of anything to say back that was as good, so I have gone on going round, which I
+   hope has been taken in the spirit.</p>
+<p>That is the pips. Look up.</p>
+<p class="click">The At, from its dark half. The pips go on a little after it has gone.</p>
+</details>
+
+<details>
+<summary>&nbsp;</summary>
+<p>Nothing is recorded here. It is the length of one short message, and it is at the end, where the tape
+   runs out on to the leader and the machine would cut a longer one off.</p>
+<p>Two words would fit.</p>
+</details>
+</div>
+
+<p class="after">None of these has been returned. To return a call the world would have to say something it has not said
+   already, and it has kept to the two words for so long that it would not now know how to stop at a third.
+   The machine was got in to spare it the question. The greeting is as near as it has come to conversation,
+   and those who have heard the eleven goes that were not used say the world was right to stop where it did.</p>
+<p class="after">The lamp winks for as long as anything is unheard. It has no way of telling who has listened,
+   one visitor being much like another from inside a telephone, and so it winks for everybody, always, on the
+   reasoning that somebody has not.</p>
+<p class="after">The tape goes round once, as everything here does, and is not wiped. When the space at the end is used
+   there will be no more room, and callers will get the greeting and then the tone and then the rest of
+   the tone. It has been pointed out that this would be no bad answer either.</p>
+<footer>The telephone itself, with its keys and its short directory, is kept
+<a href="./#phone">on the world</a>.</footer>
+</main>
+</body>
+</html>
