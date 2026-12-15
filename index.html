@@ -37963,6 +37963,129 @@ d . . h | e . . .
 <p class="small">The sea has been addressed a great deal, as it happens, mostly by people in sonnets. This
    one had not. It has made no reply, which is also traditional.</p>
 </section>
+<section id="readers">
+<style>
+  /* The proofs. A slip of paper as it comes back from the reader: the text down the left, set once and
+     set wrong, and the reader's marks down the right in red. A struck letter is struck, a caret stands
+     where something is wanting, and what was struck by mistake has dots put under it to say let it stand.
+     One button makes the corrections and the same button unmakes them. */
+  #readers { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #readers h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #readers p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #readers p.lede { color: #6b7388; font-style: italic; }
+  #readers ol.pull { list-style: none; margin: 2rem 0 1.2rem; padding: 1.4rem 0.9rem 1.2rem 1.2rem; background: #ece6d4;
+                     color: #23262e; font: 1.05rem/2.3 Georgia, 'Times New Roman', serif; letter-spacing: 0;
+                     box-shadow: 0 1px 0 #00000055, 0.3rem 0.4rem 0 #0000002e; }
+  #readers ol.pull li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; margin: 0; }
+  #readers ol.pull li > span { flex: 1 1 auto; }
+  /* The margin. Red for the printer's faults; there is no author to be charged for the others. */
+  #readers ol.pull li > i { flex: 0 0 4.2rem; border-left: 1px solid #a8322a66; padding-left: 0.6rem; color: #a8322a;
+                            font-size: 0.95rem; white-space: nowrap; transition: opacity 0.6s; }
+  #readers .out { text-decoration: line-through; text-decoration-color: #a8322a; text-decoration-thickness: 2px; }
+  #readers .car { color: #a8322a; font: bold 1rem/1 ui-monospace, Menlo, Consolas, monospace; vertical-align: -0.55em;
+                  margin: 0 -0.1em; }
+  #readers .t1 { border-top: 2px solid #a8322a; border-right: 2px solid #a8322a; }
+  #readers .t2 { border-bottom: 2px solid #a8322a; }
+  #readers .up { text-decoration: underline; text-decoration-color: #a8322a; border-bottom: 3px double #a8322a; }
+  #readers .let { text-decoration: line-through; text-decoration-color: #a8322a; border-bottom: 2px dotted #a8322a; }
+  #readers .now { display: none; }
+  #readers .done .was, #readers .done .out, #readers .done .car { display: none; }
+  #readers .done .now { display: inline; }
+  #readers .done .let { text-decoration: none; border-bottom-color: transparent; }
+  #readers .done li > i { opacity: 0.18; }
+  #readers button { font: inherit; font-size: 0.9rem; letter-spacing: 0.08em; color: #d9cfa6; background: none;
+                    border: 1px solid #263048; border-radius: 2px; padding: 0.45rem 0.9rem; cursor: pointer; }
+  #readers button:hover, #readers button:focus-visible { border-color: #d9cfa6; outline: none; }
+  #readers dl { margin: 1.6rem 0 1.4rem; font-size: 0.92rem; line-height: 1.5; color: #b9b6ac; }
+  #readers dt { color: #e0796f; margin: 0.8rem 0 0.1rem; }
+  #readers dt b { font-weight: normal; color: #d9cfa6; }
+  #readers dd { margin: 0 0 0 1.2rem; color: #8f93a3; }
+  #readers .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    #readers h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #readers p, #readers dl { color: #3d4353; }
+    #readers ol.pull { background: #fffdf6; box-shadow: 0 0 0 1px #cfc8b6, 0.3rem 0.4rem 0 #0000001a; }
+    #readers button { color: #8a6a1f; border-color: #cfc8b6; }
+    #readers button:hover, #readers button:focus-visible { border-color: #8a6a1f; }
+    #readers dt { color: #a8322a; }
+    #readers dt b { color: #8a6a1f; }
+    #readers dd, #readers p.lede, #readers .small { color: #6a6f7d; }
+  }
+  @media print {
+    #readers h2, #readers p, #readers dl, #readers dt, #readers dt b, #readers dd, #readers .small { color: #000; border-color: #000; }
+    #readers ol.pull { background: none; box-shadow: none; border: 1px solid #000; }
+    #readers button { display: none; }
+  }
+</style>
+<h2>The proofs</h2>
+<p class="lede">Before a thing is printed, one copy is pulled and sent to a reader, who has not seen it
+   before and is paid not to like it. It comes back with the margin full.</p>
+<p>This was never done here. The world went up as it was, uncorrected, and has been turning in that state
+   since. So a short account of it was set in type, eight lines, quickly and not very well, and sent out to
+   be read. It has come back. The marks are the reader's own, in the red kept for the printer's mistakes.</p>
+<ol class="pull" id="readers-pull" aria-label="A proof of eight lines, with the reader's corrections marked in the text and in the margin">
+  <li><span><span class="let">hello world</span></span><i title="let it stand">stet</i></li>
+  <li><span>It is a small <span class="was">w<span class="t1">r</span><span class="t2">o</span>ld</span><span class="now">world</span>, and it turns</span><i title="transpose">trs</i></li>
+  <li><span>once in about nine seconds,<span class="out">,</span> which</span><i title="delete">&delta; /</i></li>
+  <li><span>is quick for a world, and slow for</span><i></i></li>
+  <li><span>a greeting. There<span class="car">^</span><span class="now"> </span>is one ship.</span><i title="insert space">#</i></li>
+  <li><span>It has<span class="car">^</span><span class="now"> a</span> moon, called the At.</span><i title="insert the word a">a ^</i></li>
+  <li><span><span class="was"><span class="up">n</span></span><span class="now">N</span>obody lives there. Nobody</span><i title="capital letter">cap</i></li>
+  <li><span>has been asked to leave.</span><i title="query to the author">Au: who?</i></li>
+</ol>
+<p><button type="button" id="readers-go" aria-pressed="false">Make the corrections</button></p>
+<p id="readers-say" aria-live="polite">Six marks and a question, on eight lines. For a first proof this is thought clean.</p>
+<dl>
+  <dt>stet <b>&middot; let it stand</b></dt>
+  <dd>The reader struck out the first line on sight, taking two words alone at the head of a sheet for
+      something the printer had left in from another job. Then read on, came back, and put the dots under.
+      It is the only mark on the proof that corrects the reader.</dd>
+  <dt>trs <b>&middot; transpose</b></dt>
+  <dd>Two letters, each in the other's place. The world has been spelt this way by a great many hands
+      in a hurry and has always answered to it.</dd>
+  <dt>&delta; / <b>&middot; take out</b></dt>
+  <dd>One comma too many. The reader was not to know that the commas here are the inhabitants, and has
+      removed one from the record with a single stroke. No complaint has been received.</dd>
+  <dt># <b>&middot; put a space</b></dt>
+  <dd>The reader's sign for a gap is the hash, which in this world is what the high ground is made of.
+      So a piece of upland has been called for, to go between two words, and nothing is to be built on it.</dd>
+  <dt>^ <b>&middot; something is wanting here</b></dt>
+  <dd>The reader's sign for a thing left out is the caret, which here is the ship. It stands under the
+      line at the place, with the missing word waiting in the margin, and is to bring it in. It is the
+      only cargo the Caret has ever been given.</dd>
+  <dt>cap <b>&middot; a capital</b></dt>
+  <dd>Three lines under the letter. Nobody begins the sentence and is entitled to the larger size.</dd>
+  <dt>Au: who? <b>&middot; a question for the author</b></dt>
+  <dd>The reader may not change the sense, only ask. The question has been passed back. There is no
+      author to pass it to, so it has been left in the margin, where questions keep.</dd>
+</dl>
+<p>Three of the reader's tools turn out to live here: the hash, the caret and the comma. The reader used
+   all three without knowing it, as one moves the furniture in a room one has taken to be empty. Nothing
+   was broken. One inhabitant is unaccounted for, and the fourth line had nothing wrong with it at all,
+   which the reader has not remarked on, being paid by the mark.</p>
+<p class="small">The proof is to be signed and returned by the date shown. No date is shown.</p>
+<script>
+  /* The corrections are made by pressing, and unmade the same way. Nothing above this slip is altered by
+     it; the world itself was never sent for reading and goes on uncorrected. */
+  (function () {
+    var pull = document.getElementById('readers-pull'), go = document.getElementById('readers-go'),
+        say = document.getElementById('readers-say');
+    if (!pull || !go || !say) return;
+    var times = 0;
+    go.addEventListener('click', function () {
+      var done = pull.classList.toggle('done');
+      go.setAttribute('aria-pressed', done ? 'true' : 'false');
+      go.textContent = done ? 'Put the mistakes back' : 'Make the corrections';
+      if (done) times++;
+      say.textContent = !done ? 'As it came back. The mistakes were kept, in case they were wanted.'
+        : times === 1 ? 'Clean. The first line reads as it did before anyone touched it. The question is still in the margin, a question not being a mistake.'
+        : times === 2 ? 'Clean again. The same comma has now been taken out twice, and has made the same remark about it, which is none.'
+        : 'Clean, for the ' + (times === 3 ? 'third' : times === 4 ? 'fourth' : 'latest') + ' time. A proof that is corrected this often is called a revise, and then a habit.';
+    });
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -38169,6 +38292,9 @@ d . . h | e . . .
   <dt class="late">Porthole, a, made to be taken away, just above</dt>
   <dd class="late">eighth bolt of, not drawn</dd>
   <dd class="late">ship seen from, not in the picture, <i>see</i> You</dd>
+  <dt class="late">Proofs, the, eight lines of, read for the first time, just above</dt>
+  <dd class="late">comma taken out of, whereabouts, <i>no entry</i></dd>
+  <dd class="late">fourth line of, nothing found</dd>
   <dt class="letter">R</dt>
   <dt>Reader, the, <i>see</i> You</dt>
   <dt class="late">Reply, a, missing, poster for, just above</dt>
