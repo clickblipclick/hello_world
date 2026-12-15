@@ -38761,6 +38761,176 @@ d . . h | e . . .
    the door, because it is the one instrument here that never gives a number, and because on a
    wet morning it is something to have the world come out to meet you.</p>
 </section>
+<section id="sweep">
+<style>
+  /* The sweep. The old game of opening squares and reading the numbers, on a piece of sea where what was laid
+     is ten letters and none of them goes off. */
+  #sweep { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #sweep h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #sweep p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #sweep p.lede, #sweep .small { color: #6b7388; font-style: italic; }
+  #sweep .small { font-size: 0.85rem; }
+  #sweep .sea { display: grid; grid-template-columns: repeat(9, minmax(0, 2.4rem)); justify-content: center;
+                margin: 2rem 0 1.2rem; border: 1px solid #263048; padding: 0.3rem; width: max-content;
+                max-width: 100%; box-sizing: border-box; margin-left: auto; margin-right: auto; }
+  #sweep .sea[hidden] { display: none; }
+  #sweep .sea button { aspect-ratio: 1; padding: 0; background: none; border: 0; border-radius: 0;
+                       font: 1.05rem/1 ui-monospace, Menlo, Consolas, monospace; color: #3f6b8f; cursor: pointer; }
+  #sweep .sea button.open { color: #b9b6ac; cursor: default; }
+  #sweep .sea button.calm { color: #263048; }
+  #sweep .sea button.mark { color: #e0b354; }
+  #sweep .sea button.trod { color: #b0776a; }
+  #sweep .sea button.found { color: #d9cfa6; }
+  #sweep .sea button:focus-visible, #sweep .again:focus-visible { outline: 1px dashed #7fb7a4; outline-offset: -3px; }
+  #sweep label { display: inline-flex; align-items: center; gap: 0.6em; font-size: 0.85rem; font-style: italic;
+                 color: #7fb7a4; cursor: pointer; margin: 0 0 1.2rem; }
+  #sweep label[hidden] { display: none; }
+  #sweep input { accent-color: #7fb7a4; width: 1em; height: 1em; margin: 0; }
+  #sweep .said { min-height: 3.2em; }
+  #sweep .again { font: inherit; font-size: 0.85rem; font-style: italic; color: #7fb7a4; background: none; border: 0;
+                  border-bottom: 1px dotted currentColor; padding: 0; cursor: pointer; }
+  @media screen and (prefers-color-scheme: light) {
+    #sweep h2, #sweep .again, #sweep label { color: #2f6f5e; }
+    #sweep h2, #sweep .sea { border-color: #cfc8b6; }
+    #sweep p { color: #3d4353; }
+    #sweep p.lede, #sweep .small { color: #6a6f7d; }
+    #sweep .sea button { color: #5b82a6; }
+    #sweep .sea button.open { color: #1d2230; }
+    #sweep .sea button.calm { color: #cfc8b6; }
+    #sweep .sea button.mark, #sweep .sea button.found { color: #8a6a1f; }
+    #sweep .sea button.trod { color: #8c3f33; }
+    #sweep input { accent-color: #2f6f5e; }
+  }
+  @media (forced-colors: active) { #sweep .sea button { color: ButtonText; } }
+  @media print { #sweep h2, #sweep p, #sweep .sea, #sweep .sea button { color: #000; border-color: #000; }
+                 #sweep label, #sweep .again { display: none; } #sweep { break-inside: avoid; } }
+</style>
+<h2>The sweep</h2>
+<p class="lede">A piece of sea, nine squares by seven, with something laid under it. It is swept in the usual
+   way. Open a square, and if it is water it tells you how many of the squares touching it are not.</p>
+<p>What was laid is ten letters. They do not go off. Nothing here does. Treading on one is all the same
+   considered poor form, and is counted. A square you have your doubts about may be given an exclamation
+   mark, which the greeting has never had a use for and can spare.</p>
+<div class="sea" role="group" aria-label="The sea: seven rows of nine squares" hidden></div>
+<p><label hidden><input type="checkbox" id="sweepmark"> mark, instead of opening</label></p>
+<p class="said" role="status" aria-live="polite">Nothing has been opened. The sea is as it was left.</p>
+<p class="small"><button type="button" class="again" hidden>lay them again, somewhere else</button></p>
+<p class="small">The arrows move about it. A right click marks, and so does the letter m. It was laid by
+   somebody tidy, which is worth knowing, and is all the help there is.</p>
+<noscript><p class="small">The sweeping is done by a script, and there is none running. The sea is shut. The
+   letters are under it regardless, in the order you would expect, and have not been trodden on by anyone.</p></noscript>
+<script>
+  /* The sweep. Nine by seven. The ten letters lie as they are written, hello on one row and world two rows
+     below it, and only where the pair of rows was put is left to chance. That is not settled until the
+     first square is opened, so the first square is always water. Nothing explodes; a trodden letter is
+     turned up, counted, and the sweeping goes on. It is done when every square of water has been opened. */
+  (function () {
+    var root = document.getElementById('sweep');
+    if (!root) return;
+    var sea = root.querySelector('.sea'), said = root.querySelector('.said'), again = root.querySelector('.again'),
+        mark = document.getElementById('sweepmark');
+    if (!sea || !said || !again || !mark) return;
+    var W = 9, H = 7, N = W * H, WORDS = ['hello', 'world'], cells = [], letter, open, flag, trod, done, at = 0;
+    function near(i, f) {
+      var x = i % W, y = (i - x) / W, dx, dy;
+      for (dy = -1; dy <= 1; dy++) for (dx = -1; dx <= 1; dx++) {
+        if ((dx || dy) && x + dx >= 0 && x + dx < W && y + dy >= 0 && y + dy < H) f((y + dy) * W + x + dx);
+      }
+    }
+    function count(i) { var n = 0; near(i, function (j) { if (letter[j]) n++; }); return n; }
+    function lay(clear) {
+      var tries = 0, r, c, k;
+      do {
+        letter = [];
+        r = Math.floor(Math.random() * (H - 2)); c = Math.floor(Math.random() * (W - 4));
+        for (k = 0; k < 5; k++) { letter[r * W + c + k] = WORDS[0].charAt(k); letter[(r + 2) * W + c + k] = WORDS[1].charAt(k); }
+      } while (letter[clear] && ++tries < 200);
+    }
+    function where(i) { return 'row ' + (Math.floor(i / W) + 1) + ', square ' + (i % W + 1); }
+    function draw(i) {
+      var b = cells[i], t = '~', cls = '', label = 'unopened sea';
+      if (open[i] && letter[i]) { t = letter[i]; cls = trod[i] ? 'open trod' : 'open found'; label = 'the letter ' + t; }
+      else if (open[i]) { var n = count(i); t = n ? String(n) : '·'; cls = n ? 'open' : 'open calm';
+                          label = n ? 'water, touching ' + n : 'water, touching nothing'; }
+      else if (flag[i]) { t = '!'; cls = 'mark'; label = 'marked with an exclamation mark'; }
+      b.textContent = t; b.className = cls;
+      b.setAttribute('aria-label', where(i) + ': ' + label);
+    }
+    function left() { var n = 0, i; for (i = 0; i < N; i++) if (!open[i] && !letter[i]) n++; return n; }
+    function trodden() { var n = 0, i; for (i = 0; i < N; i++) if (trod[i]) n++; return n; }
+    function finish() {
+      var i, t = trodden();
+      done = true;
+      for (i = 0; i < N; i++) { if (letter[i]) { open[i] = true; flag[i] = false; } draw(i); }
+      said.textContent = 'Swept. All the water has been looked at, and what is left reads hello world, as it did when it went down. ' +
+        (t === 0 ? 'Not one letter was trodden on. They will not know you were there.'
+         : t === 1 ? 'One letter was trodden on. It has said nothing about it.'
+         : t === 10 ? 'All ten letters were trodden on, which is a way of finding them, and has been entered as one.'
+         : t + ' letters were trodden on. They are the ones a shade redder than the rest.');
+      again.hidden = false;
+    }
+    function reveal(i) {
+      var stack = [i], j;
+      while (stack.length) {
+        j = stack.pop();
+        if (open[j] || letter[j]) continue;
+        open[j] = true; flag[j] = false; draw(j);
+        if (!count(j)) near(j, function (k) { if (!open[k]) stack.push(k); });
+      }
+    }
+    function tread(i) {
+      if (done || open[i]) return;
+      if (!letter) lay(i);
+      if (letter[i]) {
+        open[i] = true; trod[i] = true; flag[i] = false; draw(i);
+        said.textContent = 'That was the ' + letter[i] + '. It did not go off. It has been stood up again where it was, and a note made.';
+      } else {
+        reveal(i);
+        var n = left();
+        said.textContent = n === 1 ? 'Water. One square of it has still not been looked at.'
+                                   : 'Water. ' + n + ' squares of it have still not been looked at.';
+      }
+      if (!left()) finish();
+    }
+    function doubt(i) {
+      if (done || open[i]) return;
+      flag[i] = !flag[i]; draw(i);
+      said.textContent = flag[i] ? 'Marked. The exclamation mark is yours to move; it has no other engagements.'
+                                 : 'The mark has been taken up again. Nothing was under it that was not there before.';
+    }
+    function go(i) { cells[at].tabIndex = -1; at = i; cells[at].tabIndex = 0; cells[at].focus(); }
+    function fresh() {
+      var i;
+      letter = null; open = []; flag = []; trod = []; done = false;
+      for (i = 0; i < N; i++) draw0(i);
+      again.hidden = true; mark.checked = false;
+      said.textContent = 'Nothing has been opened. The sea is as it was left.';
+    }
+    function draw0(i) { cells[i].textContent = '~'; cells[i].className = ''; cells[i].setAttribute('aria-label', where(i) + ': unopened sea'); }
+    for (var i = 0; i < N; i++) (function (i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.tabIndex = i ? -1 : 0;
+      b.addEventListener('click', function () { cells[at].tabIndex = -1; at = i; b.tabIndex = 0; if (mark.checked) doubt(i); else tread(i); });
+      b.addEventListener('contextmenu', function (e) { e.preventDefault(); doubt(i); });
+      b.addEventListener('keydown', function (e) {
+        var x = i % W, k = e.key;
+        if (k === 'ArrowLeft' && x > 0) go(i - 1);
+        else if (k === 'ArrowRight' && x < W - 1) go(i + 1);
+        else if (k === 'ArrowUp' && i >= W) go(i - W);
+        else if (k === 'ArrowDown' && i < N - W) go(i + W);
+        else if (k === 'm' || k === 'M' || k === '!') doubt(i);
+        else return;
+        e.preventDefault();
+      });
+      cells.push(b); sea.appendChild(b);
+    })(i);
+    again.addEventListener('click', function () { fresh(); go(0); });
+    fresh();
+    sea.hidden = false; mark.parentNode.hidden = false;
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -39012,6 +39182,9 @@ d . . h | e . . .
   <dd>the world’s, none</dd>
   <dt class="late">Sunflower, a, seeded with the greeting thirty times over, just above</dt>
   <dd class="late">twelfth of a turn, a, tried on, declined by the plant</dd>
+  <dt class="late">Sweep, a, of sixty-three squares of sea, just above</dt>
+  <dd class="late">explosions during, none</dd>
+  <dd class="late">letters trodden on, <i>see</i> Reader</dd>
   <dt class="letter">T</dt>
   <dt class="late">Table, a, round, the greeting seated at, a little way up</dt>
   <dd class="late">comma, the, regrets of, received</dd>
