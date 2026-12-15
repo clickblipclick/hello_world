@@ -37635,6 +37635,150 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="lettersum">
+<style>
+  /* The sum in letters. The two words are set one over the other and added, as if they had been numbers
+     all along and somebody had only forgotten which. Each letter stands for one figure and no two for
+     the same. It has been tried every way there is, which is 483,840 ways, and it comes out once. */
+  #lettersum { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #lettersum h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #lettersum p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #lettersum p.lede, #lettersum p.says { color: #6b7388; font-style: italic; }
+  #lettersum p.says { min-height: 4.7em; }
+  #lettersum .slate { display: grid; grid-template-columns: repeat(7, 2.1rem); justify-content: center;
+                      margin: 1.6rem 0 1.4rem; font: 1.25rem ui-monospace, Menlo, Consolas, monospace;
+                      color: #e8e6df; text-align: center; }
+  #lettersum .slate b { font-weight: normal; padding: 0.25rem 0 0.1rem; }
+  #lettersum .slate b i { display: block; font-style: normal; font-size: 0.8rem; color: #d9cfa6; min-height: 1.3em; }
+  #lettersum .slate .rule { grid-column: 1 / -1; border-top: 1px solid #7fb7a4; margin: 0.3rem 0; }
+  #lettersum .slate.out b i { color: #7fb7a4; }
+  #lettersum .keyrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0 0 1.2rem; }
+  #lettersum label { display: grid; justify-items: center; gap: 0.25rem; color: #6b7388;
+                     font: 0.8rem ui-monospace, Menlo, Consolas, monospace; }
+  #lettersum input { width: 2rem; height: 2.2rem; box-sizing: border-box; text-align: center; padding: 0;
+                     font: 1.1rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; background: none;
+                     border: 1px solid #263048; border-bottom-color: #7fb7a4; border-radius: 0; }
+  #lettersum input:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 2px; }
+  #lettersum details { margin: 0 0 0.9rem; color: #6b7388; font-size: 0.9rem; line-height: 1.55; }
+  #lettersum summary { cursor: pointer; font-style: italic; }
+  #lettersum details p { font-size: 0.9rem; color: #8f93a3; margin: 0.5rem 0 0 1.1rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #lettersum h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #lettersum p, #lettersum .slate { color: #3d4353; }
+    #lettersum p.lede, #lettersum p.says, #lettersum label, #lettersum details, #lettersum details p { color: #6a6f7d; }
+    #lettersum .slate b i, #lettersum input { color: #8a6a1f; }
+    #lettersum .slate .rule { border-color: #2f6f5e; }
+    #lettersum .slate.out b i { color: #2f6f5e; }
+    #lettersum input { border-color: #cfc8b6; border-bottom-color: #2f6f5e; }
+  }
+  /* On paper the boxes are left empty and the pencil is the reader's. The paper does not say when it is right. */
+  @media print { #lettersum h2, #lettersum p, #lettersum .slate, #lettersum label, #lettersum details,
+                 #lettersum details p { color: #000; border-color: #000; }
+                 #lettersum .slate b i, #lettersum p.says { display: none; }
+                 #lettersum input { border-color: #000; color: #0000; } }
+</style>
+<h2>The sum in letters</h2>
+<p class="lede">A greeting is two words, and nobody has yet asked what they come to.</p>
+<p>Set one under the other they make a sum, of the kind left on a slate with the figures rubbed out and
+   letters put in where they stood. Every letter is one figure, the same figure wherever it comes, and no two
+   letters have the same one. No number begins with a nought. That is all the rules. There are seven letters
+   and ten figures, so three figures are not wanted and will have to be told so.</p>
+<div class="slate" role="img" aria-label="HELLO plus WORLD, set as a sum, coming to WORDED">
+  <b></b><b></b><b data-l="H">H<i></i></b><b data-l="E">E<i></i></b><b data-l="L">L<i></i></b><b data-l="L">L<i></i></b><b data-l="O">O<i></i></b>
+  <b></b><b>+</b><b data-l="W">W<i></i></b><b data-l="O">O<i></i></b><b data-l="R">R<i></i></b><b data-l="L">L<i></i></b><b data-l="D">D<i></i></b>
+  <span class="rule"></span>
+  <b></b><b data-l="W">W<i></i></b><b data-l="O">O<i></i></b><b data-l="R">R<i></i></b><b data-l="D">D<i></i></b><b data-l="E">E<i></i></b><b data-l="D">D<i></i></b>
+</div>
+<p>The answer is the surprising part, since it was not arranged. Hello and world, added, come to
+   <i>worded</i>, which is what was done to them in the first place. It works for one set of figures and for
+   no other.</p>
+<div class="keyrow">
+  <label>H<input inputmode="numeric" maxlength="1" autocomplete="off" data-l="H" aria-label="the figure for H"></label>
+  <label>E<input inputmode="numeric" maxlength="1" autocomplete="off" data-l="E" aria-label="the figure for E"></label>
+  <label>L<input inputmode="numeric" maxlength="1" autocomplete="off" data-l="L" aria-label="the figure for L"></label>
+  <label>O<input inputmode="numeric" maxlength="1" autocomplete="off" data-l="O" aria-label="the figure for O"></label>
+  <label>W<input inputmode="numeric" maxlength="1" autocomplete="off" data-l="W" aria-label="the figure for W"></label>
+  <label>R<input inputmode="numeric" maxlength="1" autocomplete="off" data-l="R" aria-label="the figure for R"></label>
+  <label>D<input inputmode="numeric" maxlength="1" autocomplete="off" data-l="D" aria-label="the figure for D"></label>
+</div>
+<p class="says" aria-live="polite"></p>
+<noscript><p class="lede">Without scripts the boxes will take your figures and say nothing about them, like
+   a slate. The sum is the same sum.</p></noscript>
+<details>
+  <summary>A way in, for anyone who wants one</summary>
+  <p>Two numbers of five figures have made one of six. The sixth can only have been carried, and the most
+     that two figures can carry between them is one. So the W is settled before anything is added.</p>
+</details>
+<details>
+  <summary>A second, further in</summary>
+  <p>Now the left-hand column: H and that one, and perhaps one more carried up to them, have to reach past
+     nine and leave an O standing. There is very little an O can be after that, and it is the thing it has
+     always looked like.</p>
+</details>
+<p>The three figures left over at the end are a two, a six and an eight. They were never in it. A greeting
+   can be made without them, and has been, every time.</p>
+<aside class="pencil"><span>did it on the bus. the L was the last to go in.</span></aside>
+<script>
+  (function () {
+    var sec = document.getElementById('lettersum');
+    if (!sec || !sec.querySelectorAll) return;
+    var slate = sec.querySelector('.slate'), says = sec.querySelector('p.says'),
+        boxes = [].slice.call(sec.querySelectorAll('input')), cells = [].slice.call(slate.querySelectorAll('b[data-l]'));
+    function num(word, m) {
+      var n = 0, i;
+      for (i = 0; i < word.length; i++) n = n * 10 + m[word.charAt(i)];
+      return n;
+    }
+    function read() {
+      var m = {}, by = {}, n = 0, clash = null;
+      boxes.forEach(function (b) {
+        var v = b.value.replace(/[^0-9]/g, '').slice(-1), l = b.getAttribute('data-l');
+        if (b.value !== v) b.value = v;
+        if (v === '') return;
+        n++; m[l] = +v;
+        if (by[v] && !clash) clash = [by[v], l, v];
+        by[v] = l;
+      });
+      cells.forEach(function (c) {
+        var l = c.getAttribute('data-l');
+        c.lastChild.textContent = l in m ? m[l] : '';
+      });
+      slate.className = 'slate';
+      if (!n) { says.textContent = ''; return; }
+      if (clash) {
+        says.textContent = clash[0] + ' and ' + clash[1] + ' have both been given the ' + clash[2] +
+                           '. A figure can only be one letter at a time. It is the same rule the letters keep.';
+        return;
+      }
+      if (m.H === 0 || m.W === 0) {
+        says.textContent = 'The ' + (m.H === 0 ? 'H' : 'W') + ' is a nought, and it stands at the front. ' +
+                           'A number that begins with nothing has not begun.';
+        return;
+      }
+      if (n < 7) {
+        says.textContent = n === 6 ? 'One letter is still only a letter.'
+                                   : (7 - n) + ' letters are still only letters.';
+        return;
+      }
+      var a = num('HELLO', m), b = num('WORLD', m), want = num('WORDED', m), got = a + b;
+      if (got === want) {
+        slate.className = 'slate out';
+        says.textContent = a + ' and ' + b + ' make ' + got + '. That is it, and there is no other. The greeting ' +
+                           'has been a sum since it was first written down, and this is the first time it has been added up.';
+      } else {
+        says.textContent = 'As you have it, ' + a + ' and ' + b + ' make ' + got + ', and the bottom line reads ' +
+                           want + '. It is out by ' + Math.abs(got - want) + '.';
+      }
+    }
+    boxes.forEach(function (b) {
+      b.addEventListener('input', read);
+      b.addEventListener('focus', function () { b.select(); });
+    });
+    read();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
