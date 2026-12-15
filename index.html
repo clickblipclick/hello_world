@@ -38931,6 +38931,99 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="scope">
+<style>
+  /* The microscope. Four objectives on a turret and one slide, and the slide is the place between the two
+     words. There is no script in it: the turret is four radio buttons and the stage does what they say. */
+  #scope { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #scope h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #scope p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #scope p.lede, #scope .small { color: #6b7388; font-style: italic; }
+  #scope .small { font-size: 0.85rem; }
+  #scope svg { display: block; width: min(100%, 17rem); height: auto; margin: 1.8rem auto 1rem; }
+  #scope .field { fill: #131b2e; }
+  #scope .rim { fill: none; stroke: #263048; stroke-width: 10; }
+  #scope .words { font: 40px ui-monospace, Menlo, Consolas, monospace; fill: #e8e6df; }
+  #scope .slide { transform-origin: 150px 150px; transition: transform 1.4s cubic-bezier(0.5, 0, 0.2, 1); }
+  #scope .ruled { stroke: #7fb7a4; stroke-width: 0.5; opacity: 0; transition: opacity 0.8s; }
+  #scope .mote { fill: none; stroke: #6b7388; stroke-width: 1.2; stroke-linecap: round; opacity: 0.7;
+                 animation: scope-drift 23s ease-in-out infinite alternate; }
+  @keyframes scope-drift { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-34px, 46px) rotate(40deg); } }
+  #scope fieldset { border: 0; margin: 0 0 1.4rem; padding: 0; display: flex; justify-content: center; gap: 1.3rem;
+                    font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4; }
+  #scope legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #scope label { display: inline-flex; align-items: center; gap: 0.4em; cursor: pointer; }
+  #scope input { accent-color: #7fb7a4; margin: 0; }
+  #scope .seen { min-height: 6.3em; color: #d9cfa6; border-left: 1px solid #263048; padding-left: 0.9rem; }
+  #scope .s10, #scope .s40, #scope .s100 { display: none; }
+  #scope:has(#ob10:checked) .slide { transform: scale(2.5); }
+  #scope:has(#ob40:checked) .slide { transform: scale(10); }
+  #scope:has(#ob100:checked) .slide { transform: scale(25); }
+  #scope:has(#ob100:checked) .ruled { opacity: 0.22; transition-delay: 1.2s; }
+  #scope:has(#ob10:checked) .s4, #scope:has(#ob40:checked) .s4, #scope:has(#ob100:checked) .s4 { display: none; }
+  #scope:has(#ob10:checked) .s10, #scope:has(#ob40:checked) .s40, #scope:has(#ob100:checked) .s100 { display: block; }
+  @media (prefers-reduced-motion: reduce) { #scope .slide, #scope .ruled { transition: none; } #scope .mote { animation: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #scope h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #scope p { color: #3d4353; }
+    #scope p.lede, #scope .small { color: #6a6f7d; }
+    #scope .field { fill: #fbf8ee; }
+    #scope .rim { stroke: #cfc8b6; }
+    #scope .words { fill: #1d2230; }
+    #scope .ruled { stroke: #2f6f5e; }
+    #scope fieldset { color: #2f6f5e; }
+    #scope input { accent-color: #2f6f5e; }
+    #scope .seen { color: #8a6a1f; border-color: #cfc8b6; }
+  }
+  @media (forced-colors: active) { #scope .field { fill: Canvas; } #scope .words { fill: CanvasText; }
+                                   #scope .rim, #scope .ruled, #scope .mote { stroke: CanvasText; } }
+  @media print { #scope h2, #scope p, #scope .seen { color: #000; border-color: #000; }
+                 #scope .field { fill: #fff; } #scope .words { fill: #000; } #scope .rim { stroke: #000; stroke-width: 2; }
+                 #scope fieldset, #scope .mote { display: none; } #scope { break-inside: avoid; } }
+</style>
+<h2>The microscope</h2>
+<p class="lede">One slide came with it, already made up. It is labelled in pencil <i>space, between; one</i>,
+   and it is the only part of the greeting that nobody has yet looked at closely.</p>
+<svg viewBox="0 0 300 300" role="img" aria-label="The round field of a microscope. At the lowest power the words hello world lie across it with the gap between them at the centre. At each higher power the letters draw off to the edges and then out of the field, and the gap is all there is. One small curled speck drifts across at every power and never changes size.">
+  <defs><clipPath id="scope-eye"><circle cx="150" cy="150" r="140"/></clipPath></defs>
+  <circle class="field" cx="150" cy="150" r="140"/>
+  <g clip-path="url(#scope-eye)">
+    <g class="slide"><text class="words" x="150" y="163" text-anchor="middle" xml:space="preserve">hello world</text></g>
+    <path class="ruled" d="M0 30H300M0 60H300M0 90H300M0 120H300M0 150H300M0 180H300M0 210H300M0 240H300M0 270H300M30 0V300M60 0V300M90 0V300M120 0V300M150 0V300M180 0V300M210 0V300M240 0V300M270 0V300"/>
+    <path class="mote" d="M196 92 q5 -7 10 -1 q4 6 -2 9 q-5 2 -5 -3"/>
+  </g>
+  <circle class="rim" cx="150" cy="150" r="144"/>
+</svg>
+<fieldset>
+  <legend>the objective</legend>
+  <label><input type="radio" name="scope-ob" id="ob4" checked> &times;4</label>
+  <label><input type="radio" name="scope-ob" id="ob10"> &times;10</label>
+  <label><input type="radio" name="scope-ob" id="ob40"> &times;40</label>
+  <label><input type="radio" name="scope-ob" id="ob100"> &times;100</label>
+</fieldset>
+<p class="seen s4">At the lowest power both words are in the field, and the specimen is the place where they
+   are not. It is in the middle because that is where the slide was centred. It looks like the rest of the
+   field. Sketch what you see.</p>
+<p class="seen s10">The specimen fills the middle. To the left of it is an <i>o</i> and to the
+   right a <i>w</i>, and these are the last things it touches in either direction. Its
+   edges are sharp only because theirs are. It has none of its own.</p>
+<p class="seen s40">The letters have gone to the rim or over it. What is left is specimen from side to side,
+   evenly lit. No structure. No movement. If something is seen to move at this power, it is not on the
+   slide; see below.</p>
+<p class="seen s100">Oil immersion, without the oil. The field is ruled now in faint squares, which is not
+   the specimen either: it is what the stage is made of, showing through. The squares over the gap are all
+   set the same way, to nothing, and there is no higher power in the turret.</p>
+<p>The finding, entered at every magnification in the same words, is that it is empty all the way in. This
+   was expected and is still the result. A space is not a small thing that might be seen if one got near
+   enough. It is a distance, and a distance enlarged a hundred times is a longer one with the same amount in
+   it. The two words were a letter's width apart on the slide and are now out of sight of each other, and
+   the turret did that, and will undo it.</p>
+<p>The curl that crosses the field is the same size under every objective. That is how to tell it is not
+   on the slide. It is on the eyepiece, or behind it, and in the second case it is yours and goes home
+   with you.</p>
+<p class="small">Slides should be returned to the box. The box has room for one.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -39105,6 +39198,8 @@ d . . h | e . . .
   <dt class="late">Mender, a, not told what the greeting was, a little way up</dt>
   <dd class="late">threads set to watch the others, sixty-six</dd>
   <dd class="late">who watches those, <i>see</i> Mender</dd>
+  <dt>Microscope, the, four powers of, just above</dt>
+  <dd>specimen, one, found empty at each</dd>
   <dt class="late">Mnemonic, a, six kinds of, none yet called on, just above</dt>
   <dd class="late">seventh kind of, <i>see</i> Train</dd>
   <dt>Monkey, a, taken on without references, up</dt>
