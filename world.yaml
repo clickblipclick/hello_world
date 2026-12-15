@@ -1,0 +1,134 @@
+# world.yaml -- the world, as something a great many machines are asked to keep.
+#
+# The container sheet made a world with nothing round it. The standing
+# arrangement had one machine say the greeting and let it stand. This is
+# the sheet for when there are more machines than anyone can name, and a
+# clerk set over them who is handed a description of how things ought to
+# be and spends the rest of its life making them so. Build the image from
+# the sheet beside this one, and then:
+#
+#   kubectl apply -f world.yaml
+#   kubectl get pods -l world=hello
+#   kubectl logs deployment/world
+#
+# The clerk does not take orders. It takes a state of affairs, written
+# down, and compares it with the one it has. Where they differ, the one
+# it has is held to be in the wrong.
+#
+# Spaces only. This form is ruled by how far in a line begins, and a tab
+# is refused at the door. The space, which is most of the world and the
+# first sort cast for it, is here the grammar as well.
+
+apiVersion: apps/v1
+
+# The kind. There is a kind for a thing that says its piece once and is
+# done, and it would have suited. This is the other: a thing that is meant
+# to be there. It was chosen for the world on the grounds that it is.
+kind: Deployment
+
+metadata:
+  # Lower case, as it was found. The form allows nothing else.
+  name: world
+  # Where it is put when nobody says where. The standing arrangement had
+  # the world wanted by default. Here it is merely in it.
+  namespace: default
+  labels:
+    world: hello
+  annotations:
+    # A place for remarks. The clerk carries them about and never reads them.
+    comma: "not included. it was asked. it said it would rather not be scheduled."
+
+spec:
+  # How many. The form's own word for a world is a replica, and it means
+  # nothing by it. One is asked for. Ask for three, with
+  #
+  #   kubectl scale deployment/world --replicas=3
+  #
+  # and three are made, on whichever machines had room, each sure it is
+  # the one. They do not greet each other. Each greets the world.
+  replicas: 1
+
+  # How many old arrangements to keep in case this one was a mistake.
+  revisionHistoryLimit: 0
+
+  # How the clerk knows which are its worlds: by the label, and by nothing
+  # else. Anything on any machine wearing these two words is counted.
+  selector:
+    matchLabels:
+      world: hello
+
+  template:
+    metadata:
+      labels:
+        world: hello
+    spec:
+      containers:
+        - name: world
+          image: world
+          # It is not kept anywhere it could be sent for. It is on the
+          # machine already or it is not to be had.
+          imagePullPolicy: Never
+          # The way round it would have chosen anyway.
+          args: ["120"]
+          resources:
+            # What it asks before it will begin: a thousandth of one
+            # processor, and four megabytes, most of which is the sky.
+            requests:
+              cpu: 1m
+              memory: 4Mi
+            # And what it may not go beyond. It has not tried.
+            limits:
+              cpu: 10m
+              memory: 8Mi
+          securityContext:
+            # Nobody, by number, as on the other sheet.
+            runAsUser: 65534
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            # Nothing may be written on it. Nothing ever was.
+            readOnlyRootFilesystem: true
+          # No port is named. It has never listened.
+          #
+          # No probe is set, either. The form has a place for asking a
+          # thing at intervals whether it is alive, and another for
+          # whether it is ready. There would be nobody in to answer.
+
+      # The only answer the form will take here, for a thing of this kind.
+      # It is the whole of what follows.
+      restartPolicy: Always
+
+      # How long it is given to finish when it is told to stop. It has
+      # always finished first, by all thirty of them.
+      terminationGracePeriodSeconds: 30
+
+# What follows is not on the sheet. It is what happens.
+#
+# The world draws its one picture, says hello, and exits 0, as it does
+# everywhere. The clerk compares. One world was to be there, and there is
+# none. So it is fetched back, and says hello, and exits 0. The clerk
+# waits ten seconds and fetches it back. Then twenty. Then forty, and so
+# on by doubling, up to five minutes, where the form says enough, and
+# there it stays: one greeting every five minutes, for good.
+#
+# Ask how the world is in between, and the clerk says, in its own words
+#
+#   world-5d8c7b9f4-x2kqp   0/1   CrashLoopBackOff
+#
+# Nothing crashed. Look closer and it admits as much: last state
+# Terminated, reason Completed, exit code 0. It has no word for a thing
+# that is finished and was right to be. It has one for a thing that keeps
+# going down, and uses that, and goes to fetch it again.
+#
+# The wait would be forgiven if the world once stayed up ten minutes
+# together. It has needed a few thousandths of a second. The count of
+# restarts is kept beside the name and is the only figure on any of the
+# world's papers that goes up by itself.
+#
+# To have it stop:
+#
+#   kubectl delete -f world.yaml
+#
+# The clerk is handed the same sheet, to be taken as no longer the case,
+# and compares once more. This time there is one more world than was
+# asked for, or will be in a little under five minutes, and it sees to
+# that as well.
