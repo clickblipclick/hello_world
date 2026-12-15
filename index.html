@@ -38089,6 +38089,140 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="thimble">
+<style>
+  /* Hunt the thimble. A patch of sea, forty-five tildes, and one small thing put under one of them. The
+     patch says nothing. The room does the talking, as it does in the parlour: cold, warm, hot. */
+  #thimble { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #thimble h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #thimble p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #thimble p.lede, #thimble p.says { color: #6b7388; font-style: italic; }
+  #thimble p.says { min-height: 3.2em; }
+  #thimble .patch { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; max-width: 22rem;
+                    margin: 1.4rem auto 1.1rem; }
+  #thimble .patch button { font: 1.1rem/1 ui-monospace, Menlo, Consolas, monospace; color: #4a5470; background: none;
+                           border: 1px solid transparent; border-radius: 2px; padding: 0; aspect-ratio: 1;
+                           cursor: pointer; transition: color 0.4s; }
+  #thimble .patch button:hover { border-color: #263048; }
+  #thimble .patch button:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 1px; }
+  /* Where a tilde has been lifted it keeps the colour of what was said over it. */
+  #thimble .patch .t5 { color: #5f7fb5; }
+  #thimble .patch .t4 { color: #7fb7a4; }
+  #thimble .patch .t3 { color: #d9cfa6; }
+  #thimble .patch .t2 { color: #e0a060; }
+  #thimble .patch .t1 { color: #e2705a; }
+  #thimble .patch .t0 { color: #e8e6df; font-weight: bold; border-color: #7fb7a4; }
+  #thimble .again { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; background: none;
+                    border: 1px solid #263048; border-radius: 2px; padding: 0.35rem 0.8rem; cursor: pointer; }
+  @media screen and (prefers-color-scheme: light) {
+    #thimble h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #thimble p { color: #3d4353; }
+    #thimble p.lede, #thimble p.says { color: #6a6f7d; }
+    #thimble .patch button { color: #b3ad9c; }
+    #thimble .patch button:hover, #thimble .again { border-color: #cfc8b6; }
+    #thimble .patch .t5 { color: #3f5f95; }
+    #thimble .patch .t4 { color: #2f6f5e; }
+    #thimble .patch .t3 { color: #8a6a1f; }
+    #thimble .patch .t2 { color: #b0601c; }
+    #thimble .patch .t1 { color: #b23a26; }
+    #thimble .patch .t0 { color: #1c2030; border-color: #2f6f5e; }
+    #thimble .again { color: #2f6f5e; }
+  }
+  /* On paper nobody is in the room to say warm, so the patch is left out and the rules stay. */
+  @media print { #thimble h2, #thimble p { color: #000; border-color: #000; }
+                 #thimble .patch, #thimble .again, #thimble p.says { display: none; } }
+</style>
+<h2>Hunt the thimble</h2>
+<p class="lede">A game for a wet afternoon, of which this world has had none, the weather being decorative.</p>
+<p>One person hides a small thing and the rest look for it, and the one who hid it may say only how warm they
+   are. Here the small thing is a full stop. The greeting has never had one: it stops, but it has not been
+   told to. So one was borrowed from the Deep and put under a tilde, in a patch of sea nine wide and five
+   down, and the sea was smoothed over it.</p>
+<p>Lift any tilde. It goes back down by itself, a tilde being mostly lid.</p>
+<div class="patch" role="group" aria-label="A patch of sea, nine tildes wide and five down. A full stop is under one of them."></div>
+<p class="says" aria-live="polite">Nothing has been lifted. Everywhere is equally likely, which is the sea's whole manner.</p>
+<p><button type="button" class="again" hidden>Hide it again</button></p>
+<noscript><p class="lede">Without scripts there is nobody in the room to say warm or cold, and the full stop
+   stays where it is, perfectly safe. This is the form of the game that the full stop prefers.</p></noscript>
+<p>The proper rule is that the thing must be hidden in plain sight, and it has been. A full stop on a sea of
+   tildes is the lowest thing in it, and the eye goes straight over the top. Forty-five places can always be
+   done in nine goes by a person with a system. People with a system are not asked back.</p>
+<script>
+  (function () {
+    var sec = document.getElementById('thimble');
+    if (!sec || !sec.querySelector) return;
+    var patch = sec.querySelector('.patch'), says = sec.querySelector('p.says'), again = sec.querySelector('.again'),
+        W = 9, H = 5, cells = [], at, goes, last, done,
+        // How it is said, by how many tildes off, counting cornerwise as one.
+        WORD = ['', 'Scalding', 'Hot', 'Warm', 'Cool', 'Cold'],
+        MORE = ['', 'Scalding. You could put your hand on it. You have put your hand next to it.',
+                'Hot. People stop talking when somebody is this near, and somebody has.',
+                'Warm. Not here, but this is the right end of the room.',
+                'Cool. It is a sea; it is all cool. This is cooler than it need be.',
+                'Cold. Stone cold. The full stop cannot hear you from there, and is glad.'],
+        NTH = ['', 'one go', 'two goes', 'three goes', 'four goes', 'five goes', 'six goes', 'seven goes', 'eight goes', 'nine goes'];
+    if (!patch || !says || !again) return;
+    function off(i) {
+      return Math.max(Math.abs(i % W - at % W), Math.abs(Math.floor(i / W) - Math.floor(at / W)));
+    }
+    function name(i) { return 'row ' + (Math.floor(i / W) + 1) + ', place ' + (i % W + 1); }
+    function hide() {
+      at = Math.floor(Math.random() * W * H); goes = 0; last = null; done = false;
+      cells.forEach(function (b, i) {
+        b.className = ''; b.textContent = '~'; b.setAttribute('aria-label', name(i) + ': not lifted');
+      });
+      again.hidden = true;
+    }
+    function lift(i) {
+      if (done) return;
+      var b = cells[i], d = off(i), k = Math.min(d, 5), fresh = !b.className, t;
+      if (fresh) goes++;
+      b.className = 't' + k;
+      if (d === 0) {
+        done = true; b.textContent = '.';
+        b.setAttribute('aria-label', name(i) + ': the full stop');
+        t = 'Found, in ' + (NTH[goes] || goes + ' goes') + '. ';
+        t += goes === 1 ? 'First tilde. Either that was luck or you hid it, and you did not hide it.'
+           : goes <= 4 ? 'That is quick. It was not well hidden; it was only small, which it has always relied on.'
+           : goes <= 9 ? 'A fair hunt. The full stop comes out blinking and is given back to the Deep, which had not missed it.'
+           : goes < 45 ? 'The long way round. Much of the sea has now been looked under, and none of it minded.'
+           : 'The last one. Every tilde in the patch was lifted first. This cannot be done by accident, and has been noted with respect.';
+        again.hidden = false;
+      } else {
+        b.setAttribute('aria-label', name(i) + ': ' + WORD[k].toLowerCase());
+        t = !fresh ? 'You have looked there. It is still ' + WORD[k].toLowerCase() + ', a full stop not being a thing that wanders.'
+          : last === null || d === last || k !== Math.min(last, 5) ? MORE[k]
+          : d < last ? 'Warmer, though it is still ' + WORD[k].toLowerCase() + '. There is a good deal of ' + WORD[k].toLowerCase() + ' out here.'
+          : 'Colder, and it was ' + WORD[k].toLowerCase() + ' before. You are being thorough about the wrong end.';
+        last = d;
+      }
+      says.textContent = t;
+    }
+    for (var i = 0; i < W * H; i++) (function (i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.tabIndex = i ? -1 : 0;
+      b.addEventListener('click', function () { lift(i); });
+      // One stop for the tab key, and the arrows to go about the patch, so that it is a patch and not a queue.
+      b.addEventListener('keydown', function (e) {
+        var x = i % W, y = Math.floor(i / W), k = e.key;
+        if (k === 'ArrowLeft' && x > 0) x--; else if (k === 'ArrowRight' && x < W - 1) x++;
+        else if (k === 'ArrowUp' && y > 0) y--; else if (k === 'ArrowDown' && y < H - 1) y++;
+        else return;
+        e.preventDefault();
+        b.tabIndex = -1; cells[y * W + x].tabIndex = 0; cells[y * W + x].focus();
+      });
+      cells.push(b); patch.appendChild(b);
+    })(i);
+    again.addEventListener('click', function () {
+      hide();
+      says.textContent = 'Hidden again, somewhere else, or the same place, which would be the cleverer thing.';
+      for (var j = 0; j < cells.length; j++) if (cells[j].tabIndex === 0) { cells[j].focus(); break; }
+    });
+    hide();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
