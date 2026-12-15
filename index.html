@@ -39031,6 +39031,106 @@ d . . h | e . . .
    with you.</p>
 <p class="small">Slides should be returned to the box. The box has room for one.</p>
 </section>
+<section id="lips">
+<style>
+  /* The lip-reader. Eight mouths in a row, which is how many the greeting takes, and one larger that will
+     go through them in order when asked. No sound is supplied with it. That is the whole of the exercise. */
+  #lips { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #lips h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #lips p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #lips p.lede, #lips .small { color: #6b7388; font-style: italic; }
+  #lips .small { font-size: 0.85rem; }
+  #lips .lip { fill: #a8626b; }
+  #lips .gap { fill: #17101a; }
+  #lips .teeth { fill: #dcd8ca; }
+  #lips .tongue { fill: #c98a8e; }
+  #lips .said { display: block; width: min(100%, 11rem); height: auto; margin: 1.8rem auto 0.6rem; }
+  #lips ol { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.3rem; }
+  #lips li { text-align: center; font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388;
+             border-bottom: 1px solid transparent; padding-bottom: 0.3rem; }
+  #lips li svg { display: block; width: 100%; height: auto; }
+  #lips li.now { color: #d9cfa6; border-bottom-color: #d9cfa6; }
+  #lips .say { font: inherit; font-size: 0.85rem; font-style: italic; color: #7fb7a4; background: none; border: 0;
+               padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+  #lips .say:focus-visible { outline: 1px dashed #7fb7a4; outline-offset: 3px; }
+  #lips .centre { text-align: center; }
+  @media screen and (max-width: 26rem) { #lips ol { grid-template-columns: repeat(4, 1fr); row-gap: 0.8rem; }
+                                         }
+  @media screen and (prefers-color-scheme: light) {
+    #lips h2, #lips .say { color: #2f6f5e; } #lips h2 { border-color: #cfc8b6; }
+    #lips p { color: #3d4353; }
+    #lips p.lede, #lips .small, #lips li { color: #6a6f7d; }
+    #lips li.now { color: #8a6a1f; border-bottom-color: #8a6a1f; }
+  }
+  @media print { #lips h2, #lips p, #lips p.lede, #lips .small, #lips li { color: #000; border-color: #000; }
+                 #lips .said, #lips .say { display: none; } #lips { break-inside: avoid; } }
+</style>
+<h2>The lip-reader</h2>
+<p class="lede">For reading the greeting across a room, through a window, or from the far side of a sea.
+   It is ten letters on the page and eight shapes on the face.</p>
+<svg class="said" viewBox="0 0 60 40" role="img" aria-label="A mouth, at rest, closed.">
+  <ellipse class="lip" cx="30" cy="20" rx="19" ry="5"/><rect class="gap" x="13" y="19.4" width="34" height="1.2" rx="0.6"/>
+</svg>
+<p class="small centre"><button type="button" class="say" hidden>say it, without saying it</button></p>
+<ol>
+  <li><svg viewBox="0 0 60 40" role="img" aria-label="Lips a little apart and slack."><ellipse class="lip" cx="30" cy="20" rx="20" ry="7"/><ellipse class="gap" cx="30" cy="20" rx="14" ry="2.5"/></svg>h</li>
+  <li><svg viewBox="0 0 60 40" role="img" aria-label="Mouth open and wide, top teeth showing."><ellipse class="lip" cx="30" cy="20" rx="23" ry="11"/><ellipse class="gap" cx="30" cy="20" rx="17" ry="6.5"/><path class="teeth" d="M15.5 16.6 Q30 12 44.5 16.600 L43.5 18.4 H16.5 Z"/></svg>e</li>
+  <li><svg viewBox="0 0 60 40" role="img" aria-label="Mouth open, the tip of the tongue up behind the top teeth."><ellipse class="lip" cx="30" cy="20" rx="20" ry="11"/><ellipse class="gap" cx="30" cy="20" rx="14" ry="6.5"/><path class="teeth" d="M18 16.6 Q30 12 42 16.6 L41 18.2 H19 Z"/><ellipse class="tongue" cx="30" cy="20.2" rx="6" ry="3.6"/></svg>ll</li>
+  <li class="join"><svg viewBox="0 0 60 40" role="img" aria-label="Lips rounded, a round opening."><ellipse class="lip" cx="30" cy="20" rx="13" ry="13"/><ellipse class="gap" cx="30" cy="20" rx="6.5" ry="6.5"/></svg>o</li>
+  <li><svg viewBox="0 0 60 40" role="img" aria-label="Lips pushed forward and nearly shut, a very small opening."><ellipse class="lip" cx="30" cy="20" rx="8.5" ry="9.5"/><ellipse class="gap" cx="30" cy="20" rx="2.4" ry="2.8"/></svg>w</li>
+  <li><svg viewBox="0 0 60 40" role="img" aria-label="Lips loosely rounded, half open."><ellipse class="lip" cx="30" cy="20" rx="16" ry="11"/><ellipse class="gap" cx="30" cy="20" rx="9.5" ry="5.5"/></svg>or</li>
+  <li><svg viewBox="0 0 60 40" role="img" aria-label="Mouth open, the tip of the tongue up behind the top teeth, as before."><ellipse class="lip" cx="30" cy="20" rx="20" ry="11"/><ellipse class="gap" cx="30" cy="20" rx="14" ry="6.5"/><path class="teeth" d="M18 16.6 Q30 12 42 16.6 L41 18.2 H19 Z"/><ellipse class="tongue" cx="30" cy="20.2" rx="6" ry="3.6"/></svg>l</li>
+  <li><svg viewBox="0 0 60 40" role="img" aria-label="Mouth barely open, teeth nearly together, the tongue flat behind them."><ellipse class="lip" cx="30" cy="20" rx="20" ry="8"/><ellipse class="gap" cx="30" cy="20" rx="14" ry="4"/><path class="teeth" d="M17.5 18 Q30 14.6 42.5 18 L41.5 19.4 H18.5 Z"/><ellipse class="tongue" cx="30" cy="21.4" rx="9" ry="2"/></svg>d</li>
+</ol>
+<p>Two letters went missing on the way from the page to the face. The second <i>l</i> of <i>hello</i> is
+   not a second shape; it is the first one, held. The <i>r</i> of <i>world</i> is, in a good many mouths,
+   not made at all, and in the rest it is made further back than anybody can see.</p>
+<p>The <i>h</i> is the difficulty. It is breath and nothing else, and the lips do not come to any
+   arrangement for it: they wait, a little open, for the vowel. So the greeting, read off the face, begins
+   on its second letter. A lip-reader does not see <i>hello</i>. A lip-reader sees a mouth that has
+   plainly just started something, and supplies the start.</p>
+<p>The space is not among the eight. Nobody stops there. The <i>o</i> is a round mouth and the <i>w</i> is
+   the same mouth drawn tighter, and one becomes the other without the lips once letting go, so that the
+   only gap in the greeting is the one place where the face shows no gap at all.</p>
+<p>And the end cannot be trusted. <i>d</i>, <i>t</i> and <i>n</i> are all made with the tongue in the one
+   spot, and what tells them apart happens in the throat and the nose, out of sight. From across the room
+   the last word is as likely to be <i>whirled</i>, which is the same to the ear as well, and which the
+   world, going round as it does, is in no position to object to.</p>
+<p class="small">Practise in a mirror. The mirror will get it right at the same moment you do, and will not
+   have heard it either.</p>
+<script>
+  /* The lip-reader. The large mouth borrows each small one in turn, then closes. Long sounds are held longer.
+     Where motion is not wanted it still goes through them, there being no movement in it, only a change of card. */
+  (function () {
+    var root = document.getElementById('lips');
+    if (!root) return;
+    var big = root.querySelector('.said'), say = root.querySelector('.say'), items = root.querySelectorAll('li');
+    if (!big || !say || !items.length) return;
+    var rest = big.innerHTML, restLabel = big.getAttribute('aria-label'), HOLD = [170, 230, 260, 330, 200, 330, 240, 260], busy = false;
+    function show(i) {
+      var k;
+      for (k = 0; k < items.length; k++) items[k].className = items[k].className.replace(/\s*\bnow\b/, '');
+      if (i >= items.length) {
+        big.innerHTML = rest; big.setAttribute('aria-label', restLabel);
+        busy = false; say.disabled = false;
+        return;
+      }
+      var small = items[i].querySelector('svg');
+      big.innerHTML = small.innerHTML;
+      big.setAttribute('aria-label', small.getAttribute('aria-label'));
+      items[i].className += ' now';
+      setTimeout(function () { show(i + 1); }, HOLD[i] || 250);
+    }
+    say.hidden = false;
+    say.addEventListener('click', function () {
+      if (busy) return;
+      busy = true; say.disabled = true;
+      show(0);
+    });
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
