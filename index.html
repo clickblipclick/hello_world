@@ -39133,6 +39133,78 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="venn">
+<style>
+  /* Two circles. One holds the letters of the first word and one the letters of the second, and where they
+     lie across each other is what the two words have between them. Nothing moves and nothing is asked. */
+  #venn { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #venn h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #venn p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #venn p.lede, #venn .small { color: #6b7388; font-style: italic; }
+  #venn .small { font-size: 0.85rem; }
+  #venn svg { display: block; width: 100%; height: auto; margin: 1.6rem 0 1.2rem; }
+  #venn .frame { fill: none; stroke: #263048; stroke-width: 1; }
+  #venn .ring { fill: #7fb7a4; fill-opacity: 0.09; stroke: #7fb7a4; stroke-width: 1.2; }
+  #venn .ring.second { fill: #d9cfa6; stroke: #d9cfa6; }
+  #venn text { font: 22px ui-monospace, Menlo, Consolas, monospace; fill: #d7d3c6; text-anchor: middle; }
+  #venn text.name { font: italic 11px Georgia, 'Times New Roman', serif; fill: #6b7388; }
+  #venn text.out { fill: #6b7388; }
+  @media screen and (prefers-color-scheme: light) {
+    #venn h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #venn p { color: #3d4353; }
+    #venn p.lede, #venn .small { color: #6a6f7d; }
+    #venn .frame { stroke: #cfc8b6; }
+    #venn .ring { fill: #2f6f5e; stroke: #2f6f5e; }
+    #venn .ring.second { fill: #8a6a1f; stroke: #8a6a1f; }
+    #venn text { fill: #23283a; }
+    #venn text.name, #venn text.out { fill: #6a6f7d; }
+  }
+  @media print { #venn h2, #venn p, #venn p.lede, #venn .small { color: #000; border-color: #000; }
+                 #venn .frame, #venn .ring, #venn .ring.second { fill: none; stroke: #000; }
+                 #venn text, #venn text.name, #venn text.out { fill: #000; } #venn { break-inside: avoid; } }
+</style>
+<h2>What they have in common</h2>
+<p class="lede">The two words, taken as sets and laid one across the other. It was always going to come
+   to this; they have been standing next to each other long enough.</p>
+<svg viewBox="0 0 320 210" role="img" aria-labelledby="venntitle venndesc">
+  <title id="venntitle">A diagram of two overlapping circles inside a rectangle</title>
+  <desc id="venndesc">The left circle, hello, holds h and e on its own. The right circle, world, holds w, r
+    and d on its own. In the part belonging to both are l and o. Outside both circles, in a corner of the
+    rectangle, is a comma.</desc>
+  <rect class="frame" x="4" y="4" width="312" height="202"/>
+  <circle class="ring" cx="122" cy="108" r="76"/>
+  <circle class="ring second" cx="198" cy="108" r="76"/>
+  <text x="84" y="100">h</text>
+  <text x="96" y="134">e</text>
+  <text x="160" y="100">l</text>
+  <text x="160" y="134">o</text>
+  <text x="238" y="86">w</text>
+  <text x="226" y="118">r</text>
+  <text x="240" y="148">d</text>
+  <text class="out" x="296" y="194">,</text>
+  <text class="name" x="62" y="26">hello</text>
+  <text class="name" x="258" y="26">world</text>
+</svg>
+<p>Seven letters were needed to say it, and two of them are doing the work twice. <i>l</i> and <i>o</i>
+   belong to both words and live in the lens in the middle, which is the only part of the diagram either
+   circle would fight for. Read downward it says <i>lo</i>, which was a way of telling someone to look,
+   long before anybody said hello to anything. The greeting has an older one inside it, exactly where
+   the two halves meet.</p>
+<p>What <i>hello</i> has to itself is <i>he</i>. What <i>world</i> has to itself is <i>w</i>, <i>r</i>
+   and <i>d</i>, which is <i>word</i> with the middle taken out, the middle being on loan next door.
+   Neither word can be put back together without reaching across the line, and neither has complained.</p>
+<p>A set takes each thing once. The second <i>l</i> of <i>hello</i> arrived with the first, was told
+   there was one in already, and is not shown. It is the same <i>l</i> the lip-reader could not see, and
+   it is beginning to look as though it was never a separate letter at all, only the first one being
+   thorough.</p>
+<p>The rectangle is everything there is. The comma is in it, down in the corner, outside both circles,
+   which is the diagram's way of saying that it belongs to neither word and was never asked. The space is
+   in the rectangle too. It is most of it.</p>
+<p class="small">Push the circles together until they are one circle and you have seven letters and no
+   greeting. Pull them apart until they do not touch and you have two words that have never met. It is
+   said at this distance or not at all.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
