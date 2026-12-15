@@ -38671,6 +38671,96 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="wxhouse">
+<style>
+  /* The weather house. No script in it and no instrument either: a length of gut, a stick, and two
+     doors. The stick turns very slowly one way and then the other, and whoever is at the forward end
+     of it is out. The other is in. That is the forecast. */
+  #wxhouse { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #wxhouse h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #wxhouse p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #wxhouse p.lede { color: #6b7388; font-style: italic; }
+  #wxhouse svg { display: block; width: 100%; max-width: 21rem; height: auto; margin: 1.6rem auto 1.2rem; }
+  #wxhouse .wall { fill: #141c2e; stroke: #263048; }
+  #wxhouse .roof { fill: #1b2740; stroke: #7fb7a4; }
+  #wxhouse .door { fill: #070b14; stroke: #263048; }
+  #wxhouse .trim { fill: none; stroke: #6b7388; }
+  #wxhouse .plate { fill: #6b7388; font: italic 9px Georgia, serif; letter-spacing: 0.08em; }
+  #wxhouse .who { font: 19px Georgia, serif; letter-spacing: 0.04em; transform-box: fill-box; transform-origin: 50% 100%; }
+  #wxhouse .fine { fill: #d9cfa6; animation: wxfine 140s ease-in-out infinite; }
+  #wxhouse .wet { fill: #8fb0d8; animation: wxwet 140s ease-in-out infinite; }
+  /* Gut does not move evenly. It takes up the damp, thinks about it, and takes up a little more. */
+  @keyframes wxfine {
+    0%, 30% { transform: translateY(9px) scale(1.12); opacity: 1; }
+    38% { transform: translateY(6px) scale(1.04); opacity: 0.85; }
+    42% { transform: translateY(6.5px) scale(1.05); opacity: 0.87; }
+    52%, 82% { transform: translateY(-4px) scale(0.74); opacity: 0.2; }
+    90% { transform: translateY(1px) scale(0.9); opacity: 0.55; }
+    93% { transform: translateY(0.5px) scale(0.88); opacity: 0.5; }
+    100% { transform: translateY(9px) scale(1.12); opacity: 1; }
+  }
+  @keyframes wxwet {
+    0%, 30% { transform: translateY(-4px) scale(0.74); opacity: 0.2; }
+    38% { transform: translateY(1px) scale(0.9); opacity: 0.55; }
+    42% { transform: translateY(0.5px) scale(0.88); opacity: 0.5; }
+    52%, 82% { transform: translateY(9px) scale(1.12); opacity: 1; }
+    90% { transform: translateY(6px) scale(1.04); opacity: 0.85; }
+    93% { transform: translateY(6.5px) scale(1.05); opacity: 0.87; }
+    100% { transform: translateY(-4px) scale(0.74); opacity: 0.2; }
+  }
+  /* Asked to keep still, the gut is taken to be dry, and the house is stuck at fine. Many are. */
+  @media (prefers-reduced-motion: reduce) {
+    #wxhouse .fine { animation: none; transform: translateY(9px) scale(1.12); }
+    #wxhouse .wet { animation: none; transform: translateY(-4px) scale(0.74); opacity: 0.2; }
+  }
+  @media screen and (prefers-color-scheme: light) {
+    #wxhouse h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #wxhouse p { color: #3d4353; }
+    #wxhouse p.lede { color: #6a6f7d; }
+    #wxhouse .wall { fill: #ece6d6; stroke: #cfc8b6; }
+    #wxhouse .roof { fill: #ddd5c0; stroke: #2f6f5e; }
+    #wxhouse .door { fill: #2a3044; stroke: #cfc8b6; }
+    #wxhouse .plate { fill: #6a6f7d; }
+  }
+  @media print {
+    #wxhouse h2, #wxhouse p { color: #000; border-color: #000; }
+    #wxhouse .wall, #wxhouse .roof, #wxhouse .door { fill: #fff; stroke: #000; }
+    #wxhouse .who { fill: #000; animation: none; opacity: 1; transform: none; }
+    #wxhouse .plate { fill: #000; }
+  }
+</style>
+<h2>The weather house</h2>
+<p class="lede">For telling what it is doing outside, by which of them has come to the door.</p>
+<svg viewBox="0 0 300 210" role="img" aria-label="A small wooden house with a steep roof and two dark doorways side by side. The word hello stands in the left doorway and the word world in the right. One is forward in the light and the other back in the dark, and over a couple of minutes they change places.">
+  <rect class="wall" x="40" y="88" width="220" height="104"/>
+  <path class="roof" d="M24 92 L150 14 L276 92 Z"/>
+  <circle class="trim" cx="150" cy="58" r="9"/>
+  <path class="trim" d="M150 49 V67 M141 58 H159"/>
+  <path class="door" d="M58 184 V128 Q58 104 96 104 Q134 104 134 128 V184 Z"/>
+  <path class="door" d="M166 184 V128 Q166 104 204 104 Q242 104 242 128 V184 Z"/>
+  <path class="trim" d="M150 96 V184"/>
+  <text class="who fine" x="96" y="170" text-anchor="middle">hello</text>
+  <text class="who wet" x="204" y="170" text-anchor="middle">world</text>
+  <path class="trim" d="M30 192 H270"/>
+  <text class="plate" x="96" y="204" text-anchor="middle">fine</text>
+  <text class="plate" x="204" y="204" text-anchor="middle">wet</text>
+</svg>
+<p>Inside the roof there is a twist of gut, and hanging from the gut a stick, and standing on the two
+   ends of the stick the two words. Gut tightens in the damp and lets go in the dry, so the stick
+   turns, and one word is carried out to the step while the other is taken back into the dark. In
+   fine weather it is <i>hello</i> that comes out. In wet it is <i>world</i>, which has more
+   experience of it.</p>
+<p>They have never both been out. They cannot be: it is one stick. In all the time the greeting has
+   been said they have stood eleven letters apart and not once been in the same weather, and each
+   knows the other only as the thing that goes in when it comes out. There is a moment in the
+   changing over when both are in their doorways at once, half lit. It does not last, and neither
+   of them looks sideways.</p>
+<p>The house is not reliable. It hangs indoors, where the weather is whatever the room is doing, and
+   it runs some hours behind even that. Tap it and nothing happens. It is kept anyway, on a nail by
+   the door, because it is the one instrument here that never gives a number, and because on a
+   wet morning it is something to have the world come out to meet you.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
