@@ -40369,6 +40369,128 @@ then is said again:
   })();
 </script>
 </section>
+<section id="dotplate">
+<style>
+  /* The plate. A disc of dots of several sizes, and the greeting in it in dots of another colour:
+     the kind of card that is held up in a consulting room and asked about. */
+  #dotplate { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #dotplate h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #dotplate p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #dotplate p.lede, #dotplate .small { color: #6b7388; font-style: italic; }
+  #dotplate .small { font-size: 0.85rem; }
+  #dotplate canvas { display: block; width: 100%; max-width: 20rem; aspect-ratio: 1; margin: 1.8rem auto 1.4rem; }
+  #dotplate button { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; background: none;
+                  border: 1px solid #7fb7a4; padding: 0.4em 0.7em; cursor: pointer; margin: 0 0 1rem; }
+  #dotplate button:hover, #dotplate button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #dotplate output { display: block; min-height: 3.2em; color: #d9cfa6; letter-spacing: 0; margin: 0 0 1rem;
+                  font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
+  @media screen and (prefers-color-scheme: light) {
+    #dotplate h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #dotplate p { color: #3d4353; }
+    #dotplate p.lede, #dotplate .small { color: #6a6f7d; }
+    #dotplate button { color: #2f6f5e; border-color: #2f6f5e; }
+    #dotplate button:hover, #dotplate button:focus-visible { background: #2f6f5e; color: #f6f3ea; }
+    #dotplate output { color: #7a6a2b; }
+  }
+  @media print { #dotplate h2, #dotplate p, #dotplate p.lede, #dotplate .small { color: #000; border-color: #000; }
+                 #dotplate button, #dotplate output { display: none; } #dotplate { break-inside: avoid; } }
+</style>
+<h2>The plate</h2>
+<p class="lede">Hold the page at arm's length, in daylight if there is any, and say what you see.</p>
+<canvas id="dotdisc" width="360" height="360" role="img" aria-label="A round plate crowded with dots of several sizes. Some of the dots are of another colour, and together they spell hello on one line and world on the line below."></canvas>
+<noscript><p class="small">The plate is laid out dot by dot when the page is opened, and without scripts
+nobody lays it. What it says is what the top of the page says.</p></noscript>
+<button type="button" id="dotturn" hidden>turn to the next plate</button>
+<output id="dotsaid" aria-live="polite"></output>
+<p>Nothing on the plate is drawn. There is no line in it and no letter, only a great many dots that do
+not touch, put down wherever there was room, and each one given a colour according to where it happened
+to land. The greeting is a matter of agreement among them. Go close enough and it comes apart into
+spots; it is only at a distance that they are of one mind.</p>
+<p>There are three plates in the book. The first is the common one, and most people read it at once. The
+second is kept for a rarer difficulty. The third is shown last, to anybody who has got the first two
+right a little too quickly.</p>
+<p class="small">This is not an examination and nothing is concluded from it. A screen is a poor judge
+of colour, and a page that has said one thing all its life is a poor test of whether it can be read.
+Anyone who sees less on these plates than they were told to expect has learned nothing here, except
+perhaps that somebody with a proper book of them would be worth an afternoon.</p>
+<script>
+  (function () {
+    var disc = document.getElementById('dotdisc'), turn = document.getElementById('dotturn'),
+        said = document.getElementById('dotsaid'), pen = disc.getContext && disc.getContext('2d');
+    if (!pen) return;
+    var SIZE = 360, MID = SIZE / 2,
+        // Ground and figure for each plate. On the third they are the same list, which is the point of it.
+        GREY = ['#7d8394', '#8a90a0', '#6f7586', '#959aa9', '#a0a4b1'],
+        BOOK = [
+          { ground: ['#8a9a4b', '#a3a85a', '#6f8f55', '#b5b06a', '#7d8c3f'],
+            figure: ['#d9774a', '#e08e5a', '#c9603f', '#e6a06a'],
+            note: 'plate one. two words, one above the other, in the warmer dots.' },
+          { ground: ['#5fa08c', '#74b09a', '#4f9486', '#86b8a0', '#69a87f'],
+            figure: ['#6c8fc4', '#7f9fd0', '#5f82b8', '#93aad6'],
+            note: 'plate two. the same two words, in the cooler dots. slower, for most.' },
+          { ground: GREY, figure: GREY,
+            note: 'plate three. there is nothing on this one. if you read it anyway, you are not the first; it is what everyone expects it to say.' }
+        ],
+        at = 0, mask = null;
+    function letters() {
+      // The greeting is written once, out of sight, and only ever consulted: is this spot ink or not.
+      var c = document.createElement('canvas'), p = c.getContext('2d'), words = ['hello', 'world'], i, w = 0, px = 100;
+      c.width = c.height = SIZE;
+      p.font = 'bold ' + px + 'px Arial, Helvetica, sans-serif';
+      for (i = 0; i < 2; i++) w = Math.max(w, p.measureText(words[i]).width);
+      px = px * 286 / (w || 286);
+      p.font = 'bold ' + px.toFixed(1) + 'px Arial, Helvetica, sans-serif';
+      p.textAlign = 'center';
+      p.textBaseline = 'alphabetic';
+      p.fillText(words[0], MID, MID - px * 0.08);
+      p.fillText(words[1], MID, MID + px * 0.82);
+      try { return p.getImageData(0, 0, SIZE, SIZE).data; } catch (e) { return null; }
+    }
+    function inked(x, y) {
+      return mask ? mask[(Math.round(y) * SIZE + Math.round(x)) * 4 + 3] > 127 : false;
+    }
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+    function lay() {
+      var plate = BOOK[at], dots = [], tries, i, x, y, r, d, a, m, ok,
+          scale = Math.min(window.devicePixelRatio || 1, 3);
+      disc.width = disc.height = Math.round(SIZE * scale);
+      pen.setTransform(scale, 0, 0, scale, 0, 0);
+      pen.clearRect(0, 0, SIZE, SIZE);
+      for (tries = 0; tries < 26000; tries++) {
+        // Anywhere on the disc, evenly. A dot takes as much room as its neighbours have left it,
+        // up to a size, and one that would be too small to see is not put down at all.
+        a = Math.random() * 6.2832;
+        m = Math.sqrt(Math.random()) * 172;
+        x = MID + m * Math.cos(a);
+        y = MID + m * Math.sin(a);
+        r = Math.min(5.2, 176 - m);
+        ok = true;
+        for (i = 0; i < dots.length && ok; i++) {
+          d = Math.sqrt((dots[i][0] - x) * (dots[i][0] - x) + (dots[i][1] - y) * (dots[i][1] - y)) - dots[i][2] - 0.7;
+          if (d < r) r = d;
+          if (r < 1.5) ok = false;
+        }
+        if (!ok) continue;
+        dots.push([x, y, r]);
+        pen.fillStyle = pick(inked(x, y) ? plate.figure : plate.ground);
+        pen.beginPath();
+        pen.arc(x, y, r, 0, 6.2832);
+        pen.fill();
+      }
+      said.textContent = plate.note;
+    }
+    mask = letters();
+    lay();
+    turn.hidden = false;
+    turn.addEventListener('click', function () {
+      // The book has three leaves and is bound in a ring. No two layings of a plate are alike.
+      at = (at + 1) % BOOK.length;
+      lay();
+    });
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
