@@ -39987,6 +39987,114 @@ then is said again:
    this size at its first line and at its last, and of no line between. It was not arranged. It is
    the only place the greeting would go.</p>
 </section>
+<section id="steno">
+<style>
+  /* The shorthand. A system with one outline in it, because only one thing is ever dictated here.
+     The outline is drawn already; the button only rubs it out and takes it down again at speed. */
+  #steno { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #steno h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #steno p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #steno p.lede, #steno .small { color: #6b7388; font-style: italic; }
+  #steno .small { font-size: 0.85rem; }
+  #steno svg { display: block; width: 100%; height: auto; margin: 1.4rem 0 1rem; }
+  #steno svg line { stroke: #263048; stroke-width: 1; }
+  #steno svg line.margin { stroke: #5a3340; }
+  #steno svg path { fill: none; stroke: #d9cfa6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+                    stroke-dasharray: 1; stroke-dashoffset: 0; }
+  #steno svg path.heavy { stroke-width: 3.2; }
+  #steno svg circle { fill: #d9cfa6; }
+  #steno svg.lifted path { stroke-dashoffset: 1; }
+  #steno svg.lifted circle { opacity: 0; }
+  #steno svg.taking path { transition: stroke-dashoffset 0.28s linear; }
+  #steno svg.taking path.w { transition-delay: 0.62s; transition-duration: 0.42s; }
+  #steno svg.taking path.heavy { transition-delay: 1.04s; transition-duration: 0.12s; }
+  #steno svg.taking circle { transition: opacity 0.01s linear 0.34s; }
+  #steno button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #steno button:hover, #steno button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #steno output { display: block; min-height: 1.6em; margin: 0.8rem 0 1.2rem; color: #d9cfa6;
+                  font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.03em; }
+  #steno dl { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.35rem 0; margin: 0 0 1.4rem;
+              font-size: 0.95rem; line-height: 1.45; color: #b9b6ac; }
+  #steno dt { color: #7fb7a4; font: 0.8rem/1.75 ui-monospace, Menlo, Consolas, monospace; }
+  #steno dd { margin: 0; }
+  @media (prefers-reduced-motion: reduce) { #steno svg.taking path, #steno svg.taking circle { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #steno h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #steno p, #steno dl { color: #3d4353; }
+    #steno p.lede, #steno .small { color: #6a6f7d; }
+    #steno svg line { stroke: #cfc8b6; }
+    #steno svg line.margin { stroke: #d9a7a7; }
+    #steno svg path { stroke: #2a3350; }
+    #steno svg circle { fill: #2a3350; }
+    #steno button, #steno dt { color: #2f6f5e; border-color: #2f6f5e; }
+    #steno button:hover, #steno button:focus-visible { background: #2f6f5e; color: #f6f3ea; }
+    #steno output { color: #7a6a2b; }
+  }
+  @media print { #steno h2, #steno p, #steno p.lede, #steno .small, #steno dl, #steno dt, #steno output { color: #000; border-color: #000; }
+                 #steno svg path { stroke: #000; } #steno svg circle { fill: #000; } #steno button { display: none; } }
+</style>
+<h2>The shorthand</h2>
+<p class="lede">Somebody was engaged to take the page down as it was spoken. A system was needed, and the
+   usual ones are built for ten thousand words. This one was built for two. It is complete.</p>
+<svg viewBox="0 0 240 96" role="img" aria-labelledby="stenotitle">
+  <title id="stenotitle">A ruled notebook page with two pencil outlines on the middle line: a tick, a long rising curve and a dot; then, after a gap, a small hook, a rising stroke, a falling curve and a short heavy dash.</title>
+  <line x1="0" y1="24" x2="240" y2="24"/><line x1="0" y1="54" x2="240" y2="54"/><line x1="0" y1="84" x2="240" y2="84"/>
+  <line class="margin" x1="28" y1="0" x2="28" y2="96"/>
+  <path pathLength="1" d="M50 36 L55 54 Q80 58 102 28"/>
+  <circle cx="108" cy="38" r="1.7"/>
+  <path class="w" pathLength="1" d="M134 42 C127 41 126 51 133 52 L166 36 Q188 34 196 54"/>
+  <path class="w heavy" pathLength="1" d="M196 54 L210 54"/>
+</svg>
+<p><button type="button">Take it down</button></p>
+<p><output aria-live="polite">Two outlines, six strokes, one dot. The pencil leaves the paper once.</output></p>
+<dl>
+  <dt>tick</dt><dd><i>h</i>. A short stroke struck downward, the way a breath starts.</dd>
+  <dt>long curve</dt><dd><i>l</i>, rising. Written at twice its length it is two of them, which saves a stroke and is the system's only economy.</dd>
+  <dt>dot</dt><dd>A vowel was here. The dot does not say which. It is put in for the first word and left out of the second, where the hand was hurrying.</dd>
+  <dt>the gap</dt><dd>The space. It is made by lifting the pencil, and is the one part of the outline that cannot be smudged.</dd>
+  <dt>hook</dt><dd><i>w</i>. The mouth, rounding.</dd>
+  <dt>rising stroke</dt><dd><i>r</i>.</dd>
+  <dt>falling curve</dt><dd><i>l</i> again, coming down this time, since what goes up in one word has to be paid for in the next.</dd>
+  <dt>heavy dash</dt><dd><i>d</i>. Pressed, and laid flat on the line, so that the outline ends on the ground.</dd>
+</dl>
+<p>Shorthand keeps the consonants and trusts the reader for the rest. Read back cold, the note says
+   <i>h-ll wrld</i>, and could be <i>hollow world</i>, or <i>hull whirled</i>, or <i>hail, warlord</i>. The
+   stenographer has never once read it back wrong, and puts this down to training. There is nothing
+   else it has ever been.</p>
+<p class="small">A good hand takes a hundred words a minute. At that rate the whole of the dictation is
+   down in a second and a fifth, and the rest of the appointment is spent with the pencil raised, in
+   case there is more.</p>
+<script>
+// The shorthand. The outline is on the page before any of this runs. The button lifts it off and
+// takes it down again in a second and a fifth, which is the going rate for two words.
+(function () {
+  var room = document.getElementById('steno');
+  if (!room) return;
+  var page = room.querySelector('svg'), go = room.querySelector('button'), out = room.querySelector('output');
+  var taken = 0, wait = 0;
+  var said = ['Taken down. It was the same as last time.',
+              'Taken down again. The pencil is raised, in case there is more.',
+              'Taken down. The stenographer asks whether that was all, and is told it was.',
+              'Taken down. The notebook has one page and this is still it.'];
+  go.addEventListener('click', function () {
+    clearTimeout(wait);
+    page.setAttribute('class', 'lifted');
+    out.textContent = 'Ready.';
+    void page.getBoundingClientRect();
+    wait = setTimeout(function () {
+      page.setAttribute('class', 'taking');
+      wait = setTimeout(function () {
+        out.textContent = said[Math.min(taken, said.length - 1)];
+        taken++;
+      }, 1250);
+    }, 400);
+  });
+})();
+</script>
+<aside class="pencil"><span>asked for it read back. got it first time. suspicious.</span></aside>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
