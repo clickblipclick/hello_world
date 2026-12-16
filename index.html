@@ -40224,6 +40224,151 @@ then is said again:
   })();
 </script>
 </section>
+<section id="cuckoo">
+<style>
+  /* The cuckoo. A clock with a door in it. The face is the visitor's own time, the pendulum is two
+     marks moved a place a second, and the bird is two more that are only there when the door is open. */
+  #cuckoo { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #cuckoo h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #cuckoo p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #cuckoo p.lede, #cuckoo .small { color: #6b7388; font-style: italic; }
+  #cuckoo .small { font-size: 0.85rem; }
+  #cuckoo pre { margin: 1.8rem 0 1.4rem; color: #b9b6ac; white-space: pre; overflow-x: auto; letter-spacing: 0;
+                font: 0.9rem/1.25 ui-monospace, Menlo, Consolas, monospace; }
+  #cuckoo pre b { font-weight: normal; color: #d9cfa6; }
+  #cuckoo pre u { text-decoration: none; color: #7fb7a4; }
+  #cuckoo pre s { text-decoration: none; color: #6b7388; }
+  #cuckoo button { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; background: none;
+                   border: 1px solid #7fb7a4; padding: 0.4em 0.7em; cursor: pointer; margin: 0 0 1rem; }
+  #cuckoo button:hover, #cuckoo button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #cuckoo button:disabled { opacity: 0.4; cursor: default; background: none; color: #7fb7a4; }
+  #cuckoo output { display: block; min-height: 3.2em; color: #d9cfa6; white-space: pre-wrap;
+                   font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; margin: 0 0 1rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #cuckoo h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #cuckoo p, #cuckoo pre { color: #3d4353; }
+    #cuckoo p.lede, #cuckoo .small, #cuckoo pre s { color: #6a6f7d; }
+    #cuckoo pre b { color: #8a6a1f; }
+    #cuckoo pre u { color: #2f6f5e; }
+    #cuckoo button, #cuckoo button:disabled { color: #2f6f5e; border-color: #2f6f5e; }
+    #cuckoo button:hover, #cuckoo button:focus-visible { background: #2f6f5e; color: #f6f3ea; }
+    #cuckoo button:disabled { background: none; color: #2f6f5e; }
+    #cuckoo output { color: #7a6a2b; }
+  }
+  @media print { #cuckoo h2, #cuckoo p, #cuckoo p.lede, #cuckoo .small, #cuckoo pre, #cuckoo pre b,
+                 #cuckoo pre u, #cuckoo pre s { color: #000; border-color: #000; }
+                 #cuckoo button, #cuckoo output { display: none; } #cuckoo { break-inside: avoid; } }
+</style>
+<h2>The cuckoo</h2>
+<p class="lede">A clock with a door in it. The door is shut nearly all of the time, which is how you know
+   it is a door. On the hour it opens, and what is kept behind it comes out, says the one word it has,
+   once for each hour, and goes back in.</p>
+<pre id="cuckooclock" role="img" aria-label="A cuckoo clock: a pitched roof with a small shut door under it, a face, two weights on chains and a pendulum between them.">      ^
+     / \
+    /   \
+   / .-. \
+  / |<s>[|]</s>| \
+ /  |___|  \
+/___________\
+|           |
+|  (<u> -:--</u>)  |
+|___________|
+  |   :   |
+  |   :   |
+  #   O   #</pre>
+<button type="button" id="cuckoopush" hidden>push the hand round</button>
+<output id="cuckoosaid" aria-live="polite"></output>
+<noscript><p class="small">Without script the face is blank and the door stays shut, and the bird has the
+   hour to itself.</p></noscript>
+<p>It was taught the first word only. The second was tried and would not go through the door. So at one
+   o'clock it says <i>hello</i>, and at twelve it says it twelve times, and in all its hours it has not
+   been asked what to.</p>
+<p>It goes by your clock, having none of its own behind the face, and it keeps to the hour and lets the
+   halves go by. If you would sooner not wait, the minute hand can be pushed round to the next hour, as
+   it can on any clock when nobody is looking. The bird comes out for that as well. It cannot tell the
+   difference, and it would be a pity to explain it.</p>
+<p class="small">A cuckoo is known for leaving what is its own in somebody else's keeping. This one has
+   only the word. It leaves that with you, up to twelve times running, and has never come back for it.</p>
+<script>
+  (function () {
+    var clock = document.getElementById('cuckooclock'), push = document.getElementById('cuckoopush'),
+        said = document.getElementById('cuckoosaid');
+    if (!clock || !push || !said) return;
+    var WORDS = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'],
+        still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        near = !window.IntersectionObserver, tock = 0, door = 0, shown = '', struck = '', busy = false;
+    function face() {
+      var now = new Date(), h = now.getHours() % 12 || 12, m = now.getMinutes();
+      return (h < 10 ? ' ' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    }
+    function draw() {
+      // door: 0 shut, 1 open with the beak closed, 2 open and saying it.
+      var swing = still ? 0 : tock ? 1 : -1,
+          bird = door === 2 ? '<b> o&lt;</b>' : door === 1 ? '<b> o&gt;</b>' : '<s>[|]</s>';
+      clock.innerHTML =
+        '      ^\n     / \\\n    /   \\\n   / .-. \\\n' +
+        '  / |' + bird + '| \\' + (door === 2 ? '    <b>hello</b>' : '') + '\n' +
+        ' /  |___|  \\\n/___________\\\n|           |\n' +
+        '|  (<u>' + (shown || face()) + '</u>)  |\n|___________|\n' +
+        '  |   :   |\n' +
+        (swing < 0 ? '  |  /    |\n  # O     #' : swing > 0 ? '  |    \\  |\n  #     O #' : '  |   :   |\n  #   O   #');
+    }
+    function strike(n, pushed) {
+      var left = n;
+      busy = true;
+      push.disabled = true;
+      said.textContent = '';
+      function call() {
+        door = 2;
+        draw();
+        setTimeout(function () {
+          door = 1;
+          draw();
+          if (--left > 0) { setTimeout(call, 450); return; }
+          setTimeout(function () {
+            // Back in, and the door to behind it. The count is given once, afterwards, for anyone
+            // who was listening and not looking.
+            door = 0;
+            shown = '';
+            busy = false;
+            push.disabled = false;
+            draw();
+            said.textContent = WORDS[n] + ' o’clock. it said hello ' + (n === 1 ? 'once' : WORDS[n] + ' times') + '.' +
+              (pushed ? '\nby your clock it is still' + face().replace(/^ ?/, ' ') + '. the bird was not told.' : '');
+          }, 700);
+        }, 650);
+      }
+      door = 1;
+      draw();
+      setTimeout(call, 500);
+    }
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (e) { near = e[e.length - 1].isIntersecting; }).observe(clock);
+    }
+    push.addEventListener('click', function () {
+      if (busy) return;
+      var n = new Date().getHours() % 12 + 1;
+      shown = (n < 10 ? ' ' : '') + n + ':00';
+      strike(n, true);
+    });
+    setInterval(function () {
+      // It keeps time only while somebody is by it. What it does the rest of the day is its own affair.
+      if (document.hidden || !near) return;
+      tock = 1 - tock;
+      var now = new Date(), key = now.toDateString() + now.getHours();
+      if (!busy && now.getMinutes() === 0 && key !== struck) {
+        struck = key;
+        strike(now.getHours() % 12 || 12, false);
+        return;
+      }
+      draw();
+    }, 1000);
+    draw();
+    push.hidden = false;
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -40305,6 +40450,9 @@ then is said again:
   <dd>weighed, as a courtesy, further</dd>
   <dt>Cradle, a, of five balls, just above</dt>
   <dd>middle three of, unmoved, <i>passim</i></dd>
+  <dt class="late">Cuckoo, a, kept behind a door, just above</dt>
+  <dd class="late">second word of, too wide for the doorway</dd>
+  <dd class="late">egg of, looked for in the other sections, <i>no entry</i></dd>
   <dt class="letter">D</dt>
   <dt>Date slip, a, of eighteen squares, just above</dt>
   <dd>the thirty-first of June on, still out</dd>
