@@ -40495,6 +40495,57 @@ perhaps that somebody with a proper book of them would be worth an afternoon.</p
   })();
 </script>
 </section>
+<section id="cafewall">
+<style>
+  /* The tiled wall. Ten courses of dark and light tiles, each course slid a little along from the one
+     under it, with a grey line of mortar between. Every line of mortar is level and every tile is square.
+     Nothing here moves and nothing is scripted; the slope is supplied by whoever is looking. */
+  #cafewall { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #cafewall h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #cafewall p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #cafewall p.lede, #cafewall .small { color: #6b7388; font-style: italic; }
+  #cafewall .small { font-size: 0.85rem; }
+  #cafewall .courses { margin: 1.6rem 0 1.4rem; border-top: 2px solid #7d8394; overflow: hidden;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #cafewall .courses i { display: block; height: 1.5rem; border-bottom: 2px solid #7d8394;
+                      background: repeating-linear-gradient(90deg, #11151f 0 1.5rem, #e9e4d4 1.5rem 3rem);
+                      transition: background-position 1.2s ease-in-out; }
+  /* The bond. Half a tile along, a whole tile along, half a tile, and home again. */
+  #cafewall .courses i:nth-child(4n+2), #cafewall .courses i:nth-child(4n) { background-position: 0.75rem 0; }
+  #cafewall .courses i:nth-child(4n+3) { background-position: 1.5rem 0; }
+  /* The tiler's second go: every course pulled back under the first, joint over joint. */
+  #cafewall input:checked ~ .courses i { background-position: 0 0; }
+  #cafewall label { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; cursor: pointer; }
+  #cafewall input { accent-color: #7fb7a4; margin: 0 0.5em 0 0; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { #cafewall .courses i { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #cafewall h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #cafewall p { color: #3d4353; }
+    #cafewall p.lede, #cafewall .small { color: #6a6f7d; }
+    #cafewall label { color: #2f6f5e; }
+    #cafewall input { accent-color: #2f6f5e; }
+  }
+  @media print { #cafewall h2, #cafewall p, #cafewall p.lede, #cafewall .small { color: #000; border-color: #000; }
+                 #cafewall input, #cafewall label { display: none; } #cafewall { break-inside: avoid; } }
+</style>
+<h2>The tiled wall</h2>
+<p class="lede">Ten courses, one laid for each letter. Say whether the lines between them are level.</p>
+<input type="checkbox" id="relaid"><label for="relaid">have the tiler lay it again, joint over joint</label>
+<div class="courses" role="img" aria-label="A wall of ten rows of square tiles, dark and light by turns, each row set half a tile along from its neighbour. The grey lines of mortar between the rows are perfectly level, and look as though they tilt, one way and then the other.">
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<p>They are level. Every line of mortar on that wall is ruled straight across and is the same distance
+from the next at both ends, and every tile is square. It was laid by somebody who did not start each
+course where the last one started, and that is the whole of the fault: the dark tiles and the light
+ones pull at the grey between them, each from its own side, and the line gives way a little in the
+looking. Lay a ruler along it, or the edge of anything, and it stops.</p>
+<p>The tiler will do it over if asked. Nothing is taken down. The courses are only slid back until
+joint stands over joint, and the slope goes out of the wall as they travel, though at no point has
+any line on it been moved up or down by a hair.</p>
+<p class="small">The greeting at the top is set on one line, level, and has been since the first hour.
+If it has ever seemed to lean, it will have been the company it was keeping.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
