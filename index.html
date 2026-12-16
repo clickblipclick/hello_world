@@ -39567,6 +39567,124 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="tangram">
+<style>
+  /* The tangram. A square cut into seven pieces, as it always is: two large triangles, a middling one, two small
+     ones, a square and a lozenge. The greeting has seven different letters, so each piece has been given one.
+     Tipped out, the pieces turn and slide, never flip, and make a boat. Each is moved as a rigid thing: a
+     quarter turn at most about its own middle, and a walk from where it was to where it is wanted. */
+  #tangram { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #tangram h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #tangram p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #tangram p.lede, #tangram .small { color: #6b7388; font-style: italic; }
+  #tangram .small { font-size: 0.85rem; }
+  #tangram svg { display: block; width: 100%; max-width: 20rem; height: auto; margin: 1.2rem auto 0.8rem; }
+  #tangram polygon { fill: #141c30; stroke: #7fb7a4; stroke-width: 0.09; stroke-linejoin: round; }
+  #tangram text { font: italic 1.25px Georgia, serif; fill: #d9cfa6; text-anchor: middle;
+                  dominant-baseline: central; pointer-events: none; }
+  #tangram .said { min-height: 3.1em; }
+  #tangram button { font: inherit; font-size: 0.85rem; font-style: italic; color: #7fb7a4; background: none;
+                    border: 1px solid #263048; border-radius: 0; padding: 0.3rem 0.8rem; cursor: pointer; }
+  #tangram button:hover, #tangram button:focus-visible { border-color: #7fb7a4; outline: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #tangram h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #tangram p { color: #3d4353; }
+    #tangram p.lede, #tangram .small { color: #6a6f7d; }
+    #tangram polygon { fill: #efe9d9; stroke: #2f6f5e; }
+    #tangram text { fill: #8a6a1f; }
+    #tangram button { color: #2f6f5e; border-color: #cfc8b6; }
+    #tangram button:hover, #tangram button:focus-visible { border-color: #2f6f5e; }
+  }
+  @media print { #tangram h2, #tangram p, #tangram p.lede, #tangram .small { color: #000; border-color: #000; }
+                 #tangram polygon { fill: none; stroke: #000; } #tangram text { fill: #000; }
+                 #tangram button { display: none; } #tangram { break-inside: avoid; } }
+</style>
+<h2>The tangram</h2>
+<p class="lede">A square of card, cut along six lines into seven pieces. The greeting, with its repeats
+   taken out, is seven letters. Nobody arranged this, and it would be rude not to use it.</p>
+<svg viewBox="0 0 16 20" role="img" aria-labelledby="tangramtitle tangramdesc">
+  <title id="tangramtitle">A tangram of seven pieces, each with a letter on it</title>
+  <desc id="tangramdesc">A square cut into seven pieces. The two large triangles carry l and o, the
+    middling triangle w, the two small triangles e and h, the small square r and the lozenge d. Tipped
+    out, the same pieces make a sailing boat: l and o together are the mainsail, w is the jib, e and d
+    are the hull, h is the pennant at the masthead and r hangs below as the keel.</desc>
+  <g data-c="8,7.333" data-to="7.333,9" data-turn="-90"><polygon points="4,6 12,6 8,10"/><text x="8" y="7.333">l</text></g>
+  <g data-c="5.333,10" data-to="10,11.667" data-turn="-90"><polygon points="4,6 8,10 4,14"/><text x="5.333" y="10">o</text></g>
+  <g data-c="10.667,12.667" data-to="4.667,11.667" data-turn="0"><polygon points="12,10 12,14 8,14"/><text x="10.667" y="12.667">w</text></g>
+  <g data-c="11.333,8" data-to="6,13.667" data-turn="-90"><polygon points="12,6 12,10 10,8"/><text x="11.333" y="8">e</text></g>
+  <g data-c="10,10" data-to="8,17" data-turn="0"><polygon points="8,10 10,8 12,10 10,12"/><text x="10" y="10">r</text></g>
+  <g data-c="8,11.333" data-to="6.667,3" data-turn="90"><polygon points="8,10 10,12 6,12"/><text x="8" y="11.333">h</text></g>
+  <g data-c="7,13" data-to="9,14" data-turn="0"><polygon points="4,14 6,12 10,12 8,14"/><text x="7" y="13">d</text></g>
+</svg>
+<p hidden><button type="button">Tip them out</button></p>
+<p class="said" role="status" aria-live="polite">In the square, as cut. Read in any order you like; it does
+   not say anything yet, and is not trying to.</p>
+<p>The two large triangles are half the card between them, and they have gone to <i>l</i> and <i>o</i>,
+   the two letters that are in both words and so had the strongest claim to the most room. The middling
+   triangle is <i>w</i>, which is the widest letter and asked. The small square is <i>r</i>. The lozenge is
+   <i>d</i>, and is the only piece that would come out different if you turned it over, so it is never
+   turned over. The two small triangles are <i>e</i> and <i>h</i>, and neither has said which is which.</p>
+<p>The rule of the game is that all seven are used, they lie flat, and they touch without overlapping.
+   Under that rule the pieces have been made into some thousands of figures: a cat, a candle, a man
+   running, a swan. They have also, every time, been put back into the square, which is the hardest of
+   all the figures and the only one that comes with no picture to copy.</p>
+<p>Here they make a boat. <i>h</i>, which begins the greeting, flies from the masthead where a
+   greeting should be. <i>l</i> and <i>o</i> are one sail, and say <i>lo</i> to whatever is downwind.
+   <i>w</i> is the jib, <i>e</i> and <i>d</i> are the hull, and <i>r</i> has gone under the water to be
+   the keel, where it does the most good and is seen by no one.</p>
+<p class="small">The boat has exactly the area of the square. Nothing was added to make it seaworthy and
+   nothing was left in the box. Whatever the world is made into next, it will be made of this much.</p>
+<script>
+  /* The tangram. Each piece knows the middle it starts at, the middle it is wanted at, and how far round it
+     must turn on the way. The letters go with their pieces but stay upright; a letter is not a shape. */
+  (function () {
+    var root = document.getElementById('tangram');
+    if (!root || !root.querySelector) return;
+    var button = root.querySelector('button'), said = root.querySelector('.said'),
+        groups = root.querySelectorAll('svg g'), pieces = [], out = false, at = 0, frame = 0, i;
+    if (!button || !said || groups.length !== 7) return;
+    for (i = 0; i < groups.length; i++) {
+      var c = groups[i].getAttribute('data-c').split(','), to = groups[i].getAttribute('data-to').split(',');
+      pieces.push({ shape: groups[i].querySelector('polygon'), letter: groups[i].querySelector('text'),
+                    cx: +c[0], cy: +c[1], dx: to[0] - c[0], dy: to[1] - c[1],
+                    turn: +groups[i].getAttribute('data-turn') });
+    }
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
+    function lay(t) {
+      // The pieces leave one after another, the way they come out of a box, and each takes half the time.
+      for (var j = 0; j < pieces.length; j++) {
+        var p = pieces[j], k = ease(t * 2 - j / 6), x = (p.dx * k).toFixed(3), y = (p.dy * k).toFixed(3);
+        p.shape.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' +
+                             (p.turn * k).toFixed(2) + ' ' + p.cx + ' ' + p.cy + ')');
+        p.letter.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+      }
+    }
+    function settle() {
+      button.textContent = out ? 'Put them back' : 'Tip them out';
+      said.textContent = out
+        ? 'A boat. Seven pieces, none over, none turned face down. Read from the masthead it begins with h, which is correct.'
+        : 'In the square again, which is the figure nobody is ever shown how to do.';
+    }
+    function step(now) {
+      if (!step.last) step.last = now;
+      at += (out ? 1 : -1) * (now - step.last) / 2600;
+      step.last = now;
+      if (at >= 1 || at <= 0) { at = out ? 1 : 0; lay(at); frame = 0; step.last = 0; settle(); return; }
+      lay(at);
+      frame = requestAnimationFrame(step);
+    }
+    button.addEventListener('click', function () {
+      out = !out;
+      if (still || !window.requestAnimationFrame) { at = out ? 1 : 0; lay(at); settle(); return; }
+      said.textContent = out ? 'Tipped out.' : 'Being gathered up.';
+      if (!frame) { step.last = 0; frame = requestAnimationFrame(step); }
+    });
+    button.parentNode.hidden = false;
+  })();
+</script>
+</section>
 <section id="stalls">
 <style>
   /* The interval. Nothing is performed in this section. The curtain is down, and is made of one gradient said
@@ -39898,6 +40016,9 @@ d . . h | e . . .
   <dt class="late">Table, a, round, the greeting seated at, a little way up</dt>
   <dd class="late">comma, the, regrets of, received</dd>
   <dd class="late">place not laid for, noticed</dd>
+  <dt class="late">Tangram, a, of seven pieces and seven letters, just above</dt>
+  <dd class="late">square, the, got back into, without a picture</dd>
+  <dd class="late">keel of, <i>see</i> r, not seen</dd>
   <dt>Tasting, a, of five glasses, just above</dt>
   <dd>sixth glass at, empty, <i>see</i> Nothing</dd>
   <dt>Theorem, a, proved in eleven cases, just above</dt>
