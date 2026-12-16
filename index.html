@@ -40546,6 +40546,89 @@ any line on it been moved up or down by a hair.</p>
 <p class="small">The greeting at the top is set on one line, level, and has been since the first hour.
 If it has ever seemed to lean, it will have been the company it was keeping.</p>
 </section>
+<section id="laden">
+<style>
+  /* The load line. A patch of the ship's side, with the marks a ship carries to show how deep she may be put
+     down, and water standing at whatever height this page weighs today. The weight is the page's own: every
+     byte of it as it came down the wire, counted once, on arrival. Nothing is sent anywhere to find it out. */
+  #laden { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #laden h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #laden p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #laden p.lede { color: #6b7388; font-style: italic; }
+  #laden .small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  #laden svg { display: block; width: 100%; max-width: 22rem; height: auto; margin: 1.6rem auto 0.8rem; }
+  #laden .plate { fill: #1a2030; stroke: #263048; }
+  #laden .rivet { fill: none; stroke: #3a4560; stroke-width: 2; stroke-dasharray: 0.1 11.9; stroke-linecap: round; }
+  #laden .mark { fill: none; stroke: #e6dfc4; stroke-width: 2.4; }
+  #laden text { fill: #e6dfc4; font: 10px ui-monospace, Menlo, Consolas, monospace; }
+  #laden .sea { fill: #2c5a78; fill-opacity: 0.72; transition: y 2.4s ease-out; }
+  #laden .lip { fill: #8fc3d6; fill-opacity: 0.8; transition: y 2.4s ease-out; }
+  #laden output { display: block; font: 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4;
+                  margin: 0 0 1.2rem; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { #laden .sea, #laden .lip { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #laden h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #laden p { color: #3d4353; }
+    #laden p.lede, #laden .small { color: #6a6f7d; }
+    #laden output { color: #2f6f5e; }
+  }
+  @media print { #laden h2, #laden p, #laden p.lede, #laden .small, #laden output { color: #000; border-color: #000; }
+                 #laden { break-inside: avoid; } }
+</style>
+<h2>The load line</h2>
+<p class="lede">Painted on the Caret's side, the one she has, by order: a ship must show how deep she
+   may be put down, and how deep she is.</p>
+<svg viewBox="0 0 300 250" role="img" aria-labelledby="laden-says">
+  <title id="laden-says">A patch of riveted hull. A ladder of short white lines is painted up it, each lettered with a weight: eleven bytes at the foot, then a thousand, ten thousand, a hundred thousand, a million, and ten million at the top, where a ring with a bar through it marks the line she may not be loaded past. Water stands a little over halfway between the top two.</title>
+  <rect class="plate" width="300" height="250"/>
+  <path class="rivet" d="M6 12H294M6 128H294M6 244H294M150 12V128M60 128V244M240 128V244"/>
+  <circle class="mark" cx="92" cy="40" r="17"/>
+  <path class="mark" d="M66 40H118M150 40H206M170 70H206M170 100H206M170 130H206M170 160H206M170 218.8H206M150 40V218.8"/>
+  <text x="214" y="43.5">10 M</text>
+  <text x="214" y="73.5">1 M</text>
+  <text x="214" y="103.5">100 k</text>
+  <text x="214" y="133.5">10 k</text>
+  <text x="214" y="163.5">1 k</text>
+  <text x="214" y="222.3">11 light</text>
+  <rect class="sea" id="laden-sea" x="0" y="55.7" width="300" height="250"/>
+  <rect class="lip" id="laden-lip" x="0" y="55.7" width="300" height="1.4"/>
+</svg>
+<output id="laden-reads">with scripts off the water is shown where it stood when the marks were painted, and may since have risen.</output>
+<p>The bottom mark is where she floated when she was launched with two words aboard and nothing else:
+eleven bytes, counting the space, which weighs the same as a letter. Each mark above it is ten times the
+one below, since nobody would have had the paint for a plain scale. The water is at the weight of this
+page as it reached you. That is all of it, including this paragraph, which put her down a little further
+by explaining.</p>
+<p>The ring is the line itself. A ship loaded past her ring is not allowed out of port, and it has been
+pointed out to the inspector that there is no port. He painted it anyway. He says the rule is about the
+ship.</p>
+<p class="small">Nothing is ever unloaded here. The sea, which is on the page, is part of the cargo, and
+so she is carrying the water she floats in. The inspector was shown this and went home.</p>
+<script>
+  // The weight is asked of the browser, which kept the receipt; failing that the page is weighed as it stands.
+  (function () {
+    var sea = document.getElementById('laden-sea'), lip = document.getElementById('laden-lip'),
+        reads = document.getElementById('laden-reads');
+    if (!sea || !lip || !reads) return;
+    function weigh() {
+      var n = 0;
+      try { n = performance.getEntriesByType('navigation')[0].decodedBodySize || 0; } catch (e) {}
+      if (!n) try { n = new Blob([document.documentElement.outerHTML]).size; } catch (e) {}
+      if (!n) return;
+      var y = Math.max(8, Math.min(218.8, 220 - (Math.log(n) / Math.LN10 - 1) * 30));
+      sea.setAttribute('y', y.toFixed(1));
+      lip.setAttribute('y', y.toFixed(1));
+      var under = 1e7 - n, times = Math.round(n / 11);
+      reads.textContent = 'drawing ' + n.toLocaleString('en') + ' bytes: ' + times.toLocaleString('en') +
+        ' times her weight at launch. ' + (under > 0
+          ? under.toLocaleString('en') + ' to spare under the ring.'
+          : 'the ring is under water. she has not been told.');
+    }
+    if (document.readyState === 'complete') weigh(); else window.addEventListener('load', weigh);
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -40707,6 +40790,8 @@ If it has ever seemed to lean, it will have been the company it was keeping.</p>
   <dd>second half following, same as the first</dd>
   <dd>entry for itself in, here; <i>and see</i> Index</dd>
   <dt class="letter">L</dt>
+  <dt>Line, the load, painted on the one side there is, just above</dt>
+  <dd>ring of, still dry</dd>
   <dt>Lamp, a, hung where a man was expected, just above</dt>
   <dd>lit by six mistakes, no fewer</dd>
   <dt>Later, now arrived, <i>see</i> Chain</dt>
