@@ -39220,6 +39220,153 @@ d . . h | e . . .
    greeting. Pull them apart until they do not touch and you have two words that have never met. It is
    said at this distance or not at all.</p>
 </section>
+<section id="floor">
+<style>
+  /* The floor. Eighty-eight square tiles, every one the same: two quarter rings across opposite corners. A tile
+     can lie one of two ways, and that is all the say it has. Eleven columns for the eleven characters, eight
+     courses for the eight bits of each, the heavy end at the top. A nought lies as it came out of the box and
+     a one is given a quarter turn. The lines were not drawn by anybody. */
+  #floor { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #floor h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #floor p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #floor p.lede, #floor .small { color: #6b7388; font-style: italic; }
+  #floor .small { font-size: 0.85rem; }
+  #floor svg { display: block; width: 100%; height: auto; margin: 1.6rem 0 0.5rem; touch-action: manipulation; }
+  #floor svg.live { cursor: pointer; }
+  #floor .grout { fill: none; stroke: #263048; stroke-width: 0.6; }
+  #floor path { fill: none; stroke: #7fb7a4; stroke-width: 2.2; stroke-linecap: round; }
+  #floor path.on { stroke: #d9cfa6; }
+  #floor .heads { display: flex; margin: 0 0 1.2rem; padding: 0; list-style: none;
+                  font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #d7d3c6; }
+  #floor .heads li { flex: 1; text-align: center; }
+  #floor .heads li.odd { color: #d98f7f; }
+  #floor .said { min-height: 3.1em; }
+  #floor button { font: inherit; font-size: 0.85rem; font-style: italic; color: #7fb7a4; background: none;
+                  border: 1px solid #263048; border-radius: 0; padding: 0.3rem 0.8rem; cursor: pointer; }
+  #floor button:hover, #floor button:focus-visible { border-color: #7fb7a4; outline: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #floor h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #floor p { color: #3d4353; }
+    #floor p.lede, #floor .small { color: #6a6f7d; }
+    #floor .grout { stroke: #cfc8b6; }
+    #floor path { stroke: #2f6f5e; }
+    #floor path.on { stroke: #8a6a1f; }
+    #floor .heads { color: #23283a; }
+    #floor .heads li.odd { color: #a3402c; }
+    #floor button { color: #2f6f5e; border-color: #cfc8b6; }
+    #floor button:hover, #floor button:focus-visible { border-color: #2f6f5e; }
+  }
+  @media print { #floor h2, #floor p, #floor p.lede, #floor .small, #floor .heads { color: #000; border-color: #000; }
+                 #floor path, #floor path.on, #floor .grout { stroke: #000; } #floor button { display: none; }
+                 #floor { break-inside: avoid; } }
+</style>
+<h2>The mosaic</h2>
+<p class="lede">A floor, laid by a tiler who was handed the greeting as noughts and ones and a box of
+   identical tiles, and who did not ask what it said.</p>
+<svg viewBox="-1 -1 332 242" role="img" aria-labelledby="floortitle floordesc">
+  <title id="floortitle">A floor of eighty-eight square tiles, eleven across and eight down</title>
+  <desc id="floordesc">Every tile carries the same two quarter rings and lies one of two ways. Each column is
+    one character of hello world, written downward as eight bits; a tile is turned where the bit is a one.
+    Across the joins the quarter rings meet and run on as wandering lines, four of which close into rings.</desc>
+  <path class="grout" d="M0 0H330V240H0ZM30 0V240M60 0V240M90 0V240M120 0V240M150 0V240M180 0V240M210 0V240M240 0V240M270 0V240M300 0V240M0 30H330M0 60H330M0 90H330M0 120H330M0 150H330M0 180H330M0 210H330"/>
+  <g class="tiles">
+  <path d="M15 0a15 15 0 0 1-15 15M30 15a15 15 0 0 0-15 15"/><path d="M45 0a15 15 0 0 1-15 15M60 15a15 15 0 0 0-15 15"/><path d="M75 0a15 15 0 0 1-15 15M90 15a15 15 0 0 0-15 15"/><path d="M105 0a15 15 0 0 1-15 15M120 15a15 15 0 0 0-15 15"/><path d="M135 0a15 15 0 0 1-15 15M150 15a15 15 0 0 0-15 15"/><path d="M165 0a15 15 0 0 1-15 15M180 15a15 15 0 0 0-15 15"/><path d="M195 0a15 15 0 0 1-15 15M210 15a15 15 0 0 0-15 15"/><path d="M225 0a15 15 0 0 1-15 15M240 15a15 15 0 0 0-15 15"/><path d="M255 0a15 15 0 0 1-15 15M270 15a15 15 0 0 0-15 15"/><path d="M285 0a15 15 0 0 1-15 15M300 15a15 15 0 0 0-15 15"/><path d="M315 0a15 15 0 0 1-15 15M330 15a15 15 0 0 0-15 15"/>
+  <path class="on" d="M15 30a15 15 0 0 0 15 15M0 45a15 15 0 0 1 15 15"/><path class="on" d="M45 30a15 15 0 0 0 15 15M30 45a15 15 0 0 1 15 15"/><path class="on" d="M75 30a15 15 0 0 0 15 15M60 45a15 15 0 0 1 15 15"/><path class="on" d="M105 30a15 15 0 0 0 15 15M90 45a15 15 0 0 1 15 15"/><path class="on" d="M135 30a15 15 0 0 0 15 15M120 45a15 15 0 0 1 15 15"/><path d="M165 30a15 15 0 0 1-15 15M180 45a15 15 0 0 0-15 15"/><path class="on" d="M195 30a15 15 0 0 0 15 15M180 45a15 15 0 0 1 15 15"/><path class="on" d="M225 30a15 15 0 0 0 15 15M210 45a15 15 0 0 1 15 15"/><path class="on" d="M255 30a15 15 0 0 0 15 15M240 45a15 15 0 0 1 15 15"/><path class="on" d="M285 30a15 15 0 0 0 15 15M270 45a15 15 0 0 1 15 15"/><path class="on" d="M315 30a15 15 0 0 0 15 15M300 45a15 15 0 0 1 15 15"/>
+  <path class="on" d="M15 60a15 15 0 0 0 15 15M0 75a15 15 0 0 1 15 15"/><path class="on" d="M45 60a15 15 0 0 0 15 15M30 75a15 15 0 0 1 15 15"/><path class="on" d="M75 60a15 15 0 0 0 15 15M60 75a15 15 0 0 1 15 15"/><path class="on" d="M105 60a15 15 0 0 0 15 15M90 75a15 15 0 0 1 15 15"/><path class="on" d="M135 60a15 15 0 0 0 15 15M120 75a15 15 0 0 1 15 15"/><path class="on" d="M165 60a15 15 0 0 0 15 15M150 75a15 15 0 0 1 15 15"/><path class="on" d="M195 60a15 15 0 0 0 15 15M180 75a15 15 0 0 1 15 15"/><path class="on" d="M225 60a15 15 0 0 0 15 15M210 75a15 15 0 0 1 15 15"/><path class="on" d="M255 60a15 15 0 0 0 15 15M240 75a15 15 0 0 1 15 15"/><path class="on" d="M285 60a15 15 0 0 0 15 15M270 75a15 15 0 0 1 15 15"/><path class="on" d="M315 60a15 15 0 0 0 15 15M300 75a15 15 0 0 1 15 15"/>
+  <path d="M15 90a15 15 0 0 1-15 15M30 105a15 15 0 0 0-15 15"/><path d="M45 90a15 15 0 0 1-15 15M60 105a15 15 0 0 0-15 15"/><path d="M75 90a15 15 0 0 1-15 15M90 105a15 15 0 0 0-15 15"/><path d="M105 90a15 15 0 0 1-15 15M120 105a15 15 0 0 0-15 15"/><path d="M135 90a15 15 0 0 1-15 15M150 105a15 15 0 0 0-15 15"/><path d="M165 90a15 15 0 0 1-15 15M180 105a15 15 0 0 0-15 15"/><path class="on" d="M195 90a15 15 0 0 0 15 15M180 105a15 15 0 0 1 15 15"/><path d="M225 90a15 15 0 0 1-15 15M240 105a15 15 0 0 0-15 15"/><path class="on" d="M255 90a15 15 0 0 0 15 15M240 105a15 15 0 0 1 15 15"/><path d="M285 90a15 15 0 0 1-15 15M300 105a15 15 0 0 0-15 15"/><path d="M315 90a15 15 0 0 1-15 15M330 105a15 15 0 0 0-15 15"/>
+  <path class="on" d="M15 120a15 15 0 0 0 15 15M0 135a15 15 0 0 1 15 15"/><path d="M45 120a15 15 0 0 1-15 15M60 135a15 15 0 0 0-15 15"/><path class="on" d="M75 120a15 15 0 0 0 15 15M60 135a15 15 0 0 1 15 15"/><path class="on" d="M105 120a15 15 0 0 0 15 15M90 135a15 15 0 0 1 15 15"/><path class="on" d="M135 120a15 15 0 0 0 15 15M120 135a15 15 0 0 1 15 15"/><path d="M165 120a15 15 0 0 1-15 15M180 135a15 15 0 0 0-15 15"/><path d="M195 120a15 15 0 0 1-15 15M210 135a15 15 0 0 0-15 15"/><path class="on" d="M225 120a15 15 0 0 0 15 15M210 135a15 15 0 0 1 15 15"/><path d="M255 120a15 15 0 0 1-15 15M270 135a15 15 0 0 0-15 15"/><path class="on" d="M285 120a15 15 0 0 0 15 15M270 135a15 15 0 0 1 15 15"/><path d="M315 120a15 15 0 0 1-15 15M330 135a15 15 0 0 0-15 15"/>
+  <path d="M15 150a15 15 0 0 1-15 15M30 165a15 15 0 0 0-15 15"/><path class="on" d="M45 150a15 15 0 0 0 15 15M30 165a15 15 0 0 1 15 15"/><path class="on" d="M75 150a15 15 0 0 0 15 15M60 165a15 15 0 0 1 15 15"/><path class="on" d="M105 150a15 15 0 0 0 15 15M90 165a15 15 0 0 1 15 15"/><path class="on" d="M135 150a15 15 0 0 0 15 15M120 165a15 15 0 0 1 15 15"/><path d="M165 150a15 15 0 0 1-15 15M180 165a15 15 0 0 0-15 15"/><path class="on" d="M195 150a15 15 0 0 0 15 15M180 165a15 15 0 0 1 15 15"/><path class="on" d="M225 150a15 15 0 0 0 15 15M210 165a15 15 0 0 1 15 15"/><path d="M255 150a15 15 0 0 1-15 15M270 165a15 15 0 0 0-15 15"/><path class="on" d="M285 150a15 15 0 0 0 15 15M270 165a15 15 0 0 1 15 15"/><path class="on" d="M315 150a15 15 0 0 0 15 15M300 165a15 15 0 0 1 15 15"/>
+  <path d="M15 180a15 15 0 0 1-15 15M30 195a15 15 0 0 0-15 15"/><path d="M45 180a15 15 0 0 1-15 15M60 195a15 15 0 0 0-15 15"/><path d="M75 180a15 15 0 0 1-15 15M90 195a15 15 0 0 0-15 15"/><path d="M105 180a15 15 0 0 1-15 15M120 195a15 15 0 0 0-15 15"/><path class="on" d="M135 180a15 15 0 0 0 15 15M120 195a15 15 0 0 1 15 15"/><path d="M165 180a15 15 0 0 1-15 15M180 195a15 15 0 0 0-15 15"/><path class="on" d="M195 180a15 15 0 0 0 15 15M180 195a15 15 0 0 1 15 15"/><path class="on" d="M225 180a15 15 0 0 0 15 15M210 195a15 15 0 0 1 15 15"/><path class="on" d="M255 180a15 15 0 0 0 15 15M240 195a15 15 0 0 1 15 15"/><path d="M285 180a15 15 0 0 1-15 15M300 195a15 15 0 0 0-15 15"/><path d="M315 180a15 15 0 0 1-15 15M330 195a15 15 0 0 0-15 15"/>
+  <path d="M15 210a15 15 0 0 1-15 15M30 225a15 15 0 0 0-15 15"/><path class="on" d="M45 210a15 15 0 0 0 15 15M30 225a15 15 0 0 1 15 15"/><path d="M75 210a15 15 0 0 1-15 15M90 225a15 15 0 0 0-15 15"/><path d="M105 210a15 15 0 0 1-15 15M120 225a15 15 0 0 0-15 15"/><path class="on" d="M135 210a15 15 0 0 0 15 15M120 225a15 15 0 0 1 15 15"/><path d="M165 210a15 15 0 0 1-15 15M180 225a15 15 0 0 0-15 15"/><path class="on" d="M195 210a15 15 0 0 0 15 15M180 225a15 15 0 0 1 15 15"/><path class="on" d="M225 210a15 15 0 0 0 15 15M210 225a15 15 0 0 1 15 15"/><path d="M255 210a15 15 0 0 1-15 15M270 225a15 15 0 0 0-15 15"/><path d="M285 210a15 15 0 0 1-15 15M300 225a15 15 0 0 0-15 15"/><path d="M315 210a15 15 0 0 1-15 15M330 225a15 15 0 0 0-15 15"/>
+  </g>
+</svg>
+<ol class="heads" aria-hidden="true"><li>h</li><li>e</li><li>l</li><li>l</li><li>o</li><li>&nbsp;</li><li>w</li><li>o</li><li>r</li><li>l</li><li>d</li></ol>
+<p>Each column is a character, read downward. A tile left as it came out of the box is a nought, and a
+   tile given a quarter turn is a one; the turned ones are shown in the second colour. Forty-five were turned
+   and forty-three were not, which is as near to tossing a coin for it as the greeting comes.</p>
+<p>The top course is all one way. No letter here needs its heaviest bit, and the tiler laid eleven
+   noughts in a row and took it for a border. The next two courses are nearly as dull: every letter turns
+   both, and the space turns only the lower, so that there is one tile in the second course lying against
+   the grain. That is the gap between the words. On a floor it is a thing you could catch a heel on.</p>
+<p>The third course down is the one that keeps the voices low. Turn any letter's tile there back the way
+   it came and that letter is a capital. Do it to the space and the space, which had only the one turned
+   tile to its name, is nothing at all.</p>
+<p>The lines are not the tiler's. A quarter ring meets another across every join, and they run on from
+   tile to tile wherever the bits send them: nineteen that come in at one edge of the floor and leave by
+   another, and four that never reach an edge and close up. Two of the four are plain circles, the size of
+   a plate, and both lean on the <i>r</i>: one under the fourth course, where the <i>o</i> before it
+   meets it, and one under the sixth, where it meets the <i>l</i> after. Nobody put them there. They are
+   what those letters do when stood side by side.</p>
+<p class="said" role="status">The floor says <b>hello world</b>.</p>
+<p class="small"><span class="how" hidden>Any tile may be turned, by touching it. The floor will go on
+   saying whatever it then says. </span><button type="button" class="relay" hidden>have it relaid</button></p>
+<p class="small">Walked on, it reads the same as any other floor. It is only from above, and only to
+   someone counting, that it is a greeting; and the tiler, who was paid by the tile, counted nothing
+   but the tiles.</p>
+<script>
+  /* The mosaic. A touch on the floor finds the tile under it and gives it a quarter turn, which is one bit, and
+     the column is read again from the top. What cannot be printed is not printed, but it is counted. */
+  (function () {
+    var root = document.getElementById('floor');
+    if (!root || !root.querySelector) return;
+    var svg = root.querySelector('svg'), tiles = root.querySelectorAll('.tiles path'), heads = root.querySelectorAll('.heads li'),
+        said = root.querySelector('.said'), how = root.querySelector('.how'), relay = root.querySelector('.relay'),
+        TEXT = 'hello world', W = 11, H = 8, codes = [], c;
+    if (!svg || tiles.length !== W * H || heads.length !== W || !said || !relay || !svg.getBoundingClientRect) return;
+    function reset() { for (c = 0; c < W; c++) codes[c] = TEXT.charCodeAt(c); }
+    function lay(r, c) {
+      var x = c * 30, y = r * 30, t = tiles[r * W + c], on = (codes[c] >> (7 - r)) & 1;
+      t.setAttribute('d', on
+        ? 'M' + (x + 15) + ' ' + y + 'a15 15 0 0 0 15 15M' + x + ' ' + (y + 15) + 'a15 15 0 0 1 15 15'
+        : 'M' + (x + 15) + ' ' + y + 'a15 15 0 0 1-15 15M' + (x + 30) + ' ' + (y + 15) + 'a15 15 0 0 0-15 15');
+      t.setAttribute('class', on ? 'on' : '');
+    }
+    function read() {
+      var line = '', dumb = 0, same = true, k, ch;
+      for (c = 0; c < W; c++) {
+        k = codes[c];
+        ch = k > 32 && k < 127 ? String.fromCharCode(k) : k === 32 ? ' ' : k > 160 && k !== 173 ? String.fromCharCode(k) : '';
+        if (k !== TEXT.charCodeAt(c)) same = false;
+        if (ch === '') { dumb++; ch = '·'; }
+        line += ch;
+        heads[c].textContent = ch === ' ' ? ' ' : ch;
+        heads[c].className = k === TEXT.charCodeAt(c) ? '' : 'odd';
+      }
+      said.textContent = '';
+      said.appendChild(document.createTextNode(same ? 'The floor says ' : 'The floor now says '));
+      var b = document.createElement('b');
+      b.style.whiteSpace = 'pre-wrap';
+      b.textContent = line;
+      said.appendChild(b);
+      said.appendChild(document.createTextNode(same ? '.'
+        : dumb === 0 ? '. It says it with the same tiles, and none of them has moved from its place.'
+        : dumb === 1 ? '. The dot is a character that has no shape and cannot be said. The floor holds it anyway.'
+        : '. The dots are ' + dumb + ' characters that have no shape and cannot be said. The floor holds them anyway.'));
+      relay.hidden = same;
+    }
+    svg.addEventListener('click', function (e) {
+      var box = svg.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      var col = Math.floor(((e.clientX - box.left) / box.width * 332 - 1) / 30),
+          row = Math.floor(((e.clientY - box.top) / box.height * 242 - 1) / 30);
+      if (col < 0 || col >= W || row < 0 || row >= H) return;
+      codes[col] ^= 1 << (7 - row);
+      lay(row, col);
+      read();
+    });
+    relay.addEventListener('click', function () {
+      var r;
+      reset();
+      for (r = 0; r < H; r++) for (c = 0; c < W; c++) lay(r, c);
+      read();
+    });
+    reset();
+    svg.setAttribute('class', 'live');
+    if (how) how.hidden = false;
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -39400,6 +39547,9 @@ d . . h | e . . .
   <dd class="late">seventh kind of, <i>see</i> Train</dd>
   <dt>Monkey, a, taken on without references, up</dt>
   <dd>progress of, <i>see</i> Hell</dd>
+  <dt class="late">Mosaic, a, of eighty-eight tiles all alike, just above</dt>
+  <dd class="late">circles in, two, not ordered</dd>
+  <dd class="late">tiler of, told what it said, <i>no entry</i></dd>
   <dt>Moon, far up, then round the back</dt>
   <dd>accounted for, a little way up</dd>
   <dd>declines interview, just above</dd>
