@@ -39787,6 +39787,157 @@ d . . h | e . . .
 <p class="small">There is no bell. If you hear one, it is <a href="#bell">the one from earlier</a>, and it
    is not for this.</p>
 </section>
+<section id="hail">
+<style>
+  /* The hailstones. One rule, applied to each letter's number until it stops: halve it if it is even,
+     otherwise treble it and add one. Nothing here is stored but the rule; the flights are worked out
+     on arrival, each time, and have so far come out the same. */
+  #hail { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #hail h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #hail p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #hail p.lede, #hail .small { color: #6b7388; font-style: italic; }
+  #hail .small { font-size: 0.85rem; }
+  #hail svg { display: block; width: 100%; height: auto; margin: 1.4rem 0 0.8rem; overflow: visible; }
+  #hail svg line { stroke: #263048; stroke-width: 1; }
+  #hail svg text { font: 9px ui-monospace, Menlo, Consolas, monospace; fill: #6b7388; }
+  #hail svg polyline { fill: none; stroke: #4a5570; stroke-width: 1; stroke-linejoin: round; opacity: 0.55; }
+  #hail svg polyline.on { stroke: #d9cfa6; stroke-width: 1.6; opacity: 1; }
+  #hail .keys { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+  #hail button { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; background: none;
+                 border: 1px solid #7fb7a4; min-width: 2.2rem; padding: 0.4em 0; cursor: pointer; }
+  #hail button:hover, #hail button:focus-visible, #hail button[aria-pressed="true"] { background: #7fb7a4; color: #0d1321; outline: none; }
+  #hail output { display: block; min-height: 4.8em; color: #d9cfa6; font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace;
+                 letter-spacing: 0.03em; margin: 0 0 1.2rem; }
+  #hail table { width: 100%; border-collapse: collapse; margin: 0 0 1.2rem; color: #b9b6ac;
+                font: 0.8rem ui-monospace, Menlo, Consolas, monospace; }
+  #hail th { font-weight: normal; color: #6b7388; text-align: right; padding: 0.25rem 0; border-bottom: 1px solid #263048; }
+  #hail td { text-align: right; padding: 0.25rem 0; border-bottom: 1px dotted #263048; }
+  #hail th:first-child, #hail td:first-child { text-align: left; }
+  #hail a { color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    #hail h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #hail p, #hail table { color: #3d4353; }
+    #hail p.lede, #hail .small, #hail th { color: #6a6f7d; }
+    #hail svg line, #hail th, #hail td { stroke: #cfc8b6; border-color: #cfc8b6; }
+    #hail svg text { fill: #6a6f7d; }
+    #hail svg polyline { stroke: #a9a594; }
+    #hail svg polyline.on { stroke: #8a6a1f; }
+    #hail button, #hail a { color: #2f6f5e; border-color: #2f6f5e; }
+    #hail button:hover, #hail button:focus-visible, #hail button[aria-pressed="true"] { background: #2f6f5e; color: #f6f3ea; }
+    #hail output { color: #7a6a2b; }
+  }
+  @media print { #hail h2, #hail p, #hail p.lede, #hail .small, #hail table, #hail th, #hail output { color: #000; border-color: #000; }
+                 #hail .keys { display: none; } #hail svg polyline, #hail svg polyline.on { stroke: #000; }
+                 #hail { break-inside: avoid; } }
+</style>
+<h2>The hailstones</h2>
+<p class="lede">Every letter is kept as a number. Take the number. If it is even, halve it. If it is odd,
+   treble it and add one. Do the same to what you get, and go on until you reach one.</p>
+<p>Nobody has proved that you always do reach one. Every number anyone has tried has got there, and a very
+   great many have been tried, but tried is not proved, and the question has been open since the 1930s.
+   The numbers go up and come down and go up again on the way, which is why they are called hailstones.
+   The greeting has eleven characters and they were all sent up. All eleven came down.</p>
+<svg id="hailsky" viewBox="0 0 480 200" role="img"
+     aria-label="A chart of eight flights, one for each different character of the greeting, rising and falling by steps until each reaches one. The flights of l and o climb far above the others."></svg>
+<div class="keys" id="hailkeys" hidden></div>
+<output id="hailsaid" aria-live="polite"></output>
+<table>
+  <tr><th>character</th><th>starts at</th><th>steps</th><th>highest</th></tr>
+  <tr><td>h</td><td>104</td><td>12</td><td>104</td></tr>
+  <tr><td>e</td><td>101</td><td>25</td><td>304</td></tr>
+  <tr><td>l</td><td>108</td><td>113</td><td>9232</td></tr>
+  <tr><td>o</td><td>111</td><td>69</td><td>9232</td></tr>
+  <tr><td>the space</td><td>32</td><td>5</td><td>32</td></tr>
+  <tr><td>w</td><td>119</td><td>33</td><td>808</td></tr>
+  <tr><td>r</td><td>114</td><td>33</td><td>196</td></tr>
+  <tr><td>d</td><td>100</td><td>25</td><td>100</td></tr>
+</table>
+<p>The <i>h</i> never gets above itself. It is halved three times, goes up once, not far, and is home in
+   twelve. The space does better. Thirty-two is two, five times over, so it is never once odd and
+   never once lifted: five halvings, straight down. It is the only one that does not fly.</p>
+<p>The <i>l</i> is the one to watch. It starts at 108, a quiet number, and takes a hundred and thirteen
+   steps, in the course of which it is thrown as high as 9232. There are three of it. The <i>o</i> reaches
+   exactly the same height, and this is not a coincidence: forty-five steps out, the <i>l</i> arrives at
+   334, which is where the <i>o</i> stands after one. From there they are the same hailstone.</p>
+<p>It goes on like that. Eight steps out, the <i>w</i> comes to 101, and 101 is <i>e</i>; the rest of
+   its fall is the <i>e</i>&rsquo;s, number for number. The <i>e</i> and the <i>d</i> meet at 76 after three
+   steps each and are not parted again. Every letter, whichever way it came, passes through 40 and then
+   20, 10, 5, 16; the space is waiting at 16. After that it is 8, 4, 2, 1 for everybody. Six hundred and
+   ten steps in all, for the eleven, and the last four are always those.</p>
+<p class="small">At one the rule does not stop. One is odd: treble it and add one and you have four, then
+   two, then one. It was stopped here by hand. Left alone the greeting would go round 4, 2, 1 for as long
+   as the page was open, all eleven of it in step, which is the nearest it has come to
+   agreeing with itself.</p>
+<script>
+  (function () {
+    var svg = document.getElementById('hailsky'), keys = document.getElementById('hailkeys'),
+        said = document.getElementById('hailsaid');
+    if (!svg || !keys || !said || !svg.createSVGRect) return;
+    var NS = 'http://www.w3.org/2000/svg', CH = 'helo wrd', W = 480, H = 200, L = 30, T = 8, B = 16,
+        flights = {}, lines = {}, most = 0, top = 0, timer = 0;
+    function fly(n) { var p = [n]; while (n > 1) { n = n % 2 ? 3 * n + 1 : n / 2; p.push(n); } return p; }
+    function el(name, attrs) {
+      var e = document.createElementNS(NS, name), k;
+      for (k in attrs) e.setAttribute(k, attrs[k]);
+      svg.appendChild(e);
+      return e;
+    }
+    CH.split('').forEach(function (c) {
+      var p = flights[c] = fly(c.charCodeAt(0));
+      most = Math.max(most, p.length - 1);
+      top = Math.max(top, Math.max.apply(null, p));
+    });
+    // Heights are drawn by their logarithms, or the l would leave no room for anybody else.
+    function x(i) { return L + i * (W - L - 4) / most; }
+    function y(n) { return H - B - Math.log(n) / Math.log(top) * (H - B - T); }
+    function pts(p, upto) {
+      var s = [], i;
+      for (i = 0; i <= upto; i++) s.push(x(i).toFixed(1) + ',' + y(p[i]).toFixed(1));
+      return s.join(' ');
+    }
+    [1, 10, 100, 1000, top].forEach(function (n) {
+      el('line', { x1: L, x2: W, y1: y(n), y2: y(n) });
+      el('text', { x: L - 4, y: y(n) + 3, 'text-anchor': 'end' }).textContent = n;
+    });
+    CH.split('').forEach(function (c) { lines[c] = el('polyline', { points: pts(flights[c], flights[c].length - 1) }); });
+    function name(c) { return c === ' ' ? 'the space' : c; }
+    function show(c, b) {
+      var p = flights[c], i = 0, k;
+      clearInterval(timer);
+      for (k in lines) { lines[k].setAttribute('class', ''); lines[k].setAttribute('points', pts(flights[k], flights[k].length - 1)); }
+      [].forEach.call(keys.children, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      svg.appendChild(lines[c]);
+      lines[c].setAttribute('class', 'on');
+      function tell(upto) {
+        said.textContent = name(c) + ' = ' + p[0] + '\n' + p.slice(0, upto + 1).join(' ');
+        lines[c].setAttribute('points', pts(p, upto));
+      }
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { tell(p.length - 1); return; }
+      tell(0);
+      timer = setInterval(function () {
+        i++;
+        tell(i);
+        if (i >= p.length - 1) {
+          clearInterval(timer);
+          said.textContent += '\n' + (p.length - 1) + ' steps. down.';
+        }
+      }, Math.max(40, 2600 / p.length));
+    }
+    CH.split('').forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = c === ' ' ? '␣' : c;
+      b.setAttribute('aria-label', 'send up ' + name(c));
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { show(c, b); });
+      keys.appendChild(b);
+    });
+    said.style.whiteSpace = 'pre-wrap';
+    keys.hidden = false;
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
