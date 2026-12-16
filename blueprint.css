@@ -1,0 +1,91 @@
+/* The drawing.
+
+   Everything on the page so far has been the thing itself, or said it was. This is the other document:
+   the sheet the thing would have been built from, if anybody had drawn it first. Nobody did. The world
+   was made by putting marks down until it looked right, and the drawing has been taken afterwards, off
+   the finished article, the way drawings of old bridges are.
+
+   It is not put on. A page is allowed to keep a second suit of clothes and say so in its head, and some
+   browsers will then offer the reader the choice, in a menu under View, where it says Page Style. Others
+   keep no such menu and their readers are never asked. That is the whole of the arrangement. Nothing
+   on the page mentions it but one sentence at the very end, and nothing switches it on.
+
+   The method is the old one. The sheet is laid under a tracing and left in the sun, and where the
+   light gets through, the paper turns blue; where a line was in the way it stays as it was. So the
+   ground is the colour and the drawing is the absence of it, and there is one ink, which is none.
+   Whatever was told apart by colour on the page is not told apart here. Very little was. */
+
+@media screen {
+
+  /* The sheet, and the squares it is ruled in: a small one to the pica and a heavier one every five. */
+  html { background: #1b4a8a !important; }
+  body { background-color: transparent !important;
+         background-image:
+           linear-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+           linear-gradient(90deg, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+           linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+           linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) !important;
+         background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px !important;
+         background-position: -1px -1px !important;
+         background-repeat: repeat !important;
+         background-attachment: scroll !important; }
+
+  /* One ink. The lettering is the draughtsman's: upright, even, and every character the same width,
+     because it was done with a stencil and the stencil had no opinions. */
+  body, body * { color: #e6eef9 !important; border-color: rgba(230, 238, 249, 0.55) !important;
+                 font-family: ui-monospace, Menlo, Consolas, "Courier New", monospace !important;
+                 font-style: normal !important; text-shadow: none !important; box-shadow: none !important; }
+
+  /* Panels, plates and boxes are drawn in outline. A drawing has no fills; it has hatching, and
+     nobody had the afternoon. */
+  section, footer, aside, div, pre, figure, figcaption, table, tr, th, td, details, summary, form,
+  fieldset, blockquote, ol, ul, li, dl, dt, dd, p, small, output, button, input, select, textarea, label,
+  h1, h2, h3, h4, a, code, kbd, samp { background-color: transparent !important; }
+  button, input, select, textarea { border: 1px solid rgba(230, 238, 249, 0.55) !important; border-radius: 0 !important; }
+  option { background: #1b4a8a !important; }
+  ::selection { background: #e6eef9; color: #1b4a8a; }
+  a { text-decoration: underline dotted !important; text-underline-offset: 0.2em; }
+
+  /* Headings are sheet titles: capitals, underlined twice, with the part number left blank. */
+  h2 { text-transform: uppercase !important; letter-spacing: 0.24em !important;
+       border-top: 3px double rgba(230, 238, 249, 0.55) !important; }
+  h2::before { content: "DET. "; opacity: 0.55; letter-spacing: 0.1em; }
+
+  /* The one dimension anybody ever asked for. It is given under the part it measures, between two
+     witness marks, in the only unit the part is made of. */
+  main > p:first-of-type { position: relative; text-transform: uppercase; letter-spacing: 0.3em !important;
+                           margin-bottom: 2.6rem !important; }
+  main > p:first-of-type::after { content: "|<\2500\2500\2500  11 CH. OVERALL  \2500\2500\2500>|";
+                                  position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+                                  margin-top: 0.5rem; white-space: nowrap; font-size: 0.62rem;
+                                  letter-spacing: 0.08em; opacity: 0.7; pointer-events: none; }
+
+  /* The world is the part. It is shown in elevation, which for a sphere is the same as every other view,
+     and the draughtsman has rung it with a centre line as the rules require. */
+  #globe, #still { outline: 1px dashed rgba(230, 238, 249, 0.4); outline-offset: 14px; border-radius: 50%; }
+  #moon { opacity: 0.85; }
+
+  /* Pictures that were made in colour are let through the same sun as the rest. */
+  canvas, svg, img, video { filter: grayscale(1) contrast(1.15) brightness(1.25); mix-blend-mode: screen; }
+  /* Those made for the light edition are dark on pale, and are taken as negatives so that they
+     come out the same way round as the others. */
+  @media (prefers-color-scheme: light) {
+    canvas, svg, img, video { filter: grayscale(1) invert(1) contrast(1.15) brightness(1.25); }
+  }
+
+  /* The running head rides at the top of the window on a strip of the old paper. It is given a strip
+     of this one. */
+  #head { background-image: linear-gradient(#1b4a8a 45%, rgba(27, 74, 138, 0)) !important; }
+
+  /* The title block, bottom right, where it has to be. It goes wherever the sheet is unrolled to. */
+  body::after { content: "TITLE    HELLO WORLD\A SHEET    1 OF 1, CONTINUED\A SCALE    NONE. DO NOT SCALE FROM THE SCREEN\A DRAWN    AFTERWARDS\A CHECKED  \2014\A MATL     PUNCTUATION, AS FOUND\A TOL.     ONE CHARACTER EITHER WAY";
+                position: fixed; right: 0.6rem; bottom: 0.6rem; z-index: 2147483000; white-space: pre;
+                font: 0.58rem/1.7 ui-monospace, Menlo, Consolas, "Courier New", monospace;
+                letter-spacing: 0.08em; color: #e6eef9; background: #1b4a8a;
+                border: 1px solid rgba(230, 238, 249, 0.7); outline: 1px solid rgba(230, 238, 249, 0.7);
+                outline-offset: 2px; padding: 0.5rem 0.7rem; pointer-events: none; opacity: 0.92; }
+  @media (max-width: 34rem) { body::after { display: none; } }
+}
+
+/* On paper it is not used. A blueprint of a blueprint is a waste of a blue cartridge, and the page
+   already knows how to go to the printer as itself. */
