@@ -34,6 +34,48 @@
   #yard li.plot b { color: #3a445e; }
   .verger { margin-top: 3.4rem; }
   footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+  /* The far corner. Pegs, not stones: a strip of wood each, with the name burnt in. And a bench, which
+     is three slats, two legs and a brass plate, and faces the gate. */
+  .corner { margin-top: 3.4rem; }
+  #pegs { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1.6rem 1.4rem;
+          grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); align-items: start; }
+  #pegs li { border-top: 3px double #4f7a5c; padding: 0 0.2rem; text-align: center; }
+  #pegs b { display: block; width: 2.6rem; margin: -2.2rem auto 0; padding: 0.35rem 0 0.5rem; font-weight: normal;
+            font-size: 1.3rem; line-height: 1; color: #d9cfa6; background: #2a2219; border: 1px solid #4a3c2a;
+            border-bottom: 0; border-radius: 0.2rem 0.2rem 0 0; white-space: pre; }
+  #pegs li { margin-top: 2.2rem; }
+  #pegs li:nth-child(odd) b { transform: rotate(-2deg); }
+  #pegs li:nth-child(3n) b { transform: rotate(3deg); }
+  #pegs h2 { font-size: 0.7rem; font-weight: normal; letter-spacing: 0.18em; text-transform: uppercase;
+             color: #e8e6df; margin: 0.7rem 0 0; }
+  #pegs p { font-size: 0.8rem; line-height: 1.5; margin: 0.4rem 0 0; color: #6b7388; font-style: italic; }
+  #bench { margin: 3.6rem auto 0; max-width: 19rem; text-align: center; padding: 0.9rem 0.3rem 0;
+           border-top: 0.45rem solid #4a3c2a; border-bottom: 0.45rem solid #4a3c2a; position: relative;
+           background: linear-gradient(#0000 calc(50% - 0.22rem), #4a3c2a 0 calc(50% + 0.22rem), #0000 0); }
+  #bench::before, #bench::after { content: ""; position: absolute; top: 100%; width: 0.45rem; height: 2.2rem;
+                                  background: #4a3c2a; }
+  #bench::before { left: 1.2rem; } #bench::after { right: 1.2rem; }
+  #bench span { display: inline-block; position: relative; margin: 0 0 0.9rem; padding: 0.45rem 0.7rem;
+                font: 0.62rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; white-space: nowrap;
+                text-transform: uppercase; color: #2a2219; background: #b89a54; border-radius: 0.1rem; }
+  #bench + p { margin-top: 4.4rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #pegs li { border-top-color: #5c8a68; }
+    #pegs b { background: #7a6248; border-color: #5a4632; color: #f1ecdf; }
+    #pegs h2 { color: #1d2433; }
+    #pegs p { color: #6a6f7d; }
+    #bench { border-color: #7a6248;
+             background: linear-gradient(#0000 calc(50% - 0.22rem), #7a6248 0 calc(50% + 0.22rem), #0000 0); }
+    #bench::before, #bench::after { background: #7a6248; }
+  }
+  @media print {
+    #pegs b { background: none; border-color: #000; transform: none !important; }
+    #pegs li { border-top-color: #000; break-inside: avoid; }
+    #pegs b, #pegs h2, #pegs p { color: #000 !important; }
+    #bench { background: none; border-color: #000; break-inside: avoid; }
+    #bench::before, #bench::after { background: #000; }
+    #bench span { background: none; border: 1px solid #000; color: #000; }
+  }
   @media screen and (prefers-color-scheme: light) {
     body { background: #f1ecdf; color: #1d2433; }
     h1, a { color: #2f6f5e; }
@@ -133,6 +175,48 @@ left.</p>
 <p>The pilcrow is not here either. It retired, which is different. It may be seen in the margins of
 documents by anyone who asks for the hidden marks to be shown, standing at the end of every paragraph,
 as it always did, having only stopped being printed.</p>
+
+<p class="corner">Past the last stone the ground drops a little, towards the wall, and the grass is
+longer. This is the far corner. Nothing in it was ever a letter. They were habits: small marks that
+English kept about the place for a century or two and then stopped setting, without a meeting. No mason
+was sent for. Each has a peg, which is a strip of wood with the mark burnt into it, and the pegs lean.</p>
+
+<ol id="pegs">
+  <li>
+    <b>-</b>
+    <h2>The hyphen in to-day</h2>
+    <p>Also in to-night and to-morrow. Held the two halves apart for some hundreds of years and was
+       taken out between the wars, near enough. The halves closed over the place at once.</p>
+  </li>
+  <li>
+    <b>&rsquo;</b>
+    <h2>The apostrophe on &rsquo;bus</h2>
+    <p>And on &rsquo;phone, and &rsquo;flu, and &rsquo;cello. Stood at the front to show that something
+       longer had been there. Kept up until nobody remembered the something.</p>
+  </li>
+  <li>
+    <b>&uml;</b>
+    <h2>The two dots of co&ouml;perate</h2>
+    <p>Put over the second vowel so that it would be said on its own. The peg is in, but the ground has
+       not been opened: one magazine in New York still sets them, every week, and is watched.</p>
+  </li>
+  <li>
+    <b>  </b>
+    <h2>The second space</h2>
+    <p>After a full stop. Taught at the typewriter to everyone who learned there. Two were burnt into
+       this peg. The page is written in a language that will only ever show one, so you see a bare peg.</p>
+  </li>
+</ol>
+
+<div id="bench" role="img" aria-label="A wooden bench of three slats, facing the gate, with a small brass plate screwed to the back of it.">
+  <span>Given by the full stop<br>who is not in the greeting either<br>so that there would be somewhere to</span>
+</div>
+
+<p>The bench was not asked for. It was found here one morning, already weathered, facing the gate. The
+plate runs out of brass where you see it does. Nobody thinks a word is missing. It is generally sat on by
+the ampersand, on the days it comes, and once, for most of an afternoon, by something small that hung a
+little below the level of the seat and gave no name. It was looking at the gate. The greeting came up that
+evening as usual and stood where it stands, and the two were not seen to speak.</p>
 
 <footer>The gate is <a href="./#gazetteer">back the way you came</a>. It does not latch. Nothing here has ever tried to leave.</footer>
 </main>
