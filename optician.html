@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the optician · hello world</title>
+<meta name="description" content="A sight test. The chart has ten letters on its first four lines, and you already know what they are, which is the difficulty.">
+<style>
+  /* No script. The chart is type, set at sizes that fall away the way a test chart's do, and the two
+     lenses are a pair of radio buttons with nothing behind either of them. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  h2 { font-size: 0.8rem; font-weight: normal; letter-spacing: 0.22em; text-transform: uppercase; color: #d9cfa6; margin: 3rem 0 0.6rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  #chart { list-style: none; margin: 2.4rem 0; padding: 1.8rem 0.5rem 1.2rem; background: #f4f1e6; color: #111;
+           border: 1px solid #3a445e; border-radius: 0.2rem; text-align: center; overflow: hidden; }
+  #chart li { display: grid; grid-template-columns: 2.6rem 1fr 2.6rem; align-items: center; margin: 0 0 0.5rem; }
+  #chart b { grid-column: 2; font: bold 1rem/1.05 "Courier New", Courier, monospace; letter-spacing: 0.32em;
+             margin-right: -0.32em; white-space: nowrap; }
+  #chart i { grid-column: 3; font: 0.6rem ui-monospace, Menlo, Consolas, monospace; font-style: normal; color: #8a8672; }
+  #chart li:nth-child(1) b { font-size: 5.2rem; }
+  #chart li:nth-child(2) b { font-size: 3.6rem; }
+  #chart li:nth-child(3) b { font-size: 2.5rem; }
+  #chart li:nth-child(4) b { font-size: 1.8rem; }
+  #chart li:nth-child(5) b { font-size: 1.25rem; }
+  #chart li:nth-child(6) b { font-size: 0.9rem; }
+  #chart li:nth-child(7) b { font-size: 0.6rem; }
+  #chart li:nth-child(8) b { font-size: 0.36rem; }
+  #chart li:nth-child(9) b { font-size: 0.18rem; }
+  #chart li:nth-child(10) b { font-size: 1px; }
+  /* The line most people are asked to get to. */
+  #chart li:nth-child(7) { border-top: 2px solid #b3202a; border-bottom: 2px solid #2d7a46; padding: 0.3rem 0; }
+  .lens { border: 1px solid #3a445e; border-radius: 0.3rem; padding: 1rem 1.2rem 0.4rem; margin: 1.2rem 0; }
+  .lens label { display: block; margin: 0 0 0.6rem; color: #e8e6df; cursor: pointer; }
+  .lens input { accent-color: #7fb7a4; float: left; clear: left; margin: 0.3rem 0.5rem 0 0; }
+  .lens .word { display: block; text-align: center; font: bold 1.5rem "Courier New", Courier, monospace;
+                letter-spacing: 0.3em; color: #e8e6df; margin: 0.6rem 0 1rem; }
+  .lens p { display: none; margin: 0 0 0.8rem; font-style: italic; }
+  .lens p.before { display: block; }
+  .lens input:checked ~ p.before { display: none; }
+  #one:checked ~ p.one, #two:checked ~ p.two, #same:checked ~ p.same { display: block; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; margin: 1.2rem 0; text-align: center;
+         font: bold 1.5rem "Courier New", Courier, monospace; letter-spacing: 0.3em; }
+  .duo span { padding: 1.1rem 0 1.1rem 0.3em; color: #111; }
+  .duo span:first-child { background: #c0392f; border-radius: 0.2rem 0 0 0.2rem; }
+  .duo span:last-child { background: #3f9a5a; border-radius: 0 0.2rem 0.2rem 0; }
+  dl { margin: 1rem 0; font: 0.85rem/1.7 ui-monospace, Menlo, Consolas, monospace; color: #b9b6ac;
+       display: grid; grid-template-columns: auto 1fr; gap: 0 1.2rem; border-top: 1px dashed #3a445e;
+       border-bottom: 1px dashed #3a445e; padding: 0.8rem 0; }
+  dt { color: #6b7388; }
+  dd { margin: 0; }
+  footer { margin-top: 2.6rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a { color: #2f6f5e; }
+    h2 { color: #8a6a1f; }
+    .lede, footer, dt { color: #6a6f7d; }
+    p, dl { color: #3d4353; }
+    #chart { background: #fffdf6; border-color: #b5ad98; }
+    .lens, dl { border-color: #b5ad98; }
+    .lens label, .lens .word { color: #1d2433; }
+    .lens input { accent-color: #2f6f5e; }
+  }
+  @media print {
+    body { background: #fff; }
+    body, p, h1, h2, a, .lede, footer, dl, dt, .lens label, .lens .word { color: #000 !important; }
+    #chart { background: none; border-color: #000; break-inside: avoid; }
+    .lens, .duo { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The optician</h1>
+<p class="lede">Along the corridor from the surgery, second door, the one with the letters on it getting smaller.</p>
+
+<p>Take the chair. The chart is the pale card below. Hold the page at arm's length, cover one eye with
+whatever is to hand, and read down from the top for as far as you honestly can.</p>
+
+<ol id="chart" aria-label="A sight chart of ten lines, the letters smaller on each">
+  <li><b>H</b><i>6/60</i></li>
+  <li><b>EL</b><i>6/36</i></li>
+  <li><b>LOW</b><i>6/24</i></li>
+  <li><b>ORLD</b><i>6/18</i></li>
+  <li><b>HELLO</b><i>6/12</i></li>
+  <li><b>WORLD</b><i>6/9</i></li>
+  <li><b>HELLOWORLD</b><i>6/6</i></li>
+  <li><b>HELLOWORLDHELLOWORLD</b><i>6/5</i></li>
+  <li><b>HELLOWORLDHELLOWORLDHELLOWORLDHELLOWORLD</b><i>6/3</i></li>
+  <li><b>HELLOWORLDHELLOWORLDHELLOWORLDHELLOWORLDHELLOWORLDHELLOWORLDHELLOWORLDHELLOWORLD</b><i>6/0</i></li>
+</ol>
+
+<p>You will have got to the bottom. Everybody does, and it proves nothing about their eyes. A sight chart
+works because the patient does not know what is coming next, and there has never been a patient here who
+did not. The optician has tried covering the title of the site. It did not help. People read the last
+line, which is a single dot high and is not so much printed as implied, with perfect confidence and both
+eyes shut.</p>
+
+<p>The first four lines were not arranged. One letter, then two, then three, then four comes to ten, and
+the greeting has ten letters, so it stacks into a chart with nothing left over and nothing wanting. Ten is
+that kind of number. The space between the words had nowhere to stand and was asked to wait outside,
+where it can be seen through the door, if your eyes are good.</p>
+
+<h2>One, or two</h2>
+<p>The lenses now. Look at the word and say which is clearer.</p>
+<div class="lens">
+  <span class="word">WORLD</span>
+  <input type="radio" name="lens" id="one"><label for="one">Better with one</label>
+  <input type="radio" name="lens" id="two"><label for="two">Better with two</label>
+  <input type="radio" name="lens" id="same"><label for="same">About the same</label>
+  <p class="before">Take your time. There is nobody waiting. There is a chair for people waiting and it has never been sat in.</p>
+  <p class="one">One. Noted. That was plain glass, as it happens, and so is two. But you sounded sure, and that goes on the card.</p>
+  <p class="two">Two. Noted. Two is one, turned round and put back. It was the turning round you liked. Most do.</p>
+  <p class="same">About the same. Thank you. It is exactly the same, and you are the first today to say so. You are also the first today.</p>
+</div>
+
+<h2>Red, or green</h2>
+<p>Last one. The letters on which side stand out more?</p>
+<p class="duo" aria-label="The word hello on red and the word world on green"><span>HELLO</span><span>WORLD</span></p>
+<p>If the red, you are focusing a little short, and are the sort who dwells on the greeting. If the green,
+a little long, and you are already looking at the world. If neither, the prescription is right, or the
+screen is grey, and the optician has no instrument that can tell the two apart.</p>
+
+<h2>The prescription</h2>
+<dl>
+  <dt>Right</dt><dd>plano</dd>
+  <dt>Left</dt><dd>plano</dd>
+  <dt>Add</dt><dd>nothing. The site does that hourly.</dd>
+  <dt>Distance</dt><dd>one world, seen clearly, from here</dd>
+  <dt>Near</dt><dd>two words, known by heart, which is not the same as seen</dd>
+  <dt>Recall</dt><dd>in an hour. It will be longer by then.</dd>
+</dl>
+
+<p>No glasses are dispensed. The frames in the window are for show, and are round, and have a small world
+in each of them if you stand where the light is. For reading the bottom line in earnest there is the
+control your own machine gives you for making a page larger, which the optician regards as cheating and
+recommends.</p>
+
+<footer>The surgery is <a href="./#surgery">back along the corridor</a>. Mind the step. It is written at 6/60 so that you will.</footer>
+</main>
+</body>
+</html>
