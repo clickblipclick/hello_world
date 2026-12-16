@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the pens · hello world</title>
+<meta name="description" content="The greeting in the pigpen cipher, where each letter is replaced by the piece of fence it stands behind. Ten letters, ten pens, and one of them shut on all four sides.">
+<style>
+  /* No script. A cipher that is all fences ought to stand still, and this one does. Every letter is
+     drawn as the walls of the pen it is kept in, and nothing else of it is shown. The lines were
+     ruled once and are the same for every visitor. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  svg { display: block; width: 100%; height: auto; margin: 2.2rem 0; }
+  svg path { fill: none; stroke: #d9cfa6; stroke-width: 2.2; stroke-linecap: square; stroke-linejoin: miter; }
+  svg circle { fill: #d9cfa6; }
+  svg path.rail { stroke: #7fb7a4; stroke-width: 1.4; }
+  svg text { font: 15px ui-monospace, Menlo, Consolas, monospace; fill: #b9b6ac; text-anchor: middle; }
+  #key circle { fill: #7fb7a4; }
+  figure { margin: 0; }
+  figcaption { color: #6b7388; font-style: italic; font-size: 0.85rem; line-height: 1.5; margin-top: -1.2rem; }
+  dl { margin: 2rem 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.2rem; }
+  dt { font: 0.95rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  dd { margin: 0; line-height: 1.5; color: #b9b6ac; }
+  footer { margin-top: 2.6rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a { color: #2f6f5e; }
+    .lede, footer, figcaption { color: #6a6f7d; }
+    p, dd { color: #3d4353; }
+    dt { color: #8a6a1f; }
+    svg path { stroke: #8a6a1f; }
+    svg circle { fill: #8a6a1f; }
+    svg path.rail { stroke: #2f6f5e; }
+    #key circle { fill: #2f6f5e; }
+    svg text { fill: #3d4353; }
+  }
+  @media print {
+    body { background: #fff; }
+    body, p, h1, a, .lede, footer, figcaption, dt, dd { color: #000 !important; }
+    svg path, svg path.rail { stroke: #000; }
+    svg circle, #key circle, svg text { fill: #000; }
+    figure { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The pens</h1>
+<p class="lede">A cipher with no arithmetic in it. Each letter is put in a pen, and then the letter is
+taken away and the pen is left.</p>
+
+<figure>
+<svg viewBox="0 0 472 54" role="img" aria-labelledby="pt pd">
+  <title id="pt">The greeting, written in the pigpen cipher</title>
+  <desc id="pd">Ten small figures made of straight lines in a row, five and then five with a gap between.
+    The second is a closed square. Seven of the ten have a dot inside. The ninth is the same as the third
+    and fourth, and the seventh the same as the fifth.</desc>
+  <g><path d="M10 12L10 42"/><path d="M40 12L40 42"/><path d="M10 12L40 12"/></g>
+  <g><path d="M52 12L52 42"/><path d="M82 12L82 42"/><path d="M52 12L82 12"/><path d="M52 42L82 42"/></g>
+  <g><path d="M94 12L94 42"/><path d="M94 42L124 42"/><circle cx="109" cy="27" r="2.6"/></g>
+  <g><path d="M136 12L136 42"/><path d="M136 42L166 42"/><circle cx="151" cy="27" r="2.6"/></g>
+  <g><path d="M178 12L178 42"/><path d="M178 12L208 12"/><path d="M178 42L208 42"/><circle cx="193" cy="27" r="2.6"/></g>
+  <g><path d="M262 16L277 38L292 16"/><circle cx="277" cy="19" r="2.6"/></g>
+  <g><path d="M304 12L304 42"/><path d="M304 12L334 12"/><path d="M304 42L334 42"/><circle cx="319" cy="27" r="2.6"/></g>
+  <g><path d="M346 12L346 42"/><path d="M346 12L376 12"/><circle cx="361" cy="27" r="2.6"/></g>
+  <g><path d="M388 12L388 42"/><path d="M388 42L418 42"/><circle cx="403" cy="27" r="2.6"/></g>
+  <g><path d="M460 12L460 42"/><path d="M430 12L460 12"/><path d="M430 42L460 42"/></g>
+</svg>
+<figcaption>What was said, as it would be chalked on a wall.</figcaption>
+</figure>
+
+<p>It is done with two noughts-and-crosses boards and two crosses, and the alphabet is walked through them
+in order, a letter to a pen. The second board and the second cross are the same as the first with a dot
+put in every pen, to show it is the second time round. To write a letter, draw the lines that stand
+nearest to it and leave out the letter. To read one, find the pen that has those walls.</p>
+
+<figure>
+<svg id="key" viewBox="0 0 484 122" role="img" aria-labelledby="kt kd">
+  <title id="kt">The key</title>
+  <desc id="kd">Two three-by-three boards and two diagonal crosses. The first board holds a to i, the
+    second j to r with a dot beside each. The first cross holds s, t, u and v in its four notches, the
+    second w, x, y and z with dots.</desc>
+  <path class="rail" d="M44 10V112M78 10V112M10 44H112M10 78H112"/>
+  <text x="27" y="32">a</text>
+  <text x="61" y="32">b</text>
+  <text x="95" y="32">c</text>
+  <text x="27" y="66">d</text>
+  <text x="61" y="66">e</text>
+  <text x="95" y="66">f</text>
+  <text x="27" y="100">g</text>
+  <text x="61" y="100">h</text>
+  <text x="95" y="100">i</text>
+  <path class="rail" d="M168 10V112M202 10V112M134 44H236M134 78H236"/>
+  <text x="144" y="32">j</text>
+  <circle cx="159" cy="27" r="2.4"/>
+  <text x="178" y="32">k</text>
+  <circle cx="193" cy="27" r="2.4"/>
+  <text x="212" y="32">l</text>
+  <circle cx="227" cy="27" r="2.4"/>
+  <text x="144" y="66">m</text>
+  <circle cx="159" cy="61" r="2.4"/>
+  <text x="178" y="66">n</text>
+  <circle cx="193" cy="61" r="2.4"/>
+  <text x="212" y="66">o</text>
+  <circle cx="227" cy="61" r="2.4"/>
+  <text x="144" y="100">p</text>
+  <circle cx="159" cy="95" r="2.4"/>
+  <text x="178" y="100">q</text>
+  <circle cx="193" cy="95" r="2.4"/>
+  <text x="212" y="100">r</text>
+  <circle cx="227" cy="95" r="2.4"/>
+  <path class="rail" d="M266 18L352 104M352 18L266 104"/>
+  <text x="309" y="35">s</text>
+  <text x="278" y="66">t</text>
+  <text x="340" y="66">u</text>
+  <text x="309" y="97">v</text>
+  <path class="rail" d="M380 18L466 104M466 18L380 104"/>
+  <text x="423" y="30">w</text>
+  <circle cx="423" cy="39" r="2.4"/>
+  <text x="392" y="61">x</text>
+  <circle cx="392" cy="70" r="2.4"/>
+  <text x="454" y="61">y</text>
+  <circle cx="454" cy="70" r="2.4"/>
+  <text x="423" y="92">z</text>
+  <circle cx="423" cy="101" r="2.4"/>
+</svg>
+<figcaption>The key. It has been handed round for some centuries and has never once been secret.</figcaption>
+</figure>
+
+<p>Taken a pen at a time, the greeting comes out like this.</p>
+
+<dl>
+  <dt>h</dt><dd>Three walls and the bottom left open. It stands at the foot of the board, in the middle,
+      and has nothing underneath it to be fenced from.</dd>
+  <dt>e</dt><dd>The middle of the first board, with a wall on every side. It is the only letter of the ten
+      that is shut in completely, and the commonest letter there is. Whoever laid the boards out gave the
+      best pen to the one most likely to wander.</dd>
+  <dt>l</dt><dd>A corner: the wall on the left and the wall underneath, and a dot. It comes three times
+      and is the same corner each time, so that anyone who has read one has read all three.</dd>
+  <dt>o</dt><dd>Open to the right, with a dot. It is drawn as a pen with one side missing, and it is the
+      roundest letter in the greeting. The cipher has no curves and did what it could.</dd>
+  <dt>w</dt><dd>The one letter from the crosses, and it is from the second: two lines coming down to a
+      point, and a dot held between them. It was half of this shape already.</dd>
+  <dt>r</dt><dd>The last pen of the second board, down in the corner: a wall on the left and a wall on
+      top, and a dot. It is the <i>l</i> turned over, as if seen from the other side of the fence.</dd>
+  <dt>d</dt><dd>Open to the left, no dot. It faces the <i>o</i>s. They face it. Between them every side
+      is accounted for, and a single pen could be made of the two.</dd>
+</dl>
+
+<p>Seven of the ten carry a dot. The greeting lives mostly on the second board, among the letters that
+come after the easy ones. The first cross, the plain one, is not called on at all: <i>s</i>, <i>t</i>,
+<i>u</i> and <i>v</i> stay where they are, and the cross stands in the key with nothing to do.</p>
+
+<p>There is no pen for the comma. Twenty-six were built and the alphabet filled them. The comma is
+outside, loose, where it has been found in every other reckoning of this greeting, and in a cipher made
+wholly of fences it is the one thing that cannot be kept in.</p>
+
+<p>The space is written as a space. It is the same field the pens stand in, with no walls put round a
+piece of it. It could be said that the space is the only part of the message the cipher leaves exactly
+as it was. It could also be said that the cipher is made of nothing but lines drawn across it.</p>
+
+<p>As a secret it is worth very little. The double <i>l</i> shows as a double corner, the word lengths
+are five and five, and anyone who has seen the two boards can read it at walking pace. It was used
+anyway, for a long time, by people who wanted something to look private more than they wanted it to
+be. It is cut on a few gravestones. The stones can all be read.</p>
+
+<footer>The disc that does it with arithmetic is <a href="./#disc">back the way you came</a>. That one
+at least turns.</footer>
+</main>
+</body>
+</html>
