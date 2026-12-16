@@ -39372,6 +39372,201 @@ d . . h | e . . .
   })();
 </script>
 </section>
+<section id="ether">
+<style>
+  /* The theremin. An instrument with two aerials and no keys, played by standing near it. The rod on the right
+     hears how close the hand is and answers in pitch; the loop along the bottom hears how high the hand is held
+     above it and answers in loudness. Nothing on it marks where a note is. The player is expected to know. */
+  #ether { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #ether h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #ether p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #ether p.lede, #ether .small { color: #6b7388; font-style: italic; }
+  #ether .small { font-size: 0.85rem; }
+  #ether .field { position: relative; height: 11rem; margin: 1.6rem 0 0.9rem; border: 1px solid #263048;
+                  touch-action: none; cursor: crosshair; overflow: hidden; }
+  #ether .field:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 3px; }
+  #ether .rod { position: absolute; right: 1.1rem; top: 0.9rem; bottom: 0.9rem; border-left: 2px solid #7fb7a4; }
+  #ether .loop { position: absolute; left: 1.1rem; right: 3.2rem; bottom: 0.7rem; height: 0.45rem;
+                 border: 2px solid #7fb7a4; border-radius: 0.45rem; }
+  #ether .hand { position: absolute; left: 50%; top: 100%; width: 0.9rem; height: 0.9rem; margin: -0.45rem 0 0 -0.45rem;
+                 border-radius: 50%; background: #d9cfa6; opacity: 0.35; pointer-events: none; }
+  #ether .on .hand { opacity: 1; }
+  #ether .word { font: 1.15rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.5em; color: #4a5268;
+                 margin: 1.4rem 0 0.9rem; }
+  #ether .word b { font-weight: normal; color: #d9cfa6; }
+  #ether .word .now { text-decoration: underline; text-underline-offset: 0.3em; }
+  #ether .said { min-height: 3.1em; }
+  #ether button { font: inherit; font-size: 0.85rem; font-style: italic; color: #7fb7a4; background: none;
+                  border: 1px solid #263048; border-radius: 0; padding: 0.3rem 0.8rem; margin-right: 0.5rem; cursor: pointer; }
+  #ether button:hover, #ether button:focus-visible { border-color: #7fb7a4; outline: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #ether h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #ether p { color: #3d4353; }
+    #ether p.lede, #ether .small { color: #6a6f7d; }
+    #ether .field { border-color: #cfc8b6; }
+    #ether .rod, #ether .loop { border-color: #2f6f5e; }
+    #ether .hand { background: #8a6a1f; }
+    #ether .word { color: #a9a493; }
+    #ether .word b { color: #8a6a1f; }
+    #ether button { color: #2f6f5e; border-color: #cfc8b6; }
+    #ether button:hover, #ether button:focus-visible { border-color: #2f6f5e; }
+  }
+  @media print { #ether h2, #ether p, #ether p.lede, #ether .small, #ether .word, #ether .word b { color: #000; border-color: #000; }
+                 #ether .field, #ether button, #ether .said { display: none; }
+                 #ether { break-inside: avoid; } }
+</style>
+<h2>The theremin</h2>
+<p class="lede">An instrument that is played without being touched, which makes it the only one here
+   suited to a world nobody has landed on.</p>
+<div class="field" tabindex="0" role="group" aria-label="The air in front of a theremin. Move a hand through it, or use the arrow keys: left and right for pitch, up and down for loudness.">
+  <span class="rod"></span><span class="loop"></span><span class="hand"></span>
+</div>
+<p class="said">It is switched off, and is a rod, a loop and some air.</p>
+<p hidden><button type="button" class="power" aria-pressed="false">Switch it on</button><button type="button" class="tune">Play what can be played</button></p>
+<noscript><p class="small">It needs a script to hum, and there is none running. As it stands it is the
+   instrument at its most typical: in a room, switched off, with nobody quite sure how to start.</p></noscript>
+<p class="word" aria-label="h, e, l, l, o, w, o, r, l, d. The h, the e and the d are picked out."><b>h</b><b>e</b><span>l</span><span>l</span><span>o</span><span>w</span><span>o</span><span>r</span><span>l</span><b>d</b></p>
+<p>The rod on the right listens for how near the hand has come, and the nearer it comes the higher the
+   note. The loop along the bottom listens for how high the hand is held over it, and a hand laid down on
+   the loop is silence. There are no frets, no keys and no marks. Every note there is lies somewhere in
+   that box of air, along with all the ones between, and the instrument will not say which is which.</p>
+<p>Notes have letters, though only seven of them, and the greeting was not written with music in mind.
+   <i>e</i> is a note. <i>d</i> is a note. <i>h</i> is a note in Germany, where the one the English call B
+   has gone by H for some centuries, owing to a monk's handwriting. That is three letters of the ten.
+   Nobody anywhere has a note called <i>l</i>, and the greeting has three of them to get through.</p>
+<p>So the tune, played honestly, is two notes, a long silence in which the hand goes down and rests on the
+   loop for seven letters, and one note more. It begins well. It ends on <i>d</i>, a little lower than
+   where it left off, as if it had spent the interval thinking better of something.</p>
+<p class="small">On a screen made of glass the air has to be touched to be played. The instrument regards
+   this as a misunderstanding and plays anyway.</p>
+<script>
+  /* The theremin. One oscillator, one gain. Across is pitch, three octaves up from a low A, and up is loudness.
+     Both are slid toward rather than set, because a hand takes time to arrive. The reading underneath names the
+     nearest note and how far off it the hand is, which on this instrument is always some way. */
+  (function () {
+    var sec = document.getElementById('ether');
+    if (!sec) return;
+    var field = sec.querySelector('.field'), hand = sec.querySelector('.hand'), said = sec.querySelector('.said'),
+        power = sec.querySelector('.power'), tune = sec.querySelector('.tune'),
+        cells = sec.querySelectorAll('.word b, .word span');
+    if (!field || !hand || !said || !power || !tune) return;
+    var NAMES = ['C', 'C sharp', 'D', 'E flat', 'E', 'F', 'F sharp', 'G', 'A flat', 'A', 'B flat', 'B'],
+        LOW = 110, SPAN = 3, x = 0.5, y = 1, on = false, ctx = null, osc = null, amp = null, playing = 0;
+    function freq() { return LOW * Math.pow(2, x * SPAN); }
+    function where(f) { return Math.log(f / LOW) / Math.LN2 / SPAN; }
+    function sound() {
+      if (!ctx || !osc) return;
+      var t = ctx.currentTime;
+      osc.frequency.setTargetAtTime(freq(), t, 0.035);
+      amp.gain.setTargetAtTime(on ? (1 - y) * (1 - y) * 0.16 : 0, t, 0.05);
+    }
+    function tell() {
+      var n = 12 * Math.log(freq() / 261.626) / Math.LN2, r = Math.round(n), off = (n - r) * 100,
+          name = NAMES[((r % 12) + 12) % 12], line;
+      if (y > 0.96) {
+        line = 'The hand is down on the loop, which is silence. The rod can still hear where it is, and is keeping that to itself.';
+      } else {
+        line = 'Nearest to ' + name + (Math.abs(off) < 6 ? ', and near enough.' : off < 0 ? ', and flat of it.' : ', and sharp of it.');
+        line += name === 'E' ? ' That one is in the greeting.'
+              : name === 'D' ? ' That one is in the greeting, at the far end.'
+              : name === 'B' ? ' In Germany that is H, and the greeting starts on it.'
+              : ' Not a letter of the greeting.';
+        if (!on) line += ' Nobody can hear it; it is switched off.';
+      }
+      said.textContent = line;
+    }
+    function put(nx, ny) {
+      x = Math.max(0, Math.min(1, nx));
+      y = Math.max(0, Math.min(1, ny));
+      hand.style.left = (4 + x * 84).toFixed(1) + '%';
+      hand.style.top = (8 + y * 80).toFixed(1) + '%';
+      sound();
+      tell();
+    }
+    function from(e) {
+      var box = field.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      put(((e.clientX - box.left) / box.width - 0.04) / 0.84, ((e.clientY - box.top) / box.height - 0.08) / 0.8);
+    }
+    function stop() {
+      if (playing) { clearTimeout(playing); playing = 0; }
+      for (var i = 0; i < cells.length; i++) cells[i].classList.remove('now');
+    }
+    function switchTo(want) {
+      if (want && !ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          try {
+            ctx = new AC();
+            osc = ctx.createOscillator();
+            amp = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq();
+            amp.gain.value = 0;
+            osc.connect(amp);
+            amp.connect(ctx.destination);
+            osc.start();
+          } catch (err) { ctx = null; osc = null; }
+        }
+      }
+      if (want && ctx && ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      on = want;
+      field.classList.toggle('on', on);
+      power.setAttribute('aria-pressed', on ? 'true' : 'false');
+      power.textContent = on ? 'Switch it off' : 'Switch it on';
+      sound();
+      if (on && !ctx) said.textContent = 'It is switched on, and this machine has given it nothing to hum with. The hand may be moved all the same.';
+      else if (on && y > 0.96) said.textContent = 'It is on, and silent, because the hand is resting on the loop. Lift it.';
+      else tell();
+    }
+    field.addEventListener('pointerdown', function (e) {
+      stop();
+      if (field.setPointerCapture) { try { field.setPointerCapture(e.pointerId); } catch (err) {} }
+      from(e);
+    });
+    field.addEventListener('pointermove', function (e) {
+      if (playing) return;
+      if (e.pointerType === 'mouse' || e.buttons || e.pressure > 0) from(e);
+    });
+    field.addEventListener('pointerleave', function (e) {
+      // A hand taken out of the air is a hand on the loop, as far as the loop can tell.
+      if (!playing && e.pointerType === 'mouse') put(x, 1);
+    });
+    field.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 0.1 : 0.02, k = e.key;
+      if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowDown') return;
+      e.preventDefault();
+      stop();
+      put(x + (k === 'ArrowRight' ? step : k === 'ArrowLeft' ? -step : 0),
+          y + (k === 'ArrowDown' ? step : k === 'ArrowUp' ? -step : 0));
+    });
+    power.addEventListener('click', function () { stop(); switchTo(!on); });
+    tune.addEventListener('click', function () {
+      // h, e and d are sounded where they lie: B below middle C, then the E and the D above it. For the
+      // other seven the hand goes down to the loop and waits there, one letter at a time.
+      var NOTES = { 0: 246.942, 1: 329.628, 9: 293.665 }, i = 0;
+      stop();
+      if (!on) switchTo(true);
+      function next() {
+        for (var j = 0; j < cells.length; j++) cells[j].classList.toggle('now', j === i);
+        if (i >= 10) { playing = 0; put(x, 1); said.textContent = 'That was all of it that has a pitch. The rest was said by resting.'; return; }
+        if (NOTES[i]) put(where(NOTES[i]), 0.2); else put(x, 1);
+        if (!NOTES[i]) said.textContent = 'No note is called ' + cells[i].textContent + '. The hand waits on the loop.';
+        i++;
+        playing = setTimeout(next, NOTES[i - 1] ? 900 : 420);
+      }
+      next();
+    });
+    function hush() { if (on) { stop(); switchTo(false); } }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) hush(); });
+    window.addEventListener('pagehide', hush);
+    power.parentNode.hidden = false;
+    put(0.5, 1);
+    said.textContent = 'It is switched off, and is a rod, a loop and some air.';
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -39638,6 +39833,9 @@ d . . h | e . . .
   <dt>Tasting, a, of five glasses, just above</dt>
   <dd>sixth glass at, empty, <i>see</i> Nothing</dd>
   <dt>Theorem, a, proved in eleven cases, just above</dt>
+  <dt class="late">Theremin, a, not touched, just above</dt>
+  <dd class="late">notes on, three of ten</dd>
+  <dd class="late">letter l, pitch of, <i>no entry</i></dd>
   <dd>read by the referee, against advice</dd>
   <dt>Thursday, promised, up</dt>
   <dd>promised before, same place</dd>
