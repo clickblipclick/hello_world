@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the visitors' book · hello world</title>
+<meta name="description" content="The book kept on the desk at the way in. Fourteen lines filled, in fourteen hands, and one left open with the pen beside it.">
+<link rel="icon" href="icon.svg">
+<style>
+  /* A ruled book, open at the only page anybody has got to. Three columns, as these books have: who, where
+     from, and whatever they could think of with somebody waiting behind them. Each hand is a different
+     person holding the same pen. The last line is the visitor's, and is kept where the flags are kept:
+     on the visitor's own copy, and nowhere else. */
+  html { background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  body { margin: 0; }
+  main { max-width: 36rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+       color: #7fb7a4; margin: 0 0 0.6rem; }
+  p { font-size: 1rem; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  p.lede { color: #6b7388; font-style: italic; margin-bottom: 2rem; }
+  #book { list-style: none; margin: 2.2rem 0 0; padding: 0; border-top: 3px double #263048; }
+  #book li { display: grid; grid-template-columns: 11fr 9fr; column-gap: 1rem; padding: 0.7rem 0.2rem 0.55rem;
+             border-bottom: 1px solid #263048; }
+  #book li.head { padding: 0.35rem 0.2rem; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+                  color: #6b7388; }
+  #book li.head span:last-child { grid-column: 1 / -1; }
+  /* The hands. A book like this is the one place every caller writes with the same nib, and they still
+     cannot be mistaken for one another. */
+  #book b, #book i, #book q { font-weight: normal; font-style: italic; quotes: none; color: #d9cfa6;
+                              font-family: "Snell Roundhand", "Segoe Script", "Bradley Hand", "Apple Chancery", cursive;
+                              font-size: 1.05rem; line-height: 1.4; overflow-wrap: anywhere; }
+  #book i { color: #b9b6ac; }
+  #book q { grid-column: 1 / -1; margin-top: 0.15rem; }
+  #book .print b, #book .print i, #book .print q { font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; font-style: normal; }
+  #book .caps b, #book .caps i, #book .caps q { font: 0.85rem/1.5 Georgia, serif; font-style: normal; letter-spacing: 0.12em;
+                                                text-transform: uppercase; }
+  #book .small b, #book .small i, #book .small q { font-size: 0.8rem; }
+  #book .large b, #book .large i, #book .large q { font-size: 1.45rem; line-height: 1.25; }
+  #book .lean q { transform: rotate(-1.2deg); transform-origin: left center; }
+  #book .mark b { font: 1.1rem/1.3 ui-monospace, Menlo, Consolas, monospace; font-style: normal; color: #7fb7a4; }
+  /* The keeper's pencil. Whoever keeps the book has been through it and could not leave it alone. */
+  #book small { grid-column: 1 / -1; display: block; margin-top: 0.25rem; font-size: 0.78rem; font-style: italic;
+                color: #6b7388; text-align: right; }
+  #book s { text-decoration-thickness: 1px; color: #6b7388; }
+  #book li.yours b, #book li.yours i, #book li.yours q { color: #e8e6df; }
+  /* The open line. The ruling is there already; the boxes only let the pen down onto it. */
+  #sign { display: grid; grid-template-columns: 11fr 9fr; column-gap: 1rem; row-gap: 0.5rem; margin: 0;
+          padding: 0.8rem 0.2rem 0.9rem; border-bottom: 3px double #263048; }
+  #sign input { min-width: 0; box-sizing: border-box; padding: 0.25rem 0; background: none; border: 0;
+                border-bottom: 1px dotted #6b7388; border-radius: 0; color: #e8e6df;
+                font: italic 1.05rem/1.4 "Snell Roundhand", "Segoe Script", "Bradley Hand", "Apple Chancery", cursive; }
+  #sign input::placeholder { color: #6b7388; opacity: 1; }
+  #sign input:focus { outline: none; border-bottom: 1px solid #7fb7a4; }
+  #sign input[name=said] { grid-column: 1 / -1; }
+  #sign button { grid-column: 1 / -1; justify-self: start; margin-top: 0.4rem; padding: 0.35rem 0.9rem;
+                 font: 0.75rem Georgia, serif; letter-spacing: 0.18em; text-transform: uppercase; color: #7fb7a4;
+                 background: none; border: 1px solid #263048; border-radius: 0; cursor: pointer; }
+  #sign button:hover, #sign button:focus-visible { border-color: #7fb7a4; outline: none; }
+  #desk { min-height: 1.4em; margin: 0.9rem 0 0; font-size: 0.85rem; font-style: italic; color: #6b7388; }
+  footer { margin-top: 2.6rem; font-size: 0.85rem; font-style: italic; color: #6b7388; }
+  a { color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    html { background: #f1ecdf; color: #1d2433; }
+    h1, a, #book .mark b, #sign button { color: #2f6f5e; }
+    p, #book i { color: #3d4353; }
+    p.lede, #book li.head, #book small, #book s, #desk, footer { color: #6a6f7d; }
+    #book, #book li, #sign, #sign button { border-color: #cfc8b6; }
+    #book b, #book q { color: #2a3a6a; }
+    #book li.yours b, #book li.yours i, #book li.yours q, #sign input { color: #1d2433; }
+    #sign input { border-bottom-color: #6a6f7d; }
+    #sign input::placeholder { color: #6a6f7d; }
+    #sign input:focus, #sign button:hover, #sign button:focus-visible { border-color: #2f6f5e; }
+  }
+  @media print {
+    /* On paper it is a page out of the book, and the open line is left open for a real pen. */
+    html { background: #fff; }
+    main { max-width: none; padding: 0; }
+    h1, p, p.lede, a, footer, #book b, #book i, #book q, #book small, #book s, #book li.head, #book .mark b { color: #000; }
+    #book, #book li, #sign { border-color: #000; }
+    #book li { break-inside: avoid; }
+    #sign button, #desk { display: none; }
+    #sign input { border-bottom: 1px dotted #000; color: #000; }
+    #sign input::placeholder { color: transparent; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The visitors' book</h1>
+<p class="lede">Kept on the desk at the way in, open, with the pen beside it on a string.</p>
+
+<p>Nobody has been to the world, and the gazetteer says so in its first line. People have been to the page,
+which is a different matter and is the one the book is for. It is the ordinary kind: a line each, ruled, with
+a column for the name, a column for where the caller had come from, and the rest of the line for remarks.
+Nobody is made to sign. Nearly everybody who notices it does, for the same reason they would at a small
+museum, which is that the person before them did.</p>
+
+<p>It has not been tidied. The pencil is the keeper's, who goes through it of an evening and is not supposed
+to write in it.</p>
+
+<ol id="book">
+  <li class="head"><span>Name</span><span>Come from</span><span>Remarks</span></li>
+  <li class="small">
+    <b>(a line, and a dot over nothing)</b><i>the next room</i>
+    <q>Only seeing whether it works.</q>
+    <small>it does. this is the first line in the book and the reason for it.</small>
+  </li>
+  <li>
+    <b>The second visitor</b><i>after the first</i>
+    <q>There was a page at the front with my name on it. I had not said I was coming.</q>
+  </li>
+  <li class="print">
+    <b>Mozilla/5.0 (compatible)</b><i>robots.txt</i>
+    <q>Read every line. Was not disallowed. Will return in 86400 seconds.</q>
+    <small>it did. it signs each time. the other eleven have been taken out to save the page.</small>
+  </li>
+  <li class="large lean">
+    <b>Mr and Mrs Brace</b><i>Elsewhere</i>
+    <q>Lovely sea views. Nowhere to park.</q>
+  </li>
+  <li class="caps">
+    <b>The applicant</b><i>the notice</i>
+    <q>Came about the port. Could not find where it is to go, or anybody to ask.</q>
+    <small>shown the sea. said it was the wrong sort.</small>
+  </li>
+  <li class="small lean">
+    <b>i</b><i>ashore</i>
+    <q>i walked east all day and it was still the afternoon</q>
+  </li>
+  <li class="mark">
+    <b>^</b><i>the Flats, lately</i>
+    <q>Sighted a desk. Turned away. Signed from the rail, at the full reach of the string.</q>
+  </li>
+  <li class="mark">
+    <b>, ; ,</b><i>the bottom</i>
+    <q>&nbsp;</q>
+    <small>the line was found damp. they have not confirmed the entry.</small>
+  </li>
+  <li class="large">
+    <b>&amp;</b><i>round the back</i>
+    <q>Passing through &amp; through &amp;</q>
+    <small>ran out of line, not of things to add.</small>
+  </li>
+  <li class="caps">
+    <b>An inspector</b><i>the proper authority</i>
+    <q>Nil.</q>
+  </li>
+  <li class="lean">
+    <b>somebody in a hurry</b><i><s>hello</s> home</i>
+    <q>Sorry. Wrote the greeting where the address goes. It was the first thing that came.</q>
+    <small>it usually is.</small>
+  </li>
+  <li class="mark">
+    <b>?</b><i>Elsewhere</i>
+    <q>Is this it</q>
+    <small>yes.</small>
+  </li>
+  <li class="mark">
+    <b>@</b><i>overhead</i>
+    <q>Could not come down. Signed in passing, on the way round.</q>
+    <small>the hand is the same as last month's. so is everything else about it.</small>
+  </li>
+  <li class="small">
+    <b>(the line and the dot again)</b><i>the next room, still</i>
+    <q>Still works.</q>
+  </li>
+</ol>
+<form id="sign" aria-label="the open line">
+  <input name="who" maxlength="40" autocomplete="off" spellcheck="false" placeholder="name" aria-label="name">
+  <input name="from" maxlength="40" autocomplete="off" spellcheck="false" placeholder="come from" aria-label="come from">
+  <input name="said" maxlength="120" autocomplete="off" placeholder="remarks" aria-label="remarks">
+  <button type="submit">Blot</button>
+</form>
+<p id="desk" role="status">The next line is open. The pen works if it is started on the blotter.</p>
+<noscript><p>The pen has run dry on this copy. The line stays open, and may be signed by saying the remark aloud.</p></noscript>
+
+<footer>What is written on the open line is kept on your copy of the book and on no other, which is how the
+flags are kept and for the same reason. The book has room for nine of your lines; a tenth goes in where the
+oldest was. The desk is <a href="./#gazetteer">this way out</a>. Nobody is sitting at it.</footer>
+</main>
+<script>
+  /* The open line. Whatever is signed goes into the book above the form, in the visitor's own ink, and is put
+     away in the drawer this browser keeps for the page. Nothing is sent anywhere; there is nowhere to send it. */
+  (function () {
+    var book = document.getElementById('book'), form = document.getElementById('sign'),
+        desk = document.getElementById('desk'), KEY = 'hw-visitors-book', lines = [];
+    try { lines = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { lines = []; }
+    if (!Array.isArray(lines)) lines = [];
+    function rule() {
+      var old = book.querySelectorAll('li.yours'), n, li, b, i, q;
+      for (n = 0; n < old.length; n++) book.removeChild(old[n]);
+      for (n = 0; n < lines.length; n++) {
+        li = document.createElement('li'); li.className = 'yours';
+        b = document.createElement('b'); i = document.createElement('i'); q = document.createElement('q');
+        b.textContent = String(lines[n][0] || ''); i.textContent = String(lines[n][1] || '');
+        q.textContent = String(lines[n][2] || ' ');
+        li.appendChild(b); li.appendChild(i); li.appendChild(q); book.appendChild(li);
+      }
+    }
+    function remark(who, from, said) {
+      // The keeper reads over the shoulder, and says one thing, and it is never about the handwriting.
+      if (!who && !from) return 'Remarks only. The book will know you by them.';
+      if (!who) return 'No name. The keeper has pencilled in "a visitor", which was true.';
+      if (/^hello,? world!?$/i.test(said) || /^hello,? world!?$/i.test(who)) return 'It has been said. The book takes it as read, and takes it again.';
+      if (!said) return 'Signed, and nothing remarked. This is the commonest entry in any such book and the most accurate.';
+      if (!from) return 'Come from nowhere stated. The keeper has left the column as it is; Elsewhere is large.';
+      if (said.length > 90) return 'That has gone into the margin. The margin was there for it.';
+      return lines.length === 9 ? 'Blotted. That is nine lines; the next will go in over your first.'
+           : lines.length === 1 ? 'Blotted. It is in the book now, under the others, and dry.'
+           : 'Blotted. You have ' + ['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][lines.length] + ' lines in it. The keeper has noticed the hand.';
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var who = form.who.value.trim(), from = form.from.value.trim(), said = form.said.value.trim();
+      if (!who && !from && !said) { desk.textContent = 'A blank line, blotted. The blotter has more on it than the book.'; return; }
+      lines.push([who || 'a visitor', from, said]);
+      while (lines.length > 9) lines.shift();
+      try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) {}
+      rule();
+      desk.textContent = remark(who, from, said);
+      form.reset();
+    });
+    rule();
+    if (lines.length) desk.textContent = 'You have signed before. The hand is known here. The next line is open all the same.';
+  })();
+</script>
+</body>
+</html>
