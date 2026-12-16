@@ -43810,5 +43810,73 @@ d . . h | e . . .
     wait(90000 + Math.random() * 390000);
   })();
 </script>
+<style>
+  #hic { position: absolute; left: 0; top: 0; margin: 0; font-size: 0.8rem; font-style: italic; letter-spacing: 0.02em;
+         color: #6b7388; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+  #hic.up { opacity: 0.9; transition-duration: 0.08s; }
+  @media screen and (prefers-color-scheme: light) { #hic { color: #6a6f7d; } }
+  @media not screen { #hic { display: none; } }
+</style>
+<script>
+  /* The hiccups. The greeting has been said without a pause since the page was one line long, and
+     anything said that long without a breath will sooner or later catch. So, on some visits and not soon,
+     it gets them: a handful, unevenly spaced, each one lifting the line a little and setting it down
+     again, which is all a hiccup is. It says the small word, because there is no hiding it, and after
+     the third it apologises, having been brought up properly.
+     The cures are the usual ones and none of them is offered. It cannot drink from the far side of a
+     glass and it has never once held its breath. The one that works is the one that works on anybody: a
+     start. Touch the greeting while it has them and they stop at once, and it thanks you, a little stiffly.
+     Left alone they stop by themselves, as they do, and nothing more is said about it. They do not
+     come twice in a visit. The words are not changed by any of this; it is the same greeting, jogged. */
+  (function () {
+    var hello = document.querySelector('main > p'), room = hello && hello.parentNode;
+    if (!hello || !room || !hello.animate || !window.matchMedia) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        word = document.createElement('i'), left = 0, count = 0, timer = 0, hush = 0;
+    word.id = 'hic';
+    word.setAttribute('aria-hidden', 'true');
+    room.appendChild(word);
+    function say(text, ms) {
+      // The word goes just past the end of the line and a little above it, where it escaped from.
+      word.textContent = text;
+      var x = hello.offsetLeft + hello.offsetWidth + 6, y = hello.offsetTop - 4;
+      if (x + word.offsetWidth > room.clientWidth - 6) { x = hello.offsetLeft + hello.offsetWidth - word.offsetWidth; y -= 14; }
+      word.style.left = x.toFixed(1) + 'px';
+      word.style.top = y.toFixed(1) + 'px';
+      word.className = 'up';
+      clearTimeout(hush);
+      hush = setTimeout(function () { word.className = ''; }, ms);
+    }
+    function hic() {
+      timer = 0;
+      if (document.hidden) { timer = setTimeout(hic, 5000); return; }
+      count++;
+      left--;
+      if (!still) {
+        hello.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-0.22em)', offset: 0.25 },
+                       { transform: 'translateY(0.04em)', offset: 0.7 }, { transform: 'translateY(0)' }],
+                      { duration: 260, easing: 'ease-out' });
+      }
+      say(count === 3 ? 'hic. pardon.' : 'hic', count === 3 ? 2200 : 700);
+      if (left > 0) timer = setTimeout(hic, 2600 + Math.random() * 6500);
+      else hello.removeEventListener('click', start);
+    }
+    function start() {
+      // Made to jump. It works, and it is the only thing that does.
+      if (!left) return;
+      left = 0;
+      clearTimeout(timer);
+      hello.removeEventListener('click', start);
+      say(count > 2 ? 'oh. thank you. that has done it.' : 'oh. thank you.', 3200);
+    }
+    setTimeout(function () {
+      // Most visits pass without. It is an affliction, not a feature.
+      if (Math.random() > 0.4 || room.offsetHeight < 120) return;
+      left = 4 + Math.floor(Math.random() * 5);
+      hello.addEventListener('click', start);
+      hic();
+    }, 150000 + Math.random() * 600000);
+  })();
+</script>
 </body>
 </html>
