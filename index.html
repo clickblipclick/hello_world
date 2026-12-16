@@ -896,7 +896,7 @@
 -->
 <main>
 <div id="sky" aria-hidden="true"></div>
-<p>hello world</p>
+<p translate="no">hello world</p>
 <div id="withcomma" hidden="until-found">
 <style>
   /* The other greeting. It is not on the page. It is in the page, which is a different thing, and it takes up
@@ -964,6 +964,7 @@ a world that will be exactly where they left it.</p>
 <small class="claim" id="said-so" role="status" hidden></small>
 <small class="claim" id="tongue" hidden></small>
 <small class="claim" id="door" hidden></small>
+<small class="claim" id="rendered" role="status" hidden></small>
 <small class="claim" id="oil" role="status" hidden></small>
 <small class="claim" id="carried" role="status" hidden></small>
 <small class="claim" id="near" role="status" hidden></small>
@@ -44626,6 +44627,44 @@ perhaps that somebody with a proper book of them would be worth an afternoon.</p
       hello.addEventListener('click', start);
       hic();
     }, 150000 + Math.random() * 600000);
+  })();
+</script>
+<script>
+  /* Kept back. Some machines offer to put a whole page into the visitor's own language, and the visitor is
+     welcome to it: there is a great deal here and no reason it should all be read in the tongue it happened to
+     be written in. But the two words at the top are not a description of a greeting, they are the greeting,
+     and they were said once, one way. So they alone are marked as not to be touched, in the mark every such
+     machine has agreed to respect, and everything under them is let go.
+     A machine that does this leaves signs of it on the outermost bracket of the page: it changes the language
+     the page says it is in, or pins a note there that it has been through. When either is seen, one line
+     under the world owns up to what has happened. The line is not marked, so it arrives translated too, by a
+     translator it has never met, and may by then say something else. Put the page back and it goes. */
+  (function () {
+    var line = document.getElementById('rendered'), root = document.documentElement;
+    if (!line || !window.MutationObserver) return;
+    var first = (root.getAttribute('lang') || 'en').toLowerCase().split('-')[0];
+    function through() {
+      var now = (root.getAttribute('lang') || first).toLowerCase().split('-')[0];
+      return now !== first || /(^|\s)translated-(ltr|rtl)(\s|$)/.test(root.className);
+    }
+    function look() {
+      var is = through();
+      if (is === !line.hidden) return;
+      if (is) {
+        var kept = document.createElement('span');
+        kept.setAttribute('translate', 'no');
+        kept.lang = 'en';
+        kept.textContent = 'hello world';
+        line.textContent = 'a machine has put the rest of this into your language. it was not allowed the first two words: ';
+        line.appendChild(kept);
+        line.appendChild(document.createTextNode(' is what was said, and you were owed it as it was said.'));
+      } else {
+        line.textContent = '';
+      }
+      line.hidden = !is;
+    }
+    new MutationObserver(look).observe(root, { attributes: true, attributeFilter: ['lang', 'class'] });
+    look();
   })();
 </script>
 </body>
