@@ -40095,6 +40095,135 @@ then is said again:
 </script>
 <aside class="pencil"><span>asked for it read back. got it first time. suspicious.</span></aside>
 </section>
+<section id="contest">
+<style>
+  /* The tug of war. Five letters a side and a rope. The rope is a row of marks that is moved a place
+     at a time; the line on the ground is in the row beneath and is not moved by anybody. */
+  #contest { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #contest h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #contest p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #contest p.lede, #contest .small { color: #6b7388; font-style: italic; }
+  #contest .small { font-size: 0.85rem; }
+  #contest pre { margin: 1.8rem 0 1.4rem; color: #b9b6ac; white-space: pre; overflow-x: auto; letter-spacing: 0;
+                 font: 0.8rem/1.3 ui-monospace, Menlo, Consolas, monospace; font-size: min(0.8rem, 2.7vw); }
+  #contest pre b { font-weight: normal; color: #d9cfa6; }
+  #contest pre u { text-decoration: none; color: #7fb7a4; }
+  #contest pre s { text-decoration: none; color: #6b7388; }
+  #contest .keys { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+  #contest button { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; background: none;
+                    border: 1px solid #7fb7a4; padding: 0.4em 0.7em; cursor: pointer; }
+  #contest button:hover, #contest button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #contest button:disabled { opacity: 0.4; cursor: default; background: none; color: #7fb7a4; }
+  #contest output { display: block; min-height: 4.8em; color: #d9cfa6; white-space: pre-wrap;
+                    font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; margin: 0 0 1rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #contest h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #contest p, #contest pre { color: #3d4353; }
+    #contest p.lede, #contest .small, #contest pre s { color: #6a6f7d; }
+    #contest pre b { color: #8a6a1f; }
+    #contest pre u { color: #2f6f5e; }
+    #contest button, #contest button:disabled { color: #2f6f5e; border-color: #2f6f5e; }
+    #contest button:hover, #contest button:focus-visible { background: #2f6f5e; color: #f6f3ea; }
+    #contest button:disabled { background: none; color: #2f6f5e; }
+    #contest output { color: #7a6a2b; }
+  }
+  @media print { #contest h2, #contest p, #contest p.lede, #contest .small, #contest pre, #contest pre b,
+                 #contest pre u, #contest pre s { color: #000; border-color: #000; }
+                 #contest .keys, #contest output { display: none; } #contest { break-inside: avoid; } }
+</style>
+<h2>The tug of war</h2>
+<p class="lede">Five a side, which is the one thing about the greeting that was ever even. A rope between
+   them with a ribbon tied at its middle, a line on the ground, and a mark six paces to either side of the
+   line. Whichever end brings the ribbon back to its own mark has won.</p>
+<p>The teams were weighed beforehand, a letter weighing its place in the alphabet. <i>hello</i> came to
+   fifty-two and <i>world</i> to seventy-two. Weighed the other way, by the numbers the machine keeps
+   them as, it is 532 against 552, which is twenty again. Each side has an <i>l</i> and an <i>o</i>, and
+   those cancel. What is left is <i>h</i>, <i>e</i> and the spare <i>l</i> against <i>w</i>, <i>r</i> and
+   <i>d</i>: twenty-five against forty-five. The <i>w</i> alone nearly does it.</p>
+<pre id="contestfield" role="img" aria-label="Two teams on a rope. The letters h, e, l, l, o hold the left end and w, o, r, l, d the right. The ribbon at the middle of the rope is over the line on the ground.">      <b>h e l l o</b> ---------<u>+</u>--------- <b>w o r l d</b>
+<s>                   :     |     :</s></pre>
+<div class="keys" id="contestkeys" hidden>
+  <button type="button" id="conteststart">Take the strain</button>
+  <button type="button" id="contestleft" disabled>pull with hello</button>
+  <button type="button" id="contestright" disabled>pull with world</button>
+</div>
+<output id="contestsaid" aria-live="polite"></output>
+<p>So it is not an even pull. At every heave the rope goes a pace one way or the other, and the odds of
+   which way are the weights: seventy-two to fifty-two. Left to themselves the heavier five have it
+   about seven times in eight. The eighth is why it is held at all. <i>hello</i> has the left-hand end,
+   having always stood there, and has never asked to change.</p>
+<p class="small">You may put a hand to either end, as often as you like, and each time the rope comes a
+   pace your way. You were not weighed. The space was asked to umpire, being the only one who stands
+   between them, and is thought to have agreed. It has not said anything since.</p>
+<script>
+  (function () {
+    var field = document.getElementById('contestfield'), keys = document.getElementById('contestkeys'),
+        start = document.getElementById('conteststart'), left = document.getElementById('contestleft'),
+        right = document.getElementById('contestright'), said = document.getElementById('contestsaid');
+    if (!field || !keys || !start || !left || !right || !said) return;
+    var PACES = 6, HELLO = 52, WORLD = 72, GROUND = field.querySelector('s').outerHTML,
+        still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        at = 0, on = false, timer = 0, won = [0, 0], lent = [0, 0];
+    function pad(n) { var s = ''; while (n-- > 0) s += ' '; return s; }
+    function draw() {
+      // The whole rope is moved, teams and all. A team that has lost is drawn sitting down, which for a
+      // letter means lower case, and they were that already, so they are drawn as they were.
+      field.innerHTML = pad(PACES + at) + '<b>h e l l o</b> ---------<u>+</u>--------- <b>w o r l d</b>' +
+                        pad(PACES - at) + '\n' + GROUND;
+    }
+    function tally() { return 'pulls so far: hello ' + won[0] + ', world ' + won[1]; }
+    function finish() {
+      var hello = at < 0, net = lent[0] - lent[1], line;
+      on = false;
+      clearInterval(timer);
+      won[hello ? 0 : 1]++;
+      if (hello) {
+        line = net > 0 ? 'hello has it, with a hand on the rope that was not a letter’s. nobody objected.'
+             : net < 0 ? 'hello has it, and you were on the other end. no explanation is offered.'
+             : 'hello has it, against twenty. that was the one in eight.';
+      } else {
+        line = net > 0 ? 'world has it all the same. you did what you could.'
+             : net < 0 ? 'world has it. it did not need you, though it was civil of you.'
+             : 'world has it, as the weights said. hello is over the line and sitting down.';
+      }
+      said.textContent = line + '\n' + tally();
+      left.disabled = right.disabled = true;
+      start.disabled = false;
+      start.textContent = 'Again';
+    }
+    function move(by) {
+      at += by;
+      draw();
+      if (at <= -PACES || at >= PACES) finish();
+    }
+    function heave() {
+      if (!on || document.hidden) return;
+      move(Math.random() * (HELLO + WORLD) < HELLO ? -1 : 1);
+    }
+    start.addEventListener('click', function () {
+      if (on && still) { heave(); return; }
+      at = 0;
+      lent = [0, 0];
+      on = true;
+      draw();
+      left.disabled = right.disabled = false;
+      if (still) {
+        // Asked for stillness, the teams heave only when told to, once for each press.
+        start.textContent = 'Heave';
+        said.textContent = 'the strain is taken. each press is one heave.';
+      } else {
+        start.disabled = true;
+        said.textContent = 'the strain is taken.';
+        timer = setInterval(heave, 900);
+      }
+    });
+    left.addEventListener('click', function () { if (on) { lent[0]++; move(-1); } });
+    right.addEventListener('click', function () { if (on) { lent[1]++; move(1); } });
+    keys.hidden = false;
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -40375,6 +40504,9 @@ then is said again:
   <dt>Tiles, eleven, in a tray for twelve, just above</dt>
   <dd>twelfth, never supplied, <i>see</i> Gap</dd>
   <dt>Tuesday, attended on, just above</dt>
+  <dt>Tug of war, a, five a side, just above</dt>
+  <dd>umpire of, silent</dd>
+  <dd>weights in, twenty apart, either way</dd>
   <dt class="letter">W</dt>
   <dt>Wallpaper, four of, a little way up</dt>
   <dd>picked at, by the visitor, <i>see</i> You</dd>
