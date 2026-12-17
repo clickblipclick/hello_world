@@ -41742,6 +41742,100 @@ counter this week.</p>
 <p class="rates">Rates are by the line. A line is as long as the screen it is read on, which the counter
 has stopped trying to explain, and on a narrow one every advertiser here has been overcharged.</p>
 </section>
+<section id="weighbridge">
+<style>
+  /* The weighbridge. Everything else on the page describes the world. This weighs the page, on the way in,
+     and writes down what the plate said. The figures are the browser's own and are not rounded in its favour. */
+  #weighbridge { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #weighbridge h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                    color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #weighbridge p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #weighbridge p.lede, #weighbridge p.small { color: #6b7388; font-style: italic; }
+  #weighbridge p.small { font-size: 0.85rem; }
+  #weighbridge table { width: 100%; border-collapse: collapse; margin: 1.4rem 0 1.2rem;
+                       border-top: 3px double #263048; border-bottom: 1px solid #263048;
+                       font: 0.8rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #b9b6ac; }
+  #weighbridge caption { caption-side: top; text-align: left; padding-bottom: 0.5rem; letter-spacing: 0.22em;
+                         text-transform: uppercase; font-size: 0.72rem; color: #d9cfa6; }
+  #weighbridge th { text-align: left; font-weight: normal; color: #6b7388; padding: 0.3rem 0.8rem 0.3rem 0;
+                    vertical-align: top; }
+  #weighbridge td { text-align: right; padding: 0.3rem 0; font-variant-numeric: tabular-nums; color: #e8e6df; }
+  #weighbridge tr.net th, #weighbridge tr.net td { border-top: 1px solid #263048; color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    #weighbridge h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #weighbridge p, #weighbridge table { color: #3d4353; }
+    #weighbridge p.lede, #weighbridge p.small, #weighbridge th { color: #6a6f7d; }
+    #weighbridge table { border-color: #8a8577; }
+    #weighbridge caption { color: #8a6a1f; }
+    #weighbridge td { color: #1d2233; }
+    #weighbridge tr.net th, #weighbridge tr.net td { border-color: #cfc8b6; color: #2f6f5e; }
+  }
+  @media print { #weighbridge h2, #weighbridge p, #weighbridge p.lede, #weighbridge p.small, #weighbridge table,
+                 #weighbridge caption, #weighbridge th, #weighbridge td, #weighbridge tr.net th,
+                 #weighbridge tr.net td { color: #000; border-color: #000; } }
+</style>
+<h2>The weighbridge</h2>
+<p class="lede">Anything that comes down the road to you is weighed at the gate. This came down the road
+to you.</p>
+<p>It set out as two words. A word is not heavy, and for a long time nobody thought to put the page on the
+plate. Then things were added, one at a time, none of them much, and at some point it stopped being
+something you could carry in under your arm. The man in the hut does not have opinions about this. He
+reads the dial, he writes the ticket, and the ticket for the load that has just arrived is this one.</p>
+<table id="ticket">
+  <caption>Ticket, one, not transferable</caption>
+  <tbody>
+    <tr><th scope="row">Gross, as it stands on the plate</th><td id="wb-gross">not yet weighed</td></tr>
+    <tr><th scope="row">As packed for the road</th><td id="wb-packed">&mdash;</td></tr>
+    <tr><th scope="row">Tare: the greeting, with its space</th><td>11 bytes</td></tr>
+    <tr class="net"><th scope="row">Net: everything that is not the greeting</th><td id="wb-net">&mdash;</td></tr>
+    <tr><th scope="row">Load to vehicle</th><td id="wb-ratio">&mdash;</td></tr>
+    <tr><th scope="row">Time on the road</th><td id="wb-road">&mdash;</td></tr>
+  </tbody>
+</table>
+<p id="wb-remark">The plate is worked by a script. Without one the ticket stays blank, and the load is
+waved through on its word, which is that it is heavier than it looks.</p>
+<p class="small">The tare has not changed since the first day and is the only figure on the ticket that
+can be relied on to be the same tomorrow.</p>
+<script>
+  /* The dial is the browser's record of its own fetching of this page: how many bytes came over the wire,
+     how many they made when unpacked, and how long it was between asking and having. Where that record is
+     missing or empty, as it is for a page opened off a disc, the letters are counted by hand instead, and
+     the ticket says so. Nothing is sent anywhere. The weighing is done once, when the whole load is in. */
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var gross = $('wb-gross'), packed = $('wb-packed'), net = $('wb-net'), ratio = $('wb-ratio'),
+        road = $('wb-road'), remark = $('wb-remark');
+    if (!gross || !remark) return;
+    function n(x) { return Math.round(x).toString().replace(/\B(?=(\d{3})+$)/g, ','); }
+    function weigh() {
+      var e = null, g = 0, p = 0, ms = 0, shed = false, byHand = false;
+      try { e = performance.getEntriesByType('navigation')[0] || null; } catch (err) {}
+      if (e) {
+        g = e.decodedBodySize || 0; p = e.encodedBodySize || 0;
+        ms = (e.responseEnd || 0) - (e.requestStart || e.fetchStart || 0);
+        shed = g > 0 && e.transferSize === 0;
+      }
+      if (!g) { byHand = true; g = document.documentElement.outerHTML.length; }
+      gross.textContent = n(g) + (byHand ? ' characters' : ' bytes');
+      packed.textContent = p && p < g ? n(p) + ' bytes' : byHand ? 'not known' : 'as it stands';
+      net.textContent = n(g - 11) + (byHand ? ' characters' : ' bytes');
+      ratio.textContent = n(g / 11) + ' to 1';
+      road.textContent = shed ? 'none' : ms > 0 ? (ms < 1000 ? n(ms) + ' ms' : (ms / 1000).toFixed(1) + ' s') : 'not known';
+      var say = byHand
+        ? 'The dial gave no reading, so the letters were counted by hand, which is slower and comes to nearly the same. '
+        : shed
+          ? 'It did not come down the road this time. It was already in your shed, from an earlier visit, and was wheeled out. '
+          : p && p < g
+            ? 'It travelled folded to about ' + Math.max(1, Math.round(p / g * 100)) + ' parts in a hundred of itself and was shaken out at the gate. '
+            : '';
+      remark.textContent = say + 'Of every ' + n(g / 11) + ' parts that arrived, one is hello world. '
+        + 'The others are what came after, and the ticket has no column for whether they were needed.';
+    }
+    if (document.readyState === 'complete') setTimeout(weigh, 0);
+    else window.addEventListener('load', function () { setTimeout(weigh, 0); });
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
