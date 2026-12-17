@@ -40893,6 +40893,107 @@ does not put the h back. Nothing in the table says to.</p>
   })();
 </script>
 </section>
+<section id="knit">
+<style>
+  /* The pattern. A swatch of plain knitting, twenty-five stitches by seventeen rows, with the greeting worked
+     into it in purl stitches, which stand up from the smooth side as small bumps. Given twice, as patterns
+     are: once as a chart, and once written out row by row for those who would rather be told. The two were
+     made from one drawing and agree. Nothing is scripted; the only moving part is the reader's needles. */
+  #knit { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #knit h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #knit p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #knit p.lede, #knit .small { color: #6b7388; font-style: italic; }
+  #knit .small { font-size: 0.85rem; }
+  #knit dl { margin: 1.2rem 0; font-size: 0.92rem; line-height: 1.5; color: #b9b6ac; }
+  #knit dt { font-variant: small-caps; letter-spacing: 0.06em; color: #d9cfa6; margin-top: 0.6rem; }
+  #knit dd { margin: 0; }
+  #knit pre { font: 0.8rem/1.15 ui-monospace, Menlo, Consolas, monospace; color: #4d5670; margin: 1.6rem 0 1.2rem;
+              overflow-x: auto; }
+  #knit pre b { font-weight: normal; color: #d9cfa6; }
+  #knit summary { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; cursor: pointer; }
+  #knit ol { font: 0.82rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #b9b6ac; padding-left: 2.2em; }
+  #knit ol li:nth-child(odd)::marker { color: #d9cfa6; }
+  @media (max-width: 22rem) { #knit pre { font-size: 0.68rem; } }
+  @media screen and (prefers-color-scheme: light) {
+    #knit h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #knit p, #knit dl, #knit ol { color: #3d4353; }
+    #knit p.lede, #knit .small { color: #6a6f7d; }
+    #knit dt, #knit pre b, #knit ol li:nth-child(odd)::marker { color: #5d4a1c; }
+    #knit pre { color: #b5ae9c; }
+    #knit summary { color: #2f6f5e; }
+  }
+  @media print { #knit h2, #knit p, #knit p.lede, #knit .small, #knit dl, #knit dt, #knit pre, #knit pre b,
+                 #knit ol { color: #000; border-color: #000; } #knit pre { break-inside: avoid; } }
+</style>
+<h2>The pattern</h2>
+<p class="lede">To make one yourself. An evening, for most hands; less for a hand that has done it before.</p>
+<dl>
+  <dt>Materials</dt>
+  <dd>One ball of plain wool, any weight, in a colour light enough to show a shadow. A pair of needles to
+      suit it. Scissors, for the end.</dd>
+  <dt>Tension</dt>
+  <dd>Does not matter. It will be the size it turns out to be, and the right size.</dd>
+  <dt>Abbreviations</dt>
+  <dd>k, knit. p, purl. A number after either is how many.</dd>
+</dl>
+<p>Cast on 25 stitches. Work the seventeen rows of the chart, beginning at the bottom, as knitting does.
+A dot is a stitch left smooth; a mark is one turned to show its bump on the right side.</p>
+<pre aria-label="A chart twenty-five stitches wide and seventeen rows tall. Marked stitches spell hello on the upper band and world on the lower.">
+   ························· 17
+16 ·························
+   ···<b>•</b>···<b>•••</b>·<b>••</b>··<b>••</b>··<b>•••</b>··· 15
+14 ···<b>•</b>···<b>•</b>·<b>•</b>··<b>•</b>···<b>•</b>··<b>•</b>·<b>•</b>···
+   ···<b>•••</b>·<b>•••</b>··<b>•</b>···<b>•</b>··<b>•</b>·<b>•</b>··· 13
+12 ···<b>•</b>·<b>•</b>·<b>•</b>····<b>•</b>···<b>•</b>··<b>•</b>·<b>•</b>···
+   ···<b>•</b>·<b>•</b>·<b>•••</b>·<b>•••</b>·<b>•••</b>·<b>•••</b>··· 11
+10 ·························
+   ·························  9
+ 8 ·························
+   ··<b>•</b>···<b>•</b>·<b>•••</b>·<b>•</b>·<b>•</b>·<b>••</b>····<b>•</b>··  7
+ 6 ··<b>•</b>···<b>•</b>·<b>•</b>·<b>•</b>·<b>••</b>···<b>•</b>····<b>•</b>··
+   ··<b>•</b>·<b>•</b>·<b>•</b>·<b>•</b>·<b>•</b>·<b>•</b>····<b>•</b>··<b>•••</b>··  5
+ 4 ··<b>•</b>·<b>•</b>·<b>•</b>·<b>•</b>·<b>•</b>·<b>•</b>····<b>•</b>··<b>•</b>·<b>•</b>··
+   ···<b>•</b>·<b>•</b>··<b>•••</b>·<b>•</b>···<b>•••</b>·<b>•••</b>··  3
+ 2 ·························
+   ·························  1
+</pre>
+<p>Odd rows are numbered on the right, because that is the side they start from, and are read right to
+left. Even rows are worked from the back, and are read left to right with every stitch taken for its
+opposite, since a bump seen from behind is a smooth place and the other way about. The chart is
+therefore read as <a href="#plough">the ox ploughs</a>, and has been by every knitter who ever followed
+one, without anybody mentioning Greece.</p>
+<details>
+<summary>the same, written out</summary>
+<ol>
+  <li>knit.</li>
+  <li>purl.</li>
+  <li>k2, p3, k1, p3, k3, p1, k1, p3, k2, p1, k1, p1, k3.</li>
+  <li>p2, k1, p1, k1, p1, k1, p1, k1, p1, k1, p1, k1, p4, k1, p2, k1, p1, k1, p2.</li>
+  <li>k2, p3, k2, p1, k4, p1, k1, p1, k1, p1, k1, p1, k1, p1, k1, p1, k2.</li>
+  <li>p2, k1, p3, k1, p1, k1, p1, k1, p1, k2, p3, k1, p4, k1, p2.</li>
+  <li>k2, p1, k4, p2, k1, p1, k1, p1, k1, p3, k1, p1, k3, p1, k2.</li>
+  <li>purl.</li>
+  <li>knit.</li>
+  <li>purl.</li>
+  <li>k3, p3, k1, p3, k1, p3, k1, p3, k1, p1, k1, p1, k3.</li>
+  <li>p3, k1, p1, k1, p1, k1, p4, k1, p3, k1, p2, k1, p1, k1, p3.</li>
+  <li>k3, p1, k1, p1, k2, p1, k3, p1, k2, p3, k1, p3, k3.</li>
+  <li>p3, k1, p3, k1, p1, k1, p2, k1, p3, k1, p2, k1, p1, k1, p3.</li>
+  <li>k3, p3, k2, p2, k2, p2, k1, p3, k3, p1, k3.</li>
+  <li>purl.</li>
+  <li>knit.</li>
+</ol>
+</details>
+<p>Cast off. Darn in the two ends where they will not be seen.</p>
+<p>It will be noticed that the world is made first. There is no helping this: knitting is built from the
+ground upward, and whatever is to be read at the top must wait until what stands under it is done. For
+two rows the work says nothing. For the next five it says <i>world</i>, to nobody, and three plain rows
+go by after that before anyone thinks to greet it.</p>
+<p class="small">Ninety-eight stitches are purled on the right side and three hundred and twenty-seven are
+not. Turned over, the piece shows the same two words in hollows instead of bumps, and backwards. It
+curls at the edges, as plain knitting will. Pin it out damp, or let it curl.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
