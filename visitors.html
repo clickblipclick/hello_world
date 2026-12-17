@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>the visitors' book · hello world</title>
-<meta name="description" content="The book kept on the desk at the way in. Fourteen lines filled, in fourteen hands, and one left open with the pen beside it.">
+<meta name="description" content="The book kept on the desk at the way in. Fifteen lines filled, in fifteen hands, and one left open with the pen beside it.">
 <link rel="icon" href="icon.svg">
 <style>
   /* A ruled book, open at the only page anybody has got to. Three columns, as these books have: who, where
@@ -164,6 +164,11 @@ to write in it.</p>
     <b>(the line and the dot again)</b><i>the next room, still</i>
     <q>Still works.</q>
   </li>
+  <li class="caps lean">
+    <b>The party of eleven</b><i>the top of the page</i>
+    <q>All present. Signed for by the H, the others being unable to leave their places.</q>
+    <small>ten letters, and the space, which did not sign. it was counted anyway, by where the pen was lifted.</small>
+  </li>
 </ol>
 <form id="sign" aria-label="the open line">
   <input name="who" maxlength="40" autocomplete="off" spellcheck="false" placeholder="name" aria-label="name">
@@ -200,6 +205,7 @@ oldest was. The desk is <a href="./#gazetteer">this way out</a>. Nobody is sitti
     function remark(who, from, said) {
       // The keeper reads over the shoulder, and says one thing, and it is never about the handwriting.
       if (!who && !from) return 'Remarks only. The book will know you by them.';
+      if (who.length === 1 && /[helowrd]/i.test(who)) return 'One of the eleven, by the look of it. The keeper has checked the top of the page. It is still there.';
       if (!who) return 'No name. The keeper has pencilled in "a visitor", which was true.';
       if (/^hello,? world!?$/i.test(said) || /^hello,? world!?$/i.test(who)) return 'It has been said. The book takes it as read, and takes it again.';
       if (!said) return 'Signed, and nothing remarked. This is the commonest entry in any such book and the most accurate.';
