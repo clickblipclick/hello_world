@@ -40994,6 +40994,68 @@ go by after that before anyone thinks to greet it.</p>
 not. Turned over, the piece shows the same two words in hollows instead of bumps, and backwards. It
 curls at the edges, as plain knitting will. Pin it out damp, or let it curl.</p>
 </section>
+<section id="commas">
+<style>
+  /* The inverted commas. The greeting taken to twelve places and translated in none of them. Every line is the
+     same two words in the same plain q element, and the line it stands on is marked with whose country that is, and no mark is
+     written down anywhere: the browser has been told how each nation holds up a thing that somebody said, and
+     fetches the marks itself. Nothing is scripted. What is not in the page cannot be copied out of it. */
+  #commas { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #commas h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #commas p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #commas p.lede, #commas .small { color: #6b7388; font-style: italic; }
+  #commas .small { font-size: 0.85rem; }
+  #commas dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.4rem; align-items: baseline;
+               margin: 1.5rem 0 1.4rem; }
+  #commas dt { font-size: 0.85rem; font-variant: small-caps; letter-spacing: 0.06em; color: #6b7388; }
+  #commas dd { margin: 0; font-size: 1.2rem; line-height: 1.4; color: #e8e6df; }
+  /* The marks are the only thing here that differs, so they are the only thing given a colour. */
+  #commas q::before, #commas q::after { color: #d9cfa6; }
+  #commas p.deep { font-size: 1.05rem; color: #e8e6df; margin: 1.2rem 0 1.3rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #commas h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #commas p { color: #3d4353; }
+    #commas p.lede, #commas .small, #commas dt { color: #6a6f7d; }
+    #commas dd, #commas p.deep { color: #1d2233; }
+    #commas q::before, #commas q::after { color: #8a6a1f; }
+  }
+  @media print { #commas h2, #commas p, #commas p.lede, #commas .small, #commas dt, #commas dd, #commas p.deep,
+                 #commas q::before, #commas q::after { color: #000; border-color: #000; }
+                 #commas dl { break-inside: avoid; } }
+</style>
+<h2>The inverted commas</h2>
+<p class="lede">The greeting, taken abroad and not translated. Only what it is held up in changes.</p>
+<p>Every country agrees that a thing somebody said should be marked off from the things nobody did, and no
+two quite agree on how. Some hang the marks high at both ends. Some start low and finish high. Some turn
+them on their sides, and some of those point them inward and some out. Some have given up curls and use
+corners.</p>
+<dl translate="no">
+  <dt>London</dt><dd lang="en"><q>hello world</q></dd>
+  <dt>Paris</dt><dd lang="fr"><q>hello world</q></dd>
+  <dt>Berlin</dt><dd lang="de"><q>hello world</q></dd>
+  <dt>Zürich</dt><dd lang="de-CH"><q>hello world</q></dd>
+  <dt>Warsaw</dt><dd lang="pl"><q>hello world</q></dd>
+  <dt>Stockholm</dt><dd lang="sv"><q>hello world</q></dd>
+  <dt>Budapest</dt><dd lang="hu"><q>hello world</q></dd>
+  <dt>Moscow</dt><dd lang="ru"><q>hello world</q></dd>
+  <dt>Athens</dt><dd lang="el"><q>hello world</q></dd>
+  <dt>Amsterdam</dt><dd lang="nl"><q>hello world</q></dd>
+  <dt>Tokyo</dt><dd lang="ja"><q>hello world</q></dd>
+  <dt>Taipei</dt><dd lang="zh-Hant"><q>hello world</q></dd>
+</dl>
+<p>None of those marks is written down. In the source each line is the same two words in the same plain
+wrapper, with a note of where it is standing, and the browser, which was told long ago how each nation does
+this, goes and fetches the right pair. Select a line and the marks will not come with it. Copy one, and
+what arrives is the greeting with nothing round it, as it was before anybody said it.</p>
+<p>The marks also know how far in they are. When somebody tells you what somebody told them, the full
+pair goes to whoever is speaking to you, and everyone further in makes do with a slighter kind:</p>
+<p class="deep" translate="no" lang="en"><q>she said <q>he said <q>it said <q>hello world</q></q></q></q></p>
+<p>Four people have spoken there and only one of them said anything. The other three are accounted for at
+the end, where their marks close one after another, like doors down a corridor.</p>
+<p class="small">A browser that learned only one way of doing this will show that one way twelve times, and
+the greeting will have been round the world without leaving home. It is used to that.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -41154,6 +41216,8 @@ curls at the edges, as plain knitting will. Pin it out damp, or let it curl.</p>
   <dt class="late">Interval, an, with ices, just above</dt>
   <dd>second half following, same as the first</dd>
   <dd>entry for itself in, here; <i>and see</i> Index</dd>
+  <dt class="late">Inverted commas, twelve pairs of, none written down, just above</dt>
+  <dd class="late">copied out with the greeting, <i>not found</i></dd>
   <dt class="letter">L</dt>
   <dt>Line, the load, painted on the one side there is, just above</dt>
   <dd>ring of, still dry</dd>
