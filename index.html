@@ -13894,6 +13894,7 @@ were only two of them.
    fence and a good deal higher than it had been.</p>
 <p class="small">They grow only while watched, and take about two minutes over it. Leave and come back and the
    box is bare soil and eleven labels again. Nothing has died. It is a very short season, held often.</p>
+<p class="small" id="blownin" role="status" hidden></p>
 <script>
 // The window box. Each plant is a small forking of lines, decided entirely by one character code, and
 // drawn as far as the season has got. The season is the time this section has spent on the screen.
@@ -13947,6 +13948,31 @@ were only two of them.
         'In flower, all ten, and the space as well, in its way. This is as tall as hello world gets.'][now];
     }
   }
+  // Self-sown. A long way down the page a dandelion has gone to seed, and whatever is blown off it comes
+  // down here, in the order it left, and is what the box grows next. The space is not a seed and did not
+  // travel: it keeps the sixth place, as it has kept it through everything else. When the dandelion comes
+  // up again in its old order, so does the box, and the note about it is taken down.
+  var blown = document.getElementById('blownin');
+  document.addEventListener('hello:sown', function (e) {
+    var got = String(e.detail || '').toLowerCase().replace(/[^a-z]/g, ''), was = age, i, t;
+    if (got.length !== 10) return;
+    word = got.slice(0, 5) + ' ' + got.slice(5);
+    for (i = 0; i < word.length; i++) {
+      t = tags.childNodes[i];
+      if (t) t.textContent = word.charAt(i) === ' ' ? '\u2423' : word.charAt(i);
+    }
+    if (blown) {
+      blown.hidden = word === 'hello world';
+      blown.textContent = blown.hidden ? '' : 'Self-sown this season. Something further down the page went to ' +
+        'seed and was blown on, and where it came down was here: \u201c' + word + '\u201d. The labels have ' +
+        'been written out again to match, by somebody honest. The space did not travel. It was never a seed.';
+    }
+    stage = -1;
+    last = 0;
+    age = still || !window.IntersectionObserver || !window.requestAnimationFrame ? SEASON : 0;
+    draw();
+    if (seen && was >= SEASON && age < SEASON) requestAnimationFrame(tick);
+  });
   for (var i = 0; i < word.length; i++) {
     var t = document.createElementNS(NS, 'text');
     t.setAttribute('x', (5 + step * (i + 0.5)).toFixed(1));
@@ -41445,6 +41471,7 @@ two ends have always thought the arrangement perfectly fair, having only one nei
                   color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
   #dandelion p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
   #dandelion p.lede, #dandelion small { color: #6b7388; font-style: italic; }
+  #dandelion a { color: #7fb7a4; }
   #dandelion small { display: block; font-size: 0.85rem; line-height: 1.5; min-height: 4.5em; margin: 0.9rem 0; }
   #dandelion svg { display: block; width: 100%; max-width: 21rem; height: auto; margin: 1.4rem auto 1rem; overflow: visible; }
   #dandelion .stalk { fill: none; stroke: #4f7f6c; stroke-width: 2.5; stroke-linecap: round; }
@@ -41465,6 +41492,7 @@ two ends have always thought the arrangement perfectly fair, having only one nei
     #dandelion h2 { color: #2f6f5e; border-color: #cfc8b6; }
     #dandelion p { color: #3d4353; }
     #dandelion p.lede, #dandelion small { color: #6a6f7d; }
+    #dandelion a { color: #2f6f5e; }
     #dandelion .stalk { stroke: #4b8a6f; }
     #dandelion .leaf { fill: #7fae93; }
     #dandelion .earth { stroke: #8a8577; }
@@ -41497,6 +41525,10 @@ breaths it takes to clear the head is the hour.</p>
 has ever minded. The seeds do not go far on a world this size: they come down in the same bed, in whatever
 order they left, and the order they left in is what comes up there next year. A dandelion has no opinion
 about spelling.</p>
+<p>The bed is not a figure of speech. There is one, a long way up the page: <a href="#bed">the window box</a>,
+eleven places of soil, sown and labelled by somebody careful. Clear the head and go and look. Whatever left
+here, in whatever order, is what is coming up there now, and the labels have had to be done again. The
+careful somebody has not been told where it blew in from, and is blaming the balloon.</p>
 <script>
   (function () {
     var bed = document.getElementById('seeds'), btn = document.getElementById('puff'),
@@ -41544,10 +41576,15 @@ about spelling.</p>
       var d = new Date(), h = d.getHours() % 12 || 12, m = d.getMinutes();
       return { h: h, text: h + ':' + (m < 10 ? '0' : '') + m };
     }
+    function sow(order) {
+      // Over the countries and up the page, to the only bed there is. Nothing here waits to hear back.
+      try { document.dispatchEvent(new CustomEvent('hello:sown', { detail: order })); } catch (e) {}
+    }
     function blow() {
       if (landed.length === word.length) {
         // A year, more or less.
         landed = []; puffs = 0;
+        sow(word);
         for (var j = 0; j < seeds.length; j++) { seeds[j].up.style.transitionDelay = '0s'; home(seeds[j]); }
         btn.textContent = 'Blow';
         says.textContent = 'A year, give or take. It has come up again where it was, with all ten, and in the old order after all. It is no o\u2019clock.';
@@ -41565,6 +41602,7 @@ about spelling.</p>
         return;
       }
       var now = time(), sown = landed.join('');
+      sow(sown);
       says.textContent = 'Clear in ' + NAMES[puffs] + '. By the dandelion it is ' + NAMES[puffs] + ' o\u2019clock. ' +
         (now.h === puffs ? 'Your machine makes it ' + now.text + ', and so for once the two of them agree. '
                          : 'Your machine makes it ' + now.text + ', but your machine has never grown anything. ') +
