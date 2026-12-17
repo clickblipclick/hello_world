@@ -41836,6 +41836,152 @@ can be relied on to be the same tomorrow.</p>
   })();
 </script>
 </section>
+<section id="rose">
+<style>
+  /* A rose window. Eleven lights round a world, one for each thing in the greeting, the space included.
+     The glass is drawn and does not need a script. The script only knows what hour it is where you are,
+     and moves the patch of colour that the window throws on the floor, as the sun would. */
+  #rose { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #rose h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #rose p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #rose p.lede, #rose p.small { color: #6b7388; font-style: italic; }
+  #rose p.small { font-size: 0.85rem; }
+  #rose figure { margin: 1.6rem 0 1.2rem; }
+  #rose svg { display: block; width: 100%; max-width: 17rem; height: auto; margin: 0 auto; }
+  #rose svg .stone { fill: #1a2030; stroke: #3a4157; stroke-width: 2; }
+  #rose svg .lead path, #rose svg .lead circle { stroke: #05070c; stroke-width: 2.6; stroke-linejoin: round; }
+  #rose svg text { font: 15px Georgia, 'Times New Roman', serif; fill: #0a0d16; text-anchor: middle; }
+  #rose svg .mended { stroke-dasharray: 3 1.5; }
+  #rose svg .ice { fill: #e8e6df; }
+  #rose svg .land { fill: #2f7f5e; }
+  /* After dark the light is on the other side of the glass, and the window is for the street. */
+  #rose.night svg { filter: drop-shadow(0 0 14px rgba(217, 164, 65, 0.35)) brightness(1.15) saturate(1.15); }
+  /* The floor. A strip of flags, and on it what comes through. */
+  #rose-floor { position: relative; height: 4.6rem; margin-top: 1rem; overflow: hidden;
+                border-top: 1px solid #263048;
+                background: repeating-linear-gradient(90deg, transparent 0 3.4rem, #1a2030 3.4rem calc(3.4rem + 1px)); }
+  #rose-patch { position: absolute; top: 0.9rem; left: 50%; width: 9rem; height: 2.8rem; margin-left: -4.5rem;
+                border-radius: 50%; opacity: 0.55; filter: blur(5px);
+                background: conic-gradient(from 0deg, #a8324a 0deg 32.7deg,
+                  #d9a441 32.7deg 65.5deg,
+                  #2f5f9e 65.5deg 98.2deg,
+                  #2f5f9e 98.2deg 130.9deg,
+                  #2f7f5e 130.9deg 163.6deg,
+                  #e8e6df 163.6deg 196.4deg,
+                  #6a4a9e 196.4deg 229.1deg,
+                  #2f7f5e 229.1deg 261.8deg,
+                  #c8642f 261.8deg 294.5deg,
+                  #2f5f9e 294.5deg 327.3deg,
+                  #2f8f9e 327.3deg 360deg); }
+  #rose.night #rose-patch { display: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #rose h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #rose p { color: #3d4353; }
+    #rose p.lede, #rose p.small { color: #6a6f7d; }
+    #rose svg .stone { fill: #d8d1bf; stroke: #8a8577; }
+    #rose-floor { border-color: #cfc8b6;
+                  background: repeating-linear-gradient(90deg, transparent 0 3.4rem, #cfc8b6 3.4rem calc(3.4rem + 1px)); }
+    #rose-patch { opacity: 0.7; }
+  }
+  @media (forced-colors: active) { #rose svg, #rose-patch { forced-color-adjust: none; } }
+  @media print { #rose h2, #rose p, #rose p.lede, #rose p.small { color: #000; border-color: #000; }
+                 #rose-floor { display: none; } }
+</style>
+<h2>The rose window</h2>
+<p class="lede">Put in when there was at last a wall tall enough to take one.</p>
+<p>It has eleven lights round a world, because the greeting has eleven places in it and the glazier was not
+going to leave one out. Each is painted with its letter, and the same letter is always cut from the same
+sheet: the three that are blue are blue for that reason and no other. The space has a light of its own
+like the rest. It is glazed plain, with nothing painted on it, and it is the one the day comes through
+as it was.</p>
+<figure>
+<svg viewBox="0 0 240 240" role="img" aria-labelledby="rose-title rose-desc">
+<title id="rose-title">a round window of coloured glass</title>
+<desc id="rose-desc">Eleven wedge-shaped lights in ruby, amber, blue, blue, green, plain, violet, green, orange, blue, teal, spelling hello world clockwise from the top round a small world, inside a ring of eleven roundels, one of them mended in plain glass.</desc>
+  <circle class="stone" cx="120" cy="120" r="116"/>
+<g class="lead">
+  <path d="M120 86 L120 40 A80 80 0 0 1 163.3 52.7 L138.4 91.4 A34 34 0 0 0 120 86 Z" fill="#a8324a"/>
+  <text x="136.3" y="69.8">h</text>
+  <path d="M138.4 91.4 L163.3 52.7 A80 80 0 0 1 192.8 86.8 L150.9 105.9 A34 34 0 0 0 138.4 91.4 Z" fill="#d9a441"/>
+  <text x="163.8" y="87.5">e</text>
+  <path d="M150.9 105.9 L192.8 86.8 A80 80 0 0 1 199.2 131.4 L153.7 124.8 A34 34 0 0 0 150.9 105.9 Z" fill="#2f5f9e"/>
+  <text x="177.4" y="117.2">l</text>
+  <path d="M153.7 124.8 L199.2 131.4 A80 80 0 0 1 180.5 172.4 L145.7 142.3 A34 34 0 0 0 153.7 124.8 Z" fill="#2f5f9e"/>
+  <text x="172.8" y="149.6">l</text>
+  <path d="M145.7 142.3 L180.5 172.4 A80 80 0 0 1 142.5 196.8 L129.6 152.6 A34 34 0 0 0 145.7 142.3 Z" fill="#2f7f5e"/>
+  <text x="151.4" y="174.3">o</text>
+  <path d="M129.6 152.6 L142.5 196.8 A80 80 0 0 1 97.5 196.8 L110.4 152.6 A34 34 0 0 0 129.6 152.6 Z" fill="#e8e6df"/>
+  <path d="M110.4 152.6 L97.5 196.8 A80 80 0 0 1 59.5 172.4 L94.3 142.3 A34 34 0 0 0 110.4 152.6 Z" fill="#6a4a9e"/>
+  <text x="88.6" y="174.3">w</text>
+  <path d="M94.3 142.3 L59.5 172.4 A80 80 0 0 1 40.8 131.4 L86.3 124.8 A34 34 0 0 0 94.3 142.3 Z" fill="#2f7f5e"/>
+  <text x="67.2" y="149.6">o</text>
+  <path d="M86.3 124.8 L40.8 131.4 A80 80 0 0 1 47.2 86.8 L89.1 105.9 A34 34 0 0 0 86.3 124.8 Z" fill="#c8642f"/>
+  <text x="62.6" y="117.2">r</text>
+  <path d="M89.1 105.9 L47.2 86.8 A80 80 0 0 1 76.7 52.7 L101.6 91.4 A34 34 0 0 0 89.1 105.9 Z" fill="#2f5f9e"/>
+  <text x="76.2" y="87.5">l</text>
+  <path d="M101.6 91.4 L76.7 52.7 A80 80 0 0 1 120 40 L120 86 A34 34 0 0 0 101.6 91.4 Z" fill="#2f8f9e"/>
+  <text x="103.7" y="69.8">d</text>
+  <circle cx="147.6" cy="26" r="10.5" fill="#2f7f5e"/>
+  <circle cx="194.1" cy="55.8" r="10.5" fill="#d9a441"/>
+  <circle cx="217" cy="106.1" r="10.5" fill="#6a4a9e"/>
+  <circle cx="209.1" cy="160.7" r="10.5" fill="#2f7f5e"/>
+  <circle cx="173" cy="202.4" r="10.5" fill="#c8642f"/>
+  <circle cx="120" cy="218" r="10.5" fill="#2f5f9e"/>
+  <circle cx="67" cy="202.4" r="10.5" fill="#2f8f9e"/>
+  <circle cx="30.9" cy="160.7" r="10.5" fill="#a8324a"/>
+  <circle cx="23" cy="106.1" r="10.5" fill="#e8e6df" class="mended"/>
+  <circle cx="45.9" cy="55.8" r="10.5" fill="#2f5f9e"/>
+  <circle cx="92.4" cy="26" r="10.5" fill="#2f5f9e"/>
+  <circle cx="120" cy="120" r="27" fill="#2f5f9e"/>
+</g>
+  <path class="land" d="M104 112 q8 -9 17 -4 q5 6 -2 11 q-9 6 -15 -1 Z M126 124 q9 -3 13 5 q-2 9 -10 9 q-7 -5 -3 -14 Z"/>
+  <path class="ice" d="M106 100 A27 27 0 0 1 134 100 Q120 106 106 100 Z"/>
+</svg>
+<div id="rose-floor" aria-hidden="true"><div id="rose-patch"></div></div>
+</figure>
+<p id="rose-says">The colours on the floor are where they fall at noon. A script would move them along the flags
+with the hour; without one it stays noon in here, which some buildings manage for centuries.</p>
+<p class="small">One roundel in the outer ring is plain where it should be amber. Nobody will say whose
+ball it was. It was mended with what glass there was to hand, and there is now a second place where the
+day comes through as it was, which the glazier did not intend and has stopped minding.</p>
+<script>
+  /* The window faces south, by decision. The sun is taken to be up from six until six, wherever you are
+     and whatever the season, because the mason was told the hour and nothing else. In the morning it is in
+     the east and the colours lie to the west of the middle; they cross the floor through the day, longer
+     and thinner at each end of it. At night there is no patch, and the glass is lit from behind instead.
+     It looks again once a minute. Nothing moves faster than a shadow does. */
+  (function () {
+    var rose = document.getElementById('rose'), patch = document.getElementById('rose-patch'),
+        says = document.getElementById('rose-says');
+    if (!rose || !patch || !says) return;
+    function look() {
+      var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+      if (h < 6 || h >= 18) {
+        rose.classList.add('night');
+        says.textContent = 'It is dark where you are, so nothing falls on the floor. The lamp is lit inside '
+          + 'and the window is being read from the street, backwards, by whoever is out there: dlrow olleh. '
+          + 'They will take it for a name.';
+        return;
+      }
+      rose.classList.remove('night');
+      var t = (h - 12) / 6;                       // -1 at six in the morning, 0 at noon, 1 at six at night
+      patch.style.left = (50 + t * 42) + '%';
+      patch.style.transform = 'skewX(' + (-t * 50).toFixed(1) + 'deg) scaleX(' + (1 + Math.abs(t) * 0.9).toFixed(2) + ')';
+      patch.style.opacity = (0.6 - Math.abs(t) * 0.25).toFixed(2);
+      says.textContent = Math.abs(t) < 0.08
+        ? 'It is noon where you are, near enough, and the colours lie straight under the window, as round as they get.'
+        : t < 0
+          ? 'It is morning where you are. The sun is in the east, so the colours lie towards the west end, '
+            + 'drawn out long, and will come along the flags to the middle by noon.'
+          : 'It is afternoon where you are. The colours have gone past the middle and are stretching towards '
+            + 'the east end. At six they reach the wall and go up it a little way and are gone.';
+    }
+    look();
+    setInterval(look, 60000);
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
