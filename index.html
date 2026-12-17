@@ -41056,6 +41056,150 @@ the end, where their marks close one after another, like doors down a corridor.<
 <p class="small">A browser that learned only one way of doing this will show that one way twelve times, and
 the greeting will have been round the world without leaving home. It is used to that.</p>
 </section>
+<section id="stud">
+<style>
+  /* The stud book. The same eleven keys as the back room, and the same want of skill, but here somebody
+     looks at what was typed before the next sheet goes in. One line is copied a hundred times by copyists
+     who get a letter wrong about one time in twenty; the copy nearest the greeting is kept and copied in
+     its turn. Nothing is ever corrected. The only thing done on purpose is the choosing. */
+  #stud { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #stud h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #stud p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #stud p.lede, #stud .small { color: #6b7388; font-style: italic; }
+  #stud .small { font-size: 0.85rem; }
+  #stud p a { color: #7fb7a4; }
+  #stud ol { list-style: none; margin: 1.4rem 0 1rem; padding: 0.7rem 0.9rem; border: 1px solid #263048;
+             border-left: 3px solid #d9cfa6; font: 0.95rem/1.6 ui-monospace, Menlo, Consolas, monospace;
+             color: #6b7388; max-height: 17.5em; overflow-y: auto; }
+  #stud li { display: grid; grid-template-columns: 4.5em 1fr auto; white-space: pre; }
+  #stud li span { letter-spacing: 0.12em; }
+  #stud li b { font-weight: normal; color: #e8e6df; }
+  #stud li.home span, #stud li.home b { color: #d9cfa6; }
+  #stud button { font: inherit; font-size: 0.95rem; padding: 0.4rem 0.9rem; cursor: pointer;
+                 background: transparent; color: #7fb7a4; border: 1px solid #7fb7a4; border-radius: 0; }
+  #stud button:hover, #stud button:focus-visible { background: #7fb7a4; color: #0d1321; }
+  #stud output { display: block; margin-top: 0.8rem; font-size: 0.9rem; font-style: italic; color: #6b7388;
+                 line-height: 1.5; min-height: 4.5em; }
+  @media screen and (prefers-color-scheme: light) {
+    #stud h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #stud p { color: #3d4353; }
+    #stud p.lede, #stud .small, #stud ol, #stud output { color: #6a6f7d; }
+    #stud p a { color: #2f6f5e; }
+    #stud ol { border-color: #cfc8b6; border-left-color: #8a6a1f; }
+    #stud li b { color: #1d2233; }
+    #stud li.home span, #stud li.home b { color: #8a6a1f; }
+    #stud button { color: #2f6f5e; border-color: #2f6f5e; }
+    #stud button:hover, #stud button:focus-visible { background: #2f6f5e; color: #fff; }
+  }
+  @media print {
+    #stud h2, #stud p, #stud p.lede, #stud .small, #stud ol, #stud li b, #stud li.home span, #stud li.home b,
+    #stud output { color: #000; border-color: #000; }
+    #stud ol { max-height: none; overflow: visible; }
+    #stud button { display: none; }
+  }
+</style>
+<h2>The stud book</h2>
+<p class="lede">A greeting may be arrived at without anyone writing it, provided somebody is willing to
+choose. This is the register of one such line, kept as these things are kept: only the ones that were
+bred from are entered.</p>
+<p>The founder of the line is eleven keys struck by nobody in particular, on the machine from
+<a href="#monkey">the back room</a>: the alphabet, small, and the long bar. It is handed to a hundred
+copyists. They are not good copyists. Each gets about one letter in twenty wrong, and when one of them
+gets a letter wrong it is wrong at random. Then a hundred sheets are laid out on a table, and the one
+that looks most like the greeting is kept, and the other ninety-nine are thanked.</p>
+<p>The one that was kept is handed to a hundred copyists.</p>
+<ol id="studbook" aria-label="the register: generation, the line kept, letters in place out of eleven">
+  <li><i>sire</i><span>           </span><i>not yet struck</i></li>
+</ol>
+<p><button type="button" id="studgo" hidden>found a line</button></p>
+<output id="studsays" for="studgo" aria-live="polite"></output>
+<noscript><p class="small">Without a script there are no copyists, and the founder is never struck. The
+register stays open at its first page, with nothing entered, which is how every stud book begins.</p></noscript>
+<p>No copyist ever improves a line on purpose. None of them has been told what is wanted, and most of what
+they do is damage. Every letter that arrives in its place got there as a mistake, and was simply not
+thrown away afterwards.</p>
+<p class="small">The breeder, it should be said, knew the greeting all along and could have written it
+down in the time it took to found the line. Nothing out of doors is bred this way; out there nobody holds
+the answer up against the sheets. All this shows is what choosing does to chance, which is to make it
+quick. The monkey, who is not chosen from, is still typing.</p>
+<script>
+  (function () {
+    var book = document.getElementById('studbook'), go = document.getElementById('studgo'),
+        says = document.getElementById('studsays');
+    if (!book || !go || !says) return;
+    var KEYS = 'abcdefghijklmnopqrstuvwxyz ', WANT = 'hello world', LITTER = 100, SLIP = 0.05;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        timer = 0, line = '', gen = 0, best = -1, lines = 0;
+    function key() { return KEYS.charAt(Math.floor(Math.random() * KEYS.length)); }
+    function score(s) { var n = 0; for (var i = 0; i < WANT.length; i++) if (s.charAt(i) === WANT.charAt(i)) n++; return n; }
+    function copy(s) {
+      var out = '';
+      for (var i = 0; i < s.length; i++) out += Math.random() < SLIP ? key() : s.charAt(i);
+      return out;
+    }
+    function enter(label, s, n) {
+      // Letters in their place are lit; the rest are left as the copyist left them.
+      var li = document.createElement('li'), a = document.createElement('i'), mid = document.createElement('span'),
+          z = document.createElement('i');
+      a.textContent = label;
+      for (var i = 0; i < s.length; i++) {
+        var ch = s.charAt(i);
+        if (ch === WANT.charAt(i)) { var b = document.createElement('b'); b.textContent = ch; mid.appendChild(b); }
+        else mid.appendChild(document.createTextNode(ch));
+      }
+      z.textContent = n + ' of ' + WANT.length;
+      li.appendChild(a); li.appendChild(mid); li.appendChild(z);
+      if (n === WANT.length) li.className = 'home';
+      book.appendChild(li);
+      book.scrollTop = book.scrollHeight;
+      lines++;
+    }
+    function breed() {
+      // One generation: a hundred copies, and the best of them. The parent is not kept on.
+      var pick = '', top = -1;
+      for (var i = 0; i < LITTER; i++) {
+        var kid = copy(line), n = score(kid);
+        if (n > top) { top = n; pick = kid; }
+      }
+      line = pick;
+      gen++;
+      // Only a generation that got somewhere is written up. The others happened, and are in the count.
+      if (top !== best) { best = top; enter(String(gen), line, top); }
+      return top === WANT.length || gen >= 5000;
+    }
+    function done() {
+      timer = 0;
+      go.textContent = 'found another line';
+      go.disabled = false;
+      if (best < WANT.length) { says.textContent = 'Five thousand generations and the line has not come true. This is not supposed to happen, and the breeder would like it kept quiet.'; return; }
+      var sheets = (gen * LITTER).toLocaleString('en-GB');
+      says.textContent = 'Generation ' + gen + ', and it breeds true. ' + sheets + ' sheets were copied, ' +
+        lines + ' are entered here, and not one was written by anybody who knew what it was for. ' +
+        'Unchosen, the same keys would want something like five and a half thousand million million sheets.';
+    }
+    function tick() {
+      if (breed()) { done(); return; }
+      timer = setTimeout(tick, 110);
+    }
+    go.hidden = false;
+    go.addEventListener('click', function () {
+      if (timer) return;
+      book.textContent = '';
+      line = ''; gen = 0; lines = 0;
+      for (var i = 0; i < WANT.length; i++) line += key();
+      best = score(line);
+      enter('sire', line, best);
+      // A founder that is already the greeting has happened to nobody. It is allowed for anyway.
+      if (best === WANT.length) { done(); return; }
+      go.disabled = true;
+      says.textContent = 'A hundred sheets to the generation. Only the generations that gained or lost a letter are written up.';
+      if (still) { while (!breed()) {} done(); return; }
+      timer = setTimeout(tick, 400);
+    });
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -41321,6 +41465,8 @@ the greeting will have been round the world without leaving home. It is used to 
   <dd class="late">anything said, taken on trust</dd>
   <dt>Stores, the visitor’s own, looked into, up</dt>
   <dd>the world’s, none</dd>
+  <dt class="late">Stud book, a, of one line, the founder struck at random, just above</dt>
+  <dd class="late">copyists in, a hundred, none of them told anything</dd>
   <dt class="late">Sunflower, a, seeded with the greeting thirty times over, just above</dt>
   <dd class="late">twelfth of a turn, a, tried on, declined by the plant</dd>
   <dt class="late">Sweep, a, of sixty-three squares of sea, just above</dt>
