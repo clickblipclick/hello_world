@@ -41982,6 +41982,79 @@ day comes through as it was, which the glazier did not intend and has stopped mi
   })();
 </script>
 </section>
+<section id="carbon">
+<style>
+  /* The carbon copy. The greeting typed once, hard, through a pad of five sheets with four black papers between
+     them. Nothing here moves and nothing is scripted: each sheet is the same two words, and what differs is how
+     much of the blow got down to it. The black papers are shown as well, since they are the only things in the
+     pad that kept a record of what they gave away. */
+  #carbon { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #carbon h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #carbon p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #carbon p.lede, #carbon .small { color: #6b7388; font-style: italic; }
+  #carbon .small { font-size: 0.85rem; }
+  #carbon ol { list-style: none; margin: 1.6rem 0 1.5rem; padding: 0; }
+  #carbon li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0 1rem; align-items: center; margin: 0 0 0.55rem; }
+  #carbon li > span { font-size: 0.8rem; font-variant: small-caps; letter-spacing: 0.06em; color: #6b7388;
+                      text-align: right; line-height: 1.25; }
+  /* A sheet. Typing paper for the top one, and the thin stuff underneath, which is why they grow greyer. */
+  #carbon li > b { display: block; font: 1.15rem/1 "Courier New", Courier, monospace; letter-spacing: 0.12em;
+                   padding: 0.85rem 1rem 0.8rem; background: #ece7d6; color: #1d2233; border-radius: 1px;
+                   box-shadow: 0 1px 0 #0006; white-space: nowrap; overflow: hidden; }
+  #carbon li > b i { font-style: normal; display: inline-block; }
+  /* What came through. Violet, as it always was, and softer and further out of true with every sheet. */
+  #carbon .c2 > b { background: #e3dfd0; }
+  #carbon .c2 > b i { color: #3b3a8c; opacity: 0.9; filter: blur(0.3px); transform: translate(0.5px, 0.5px); }
+  #carbon .c3 > b { background: #dcd8ca; }
+  #carbon .c3 > b i { color: #3b3a8c; opacity: 0.62; filter: blur(0.7px); transform: translate(1px, 1px) rotate(-0.3deg); }
+  #carbon .c4 > b { background: #d5d1c4; }
+  #carbon .c4 > b i { color: #3b3a8c; opacity: 0.36; filter: blur(1.2px); transform: translate(2px, 1.5px) rotate(0.4deg); }
+  #carbon .c5 > b { background: #cecabe; }
+  #carbon .c5 > b i { color: #3b3a8c; opacity: 0.15; filter: blur(1.9px); transform: translate(3px, 2px) rotate(-0.6deg); }
+  /* The black paper, held up to the light and seen from the side that did the work: the words are where the
+     black has gone, and they run the other way. */
+  #carbon .k > b { background: #14152a; color: #4b4d7a; box-shadow: inset 0 0 0 1px #23254a, 0 1px 0 #0006; }
+  #carbon .k > b i { transform: scaleX(-1); text-shadow: 0 0 1px #6f72b0; }
+  @media screen and (prefers-color-scheme: light) {
+    #carbon h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #carbon p { color: #3d4353; }
+    #carbon p.lede, #carbon .small, #carbon li > span { color: #6a6f7d; }
+    #carbon li > b { box-shadow: 0 0 0 1px #cfc8b6, 0 1px 2px #0002; }
+    #carbon .k > b { box-shadow: 0 1px 2px #0003; }
+  }
+  @media (forced-colors: active) { #carbon li > b { border: 1px solid; } }
+  @media print { #carbon h2, #carbon p, #carbon p.lede, #carbon .small, #carbon li > span { color: #000; border-color: #000; }
+                 #carbon ol { break-inside: avoid; }
+                 #carbon li > b { border: 1px solid #000; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+<h2>The carbon copy</h2>
+<p class="lede">Typed once, through five sheets. Everyone who asked for a copy was sent one. They were not
+all sent the same amount.</p>
+<p>There was a time when the only way to say a thing to five people was to hit it hard enough to go through
+four of them. The pad is made up with a black paper between each pair of white ones, squared off against
+the edge of the desk, and wound in. After that it is a matter of conviction. The greeting was struck with
+all that was available, and here is the pad, taken apart in the order it came out of the machine.</p>
+<ol translate="no">
+  <li><span>top copy</span><b><i>hello world</i></b></li>
+  <li class="k"><span>first carbon</span><b><i>hello world</i></b></li>
+  <li class="c2"><span>second sheet</span><b><i>hello world</i></b></li>
+  <li class="c3"><span>third sheet</span><b><i>hello world</i></b></li>
+  <li class="c4"><span>fourth sheet</span><b><i>hello world</i></b></li>
+  <li class="c5"><span>fifth sheet, for the file</span><b><i>hello world</i></b></li>
+</ol>
+<p>The top copy goes to whoever it was meant for, and is the only one in ink. The second goes to somebody
+who ought to know. The third goes to somebody who would be hurt not to. The fourth is sent to a department.
+The fifth is for the file, and it is the file's copy that is consulted, years afterwards, when anybody needs
+to be sure what was said; so that the record of the greeting is the sheet on which it can least be read.
+It says hello world. It has been taken on trust that it does.</p>
+<p>The black paper is kept too, though nobody asks for it. Hold it to a window and the words are there, the
+wrong way round, in light: each letter is a place the black has left. It is the only sheet in the pad
+that knows exactly what it gave, and it cannot be used again for anything else without saying so.</p>
+<p class="small">No correction was made, there having been no mistake. Had there been one it would have had
+to be made five times, with a different rubber for the bottom four, and the fifth sheet would have shown
+the correction more clearly than the word.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -42046,6 +42119,8 @@ day comes through as it was, which the glazier did not intend and has stopped mi
   <dt class="letter">C</dt>
   <dt>Capsule, a, buried in the reader's own ground, just above</dt>
   <dd>dug up early, <i>no entry</i></dd>
+  <dt>Carbon, four sheets of, struck through, just above</dt>
+  <dd>fifth copy, legibility of, taken on trust</dd>
   <dt>Chain, the, not to be broken, just above</dt>
   <dd>broken, <i>see</i> Later</dd>
   <dt>Chamber, a, of cold wet air, just above</dt>
