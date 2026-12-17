@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curriculum vitae · hello world</title>
+<meta name="description" content="The world has been in one position since the beginning and has written out its particulars, on one side of the paper, in case of another.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  p { line-height: 1.55; color: #b9b6ac; margin: 0 0 0.8rem; }
+  .lede, footer p { color: #6b7388; font-style: italic; }
+  .lede { margin-bottom: 2rem; }
+  /* The sheet itself: typed, on one side, with the margins a typewriter leaves when nobody has set them. */
+  .sheet { border: 1px solid #263048; padding: 1.6rem 1.4rem 1rem; font: 0.82rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  .sheet .name { font-size: 1.3rem; letter-spacing: 0.5em; text-align: center; color: #e8e6df; margin: 0; }
+  .sheet .where { text-align: center; color: #6b7388; margin: 0.3rem 0 0; }
+  .sheet h2 { font: inherit; letter-spacing: 0.22em; text-transform: uppercase; color: #d9cfa6;
+              border-bottom: 1px solid #263048; padding-bottom: 0.2rem; margin: 1.7rem 0 0.6rem; }
+  .sheet p { font: inherit; color: #b9b6ac; margin: 0 0 0.6rem; }
+  .sheet dl { margin: 0; display: grid; grid-template-columns: 8.5em 1fr; gap: 0.5rem 0.9rem; }
+  .sheet dt { color: #6b7388; }
+  .sheet dd { margin: 0; color: #b9b6ac; }
+  .sheet dd b { font-weight: normal; color: #e8e6df; }
+  .sheet ul { margin: 0; padding: 0 0 0 1.2em; color: #b9b6ac; }
+  .sheet li { margin: 0 0 0.3rem; }
+  /* Struck out with the x key, the only rubber a typewriter has. */
+  .sheet s { text-decoration: none; background: repeating-linear-gradient(90deg, currentColor 0 0.36em, transparent 0.36em 0.6em) center / 100% 1px no-repeat; color: #6b7388; }
+  .sheet .sig { margin: 1.8rem 0 0; color: #6b7388; }
+  .sheet .sig b { display: inline-block; font: italic 1.5rem Georgia, serif; color: #d9cfa6; transform: rotate(-3deg); margin-left: 0.6em; }
+  .clip { font-size: 0.85rem; color: #6b7388; font-style: italic; margin-top: 1rem; }
+  a { color: #7fb7a4; }
+  footer { margin-top: 2.4rem; border-top: 1px solid #263048; padding-top: 1.4rem; }
+  @media (max-width: 26rem) { .sheet dl { grid-template-columns: 1fr; gap: 0 0; } .sheet dd { margin: 0 0 0.6rem; } }
+  @media (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #23283a; }
+    h1, a { color: #2f6f5e; }
+    p, .sheet p, .sheet dd, .sheet ul { color: #3d4353; }
+    .sheet { background: #fbf8ef; border-color: #cfc8b4; }
+    .sheet .name, .sheet dd b { color: #1c2030; }
+    .sheet h2 { color: #8a6a1f; border-color: #cfc8b4; }
+    .sheet .sig b { color: #2f4a7a; }
+    .lede, footer p, .clip, .sheet dt, .sheet .where, .sheet s, .sheet .sig { color: #6a6f7d; }
+    footer { border-color: #cfc8b4; }
+  }
+  @media print {
+    body { background: #fff; }
+    main { padding: 0; max-width: none; }
+    h1, .lede, .clip, footer { display: none; }
+    .sheet { border: 0; padding: 0; background: none; }
+    .sheet *, .sheet .sig b { color: #000; border-color: #000; }
+  }
+</style>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Curriculum vitae</h1>
+<p class="lede">The world has held one position since the beginning and has never been asked how it came by it.
+It has written out its particulars all the same, on one side of the paper, as advised. It is not unhappy where it is.
+It would only like to know that it could.</p>
+
+<div class="sheet">
+<p class="name">world</p>
+<p class="where">second word &middot; after the space &middot; characters seven to eleven</p>
+
+<h2>Personal</h2>
+<dl>
+  <dt>Name</dt>
+  <dd><b>world.</b> No capital. One was never issued and the applicant has not felt the lack.</dd>
+  <dt>Also known as</dt>
+  <dd>World; WORLD; <s>, world</s>; world! (once, and not by choice).</dd>
+  <dt>Born</dt>
+  <dd>A moment after <i>hello</i>, the width of one space.</dd>
+  <dt>Shape</dt>
+  <dd>Round, from the front. The applicant has not been seen from any other side and makes no claim about it.</dd>
+  <dt>Dependants</dt>
+  <dd>One moon. An unknown number of commas. A ship, which would deny it.</dd>
+</dl>
+
+<h2>Position sought</h2>
+<p>Any in which a world is wanted. The applicant would consider coming first, for a change, but understands
+that this is not usually how it is done.</p>
+
+<h2>Employment</h2>
+<dl>
+  <dt>The beginning &ndash; present</dt>
+  <dd><b>Recipient of greeting.</b> Sole holder of the post. Duties: to be there when the greeting is made and
+      to go on being there afterwards. Greetings received, one. Greetings mislaid, none.</dd>
+  <dt>The same</dt>
+  <dd><b>Second word.</b> Responsible for the end of the phrase and for everything after it, of which there
+      has turned out to be a good deal. Worked closely with a space.</dd>
+  <dt>Shortly after &ndash; present</dt>
+  <dd><b>Turning.</b> East, without a break, unsupervised. Stopped on request and resumed without being
+      asked. Self-taught.</dd>
+  <dt>Various</dt>
+  <dd><b>Sitter.</b> For likenesses, a solid, a kit, a pattern in three colours and a set of bricks. Kept
+      still for none of them.</dd>
+</dl>
+
+<h2>Gaps in employment</h2>
+<p>None. The applicant has been told that the blank before its name will be asked about, and wishes to say now
+that it is not a gap. It is a colleague.</p>
+
+<h2>Education</h2>
+<p>None. Was spelled correctly at the first attempt and saw no reason to go on.</p>
+
+<h2>Skills</h2>
+<ul>
+  <li>Going round.</li>
+  <li>Being lit from one side, up and to the left, without turning to look.</li>
+  <li>Holding water, in tildes, to the edge and no further.</li>
+  <li>Five letters, all different. <s>(Hello cannot say the same.)</s></li>
+  <li>Taking a flag. Giving it back.</li>
+  <li>Typing: none. This sheet was done by somebody else and the applicant has been shown where to sign.</li>
+</ul>
+
+<h2>Languages</h2>
+<p>English, one word, fluent. Comma, by ear. Can be said in a great many others and answers to all of them.</p>
+
+<h2>Interests</h2>
+<p>Weather. Visitors, at a distance. The moon, at the usual one.</p>
+
+<h2>Reason for leaving last position</h2>
+<p>Has not left.</p>
+
+<h2>Referees</h2>
+<dl>
+  <dt>hello</dt>
+  <dd>Has known the applicant for the whole of its existence and stood next to it throughout. May be
+      approached at the top of the page. Will say what it always says.</dd>
+  <dt>The space</dt>
+  <dd>Has worked between the two since the first day. Declined to put anything in writing.</dd>
+</dl>
+
+<p class="sig">Signed, <b>o</b></p>
+</div>
+
+<p class="clip">A mark was asked for, and the applicant gave the one from its own middle, being the roundest
+it had. The sheet has not been sent anywhere. Nobody has advertised for a world; there was one already.</p>
+
+<footer>
+<p>If printed, this comes out on one side, as a sheet of this kind should, with the heading and these
+remarks left off.</p>
+<p><a href="./">Back to the world</a>, which is at work, as it has been all along.</p>
+</footer>
+</main>
+</body>
+</html>
