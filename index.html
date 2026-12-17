@@ -41396,6 +41396,147 @@ two ends have always thought the arrangement perfectly fair, having only one nei
   })();
 </script>
 </section>
+<section id="dandelion">
+<style>
+  /* The dandelion clock. Ten seeds round one head, a letter riding on each. Every breath takes some and
+     leaves some, and the number of breaths it takes to clear the head is the hour, by a rule older than
+     any other clock on this page. Where the seeds come down is next year's planting. */
+  #dandelion { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #dandelion h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #dandelion p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #dandelion p.lede, #dandelion small { color: #6b7388; font-style: italic; }
+  #dandelion small { display: block; font-size: 0.85rem; line-height: 1.5; min-height: 4.5em; margin: 0.9rem 0; }
+  #dandelion svg { display: block; width: 100%; max-width: 21rem; height: auto; margin: 1.4rem auto 1rem; overflow: visible; }
+  #dandelion .stalk { fill: none; stroke: #4f7f6c; stroke-width: 2.5; stroke-linecap: round; }
+  #dandelion .leaf { fill: #2c4a43; }
+  #dandelion .earth { stroke: #263048; stroke-width: 2; }
+  #dandelion .boss { fill: #8a8266; }
+  #dandelion .seed { transition: transform 2.6s cubic-bezier(0.3, 0.1, 0.3, 1); }
+  #dandelion .seed g { transition: transform 2.6s ease-in-out; }
+  #dandelion .seed line { stroke: #d9cfa6; stroke-width: 0.7; stroke-linecap: round; }
+  #dandelion .seed circle { fill: #8a8266; }
+  #dandelion .seed text { font: 15px Georgia, serif; fill: #e8e6df; text-anchor: middle; dominant-baseline: central; }
+  #dandelion button { display: block; margin: 0 auto; padding: 0.45rem 1.4rem; background: none; cursor: pointer;
+                      border: 1px solid #7fb7a4; border-radius: 2px; color: #7fb7a4;
+                      font: 0.85rem Georgia, serif; letter-spacing: 0.2em; text-transform: uppercase; }
+  #dandelion button:hover, #dandelion button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  @media (prefers-reduced-motion: reduce) { #dandelion .seed, #dandelion .seed g { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #dandelion h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #dandelion p { color: #3d4353; }
+    #dandelion p.lede, #dandelion small { color: #6a6f7d; }
+    #dandelion .stalk { stroke: #4b8a6f; }
+    #dandelion .leaf { fill: #7fae93; }
+    #dandelion .earth { stroke: #8a8577; }
+    #dandelion .seed line { stroke: #8a8577; }
+    #dandelion .seed text { fill: #1d2233; }
+    #dandelion button { border-color: #2f6f5e; color: #2f6f5e; }
+    #dandelion button:hover, #dandelion button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+  }
+  @media print { #dandelion h2, #dandelion p, #dandelion p.lede, #dandelion small { color: #000; border-color: #000; }
+                 #dandelion .seed text { fill: #000; } #dandelion .seed line, #dandelion .stalk, #dandelion .earth { stroke: #000; }
+                 #dandelion button { display: none; } #dandelion svg { break-inside: avoid; } }
+</style>
+<h2>The dandelion clock</h2>
+<p class="lede">Nobody planted it. It came up between two of the larger countries and was not thought worth pulling.</p>
+<p>It has flowered and gone over, and what is left is a round grey head of ten seeds, each hung from its own
+small parachute. Read clockwise from the top they say the usual thing. There is an old way of telling the time
+with one of these, which needs no sun, no spring and no winding: you blow, and count, and however many
+breaths it takes to clear the head is the hour.</p>
+<svg id="clockhead" viewBox="0 0 300 300" role="img" aria-label="a dandelion gone to seed, with ten seeds round its head, each carrying one letter of hello world">
+  <path class="leaf" d="M150 290 C 120 282, 96 262, 78 268 C 92 272, 96 280, 112 284 C 100 286, 92 284, 84 288 C 106 294, 130 294, 150 290 Z"/>
+  <path class="leaf" d="M150 290 C 178 280, 204 264, 224 272 C 210 274, 204 282, 190 284 C 202 288, 210 286, 216 290 C 194 295, 170 294, 150 290 Z"/>
+  <line class="earth" x1="6" y1="290" x2="294" y2="290"/>
+  <path class="stalk" d="M150 290 C 144 230, 156 160, 150 96"/>
+  <g id="seeds"></g>
+  <circle class="boss" cx="150" cy="95" r="8"/>
+</svg>
+<button type="button" id="puff">Blow</button>
+<small id="hour" aria-live="polite">Ten seeds, none of them gone. It is no o&#8217;clock.</small>
+<p>The method has a known fault, which is that the answer depends on the lungs of whoever is asking. Nobody
+has ever minded. The seeds do not go far on a world this size: they come down in the same bed, in whatever
+order they left, and the order they left in is what comes up there next year. A dandelion has no opinion
+about spelling.</p>
+<script>
+  (function () {
+    var bed = document.getElementById('seeds'), btn = document.getElementById('puff'),
+        says = document.getElementById('hour');
+    if (!bed || !btn || !says || !document.createElementNS) return;
+    var NS = 'http://www.w3.org/2000/svg', word = 'helloworld', CX = 150, CY = 95, R = 60;
+    var seeds = [], puffs = 0, landed = [], NAMES = ['no', 'one', 'two', 'three', 'four', 'five', 'six',
+        'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+    function el(name, attrs, parent) {
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      parent.appendChild(n);
+      return n;
+    }
+    function home(s) {
+      var a = s.at * Math.PI / 180;
+      s.g.style.transitionDelay = '0s';
+      s.g.style.transform = 'translate(' + (CX + R * Math.sin(a)).toFixed(1) + 'px,' +
+                            (CY - R * Math.cos(a)).toFixed(1) + 'px) rotate(' + s.at + 'deg)';
+      s.up.style.transform = 'rotate(' + (-s.at) + 'deg)';
+      s.gone = false;
+    }
+    for (var i = 0; i < word.length; i++) {
+      var g = el('g', { 'class': 'seed' }, bed), s = { g: g, at: i * 36, ch: word.charAt(i), gone: false };
+      el('line', { x1: 0, y1: 10, x2: 0, y2: 50 }, g);
+      el('line', { x1: 0, y1: 12, x2: -8, y2: 3 }, g);
+      el('line', { x1: 0, y1: 12, x2: 8, y2: 3 }, g);
+      el('circle', { cx: 0, cy: 50, r: 1.6 }, g);
+      s.up = el('g', {}, g);
+      el('text', { x: 0, y: 0 }, s.up).textContent = s.ch;
+      seeds.push(s);
+      home(s);
+    }
+    function fly(s, n) {
+      // Down into the bed, parachute uppermost, in the next free place from the left.
+      s.gone = true;
+      var slot = landed.length;
+      landed.push(s.ch);
+      s.g.style.transitionDelay = (n * 0.18) + 's';
+      s.up.style.transitionDelay = (n * 0.18) + 's';
+      s.g.style.transform = 'translate(' + (24 + slot * 28) + 'px,240px) rotate(' + (slot % 2 ? 4 : -4) + 'deg)';
+      s.up.style.transform = 'rotate(' + (slot % 2 ? -4 : 4) + 'deg)';
+    }
+    function time() {
+      var d = new Date(), h = d.getHours() % 12 || 12, m = d.getMinutes();
+      return { h: h, text: h + ':' + (m < 10 ? '0' : '') + m };
+    }
+    function blow() {
+      if (landed.length === word.length) {
+        // A year, more or less.
+        landed = []; puffs = 0;
+        for (var j = 0; j < seeds.length; j++) { seeds[j].up.style.transitionDelay = '0s'; home(seeds[j]); }
+        btn.textContent = 'Blow';
+        says.textContent = 'A year, give or take. It has come up again where it was, with all ten, and in the old order after all. It is no o\u2019clock.';
+        return;
+      }
+      puffs++;
+      var left = seeds.filter(function (s) { return !s.gone; }), went = 0;
+      left.forEach(function (s) { if (puffs >= 12 || Math.random() < 0.42) fly(s, went++); });
+      if (!went) fly(left[Math.floor(Math.random() * left.length)], went++);
+      var still = word.length - landed.length;
+      if (still) {
+        says.textContent = (puffs === 1 ? 'One breath' : NAMES[puffs].charAt(0).toUpperCase() + NAMES[puffs].slice(1) + ' breaths') +
+          ', and ' + NAMES[still] + (still === 1 ? ' seed is' : ' seeds are') + ' holding on. It is not ' +
+          NAMES[puffs] + ' o\u2019clock yet, then.';
+        return;
+      }
+      var now = time(), sown = landed.join('');
+      says.textContent = 'Clear in ' + NAMES[puffs] + '. By the dandelion it is ' + NAMES[puffs] + ' o\u2019clock. ' +
+        (now.h === puffs ? 'Your machine makes it ' + now.text + ', and so for once the two of them agree. '
+                         : 'Your machine makes it ' + now.text + ', but your machine has never grown anything. ') +
+        (sown === word ? 'They came down in the order they went up, which does not happen.'
+                       : 'Sown along the bed, left to right: \u201c' + sown + '\u201d. That is what is due up next year.');
+      btn.textContent = 'Wait a year';
+    }
+    btn.addEventListener('click', blow);
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -41481,6 +41622,8 @@ two ends have always thought the arrangement perfectly fair, having only one nei
   <dd class="late">second word of, too wide for the doorway</dd>
   <dd class="late">egg of, looked for in the other sections, <i>no entry</i></dd>
   <dt class="letter">D</dt>
+  <dt class="late">Dandelion, a, gone to seed, just above</dt>
+  <dd class="late">time told by, disputed, <i>see</i> Sundial</dd>
   <dt>Date slip, a, of eighteen squares, just above</dt>
   <dd>the thirty-first of June on, still out</dd>
   <dt>Dedication, the, a long way up, before the upkeep</dt>
