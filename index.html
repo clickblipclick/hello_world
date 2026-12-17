@@ -41200,6 +41200,108 @@ quick. The monkey, who is not chosen from, is still typing.</p>
   })();
 </script>
 </section>
+<section id="cave">
+<style>
+  /* The cave. Ten letters laid down by dripping water, five from the roof and five from the floor, one drop
+     at a time. The roof gets its word in order. The floor is built from the ground up, so it has to be given
+     its word last letter first, and does not know what it is spelling until the two meet in the middle. */
+  #cave { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #cave h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #cave p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #cave p.lede, #cave small { color: #6b7388; font-style: italic; }
+  #cave small { display: block; font-size: 0.85rem; line-height: 1.5; min-height: 3em; }
+  #cave pre { font-size: 1.1rem; line-height: 1.15; letter-spacing: 0; color: #6b7388; margin: 1.4rem 0 1.2rem;
+              text-align: center; overflow: hidden; }
+  #cave pre b { font-weight: normal; color: #e8e6df; }
+  #cave pre i { font-style: normal; color: #8fc7e0; }
+  @media screen and (prefers-color-scheme: light) {
+    #cave h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #cave p { color: #3d4353; }
+    #cave p.lede, #cave small, #cave pre { color: #6a6f7d; }
+    #cave pre b { color: #1d2233; }
+    #cave pre i { color: #2c6f93; }
+  }
+  @media print { #cave h2, #cave p, #cave p.lede, #cave small, #cave pre, #cave pre b, #cave pre i
+                 { color: #000; border-color: #000; } #cave pre { break-inside: avoid; } }
+</style>
+<h2>The cave</h2>
+<p class="lede">Under the sea there is rock, and in the rock there is a room nobody has been in.</p>
+<p>Water comes through the roof of it a drop at a time. Each drop has a very little of the world dissolved
+in it, and is honest about giving it back: some where it lets go, the rest where it lands. Three drops
+are enough to leave one letter behind. Real caves take a thousand years over a thumb's length; this one has
+been hurried, out of regard for your afternoon.</p>
+<pre id="grotto" role="img" aria-label="a cave drawn in characters. Letters hang from the roof and stand up from the floor, and a drop of water falls between them.">
+^v^~v^^v~^v^v~^^v^~v^
+          '          
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+_.-._.-~._.-._.~-._.-
+</pre>
+<small id="dripped" aria-live="off">One drop is hanging and has not fallen. The water is on the same current as the world.</small>
+<p>The roof is given its word the right way round, since what hangs grows from where it began. The floor
+grows upward, and so must be handed its word backwards, the last letter first, and trust that it will read
+properly once somebody taller looks down it. When the two meet there is no more room for a drop to fall
+through, and the water has to find another way of saying things.</p>
+<script>
+  (function () {
+    var pre = document.getElementById('grotto'), says = document.getElementById('dripped');
+    if (!pre || !says) return;
+    var ROOF = '^v^~v^^v~^v^v~^^v^~v^', FLOOR = '_.-._.-~._.-._.~-._.-', PAD = '          ';
+    var up = 'hello', down = 'dlrow', deep = up.length + down.length;
+    var hung = 0, stood = 0, drops = 0, drop = -1, wait = 0, timer = null;
+    function draw() {
+      var out = ROOF + '\n';
+      for (var i = 0; i < deep; i++) {
+        var c = ' ';
+        if (i < hung) c = '<b>' + up.charAt(i) + '</b>';
+        else if (i >= deep - stood) c = '<b>' + down.charAt(deep - 1 - i) + '</b>';
+        else if (i === drop) c = '<i>.</i>';
+        else if (i === hung && drop < 0) c = '<i>\'</i>';
+        out += PAD + c + PAD + '\n';
+      }
+      pre.innerHTML = out + FLOOR + '\n';
+    }
+    function report() {
+      var left = deep - hung - stood;
+      if (!left) {
+        says.textContent = drops + ' drops, and the column is closed. Read it from the roof down. The water runs down the outside of it now and leaves nothing legible.';
+      } else if (!hung) {
+        says.textContent = drops ? drops + (drops === 1 ? ' drop.' : ' drops.') + ' Nothing to show for it yet. This is normal for caves.' : 'The first drop is on its way.';
+      } else {
+        says.textContent = drops + ' drops. ' + hung + ' hanging, ' + stood + ' standing, and a gap of ' + left + ' between them, which is closing.';
+      }
+    }
+    function tick() {
+      if (hung + stood >= deep) { clearInterval(timer); timer = null; return; }
+      if (wait > 0) { wait--; return; }
+      drop = drop < 0 ? hung : drop + 1;
+      if (drop >= deep - stood) {
+        drop = -1; wait = 3; drops++;
+        /* every third drop sets a letter, turn and turn about: the roof first, then the floor */
+        if (drops % 3 === 0) { if (hung <= stood) hung++; else stood++; }
+        report();
+      }
+      draw();
+    }
+    function run(on) {
+      if (on && !timer && hung + stood < deep) timer = setInterval(tick, 230);
+      else if (!on && timer) { clearInterval(timer); timer = null; }
+    }
+    draw(); report();
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (seen) { run(seen[seen.length - 1].isIntersecting); }).observe(pre);
+    } else run(true);
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
