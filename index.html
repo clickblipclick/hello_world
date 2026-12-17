@@ -40716,6 +40716,183 @@ walk back has been charged to the reader ever since.</p>
 left, so the ox is standing at the right-hand edge of the page with the plough still in. Nobody has
 come for it.</p>
 </section>
+<section id="papermachine">
+<style>
+  /* The paper machine. A strip of squares, a head that sees one square at a time, and a table of rules:
+     the whole of a computer, as it was first described, before there was one. This one answers a single
+     question about whatever is written on its strip: does it read the same from both ends. It can hold
+     one letter in mind and nothing else. Without scripts the strip is shown as it was handed over. */
+  #papermachine { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #papermachine h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                     color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #papermachine p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #papermachine p.lede, #papermachine .small { color: #6b7388; font-style: italic; }
+  #papermachine .small { font-size: 0.85rem; }
+  #papermachine .strip { display: flex; justify-content: center; margin: 1.8rem 0 0; padding: 0; list-style: none;
+                         font: 1rem/1.9rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #papermachine .strip li { flex: 0 1 1.5rem; min-width: 0; height: 1.9rem; text-align: center;
+                            border: 1px solid #263048; border-left-width: 0; position: relative; }
+  #papermachine .strip li:first-child { border-left-width: 1px; }
+  #papermachine .strip li.gap { color: #4a5470; }
+  /* The head: a small mark under the one square that can be seen. */
+  #papermachine .strip li.seen { background: #162038; border-bottom-color: #7fb7a4; }
+  #papermachine .strip li.seen::after { content: "\25B4"; position: absolute; left: 0; right: 0; top: 1.7rem;
+                                        color: #7fb7a4; font-size: 0.8rem; }
+  #papermachine output { display: block; min-height: 3.2em; margin: 1.6rem 0 1rem; text-align: center;
+                         font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; }
+  #papermachine .works { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin: 0 0 1.8rem; }
+  #papermachine button, #papermachine input { font: 0.8rem ui-monospace, Menlo, Consolas, monospace;
+                         letter-spacing: 0.05em; color: #7fb7a4; background: none; border: 1px solid #7fb7a4;
+                         padding: 0.5em 1em; }
+  #papermachine button { cursor: pointer; }
+  #papermachine button:hover, #papermachine button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #papermachine button:disabled { opacity: 0.4; cursor: default; background: none; color: #7fb7a4; }
+  #papermachine input { width: 11rem; color: #d9cfa6; border-color: #263048; }
+  #papermachine input:focus-visible { outline: none; border-color: #7fb7a4; }
+  #papermachine table { border-collapse: collapse; margin: 0 auto 1.4rem; font-size: 0.85rem; line-height: 1.4;
+                        color: #b9b6ac; }
+  #papermachine th, #papermachine td { text-align: left; vertical-align: top; padding: 0.35rem 0.6rem;
+                                       border-top: 1px solid #263048; font-weight: normal; }
+  #papermachine th { color: #6b7388; font-style: italic; }
+  #papermachine tr.now td { color: #d9cfa6; }
+  #papermachine tr.now td:first-child { box-shadow: inset 2px 0 #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    #papermachine h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #papermachine p, #papermachine table { color: #3d4353; }
+    #papermachine p.lede, #papermachine .small, #papermachine th { color: #6a6f7d; }
+    #papermachine .strip { color: #5d4a1c; }
+    #papermachine .strip li, #papermachine th, #papermachine td { border-color: #cfc8b6; }
+    #papermachine .strip li.gap { color: #a9a492; }
+    #papermachine .strip li.seen { background: #e9e3d0; border-bottom-color: #2f6f5e; }
+    #papermachine .strip li.seen::after, #papermachine output { color: #2f6f5e; }
+    #papermachine button { color: #2f6f5e; border-color: #2f6f5e; }
+    #papermachine button:hover, #papermachine button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+    #papermachine button:disabled { background: none; color: #2f6f5e; }
+    #papermachine input { color: #5d4a1c; border-color: #cfc8b6; }
+    #papermachine tr.now td { color: #1c2230; }
+    #papermachine tr.now td:first-child { box-shadow: inset 2px 0 #2f6f5e; }
+  }
+  @media print { #papermachine h2, #papermachine p, #papermachine p.lede, #papermachine .small, #papermachine table,
+                 #papermachine th, #papermachine .strip, #papermachine output { color: #000; border-color: #000; }
+                 #papermachine .works { display: none; } #papermachine { break-inside: avoid; } }
+</style>
+<h2>The paper machine</h2>
+<p class="lede">A strip of squares, a mark to show which square is being looked at, and nine rules. It was
+   asked one question about the greeting and has gone to find out.</p>
+<ol class="strip" id="pm-strip" aria-label="the strip: a blank square, then h, e, l, l, o, a space, w, o, r, l, d, then a blank square">
+  <li class="gap">&middot;</li><li class="seen">h</li><li>e</li><li>l</li><li>l</li><li>o</li><li>&blank;</li><li>w</li><li>o</li><li>r</li><li>l</li><li>d</li><li class="gap">&middot;</li>
+</ol>
+<output id="pm-says" aria-live="polite">with scripts off the machine is a strip of paper and a table, which is
+  what it was to begin with. it can be worked by hand, with a pencil and a rubber.</output>
+<p class="works">
+  <button type="button" id="pm-step">one move</button>
+  <button type="button" id="pm-run">let it run</button>
+  <button type="button" id="pm-again">fresh strip</button>
+  <input type="text" id="pm-own" maxlength="15" autocomplete="off" spellcheck="false"
+         placeholder="your own strip" aria-label="something of your own to write on the strip, fifteen squares at most">
+</p>
+<table id="pm-table">
+  <tr><th>when it is</th><th>and sees</th><th>it does this</th></tr>
+  <tr data-rule="a"><td>starting</td><td>a letter</td><td>rubs it out, keeps it in mind, steps right</td></tr>
+  <tr data-rule="b"><td>starting</td><td>a blank</td><td>stops. the same both ways</td></tr>
+  <tr data-rule="c"><td>carrying</td><td>anything written</td><td>steps right</td></tr>
+  <tr data-rule="d"><td>carrying</td><td>a blank</td><td>steps back left, ready to compare</td></tr>
+  <tr data-rule="e"><td>comparing</td><td>the letter in mind</td><td>rubs it out, steps left, goes home</td></tr>
+  <tr data-rule="f"><td>comparing</td><td>a blank</td><td>stops. the same both ways</td></tr>
+  <tr data-rule="g"><td>comparing</td><td>any other letter</td><td>stops. not the same</td></tr>
+  <tr data-rule="h"><td>going home</td><td>anything written</td><td>steps left</td></tr>
+  <tr data-rule="i"><td>going home</td><td>a blank</td><td>steps right, and is starting again</td></tr>
+</table>
+<p>The question was whether the greeting reads the same from both ends. You can see that it does not.
+You saw it before you had finished reading the question, because you can look at both ends of a thing at
+once. The machine cannot. It sees one square. To compare the first letter with the last it must pick the
+first one up, walk the length of the strip with it, find the end by falling off it, step back, and look.</p>
+<p>It has nowhere to put the letter while it walks. What it has instead is a different way of carrying
+for each letter there is: carrying an h is one state of mind and carrying an e is another, and the table
+above folds them all into one line out of kindness to the paper. That is the whole of its memory. It
+does not know how long the strip is, or that it has been along it before.</p>
+<p>This is all a computer was, when the word still meant a person with a pencil: it was shown, in 1936,
+that a strip, a head and a table are enough for anything that can be worked out at all. Everything else
+on this page is being done by one of these, with a very long table, very fast. Give it a strip of your
+own. It is fond of <i>level</i> and has no opinion of anything else.</p>
+<p class="small">On the greeting it stops after thirteen moves, twelve of them spent getting there. It
+does not put the h back. Nothing in the table says to.</p>
+<script>
+  // The strip grows a blank square at either end as the head needs one. A space is a mark like any
+  // other and is shown as one; only an empty square is blank.
+  (function () {
+    var strip = document.getElementById('pm-strip'), says = document.getElementById('pm-says'),
+        stepB = document.getElementById('pm-step'), runB = document.getElementById('pm-run'),
+        againB = document.getElementById('pm-again'), own = document.getElementById('pm-own'),
+        table = document.getElementById('pm-table');
+    if (!strip || !says || !stepB || !runB || !againB || !own || !table) return;
+    var text = 'hello world', tape, at, mind, held, moves, done, timer = null;
+    function name(c) { return c === ' ' ? 'a space' : c; }
+    function draw(rule, line) {
+      while (strip.firstChild) strip.removeChild(strip.firstChild);
+      for (var i = 0; i < tape.length; i++) {
+        var li = document.createElement('li'), c = tape[i];
+        li.textContent = c === null ? '\u00B7' : c === ' ' ? '\u2423' : c;
+        if (c === null) li.className = 'gap';
+        if (i === at) li.className += ' seen';
+        strip.appendChild(li);
+      }
+      var rows = table.rows;
+      for (var r = 1; r < rows.length; r++) rows[r].className = rows[r].getAttribute('data-rule') === rule ? 'now' : '';
+      says.textContent = line;
+      stepB.disabled = runB.disabled = done;
+    }
+    function fresh() {
+      if (timer) { clearInterval(timer); timer = null; }
+      tape = [null].concat(text.split(''), [null]);
+      at = 1; mind = 'starting'; held = null; moves = 0; done = false;
+      runB.textContent = 'let it run';
+      draw('', 'starting. nothing in mind. no moves made.');
+    }
+    function tally() { return moves + (moves === 1 ? ' move.' : ' moves.'); }
+    function step() {
+      if (done) return;
+      var c = tape[at], rule, line;
+      moves++;
+      if (mind === 'starting') {
+        if (c === null) { rule = 'b'; done = true; line = 'stopped. it reads the same both ways. ' + tally(); }
+        else { rule = 'a'; held = c; tape[at] = null; at++; mind = 'carrying';
+               line = 'carrying ' + name(held) + ' to the far end. ' + tally(); }
+      } else if (mind === 'carrying') {
+        if (c === null) { rule = 'd'; at--; mind = 'comparing'; line = 'fell off the end. stepping back with ' + name(held) + '. ' + tally(); }
+        else { rule = 'c'; at++; line = 'carrying ' + name(held) + ' to the far end. ' + tally(); }
+      } else if (mind === 'comparing') {
+        if (c === null) { rule = 'f'; done = true; line = 'stopped. it reads the same both ways. ' + tally(); }
+        else if (c === held) { rule = 'e'; tape[at] = null; at--; mind = 'going home'; held = null;
+                               line = 'a match. both rubbed out. going home. ' + tally(); }
+        else { rule = 'g'; done = true;
+               line = 'stopped. it had ' + name(held) + ' in mind and found ' + name(c) + '. not the same. ' + tally(); }
+      } else {
+        if (c === null) { rule = 'i'; at++; mind = 'starting'; line = 'home. starting again on what is left. ' + tally(); }
+        else { rule = 'h'; at--; line = 'going home. ' + tally(); }
+      }
+      if (at < 0) { tape.unshift(null); at = 0; }
+      if (at >= tape.length) tape.push(null);
+      if (done && timer) { clearInterval(timer); timer = null; runB.textContent = 'let it run'; }
+      draw(rule, line);
+    }
+    stepB.addEventListener('click', step);
+    runB.addEventListener('click', function () {
+      if (timer) { clearInterval(timer); timer = null; runB.textContent = 'let it run'; return; }
+      runB.textContent = 'hold it there';
+      step();
+      if (!done) timer = setInterval(step, 420);
+    });
+    againB.addEventListener('click', fresh);
+    own.addEventListener('input', function () {
+      var t = own.value.toLowerCase().replace(/[^a-z ]/g, '').slice(0, 15);
+      text = t || 'hello world';
+      fresh();
+    });
+    fresh();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
