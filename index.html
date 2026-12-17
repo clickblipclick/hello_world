@@ -40645,6 +40645,77 @@ so she is carrying the water she floats in. The inspector was shown this and wen
   })();
 </script>
 </section>
+<section id="plough">
+<style>
+  /* The ploughed paragraph. One paragraph set boustrophedon, as the ox turns: the first line runs left to
+     right, the next comes back right to left with its letters turned to face the way they travel, and so
+     on down. Each line is a block of its own, pulled out to both margins, and every second one is simply
+     looked at from behind. Nothing is scripted. A machine reading it aloud is given it straight. */
+  #plough { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #plough h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #plough p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #plough p.lede, #plough .small { color: #6b7388; font-style: italic; }
+  #plough .small { font-size: 0.85rem; }
+  #plough .field { max-width: 17.5rem; margin: 1.8rem auto 0.5rem; font-size: 1.05rem; line-height: 1.7;
+                   color: #d9cfa6; }
+  #plough .field span { display: block; white-space: nowrap; text-align: justify; text-align-last: justify;
+                        transition: transform 0.9s ease-in-out; }
+  /* The turn at the headland. */
+  #plough .field span:nth-child(even) { transform: scaleX(-1); }
+  #plough input:checked ~ .field span { transform: none; }
+  #plough .last { max-width: 17.5rem; margin: 0 auto 1.6rem; font-size: 1.05rem; line-height: 1.7;
+                  letter-spacing: 0.04em; color: #e8e6df; }
+  #plough label { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; cursor: pointer; }
+  #plough input { accent-color: #7fb7a4; margin: 0 0.5em 0 0; cursor: pointer; }
+  @media (max-width: 22rem) { #plough .field, #plough .last { font-size: 0.92rem; } }
+  @media (prefers-reduced-motion: reduce) { #plough .field span { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #plough h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #plough p { color: #3d4353; }
+    #plough p.lede, #plough .small { color: #6a6f7d; }
+    #plough .field { color: #5d4a1c; }
+    #plough .last { color: #1c2230; }
+    #plough label { color: #2f6f5e; }
+    #plough input { accent-color: #2f6f5e; }
+  }
+  @media print { #plough h2, #plough p, #plough p.lede, #plough .small, #plough .field, #plough .last { color: #000; border-color: #000; }
+                 #plough input, #plough label { display: none; } #plough { break-inside: avoid; } }
+</style>
+<h2>The ploughed paragraph</h2>
+<p class="lede">Read the first line as usual. At the end of it, do not go back. Come down one and return.</p>
+<input type="checkbox" id="unyoked"><label for="unyoked">unyoke the ox and set it the modern way</label>
+<p class="field">
+  <span>this is set the way a field is</span>
+  <span>ploughed. the ox goes to the end</span>
+  <span>of its furrow and is not walked</span>
+  <span>back to begin again, since that</span>
+  <span>is a furrow&rsquo;s worth of walking</span>
+  <span>with nothing turned. it comes</span>
+  <span>round where it stands, and the</span>
+  <span>letters come round with it so</span>
+  <span>as to face the way they are</span>
+  <span>going. the eye does the same,</span>
+  <span>and is spared the long walk home</span>
+  <span>to the left margin: a walk it</span>
+  <span>has made some thousands of times</span>
+  <span>on this page already and not</span>
+  <span>once been thanked for. only the</span>
+  <span>greeting is spared the turn. it</span>
+  <span>fits in a single furrow, so:</span>
+</p>
+<p class="last">hello world</p>
+<p>The oldest stone inscriptions in Greek are cut like this, and nobody then thought it odd. It was the
+other way that needed explaining: writing every line from the same side means lifting the hand, or the
+chisel, or the eye, and carrying it back across the whole width of the work with nothing to show for
+the journey. The word for the older way is nine parts ox. The ox would not have known it was writing.</p>
+<p>It takes about four furrows to stop being difficult, and after that the returning lines are only
+slow. They were dropped anyway, in favour of a margin everybody could agree to start from, and the
+walk back has been charged to the reader ever since.</p>
+<p class="small">Seventeen furrows and the greeting. The field ends on a line that runs out from the
+left, so the ox is standing at the right-hand edge of the page with the plough still in. Nobody has
+come for it.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -40853,6 +40924,8 @@ so she is carrying the water she floats in. The inspector was shown this and wen
   <dd>reputed by whom, <i>not found</i></dd>
   <dt class="late">Owl, an, got in at once, just above</dt>
   <dd class="late">one of a hundred and twenty; <i>and see</i> World</dd>
+  <dt class="late">Ox, an, left standing at the right-hand edge, just above</dt>
+  <dd class="late">furrows turned by, seventeen</dd>
   <dt class="letter">P</dt>
   <dt>Pegs, three, discs carried between, just above</dt>
   <dd>priests at, not asked to read</dd>
