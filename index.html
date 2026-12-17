@@ -42055,6 +42055,101 @@ that knows exactly what it gave, and it cannot be used again for anything else w
 to be made five times, with a different rubber for the bottom four, and the fifth sheet would have shown
 the correction more clearly than the word.</p>
 </section>
+<section id="ridged">
+<style>
+  /* The ridged card. Two words cut into strips and laid alternately under a sheet of small ridges, so that
+     each is shown to one side of the room only. The slider leans the card; nothing else moves. */
+  #ridged { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #ridged h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #ridged p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #ridged p.lede, #ridged .small { color: #6b7388; font-style: italic; }
+  #ridged .small { font-size: 0.85rem; }
+  #ridged figure { margin: 1.6rem 0 1.4rem; }
+  #ridged .card { --lean: 0.5; --pitch: 6px; position: relative; height: 7rem; border-radius: 3px; overflow: hidden;
+                  background: #070a14; box-shadow: 0 0 0 1px #263048, 0 2px 6px #0008;
+                  transform: perspective(40rem) rotateY(calc((var(--lean) - 0.5) * -36deg)); transition: transform 0.15s; }
+  #ridged .card b { position: absolute; inset: 0; display: grid; place-items: center; font: bold 3.6rem/1 ui-monospace,
+                    Menlo, Consolas, monospace; letter-spacing: 0.14em; text-indent: 0.14em; }
+  /* Each word is let through its own share of every ridge, and the shares add up to the ridge. */
+  #ridged .card .l { color: #d9cfa6;
+    -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(var(--pitch) * (1 - var(--lean))), #0000 0 var(--pitch));
+            mask-image: repeating-linear-gradient(90deg, #000 0 calc(var(--pitch) * (1 - var(--lean))), #0000 0 var(--pitch)); }
+  #ridged .card .r { color: #7fb7a4;
+    -webkit-mask-image: repeating-linear-gradient(90deg, #0000 0 calc(var(--pitch) * (1 - var(--lean))), #000 0 var(--pitch));
+            mask-image: repeating-linear-gradient(90deg, #0000 0 calc(var(--pitch) * (1 - var(--lean))), #000 0 var(--pitch)); }
+  /* The ridges themselves: a little shine down one flank of each, and no more than that. */
+  #ridged .card::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(90deg, #fff1 0 1px, #0000 1px calc(var(--pitch) - 1px), #0005 0 var(--pitch)); }
+  #ridged label { display: grid; grid-template-columns: auto 1fr auto; gap: 0 0.8rem; align-items: center; margin-top: 1.1rem;
+                  font-size: 0.8rem; font-variant: small-caps; letter-spacing: 0.06em; color: #6b7388; }
+  #ridged input { width: 100%; margin: 0; accent-color: #7fb7a4; }
+  #ridged output { display: block; min-height: 1.5em; margin-top: 0.7rem; font-size: 0.9rem; font-style: italic; color: #6b7388; }
+  @media (prefers-reduced-motion: reduce) { #ridged .card { transition: none; transform: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #ridged h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #ridged p { color: #3d4353; }
+    #ridged p.lede, #ridged .small, #ridged label, #ridged output { color: #6a6f7d; }
+    #ridged input { accent-color: #2f6f5e; }
+  }
+  @media (forced-colors: active) { #ridged .card { border: 1px solid; } #ridged .card::after { display: none; } }
+  @media print { #ridged h2, #ridged p, #ridged p.lede, #ridged .small { color: #000; border-color: #000; }
+                 #ridged figure { break-inside: avoid; } #ridged label, #ridged output { display: none; }
+                 #ridged .card { transform: none; box-shadow: none; border: 1px solid #000;
+                                 print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+<h2>The ridged card</h2>
+<p class="lede">The kind given away with cereal. From one side of the room it says one thing, and from the
+other side the other. It has never said both to anybody.</p>
+<p>The greeting was cut in two at the space, which was thrown away, and each half was sliced lengthwise into
+strips narrower than a pencil line. The strips were laid down turn and turn about, hello, world, hello,
+world, and a sheet of clear ridges was pressed over the top, one ridge to each pair. A ridge is a very small
+lens with an opinion about where you are standing. It shows you the strip on your side and keeps the other
+one to itself.</p>
+<figure>
+  <div class="card" id="ridge" role="img" aria-label="a ridged card, held square on: hello and world, each showing through every other strip, neither readable" translate="no">
+    <b class="l" aria-hidden="true">hello</b><b class="r" aria-hidden="true">world</b>
+  </div>
+  <label><span>from the left</span><input id="lean" type="range" min="0" max="100" value="50" step="1"
+         aria-label="where you are standing, from the left of the card to the right of it"><span>from the right</span></label>
+  <output id="stood" for="lean">Held square on. Both words are present and neither can be read.</output>
+</figure>
+<p>Square on is where the card is always held when it is first picked up, and it is the one place from which
+it does not work. Both words are there in equal parts, laid through each other like two combs, and the eye
+takes neither. This is the nearest the card comes to saying the whole of it, and it is the only position in
+which it says nothing. A step to the left mends it. So does a step to the right, differently.</p>
+<p>Two people may read it at once, one at each elbow, and will not agree afterwards on what it said. Each
+is right. They have been greeted and told what was being greeted respectively, and it would take the two
+of them, comparing notes on the way home, to put together what anyone gets from the top of this page for
+nothing.</p>
+<p class="small">The space is not on the card. There was no side to show it from. It is thought to be in
+the box still, with the cereal.</p>
+<script>
+  (function () {
+    var card = document.getElementById('ridge'), lean = document.getElementById('lean'),
+        stood = document.getElementById('stood');
+    if (!card || !lean || !stood) return;
+    // Where the reader is said to be standing, and what the card is prepared to show from there.
+    function where(v) {
+      if (v === 0) return ['hello, and nothing else', 'From the far left. It says hello. You would not know from here that there was more.'];
+      if (v === 100) return ['world, and nothing else', 'From the far right. It says world. It does not say to whom.'];
+      if (v < 30) return ['hello, with a little of world showing through', 'Well to the left. Hello, with something green behind it that has not yet been made out.'];
+      if (v > 70) return ['world, with a little of hello showing through', 'Well to the right. World, with a pale word still going out behind it.'];
+      if (v < 47) return ['mostly hello, crossed with world', 'A little to the left. Hello is winning. World has not conceded.'];
+      if (v > 53) return ['mostly world, crossed with hello', 'A little to the right. World is winning. Hello is still being said underneath.'];
+      return ['hello and world, each showing through every other strip, neither readable', 'Held square on. Both words are present and neither can be read.'];
+    }
+    function set() {
+      var v = +lean.value, w = where(v);
+      card.style.setProperty('--lean', (v / 100).toFixed(2));
+      card.setAttribute('aria-label', 'a ridged card: ' + w[0]);
+      stood.textContent = w[1];
+    }
+    lean.addEventListener('input', set);
+    set();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -42222,6 +42317,8 @@ the correction more clearly than the word.</p>
   <dt class="late">Inverted commas, twelve pairs of, none written down, just above</dt>
   <dd class="late">copied out with the greeting, <i>not found</i></dd>
   <dt class="letter">L</dt>
+  <dt>Lens, a very small, with an opinion, just above</dt>
+  <dd>held square on, of no use</dd>
   <dt>Line, the load, painted on the one side there is, just above</dt>
   <dd>ring of, still dry</dd>
   <dt>Lamp, a, hung where a man was expected, just above</dt>
