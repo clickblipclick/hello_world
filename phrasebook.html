@@ -49,6 +49,51 @@
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
   }
 </style>
+<style>
+  /* The pocket edition. A phrasebook is the one book meant to be taken out in the street, and this one could
+     only be read on a lit glass in the dark. Asked for on paper it now comes out the size of a coat pocket,
+     black on white, numbered at the foot, with the box and the button left behind (paper cannot be typed
+     into) and a few ruled lines put in at the back instead, which the glass edition has no use for. */
+  .pocket { display: none; }
+  @page { size: 105mm 148mm; margin: 11mm 9mm 13mm;
+          @bottom-center { content: counter(page); font: italic 8pt Georgia, serif; color: #000; } }
+  @page :first { @bottom-center { content: none; } }
+  @media print {
+    body { background: #fff; color: #000; font-size: 9pt; }
+    main { max-width: none; padding: 0; }
+    h1 { color: #000; font-size: 13pt; text-align: center; margin: 34mm 0 3mm; }
+    h1 + .lede { text-align: center; break-after: page; }
+    h2 { color: #000; font-size: 11pt; margin: 6mm 0 2mm; border-bottom: 0.3pt solid #000; padding-bottom: 1mm;
+         break-after: avoid; }
+    .lede, td, .tr, .tr b, #talk b, #talk small, #loss, #doubt, #back, footer { color: #000; }
+    .lede { margin-bottom: 3mm; orphans: 2; widows: 2; }
+    td { padding: 0.8mm 0; }
+    td.g, #said, #back i { color: #000; font-size: 8.5pt; }
+    td.g { padding-right: 3mm; }
+    #said, #back { font-size: 10pt; min-height: 0; }
+    #loss, #doubt { min-height: 0; }
+    tr, .tr { break-inside: avoid; }
+    label, input, button { display: none; }
+    a { color: #000; text-decoration: none; }
+    footer a { display: none; }
+    .pocket { display: block; break-inside: avoid; }
+    .pocket p { font-style: italic; line-height: 1.5; margin: 0 0 2mm; }
+    .pocket i { display: block; height: 8mm; border-bottom: 0.3pt solid #000; }
+    .pocket i::before { content: attr(data-g); font: normal 8.5pt ui-monospace, Menlo, Consolas, monospace; line-height: 8mm; }
+    footer { margin-top: 6mm; text-align: center; }
+  }
+  /* And read by day, on a glass that keeps daylight hours, it is given a page the colour of one. */
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f4f0e6; color: #23283a; }
+    h1, a, button { color: #2f6f5e; }
+    .lede, label, #loss, #doubt, footer, .tr b, #talk b, #talk small { color: #6a6f7d; }
+    td, .tr { color: #3d4353; }
+    td.g, #said, #back i { color: #7a5a14; }
+    #back, input { color: #23283a; }
+    input, button { border-color: #cfc8b6; }
+    input:focus, button:hover, button:focus-visible { border-color: #2f6f5e; }
+  }
+</style>
 </head>
 <body>
 <main>
@@ -361,7 +406,16 @@ only heard it said, by visitors, over water.</p>
 <p id="doubt"></p>
 <button id="again" type="button">Ask another local</button>
 
+<div class="pocket">
+<h2>Phrases met on the way</h2>
+<p>For the traveller&rsquo;s own. The first is entered already, having been met before setting out. The
+pencil is not supplied; see under <span translate="no">*~o:.~</span>, which is pencil and, for once, nothing else.</p>
+<i data-g=":~~~o  oo~~#"></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+
 <footer>The language has no word for "elsewhere", though it has a character for it.
+There is a pocket edition. Ask your machine to print this page and it is what comes out: smaller, numbered,
+and ruled at the back for phrases of your own, which is more than the glass allows.
 <a href="./">Back to the world.</a></footer>
 </main>
 <script>
