@@ -41302,6 +41302,100 @@ through, and the water has to find another way of saying things.</p>
   })();
 </script>
 </section>
+<section id="terrace">
+<style>
+  /* The terrace. Ten houses in a row with a letter in each front window, wired by one man in one afternoon:
+     every switch works its own lamp and the lamp on either side. It can always be got right from anywhere,
+     which is a fact about rows of ten and not about the electrician. */
+  #terrace { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #terrace h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #terrace p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #terrace p.lede, #terrace small { color: #6b7388; font-style: italic; }
+  #terrace small { display: block; font-size: 0.85rem; line-height: 1.5; min-height: 3em; }
+  #terrace-row { display: flex; gap: 2px; margin: 1.6rem 0 1.1rem; border-bottom: 2px solid #263048; }
+  #terrace-row button { flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer;
+                        color: inherit; font: inherit; }
+  #terrace-row svg { display: block; width: 100%; height: auto; }
+  #terrace-row .wall { fill: #1a2236; }
+  #terrace-row .roof { fill: #263048; }
+  #terrace-row .pane { fill: #0d1321; transition: fill 0.25s; }
+  #terrace-row text { font: 13px Georgia, serif; fill: #0d1321; text-anchor: middle; opacity: 0; transition: opacity 0.25s; }
+  #terrace-row [aria-pressed="true"] .pane { fill: #e9c46a; }
+  #terrace-row [aria-pressed="true"] text { opacity: 1; }
+  #terrace-row button:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 1px; }
+  @media screen and (prefers-color-scheme: light) {
+    #terrace h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #terrace p { color: #3d4353; }
+    #terrace p.lede, #terrace small { color: #6a6f7d; }
+    #terrace-row { border-color: #8a8577; }
+    #terrace-row .wall { fill: #b9b2a0; }
+    #terrace-row .roof { fill: #8a8577; }
+    #terrace-row .pane { fill: #3d4353; }
+    #terrace-row [aria-pressed="true"] .pane { fill: #f3d27a; }
+    #terrace-row text { fill: #1d2233; }
+  }
+  @media print { #terrace h2, #terrace p, #terrace p.lede, #terrace small { color: #000; border-color: #000; }
+                 #terrace-row { break-inside: avoid; } }
+</style>
+<h2>The terrace</h2>
+<p class="lede">There is a street on the world with ten houses on it, all on the one side, facing the sea.</p>
+<p>Somebody lives in each, and each has a letter standing in the front window where another house would keep
+a plant. After dark the letters cannot be read from the road unless the lamp behind them is on. The lamps
+were wired by one man in one afternoon, and he ran the wire the short way: a switch in any house works the
+lamp in that house and the lamp next door on either side. Nobody has had him back.</p>
+<div id="terrace-row" role="group" aria-label="ten houses in a row. Each is a switch for its own lamp and its neighbours' lamps."></div>
+<small id="terrace-said" aria-live="polite">All ten are dark. Press a house to try its switch.</small>
+<p>The street can be read from end to end on four switches, if they are the right four. The people at the
+two ends have always thought the arrangement perfectly fair, having only one neighbour each to answer for.</p>
+<aside class="pencil"><span>got nine lit and stood in the road a while. nine is a different street.</span></aside>
+<script>
+  (function () {
+    var row = document.getElementById('terrace-row'), said = document.getElementById('terrace-said');
+    if (!row || !said) return;
+    var word = 'helloworld', lit = [], doors = [], goes = 0, i;
+    function house(n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<svg viewBox="0 0 30 46" aria-hidden="true" focusable="false">' +
+        '<path class="roof" d="M0 16 L15 3 L30 16 Z"/><rect class="roof" x="21" y="2" width="4" height="9"/>' +
+        '<rect class="wall" x="1" y="16" width="28" height="30"/>' +
+        '<rect class="pane" x="7" y="21" width="16" height="17"/>' +
+        '<text x="15" y="34.5">' + word.charAt(n) + '</text></svg>';
+      b.addEventListener('click', function () { press(n); });
+      row.appendChild(b);
+      return b;
+    }
+    function show() {
+      for (var k = 0; k < word.length; k++) {
+        doors[k].setAttribute('aria-pressed', lit[k] ? 'true' : 'false');
+        doors[k].setAttribute('aria-label', 'house ' + (k + 1) + ', lamp ' + (lit[k] ? 'on, showing the letter ' + word.charAt(k) : 'off'));
+      }
+    }
+    function press(n) {
+      for (var k = n - 1; k <= n + 1; k++) if (k >= 0 && k < word.length) lit[k] = !lit[k];
+      goes++;
+      show();
+      var on = 0, seen = '';
+      for (k = 0; k < word.length; k++) { if (lit[k]) on++; seen += lit[k] ? word.charAt(k) : '\u00b7'; }
+      var tries = goes + (goes === 1 ? ' switch' : ' switches');
+      if (on === word.length) {
+        said.textContent = goes === 4
+          ? 'Four switches and the whole street is lit. It says hello world to the sea, which is the only thing opposite.'
+          : tries + ', and the whole street is lit. It says hello world to the sea. It can be done in four from dark, but the sea does not count.';
+        goes = 0;
+      } else if (!on) {
+        said.textContent = tries + ', and all ten are dark again. The street has gone to bed.';
+        goes = 0;
+      } else {
+        said.textContent = tries + '. ' + on + ' lit. From the road it reads \u201c' + seen.slice(0, 5) + ' ' + seen.slice(5) + '\u201d.';
+      }
+    }
+    for (i = 0; i < word.length; i++) { lit.push(false); doors.push(house(i)); }
+    show();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
