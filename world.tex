@@ -1,0 +1,56 @@
+% hello world, for setting in type.
+%
+%   pdflatex world
+%   pdflatex world
+%
+% Twice. That is not a slip. A page set this way is not allowed to
+% know, the first time through, what it will say further down: it sets
+% what it has, leaves two question marks standing where the rest is to
+% go, and writes itself a note on the way out. The second time it reads
+% the note before it begins, and the question marks are not needed.
+%
+% So the first sheet says hello to something it has not met, and says
+% so in the margin of the log. The second says it to the world. Nothing
+% in this file changes between the two. Only what the page had been
+% told when it started.
+
+\documentclass[12pt]{article}
+\pagestyle{empty}
+
+\makeatletter
+
+% What stands in for the world until there is word of one.
+\newcommand\unmet{\textbf{??}}
+\newcommand\theworld{\textbf{??}}
+
+% On the way out: own up, if it was not met, and leave the note.
+\AtEndDocument{%
+  \ifx\theworld\unmet
+    \@latex@warning@no@line{There was an undefined world.
+      Rerun to get the greeting right}%
+  \fi
+  \immediate\write\@auxout{\gdef\string\theworld{world}}%
+}
+
+\makeatother
+
+\begin{document}
+
+% Nothing above it and nothing below, so it is held in the middle of
+% the sheet by two equal springs. No title: it would only be the same
+% two words again, larger. No author. No date, the page having no
+% opinion on when it is.
+\null\vfill
+\begin{center}
+  \Large hello \theworld
+\end{center}
+\vfill\null
+
+\end{document}
+
+% Nothing after the end is read. This is the one place in the file
+% where a thing may be said and be certain of not being set.
+%
+% The note is kept in world.aux, beside this. Throw it away and the
+% page goes back to not having been told. It will greet the question
+% marks again exactly as warmly as it did before.
