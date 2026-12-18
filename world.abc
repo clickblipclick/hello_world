@@ -1,0 +1,31 @@
+%abc-2.1
+% The score on the main page, copied out fair for carrying off.
+% Any program that reads tunes written in letters will open this, draw it
+% on a proper stave, and play it if asked. It takes four seconds, or as
+% long as the last note is held.
+%
+% This way of writing music spells every note with its letter, which is
+% how the piece was found in the first place. It was thought the copying
+% would be quick. It was not: the notation is English, and will not hear
+% of an H. The first note has had to go down as B, under protest, with
+% its real name pencilled beneath it.
+X:1
+T:hello world
+C:the alphabet, three letters of it
+O:the top of the page
+M:5/8
+L:1/8
+Q:"Round, and not fast" 1/8=132
+N:The At could not be brought. There is no letter for a clef that is not
+N:a clef, so a treble stands in, and the notes have been moved to where a
+N:treble would look for them. They sound as they did.
+N:The Commas could not be brought either. A rest here is written z, and
+N:there are seven of them. The Commas have been told and are not offended.
+N:A z is a letter resting, which they regard as a promotion for the letter.
+N:The pause over the last note is the H before the d. It is the only H the
+N:notation allows, and it has been put on the wrong note entirely.
+K:C
+% h   e   l   l   o      w   o   r   l   d
+"_h"B "_e"E "_l"z "_l"z "_o"z | "_w"z "_o"z "_r"z "_l"z "_d"Hd |]
+% The bar line is the gap between the words. Nobody plays it.
+% There is no repeat sign. It may be played again; it need not be told to.
