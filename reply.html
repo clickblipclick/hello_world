@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the other talk · hello world</title>
+<meta name="description" content="The talk the other way round: two words, in nine slides, given at the door to an audience of one. What was said is above the line on each; what the audience did is below it.">
+<style>
+  /* Nothing here is scripted either. There was no screen at this one, so a slide is only a thing said,
+     a screenful at a time, and under each line is what the audience did about it. */
+  html { scroll-snap-type: y mandatory; }
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; counter-reset: slide; }
+  section { min-height: 100vh; min-height: 100svh; box-sizing: border-box; scroll-snap-align: start; position: relative;
+            display: grid; grid-template-rows: 1fr auto; padding: 2.5rem 1.5rem 3.2rem;
+            border-bottom: 1px solid #263048; counter-increment: slide; }
+  section::after { content: counter(slide) " of 9"; position: absolute; right: 1.5rem; bottom: 1.2rem;
+                   font: 0.7rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  .shown { display: grid; place-content: center; justify-items: center; text-align: center; }
+  h1, h2 { font-weight: normal; margin: 0 0 1.2rem; letter-spacing: 0.04em; font-size: clamp(1.8rem, 7vw, 3.6rem); }
+  h2 { color: #7fb7a4; }
+  .shown p { margin: 0; font-size: clamp(1rem, 3.2vw, 1.5rem); line-height: 1.6; color: #b9b6ac; }
+  .shown ol, .shown ul { margin: 0; padding: 0 0 0 1.4em; text-align: left;
+                         font-size: clamp(1.1rem, 4vw, 1.9rem); line-height: 1.7; color: #e8e6df; }
+  .shown ul { list-style: square; }
+  .shown li::marker { color: #7fb7a4; }
+  .shown pre { margin: 0; text-align: left; font: clamp(0.85rem, 3.2vw, 1.4rem)/1.5 ui-monospace, Menlo, Consolas, monospace;
+               color: #b9b6ac; }
+  .shown pre b { font-weight: normal; color: #7fb7a4; }
+  .shown pre i { font-style: normal; color: #d9cfa6; }
+  .shown p.back { font-size: clamp(1.8rem, 7vw, 3.6rem); color: #e8e6df; letter-spacing: 0.04em; }
+  .shown a { color: #e8e6df; text-decoration-color: #6b7388; text-underline-offset: 0.25em; }
+  .said { max-width: 34rem; margin: 2rem auto 0; padding-top: 0.9rem; border-top: 1px solid #263048;
+          font-size: 0.9rem; line-height: 1.55; font-style: italic; color: #6b7388; }
+  .said a { color: #7fb7a4; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    section, .said { border-color: #cfc8b6; }
+    h2, .shown pre b, .said a { color: #2f6f5e; }
+    .shown li::marker { color: #2f6f5e; }
+    .shown p, .shown pre { color: #3d4353; }
+    .shown ol, .shown ul, .shown a, .shown p.back { color: #1d2433; }
+    .shown pre i { color: #8a6a1f; }
+    .said, section::after { color: #6a6f7d; }
+  }
+  /* Printed, it is the handout, and was not given out. The audience has no hands and the speaker
+     was the one at the door. */
+  @media print {
+    html { scroll-snap-type: none; }
+    body { background: #fff; }
+    section { min-height: 0; height: 100vh; break-after: page; border: 0; }
+    section:last-child { break-after: auto; }
+    body, h2, .shown p, .shown p.back, .shown pre, .shown pre b, .shown pre i, .shown ol, .shown ul, .shown a, .said, .said a,
+    section::after { color: #000; }
+    .said { border-color: #000; }
+  }
+</style>
+</head>
+<body>
+<main>
+<section>
+  <div class="shown">
+    <h1>world hello</h1>
+    <p>a talk, the other way round</p>
+  </div>
+  <p class="said">Given at the door, with a coat on, to an audience of one, which was turning and did not
+     stop for it. There was no screen and the speaker held nothing up. So what was said is above the line
+     this time, there being nothing else to put there, and below it is what the room did.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>What we will cover</h2>
+    <ol>
+      <li>world</li>
+      <li>hello</li>
+      <li>No questions</li>
+    </ol>
+  </div>
+  <p class="said">The audience went on turning. This was taken as assent to the agenda, and is the only
+     kind it gives.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>1. world</h2>
+    <ul>
+      <li>Addressed first, for once</li>
+      <li>Knows the material</li>
+      <li>Need not picture itself</li>
+    </ul>
+  </div>
+  <p class="said">A coast came round into the light during this one and went out again the other side. The
+     speaker does not claim it. It had been coming for some time and would have arrived for anybody.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>2. hello</h2>
+    <ul>
+      <li>Said to me on arrival</li>
+      <li>Before my coat was off</li>
+      <li>Not returned at the time</li>
+    </ul>
+  </div>
+  <p class="said">The speaker admitted to having spent the visit otherwise: dragged the audience about, had it
+     weighed, flipped a coin over it. The audience has heard this account before, from its own page, and
+     did not look surprised. It has not the equipment.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>The figures</h2>
+<pre aria-label="A bar chart of greetings. Made, one. Returned, none, drawn as an empty bar.">made     <b>#</b> 1
+returned <i>_</i> 0</pre>
+  </div>
+  <p class="said">These were the numbers on the way in, and they are put up here without pride. The bottom bar
+     is drawn to the same scale as the top one. The ship was hull down at the time and is not thought to
+     have seen them.</p>
+</section>
+<section>
+  <div class="shown" aria-label="This slide is one word.">
+    <p class="back">hello</p>
+  </div>
+  <p class="said">That is it, returned. Late, and from the doorway, and in the lower case it was given in. The
+     audience turned east. It had been turning east before, and the speaker has decided to take it
+     personally. Those who would sooner say it to its face may do so under
+     <a href="./#manners">Manners</a>, where it listens.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>The figures, revised</h2>
+<pre aria-label="The same chart again. Made, one. Returned, one.">made     <b>#</b> 1
+returned <b>#</b> 1</pre>
+  </div>
+  <p class="said">Flat again, at the higher level. The moon was round the back for the whole of this and will
+     have to be told, though it is not clear by whom, the speaker being on the way out.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>3. No questions</h2>
+  </div>
+  <p class="said">None were taken. The audience has only the two words, and they were already said for it, at
+     the top, before anyone came. A gentleman looked in to ask whether this was the room for
+     <a href="talk.html">the other talk</a>. It was not, and this time he went.</p>
+</section>
+<section>
+  <div class="shown">
+    <h2>Thank you</h2>
+    <p><a href="./">hello world</a></p>
+  </div>
+  <p class="said">The speaker then left, that being the occasion. The way out is the same door as the way in,
+     and the world is behind it saying the first thing to whoever is next, before they have their coat off.
+     It does not keep the figures. It would say it to the speaker again tomorrow, as if nothing were owed.</p>
+</section>
+</main>
+</body>
+</html>
