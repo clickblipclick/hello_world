@@ -968,6 +968,7 @@ a world that will be exactly where they left it.</p>
 <small class="claim" id="oil" role="status" hidden></small>
 <small class="claim" id="carried" role="status" hidden></small>
 <small class="claim" id="near" role="status" hidden></small>
+<small class="claim" id="lock" role="status" hidden></small>
 <small class="claim glass" id="gamut">your screen has more colours in it than the page was written for. the world has been given one of the spare ones: a green from outside the usual box. most visitors' glass cannot show it, and they are told theirs is the same green. it is not. say nothing.</small>
 <small class="claim glass" id="bright">it can also go brighter than white, your screen. the moon was told, and has declined. it is lit by something else and takes what it is given.</small>
 <small class="claim glass" id="greys">your screen keeps no colours, only light and less light. nothing here was relying on them. the sea was always told from the land by its shape.</small>
@@ -47305,6 +47306,32 @@ world, asked nothing, says hello to itself, and then to more of itself.</p>
     }
     new MutationObserver(look).observe(root, { attributes: true, attributeFilter: ['lang', 'class'] });
     look();
+  })();
+</script>
+<script>
+  /* The loud key. There is one key on the board that does nothing by itself and makes everything after it
+     shout, and it has a small light so that you will know. The page cannot see the light. It can only ask,
+     when some other key goes down, whether the loud one was on at the time, and it is told. If it was, the
+     greeting says so once, mildly, being itself two words in lower case and never having been otherwise.
+     Put the key out and it says thank you and lets the matter drop. Nothing typed is read; only how loudly. */
+  (function () {
+    var line = document.getElementById('lock'), on = false, gone = 0;
+    if (!line) return;
+    function heard(e) {
+      if (!e.getModifierState) return;
+      var now = e.getModifierState('CapsLock');
+      if (now === on) return;
+      on = now;
+      clearTimeout(gone);
+      line.textContent = on
+        ? 'your caps lock is on. there is a light for it somewhere near your left hand. the greeting has ' +
+          'been said in lower case since the first hour and would like that known before anybody answers.'
+        : 'and off again. thank you. nothing here was hard of hearing.';
+      line.hidden = false;
+      if (!on) gone = setTimeout(function () { line.hidden = true; line.textContent = ''; }, 9000);
+    }
+    document.addEventListener('keydown', heard);
+    document.addEventListener('keyup', heard);
   })();
 </script>
 </body>
