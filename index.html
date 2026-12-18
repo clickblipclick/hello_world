@@ -43869,6 +43869,189 @@ standing up regardless. The greeting has had no comma for the whole of its life 
   })();
 </script>
 </section>
+<section id="crk">
+<style>
+  /* The cracker. A thing for two people, of whom the page is one. */
+  #crk { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #crk h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #crk p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #crk p.lede, #crk .small { color: #6b7388; font-style: italic; }
+  #crk .small { font-size: 0.85rem; }
+  #crk pre { font: 12px/1.15 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; margin: 1.6rem 0 1.2rem;
+             text-align: center; overflow: hidden; min-height: 3.5em; }
+  #crk pre.hat { color: #b0776a; min-height: 0; margin: 0 0 1rem; }
+  #crk button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #crk button:hover, #crk button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #crk button[disabled] { opacity: 0.45; cursor: default; background: none; color: #7fb7a4; }
+  #crk-out { min-height: 6em; margin-top: 1.2rem; }
+  #crk-out p.motto { color: #d9cfa6; padding-left: 1rem; border-left: 1px solid #263048; }
+  @media screen and (prefers-color-scheme: light) {
+    #crk h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #crk p { color: #3d4353; }
+    #crk p.lede, #crk .small { color: #6a6f7d; }
+    #crk pre, #crk-out p.motto { color: #8a6a1f; border-color: #cfc8b6; }
+    #crk pre.hat { color: #8c3f33; }
+    #crk button, #crk button[disabled] { color: #2f6f5e; border-color: #2f6f5e; }
+    #crk button:hover, #crk button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+  }
+  @media print { #crk h2, #crk p, #crk p.lede, #crk .small, #crk pre, #crk pre.hat { color: #000; border-color: #000; }
+                 #crk button { display: none; } }
+</style>
+<h2>The cracker</h2>
+<p class="lede">It takes two to pull one. The page has had hold of the left-hand end since the box was opened,
+and has been waiting, with its arm out, for somebody to come and take the other.</p>
+<p>There were twelve in the box. Each has a paper hat in it, a motto, a joke, and one small object of no
+use, and whoever comes away with the long end has all four. That is the whole of the law on crackers. It is
+not much, but it is kept everywhere, and the page keeps it.</p>
+<pre id="crk-pic" aria-hidden="true">|\   .------------.   /|
+| &gt;-&lt;   ~  #  ~    &gt;-&lt; |
+|/   '------------'   \|</pre>
+<p><button id="crk-pull" type="button" hidden>take the other end and pull</button></p>
+<div id="crk-out" role="status">
+<p class="small">Without a script the page cannot let go of its end, and neither can it pull. The cracker
+stays whole, which is how the best ones are kept: in the box, on top of a wardrobe, with eleven others.</p>
+</div>
+<p class="small">The page does not cheat. It could; it has both ends, when you think about it, and the box.
+It pulls as hard as you do and takes what comes. When it wins it does not know what to do with the hat.</p>
+<script>
+  (function () {
+    var pic = document.getElementById('crk-pic'), btn = document.getElementById('crk-pull'),
+        out = document.getElementById('crk-out');
+    if (!pic || !btn || !out) return;
+    var WHOLE = pic.textContent, left = 12, yours = 0, theirs = 0, busy = false;
+    var NUM = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'];
+    var MOTTO = [
+      'Say the first thing first.',
+      'A small world turns as far as a large one.',
+      'The sea is mostly replacements. Be kind to it anyway.',
+      'Two words are enough if you mean both.',
+      'Mind the sandbag.',
+      'Whoever greets the world should not wait up for an answer.',
+      'Ice at both ends keeps the middle honest.',
+      'A comma is a rest, not a refusal.',
+      'What is set solid cannot be read between.',
+      'The moon is an at sign. Tell no one.',
+      'There is always a then.',
+      'Keep the long end. Give away the hat.'
+    ];
+    var JOKE = [
+      ['What did the sea say to the continent?', 'Nothing. It waved.'],
+      ['Why does the comma hang below the line?', 'It was told to wait there, and nobody came back.'],
+      ['What has two words and no reply?', 'You have read it. It is at the top.'],
+      ['Why is the greeting never late?', 'It is always the first thing said.'],
+      ['How does the moon stay up?', 'On a nail, round the back, by its tail.'],
+      ['What do you call a world with one hash too many?', 'Finished. Nobody knows which.'],
+      ['Why did the ship have only one side?', 'It was built to the estimate.'],
+      ['What is twelve rows of nothing?', 'The space. It is the hardest worked sort in the case.'],
+      ['Where does a tilde go when it wears out?', 'Nowhere. Another one is put in front of it.'],
+      ['Why did the world cross the page?', 'It did not. The page was pulled past it.'],
+      ['What is the difference between hello and world?', 'A space. It has been there the whole time.'],
+      ['Knock, knock.', 'That one is kept further up, and has its own door.']
+    ];
+    var GIFT = [
+      'a fortune-telling fish, of red film, that curls in the hand to tell its nature. In yours it has curled. Laid on the page it lay flat',
+      'a set of three screwdrivers for a very small pair of spectacles',
+      'a comma in yellow plastic, purpose not stated',
+      'two bent nails, joined, with a slip of paper saying they come apart. They do not seem to',
+      'a pack of cards an inch high. Fifty-one. The missing one is not a joker',
+      'a tin frog that clicks when pressed. It is the snap, kept',
+      'a tape measure three feet long, marked off in tildes',
+      'a magnifying glass the size of a thumbnail. Through it the world is a hash',
+      'a whistle with no pea. It says one word, and not the first',
+      'a bottle opener in the shape of an island. There is no bottle',
+      'a spinning top. It has been set going, to the left, and is doing what the world does, for less long',
+      'a key ring with nothing on it, which is the state the page is in as regards keys'
+    ];
+    function pick(a) { return a.splice(Math.floor(Math.random() * a.length), 1)[0]; }
+    function say(lines, hat) {
+      out.textContent = '';
+      for (var i = 0; i < lines.length; i++) {
+        if (hat && i === 1) {
+          var pre = document.createElement('pre');
+          pre.className = 'hat'; pre.setAttribute('aria-hidden', 'true');
+          pre.textContent = ' /\\/\\/\\/\\/\\/\\/\\ \n|              |\n\'--------------\'';
+          out.appendChild(pre);
+        }
+        var p = document.createElement('p');
+        if (lines[i].charAt(0) === '\u201C') p.className = 'motto';
+        else if (i === lines.length - 1) p.className = 'small';
+        p.textContent = lines[i];
+        out.appendChild(p);
+      }
+    }
+    // The snap: a strip of card with a spot of something on it. A short burst, if the machine will make one.
+    function snap() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ac = new AC(), n = Math.floor(ac.sampleRate * 0.09), buf = ac.createBuffer(1, n, ac.sampleRate),
+            d = buf.getChannelData(0), src = ac.createBufferSource(), g = ac.createGain();
+        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+        g.gain.value = 0.25;
+        src.buffer = buf; src.connect(g); g.connect(ac.destination); src.start();
+        src.onended = function () { try { ac.close(); } catch (e) {} };
+      } catch (e) {}
+    }
+    function count() {
+      return left === 0 ? 'That was the last. The box is empty and the page has kept the box.'
+        : NUM[left] + ' left in the box.';
+    }
+    function pull() {
+      if (busy || left === 0) return;
+      busy = true; btn.disabled = true;
+      pic.textContent = '|\\    .------------.    /|\n| >--<   ~  #  ~    >--< |\n|/    \'------------\'    \\|';
+      setTimeout(function () {
+        var mine = Math.random() < 0.5, motto = pick(MOTTO), joke = pick(JOKE), gift = pick(GIFT);
+        left--;
+        snap();
+        // The barrel goes with the long end, to one side or the other.
+        pic.textContent = mine
+          ? '|\\              .------------.   /|\n| >-    *      <   ~  #  ~    >-< |\n|/              \'------------\'   \\|'
+          : '|\\   .------------.              /|\n| >-<   ~  #  ~    >      *    -< |\n|/   \'------------\'              \\|';
+        if (mine) {
+          yours++;
+          say(['The long end is yours. Out of it, in the order they fell:',
+               'A paper hat. It has torn a little at the back going on. They all do.',
+               '\u201C' + motto + '\u201D',
+               joke[0] + ' ' + joke[1],
+               'And ' + gift + '.',
+               count()], true);
+        } else {
+          theirs++;
+          say(['The long end went to the page, and by the law it keeps what was in it. It read you the joke, ' +
+               'which it is allowed to do.',
+               joke[0] + ' ' + joke[1],
+               'The motto it has not shown you. The object it will not describe, except to say that it is small ' +
+               'and of no use. The hat it has put on the world, where it will not stay, the world being round ' +
+               'and turning.',
+               count()], false);
+        }
+        if (left === 0) {
+          out.lastChild.textContent += ' Of the twelve you had ' + (yours === 12 ? 'all' : yours === 0 ? 'none' : yours) +
+            ' and the page ' + (theirs === 12 ? 'all' : theirs === 0 ? 'none' : theirs) + '. ' +
+            (yours > theirs ? 'It says well pulled, and means it.'
+              : yours < theirs ? 'It is wearing none of the hats.'
+              : 'Six each, which is what the box is for.');
+          btn.textContent = 'the box is empty';
+          busy = false;
+          return;
+        }
+        btn.textContent = 'another';
+        btn.disabled = false; busy = false;
+      }, 420);
+    }
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      if (btn.textContent === 'another') { pic.textContent = WHOLE; btn.textContent = 'take the other end and pull'; say([
+        'The page has taken up the next one and is holding it out by the left-hand end. ' + count()], false); return; }
+      pull();
+    });
+    say(['Twelve in the box. The page has the first one out already.'], false);
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -43954,6 +44137,9 @@ standing up regardless. The greeting has had no comma for the whole of its life 
   <dd>confirmed, <i>no entry</i></dd>
   <dd>in a play, speaking, some way up</dd>
   <dd>weighed, as a courtesy, further</dd>
+  <dt class="late">Cracker, a, held out by one end, just above</dt>
+  <dd class="late">other end of, <i>see</i> You</dd>
+  <dd class="late">hat from, on the world, not staying</dd>
   <dt>Cradle, a, of five balls, just above</dt>
   <dd>middle three of, unmoved, <i>passim</i></dd>
   <dt class="late">Cuckoo, a, kept behind a door, just above</dt>
