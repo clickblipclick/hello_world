@@ -43761,6 +43761,114 @@ where it was. That rule is older than the greeting and has been kinder to it tha
   })();
 </script>
 </section>
+<section id="conj">
+<style>
+  /* The conjunction. The address has four words in it and the page had only ever looked at two of them. */
+  #conj { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #conj h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #conj p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #conj p.lede, #conj .small { color: #6b7388; font-style: italic; }
+  #conj .small { font-size: 0.85rem; }
+  #conj ol { list-style: none; margin: 1.4rem 0 1.2rem; padding: 0.8rem 1rem; border: 1px solid #263048; border-radius: 2px;
+             font: 0.9rem/1.8 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  #conj li { display: flex; gap: 1rem; justify-content: space-between; align-items: baseline; }
+  #conj li b { font-weight: normal; color: #d9cfa6; }
+  #conj li i { font-style: normal; font-size: 0.75rem; letter-spacing: 0.1em; flex: none; }
+  #conj li.own { color: #b9b6ac; border-bottom: 1px dashed #263048; margin-bottom: 0.4rem; padding-bottom: 0.3rem; }
+  #conj li.own b { color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    #conj h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #conj p, #conj li.own { color: #3d4353; }
+    #conj p.lede, #conj .small, #conj ol { color: #6a6f7d; }
+    #conj ol, #conj li.own { border-color: #cfc8b6; }
+    #conj li b { color: #8a6a1f; }
+    #conj li.own b { color: #2f6f5e; }
+  }
+  @media print { #conj h2, #conj p, #conj p.lede, #conj .small, #conj ol, #conj li, #conj li b { color: #000; border-color: #000; }
+                 #conj li b { font-weight: bold; } }
+</style>
+<h2>The conjunction</h2>
+<p class="lede">The address of this place has four words in it. The page has gone on at length about two
+of them. Here are the other two, and in particular the shorter.</p>
+<p>Whoever took the name out wrote <span translate="no">hello world and then</span>, without spaces, as the
+registry requires, and went away. The first two words cannot be put into another language; that was settled
+in the first hour and has been insisted on since. The fourth is a promise and had better be left as it was
+made. That leaves the third, which belongs to nobody, means nearly nothing, and is the only word of the four
+that holds anything up.</p>
+<p>It is also the one word here that your browser already knows in every language it has heard of. It keeps a
+small table, for joining the last thing in a list to the thing before it, and will hand the join over to
+anyone who asks. The page has asked. It gave two things, the greeting and the promise, and wrote down what
+came back between them.</p>
+<ol id="conj-list" translate="no" aria-label="the address, with its third word as various languages would have it">
+  <li><span>hello world <b>and</b> then</span> <i>as registered</i></li>
+</ol>
+<p id="conj-say" class="small">Without a script the table stays shut, and the address is as it was taken out:
+in one language, by somebody in a hurry.</p>
+<p>Nothing above was typed in. If a line is wrong, the mistake is older than this page and was made by a
+committee. Notice that in one or two of them there is no word at all, only a mark, and the address goes on
+standing up regardless. The greeting has had no comma for the whole of its life and takes this as support.</p>
+<script>
+  (function () {
+    var list = document.getElementById('conj-list'), say = document.getElementById('conj-say');
+    if (!list || !say) return;
+    if (!window.Intl || !Intl.ListFormat || !Intl.ListFormat.prototype.formatToParts) {
+      say.textContent = 'Your browser was asked for its table of joins and does not keep one. The address ' +
+        'stays as it was taken out: in one language, by somebody in a hurry.';
+      return;
+    }
+    // One of the table's answers: the two things given, and whatever the language puts between them.
+    function join(tag) {
+      try {
+        if (!Intl.ListFormat.supportedLocalesOf([tag]).length) return null;
+        var parts = new Intl.ListFormat(tag, { style: 'long', type: 'conjunction' })
+          .formatToParts(['hello world', 'then']), mid = '';
+        for (var i = 0; i < parts.length; i++) if (parts[i].type === 'literal') mid += parts[i].value;
+        return mid;
+      } catch (e) { return null; }
+    }
+    function row(tag, mid, own) {
+      var li = document.createElement('li'), line = document.createElement('span'),
+          b = document.createElement('b'), bdi = document.createElement('bdi'), i = document.createElement('i'),
+          word = mid.replace(/^\s+|\s+$/g, '');
+      // The spaces round the word are the language's own and are kept; some have one, some two, some none.
+      bdi.textContent = word;
+      b.appendChild(bdi);
+      line.appendChild(document.createTextNode('hello world' + mid.slice(0, mid.indexOf(word))));
+      line.appendChild(b);
+      line.appendChild(document.createTextNode(mid.slice(mid.indexOf(word) + word.length) + 'then'));
+      i.textContent = tag;
+      li.appendChild(line); li.appendChild(i);
+      if (own) li.className = 'own';
+      list.appendChild(li);
+      return word;
+    }
+    var mine = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en'),
+        short = mine.toLowerCase().split('-')[0], own = join(mine), seen = {}, ways = 0, asked = 0, bare = 0,
+        TAGS = ['en', 'fr', 'de', 'es', 'it', 'nl', 'sv', 'da', 'fi', 'pl', 'cs', 'hu', 'tr', 'ru', 'el', 'cy',
+                'ga', 'sw', 'id', 'vi', 'hi', 'ar', 'he', 'ko', 'zh', 'ja'];
+    list.textContent = '';
+    if (own !== null) row(mine, own, true);
+    for (var k = 0; k < TAGS.length; k++) {
+      if (TAGS[k] === short && own !== null) continue;
+      var mid = join(TAGS[k]);
+      if (mid === null) continue;
+      var word = row(TAGS[k], mid, false);
+      asked++;
+      if (!seen[word]) { seen[word] = 1; ways++; }
+      // A join with no letter in it is a mark, not a word.
+      if (!/[^\s\u3001\uFF0C,;\u060C]/.test(word)) bare++;
+    }
+    var yours = own === null ? ''
+      : /[^\s\u3001\uFF0C,;\u060C]/.test(own)
+        ? 'The top line is yours: where you are, the third word is \u201C' + own.replace(/^\s+|\s+$/g, '') + '\u201D. '
+        : 'The top line is yours: where you are there is no third word, only a mark, and the address is three words long. ';
+    say.textContent = yours + asked + ' others were asked and gave ' + ways + ' different answers' +
+      (bare ? ', ' + (bare === 1 ? 'one' : bare) + ' of them not a word' : '') +
+      '. All of them go on to say then. None of them says what.';
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -43810,6 +43918,8 @@ where it was. That rule is older than the greeting and has been kinder to it tha
   <dd>finished in four moves, <i>no entry</i></dd>
   <dt>Alphabet, the, relied on throughout</dt>
   <dd>only seven letters of, strictly needed</dd>
+  <dt>And, the word, in the address, just above</dt>
+  <dd>in some languages a comma, <i>see</i> Then</dd>
   <dt>Answer, the mason's, <i>see</i> Thursday</dt>
   <dt>Ant, an, let loose on the greeting, just above</dt>
   <dd>road of, expected, not promised</dd>
@@ -44058,6 +44168,8 @@ where it was. That rule is older than the greeting and has been kinder to it tha
   <dd class="late">keel of, <i>see</i> r, not seen</dd>
   <dt>Tasting, a, of five glasses, just above</dt>
   <dd>sixth glass at, empty, <i>see</i> Nothing</dd>
+  <dt>Then, promised in the address, just above</dt>
+  <dd>what, <i>not stated</i></dd>
   <dt>Theorem, a, proved in eleven cases, just above</dt>
   <dt class="late">Theremin, a, not touched, just above</dt>
   <dd class="late">notes on, three of ten</dd>
