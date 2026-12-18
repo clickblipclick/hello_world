@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the code of the road · hello world</title>
+<meta name="description" content="The world has one road and no traffic. The signs were put up anyway, and this is the booklet that says what they mean.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  h2 { font-size: 0.85rem; font-weight: normal; letter-spacing: 0.22em; text-transform: uppercase; color: #d9cfa6;
+       border-bottom: 1px solid #263048; padding-bottom: 0.3rem; margin: 2.6rem 0 0.4rem; }
+  p { line-height: 1.55; color: #b9b6ac; margin: 0 0 0.8rem; }
+  .lede, footer p, .kind { color: #6b7388; font-style: italic; }
+  .lede { margin-bottom: 1.2rem; }
+  .kind { font-size: 0.9rem; margin-bottom: 0.4rem; }
+  a { color: #7fb7a4; }
+  /* One sign to a row: the plate on the left, on its own patch of sky, and what it means beside it. */
+  .sign { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0 1.2rem; align-items: start; margin: 1.5rem 0 0; }
+  .sign svg { width: 5.5rem; height: 5.5rem; display: block; }
+  .sign h3 { font: 1.05rem Georgia, serif; font-variant: small-caps; letter-spacing: 0.06em; color: #e8e6df; margin: 0.2rem 0 0.3rem; }
+  .sign p { font-size: 0.95rem; margin: 0 0 0.5rem; }
+  .sign p.must { color: #6b7388; font-style: italic; }
+  /* The paints. There are four tins and the signwriter has used all of them. */
+  .red { fill: #b8483f; } .blue { fill: #35619a; } .white { fill: #ece6d3; } .black { fill: #1a1d26; }
+  .ink { fill: none; stroke: #1a1d26; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .pale { fill: none; stroke: #ece6d3; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .bar { fill: none; stroke: #b8483f; stroke-width: 7; stroke-linecap: round; }
+  .faint { fill: none; stroke: #1a1d26; stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
+  text { font: bold 22px ui-monospace, Menlo, Consolas, monospace; fill: #1a1d26; text-anchor: middle; }
+  text.on { fill: #ece6d3; }
+  text.sm { font-size: 13px; }
+  .post { fill: #3a4158; }
+  footer { margin-top: 3rem; border-top: 1px solid #263048; padding-top: 1.4rem; }
+  @media (max-width: 22rem) { .sign { grid-template-columns: 4rem 1fr; gap: 0 0.9rem; } .sign svg { width: 4rem; height: 4rem; } }
+  @media (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #23283a; }
+    h1, a { color: #2f6f5e; }
+    h2 { color: #8a6a1f; border-color: #cfc8b4; }
+    p { color: #3d4353; }
+    .sign h3 { color: #1c2030; }
+    .lede, footer p, .kind, .sign p.must { color: #6a6f7d; }
+    .white { fill: #fbf8ef; } .post { fill: #9a927c; }
+    footer { border-color: #cfc8b4; }
+  }
+  @media print {
+    body { background: #fff; }
+    main { padding: 0; max-width: none; }
+    h1, h2, p, .sign h3, .lede, .kind, .sign p.must, footer p, a { color: #000; border-color: #000; }
+    .sign { break-inside: avoid; }
+  }
+</style>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The code of the road</h1>
+<p class="lede">The world has one road. It has two words painted on it and, so far, nothing driving over
+them. The signs were put up all the same, on the understanding that a road without signs is only a long
+thin field, and this is the booklet that says what they mean.</p>
+<p>It should be read before setting out. Nobody has set out. The booklet has therefore been read by more
+people than have used the road, which is the right way round and is true of very few roads.</p>
+
+<h2>Signs giving warning</h2>
+<p class="kind">Three-cornered, with a red edge. They tell you what is coming. On a world that turns, most
+of it is.</p>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-turn">
+    <title id="s-turn">A red-edged triangle. Inside it, a round arrow going about a small circle.</title>
+    <rect class="post" x="47" y="80" width="6" height="20"/>
+    <path class="red" d="M50 6 L96 86 H4 Z"/><path class="white" d="M50 24 L81 77 H19 Z"/>
+    <circle class="black" cx="50" cy="60" r="4"/>
+    <path class="ink" d="M39 66 A13 13 0 1 1 58 70"/><path class="ink" d="M58 70 l1 -8 M58 70 l-8 0"/>
+  </svg>
+  <div>
+    <h3>World turning</h3>
+    <p>The ground ahead is going east, and so is the ground you are on, at the same rate. No allowance
+    need be made. The sign is there because it was felt somebody ought to say.</p>
+  </div>
+</div>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-dusk">
+    <title id="s-dusk">A red-edged triangle. Inside it, three colons in a row.</title>
+    <rect class="post" x="47" y="80" width="6" height="20"/>
+    <path class="red" d="M50 6 L96 86 H4 Z"/><path class="white" d="M50 24 L81 77 H19 Z"/>
+    <text x="50" y="70">:::</text>
+  </svg>
+  <div>
+    <h3>Dusk ahead</h3>
+    <p>You are coming into the Colons. Everything past this sign is about to be explained. Do not slow
+    down for it; drivers who wait for the explanation are still there in the morning, facing the other
+    way.</p>
+  </div>
+</div>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-flood">
+    <title id="s-flood">A red-edged triangle. Inside it, two rows of waves with a short straight line under them.</title>
+    <rect class="post" x="47" y="80" width="6" height="20"/>
+    <path class="red" d="M50 6 L96 86 H4 Z"/><path class="white" d="M50 24 L81 77 H19 Z"/>
+    <text x="50" y="60">~~</text><text x="50" y="73">~~~</text>
+  </svg>
+  <div>
+    <h3>Road liable to tildes</h3>
+    <p>The sea is all one wavelength and comes over the carriageway a wavelength at a time. Later in the
+    afternoon it goes flat and may be driven across by anyone who believes that.</p>
+  </div>
+</div>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-comma">
+    <title id="s-comma">A red-edged triangle. Inside it, a large comma followed by two smaller ones.</title>
+    <rect class="post" x="47" y="80" width="6" height="20"/>
+    <path class="red" d="M50 6 L96 86 H4 Z"/><path class="white" d="M50 24 L81 77 H19 Z"/>
+    <path class="black" d="M42 52 a6 6 0 1 1 6 6 q-1 8 -8 12 q5 -6 2 -18 Z"/>
+    <path class="black" d="M56 62 a3 3 0 1 1 3 3 q-0.500 4 -4 6 q2.500 -3 1 -9 Z"/>
+    <path class="black" d="M64 65 a3 3 0 1 1 3 3 q-0.500 4 -4 6 q2.500 -3 1 -9 Z"/>
+  </svg>
+  <div>
+    <h3>Commas crossing</h3>
+    <p>They cross in a line, the old one first. Stop and let them. A comma is a short wait in any case,
+    and it is what they are for.</p>
+  </div>
+</div>
+
+<h2>Signs giving orders</h2>
+<p class="kind">Round. Red edge for what you must not, blue plate for what you must. The world gives very
+few orders and has spent most of them here.</p>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-limit">
+    <title id="s-limit">A round sign with a red edge. Inside it, the figure one.</title>
+    <rect class="post" x="47" y="84" width="6" height="16"/>
+    <circle class="red" cx="50" cy="46" r="42"/><circle class="white" cx="50" cy="46" r="31"/>
+    <text x="50" y="59" style="font-size: 38px">1</text>
+  </svg>
+  <div>
+    <h3>Limit: one</h3>
+    <p>One turn in a day, the same as the road. Go faster and you leave the Hash behind and arrive in
+    last night; slower, and the light goes on without you. At exactly one it is always the same time
+    of day, and you may choose which before you start.</p>
+  </div>
+</div>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-east">
+    <title id="s-east">A round blue sign with a pale arrow pointing to the right.</title>
+    <rect class="post" x="47" y="84" width="6" height="16"/>
+    <circle class="blue" cx="50" cy="46" r="42"/>
+    <path class="pale" d="M26 46 H72 M58 32 L73 46 L58 60"/>
+  </svg>
+  <div>
+    <h3>Keep east</h3>
+    <p>East is to the right, as on the map. This sign is the same on both sides, and from the back it
+    points west. The back is not to be read.</p>
+  </div>
+</div>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-pass">
+    <title id="s-pass">A round sign with a red edge. Inside it, two letters o side by side, one black and one red.</title>
+    <rect class="post" x="47" y="84" width="6" height="16"/>
+    <circle class="red" cx="50" cy="46" r="42"/><circle class="white" cx="50" cy="46" r="31"/>
+    <text x="40" y="55" style="font-size: 30px">o</text><text x="60" y="55" style="font-size: 30px; fill: #b8483f">o</text>
+  </svg>
+  <div>
+    <h3>No overtaking</h3>
+    <p>The letters keep the order they were given. The second <i>o</i> has been behind the first since
+    the beginning and has never once pulled out to look.</p>
+  </div>
+</div>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-caps">
+    <title id="s-caps">A round sign with a red edge. Inside it, a capital H with a red bar struck through it.</title>
+    <rect class="post" x="47" y="84" width="6" height="16"/>
+    <circle class="red" cx="50" cy="46" r="42"/><circle class="white" cx="50" cy="46" r="31"/>
+    <text x="50" y="58" style="font-size: 34px">H</text>
+    <path class="bar" d="M29 67 L71 25"/>
+  </svg>
+  <div>
+    <h3>No capitals</h3>
+    <p>The road is two words wide and they are both small. A capital will not go under the bridge at
+    the space.</p>
+    <p class="must">Asterisks are exempt, being the Caps of another kind, and keep to the top and
+    bottom of the map where no road goes.</p>
+  </div>
+</div>
+
+<h2>Signs giving information</h2>
+<p class="kind">Square or oblong, and blue. They are the only signs anyone is glad to see.</p>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-end">
+    <title id="s-end">A square blue sign. On it a pale road runs up from the bottom and stops at a red bar with one dot above it.</title>
+    <rect class="post" x="47" y="86" width="6" height="14"/>
+    <rect class="blue" x="10" y="6" width="80" height="80" rx="6"/>
+    <path class="pale" style="stroke-width: 12; stroke-linecap: butt" d="M50 78 V40"/>
+    <path class="bar" style="stroke-width: 10; stroke-linecap: butt" d="M32 36 H68"/>
+    <circle class="white" cx="50" cy="20" r="4"/>
+  </svg>
+  <div>
+    <h3>No through road</h3>
+    <p>Full Stop Deep. Sentences end here, and so does the tarmac. There is room to turn round at the
+    bottom, but the bottom is a long way down, and most drivers find they have turned round already.</p>
+  </div>
+</div>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-way">
+    <title id="s-way">A blue fingerpost pointing right. It reads: world, one space.</title>
+    <rect class="post" x="12" y="20" width="6" height="80"/>
+    <path class="blue" d="M10 28 H74 L94 46 L74 64 H10 Z"/>
+    <text class="on sm" x="44" y="43">world</text><text class="on sm" x="44" y="58">1 space</text>
+  </svg>
+  <div>
+    <h3>World, one space</h3>
+    <p>This stands at <i>hello</i>. It is the only distance on the road and it has been measured many
+    times, always by people who then wrote down that it was nothing. It is not nothing. It takes
+    exactly as long to cross as any letter.</p>
+  </div>
+</div>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-port">
+    <title id="s-port">An oblong blue sign showing a small ship, with a pale stroke across the whole sign.</title>
+    <rect class="post" x="47" y="76" width="6" height="24"/>
+    <rect class="blue" x="6" y="18" width="88" height="58" rx="6"/>
+    <path class="white" d="M28 52 H72 L66 62 H34 Z"/><path class="pale" style="stroke-width: 3" d="M50 50 V30 L62 44 H50"/>
+    <path class="pale" style="stroke-width: 4" d="M16 68 L84 26"/>
+  </svg>
+  <div>
+    <h3>Ferry: none</h3>
+    <p>There is a ship. There is no port. The sign has been checked against both and is correct.</p>
+  </div>
+</div>
+
+<div class="sign">
+  <svg viewBox="0 0 100 100" role="img" aria-labelledby="s-all">
+    <title id="s-all">A round pale sign with a faint slanting stroke across it and nothing else.</title>
+    <rect class="post" x="47" y="84" width="6" height="16"/>
+    <circle class="white" cx="50" cy="46" r="42"/>
+    <path class="faint" d="M24 72 L76 20 M20 66 L70 16 M30 76 L80 26"/>
+  </svg>
+  <div>
+    <h3>End of everything above</h3>
+    <p>Past this sign none of the others apply. It stands a little way after the <i>d</i>, where the
+    paint stops and the road goes on. The signwriter was not asked to go further and did not; nor, so
+    far as is known, has anyone else.</p>
+  </div>
+</div>
+
+<h2>General advice</h2>
+<p>Drive on the lit side. The light comes from up and to the left and does not come round to look for
+you.</p>
+<p>The moon has no road and is not bound by any of this. It has been written to.</p>
+<p>Pedestrians reading the road from above are asked to read it from the near end, like everybody else.</p>
+<p>If you break down, stay with the sentence. It is short, and somebody is bound to come by and read
+it.</p>
+
+<footer>
+<p>There is no test. A test would need an examiner in the other seat, and the road is two words wide.</p>
+<p><a href="./#slant">Back to the world</a>, by the road, which comes out where the paint is.</p>
+</footer>
+</main>
+</body>
+</html>
