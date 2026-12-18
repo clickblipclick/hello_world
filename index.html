@@ -43625,6 +43625,134 @@ space was not given a bulb.</p>
   })();
 </script>
 </section>
+<section id="oche">
+<style>
+  /* The oche. The greeting added up and chalked on a board, to be taken off again three darts at a time. */
+  #oche { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #oche h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #oche p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #oche p.lede, #oche .small { color: #6b7388; font-style: italic; }
+  #oche .small { font-size: 0.85rem; }
+  #oche .chalk { font: 0.9rem/1.7 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; white-space: pre;
+                 border: 1px solid #263048; border-radius: 2px; padding: 0.8rem 1rem; margin: 1.4rem 0 1.2rem; overflow-x: auto; }
+  #oche .chalk s { color: #6b7388; }
+  #oche label { display: block; font-size: 0.85rem; font-style: italic; color: #6b7388; margin: 0 0 0.3rem; }
+  #oche input { width: 100%; box-sizing: border-box; font: 1rem ui-monospace, Menlo, Consolas, monospace; color: #e8e6df;
+                background: transparent; border: 0; border-bottom: 1px solid #263048; padding: 0.3rem 0; caret-color: #7fb7a4; }
+  #oche input:focus-visible { outline: none; border-bottom-color: #7fb7a4; }
+  #oche output { display: block; min-height: 4.6em; font-size: 0.9rem; font-style: italic; color: #b9b6ac; margin: 0.7rem 0 0.6rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #oche h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #oche p, #oche output { color: #3d4353; }
+    #oche p.lede, #oche .small, #oche label, #oche .chalk s { color: #6a6f7d; }
+    #oche .chalk { color: #8a6a1f; border-color: #cfc8b6; }
+    #oche input { color: #1d2233; border-bottom-color: #cfc8b6; }
+  }
+  @media print { #oche h2, #oche p, #oche p.lede, #oche .small, #oche .chalk { color: #000; border-color: #000; }
+                 #oche label, #oche input, #oche output { display: none; } }
+</style>
+<h2>The oche</h2>
+<p class="lede">In the back bar the greeting has been added up, a for one and z for twenty-six, and the
+total chalked on the board for somebody to take off. Nobody has. The chalk is on a string.</p>
+<p>It comes to a hundred and twenty-four. That is a number a good player would rather not be left, because
+it cannot be had in two darts whatever is thrown, and wants all three and the last of them in a double.
+There are sixty-eight ways of doing it. The landlord knows one and has never been seen to manage it.</p>
+<p>The letters themselves are mostly on the board. An h is a single eight, an e a single five, an l a treble
+four if you are showing off. The w is not. It is worth twenty-three, and there is no bed for twenty-three,
+single, double or treble: it is the one letter of the ten that cannot be thrown with one dart, and has to be
+got in two, like most things beginning with it.</p>
+<div class="chalk" id="oche-chalk" translate="no" aria-hidden="true"></div>
+<label for="oche-in">three darts, as a caller would say them: t20 t14 d11, or 14 t20 bull</label>
+<input id="oche-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+       maxlength="24" placeholder="t20 t14 d11">
+<output id="oche-out" for="oche-in" aria-live="polite"></output>
+<p class="small">A plain number is a single, d a double, t a treble; 25 is the outer ring of the middle and
+bull the middle of the middle, which counts as a double and may be finished on. Go below nothing, or to
+exactly one, or to nothing by any dart that is not a double, and the throw is bust and the chalk goes back
+where it was. That rule is older than the greeting and has been kinder to it than to most.</p>
+<script>
+  (function () {
+    var chalk = document.getElementById('oche-chalk'), field = document.getElementById('oche-in'),
+        out = document.getElementById('oche-out');
+    if (!chalk || !field || !out) return;
+    var TOTAL = 124, letters = 'helloworld';
+    function board(left, darts) {
+      // Two columns, as on any pub slate: what was scored, and what is left.
+      var s = 'h  e  l  l  o     w  o  r  l  d\n8  5  12 12 15    23 15 18 12 4\n\n', run = TOTAL;
+      chalk.textContent = s;
+      function line(a, b, struck) {
+        var row = document.createElement(struck ? 's' : 'span');
+        row.textContent = (a + '        ').slice(0, 8) + b;
+        chalk.appendChild(row);
+        chalk.appendChild(document.createTextNode('\n'));
+      }
+      line('', TOTAL, darts.length > 0 && left !== null);
+      for (var i = 0; i < darts.length && left !== null; i++) {
+        run -= darts[i].v;
+        line(darts[i].name, run === 0 ? 'game' : run, i < darts.length - 1);
+      }
+    }
+    function read(word) {
+      var m;
+      if (/^(bull|b|50|db|d25)$/.test(word)) return { v: 50, dbl: true, name: 'bull' };
+      if (/^(25|outer|ob|s25)$/.test(word)) return { v: 25, dbl: false, name: '25' };
+      m = /^([sdt]?)(\d{1,2})$/.exec(word);
+      if (!m) return null;
+      var n = +m[2], k = m[1] === 't' ? 3 : m[1] === 'd' ? 2 : 1;
+      if (n < 1 || n > 20) return null;
+      return { v: n * k, dbl: k === 2, name: (k === 3 ? 't' : k === 2 ? 'd' : '') + n };
+    }
+    function throwing() {
+      var words = field.value.toLowerCase().replace(/[,;]+/g, ' ').replace(/^\s+|\s+$/g, ''), darts = [], i, d;
+      if (!words) { board(null, []); out.textContent = ''; return; }
+      words = words.split(/\s+/);
+      for (i = 0; i < words.length; i++) {
+        d = read(words[i]);
+        if (!d) {
+          board(null, []);
+          out.textContent = /^[sdt]?23$/.test(words[i])
+            ? 'There is no twenty-three. That was the whole trouble with the w, and it is why it is still up there.'
+            : /^[sdt]?$|^b?u?l?$|^ou?t?e?$/.test(words[i]) && i === words.length - 1 ? ''
+            : '\u201c' + words[i] + '\u201d is not a bed on this board. It goes one to twenty, and the middle.';
+          return;
+        }
+        darts.push(d);
+      }
+      if (darts.length > 3) { board(null, []); out.textContent = 'That is ' + darts.length + ' darts. There are three, and they are the house set.'; return; }
+      var left = TOTAL, last = null;
+      for (i = 0; i < darts.length; i++) {
+        left -= darts[i].v; last = darts[i];
+        if (left < 0 || left === 1 || (left === 0 && !last.dbl)) {
+          board(null, []);
+          out.textContent = 'Bust, on the ' + ['first', 'second', 'third'][i] + ' dart' +
+            (left === 0 ? ': nothing left, but not on a double, so it does not count.'
+             : left === 1 ? ': one left, and there is no double that makes one.'
+             : ': ' + (-left) + ' too many.') + ' A hundred and twenty-four it remains.';
+          return;
+        }
+        if (left === 0) break;
+      }
+      board(left, darts.slice(0, i + 1));
+      if (left === 0) {
+        out.textContent = i < 2
+          ? 'Game, and in ' + (i + 1) + ', which the page has just said could not be done. Somebody will have to check the board.'
+          : 'Game shot. ' + darts[0].name + ', ' + darts[1].name + ', ' + last.name + '. The greeting is off the board, ' +
+            'which only means it is paid for. It is still at the top of the page.' +
+            (darts[0].name === 't20' && darts[1].name === 't14' && last.name === 'd11' ? ' That was the landlord\u2019s way. He will not be told.' : '');
+      } else if (darts.length < 3) {
+        out.textContent = left + ' left, and ' + (3 - darts.length === 1 ? 'one dart' : 'two darts') + ' in the hand.' +
+          (darts.length === 2 && (left > 50 || (left % 2 && left !== 50)) ? ' No double will take that. It is gone already; throw it anyway.' : '');
+      } else {
+        out.textContent = left + ' left. Not out. Fetch the darts and the next man throws; the ' + TOTAL +
+          ' is yours again whenever you come back to the line.';
+      }
+    }
+    field.addEventListener('input', throwing);
+    throwing();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -43716,6 +43844,8 @@ space was not given a bulb.</p>
   <dt class="letter">D</dt>
   <dt class="late">Dandelion, a, gone to seed, just above</dt>
   <dd class="late">time told by, disputed, <i>see</i> Sundial</dd>
+  <dt class="late">Darts, three, the house set, just above</dt>
+  <dd class="late">a hundred and twenty-four on, sixty-eight ways, landlord's not among those seen</dd>
   <dt>Date slip, a, of eighteen squares, just above</dt>
   <dd>the thirty-first of June on, still out</dd>
   <dt>Dedication, the, a long way up, before the upkeep</dt>
