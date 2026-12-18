@@ -43311,6 +43311,91 @@ the page cannot help. Keys at the end of a row have nowhere further to go and ar
   })();
 </script>
 </section>
+<section id="packed">
+<style>
+  /* Packed small. The greeting put through the press that makes files smaller, to see what can be left out. */
+  #packed { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #packed h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #packed p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #packed p.lede, #packed .small { color: #6b7388; font-style: italic; }
+  #packed .small { font-size: 0.85rem; }
+  #packed label { display: block; font-size: 0.85rem; font-style: italic; color: #6b7388; margin: 1.6rem 0 0.4rem; }
+  #packed input { width: 100%; box-sizing: border-box; accent-color: #7fb7a4; margin: 0; }
+  #packed output { display: block; margin: 0.9rem 0 1.4rem; min-height: 11em; }
+  #packed output b { display: block; font: 0.8rem/1.7 ui-monospace, Menlo, Consolas, monospace; font-weight: normal;
+                     color: #d9cfa6; letter-spacing: 0.05em; }
+  #packed output samp { display: block; font: 0.75rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #6b7388;
+                        margin-top: 0.7rem; overflow-wrap: anywhere; }
+  #packed output span { display: block; font-size: 0.9rem; font-style: italic; color: #b9b6ac; margin-top: 0.7rem; }
+  @media screen and (prefers-color-scheme: light) {
+    #packed h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #packed p, #packed output span { color: #3d4353; }
+    #packed p.lede, #packed .small, #packed label, #packed output samp { color: #6a6f7d; }
+    #packed output b { color: #8a6a1f; }
+    #packed input { accent-color: #2f6f5e; }
+  }
+  @media print { #packed h2, #packed p, #packed p.lede, #packed .small { color: #000; border-color: #000; }
+                 #packed label, #packed input, #packed output { display: none; } }
+</style>
+<h2>Packed small</h2>
+<p class="lede">There is a press for making things smaller before they are sent. It works by finding what
+has been said already and, the second time, only pointing back at it. Most of what crosses the wire has
+been through one. The greeting was put in to see how much of it could be spared.</p>
+<p>None. It goes in at eleven bytes and comes out larger, because the press must first say that it is a
+press and afterwards that it has finished, and between those two remarks there is nothing it can do. The
+letter l turns up three times and the letter o twice, and that is all the repetition there is, and it is
+not enough to point at. Every part of the greeting is the first time that part has been said.</p>
+<label for="packed-n">Say it more than once, then, and see what the press makes of that.</label>
+<input id="packed-n" type="range" min="1" max="1000" value="1" step="1">
+<output id="packed-out" for="packed-n" translate="no"></output>
+<p>So the first hello world costs everything and each one after it costs next to nothing. The press does
+not keep the thousand. It keeps one, and a note that says <i>and again</i>, and the note is short.</p>
+<p class="small">This is done here, now, by the press your own browser carries about for other purposes;
+the figures are its figures. A different press would give a byte or two either way, and none of them
+would get the one greeting under eleven. It has been tried by people with more time than this.</p>
+<script>
+  (function () {
+    var n = document.getElementById('packed-n'), out = document.getElementById('packed-out'), turn = 0;
+    if (!n || !out) return;
+    function row(tag, text) { var e = document.createElement(tag); e.textContent = text; out.appendChild(e); }
+    function plain(text) { out.textContent = ''; row('span', text); }
+    if (typeof CompressionStream !== 'function' || typeof Response !== 'function') {
+      n.disabled = true;
+      plain('This browser has not brought its press, or keeps it somewhere the page may not go. ' +
+            'Take it on trust: one greeting comes out bigger, and a thousand come out as about one.');
+      return;
+    }
+    function press(count) {
+      var said = new Array(count + 1).join('hello world'), mine = ++turn;
+      var bytes = new TextEncoder().encode(said);
+      var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      new Response(stream).arrayBuffer().then(function (buf) {
+        if (mine !== turn) return;
+        var got = new Uint8Array(buf), hex = [], i, per;
+        for (i = 0; i < got.length && i < 48; i++) hex.push((got[i] < 16 ? '0' : '') + got[i].toString(16));
+        out.textContent = '';
+        row('b', 'said ' + count + (count === 1 ? ' time' : ' times'));
+        row('b', 'in   ' + bytes.length + ' bytes');
+        row('b', 'out  ' + got.length + ' bytes');
+        row('samp', hex.join(' ') + (got.length > 48 ? ' …' : ''));
+        per = got.length / count;
+        row('span', count === 1
+          ? (got.length > bytes.length ? 'Bigger than it went in. Nothing could be left out, so nothing was, and the wrapping is extra.'
+                                       : 'No smaller to speak of. Nothing could be left out.')
+          : count < 4 ? 'The second one is already nearly free. The press has noticed.'
+          : per < 0.1 ? 'Under a tenth of a byte for each. At this price the greeting could be said all day, and is.'
+          : per < 1 ? 'Less than a byte for each. The first one is still in there whole; the rest are directions to it.'
+          : 'About ' + per.toFixed(1) + ' bytes for each, and falling. The first one is still paying for all of them.');
+      }, function () {
+        if (mine === turn) plain('The press jammed. The greeting was returned unpacked, which is how it prefers to travel.');
+      });
+    }
+    n.addEventListener('input', function () { press(+n.value); });
+    try { press(1); } catch (e) { n.disabled = true; plain('The press would not start. The greeting is eleven bytes regardless.'); }
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
