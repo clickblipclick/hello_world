@@ -43396,6 +43396,128 @@ would get the one greeting under eleven. It has been tried by people with more t
   })();
 </script>
 </section>
+<section id="pool">
+<style>
+  /* The typing pool. One desk, one test piece, and a clock that starts when you do. */
+  #pool { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #pool h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #pool p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #pool p.lede, #pool .small { color: #6b7388; font-style: italic; }
+  #pool .small { font-size: 0.85rem; }
+  #pool .piece { font: 1.3rem/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.18em; color: #3a4460;
+                 margin: 1.6rem 0 0.5rem; white-space: pre; }
+  #pool .piece b { font-weight: normal; color: #d9cfa6; }
+  #pool .piece u { text-decoration: none; border-bottom: 2px solid #7fb7a4; }
+  #pool .piece.wrong u { border-bottom-color: #c9785f; }
+  #pool label { display: block; font-size: 0.85rem; font-style: italic; color: #6b7388; margin: 0 0 0.4rem; }
+  #pool input { width: 100%; box-sizing: border-box; font: 1.1rem/1.4 ui-monospace, Menlo, Consolas, monospace;
+                letter-spacing: 0.1em; padding: 0.45rem 0.6rem; color: #e8e6df; background: transparent;
+                border: 1px solid #263048; border-radius: 2px; caret-color: #7fb7a4; }
+  #pool input:focus-visible { outline: 2px solid #7fb7a4; outline-offset: 2px; }
+  #pool output { display: block; min-height: 7.5em; margin: 0.9rem 0 0.6rem; }
+  #pool output b { display: block; font: 0.8rem/1.7 ui-monospace, Menlo, Consolas, monospace; font-weight: normal;
+                   color: #d9cfa6; letter-spacing: 0.05em; white-space: pre; }
+  #pool output span { display: block; font-size: 0.9rem; font-style: italic; color: #b9b6ac; margin-top: 0.6rem; }
+  #pool .again { font: inherit; font-size: 0.85rem; font-style: italic; color: #7fb7a4; background: none; border: 0;
+                 border-bottom: 1px dotted currentColor; padding: 0; margin: 0 0 1.2rem; cursor: pointer; }
+  #pool .again[hidden] { display: none; }
+  @media screen and (prefers-color-scheme: light) {
+    #pool h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #pool p, #pool output span { color: #3d4353; }
+    #pool p.lede, #pool .small, #pool label { color: #6a6f7d; }
+    #pool .piece { color: #cfc8b6; }
+    #pool .piece b, #pool output b { color: #8a6a1f; }
+    #pool .piece u { border-bottom-color: #2f6f5e; }
+    #pool .piece.wrong u { border-bottom-color: #a8452c; }
+    #pool input { color: #1c2333; border-color: #cfc8b6; caret-color: #2f6f5e; }
+    #pool .again { color: #2f6f5e; }
+  }
+  @media print { #pool h2, #pool p, #pool p.lede, #pool .small { color: #000; border-color: #000; }
+                 #pool .piece, #pool label, #pool input, #pool output, #pool .again { display: none; } }
+</style>
+<h2>The typing pool</h2>
+<p class="lede">A speed is a number of words in a minute, and is got by setting a page of somebody
+else's prose in front of the candidate and ringing a bell. The pool here has one test piece. It was the only
+prose in the building when the tests were drawn up.</p>
+<p>It is two words long. Nobody is asked to keep going for a minute; the clock starts on the first key and
+stops when the piece is on the line correctly, and the minute is worked out afterwards, by arithmetic, as
+if you had gone on like that. Nobody could go on like that. It is the figure on the certificate all the same.</p>
+<p class="piece" id="pool-piece" translate="no" aria-hidden="true">hello world</p>
+<label for="pool-in">Copy the piece here. Lower case, one space, and no flourish at the end.</label>
+<input id="pool-in" type="text" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" translate="no">
+<output id="pool-out" for="pool-in" aria-live="polite"></output>
+<button type="button" class="again" id="pool-again" hidden>Feed in a fresh sheet</button>
+<noscript><p class="small">The examiner is a script and has not come in today. Type the piece anyway. It
+does not need to be marked to have been said.</p></noscript>
+<p class="small">Typists count a word as five strokes, whatever the word, which makes the piece two and a
+fifth words and not two. The pool uses their count, having no wish to be thought soft, and so everyone
+here is credited with a fifth of a word that they did not notice typing. It is the space.</p>
+<script>
+  (function () {
+    var field = document.getElementById('pool-in'), out = document.getElementById('pool-out'),
+        piece = document.getElementById('pool-piece'), again = document.getElementById('pool-again'),
+        want = 'hello world', began = 0, slips = 0, carried = false, wasOff = false, best = 0;
+    if (!field || !out || !piece || !again) return;
+    function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+    function row(tag, text) { var e = document.createElement(tag); e.textContent = text; out.appendChild(e); }
+    function mark(got) {
+      var n = 0, b, u;
+      while (n < got.length && n < want.length && got.charAt(n) === want.charAt(n)) n++;
+      piece.textContent = '';
+      b = document.createElement('b'); b.textContent = want.slice(0, n); piece.appendChild(b);
+      if (n < want.length) {
+        u = document.createElement('u'); u.textContent = want.charAt(n); piece.appendChild(u);
+        piece.appendChild(document.createTextNode(want.slice(n + 1)));
+      }
+      piece.className = got.length > n ? 'piece wrong' : 'piece';
+      return got.length > n;
+    }
+    function verdict(wpm) {
+      return carried ? 'That arrived all at once, which is carrying and not typing. The pool has a porter. The speed is entered and nobody will be shown it.'
+        : wpm > 220 ? 'Faster than anyone has been certified at. Either the hands knew the piece already or something other than hands was used. Both are allowed; the first is commoner.'
+        : wpm > 120 ? 'Championship speed, on a course two words long. The pool engages you at once and will not be giving you anything longer to type, in case.'
+        : wpm > 70 ? 'A professional speed. You could be put on correspondence, if any came.'
+        : wpm > 35 ? 'A decent office speed. The greeting has been typed slower by people who were paid for it.'
+        : wpm > 12 ? 'Two fingers, by the sound of it, and each one sure. The greeting was first typed that way.'
+        : 'Unhurried. The piece waited some time before these two words and can be said to have enjoyed the company.';
+    }
+    function done(ms) {
+      var secs = ms / 1000, wpm = 132 / secs, shown = wpm >= 10 ? Math.round(wpm) : wpm.toFixed(1);
+      out.textContent = '';
+      row('b', 'piece    hello world');
+      row('b', 'time     ' + (secs < 10 ? secs.toFixed(2) : secs.toFixed(1)) + ' seconds');
+      row('b', 'speed    ' + shown + ' words a minute');
+      row('b', 'slips    ' + (slips ? slips + ', all put right' : 'none'));
+      row('span', verdict(wpm) + (best && !carried ? (wpm > best ? ' Better than your last sheet.' : ' Your earlier sheet was quicker; it is on file.') : ''));
+      if (!carried && wpm > best) best = wpm;
+      field.readOnly = true; again.hidden = false;
+    }
+    field.addEventListener('paste', function () { carried = true; });
+    field.addEventListener('drop', function () { carried = true; });
+    field.addEventListener('input', function () {
+      var got = field.value, off;
+      if (field.readOnly) return;
+      if (!got) { began = 0; slips = 0; carried = false; wasOff = false; mark(''); out.textContent = ''; return; }
+      if (!began) { began = now(); if (got.length > 1) carried = true; }
+      off = mark(got);
+      if (off && !wasOff) slips++;
+      wasOff = off;
+      if (got === want) { done(Math.max(now() - began, 20)); return; }
+      out.textContent = '';
+      row('span', !off ? 'The clock is running.'
+        : got.toLowerCase() === want.slice(0, got.length) ? 'A capital. The piece has none, and the clock is still running.'
+        : got.length > want.length || got.slice(0, want.length) === want ? 'More than the piece. It stops at the d. The clock has not stopped.'
+        : 'A slip. Go back to it; the clock does not wait while you do.');
+    });
+    again.addEventListener('click', function () {
+      field.readOnly = false; field.value = ''; began = 0; slips = 0; carried = false; wasOff = false;
+      mark(''); out.textContent = ''; again.hidden = true; field.focus();
+    });
+    mark('');
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
