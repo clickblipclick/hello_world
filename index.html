@@ -42155,6 +42155,147 @@ the box still, with the cereal.</p>
   })();
 </script>
 </section>
+<section id="rotor">
+<style>
+  /* The rotor machine. Three wheels, a mirror, and twenty-six lamps. Everything it does is done by the
+     wiring below, which is the wiring such machines really had; nothing is looked up and nothing is pretended. */
+  #rotor { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #rotor h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #rotor p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #rotor p.lede, #rotor .small { color: #6b7388; font-style: italic; }
+  #rotor .small { font-size: 0.85rem; }
+  #rotor figure { margin: 1.6rem 0 1.4rem; padding: 1.1rem 1rem 1rem; border-radius: 4px; background: #070a14;
+                  box-shadow: 0 0 0 1px #263048, 0 2px 6px #0008; }
+  #rotor .wheels { display: flex; justify-content: center; gap: 0.9rem; margin-bottom: 1.1rem; }
+  #rotor .wheels button { font: 1.3rem/1 ui-monospace, Menlo, Consolas, monospace; width: 2.4rem; height: 2.9rem;
+                          color: #d9cfa6; background: #10162a; border: 1px solid #3a4666; border-radius: 3px;
+                          box-shadow: inset 0 6px 6px -4px #000, inset 0 -6px 6px -4px #000; cursor: pointer; }
+  #rotor .wheels button:focus-visible, #rotor input:focus-visible, #rotor .back:focus-visible { outline: 2px solid #7fb7a4; outline-offset: 2px; }
+  #rotor .lamps { display: grid; gap: 0.3rem; justify-content: center; margin-bottom: 1.1rem; }
+  #rotor .lamps div { display: flex; gap: 0.3rem; justify-content: center; }
+  #rotor .lamps span { width: 1.45rem; height: 1.45rem; display: grid; place-items: center; border-radius: 50%;
+                       font: 0.72rem/1 ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase;
+                       color: #4a546e; border: 1px solid #263048; }
+  #rotor .lamps span.lit { color: #070a14; background: #f1d97a; border-color: #f1d97a; box-shadow: 0 0 10px #f1d97a99; }
+  #rotor input { width: 100%; box-sizing: border-box; font: 1rem/1.4 ui-monospace, Menlo, Consolas, monospace;
+                 letter-spacing: 0.08em; color: #d9cfa6; background: #10162a; border: 1px solid #3a4666;
+                 border-radius: 3px; padding: 0.45rem 0.6rem; }
+  #rotor .out { display: block; min-height: 1.5em; margin: 0.8rem 0 0; font: 1.05rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+                letter-spacing: 0.12em; text-transform: uppercase; color: #f1d97a; overflow-wrap: anywhere; }
+  #rotor .row { display: flex; gap: 0.8rem; align-items: baseline; justify-content: space-between; margin-top: 0.7rem; }
+  #rotor .said { font-size: 0.9rem; font-style: italic; color: #6b7388; }
+  #rotor .back { font: inherit; font-size: 0.8rem; font-variant: small-caps; letter-spacing: 0.06em; white-space: nowrap;
+                 color: #7fb7a4; background: none; border: 1px solid #263048; border-radius: 3px; padding: 0.25rem 0.6rem; cursor: pointer; }
+  @media screen and (prefers-color-scheme: light) {
+    #rotor h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #rotor p { color: #3d4353; }
+    #rotor p.lede, #rotor .small { color: #6a6f7d; }
+  }
+  @media (forced-colors: active) { #rotor figure { border: 1px solid; } #rotor .lamps span.lit { outline: 2px solid; } }
+  @media print { #rotor h2, #rotor p, #rotor p.lede, #rotor .small { color: #000; border-color: #000; }
+                 #rotor figure { display: none; } }
+</style>
+<h2>The rotor machine</h2>
+<p class="lede">Three wheels, a mirror at the far end, and a lamp for every letter. It was built to keep
+things from being read, and is here lent to a sentence that has never asked for that.</p>
+<p>Press a key and a wheel clicks round one place, so that the machine you are now typing on is not the
+machine you typed on a moment ago. The current goes in through the three wheels, is turned back by the
+mirror, comes out through the three wheels by another road, and lights a lamp. The lamp is the letter.
+There is no key for the space. The operators did without, and sent everything in fives.</p>
+<figure>
+  <div class="wheels" role="group" aria-label="the three wheels; press one to turn it on a place">
+    <button type="button" id="rot-l" aria-label="left wheel, showing A">A</button>
+    <button type="button" id="rot-m" aria-label="middle wheel, showing A">A</button>
+    <button type="button" id="rot-r" aria-label="right wheel, showing A">A</button>
+  </div>
+  <div class="lamps" id="rot-lamps" aria-hidden="true" translate="no"></div>
+  <input id="rot-in" type="text" maxlength="60" value="hello world" autocomplete="off" autocapitalize="off"
+         spellcheck="false" aria-label="what is typed into the machine">
+  <output class="out" id="rot-out" for="rot-in rot-l rot-m rot-r" translate="no"></output>
+  <div class="row">
+    <span class="said" id="rot-said"></span>
+    <button type="button" class="back" id="rot-back">type that back in</button>
+  </div>
+</figure>
+<p>Because of the mirror, no road through the machine leads back to the key it started from. Whatever is
+pressed, some other lamp lights. Twenty-five letters are open to an <i>h</i> and <i>h</i> is not one of
+them. So this is the one device on the page that cannot be made to say hello world by saying hello world
+to it, at any setting of the wheels, and there are seventeen thousand five hundred and seventy-six. It was
+the machine's single weakness, and the people reading over its shoulder made a living out of it: lay a
+guessed word along the message, and wherever a letter sits over itself, the word is not there.</p>
+<p>The mirror gives something back for that. Set the wheels as they were and type in what came out, and
+what comes out is what went in. The machine does not know which way it is being used. It has no notion of
+plain and secret, only of this lamp for that key, today, with the wheels so. The space went in as nothing
+and cannot come out. But the greeting is two words of five letters, and the custom is to write in fives,
+and so it comes back with a gap in the right place that the machine did not put there and nobody sent.</p>
+<p class="small">Wheels I, II and III in that order, rings at A, the B mirror, no plugs. The plugs were
+ten short cables on the front, and did most of the work. They are in the drawer.</p>
+<script>
+  (function () {
+    var inp = document.getElementById('rot-in'), out = document.getElementById('rot-out'),
+        said = document.getElementById('rot-said'), back = document.getElementById('rot-back'),
+        lamps = document.getElementById('rot-lamps'),
+        win = [document.getElementById('rot-l'), document.getElementById('rot-m'), document.getElementById('rot-r')];
+    if (!inp || !out || !said || !back || !lamps || !win[0] || !win[1] || !win[2]) return;
+    var A = 'abcdefghijklmnopqrstuvwxyz';
+    // The wiring of wheels I, II and III, the letter at which each knocks its neighbour on, and mirror B.
+    var WIRE = ['ekmflgdqvzntowyhxuspaibrcj', 'ajdksiruxblhwtmcqgznpyfvoe', 'bdfhjlcprtxvznyeiwgakmusqo'],
+        NOTCH = [16, 4, 21], MIRROR = 'yruhqsldpxngokmiebfzcwvjat';
+    var start = [0, 0, 0], bulbs = {};
+    ['qwertzuio', 'asdfghjk', 'pyxcvbnml'].forEach(function (rowOf) {
+      var row = document.createElement('div');
+      rowOf.split('').forEach(function (c) {
+        var b = document.createElement('span');
+        b.textContent = c;
+        bulbs[c] = b;
+        row.appendChild(b);
+      });
+      lamps.appendChild(row);
+    });
+    function through(c, w, p, inward) {
+      if (inward) return (A.indexOf(WIRE[w].charAt((c + p) % 26)) - p + 26) % 26;
+      return (WIRE[w].indexOf(A.charAt((c + p) % 26)) - p + 26) % 26;
+    }
+    // One key. The wheels move first and the current goes after, which is why a held key was never a repeat.
+    function press(c, p) {
+      if (p[1] === NOTCH[1]) { p[0] = (p[0] + 1) % 26; p[1] = (p[1] + 1) % 26; }
+      else if (p[2] === NOTCH[2]) p[1] = (p[1] + 1) % 26;
+      p[2] = (p[2] + 1) % 26;
+      c = through(c, 2, p[2], true); c = through(c, 1, p[1], true); c = through(c, 0, p[0], true);
+      c = A.indexOf(MIRROR.charAt(c));
+      c = through(c, 0, p[0], false); c = through(c, 1, p[1], false); c = through(c, 2, p[2], false);
+      return c;
+    }
+    function run() {
+      var p = start.slice(), letters = inp.value.toLowerCase().replace(/[^a-z]/g, ''), got = '', last = '';
+      for (var i = 0; i < letters.length; i++) got += A.charAt(press(A.indexOf(letters.charAt(i)), p));
+      last = got.charAt(got.length - 1);
+      for (var k in bulbs) bulbs[k].className = k === last ? 'lit' : '';
+      out.textContent = got.replace(/(.{5})(?=.)/g, '$1 ');
+      for (var w = 0; w < 3; w++) {
+        win[w].textContent = A.charAt(p[w]).toUpperCase();
+        win[w].setAttribute('aria-label', ['left', 'middle', 'right'][w] + ' wheel, showing ' + A.charAt(p[w]).toUpperCase());
+      }
+      back.disabled = !got;
+      said.textContent = !got ? 'Nothing pressed. All the lamps are out.' :
+        got === 'helloworld' ? 'It has said it. It had to be told first, in its own hand.' :
+        got.length === 1 ? 'One letter in, one out, and not the same one.' :
+        got.length + ' letters in, ' + got.length + ' out, none of them itself.';
+    }
+    // Turning a wheel by hand moves where the message begins, as it would if you wound it back and started again.
+    win.forEach(function (b, w) {
+      b.addEventListener('click', function () { start[w] = (start[w] + 1) % 26; run(); });
+    });
+    inp.addEventListener('input', run);
+    back.addEventListener('click', function () {
+      inp.value = out.textContent;
+      run();
+    });
+    run();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -42400,6 +42541,9 @@ the box still, with the cereal.</p>
   <dd>cat of the second, informed</dd>
   <dt class="late">Reserve, the visitor&rsquo;s, read off a glass, just above</dt>
   <dd class="late">figure shown in, forgotten by the next turn</dd>
+  <dt class="late">Rotor machine, a, of three wheels and a mirror, just above</dt>
+  <dd class="late">letter left as itself by, at any setting, <i>no entry</i></dd>
+  <dd class="late">space returned by, not its doing, <i>see</i> Fives</dd>
   <dt class="late">Row, a, of eleven, the greeting said down, a little way up</dt>
   <dd class="late">bird, a, got into, at the seventh, still asked after</dd>
   <dd class="late">said back up, arrived whole</dd>
