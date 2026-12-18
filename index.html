@@ -42722,6 +42722,130 @@ out of it.</p>
   })();
 </script>
 </section>
+<section id="plait">
+<style>
+  /* The plait. Three strands, two of them words and one of them nothing, and the only six ways they can lie. */
+  #plait { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box;
+           --ground: #0d1321; --hello: #7fb7a4; --gap: #6b7388; --world: #d9cfa6; }
+  #plait h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #plait p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #plait p.lede, #plait .small { color: #6b7388; font-style: italic; }
+  #plait .small { font-size: 0.85rem; }
+  #plait svg { display: block; width: 100%; max-width: 21rem; height: auto; margin: 1.4rem auto 1rem; }
+  #plait svg path { fill: none; stroke-linecap: round; }
+  #plait svg .under { stroke: var(--ground); stroke-width: 13; stroke-linecap: butt; }
+  #plait svg .s0 { stroke: var(--hello); stroke-width: 6; }
+  #plait svg .s1 { stroke: var(--gap); stroke-width: 2; stroke-dasharray: 1 5; }
+  #plait svg .s2 { stroke: var(--world); stroke-width: 6; }
+  #plait svg text { font: 11px ui-monospace, Menlo, Consolas, monospace; fill: var(--gap); }
+  #plait svg text.home { fill: var(--world); }
+  #plait button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; margin: 0 0.5rem 0.5rem 0; cursor: pointer; }
+  #plait button:hover, #plait button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #plait button[disabled] { opacity: 0.4; cursor: default; background: none; color: #7fb7a4; }
+  #plait output { display: block; min-height: 3.4em; margin: 0.6rem 0 1.4rem; color: #d9cfa6;
+                  font: 0.8rem/1.7 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+  @media screen and (prefers-color-scheme: light) {
+    #plait { --ground: #f1ecdf; --hello: #2f6f5e; --gap: #6a6f7d; --world: #8a6a1f; }
+    #plait h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #plait p { color: #3d4353; }
+    #plait p.lede, #plait .small { color: #6a6f7d; }
+    #plait button { color: #2f6f5e; border-color: #2f6f5e; }
+    #plait button:hover, #plait button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    #plait button[disabled] { background: none; color: #2f6f5e; }
+    #plait output { color: #7a6a2b; }
+  }
+  @media print { #plait { --ground: #fff; --hello: #000; --gap: #000; --world: #000; }
+                 #plait button { display: none; } #plait h2, #plait p, #plait p.lede, #plait .small, #plait output { color: #000; border-color: #000; }
+                 #plait svg { break-inside: avoid; } }
+</style>
+<h2>The plait</h2>
+<p class="lede">The sentence comes apart into three strands without any cutting: a word, a word, and the
+gap that was between them. The gap is the thin one. It is a strand all the same, and a plait cannot be
+made of two.</p>
+<p>There is one way to plait three. The left strand is laid over the middle; then the right strand is
+laid over the middle; and so on, turn about, for as long as there is hair. To the right of each crossing
+is written how the sentence reads at that point, taken straight across, with a dot standing for the gap
+so that it can be seen.</p>
+<svg id="plait-hair" viewBox="0 0 320 70" role="img" aria-label="Three strands hanging side by side from the top: hello, a thin dotted strand for the space, and world. Nothing has been crossed yet."></svg>
+<div>
+  <button type="button" id="plait-cross">cross the left over</button>
+  <button type="button" id="plait-undo" disabled>take one out</button>
+</div>
+<output id="plait-says" aria-live="polite">Three strands, hanging straight. hello·world</output>
+<noscript><p class="small">The crossing is done by a script, and there is none running. Done by hand it goes:
+hello·world, ·helloworld, ·worldhello, world·hello, worldhello·, helloworld·, and at the sixth crossing
+hello·world again.</p></noscript>
+<p>Three things can stand in a row in six orders and no more, and the plait goes through all six, once
+each, before it comes back to the first. It is not looking for them. It only ever swaps two neighbours,
+and that turns out to be enough. Half way round, at the third crossing, it says the sentence the other
+way about, which is the furthest from home three strands can get.</p>
+<p class="small">Six crossings on, the row reads exactly as it did at the top, and a reader who looked
+only at the ends would say nothing had been done. But it holds now. Pull on it and see.</p>
+<script>
+  (function () {
+    var svg = document.getElementById('plait-hair'), cross = document.getElementById('plait-cross'),
+        undo = document.getElementById('plait-undo'), says = document.getElementById('plait-says');
+    if (!svg || !cross || !undo || !says) return;
+    var NS = 'http://www.w3.org/2000/svg', X = [60, 120, 180], TOP = 40, H = 46, MOST = 24;
+    var names = ['hello', '\u00b7', 'world'], n = 0;
+    var remarks = [
+      'Six crossings, and everything is back where it began. The difference is that it will not now fall apart.',
+      'The gap has come out in front, where there is nothing for it to keep apart.',
+      'Both words on one side, and the wrong way round. The gap still leads.',
+      'Half way. The words have changed ends and every letter in them is still facing forwards.',
+      'The gap has been handed to the far end. The words do not notice they are touching.',
+      'One crossing from home. The right order, and the space trailing after it like a dropped stitch.'
+    ];
+    function el(name, attrs, text) {
+      var e = document.createElementNS(NS, name), k;
+      for (k in attrs) e.setAttribute(k, attrs[k]);
+      if (text != null) e.textContent = text;
+      return svg.appendChild(e);
+    }
+    function draw() {
+      // Drawn again from the top each time, as a plait is checked: by running a finger down it.
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var order = [0, 1, 2], i, j, y, a, b, over, flat, tall = TOP + n * H + 30;
+      svg.setAttribute('viewBox', '0 0 320 ' + tall);
+      for (j = 0; j < 3; j++) {
+        el('text', { x: X[j], y: 14, 'text-anchor': 'middle' }, j === 1 ? '(gap)' : names[j]);
+        el('path', { 'class': 's' + j, d: 'M' + X[j] + ' 22V' + TOP });
+      }
+      el('text', { x: 232, y: TOP + 4, 'class': 'home' }, 'hello\u00b7world');
+      for (i = 0; i < n; i++) {
+        y = TOP + i * H;
+        a = i % 2;           // even crossings are on the left pair, odd on the right
+        b = a + 1;
+        over = a ? b : a;    // the outside strand always goes over the middle one
+        flat = 3 - a - b;
+        el('path', { 'class': 's' + order[flat], d: 'M' + X[flat] + ' ' + y + 'v' + H });
+        var from = over === a ? b : a, to = over, c = y + H / 2;
+        el('path', { 'class': 's' + order[from], d: 'M' + X[from] + ' ' + y + 'C' + X[from] + ' ' + c + ' ' + X[to] + ' ' + c + ' ' + X[to] + ' ' + (y + H) });
+        el('path', { 'class': 'under', d: 'M' + X[over] + ' ' + (y + 8) + 'C' + X[over] + ' ' + c + ' ' + X[from] + ' ' + c + ' ' + X[from] + ' ' + (y + H - 8) });
+        el('path', { 'class': 's' + order[over], d: 'M' + X[over] + ' ' + y + 'C' + X[over] + ' ' + c + ' ' + X[from] + ' ' + c + ' ' + X[from] + ' ' + (y + H) });
+        j = order[a]; order[a] = order[b]; order[b] = j;
+        el('text', { x: 232, y: y + H + 4, 'class': (i + 1) % 6 ? '' : 'home' }, names[order[0]] + names[order[1]] + names[order[2]]);
+      }
+      for (j = 0; j < 3; j++) el('path', { 'class': 's' + order[j], d: 'M' + X[j] + ' ' + (TOP + n * H) + 'v22' });
+      var reads = names[order[0]] + names[order[1]] + names[order[2]];
+      svg.setAttribute('aria-label', n ? 'A plait of three strands with ' + n + (n === 1 ? ' crossing' : ' crossings') +
+        '. Read across the bottom, in order: ' + reads.replace('\u00b7', ' (gap) ') + '.' :
+        'Three strands hanging side by side from the top: hello, a thin dotted strand for the space, and world. Nothing has been crossed yet.');
+      says.textContent = n === 0 ? 'Three strands, hanging straight. hello\u00b7world'
+        : n === MOST ? reads + '  That is all the hair there is. Four times round, and no seventh order was found.'
+        : reads + '  ' + remarks[n % 6];
+      cross.textContent = n % 2 ? 'cross the right over' : 'cross the left over';
+      cross.disabled = n >= MOST;
+      undo.disabled = n === 0;
+    }
+    cross.addEventListener('click', function () { if (n < MOST) { n++; draw(); } });
+    undo.addEventListener('click', function () { if (n > 0) { n--; draw(); } });
+    draw();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -42949,6 +43073,9 @@ out of it.</p>
   <dd>l, the third, not yet told</dd>
   <dt class="late">Pinhole, a, the world let in through, wrong way up, a little way up</dt>
   <dd class="late">glass for, none bought</dd>
+  <dt class="late">Plait, a, of three strands, one of them nothing, just above</dt>
+  <dd class="late">seventh order of, looked for four times round, <i>no entry</i></dd>
+  <dd class="late">pulled on, as invited, held</dd>
   <dt class="late">Porthole, a, made to be taken away, just above</dt>
   <dd class="late">eighth bolt of, not drawn</dd>
   <dd class="late">ship seen from, not in the picture, <i>see</i> You</dd>
