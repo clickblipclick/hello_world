@@ -42982,6 +42982,134 @@ only at the ends would say nothing had been done. But it holds now. Pull on it a
   })();
 </script>
 </section>
+<section id="rowbelow">
+<style>
+  /* The row below. The sentence as eighty-eight lamps, and one rule for lighting the row underneath. */
+  #rowbelow { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box;
+              --ground: #0d1321; --lit: #b9b6ac; --said: #d9cfa6; }
+  #rowbelow h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                 color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #rowbelow p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #rowbelow p.lede, #rowbelow .small { color: #6b7388; font-style: italic; }
+  #rowbelow .small { font-size: 0.85rem; }
+  #rowbelow canvas { display: block; width: 100%; height: auto; margin: 1.4rem 0 1rem; background: var(--ground);
+                     image-rendering: pixelated; image-rendering: crisp-edges; }
+  #rowbelow button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                     background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; margin: 0 0.5rem 0.5rem 0; cursor: pointer; }
+  #rowbelow button:hover, #rowbelow button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #rowbelow button[disabled] { opacity: 0.4; cursor: default; background: none; color: #7fb7a4; }
+  #rowbelow output { display: block; min-height: 5.1em; margin: 0.6rem 0 1.4rem; color: #d9cfa6; overflow-wrap: anywhere;
+                     font: 0.8rem/1.7 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; white-space: pre-wrap; }
+  @media screen and (prefers-color-scheme: light) {
+    #rowbelow { --ground: #f1ecdf; --lit: #3d4353; --said: #8a6a1f; }
+    #rowbelow h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #rowbelow p { color: #3d4353; }
+    #rowbelow p.lede, #rowbelow .small { color: #6a6f7d; }
+    #rowbelow button { color: #2f6f5e; border-color: #2f6f5e; }
+    #rowbelow button:hover, #rowbelow button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    #rowbelow button[disabled] { background: none; color: #2f6f5e; }
+    #rowbelow output { color: #7a6a2b; }
+  }
+  @media print { #rowbelow { --ground: #fff; --lit: #000; --said: #000; } #rowbelow button { display: none; }
+                 #rowbelow h2, #rowbelow p, #rowbelow p.lede, #rowbelow .small, #rowbelow output { color: #000; border-color: #000; }
+                 #rowbelow canvas { break-inside: avoid; } }
+</style>
+<h2>The row below</h2>
+<p class="lede">Written the way a machine keeps it, the sentence is eleven letters of eight lamps each,
+eighty-eight in a row, some lit. That row is at the top. Nobody wrote any of the rows under it.</p>
+<p>They are made by one rule. A lamp looks up at the two lamps above it, the one to its left and the one
+to its right, and not at the one directly overhead. If exactly one of the two is lit, it lights. If
+both are, or neither, it stays dark. Every lamp in every row does this, and none of them knows what the
+row is for.</p>
+<canvas id="rowbelow-cloth" width="216" height="65" role="img" aria-label="A band of small lit and unlit squares, widening downwards from a short row at the top."></canvas>
+<div>
+  <button type="button" id="rowbelow-on">sixty-four rows more</button>
+  <button type="button" id="rowbelow-again">from the top</button>
+</div>
+<output id="rowbelow-says" aria-live="off"></output>
+<noscript><p class="small">The lamps are lit by a script, and there is none running. What it would have
+shown: the sentence breaks up at the first row and is nothing readable for sixty-two more; at the
+sixty-fourth row down it is there twice, whole, with five dark letters between.</p></noscript>
+<p>Beside the lamps, each row is read back as letters, eight lamps at a time, with a dot wherever the
+eight spell nothing a person could print. One row down the sentence is already gone. It stays gone for
+a long while. The rule is not keeping it anywhere; there is no drawer. And at the sixty-fourth row every
+lamp of it comes back, twice over, one copy gone left and one gone right, with nothing between them.</p>
+<p class="small">It is not luck and it would do the same for any sentence. The rule can only ever add
+a row to itself shifted, and at sixty-four, which is two six times doubled, all the shifts in the middle
+have met their twins and put each other out. Go on to a hundred and ninety-two and there are four. The
+world, asked nothing, says hello to itself, and then to more of itself.</p>
+<script>
+  (function () {
+    var cloth = document.getElementById('rowbelow-cloth'), on = document.getElementById('rowbelow-on'),
+        again = document.getElementById('rowbelow-again'), says = document.getElementById('rowbelow-says');
+    if (!cloth || !on || !again || !says || !cloth.getContext) return;
+    var pen = cloth.getContext('2d'), TEXT = 'hello world', BITS = TEXT.length * 8, FAR = 192, WIDE = BITS + 2 * FAR;
+    // Every row there will ever be, worked out once. The top row sits in the middle of a strip wide enough
+    // that nothing reaches the edge before the paper runs out.
+    var rows = [], r, c, top = [];
+    for (c = 0; c < WIDE; c++) top[c] = 0;
+    for (c = 0; c < BITS; c++) top[FAR + c] = (TEXT.charCodeAt(c >> 3) >> (7 - (c & 7))) & 1;
+    rows[0] = top;
+    for (r = 1; r <= FAR; r++) {
+      rows[r] = [];
+      for (c = 0; c < WIDE; c++) rows[r][c] = (c > 0 ? rows[r - 1][c - 1] : 0) ^ (c < WIDE - 1 ? rows[r - 1][c + 1] : 0);
+    }
+    var deep = 64, shown = 0, timer = 0;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function read(row) {
+      // Eight lamps at a time, from the left edge of what is on show, which is always a whole number of letters in.
+      var from = FAR - deep, to = FAR + BITS + deep, out = '', v, k;
+      for (c = from; c < to; c += 8) {
+        v = 0;
+        for (k = 0; k < 8; k++) v = v * 2 + rows[row][c + k];
+        out += v > 32 && v < 127 ? String.fromCharCode(v) : v === 32 ? ' ' : '\u00b7';
+      }
+      return out.replace(/^\u00b7+|\u00b7+$/g, '');
+    }
+    function colour(name) { return getComputedStyle(cloth.parentNode).getPropertyValue(name).replace(/\s/g, '') || '#b9b6ac'; }
+    function paint(row) {
+      var from = FAR - deep, whole = row % 64 === 0;
+      pen.fillStyle = colour(whole ? '--said' : '--lit');
+      for (c = 0; c < BITS + 2 * deep; c++) if (rows[row][from + c]) pen.fillRect(c, row, 1, 1);
+    }
+    function tell() {
+      var line = read(shown), n = line.split(TEXT).length - 1;
+      says.textContent = 'row ' + shown + '\n' + line + '\n' +
+        (shown === 0 ? 'As it was written.' : n === 2 ? 'Twice. Nobody put it there.' : n === 4 ? 'Four times, and that is all the paper there is.' :
+         n === 1 ? 'As it was written.' : 'Nothing anybody said.');
+      cloth.setAttribute('aria-label', 'Lit and unlit squares in ' + (shown + 1) + ' rows, widening downwards. The top row spells hello world in lamps. ' +
+        'The bottom row, read as letters: ' + line.replace(/\u00b7+/g, ' (dark) ') + '.');
+    }
+    function step() {
+      timer = 0;
+      if (shown >= deep) { on.disabled = deep >= FAR; tell(); return; }
+      shown++; paint(shown); tell();
+      timer = setTimeout(step, 45);
+    }
+    function begin(fresh) {
+      if (timer) clearTimeout(timer);
+      cloth.width = BITS + 2 * deep; cloth.height = deep + 1;
+      var upto = fresh ? 0 : shown;
+      for (r = 0; r <= upto; r++) paint(r);
+      shown = upto; tell();
+      on.disabled = true;
+      if (still) { while (shown < deep) { shown++; paint(shown); } step(); }
+      else timer = setTimeout(step, 400);
+    }
+    on.addEventListener('click', function () { if (deep < FAR) { deep += 64; begin(false); } });
+    again.addEventListener('click', function () { deep = 64; begin(true); });
+    // Not started until it is looked at, so that the breaking-up is seen and not just the mending.
+    if (window.IntersectionObserver && !still) {
+      for (r = 0; r <= 0; r++) paint(r);
+      tell(); on.disabled = true;
+      var eye = new IntersectionObserver(function (seen) {
+        if (seen[0].isIntersecting) { eye.disconnect(); begin(true); }
+      }, { threshold: 0.6 });
+      eye.observe(cloth);
+    } else begin(true);
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
