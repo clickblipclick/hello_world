@@ -29,6 +29,16 @@
   .sheet s { text-decoration: none; background: repeating-linear-gradient(90deg, currentColor 0 0.36em, transparent 0.36em 0.6em) center / 100% 1px no-repeat; color: #6b7388; }
   .sheet .sig { margin: 1.8rem 0 0; color: #6b7388; }
   .sheet .sig b { display: inline-block; font: italic 1.5rem Georgia, serif; color: #d9cfa6; transform: rotate(-3deg); margin-left: 0.6em; }
+  /* The interview: questions on the panel's side of the table, answers folded shut until asked. */
+  .panel { margin-top: 2.6rem; border-top: 1px solid #263048; padding-top: 1.6rem; }
+  .panel h2 { font-size: 1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .panel details { border-bottom: 1px solid #263048; padding: 0.7rem 0; }
+  .panel summary { cursor: pointer; color: #e8e6df; line-height: 1.45; }
+  .panel summary::marker { color: #6b7388; }
+  .panel summary:focus-visible { outline: 1px dotted #7fb7a4; outline-offset: 0.2rem; }
+  .panel details p { margin: 0.6rem 0 0 1.1rem; font: 0.82rem/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  .panel details p i { color: #6b7388; }
+  .panel .verdict { margin-top: 1.4rem; color: #6b7388; font-style: italic; }
   .clip { font-size: 0.85rem; color: #6b7388; font-style: italic; margin-top: 1rem; }
   a { color: #7fb7a4; }
   footer { margin-top: 2.4rem; border-top: 1px solid #263048; padding-top: 1.4rem; }
@@ -43,11 +53,16 @@
     .sheet .sig b { color: #2f4a7a; }
     .lede, footer p, .clip, .sheet dt, .sheet .where, .sheet s, .sheet .sig { color: #6a6f7d; }
     footer { border-color: #cfc8b4; }
+    .panel, .panel details { border-color: #cfc8b4; }
+    .panel h2 { color: #2f6f5e; }
+    .panel summary { color: #1c2030; }
+    .panel .verdict, .panel summary::marker, .panel details p i { color: #6a6f7d; }
   }
   @media print {
     body { background: #fff; }
     main { padding: 0; max-width: none; }
     h1, .lede, .clip, footer { display: none; }
+    .panel { display: none; }
     .sheet { border: 0; padding: 0; background: none; }
     .sheet *, .sheet .sig b { color: #000; border-color: #000; }
   }
@@ -147,6 +162,73 @@ that it is not a gap. It is a colleague.</p>
 
 <p class="clip">A mark was asked for, and the applicant gave the one from its own middle, being the roundest
 it had. The sheet has not been sent anywhere. Nobody has advertised for a world; there was one already.</p>
+
+<div class="panel">
+<h2>The interview</h2>
+<p class="lede">Nobody sent for the applicant. A panel sat anyway, three chairs on one side of a table and
+a round thing on the other, and put the usual questions. Each is answered when it is asked and not before.</p>
+
+<details>
+<summary>Thank you for coming in. Did you find us all right?</summary>
+<p>The applicant did not come in. The table was brought. <i>It thanks the panel for the trouble and notes
+that the water is on its side already.</i></p>
+</details>
+<details>
+<summary>Tell us a little about yourself.</summary>
+<p>Five letters. <i>(A pause, while the panel waited for more.)</i> That was the little.</p>
+</details>
+<details>
+<summary>Why do you want this position?</summary>
+<p>It is the one the applicant is in. It has looked at the others. First is taken, and has been since
+before the applicant arrived; third has never been advertised.</p>
+</details>
+<details>
+<summary>What would you say is your greatest weakness?</summary>
+<p>Cannot be seen from behind. Has been told this is true of most candidates and is not reassured.
+Also tides, which it does not start and gets the blame for.</p>
+</details>
+<details>
+<summary>And your greatest strength?</summary>
+<p>Attendance.</p>
+</details>
+<details>
+<summary>Where do you see yourself in five years?</summary>
+<p>Here. <i>(The panel asked whether that showed ambition.)</i> It shows the place. The applicant will have
+gone round it some eighteen hundred times by then, and regards that as getting on.</p>
+</details>
+<details>
+<summary>Tell us about a time you worked as part of a team.</summary>
+<p>There are two of us and a space. One speaks, one is spoken to, and one keeps us from being a single
+word nobody could read. The applicant has never once gone first and the team has never once failed.</p>
+</details>
+<details>
+<summary>How do you cope under pressure?</summary>
+<p>About one atmosphere, at the surface. More lower down. It is coped with by being round, which spreads it.</p>
+</details>
+<details>
+<summary>Can you account for the comma?</summary>
+<p>No. It was there in some of the early copies, between the applicant and its colleague, and in others
+it was not. Nobody was let go. <i>The applicant would rather this were not minuted.</i></p>
+</details>
+<details>
+<summary>What are your salary expectations?</summary>
+<p>To be greeted. This has been paid in full, in advance, once, and the applicant has lived on it since.</p>
+</details>
+<details>
+<summary>When could you start?</summary>
+<p>The applicant refers the panel to the sheet, where it says at once, and to the window, where it can
+be seen to have done so.</p>
+</details>
+<details>
+<summary>Do you have any questions for us?</summary>
+<p>One. Who is it that says hello? <i>(The panel conferred. It did not know either, and wrote the
+question down to take away.)</i></p>
+</details>
+
+<p class="verdict">The panel thanked the applicant and said it would be in touch. It has not been, and
+cannot think where else it would write to. The post was not filled, on the grounds that it had not been vacant.
+The chairs are still out.</p>
+</div>
 
 <footer>
 <p>If printed, this comes out on one side, as a sheet of this kind should, with the heading and these
