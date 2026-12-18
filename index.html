@@ -41423,6 +41423,137 @@ through, and the water has to find another way of saying things.</p>
   })();
 </script>
 </section>
+<section id="murmur">
+<style>
+  /* The murmuration. Three hundred starlings over the water at dusk, each minding only the few nearest it.
+     Nobody is in charge. Now and then, for a few seconds, the whole flock happens to pass through two words,
+     and then goes on being a flock. */
+  #murmur { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #murmur h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+               color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #murmur p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #murmur p.lede, #murmur small { color: #6b7388; font-style: italic; }
+  #murmur small { display: block; font-size: 0.85rem; line-height: 1.5; min-height: 3em; margin-top: 0; }
+  #murmur canvas { display: block; width: 100%; aspect-ratio: 5 / 3; margin: 1.4rem 0 1rem; color: #d9cfa6;
+                   border-bottom: 1px solid #263048; }
+  @media screen and (prefers-color-scheme: light) {
+    #murmur h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #murmur p { color: #3d4353; }
+    #murmur p.lede, #murmur small { color: #6a6f7d; }
+    #murmur canvas { color: #1d2233; border-color: #cfc8b6; }
+  }
+  @media print { #murmur h2, #murmur p, #murmur p.lede, #murmur small { color: #000; border-color: #000; } }
+</style>
+<h2>The murmuration</h2>
+<p class="lede">Towards evening the starlings come in over the water, and for a while they do not land.</p>
+<p>There are three hundred of them and no rule that any one of them could tell you, beyond keeping near
+the others, going the way they go, and not touching. From this the flock gets a shape, and loses it, and
+gets another. People on the shore see things in it: a fish, a hand, a bowl being emptied.</p>
+<canvas id="starlings" role="img" aria-label="a flock of small birds wheeling in an evening sky. Every so often they draw together into the words hello world, hold it for a moment, and scatter."></canvas>
+<small id="shore" aria-live="off">The sky is empty. They are on their way.</small>
+<p>Once in a while they pass through two words. It would be wrong to say they meant it. Each bird was only
+ever where its neighbours left room for it, and the words were where the room was. Ask any of them
+afterwards and it will tell you, truthfully, that it was just flying.</p>
+<script>
+  (function () {
+    var cv = document.getElementById('starlings'), says = document.getElementById('shore');
+    if (!cv || !cv.getContext || !says) return;
+    var ctx = cv.getContext('2d'), N = 300, W = 0, H = 0, birds = [], spots = [];
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var frame = 0, phase = 0, clock = 0, seen = 0, raf = null;
+    function size() {
+      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      if (!r.width) return false;
+      W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      /* find where the words would be, were anyone to write them on the sky */
+      var off = document.createElement('canvas'), o = off.getContext('2d'), px = Math.floor(W / 6.2);
+      off.width = Math.ceil(W); off.height = Math.ceil(H);
+      o.font = px + 'px Georgia, serif'; o.textAlign = 'center'; o.textBaseline = 'middle';
+      o.fillText('hello world', W / 2, H / 2);
+      var data = o.getImageData(0, 0, off.width, off.height).data, all = [];
+      for (var y = 0; y < off.height; y += 2) for (var x = 0; x < off.width; x += 2)
+        if (data[(y * off.width + x) * 4 + 3] > 128) all.push([x, y]);
+      spots = [];
+      for (var i = 0; i < N && all.length; i++) spots.push(all[Math.floor(i * all.length / N)]);
+      return spots.length > 0;
+    }
+    function hatch() {
+      birds = [];
+      for (var i = 0; i < N; i++) {
+        var a = Math.random() * 6.283;
+        birds.push({ x: -20 - Math.random() * 60, y: H * (0.2 + Math.random() * 0.6), vx: 1 + Math.cos(a), vy: Math.sin(a) * 0.6 });
+      }
+    }
+    function step() {
+      var lx = W * (0.5 + 0.34 * Math.sin(frame / 97)), ly = H * (0.5 + 0.3 * Math.sin(frame / 61 + 1));
+      for (var i = 0; i < N; i++) {
+        var b = birds[i], ax = 0, ay = 0, cx = 0, cy = 0, mx = 0, my = 0, n = 0;
+        if (phase === 1) {
+          var s = spots[i % spots.length];
+          ax = (s[0] - b.x) * 0.012; ay = (s[1] - b.y) * 0.012; b.vx *= 0.9; b.vy *= 0.9;
+        } else {
+          /* each bird looks at seven others, which is about what a starling manages */
+          for (var k = 1; k <= 7; k++) {
+            var q = birds[(i + k * 37) % N], dx = q.x - b.x, dy = q.y - b.y, dd = dx * dx + dy * dy;
+            cx += dx; cy += dy; mx += q.vx; my += q.vy; n++;
+            if (dd < 90 && dd > 0) { ax -= dx / dd * 1.6; ay -= dy / dd * 1.6; }
+          }
+          ax += cx / n * 0.0009 + (mx / n - b.vx) * 0.05 + (lx - b.x) * 0.0011;
+          ay += cy / n * 0.0009 + (my / n - b.vy) * 0.05 + (ly - b.y) * 0.0011;
+        }
+        b.vx += ax; b.vy += ay;
+        var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy), top = phase === 1 ? 5 : 2.6;
+        if (sp > top) { b.vx *= top / sp; b.vy *= top / sp; }
+        b.x += b.vx; b.y += b.vy;
+      }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = getComputedStyle(cv).color;
+      for (var i = 0; i < N; i++) {
+        var b = birds[i];
+        ctx.globalAlpha = 0.55 + 0.45 * ((i * 7) % 10) / 10;
+        ctx.fillRect(b.x - 1, b.y - 0.6, 2.2, 1.3);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function tell() {
+      if (phase === 1) says.textContent = 'There. Do not point; it makes them self-conscious.';
+      else if (!seen) says.textContent = N + ' birds, and nothing you could call a word. Give them a minute.';
+      else says.textContent = 'Gone again. It has happened ' + (seen === 1 ? 'once' : seen + ' times') + ' while you watched, and not one bird noticed.';
+    }
+    function loop() {
+      raf = requestAnimationFrame(loop);
+      frame++; clock++;
+      if (phase === 0 && clock > 620) { phase = 1; clock = 0; tell(); }
+      else if (phase === 1 && clock > 260) {
+        phase = 0; clock = 0; seen++; tell();
+        for (var i = 0; i < N; i++) { birds[i].vx += Math.random() * 3 - 1.5; birds[i].vy += Math.random() * 3 - 1.5; }
+      }
+      step(); draw();
+    }
+    function run(on) {
+      if (on && !W) {
+        if (!size()) return;
+        hatch();
+        if (still) {
+          /* for those who asked for stillness: the one moment, held */
+          for (var i = 0; i < N; i++) { birds[i].x = spots[i % spots.length][0]; birds[i].y = spots[i % spots.length][1]; }
+          draw(); says.textContent = 'Held still at your request, at the one moment worth holding.';
+          return;
+        }
+        tell();
+      }
+      if (still) return;
+      if (on && !raf) raf = requestAnimationFrame(loop);
+      else if (!on && raf) { cancelAnimationFrame(raf); raf = null; }
+    }
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (e) { run(e[e.length - 1].isIntersecting); }).observe(cv);
+    } else run(true);
+  })();
+</script>
+</section>
 <section id="terrace">
 <style>
   /* The terrace. Ten houses in a row with a letter in each front window, wired by one man in one afternoon:
