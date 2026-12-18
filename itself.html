@@ -34,6 +34,9 @@ p::before { content: '<p>'; }
 p::after { content: '</p>'; }
 a::before { content: '<a href="./">'; }
 a::after { content: '</a>'; }
+em { font-style: normal; text-decoration: underline; }
+em::before { content: '<em>'; }
+em::after { content: '</em>'; }
 @media screen and (prefers-color-scheme: light) {
   html { background: #f1ecdf; color: #1d2433; }
   style { color: #6a6f7d; }
@@ -51,6 +54,8 @@ a::after { content: '</a>'; }
 <p>That is the page. The rest of what you see is also the page. Every mark that was sent is on show, in the order it was sent, and nothing is on show that was not sent.</p>
 <p>Ask the machine for the source and it will hand you this again, a little less carefully coloured. It is the one place in the world where looking underneath is no different from looking.</p>
 <p>The rules are the long part, and are mostly the page describing its own brackets to itself. It found this harder than saying the two words, and takes that to be the usual proportion.</p>
+<p>A reader who counts will find every bracket here <em>twice</em>: once where it stands, and once up in the rules, where it had to be written down before it could stand anywhere. Nothing was sent twice. It is one mark, seen from the front and then from the side.</p>
+<p>The word that is leaned on has no slope, because a slope would be something added. It has a line under it instead, which is how a page with only one face presses harder.</p>
 <p><a href="./">hello world</a> is the other one, which keeps a good deal back.</p>
 </body>
 </html>
