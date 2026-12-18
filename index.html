@@ -43111,6 +43111,82 @@ world, asked nothing, says hello to itself, and then to more of itself.</p>
   })();
 </script>
 </section>
+<section id="metre">
+<style>
+  /* The metre. Three syllables, two marks, and every way of leaning on them. No script: it is only said. */
+  #metre { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #metre h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #metre p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #metre p.lede, #metre .small { color: #6b7388; font-style: italic; }
+  #metre .small { font-size: 0.85rem; }
+  #metre p.scanned { font-size: 1.9rem; letter-spacing: 0.04em; line-height: 2.4; text-align: center;
+                     color: #e8e6df; margin: 1rem 0 0.6rem; }
+  #metre ruby { ruby-position: over; margin: 0 0.12em; }
+  #metre rt { font: 1rem/1 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #metre table { width: 100%; border-collapse: collapse; margin: 1.4rem 0 1.4rem; font-size: 0.9rem; line-height: 1.45; }
+  #metre th, #metre td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem 0.45rem 0;
+                         border-top: 1px solid #263048; color: #b9b6ac; font-weight: normal; }
+  #metre thead th { border-top: 0; color: #6b7388; font-style: italic; font-size: 0.8rem; }
+  #metre td.marks { font: 0.95rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; white-space: nowrap; letter-spacing: 0.25em; }
+  #metre tbody th { font-variant: small-caps; letter-spacing: 0.06em; white-space: nowrap; }
+  #metre tr.ours th, #metre tr.ours td { color: #e8e6df; }
+  #metre tr.ours th::after { content: " \2190"; color: #7fb7a4; }
+  @media screen and (prefers-color-scheme: light) {
+    #metre h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #metre p, #metre th, #metre td { color: #3d4353; border-color: #cfc8b6; }
+    #metre p.lede, #metre .small, #metre thead th { color: #6a6f7d; }
+    #metre p.scanned, #metre tr.ours th, #metre tr.ours td { color: #1c2233; }
+    #metre rt, #metre td.marks { color: #8a6a1f; }
+    #metre tr.ours th::after { color: #2f6f5e; }
+  }
+  @media print { #metre h2, #metre p, #metre p.lede, #metre .small, #metre th, #metre td, #metre thead th,
+                 #metre rt, #metre td.marks, #metre p.scanned { color: #000; border-color: #000; }
+                 #metre table { break-inside: avoid; } }
+</style>
+<h2>The metre</h2>
+<p class="lede">It has been counted, weighed, parsed and looked up. Nobody had yet marked where the voice
+comes down. There are three syllables, and two marks to go over them: a cup for one passed across lightly,
+a stroke for one leaned on.</p>
+<p class="scanned" translate="no" lang="en" aria-label="hello world, scanned: light, heavy, heavy."><ruby>hel<rt>&#x02D8;</rt></ruby><ruby>lo<rt>&#x00B4;</rt></ruby> <ruby>world<rt>&#x00B4;</rt></ruby></p>
+<p>Light, heavy, heavy. The first syllable is a step up to the second, and the third is one of those words
+that cannot be said lightly by anybody; it has a whole planet in it and four consonants holding the vowel
+down. The foot is not an iamb, which stops a syllable sooner, and not a spondee, which starts a syllable
+later. It has a name of its own. It is a bacchius, called after a god of wine, in whose hymns it was
+thought to turn up, and it is about the rarest foot in English. The poets seldom find a use for it.
+The programmers have used nothing else since the first hour.</p>
+<p>Three syllables, each leaned on or not, can be said eight ways and no more. All eight were given names
+some two thousand years before there was this to say in them.</p>
+<table>
+  <thead>
+    <tr><th scope="col">marks</th><th scope="col">foot</th><th scope="col">the greeting, said so</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="marks">&#x02D8;&#x02D8;&#x02D8;</td><th scope="row">tribrach</th>
+        <td>Nothing leaned on at all. Said by somebody reading it off a slide to a room, for the fortieth time.</td></tr>
+    <tr><td class="marks">&#x02D8;&#x02D8;&#x00B4;</td><th scope="row">anapaest</th>
+        <td>A run-up and a landing. Said by a person who has other worlds and is making clear which one is meant.</td></tr>
+    <tr><td class="marks">&#x02D8;&#x00B4;&#x02D8;</td><th scope="row">amphibrach</th>
+        <td>The world thrown away at the end. Said over the shoulder, on the way out, to a world already known.</td></tr>
+    <tr class="ours"><td class="marks">&#x02D8;&#x00B4;&#x00B4;</td><th scope="row">bacchius</th>
+        <td>As it is said. Once, at the top of the page, evenly, to nobody in particular and to everybody.</td></tr>
+    <tr><td class="marks">&#x00B4;&#x02D8;&#x02D8;</td><th scope="row">dactyl</th>
+        <td>All of it spent on the first syllable. Said down a telephone, to find out whether the line is dead.</td></tr>
+    <tr><td class="marks">&#x00B4;&#x02D8;&#x00B4;</td><th scope="row">cretic</th>
+        <td>Heavy at both ends and a dip between. Said across a valley, with the hands cupped, and then listened for.</td></tr>
+    <tr><td class="marks">&#x00B4;&#x00B4;&#x02D8;</td><th scope="row">antibacchius</th>
+        <td>Begun in earnest and lost heart. Said by someone who saw, at the third syllable, how large the world was.</td></tr>
+    <tr><td class="marks">&#x00B4;&#x00B4;&#x00B4;</td><th scope="row">molossus</th>
+        <td>Every syllable leaned on. This is the one with the loud key down, and it is not held against anybody.</td></tr>
+  </tbody>
+</table>
+<p>Said twice running it goes light, heavy, heavy, light, heavy, heavy, which is a gait: one foot dragged
+and two put down. Said for a whole line it would need a name for the line, and there is one, and no
+English poem is known to be written in it. This page comes nearest, and it only has the one foot.</p>
+<p class="small">The marks are an opinion. Someone from another coast will lean on the first syllable
+and swear they have always done so, and their greeting is a cretic, and it reaches the world just the same.
+The world, for its part, has never said how it scans the reply.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -43164,6 +43240,8 @@ world, asked nothing, says hello to itself, and then to more of itself.</p>
   <dt>Ant, an, let loose on the greeting, just above</dt>
   <dd>road of, expected, not promised</dd>
   <dt class="letter">B</dt>
+  <dt class="late">Bacchius, a, what the greeting turns out to be, just above</dt>
+  <dd class="late">other seven ways of saying it, tabled, none recommended</dd>
   <dt>Back, round the, <i>see</i> Moon</dt>
   <dt>Bars, black, cut to length, just above</dt>
   <dd>appeals against, heard by</dd>
