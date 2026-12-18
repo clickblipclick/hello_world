@@ -42541,6 +42541,187 @@ hello world. It is only almost never that.</p>
   })();
 </script>
 </section>
+<section id="heap">
+<style>
+  /* The heap. The sentence as sand, let fall on one spot, and the one shape it can come to rest in. */
+  #heap { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box;
+          --h0: #0d1321; --h1: #2b3856; --h2: #7fb7a4; --h3: #d9cfa6; --hot: #e8e6df; }
+  #heap h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+             color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #heap p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #heap p.lede, #heap .small { color: #6b7388; font-style: italic; }
+  #heap .small { font-size: 0.85rem; }
+  #heap canvas { display: block; width: 100%; max-width: 20rem; aspect-ratio: 1; margin: 1.6rem auto 1rem;
+                 image-rendering: pixelated; }
+  #heap button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                 background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; margin: 0 0.5rem 0.5rem 0; cursor: pointer; }
+  #heap button:hover, #heap button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #heap button[disabled] { opacity: 0.4; cursor: default; background: none; color: #7fb7a4; }
+  #heap output { display: block; min-height: 3.4em; margin: 0.6rem 0 1.4rem; color: #d9cfa6; white-space: pre-line;
+                 font: 0.8rem/1.7 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+  #heap .legend { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; font-style: normal; color: #6b7388; }
+  #heap .legend i { display: inline-block; width: 0.7em; height: 0.7em; margin: 0 0.35em 0 0.9em;
+                    border: 1px solid #4a5674; vertical-align: -0.05em; }
+  #heap .legend i:first-child { margin-left: 0; }
+  @media screen and (prefers-color-scheme: light) {
+    #heap { --h0: #f4f1e8; --h1: #d6cfbb; --h2: #5a9c88; --h3: #6b5a1e; --hot: #1c2030; }
+    #heap h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #heap p { color: #3d4353; }
+    #heap p.lede, #heap .small, #heap .legend { color: #6a6f7d; }
+    #heap button { color: #2f6f5e; border-color: #2f6f5e; }
+    #heap button:hover, #heap button:focus-visible { background: #2f6f5e; color: #f4f1e8; }
+    #heap button[disabled] { background: none; color: #2f6f5e; }
+    #heap output { color: #7a6a2b; }
+    #heap .legend i { border-color: #b5ad99; }
+  }
+  @media print { #heap button { display: none; } #heap h2, #heap p, #heap p.lede, #heap .small, #heap output { color: #000; border-color: #000; }
+                 #heap canvas { break-inside: avoid; } }
+</style>
+<h2>The heap</h2>
+<p class="lede">Every letter is kept as a number, and a number can be counted out in sand. An h is a hundred
+and four grains. The gap between the words is thirty-two, because a space is not nothing to a machine.
+The whole sentence comes to one thousand one hundred and sixteen grains, and here they are let fall, a
+letter at a time, on one square of a table ruled into squares.</p>
+<p>The table has a single rule. A square will hold three grains. Give it a fourth and it keeps none of
+the four: one goes to each neighbour, up, down, left and right, and if that is one too many for a
+neighbour, the neighbour does the same.</p>
+<canvas id="heap-table" width="310" height="310" role="img" aria-label="A square table seen from above, thirty-one squares each way. Sand poured on the middle square spreads into a round, four-cornered pattern."></canvas>
+<p class="legend" aria-hidden="true"><i style="background: var(--h0)"></i>none<i style="background: var(--h1)"></i>one<i style="background: var(--h2)"></i>two<i style="background: var(--h3)"></i>three</p>
+<div>
+  <button type="button" id="heap-pour">pour it out</button>
+  <button type="button" id="heap-back">pour it backwards</button>
+  <button type="button" id="heap-sweep" disabled>sweep the table</button>
+</div>
+<output id="heap-says" aria-live="polite">The table is bare.</output>
+<noscript><p class="small">The pouring is done by a script, and there is none running. Poured, the sentence
+settles into a round figure twenty-seven squares across with a fourfold pattern in it, like a tile or a
+doily, and an empty square in the very middle.</p></noscript>
+<p>What it settles into is not a heap. Sand under this rule cannot pile, only spread, and it spreads into
+something nobody poured: a figure twenty-seven squares across, the same in each quarter and the same
+again in each half of a quarter, with bands and little crosses in it. It takes twenty-four thousand two
+hundred and eighty-six spillings to get there. And when the last grain has stopped, the square that
+received every one of the eleven hundred and sixteen is holding none of them. It gave the entire
+sentence away.</p>
+<p>The second button is there because of the oddest thing about the rule, which is that it does not care
+about order. Pour the d first and the h last and the avalanches on the way are different ones: they are
+different sizes and come at different moments. The table at the end is the same table, square for
+square, after the same number of spillings. A sentence ordinarily depends on its order for everything.
+Told to sand, <i>hello world</i> and <i>dlrow olleh</i> are one remark, and so is any other shuffle of
+the eleven. All the heap remembers is how much was said.</p>
+<p class="small">So it is a poor way to send a message and a good way to weigh one. Any sentence with
+letters adding to 1116 would lie down in exactly this pattern, and none of them could be read back
+out of it.</p>
+<script>
+  (function () {
+    var table = document.getElementById('heap-table'), says = document.getElementById('heap-says'),
+        pour = document.getElementById('heap-pour'), back = document.getElementById('heap-back'),
+        sweep = document.getElementById('heap-sweep'), section = document.getElementById('heap');
+    if (!table || !table.getContext || !says || !pour || !back || !sweep) return;
+    var pen = table.getContext('2d'), N = 31, mid = (N >> 1) * N + (N >> 1), cell = table.width / N,
+        text = 'hello world', sand = new Int32Array(N * N), spills = 0, frame = 0, wait = 0,
+        queue = [], done = '', ended = null, first = null,
+        still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function inks() {
+      var look = getComputedStyle(section);
+      return ['--h0', '--h1', '--h2', '--h3', '--hot'].map(function (name) { return look.getPropertyValue(name).trim() || '#888'; });
+    }
+    function draw() {
+      var ink = inks();
+      pen.fillStyle = ink[0];
+      pen.fillRect(0, 0, table.width, table.height);
+      for (var i = 0; i < N * N; i++) {
+        if (!sand[i]) continue;
+        pen.fillStyle = ink[sand[i] > 3 ? 4 : sand[i]];
+        pen.fillRect((i % N) * cell, Math.floor(i / N) * cell, cell, cell);
+      }
+    }
+    function settle() {
+      // One round: every square with too much gives a quarter of what it can to each side. False when all is quiet.
+      var full = [], i, k;
+      for (i = 0; i < N * N; i++) if (sand[i] > 3) full.push(i);
+      for (k = 0; k < full.length; k++) {
+        i = full[k];
+        var share = sand[i] >> 2, x = i % N, y = (i - x) / N;
+        sand[i] -= share * 4;
+        spills += share;
+        if (x > 0) sand[i - 1] += share;
+        if (x < N - 1) sand[i + 1] += share;
+        if (y > 0) sand[i - N] += share;
+        if (y < N - 1) sand[i + N] += share;
+      }
+      return full.length > 0;
+    }
+    function name(letter) { return letter === ' ' ? 'the space' : letter; }
+    function report(letter, falling) {
+      var lying = 0, i;
+      for (i = 0; i < N * N; i++) lying += sand[i];
+      says.textContent = (falling ? name(letter) + ': ' + letter.charCodeAt(0) + ' grains' : 'at rest') +
+        '\n' + lying + ' grains on the table, ' + spills + ' spillings' + (done ? '\npoured so far: ' + done.replace(/ /g, '\u2423') : '');
+    }
+    function finish() {
+      var now = Array.prototype.join.call(sand, ''), same = first && first.order !== done;
+      report('', false);
+      if (same) {
+        says.textContent += '\n' + (first.table === now && first.spills === spills
+          ? 'the same table as the other way round, square for square.'
+          : 'not the table the other way round left. that should not happen.');
+      }
+      if (!first) first = { order: done, table: now, spills: spills };
+      ended = done;
+      sweep.disabled = false;
+      pour.disabled = back.disabled = false;
+    }
+    function step() {
+      frame = 0;
+      var moved = false;
+      if (wait > 0) { wait--; frame = requestAnimationFrame(step); return; }
+      for (var n = 0; n < 2; n++) moved = settle() || moved;
+      if (!moved) {
+        if (!queue.length) { draw(); finish(); return; }
+        var letter = queue.shift();
+        sand[mid] += letter.charCodeAt(0);
+        done += letter;
+        report(letter, true);
+        wait = 14;
+      }
+      draw();
+      frame = requestAnimationFrame(step);
+    }
+    function clear() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0; wait = 0; spills = 0; done = ''; queue = []; ended = null;
+      for (var i = 0; i < N * N; i++) sand[i] = 0;
+    }
+    function begin(order) {
+      clear();
+      queue = order.split('');
+      pour.disabled = back.disabled = true;
+      sweep.disabled = false;
+      if (still) {
+        // No avalanches for those who asked for none: the sand is simply found lying where it would have come to rest.
+        while (queue.length) { sand[mid] += queue[0].charCodeAt(0); done += queue.shift(); while (settle()) {} }
+        draw(); finish();
+        return;
+      }
+      step();
+    }
+    pour.addEventListener('click', function () { begin(text); });
+    back.addEventListener('click', function () { begin(text.split('').reverse().join('')); });
+    sweep.addEventListener('click', function () {
+      clear(); draw();
+      pour.disabled = back.disabled = false;
+      sweep.disabled = true;
+      says.textContent = 'The table is bare.';
+    });
+    if (window.matchMedia) {
+      // The table is repainted if the room changes from dark to light around it.
+      var day = window.matchMedia('(prefers-color-scheme: light)'), redo = function () { if (!frame) draw(); };
+      if (day.addEventListener) day.addEventListener('change', redo);
+    }
+    draw();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
