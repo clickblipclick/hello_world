@@ -43518,6 +43518,113 @@ here is credited with a fifth of a word that they did not notice typing. It is t
   })();
 </script>
 </section>
+<section id="landing">
+<style>
+  /* The landing. Ten lamps, ten switches, and a wiring fault that makes every switch answer for its neighbours. */
+  #landing { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #landing h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #landing p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #landing p.lede, #landing .small { color: #6b7388; font-style: italic; }
+  #landing .small { font-size: 0.85rem; }
+  #landing .row { display: flex; gap: 0.25rem; margin: 1.6rem 0 0.6rem; }
+  #landing .row button { flex: 1 1 0; min-width: 0; aspect-ratio: 3 / 4; padding: 0; cursor: pointer;
+                         font: 1.3rem/1 ui-monospace, Menlo, Consolas, monospace; color: #3a4460;
+                         background: transparent; border: 1px solid #263048; border-radius: 2px;
+                         transition: color 0.25s, border-color 0.25s, text-shadow 0.25s, background-color 0.25s; }
+  #landing .row button:nth-child(6) { margin-left: 0.9rem; }
+  #landing .row button[aria-pressed="true"] { color: #d9cfa6; border-color: #d9cfa6; background: rgba(217, 207, 166, 0.07);
+                                              text-shadow: 0 0 0.6em rgba(217, 207, 166, 0.8); }
+  #landing .row button:focus-visible { outline: 2px solid #7fb7a4; outline-offset: 2px; }
+  #landing output { display: block; min-height: 4.6em; font-size: 0.9rem; font-style: italic; color: #b9b6ac; margin: 0 0 0.6rem; }
+  #landing .dark { font: inherit; font-size: 0.85rem; font-style: italic; color: #7fb7a4; background: none; border: 0;
+                   border-bottom: 1px dotted currentColor; padding: 0; margin: 0 0 1.2rem; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { #landing .row button { transition: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    #landing h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #landing p, #landing output { color: #3d4353; }
+    #landing p.lede, #landing .small { color: #6a6f7d; }
+    #landing .row button { color: #cfc8b6; border-color: #cfc8b6; }
+    #landing .row button[aria-pressed="true"] { color: #8a6a1f; border-color: #8a6a1f; background: rgba(138, 106, 31, 0.08);
+                                                text-shadow: none; }
+    #landing .dark { color: #2f6f5e; }
+  }
+  @media print { #landing h2, #landing p, #landing p.lede, #landing .small { color: #000; border-color: #000; }
+                 #landing .row, #landing output, #landing .dark { display: none; } }
+</style>
+<h2>The landing</h2>
+<p class="lede">The greeting is up in lamps along the top landing, one lamp to a letter, and each lamp has
+its own switch on the wall beneath it. The man who wired them was paid by the day and left on the first.</p>
+<p>Every switch works its own lamp and also the lamp on either side, and it does not put them on: it changes
+them, so that whatever was lit goes out and whatever was out is lit. The end ones have a neighbour on one
+side only. There is no lamp in the gap between the words, but the wire crosses it, and the o and the w answer
+for each other like any pair that stand together.</p>
+<p>It is dark up there at present. The thing wanted is all ten lit at once.</p>
+<div class="row" id="landing-row" role="group" aria-label="ten lamps, one to each letter of hello world" translate="no"></div>
+<output id="landing-out" aria-live="polite"></output>
+<button class="dark" id="landing-dark" type="button">put them all out and begin again</button>
+<p class="small">It can always be done, from any state the landing is found in, and there is only ever one
+set of switches that does it. The order they are thrown in makes no difference, and throwing one twice is
+the same as leaving it alone. With eleven lamps none of this would be true, which is one more reason the
+space was not given a bulb.</p>
+<script>
+  (function () {
+    var row = document.getElementById('landing-row'), out = document.getElementById('landing-out'),
+        dark = document.getElementById('landing-dark');
+    if (!row || !out || !dark) return;
+    var letters = 'helloworld', lamps = [], lit = [], thrown = 0, done = false, i;
+    function show() {
+      for (var k = 0; k < lamps.length; k++) {
+        lamps[k].setAttribute('aria-pressed', lit[k] ? 'true' : 'false');
+        lamps[k].setAttribute('aria-label', 'the switch under ' + letters.charAt(k) + ', lamp ' + (k + 1) +
+                              ' of ten, ' + (lit[k] ? 'lit' : 'out'));
+      }
+    }
+    function count() { var n = 0; for (var k = 0; k < lit.length; k++) if (lit[k]) n++; return n; }
+    function reading() { var s = ''; for (var k = 0; k < lit.length; k++) { if (k === 5) s += ' '; s += lit[k] ? letters.charAt(k) : '·'; } return s; }
+    function say() {
+      var n = count();
+      if (n === 10) {
+        done = true;
+        out.textContent = 'hello world, all ten, in ' + thrown + (thrown === 1 ? ' throw. ' : ' throws. ') +
+          (thrown === 4 ? 'That is the fewest there is. It was the h, the second l, the second o and the d, and it always will be.'
+           : thrown < 4 ? 'That should not have been possible, and the landing would like a word with the electrician.'
+           : 'It can be had in four: the h, the second l, the second o and the d. The other ' + (thrown - 4) +
+             (thrown - 4 === 1 ? ' was' : ' were') + ' spent undoing and redoing, which is how most wiring is learned.');
+      } else if (!thrown) {
+        out.textContent = 'All out. Nothing is said in the dark, though it is still up there.';
+      } else if (n === 0) {
+        out.textContent = 'All out again, after ' + thrown + '. That is where it started, arrived at honestly.';
+      } else if (n === 9) {
+        out.textContent = 'It reads ' + reading() + '. One short. There is no switch that changes one lamp, as you have seen.';
+      } else {
+        out.textContent = 'It reads ' + reading() + '. ' + n + ' of ten lit, ' + thrown + (thrown === 1 ? ' throw.' : ' throws.') +
+          (done ? ' It was right a moment ago.' : '');
+      }
+    }
+    function make(k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = letters.charAt(k);
+      b.addEventListener('click', function () {
+        for (var j = k - 1; j <= k + 1; j++) if (j >= 0 && j < 10) lit[j] = !lit[j];
+        thrown++;
+        show(); say();
+      });
+      row.appendChild(b);
+      lamps.push(b);
+      lit.push(false);
+    }
+    for (i = 0; i < 10; i++) make(i);
+    dark.addEventListener('click', function () {
+      for (var k = 0; k < 10; k++) lit[k] = false;
+      thrown = 0; done = false;
+      show(); say();
+    });
+    show(); say();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
