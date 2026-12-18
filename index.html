@@ -42427,6 +42427,120 @@ frame, and that is not much to hide.</p>
 <p class="small">The masons did not want it for hiding. A mark made of straight strokes at right angles
 is simply what a chisel finds easiest, and a letter that is all walls suits a trade that builds them.</p>
 </section>
+<section id="sleeptalk">
+<style>
+  /* The sleep-talker. The sentence with the order taken out and only the habits left in. */
+  #sleeptalk { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #sleeptalk h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                  color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #sleeptalk p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #sleeptalk p.lede, #sleeptalk .small { color: #6b7388; font-style: italic; }
+  #sleeptalk .small { font-size: 0.85rem; }
+  #sleeptalk dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.1rem; margin: 1.3rem 0 1.4rem;
+                  font-size: 0.95rem; color: #b9b6ac; }
+  #sleeptalk dt, #sleeptalk dd { margin: 0; }
+  #sleeptalk dt { color: #6b7388; font-style: italic; text-align: right; }
+  #sleeptalk dd, #sleeptalk ol, #sleeptalk #sleeptalk-now {
+    font-family: ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #sleeptalk #sleeptalk-now { min-height: 1.6em; font-size: 1.15rem; text-align: center; margin: 1.4rem 0 0.9rem;
+                              white-space: pre-wrap; overflow-wrap: anywhere; }
+  #sleeptalk #sleeptalk-now.right { color: #e8e6df; }
+  #sleeptalk .bed { text-align: center; margin: 0 0 1rem; }
+  #sleeptalk button { font: inherit; font-size: 0.95rem; color: #d9cfa6; background: none; cursor: pointer;
+                      border: 1px solid #4a5674; border-radius: 2px; padding: 0.35rem 0.9rem; }
+  #sleeptalk button:hover, #sleeptalk button:focus-visible { border-color: #d9cfa6; }
+  #sleeptalk ol { list-style: none; padding: 0; margin: 0 0 1.2rem; font-size: 0.9rem; color: #8f93a3;
+                  text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #sleeptalk ol li.right { color: #e8e6df; }
+  @media screen and (prefers-color-scheme: light) {
+    #sleeptalk h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #sleeptalk p, #sleeptalk dl { color: #3d4353; }
+    #sleeptalk p.lede, #sleeptalk .small, #sleeptalk dt, #sleeptalk ol { color: #6a6f7d; }
+    #sleeptalk dd, #sleeptalk #sleeptalk-now, #sleeptalk button { color: #6b5a1e; }
+    #sleeptalk button { border-color: #b5ad99; }
+    #sleeptalk #sleeptalk-now.right, #sleeptalk ol li.right { color: #14161c; }
+  }
+  @media print { #sleeptalk h2, #sleeptalk p, #sleeptalk p.lede, #sleeptalk .small, #sleeptalk dl, #sleeptalk dt,
+                 #sleeptalk dd, #sleeptalk ol { color: #000; border-color: #000; }
+                 #sleeptalk .bed, #sleeptalk #sleeptalk-now { display: none; } }
+</style>
+<h2>The sleep-talker</h2>
+<p class="lede">The sentence, asleep. It has forgotten what it says and kept only what it is used to: after
+each letter, some letter that has followed that letter before.</p>
+<p>These are all the habits it has. There are ten, one for each join in the sentence, and three of the
+letters have a choice.</p>
+<dl>
+  <dt>after h</dt><dd>e</dd>
+  <dt>after e</dt><dd>l</dd>
+  <dt>after l</dt><dd>l, or o, or d</dd>
+  <dt>after o</dt><dd>a space, or r</dd>
+  <dt>after the space</dt><dd>w</dd>
+  <dt>after w</dt><dd>o</dd>
+  <dt>after r</dt><dd>l</dd>
+  <dt>after d</dt><dd>nothing. it turns over</dd>
+</dl>
+<p id="sleeptalk-now" role="status" aria-live="polite" translate="no"></p>
+<p class="bed"><button type="button" id="sleeptalk-go" hidden>listen at the door</button></p>
+<ol id="sleeptalk-said" translate="no">
+  <li>held</li>
+  <li>hellorld</li>
+  <li>helo wo world</li>
+  <li>hellld</li>
+  <li>hello wo wo worlo world</li>
+</ol>
+<p>It cannot begin any way but <i>hel</i>, and it cannot stop except on <i>ld</i>, because d is the
+only letter with nothing after it and l is the only way to d. In between it is free. One time in three it
+gets no further than <i>held</i>, which is a word, and its commonest remark. It can go round
+<i>wo wo wo</i> for as long as the coin keeps falling the same way, and there is no length it could
+not in principle reach before morning.</p>
+<p>To come out with the sentence as it is said awake, it has to choose rightly five times: l, then o, at
+the double l; the space; the r; and the d at the last. A third, a third, a half, a half, a third. That is
+once in a hundred and eight nights, and nobody in the room would know it had not been meant.</p>
+<p class="small">Add up everything it might say, each weighed by how likely it is, and the length it
+talks for comes to eleven characters exactly. On average it says something precisely as long as
+hello world. It is only almost never that.</p>
+<script>
+  /* The habits are not written down in here. They are read off the sentence at the top of the page, each time,
+     the way the sleeper got them. */
+  (function () {
+    var go = document.getElementById('sleeptalk-go'), now = document.getElementById('sleeptalk-now'),
+        said = document.getElementById('sleeptalk-said');
+    if (!go || !now || !said) return;
+    var awake = 'hello world', after = {}, i, timer = null;
+    for (i = 0; i < awake.length; i++) (after[awake[i]] = after[awake[i]] || []).push(awake[i + 1] || '');
+    function settle(line) {
+      var li = document.createElement('li');
+      li.textContent = line;
+      if (line === awake) li.className = 'right';
+      said.insertBefore(li, said.firstChild);
+      while (said.children.length > 7) said.removeChild(said.lastChild);
+      go.disabled = false;
+    }
+    go.hidden = false;
+    go.addEventListener('click', function () {
+      var line = awake[0], c = awake[0], next;
+      while ((next = after[c][Math.floor(Math.random() * after[c].length)]) !== '') { line += next; c = next; }
+      go.disabled = true;
+      now.className = '';
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        now.textContent = line;
+        if (line === awake) now.className = 'right';
+        settle(line);
+        return;
+      }
+      var n = 0;
+      now.textContent = '';
+      timer = setInterval(function () {
+        now.textContent = line.slice(0, ++n);
+        if (n < line.length) return;
+        clearInterval(timer);
+        if (line === awake) now.className = 'right';
+        settle(line);
+      }, 110);
+    });
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
