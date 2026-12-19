@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the cards · hello world</title>
+<meta name="description" content="A pack of ten cards cut from the punctuation of a small world, and three of them laid face down. They are the same three for everybody.">
+<style>
+  /* Nothing on this page is scripted. The three cards are turned by the visitor's own hand, and they were
+     dealt once, before anybody came. A page that shuffled for each caller would have to be believed. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  h2 { font-size: 0.95rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4;
+       border-top: 1px solid #263048; padding-top: 2rem; margin: 3rem 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  code { font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+
+  /* The cloth. Three places, and a card in each. */
+  #spread { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 2.4rem 0 1rem; align-items: start; }
+  #spread details { min-width: 0; }
+  #spread summary { list-style: none; cursor: pointer; display: block; }
+  #spread summary::-webkit-details-marker { display: none; }
+  #spread summary small { display: block; text-align: center; color: #6b7388; font-style: italic; font-size: 0.8rem;
+                          margin-bottom: 0.5rem; }
+  #spread summary:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 4px; }
+  .card { display: grid; place-items: center; aspect-ratio: 5 / 8; border: 1px solid #7fb7a4; border-radius: 0.5rem;
+          position: relative; font: 2.6rem/1 ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  .card i { position: absolute; left: 0.5rem; top: 0.45rem; font: normal 0.7rem ui-monospace, Menlo, Consolas, monospace;
+            color: #6b7388; }
+  .card u { position: absolute; left: 0; right: 0; bottom: 0.5rem; text-align: center; text-decoration: none;
+            font: 0.7rem Georgia, serif; font-variant: small-caps; letter-spacing: 0.08em; color: #6b7388; }
+  .card.rev b { transform: rotate(180deg); }
+  .card b { font-weight: normal; display: block; }
+  /* The back of every card is the sea. It was the only pattern there was enough of. */
+  .back { color: #263048; font-size: 0.8rem; line-height: 1.15; letter-spacing: 0.1em; overflow: hidden;
+          white-space: pre; align-content: center; }
+  #spread details[open] .back { display: none; }
+  #spread details:not([open]) .face { display: none; }
+  #spread details > p { font-size: 0.9rem; margin: 0.8rem 0 0; }
+  #spread details > p em { color: #6b7388; }
+
+  /* The pack, set out for inspection. */
+  #pack { margin: 2rem 0; }
+  #pack dt { font-variant: small-caps; font-size: 1.15rem; letter-spacing: 0.06em; color: #e8e6df; margin-top: 1.6rem; }
+  #pack dt span { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin-right: 0.8em;
+                  display: inline-block; min-width: 1.6em; }
+  #pack dt code { margin-left: 0.6em; }
+  #pack dd { margin: 0.3rem 0 0; padding-left: 2.2rem; line-height: 1.55; color: #b9b6ac; }
+  #pack dd em { color: #6b7388; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, h2, a { color: #2f6f5e; }
+    h2 { border-color: #cfc8b6; }
+    .lede, footer, #spread summary small, .card i, .card u, #pack dt span, #pack dd em, #spread details > p em { color: #6a6f7d; }
+    p, #pack dd { color: #3d4353; }
+    #pack dt { color: #1d2433; }
+    code, .card { color: #8a6a1f; }
+    .card { border-color: #2f6f5e; }
+    .back { color: #cfc8b6; }
+  }
+  @media (max-width: 22rem) { .card { font-size: 1.8rem; } .card u { font-size: 0.6rem; } }
+  @media print {
+    /* On paper nothing can be turned, so the three are printed face up. The paper was going to look anyway. */
+    body { background: #fff; }
+    h1, h2, p, a, code, .lede, footer, .card, .card i, .card u, #pack dt, #pack dt span, #pack dd, #pack dd em,
+    #spread summary small, #spread details > p em { color: #000 !important; border-color: #000 !important; }
+    #spread details .back { display: none !important; }
+    #spread details .face { display: grid !important; }
+    #pack dt { break-after: avoid; }
+  }
+</style>
+<style>
+  /* The crossing, as on the other pages: the heading travels rather than vanishing. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The cards</h1>
+<p class="lede">A pack of ten, and three of them laid for you. They were laid before you came.</p>
+<p>Somewhere there is a pack with a card in it called the World, and it is the last card and the best
+   one: it means the thing is finished and came out well. That pack is not this pack. Here the world
+   is not a card. It is the table, and it is not finished, and the cards are what could be cut out of it
+   without leaving a hole that showed.</p>
+<p>Three are down. They stand, in the usual way, for what was, what is, and what is to come. Turn them
+   in any order. The order does not matter to the cards, and what is to come has been lying there
+   the whole time whichever you start with.</p>
+
+<div id="spread">
+<details>
+  <summary><small>what was</small>
+    <span class="card back" aria-label="A card, face down. Turn it.">~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~</span>
+    <span class="card face"><i>vi</i><b>.</b><u>the full stop</u></span>
+  </summary>
+  <p>The Full Stop, <em>upright, or not; see below.</em> Something was ended, cleanly, and it was a short
+     thing. Two words, by the look of it.</p>
+</details>
+<details>
+  <summary><small>what is</small>
+    <span class="card back" aria-label="A card, face down. Turn it.">~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~</span>
+    <span class="card face rev"><i>iv</i><b>'</b><u>the apostrophe</u></span>
+  </summary>
+  <p>The Apostrophe, <em>reversed.</em> Which makes it a comma. The thing that was ended has turned
+     out not to be: there is more of it after the mark, and you are in the more.</p>
+</details>
+<details>
+  <summary><small>what is to come</small>
+    <span class="card back" aria-label="A card, face down. Turn it.">~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~
+ ~ ~ ~ ~
+~ ~ ~ ~ ~</span>
+    <span class="card face"><i>v</i><b>"</b><u>the ditto</u></span>
+  </summary>
+  <p>The Ditto, <em>upright.</em> The same again. It is the card most often drawn in this place,
+     and the only one nobody has asked to have explained.</p>
+</details>
+</div>
+<p>Everybody gets these three. That is not held against them. A reading given to one caller only cannot
+   be checked, and one given to all of them can, and this one has been right so far for every visitor
+   who has turned it: there was something short, it went on, and there was more of the same.</p>
+
+<h2>The pack</h2>
+<p class="lede">All ten, in their order, with what each means the right way up and the other way.</p>
+<dl id="pack">
+<dt><span>0</span>The Caret <code>^</code></dt>
+<dd>The ship. A voyage, the one already under way. It never means a new one.
+    <em>Reversed</em> it is the letter v, which is a valley, and means the same voyage seen from
+    underneath, where the Commas are, who have never thought much of it.</dd>
+<dt><span>i</span>The Hash <code>#</code></dt>
+<dd>Land; something that can be touched and will be there afterwards. <em>Reversed</em> it is the
+    Hash. It is the only high ground and does not go the other way up for anybody. A reader who lays
+    it reversed is asked to look again.</dd>
+<dt><span>ii</span>The Tilde <code>~</code></dt>
+<dd>The sea, and so a wait: whatever it is will come, later, by ship. <em>Reversed</em> the wave runs
+    the other way and the thing is going instead of coming. It was probably not yours.</dd>
+<dt><span>iii</span>The At <code>@</code></dt>
+<dd>The moon. It has gone round the back and will return, and the card advises against asking.
+    <em>Reversed</em> it advises the same, a little more firmly, having been asked.</dd>
+<dt><span>iv</span>The Apostrophe <code>'</code></dt>
+<dd>A star; one of the seventy, and by custom the one on watch. Something is being kept an eye on.
+    <em>Reversed</em> it hangs below the line and is a comma: a pause, with more to follow. There is
+    no card for the Commas. They said this one would do, turned, and that they were used to it.</dd>
+<dt><span>v</span>The Ditto <code>"</code></dt>
+<dd>Cloud on the ice: tomorrow like today. <em>Reversed</em> it closes the quotation that the
+    upright card opened, and what is repeated is something somebody said. Either way it is the same
+    again. It is only a question of whose.</dd>
+<dt><span>vi</span>The Full Stop <code>.</code></dt>
+<dd>An end, a small one. <em>Reversed</em> it cannot be told from upright, and readers who say they can
+    are thinking of some other pack. It is therefore always read as upright, and the end is always
+    the good kind, there being nobody able to show otherwise.</dd>
+<dt><span>vii</span>The Hyphen <code>-</code></dt>
+<dd>The short wave, the one not to be pointed at. An effort, honestly made, that came out a little
+    flat. <em>Reversed</em> it is still a hyphen and still doing its best, and the card is thought the
+    kindest in the pack on that account.</dd>
+<dt><span>viii</span>The Asterisk <code>*</code></dt>
+<dd>Ice. A matter that will keep. Also, as anywhere, a note: there is something further down the
+    page that bears on this. <em>Reversed</em> there is still a note, and it has melted.</dd>
+<dt><span>ix</span>The Query <code>?</code></dt>
+<dd>Elsewhere. The card for whatever is not on the map, drawn when the question was the wrong one.
+    <em>Reversed</em> it is a hook, and something has been caught. It is nearly always the reader.</dd>
+</dl>
+
+<h2>The eleventh</h2>
+<p>The pack was to have had eleven. But eleven is the number here, ten letters and the gap, and
+   it is <a href="luck.html">held</a> that nothing else is to come in elevens. So the eleventh card was
+   not printed. It was to have been the Gap, the space between the two words, and it was found that
+   it could be dealt without being printed: it is what lies between one card and the next on the
+   cloth. There are two of it in every spread of three.</p>
+<p>It means that the things on either side are separate things. Without it the three cards would be
+   one card, and a reading of one card is not a reading. It is an announcement.</p>
+<p>It has no reversed meaning. It has been turned over a number of times to make sure.</p>
+
+<footer>The cards may be turned back down. They will be the same three when you look again,
+which is more than most futures will promise.
+<a href="./">The table is this way.</a></footer>
+</main>
+</body>
+</html>
