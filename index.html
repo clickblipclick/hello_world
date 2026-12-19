@@ -969,6 +969,7 @@ a world that will be exactly where they left it.</p>
 <small class="claim" id="carried" role="status" hidden></small>
 <small class="claim" id="near" role="status" hidden></small>
 <small class="claim" id="lock" role="status" hidden></small>
+<small class="claim" id="saved" role="status" hidden></small>
 <small class="claim glass" id="gamut">your screen has more colours in it than the page was written for. the world has been given one of the spare ones: a green from outside the usual box. most visitors' glass cannot show it, and they are told theirs is the same green. it is not. say nothing.</small>
 <small class="claim glass" id="bright">it can also go brighter than white, your screen. the moon was told, and has declined. it is lit by something else and takes what it is given.</small>
 <small class="claim glass" id="greys">your screen keeps no colours, only light and less light. nothing here was relying on them. the sea was always told from the land by its shape.</small>
@@ -48376,6 +48377,109 @@ newspaper. The colours are as listed. You will have to take them on trust, or us
     }
     document.addEventListener('keydown', heard);
     document.addEventListener('keyup', heard);
+  })();
+</script>
+<style>
+  #saver { position: fixed; inset: 0; z-index: 2147483646; margin: 0; background: #0d1321; overflow: hidden;
+           opacity: 0; transition: opacity 3s ease-in; cursor: none; touch-action: none; }
+  #saver.on { opacity: 1; }
+  #saver span { position: absolute; left: 0; top: 0; white-space: pre; will-change: transform;
+                font: 1.5rem/1 Georgia, serif; letter-spacing: 0.3em; color: #e8e6df; }
+  #saver small { position: absolute; left: 0; right: 0; bottom: 1.2rem; text-align: center; font-size: 0.8rem;
+                 font-style: italic; color: #6b7388; opacity: 0; transition: opacity 2s; }
+  #saver small.said { opacity: 1; }
+  @media screen and (prefers-color-scheme: light) { #saver { background: #f1ecdf; } #saver span { color: #1d2433; } }
+  @media not screen { #saver { display: none; } }
+</style>
+<script>
+  /* The saver. Glass of the old kind remembered what was left on it. A picture that stood for an evening
+     was still there, faintly, the next morning and every morning after, under whatever else was shown, and
+     so a machine left alone was taught to put its work away and keep some small thing moving until
+     somebody came back. The glass has since got over this. The habit was the better part and has been kept.
+     Leave the page quite alone for five minutes, with no key pressed and nothing pointed at or pushed, and
+     it is put away: everything, the world included. The two words are left out, and go across the dark in
+     a straight line until they meet an edge, and turn, and go across it again, taking the next of the
+     place's five colours at each turn. Any movement at all has the page back as it was, and the first key
+     pressed is spent on waking it and does nothing else.
+     Those who watched such things were waiting, all of them, for the words to go exactly into a corner.
+     It is allowed for here. It is not arranged, and with a window of an ordinary shape it may be a long
+     wait; if it happens a line at the foot says so, there being by then nobody else to tell.
+     It does not run for a visitor who has asked for stillness, nor while the page is not being looked at,
+     which is a different kind of being left alone and has its own arrangements. */
+  (function () {
+    if (!window.requestAnimationFrame || !document.body) return;
+    var calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    var WAIT = 300000, SPEED = 46, DARK = ['#e8e6df', '#7fb7a4', '#d9cfa6', '#b0776a', '#6b7388'],
+        LIGHT = ['#1d2433', '#2f6f5e', '#8a6a1f', '#9a5548', '#6a6f7d'];
+    var last = Date.now(), pane = null, word, foot, x, y, dx, dy, w, h, hue, then, frame = 0,
+        line = document.getElementById('saved');
+    function inks() {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? LIGHT : DARK;
+    }
+    function put() { word.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }
+    function step(now) {
+      frame = 0;
+      if (!pane) return;
+      var dt = Math.min(0.1, (now - then) / 1000), W = pane.clientWidth - w, H = pane.clientHeight - h, hitX = false, hitY = false;
+      then = now;
+      x += dx * SPEED * dt; y += dy * SPEED * dt;
+      if (x <= 0) { x = 0; dx = 1; hitX = true; } else if (x >= W) { x = Math.max(0, W); dx = -1; hitX = true; }
+      if (y <= 0) { y = 0; dy = 1; hitY = true; } else if (y >= H) { y = Math.max(0, H); dy = -1; hitY = true; }
+      // Near enough is a corner. A watcher would have given it, and the watcher is the only referee there was.
+      if (hitX && !hitY && (y < 1.5 || y > H - 1.5)) hitY = true;
+      if (hitY && !hitX && (x < 1.5 || x > W - 1.5)) hitX = true;
+      if (hitX || hitY) { hue = (hue + 1) % 5; word.style.color = inks()[hue]; }
+      if (hitX && hitY && W > 0 && H > 0) {
+        foot.textContent = 'the corner. exactly. nobody was here, and it will not be believed.';
+        foot.className = 'said';
+      }
+      put();
+      if (!document.hidden) frame = requestAnimationFrame(step);
+    }
+    function away() {
+      if (pane || calm.matches || document.hidden) return;
+      pane = document.createElement('div');
+      pane.id = 'saver';
+      pane.setAttribute('aria-hidden', 'true');
+      word = pane.appendChild(document.createElement('span'));
+      word.textContent = 'hello world';
+      word.setAttribute('translate', 'no');
+      foot = pane.appendChild(document.createElement('small'));
+      document.body.appendChild(pane);
+      w = word.offsetWidth; h = word.offsetHeight; hue = 0;
+      x = Math.random() * Math.max(1, pane.clientWidth - w); y = Math.random() * Math.max(1, pane.clientHeight - h);
+      dx = Math.random() < 0.5 ? -1 : 1; dy = Math.random() < 0.5 ? -1 : 1;
+      put();
+      pane.offsetWidth;
+      pane.className = 'on';
+      then = performance.now();
+      frame = requestAnimationFrame(step);
+    }
+    function back(e) {
+      last = Date.now();
+      if (!pane) return;
+      var cornered = foot.className === 'said';
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      pane.parentNode.removeChild(pane);
+      pane = null;
+      if (e && e.type === 'keydown') { e.preventDefault(); e.stopPropagation(); }
+      if (!line) return;
+      line.textContent = cornered
+        ? 'you were away long enough for the page to be put away, and while it was, the two words went exactly into a corner. you have only the page’s word for that.'
+        : 'you were still for five minutes and the page was put away, so as not to wear a mark in your glass. it is all back where it was. the two words went for a walk and have nothing to report.';
+      line.hidden = false;
+      setTimeout(function () { line.hidden = true; line.textContent = ''; }, 14000);
+    }
+    ['pointermove', 'pointerdown', 'mousemove', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(function (name) {
+      window.addEventListener(name, back, { capture: true, passive: name !== 'keydown' });
+    });
+    document.addEventListener('visibilitychange', function () {
+      // Time spent out of sight is not counted as stillness. The clock starts again on the way back in.
+      if (!pane) { last = Date.now(); return; }
+      if (!document.hidden && !frame) { then = performance.now(); frame = requestAnimationFrame(step); }
+    });
+    setInterval(function () { if (!pane && Date.now() - last >= WAIT) away(); }, 5000);
   })();
 </script>
 </body>
