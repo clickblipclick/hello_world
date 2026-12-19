@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>status · hello world</title>
+<meta name="description" content="Whether the world is up. It is. The parts are listed separately in case one of them is not.">
+<style>
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  h2 { font-variant: small-caps; font-weight: normal; font-size: 1.15rem; letter-spacing: 0.06em;
+       border-top: 1px solid #263048; padding-top: 1.4rem; margin: 2.4rem 0 0.6rem; }
+  p { line-height: 1.55; color: #b9b6ac; margin: 0 0 0.8rem; }
+  .lede, .hint, footer p { color: #6b7388; font-style: italic; }
+  .lede { margin-bottom: 2rem; }
+  /* The banner. One sentence, in a box, which is all that most callers at a page like this read. */
+  .banner { border: 1px solid #7fb7a4; padding: 0.9rem 1.1rem; margin: 0 0 0.6rem; color: #7fb7a4;
+            font: 0.9rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; }
+  .banner::before { content: "\25CF\00A0\00A0"; }
+  .checked { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; letter-spacing: 0.05em; min-height: 1.4em; }
+  /* The parts. A name, a word about it on the right, and underneath whatever needs saying. */
+  .parts { list-style: none; margin: 0; padding: 0; border: 1px solid #263048; }
+  .parts li { padding: 0.8rem 1rem; border-top: 1px solid #263048; }
+  .parts li:first-child { border-top: 0; }
+  .parts .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .parts .name { font-variant: small-caps; letter-spacing: 0.06em; font-size: 1.1rem; }
+  .parts .state { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; text-align: right; color: #7fb7a4; }
+  .parts .state.amber { color: #d9cfa6; }
+  .parts .state.grey { color: #6b7388; }
+  .parts .note { font-size: 0.88rem; line-height: 1.45; color: #8f93a3; margin: 0.3rem 0 0; }
+  /* Ninety days, a mark to a day. They are all the same mark. */
+  .days { display: grid; grid-template-columns: repeat(45, 1fr); gap: 2px; margin: 0.9rem 0 0.4rem; }
+  .days i { display: block; height: 0.9rem; background: #7fb7a4; }
+  .days i.unseen { background: none; box-shadow: inset 0 0 0 1px #7fb7a4; }
+  .days i.today { background: #d9cfa6; }
+  .scale { display: flex; justify-content: space-between; font: 0.75rem ui-monospace, Menlo, Consolas, monospace;
+           color: #6b7388; letter-spacing: 0.05em; margin: 0 0 0.9rem; }
+  dl { margin: 0; }
+  dt { font-variant: small-caps; letter-spacing: 0.06em; margin-top: 1.2rem; }
+  dt span { font: 0.75rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; margin-left: 0.6em; font-variant: normal;
+            letter-spacing: 0.05em; }
+  dd { margin: 0.25rem 0 0; line-height: 1.55; color: #b9b6ac; }
+  form { display: flex; gap: 0.8rem; align-items: baseline; margin: 1.2rem 0 0.8rem; }
+  input { flex: 1; min-width: 0; padding: 0.3rem 0; font: 1rem Georgia, serif; color: #e8e6df; background: none;
+          border: 0; border-bottom: 1px solid #263048; }
+  input:focus { outline: none; border-color: #7fb7a4; }
+  button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+           background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  button:hover, button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #again { margin: 0.6rem 0 0; }
+  #told { font: 0.8rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4; min-height: 1.6em; }
+  a { color: #7fb7a4; }
+  footer { margin-top: 2.4rem; border-top: 1px solid #263048; padding-top: 1.4rem; }
+  @media (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #23283a; }
+    h1, a, #told, .banner, .parts .state { color: #2f6f5e; }
+    .banner { border-color: #2f6f5e; }
+    h2, footer, input, .parts, .parts li { border-color: #cfc8b4; }
+    p, dd { color: #3d4353; }
+    .parts .state.amber { color: #8a6a1f; }
+    .lede, .hint, footer p, dt span, .checked, .scale, .parts .note, .parts .state.grey { color: #6a6f7d; }
+    .days i { background: #2f6f5e; }
+    .days i.unseen { background: none; box-shadow: inset 0 0 0 1px #2f6f5e; }
+    .days i.today { background: #8a6a1f; }
+    input { color: #1c2030; }
+    input:focus { border-color: #2f6f5e; }
+    button { color: #2f6f5e; border-color: #2f6f5e; }
+    button:hover, button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+  }
+  @media print {
+    body { background: #fff; }
+    h1, h2, p, dd, dt, dt span, a, .banner, .checked, .scale, .parts .name, .parts .state, .parts .state.amber,
+    .parts .state.grey, .parts .note { color: #000; border-color: #000; }
+    .parts, .parts li { border-color: #000; }
+    .days i, .days i.today { background: none; box-shadow: inset 0 0 0 1px #000; }
+    form, #told, #again, .hint { display: none; }
+  }
+</style>
+<style>
+  /* The crossing. Going from this page to another of the same world, the heading does not vanish and
+     another appear: it travels, and arrives as whatever the next page is called. Going home it becomes
+     the two words again. Those who have asked for stillness are taken across with their eyes shut. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    h1 { view-transition-name: words; }
+    ::view-transition-group(words) { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    ::view-transition-old(words), ::view-transition-new(words) { width: 100%; height: 100%; object-fit: contain; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Status</h1>
+<p class="lede">Places that can go down keep a page somewhere else to say whether they have. This is that page.
+It is kept in the same place as the world, which is against all advice, and means that if you can read it
+the answer is yes.</p>
+
+<p class="banner" id="banner">All parts in working order</p>
+<p class="checked" id="checked">Last looked at: when this was written. It was up then.</p>
+<button type="button" id="again" hidden>look again</button>
+
+<h2>The parts</h2>
+<ul class="parts">
+  <li>
+    <div class="row"><span class="name">The greeting</span><span class="state" id="s-greet">Working</span></div>
+    <p class="note" id="n-greet">Two words. Both present.</p>
+  </li>
+  <li>
+    <div class="row"><span class="name">Turning</span><span class="state">Working</span></div>
+    <p class="note">Eastward, as supplied. It can be stopped by hand and has never been stopped by anything else.</p>
+  </li>
+  <li>
+    <div class="row"><span class="name">Daylight</span><span class="state" id="s-day">Working, on one side</span></div>
+    <p class="note" id="n-day">Available to half the world at a time. The other half has been told and has stopped
+    reporting it.</p>
+  </li>
+  <li>
+    <div class="row"><span class="name">The moon</span><span class="state amber">Intermittent</span></div>
+    <p class="note">Goes round the back at intervals and cannot be reached there. It comes out again on the
+    other side without being asked. Nobody has proposed fixing this.</p>
+  </li>
+  <li>
+    <div class="row"><span class="name">The seas</span><span class="state">Working</span></div>
+    <p class="note">Level, wet, and where they were. See <a href="forecast.html">the forecast</a>, which says so
+    at more length.</p>
+  </li>
+  <li>
+    <div class="row"><span class="name">The ship</span><span class="state">Working</span></div>
+    <p class="note">On time for <a href="departures.html">all six sailings</a>. It has not arrived, there being
+    nowhere, which is a separate matter and is listed separately.</p>
+  </li>
+  <li>
+    <div class="row"><span class="name">Ports</span><span class="state grey">Not yet built</span></div>
+    <p class="note">One <a href="notice.html">applied for</a>. A thing that does not exist cannot be down, and
+    the port has the best record of anything here.</p>
+  </li>
+  <li>
+    <div class="row"><span class="name">Inhabitants</span><span class="state grey">No reports</span></div>
+    <p class="note">No faults have been reported by the inhabitants. No inhabitants have been reported either.
+    The two facts are thought to be connected.</p>
+  </li>
+  <li>
+    <div class="row"><span class="name">Visitors</span><span class="state" id="s-you">At least one</span></div>
+    <p class="note" id="n-you">You. This part is working whenever anybody checks it, and at no other time can
+    it be checked.</p>
+  </li>
+</ul>
+
+<h2>The last ninety days</h2>
+<div class="days" id="days" role="img" aria-label="Ninety marks, one for each of the last ninety days. All ninety are the same."></div>
+<div class="scale"><span>ninety days ago</span><span id="pc">100%</span><span>today</span></div>
+<p>The record is perfect and should be read with that in mind. The world has no means of noticing that it is
+down. It finds out that it is up when somebody looks, and when somebody looks it is up, every time, and that
+is entered. The days on which nobody looked have been filled in from the days either side.</p>
+<p class="hint" id="seen">A solid mark is a day on which this machine is known to have looked. The page cannot
+tell you which they are until it is allowed to do a little work.</p>
+
+<h2>Incidents</h2>
+<dl>
+  <dt>The greeting caught <span>resolved</span></dt>
+  <dd>The second word was said twice, or the first word once and a half. Accounts differ and there was one
+  witness. It cleared without treatment. Holding the breath was suggested and could not be carried out.</dd>
+  <dt>Everything white <span>resolved</span></dt>
+  <dd>The world was picked up and shaken by a person or persons unknown. Snow fell in all latitudes at once,
+  including the two where it is usual. It settled, then went. No change has been made, since the glass is
+  there to be shaken and it would be a pity to stop people.</dd>
+  <dt>Something in the sea <span>monitoring</span></dt>
+  <dd>Reported once, from one side, by somebody who then could not find it again. Not a fault. It is entered
+  here because there is nowhere else to enter it, and because the person asked.</dd>
+  <dt>A page was not found <span>will not be fixed</span></dt>
+  <dd>A caller asked for a place that the world does not have and was told so, politely, by
+  <a href="404.html">the page kept for that</a>. This is the system working. It is listed as an incident at
+  the caller's insistence.</dd>
+  <dt>Night <span>recurring</span></dt>
+  <dd>Daylight is withdrawn from each place once a day, for about half of it. No cause has been found and
+  the supplier does not answer. It has come back every time so far, and the incident is closed each morning
+  and opened again each evening by the same clerk, who would like it noted.</dd>
+</dl>
+
+<h2>To be told</h2>
+<p>Leave a name and you will be told when the world goes down.</p>
+<form id="tell">
+  <input type="text" id="who" aria-label="A name to be told by" autocomplete="off" maxlength="60">
+  <button type="submit">tell me</button>
+</form>
+<p id="told" role="status"></p>
+<p class="hint">The name is not sent anywhere. There is nowhere here to send it, and the telling does not need one.</p>
+
+<footer>
+<p>If the world does go down, this page goes with it, and will say nothing, which is how you will know.</p>
+<p><a href="./">Back to the world</a>, to see for yourself. That is the only check there has ever been.</p>
+</footer>
+</main>
+<script>
+// The looking. Nothing is asked of anywhere else: the page says the greeting to itself, times it, reads the
+// visitor's clock for the daylight, and puts a mark against today on the visitor's own machine if it will hold one.
+(function () {
+  var banner = document.getElementById('banner'), checked = document.getElementById('checked'),
+      again = document.getElementById('again'), days = document.getElementById('days'),
+      seen = document.getElementById('seen'), nGreet = document.getElementById('n-greet'),
+      sDay = document.getElementById('s-day'), nDay = document.getElementById('n-day'),
+      nYou = document.getElementById('n-you'), tell = document.getElementById('tell'),
+      who = document.getElementById('who'), told = document.getElementById('told');
+  if (!banner || !days) return;
+  var DAY = 86400000, KEY = 'hello-world-status-looked', looks = 0;
+
+  function stamp(t) { var d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function kept() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return null; }
+  }
+  function keep(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+
+  function greet() {
+    var t0 = performance.now(), said = '', i, parts = ['hello', 'world'];
+    for (i = 0; i < 1000; i++) said = parts.join(' ');
+    var each = (performance.now() - t0) / 1000;
+    return { said: said, ms: each };
+  }
+
+  function daylight() {
+    var h = new Date().getHours() + new Date().getMinutes() / 60;
+    if (h >= 7 && h < 17) {
+      sDay.textContent = 'Working, your side'; sDay.className = 'state';
+      nDay.textContent = 'On, where you are, by your own clock. The other half of the world is without it and has been told.';
+    } else if (h >= 19 || h < 5) {
+      sDay.textContent = 'Withdrawn, your side'; sDay.className = 'state amber';
+      nDay.textContent = 'Off, where you are, by your own clock. This is the incident listed below as Night. It is on somewhere, which is what the supplier always says.';
+    } else {
+      sDay.textContent = h < 12 ? 'Coming back' : 'Going'; sDay.className = 'state amber';
+      nDay.textContent = h < 12
+        ? 'Being restored where you are. It comes back a little at a time and from one side, and always has.'
+        : 'Being withdrawn where you are, a little at a time and from one side. You were not consulted. Nobody is.';
+    }
+    return h >= 19 || h < 5;
+  }
+
+  function marks() {
+    var list = kept(), now = Date.now(), today = stamp(now), i, cell, mine = 0, known;
+    if (list && list.indexOf(today) < 0) { list.push(today); keep(list); }
+    if (list) {
+      list = list.filter(function (s) {
+        var p = s.split('-'); return now - new Date(+p[0], p[1] - 1, +p[2]).getTime() < 91 * DAY;
+      });
+      keep(list);
+    }
+    days.textContent = '';
+    for (i = 89; i >= 0; i--) {
+      cell = document.createElement('i');
+      known = list && list.indexOf(stamp(now - i * DAY)) >= 0;
+      if (i === 0) cell.className = 'today';
+      else if (!known) cell.className = 'unseen';
+      if (known || i === 0) mine++;
+      days.appendChild(cell);
+    }
+    days.setAttribute('aria-label', 'Ninety marks, one for each of the last ninety days. ' + mine +
+      (mine === 1 ? ' is' : ' are') + ' solid, for the days this machine looked. The rest are outlines.');
+    seen.textContent = list
+      ? 'A solid mark is a day on which this machine looked and found the world up: ' + mine + ' of the ninety, counting today. ' +
+        'An outline is a day it did not look. The world is assumed to have been up on those too, and the 100% rests on ' +
+        (90 - mine) + (90 - mine === 1 ? ' assumption.' : ' assumptions.')
+      : 'This machine will not keep a note of the days it looked, so only today is solid. The other eighty-nine are assumed.';
+  }
+
+  function look() {
+    var g = greet(), night = daylight(), now = new Date(), ok = g.said === 'hello world';
+    looks++;
+    marks();
+    nGreet.textContent = ok
+      ? 'Two words. Both present. Said to itself just now a thousand times, at about ' +
+        (g.ms < 0.001 ? 'less than a millionth of a second' : g.ms.toFixed(4) + ' thousandths of a second') + ' a time. Nobody was listening.'
+      : 'Something else was said. This has not happened before and the page has no words for it.';
+    banner.textContent = !ok ? 'The greeting is not itself'
+      : night ? 'All parts in working order, one of them in the dark' : 'All parts in working order';
+    checked.textContent = 'Last looked at: ' + now.toLocaleTimeString() + ', by you' +
+      (looks === 1 ? '.' : ', for the ' + nth(looks) + ' time this visit. Same answer.');
+    nYou.textContent = 'You. This part is working whenever anybody checks it, and at no other time can it be checked. ' +
+      'Checked ' + (looks === 1 ? 'once' : looks + ' times') + ' since you came.';
+  }
+  function nth(n) {
+    var w = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
+    return w[n] || n + 'th' ;
+  }
+
+  again.hidden = false;
+  again.addEventListener('click', look);
+  look();
+
+  tell.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = who.value.replace(/\s+/g, ' ').trim();
+    who.value = '';
+    told.textContent = name
+      ? 'Noted, ' + name + '. You will be told in the usual way: you will come to look and it will not be here. ' +
+        'Until then, no news is being sent, and that is the news.'
+      : 'Nobody will be told, then. Nobody is the first to hear most things here.';
+  });
+})();
+</script>
+</body>
+</html>
