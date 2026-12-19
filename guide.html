@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the audio guide · hello world</title>
+<meta name="description" content="A handset for going round a gallery of one room, which holds one exhibit. Key in the number on the wall and it tells you what you are looking at. You are looking at hello world.">
+<style>
+  /* A gallery of one room. The handset is the only thing in it that was made for visitors, and it shows:
+     it is the one object here with corners. Without script it is not handed out, and the commentary is
+     pinned up instead as a typescript, in the order of the walk. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  #handset { display: none; margin: 2.4rem auto; width: 13rem; padding: 1.1rem 1rem 1.3rem; border: 1px solid #263048;
+             border-radius: 1.6rem 1.6rem 2.4rem 2.4rem; background: #121a2c; }
+  .keyed #handset { display: block; }
+  #grille { margin: 0 0 0.8rem; text-align: center; color: #3f475c; letter-spacing: 0.5em; font: 0.7rem/1.1 ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+  #window { display: block; min-height: 1.6em; margin: 0 0 0.9rem; padding: 0.3rem 0.6rem; border: 1px solid #263048; border-radius: 0.3rem;
+            background: #0a0f1a; color: #d9cfa6; font: 1.2rem/1.6 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.3em; text-align: right; }
+  #pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  #pad button { font: 1rem ui-monospace, Menlo, Consolas, monospace; padding: 0.55rem 0; border: 1px solid #263048; border-radius: 0.5rem;
+                background: #0d1321; color: #e8e6df; cursor: pointer; }
+  #pad button:hover, #pad button:focus-visible { border-color: #7fb7a4; outline: none; }
+  #pad button:active { background: #263048; }
+  #pad .go { color: #7fb7a4; }
+  #pad .no { color: #8d94a8; }
+  #aloud { display: block; margin: 0.9rem 0 0; font-size: 0.8rem; font-style: italic; color: #6b7388; }
+  #walk { margin: 0; padding: 0; }
+  #walk section { margin: 0 0 2rem; }
+  #walk h2 { margin: 0 0 0.3rem; font-size: 1rem; font-weight: normal; color: #e8e6df; }
+  #walk h2 b { display: inline-block; min-width: 2.2em; font: 0.85rem ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #walk p { margin: 0 0 0.6rem; }
+  .keyed #walk section { display: none; }
+  .keyed #walk section.on { display: block; }
+  #said { min-height: 1.5em; }
+  .keyed #wall { display: block; }
+  #wall { display: none; margin: 2rem 0 0; font: 0.8rem/1.7 ui-monospace, Menlo, Consolas, monospace; color: #6b7388; }
+  footer { margin-top: 2.4rem; color: #6b7388; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, a, #pad .go { color: #2f6f5e; }
+    .lede, footer, #aloud, #wall, #pad .no { color: #6a6f7d; }
+    p { color: #3d4353; }
+    #handset { background: #e7e0cf; border-color: #cfc8b6; }
+    #window { background: #f8f4ea; border-color: #cfc8b6; color: #8a6a1f; }
+    #grille { color: #b5ad99; }
+    #pad button { background: #f1ecdf; border-color: #cfc8b6; color: #1d2433; }
+    #pad button:active { background: #cfc8b6; }
+    #walk h2 { color: #1d2433; }
+    #walk h2 b { color: #8a6a1f; }
+  }
+  @media print {
+    /* On paper there is no handset. The typescript is what the gallery keeps in the drawer for inspectors. */
+    body { background: #fff; }
+    #handset, #wall, #said { display: none !important; }
+    #walk section { display: block !important; break-inside: avoid; }
+    h1, p, a, .lede, footer, #walk h2, #walk h2 b { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The audio guide</h1>
+<p class="lede">for a gallery of one room</p>
+<p>The gallery holds one exhibit and has room for one visitor, who is at present you. A handset is lent at the door
+   against no deposit, nobody having yet found a way to leave with it. Key in the number you see on the wall and press
+   the arrow. The numbers on the wall are small and some of them have been painted over, so you may have to guess.</p>
+
+<div id="handset" role="group" aria-label="a handset with a keypad">
+  <div id="grille" aria-hidden="true">· · · ·
+ · · · · ·
+· · · ·</div>
+  <output id="window" aria-label="the number keyed in so far"></output>
+  <div id="pad">
+    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+    <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+    <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+    <button type="button" class="no" data-k="x" aria-label="clear the number">&times;</button><button type="button" data-k="0">0</button><button type="button" class="go" data-k="go" aria-label="play that stop">&#9654;&#xFE0E;</button>
+  </div>
+  <label id="aloud" hidden><input type="checkbox" id="voice"> said aloud, by whoever your machine keeps for the purpose</label>
+</div>
+
+<p id="said" role="status"></p>
+
+<div id="walk">
+<section data-n="1">
+<h2><b>1</b> The door</h2>
+<p>Welcome. You are holding the handset upside down. It does not matter; it works either way up and was designed by
+   someone who had met visitors. The room in front of you is the whole of the gallery. There is no second room, and
+   the door at the far end is a painting of a door, hung there because people kept asking.</p>
+<p>Please keep to the left of the exhibit. It is lit from that side and you will not be in its light.</p>
+</section>
+<section data-n="2">
+<h2><b>2</b> The exhibit</h2>
+<p><i>hello world.</i> Two words, lower case. Characters on light; dimensions variable. Dated to the first hour.
+   It was not acquired. It was here, and the gallery was put up round it, in the way that a fence does not acquire
+   a field.</p>
+<p>Notice that the greeting is not addressed to you. Visitors often take it personally, which is permitted, and
+   answer, which is also permitted. No answer has been recorded as arriving.</p>
+</section>
+<section data-n="3">
+<h2><b>3</b> The world</h2>
+<p>Step closer. The round object beneath the words is by the same hand, or by nobody, the catalogue is undecided.
+   It is made of the characters that were left over. It turns, and you will find that if you stand still long enough
+   you see all of it, which is more than can be said for the one you came in from.</p>
+<p>Conservators have asked that you do not blow on the sea.</p>
+</section>
+<section data-n="4">
+<h2><b>4</b> The moon</h2>
+<p>The small mark going round it is an at sign, and is on loan. The lender is not named and has never asked for it
+   back. It is the only piece in the room that is insured, for a sum the gallery describes as sentimental.</p>
+</section>
+<section data-n="5">
+<h2><b>5</b> The label</h2>
+<p>You are now looking at the label beside the exhibit. It reads: <i>hello world</i>. The label is the same length as
+   the work and in the same words, and the gallery has twice had to settle which of them was hung first. Both times
+   it found for the one on the left.</p>
+</section>
+<section data-n="6">
+<h2><b>6</b> The bench</h2>
+<p>A bench is provided. Sit. The commentary for this stop is a silence of forty seconds, which the handset will
+   now play, and which you may notice is of very good quality. It was recorded in this room, at night, with the
+   exhibit running.</p>
+<p>That was it. Some visitors ask to hear it again.</p>
+</section>
+<section data-n="7">
+<h2><b>7</b> The attendant</h2>
+<p>In the corner to your right there is a chair for the attendant. It is empty because the attendant is
+   whoever is in the room, and you were standing. Your duties are light. See that nothing is touched except in the
+   places where touching is the point, and say good evening to anyone who comes in. Nobody will. The room holds one.</p>
+</section>
+<section data-n="8">
+<h2><b>8</b> The floor</h2>
+<p>Look down. The floor is the same colour as the walls and the ceiling, and is in fact the same surface, the
+   gallery having been built without edges to save on skirting. You are standing on the page. So is everything
+   else. It has taken the weight so far.</p>
+</section>
+<section data-n="9">
+<h2><b>9</b> The way out</h2>
+<p>This concludes the tour. The way out is <a href="./">the way you came in</a>, past the exhibit, which you will
+   find has gone round a little while you were listening and is not quite the one you were told about.</p>
+<p>Please hang the handset back on its hook. There is no hook. Please go on holding it.</p>
+</section>
+<section data-n="0">
+<h2><b>0</b> The desk</h2>
+<p>You have keyed for the desk. There is no desk. The call has been put through to the exhibit instead, which has
+   picked up, and is saying what it says. You may reply after the second word. Most people find there is not a gap.</p>
+</section>
+<section data-n="404">
+<h2><b>404</b> The other building</h2>
+<p>Stop four hundred and four is not in this room. It is kept in <a href="404.html">a separate building</a> a
+   short walk from anywhere, which visitors generally reach by mistake and where the handset also works, though
+   it has less to say.</p>
+</section>
+</div>
+
+<p id="wall">on the wall, where the paint allows: 1 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5 &nbsp; 6 &nbsp; 7 &nbsp; 8 &nbsp; 9</p>
+
+<footer>The commentary was written by the gallery and is read by nobody in particular. Any resemblance to the
+exhibit is the exhibit's doing.</footer>
+</main>
+<script>
+  /* The handset. It keeps the number as you key it and, on the arrow, puts out every stop but that one.
+     A number with no stop behind it is answered all the same, since a handset that says nothing is
+     taken to be broken and gets shaken. Nothing is kept: put it down and it has forgotten where you were. */
+  (function () {
+    var root = document.documentElement, win = document.getElementById('window'),
+        said = document.getElementById('said'), pad = document.getElementById('pad'),
+        stops = document.querySelectorAll('#walk section'), voice = document.getElementById('voice'),
+        typed = '', can = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    if (!win || !pad) return;
+    root.classList.add('keyed');
+    if (can) document.getElementById('aloud').hidden = false;
+    function none(n) {
+      if (n === '') return 'Nothing was keyed. The handset plays the sound of the room, which you already have.';
+      if (n.length > 3) return 'That is a telephone number. The handset is held like a telephone and is asked this often. It cannot ring out.';
+      if (/^0+$/.test(n)) return 'Pressing it harder does not bring the desk nearer.';
+      if (+n === 42) return 'There is no stop 42. The visitors who key it tend to nod anyway.';
+      if (+n > 9 && +n < 100) return 'There is no stop ' + (+n) + '. The room was numbered by an optimist and has nine. ' +
+        'Stand where you are and look at what is in front of you; it will be stop 2 again.';
+      return 'There is no stop ' + (+n) + ' on this floor, and there is one floor.';
+    }
+    function speak(text) {
+      if (!can || !voice.checked) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.9; u.lang = 'en-GB';
+      speechSynthesis.speak(u);
+    }
+    function play() {
+      var n = typed, hit = null, key = n === '' ? '' : (/^0+$/.test(n) ? (n.length === 1 ? '0' : '') : String(+n));
+      for (var i = 0; i < stops.length; i++) {
+        var is = key !== '' && stops[i].getAttribute('data-n') === key;
+        stops[i].classList.toggle('on', is);
+        if (is) hit = stops[i];
+      }
+      said.textContent = hit ? '' : none(n);
+      speak(hit ? hit.textContent : said.textContent);
+      typed = ''; win.textContent = '';
+    }
+    function press(k) {
+      if (k === 'go') return play();
+      if (k === 'x') { typed = ''; if (can) speechSynthesis.cancel(); }
+      else if (typed.length < 12) typed += k;
+      win.textContent = typed;
+    }
+    pad.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) press(b.getAttribute('data-k'));
+    });
+    /* Keys work too, but only while the handset is in your hand, so that typing elsewhere dials nothing. */
+    pad.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^[0-9]$/.test(e.key)) { press(e.key); e.preventDefault(); }
+      else if (e.key === 'Backspace') { press('x'); e.preventDefault(); }
+    });
+    if (voice) voice.addEventListener('change', function () { if (!voice.checked && can) speechSynthesis.cancel(); });
+    window.addEventListener('pagehide', function () { if (can) speechSynthesis.cancel(); });
+    said.textContent = 'The handset is on. It hums slightly. Begin at 1, by the door.';
+  })();
+</script>
+</body>
+</html>
