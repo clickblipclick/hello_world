@@ -90,6 +90,7 @@
     font: inherit;
     overflow-wrap: anywhere;
   }
+  .out .str { color: var(--accent); }
   .out .lang {
     display: block;
     color: var(--muted);
@@ -174,7 +175,10 @@
     ["Kotlin", 'fun main() = println("hello world")'],
     ["Lua", 'print("hello world")'],
     ["Elixir", 'IO.puts("hello world")'],
-    ["Perl", 'print "hello world\\n";']
+    ["Perl", 'print "hello world\\n";'],
+    ["TypeScript", 'const greeting: string = "hello world";'],
+    ["OCaml", 'print_endline "hello world"'],
+    ["Zig", 'std.debug.print("hello world\\n", .{});']
   ];
   var then = document.getElementById("then");
   var out = document.getElementById("out");
@@ -251,11 +255,21 @@
     var code = document.createElement("code");
     out.appendChild(lang);
     out.appendChild(code);
-    if (still) { code.textContent = line[1]; ready(); return; }
+    var from = line[1].indexOf("hello world");
+    var to = from + 11;
+    function type(n) {
+      var str = document.createElement("span");
+      str.className = "str";
+      str.textContent = line[1].slice(from, Math.min(n, to));
+      code.textContent = line[1].slice(0, Math.min(n, from));
+      if (n > from) code.appendChild(str);
+      if (n > to) code.appendChild(document.createTextNode(line[1].slice(to, n)));
+    }
+    if (still) { type(line[1].length); ready(); return; }
     var n = 0;
     out.setAttribute("aria-busy", "true");
     timer = setInterval(function () {
-      code.textContent = line[1].slice(0, ++n);
+      type(++n);
       if (n >= line[1].length) {
         clearInterval(timer);
         ready();
