@@ -176,9 +176,15 @@
     ["Lua", 'print("hello world")'],
     ["Elixir", 'IO.puts("hello world")'],
     ["Perl", 'print "hello world\\n";'],
-    ["TypeScript", 'const greeting: string = "hello world";'],
+    ["TypeScript", 'console.log("hello world" satisfies string);'],
     ["OCaml", 'print_endline "hello world"'],
-    ["Zig", 'std.debug.print("hello world\\n", .{});']
+    ["Zig", 'std.debug.print("hello world\\n", .{});'],
+    ["C++", 'std::cout << "hello world\\n";', "cpp"],
+    ["C#", 'Console.WriteLine("hello world");', "csharp"],
+    ["Scala", '@main def hello() = println("hello world")'],
+    ["Julia", 'println("hello world")'],
+    ["R", 'cat("hello world\\n")'],
+    ["Dart", 'void main() => print("hello world");']
   ];
   var then = document.getElementById("then");
   var out = document.getElementById("out");
@@ -215,7 +221,7 @@
   var i = Math.floor(Math.random() * lines.length);
   var timer;
 
-  function slug(k) { return lines[k][0].toLowerCase(); }
+  function slug(k) { return lines[k][2] || lines[k][0].toLowerCase(); }
   function fromHash() {
     var h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
     for (var k = 0; h && k < lines.length; k++) if (slug(k) === h) return k;
