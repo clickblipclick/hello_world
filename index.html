@@ -97,6 +97,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+  .out .count { opacity: 0.7; }
   .copy {
     margin: 0.5em 0 0;
     font-size: clamp(0.7rem, 2vw, 0.85rem);
@@ -211,6 +212,11 @@
     var lang = document.createElement("span");
     lang.className = "lang";
     lang.textContent = line[0];
+    var count = document.createElement("span");
+    count.className = "count";
+    count.textContent = " \u00b7 " + (k + 1) + "/" + lines.length;
+    lang.appendChild(count);
+    document.title = "hello world \u00b7 " + line[0];
     var code = document.createElement("code");
     out.appendChild(lang);
     out.appendChild(code);
@@ -226,10 +232,19 @@
     }, 28);
   }
 
-  button.addEventListener("click", function () {
-    var k = i;
+  function go(k) {
     show(k);
     try { history.replaceState(null, "", "#" + slug(k)); } catch (e) {}
+  }
+  button.setAttribute("aria-keyshortcuts", "ArrowRight");
+  button.title = "\u2190 \u2192 keys step through languages";
+  button.addEventListener("click", function () { go(i); });
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === "ArrowRight") go(i);
+    else if (e.key === "ArrowLeft") go(shown < 0 ? i : (shown - 1 + lines.length) % lines.length);
+    else return;
+    e.preventDefault();
   });
   function sync() {
     var k = fromHash();
