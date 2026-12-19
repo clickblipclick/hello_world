@@ -44638,6 +44638,76 @@ ninety-six holds it three hundred and seventy-two times, with four letters over,
    about a chemist. It asks for no metre at all, and the last line is allowed to run on for as long as
    it needs to get home. The page has always had some sympathy with that.</p>
 </section>
+<section id="quipu">
+<style>
+  /* The cords. A record kept in knots: tens tied high and singly, units tied low in one long knot of as many
+     turns as there are units. Nothing here moves; a knot that moved would be a different number. */
+  #quipu { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #quipu h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #quipu p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #quipu p.lede, #quipu .small { color: #6b7388; font-style: italic; }
+  #quipu .small { font-size: 0.85rem; }
+  #quipu svg { display: block; width: 100%; height: auto; margin: 1.4rem 0 1.2rem; overflow: visible; }
+  #quipu svg .main { fill: none; stroke: #c9b48a; stroke-width: 4.5; stroke-linecap: round; }
+  #quipu svg .main.end { stroke-width: 3; }
+  #quipu svg g { color: #c9b48a; fill: currentColor; }
+  #quipu svg .cord, #quipu svg .loop { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  #quipu svg .turn { fill: none; stroke: #0d1321; stroke-width: 0.9; }
+  #quipu svg text { font: 9px ui-monospace, Menlo, Consolas, monospace; fill: #6b7388; text-anchor: middle; }
+  #quipu svg g:hover text { fill: #d9cfa6; }
+  @media screen and (prefers-color-scheme: light) {
+    #quipu h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #quipu p { color: #3d4353; }
+    #quipu p.lede, #quipu .small, #quipu svg text { color: #6a6f7d; fill: #6a6f7d; }
+    #quipu svg .main { stroke: #a08a5c; }
+    #quipu svg g.top { color: #a08a5c; }
+    #quipu svg .turn { stroke: #f1ecdf; }
+    #quipu svg g:hover text { fill: #8a6a1f; }
+  }
+  @media print { #quipu h2, #quipu p, #quipu p.lede, #quipu .small { color: #000; border-color: #000; }
+                 #quipu svg .turn { stroke: #fff; } }
+</style>
+<h2>The cords</h2>
+<p class="lede">Kept on a peg, in the dry. It is the only copy of the greeting that can be read in the dark,
+   and the only one that a moth could alter.</p>
+<p>There are people who kept everything they needed to keep, the herds and the stores and the years, without
+   writing a mark: they tied it. A thick cord, thinner cords hung from it, and knots in those. High on a cord
+   each knot is a ten. Low down the units go into a single long knot, turned as many times as there are
+   units. A cord with nothing on it at some height means nothing at that height, and is as good a nought as
+   anybody has made.</p>
+<svg viewBox="0 0 360 262" role="img" aria-label="A knotted cord record. A thick cord runs across the top with ten thinner cords hanging from it in two groups of five, each a different dye, with knots at two heights. The numbers tied are 8, 5, 12, 12, 15, then 23, 15, 18, 12, 4. A cord rising from each group carries its total: 52 and 72.">
+<path class="main" d="M14 92H346"/>
+<path class="main end" d="M14 92q-6 0-7 8M346 92q7 1 6 12"/>
+<g class="top"><title>the top cord, tied the other way up: 52, which is what the five below it come to</title><path class="cord" d="M100 92V12"/><circle cx="100" cy="78" r="2.7"/><circle cx="100" cy="72.5" r="2.7"/><circle cx="100" cy="67" r="2.7"/><circle cx="100" cy="61.5" r="2.7"/><circle cx="100" cy="56" r="2.7"/><rect x="96.8" y="29.6" width="6.4" height="8.4" rx="3.2"/><path class="turn" d="M96.8 34L103.2 32"/><path class="turn" d="M96.8 37.2L103.2 35.2"/><text x="100" y="9">52</text></g>
+<g style="color:#b0553f"><title>h: 8, in madder</title><path class="cord" d="M50 89V233"/><path class="loop" d="M50 88a3 3.4 0 1 1 0.1 0"/><rect x="46.8" y="168" width="6.4" height="27.6" rx="3.2"/><path class="turn" d="M46.8 172.4L53.2 170.4"/><path class="turn" d="M46.8 175.6L53.2 173.6"/><path class="turn" d="M46.8 178.8L53.2 176.8"/><path class="turn" d="M46.8 182L53.2 180"/><path class="turn" d="M46.8 185.2L53.2 183.2"/><path class="turn" d="M46.8 188.4L53.2 186.4"/><path class="turn" d="M46.8 191.6L53.2 189.6"/><path class="turn" d="M46.8 194.8L53.2 192.8"/><text x="50" y="256">8</text></g>
+<g style="color:#c9b48a"><title>e: 5, in undyed</title><path class="cord" d="M75 89V229"/><path class="loop" d="M75 88a3 3.4 0 1 1 0.1 0"/><rect x="71.8" y="168" width="6.4" height="18" rx="3.2"/><path class="turn" d="M71.8 172.4L78.2 170.4"/><path class="turn" d="M71.8 175.6L78.2 173.6"/><path class="turn" d="M71.8 178.8L78.2 176.8"/><path class="turn" d="M71.8 182L78.2 180"/><path class="turn" d="M71.8 185.2L78.2 183.2"/><text x="75" y="256">5</text></g>
+<g style="color:#5f8f72"><title>l: 12, in green</title><path class="cord" d="M100 89V237"/><path class="loop" d="M100 88a3 3.4 0 1 1 0.1 0"/><circle cx="100" cy="118" r="2.7"/><rect x="96.8" y="168" width="6.4" height="8.4" rx="3.2"/><path class="turn" d="M96.8 172.4L103.2 170.4"/><path class="turn" d="M96.8 175.6L103.2 173.6"/><text x="100" y="256">12</text></g>
+<g style="color:#5f8f72"><title>l: 12, in green</title><path class="cord" d="M125 89V230"/><path class="loop" d="M125 88a3 3.4 0 1 1 0.1 0"/><circle cx="125" cy="118" r="2.7"/><rect x="121.8" y="168" width="6.4" height="8.4" rx="3.2"/><path class="turn" d="M121.8 172.4L128.2 170.4"/><path class="turn" d="M121.8 175.6L128.2 173.6"/><text x="125" y="256">12</text></g>
+<g style="color:#d0932f"><title>o: 15, in ochre</title><path class="cord" d="M150 89V231"/><path class="loop" d="M150 88a3 3.4 0 1 1 0.1 0"/><circle cx="150" cy="118" r="2.7"/><rect x="146.8" y="168" width="6.4" height="18" rx="3.2"/><path class="turn" d="M146.8 172.4L153.2 170.4"/><path class="turn" d="M146.8 175.6L153.2 173.6"/><path class="turn" d="M146.8 178.8L153.2 176.8"/><path class="turn" d="M146.8 182L153.2 180"/><path class="turn" d="M146.8 185.2L153.2 183.2"/><text x="150" y="256">15</text></g>
+<g class="top"><title>the top cord, tied the other way up: 72, which is what the five below it come to</title><path class="cord" d="M260 92V12"/><circle cx="260" cy="78" r="2.7"/><circle cx="260" cy="72.5" r="2.7"/><circle cx="260" cy="67" r="2.7"/><circle cx="260" cy="61.5" r="2.7"/><circle cx="260" cy="56" r="2.7"/><circle cx="260" cy="50.5" r="2.7"/><circle cx="260" cy="45" r="2.7"/><rect x="256.8" y="29.6" width="6.4" height="8.4" rx="3.2"/><path class="turn" d="M256.8 34L263.2 32"/><path class="turn" d="M256.8 37.2L263.2 35.2"/><text x="260" y="9">72</text></g>
+<g style="color:#6f86b8"><title>w: 23, in indigo, let down</title><path class="cord" d="M210 89V229"/><path class="loop" d="M210 88a3 3.4 0 1 1 0.1 0"/><circle cx="210" cy="118" r="2.7"/><circle cx="210" cy="124.5" r="2.7"/><rect x="206.8" y="168" width="6.4" height="11.6" rx="3.2"/><path class="turn" d="M206.8 172.4L213.2 170.4"/><path class="turn" d="M206.8 175.6L213.2 173.6"/><path class="turn" d="M206.8 178.8L213.2 176.8"/><text x="210" y="256">23</text></g>
+<g style="color:#d0932f"><title>o: 15, in ochre</title><path class="cord" d="M235 89V230"/><path class="loop" d="M235 88a3 3.4 0 1 1 0.1 0"/><circle cx="235" cy="118" r="2.7"/><rect x="231.8" y="168" width="6.4" height="18" rx="3.2"/><path class="turn" d="M231.8 172.4L238.2 170.4"/><path class="turn" d="M231.8 175.6L238.2 173.6"/><path class="turn" d="M231.8 178.8L238.2 176.8"/><path class="turn" d="M231.8 182L238.2 180"/><path class="turn" d="M231.8 185.2L238.2 183.2"/><text x="235" y="256">15</text></g>
+<g style="color:#8a5fa0"><title>r: 18, in purple</title><path class="cord" d="M260 89V231"/><path class="loop" d="M260 88a3 3.4 0 1 1 0.1 0"/><circle cx="260" cy="118" r="2.7"/><rect x="256.8" y="168" width="6.4" height="27.6" rx="3.2"/><path class="turn" d="M256.8 172.4L263.2 170.4"/><path class="turn" d="M256.8 175.6L263.2 173.6"/><path class="turn" d="M256.8 178.8L263.2 176.8"/><path class="turn" d="M256.8 182L263.2 180"/><path class="turn" d="M256.8 185.2L263.2 183.2"/><path class="turn" d="M256.8 188.4L263.2 186.4"/><path class="turn" d="M256.8 191.6L263.2 189.6"/><path class="turn" d="M256.8 194.8L263.2 192.8"/><text x="260" y="256">18</text></g>
+<g style="color:#5f8f72"><title>l: 12, in green</title><path class="cord" d="M285 89V230"/><path class="loop" d="M285 88a3 3.4 0 1 1 0.1 0"/><circle cx="285" cy="118" r="2.7"/><rect x="281.8" y="168" width="6.4" height="8.4" rx="3.2"/><path class="turn" d="M281.8 172.4L288.2 170.4"/><path class="turn" d="M281.8 175.6L288.2 173.6"/><text x="285" y="256">12</text></g>
+<g style="color:#8a6f55"><title>d: 4, in brown</title><path class="cord" d="M310 89V231"/><path class="loop" d="M310 88a3 3.4 0 1 1 0.1 0"/><rect x="306.8" y="168" width="6.4" height="14.8" rx="3.2"/><path class="turn" d="M306.8 172.4L313.2 170.4"/><path class="turn" d="M306.8 175.6L313.2 173.6"/><path class="turn" d="M306.8 178.8L313.2 176.8"/><path class="turn" d="M306.8 182L313.2 180"/><text x="310" y="256">4</text></g>
+</svg>
+<p>The cord-keeper was given the greeting and asked what could be done. Words were not really the business
+   of the cords, so each letter was sent in under its number in the alphabet, the way a guest is announced
+   by rank. An h is an eight: no tens, and a long knot of eight turns. An l is a twelve: one knot high, and
+   two turns low. The w is the only letter of consequence, at twenty-three. The d at the end is a four, and
+   hangs there with most of its cord unused.</p>
+<p>The gap between the two words is a length of the main cord with nothing hung from it, which cost nothing
+   and has never frayed. Each letter was given its own dye, so that the three l's are one green and the two
+   o's one ochre, and a keeper who had lost count could still read by colour, as far as that goes.</p>
+<p>The two cords that go up instead of down are the keeper's own idea of care. Each is tied with what the
+   five below it come to, so that if a knot slips anywhere the totals will say so. The first word comes to
+   fifty-two. The second comes to seventy-two. The world outweighs the greeting by twenty, which is a t, and
+   nobody has known what to do with it.</p>
+<p class="small">A one in the units is not a long knot of one turn, which will not hold, but a knot like a
+   figure of eight. None was wanted here. The keeper learned it anyway, and ties one now and then at the end
+   of a spare cord, to keep the hand in. It reads as a, and is filed under greetings not yet sent.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
@@ -44723,6 +44793,8 @@ ninety-six holds it three hundred and seventy-two times, with four letters over,
   <dd>confirmed, <i>no entry</i></dd>
   <dd>in a play, speaking, some way up</dd>
   <dd>weighed, as a courtesy, further</dd>
+  <dt class="late">Cords, ten, knotted, and two more to check them, just above</dt>
+  <dd class="late">difference between, a t, unclaimed</dd>
   <dt class="late">Cracker, a, held out by one end, just above</dt>
   <dd class="late">other end of, <i>see</i> You</dd>
   <dd class="late">hat from, on the world, not staying</dd>
