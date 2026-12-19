@@ -97,6 +97,28 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+  .copy {
+    margin: 0.5em 0 0;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    visibility: hidden;
+  }
+  .copy.ready { visibility: visible; }
+  .copy button {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background: none;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 6px;
+    padding: 0.45em 0.9em;
+    min-width: 6.5em;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .copy button:hover { color: var(--accent); }
+  .copy button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .cursor { animation: none; }
@@ -108,6 +130,7 @@
   <h1>hello world<span class="cursor" aria-hidden="true"></span></h1>
   <p class="then" id="then">and then&hellip;</p>
   <p class="out" id="out" aria-live="polite"></p>
+  <p class="copy" id="copy"></p>
 </main>
 <script>
 (function () {
@@ -133,6 +156,29 @@
   then.textContent = "";
   then.appendChild(button);
 
+  var copy = document.getElementById("copy");
+  var copyButton = document.createElement("button");
+  var current = "";
+  var copyTimer;
+  var canCopy = !!(navigator.clipboard && navigator.clipboard.writeText);
+  copyButton.type = "button";
+  copyButton.textContent = "copy";
+  if (canCopy) copy.appendChild(copyButton);
+  copyButton.addEventListener("click", function () {
+    navigator.clipboard.writeText(current).then(function () {
+      copyButton.textContent = "copied";
+    }, function () {
+      copyButton.textContent = "failed";
+    }).then(function () {
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { copyButton.textContent = "copy"; }, 1400);
+    });
+  });
+  function ready() {
+    out.removeAttribute("aria-busy");
+    copy.classList.add("ready");
+  }
+
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var i = Math.floor(Math.random() * lines.length);
   var timer;
@@ -141,6 +187,10 @@
     var line = lines[i];
     i = (i + 1) % lines.length;
     clearInterval(timer);
+    clearTimeout(copyTimer);
+    copyButton.textContent = "copy";
+    copy.classList.remove("ready");
+    current = line[1];
     out.removeAttribute("aria-busy");
     out.textContent = "";
     var lang = document.createElement("span");
@@ -149,14 +199,14 @@
     var code = document.createElement("code");
     out.appendChild(lang);
     out.appendChild(code);
-    if (still) { code.textContent = line[1]; return; }
+    if (still) { code.textContent = line[1]; ready(); return; }
     var n = 0;
     out.setAttribute("aria-busy", "true");
     timer = setInterval(function () {
       code.textContent = line[1].slice(0, ++n);
       if (n >= line[1].length) {
         clearInterval(timer);
-        out.removeAttribute("aria-busy");
+        ready();
       }
     }, 28);
   });
