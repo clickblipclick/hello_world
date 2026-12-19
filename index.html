@@ -120,6 +120,26 @@
   }
   .copy button:hover { color: var(--accent); }
   .copy button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.1em 0.2em;
+    max-width: 36em;
+    margin: 2.2em auto 0;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    letter-spacing: 0.04em;
+  }
+  .langs a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.4em 0.55em;
+    border-radius: 6px;
+    transition: color 0.15s;
+  }
+  .langs a:hover { color: var(--accent); }
+  .langs a[aria-current] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
+  .langs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .cursor { animation: none; }
@@ -132,6 +152,7 @@
   <p class="then" id="then">and then&hellip;</p>
   <p class="out" id="out" aria-live="polite"></p>
   <p class="copy" id="copy"></p>
+  <nav class="langs" id="langs" aria-label="Languages"></nav>
 </main>
 <script>
 (function () {
@@ -197,9 +218,19 @@
     return -1;
   }
   var shown = -1;
+  var links = lines.map(function (line, k) {
+    var a = document.createElement("a");
+    a.href = "#" + slug(k);
+    a.textContent = line[0];
+    a.addEventListener("click", function (e) { e.preventDefault(); go(k); });
+    document.getElementById("langs").appendChild(a);
+    return a;
+  });
 
   function show(k) {
     var line = lines[k];
+    if (shown >= 0) links[shown].removeAttribute("aria-current");
+    links[k].setAttribute("aria-current", "true");
     shown = k;
     i = (k + 1) % lines.length;
     clearInterval(timer);
