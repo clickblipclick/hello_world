@@ -44299,6 +44299,157 @@ ninety-six holds it three hundred and seventy-two times, with four letters over,
   })();
 </script>
 </section>
+<section id="brood">
+<style>
+  /* The stud farm. Eleven letters drawn from a bag, and bred, a litter at a time, towards two words. */
+  #brood { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #brood h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+              color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #brood p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #brood p.lede, #brood .small { color: #6b7388; font-style: italic; }
+  #brood .small { font-size: 0.85rem; }
+  #brood .pen { font: 1.25rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.25em; white-space: pre;
+                color: #6b7388; border: 1px solid #263048; padding: 0.8rem 1rem; margin: 1.4rem 0 0.6rem;
+                text-align: center; overflow: hidden; }
+  #brood b { font-weight: normal; color: #d9cfa6; }
+  #brood ol { list-style: none; margin: 0 0 1.2rem; padding: 0; color: #6b7388;
+              font: 0.8rem/1.7 ui-monospace, Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; }
+  #brood ol span { color: #6b7388; }
+  #brood .row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0 0 1.2rem; }
+  #brood button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                  background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #brood button:hover, #brood button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #brood button[disabled] { color: #6b7388; border-color: #263048; background: none; cursor: default; }
+  #brood output { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; letter-spacing: 0.05em; }
+  @media screen and (prefers-color-scheme: light) {
+    #brood h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #brood p { color: #3d4353; }
+    #brood p.lede, #brood .small, #brood output, #brood ol, #brood ol span, #brood .pen { color: #6a6f7d; }
+    #brood .pen { border-color: #cfc8b6; }
+    #brood b { color: #8a6a1f; }
+    #brood button { color: #2f6f5e; border-color: #2f6f5e; }
+    #brood button:hover, #brood button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    #brood button[disabled] { color: #6a6f7d; border-color: #cfc8b6; background: none; }
+  }
+  @media print {
+    #brood h2, #brood p, #brood p.lede, #brood .small, #brood ol, #brood .pen { color: #000; border-color: #000; }
+    #brood b { color: #000; font-weight: bold; }
+    #brood .row { display: none; }
+  }
+</style>
+<h2>The stud farm</h2>
+<p class="lede">Eleven letters are drawn blind from a bag of twenty-seven, the alphabet and one blank. They
+   will not say anything. They are bred until they do.</p>
+<p>The method is the plain one. The line in the pen has a litter of fifty, each a copy of it made in a
+   hurry, so that about one letter in twenty-five comes out as some other letter. The fifty are stood against
+   the two words, and the one that is right in the most places is kept. The other forty-nine are thanked.
+   Then the one that was kept has a litter of fifty.</p>
+<div class="pen" id="broodpen" role="img" aria-label="eleven letters, not yet drawn">...........</div>
+<div class="row">
+  <button type="button" id="broodgo" hidden>Draw eleven and breed</button>
+  <output id="broodsay" aria-live="off"></output>
+</div>
+<ol id="broodbook" aria-label="the stud book: each generation in which the line improved"></ol>
+<p id="broodend" role="status" hidden></p>
+<noscript><p>Without the current nothing is born, and the pen holds eleven full stops, which are not in the
+   bag and cannot be bred from. Left alone they will not become anything. That is the control.</p></noscript>
+<p>It does not take long, and that is the whole of what the farm has to show. A typist choosing eleven keys
+   from the same twenty-seven, with nobody keeping anything, would be right once in
+   5,559,060,566,555,523 tries, which at one try a second is a hundred and seventy-six million years. The
+   farm does it in about the time it takes to read this paragraph, with the same bag and the same blind
+   hand. The only difference is that somebody looks at each litter and keeps one.</p>
+<p class="small">It should be said that this is cheating, and how. Nothing in a field knows what it is
+   being bred towards; here the two words were pinned to the gate before the first letter was drawn, and
+   every litter was marked against them. So the farm proves nothing about fields. It shows only what keeping
+   does to chance, when there is something to keep it against. A litter can also be worse than its parent,
+   all fifty of them, and then the best of a bad litter is kept anyway and the line goes backwards for a
+   while. The book does not record those generations. Stud books never do.</p>
+<script>
+// The stud farm. A random line of eleven, bred by copying with errors and keeping the best of each litter.
+// Every run is drawn fresh and none is kept; the count of generations differs each time, honestly.
+(function () {
+  var pen = document.getElementById('broodpen'), go = document.getElementById('broodgo');
+  var say = document.getElementById('broodsay'), book = document.getElementById('broodbook');
+  var end = document.getElementById('broodend');
+  if (!pen || !go || !book) return;
+  var AIM = 'hello world', BAG = 'abcdefghijklmnopqrstuvwxyz ', LITTER = 50, SLIP = 0.04;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var line, gen, best, timer = 0;
+  function pick() { return BAG.charAt(Math.floor(Math.random() * BAG.length)); }
+  function marks(s) { var n = 0; for (var i = 0; i < AIM.length; i++) if (s.charAt(i) === AIM.charAt(i)) n++; return n; }
+  function pup(s) {
+    var out = '';
+    for (var i = 0; i < s.length; i++) out += Math.random() < SLIP ? pick() : s.charAt(i);
+    return out;
+  }
+  // The blank is shown as a low dot in the pen, so that a blank in the right place can be seen to be there.
+  function show(el, s) {
+    el.textContent = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i), right = c === AIM.charAt(i);
+      var node = document.createElement(right ? 'b' : 'span');
+      node.textContent = c === ' ' ? '\u00b7' : c;
+      el.appendChild(node);
+    }
+  }
+  function enter() {
+    var li = document.createElement('li'), n = String(gen);
+    while (n.length < 4) n = ' ' + n;
+    li.appendChild(document.createTextNode(n + '  '));
+    var s = document.createElement('span');
+    show(s, line);
+    li.appendChild(s);
+    li.appendChild(document.createTextNode('  ' + best + ' of 11'));
+    book.appendChild(li);
+  }
+  function breed() {
+    var top = '', score = -1;
+    for (var i = 0; i < LITTER; i++) {
+      var p = pup(line), m = marks(p);
+      if (m > score) { score = m; top = p; }
+    }
+    line = top; gen++;
+    if (score > best) { best = score; enter(); }
+    return score === AIM.length;
+  }
+  function done() {
+    timer = 0;
+    show(pen, line);
+    pen.setAttribute('aria-label', 'hello world, bred from nothing in ' + gen + ' generations');
+    say.textContent = 'generation ' + gen;
+    var born = gen * LITTER;
+    end.textContent = 'There it is, in ' + gen + ' generations and ' + born.toLocaleString('en') +
+      ' letters-of-eleven born, all but ' + gen + ' of them thanked. Chance alone would want about ' +
+      Math.round(5559060566555523 / born / 1e9).toLocaleString('en') + ' thousand million times as many. ' +
+      'The line in the pen is now the same as the one at the top of the page, and cannot be told from it, ' +
+      'though that one was put there and this one was got.';
+    end.hidden = false;
+    go.textContent = 'Empty the pen and draw again';
+    go.disabled = false;
+  }
+  function step() {
+    var over = breed();
+    show(pen, line);
+    say.textContent = 'generation ' + gen;
+    if (over) done(); else timer = setTimeout(step, 90);
+  }
+  go.addEventListener('click', function () {
+    if (timer) return;
+    line = ''; gen = 0;
+    for (var i = 0; i < AIM.length; i++) line += pick();
+    best = marks(line);
+    book.textContent = ''; end.hidden = true; end.textContent = '';
+    pen.setAttribute('aria-label', 'eleven letters, being bred');
+    enter();
+    go.disabled = true;
+    // Where motion is not wanted the generations are not shown passing. They pass all the same.
+    if (still) { while (!breed()) {} done(); }
+    else { show(pen, line); timer = setTimeout(step, 400); }
+  });
+  go.hidden = false;
+})();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
