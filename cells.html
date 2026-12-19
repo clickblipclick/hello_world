@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the sheet · hello world</title>
+<meta name="description" content="Two words entered in two cells of a working sheet, and everything else worked out from them. Change either and the rest follows.">
+<link rel="icon" href="icon.svg">
+<style>
+  /* A sheet of cells. Two of them were typed in and the rest are sums. A cell shows its answer until it
+     is stood in, and then it shows its working, which is the whole of the manners of a sheet. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.2rem 5rem; }
+  h1 { font-size: 1.6rem; font-weight: normal; letter-spacing: 0.04em; margin: 0 0 0.6rem; }
+  p { line-height: 1.6; color: #b9b6ac; margin: 0 0 1rem; }
+  p.lede { font-style: italic; color: #6b7388; }
+  a { color: #7fb7a4; }
+  code { font: 0.85em ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  #bar { display: flex; gap: 0.8rem; align-items: baseline; margin: 2rem 0 0; padding: 0.5rem 0.6rem;
+         border: 1px solid #263048; border-bottom: 0; font: 0.85rem ui-monospace, Menlo, Consolas, monospace; }
+  #where { color: #7fb7a4; min-width: 2.2em; }
+  #working { color: #d9cfa6; overflow-wrap: anywhere; min-height: 1.2em; }
+  .frame { overflow-x: auto; border: 1px solid #263048; }
+  table { border-collapse: collapse; width: 100%; min-width: 30rem; table-layout: fixed;
+          font: 0.85rem ui-monospace, Menlo, Consolas, monospace; }
+  th { font-weight: normal; color: #6b7388; background: #111a2c; padding: 0.3rem 0.4rem; text-align: center; }
+  thead th:first-child, tbody th { width: 2.2rem; }
+  th, td { border: 1px solid #263048; }
+  td { padding: 0; }
+  td input { display: block; width: 100%; box-sizing: border-box; border: 0; margin: 0; padding: 0.35rem 0.45rem;
+             background: none; color: #e8e6df; font: inherit; text-overflow: ellipsis; }
+  td input.sum { color: #b9b6ac; }
+  td input.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td input.bad { color: #b0776a; }
+  td input:focus { outline: 2px solid #7fb7a4; outline-offset: -2px; color: #e8e6df; text-align: left; }
+  #verdict { margin-top: 1.2rem; font-style: italic; color: #6b7388; min-height: 3.2em; }
+  .back { margin-top: 2.5rem; font-size: 0.9rem; font-style: italic; }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    p { color: #3d4353; }
+    p.lede, #verdict, th { color: #6a6f7d; }
+    a, #where { color: #2f6f5e; }
+    code, #working { color: #8a6a1f; }
+    #bar, .frame, th, td { border-color: #cfc8b6; }
+    th { background: #e8e2d2; }
+    td input { color: #1d2433; }
+    td input.sum { color: #3d4353; }
+    td input.bad { color: #9a5548; }
+    td input:focus { outline-color: #2f6f5e; color: #1d2433; }
+  }
+  @media print {
+    body { background: #fff; }
+    body, p, p.lede, a, code, th, td input, td input.sum, td input.bad, #where, #working, #verdict { color: #000; }
+    th { background: none; }
+    #bar, .frame, th, td { border-color: #000; }
+    .back { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The sheet</h1>
+<p class="lede">Two cells were typed in. Nobody typed the others.</p>
+<p>The greeting is in <code>A1</code> and <code>B1</code>, a word in each, and that is all the sheet was
+   given. Everything below the first row is working: the two words put side by side, taken apart a letter to
+   a row, each letter turned into the number a machine keeps it as, each number turned back to be sure, and
+   the numbers added up as they go. Stand in a cell and the line above the sheet shows what is really in it.
+   Most of them have nothing in them but a question about some other cell.</p>
+<p>All of it may be typed over. Put something else in <code>A1</code> and press enter, and the sheet does
+   every sum again without a word of complaint, being in no position to tell a greeting from a grocery list.
+   A cell that begins with <code>=</code> is a sum and anything else is taken as said.</p>
+
+<div id="bar" aria-live="off"><span id="where">&nbsp;</span><span id="working"></span></div>
+<div class="frame">
+<table id="sheet" aria-label="a sheet of cells, four columns by eighteen rows">
+  <thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+<p id="verdict" role="status"></p>
+<noscript><p>With the scripting off this is squared paper: the lines are ruled and nothing is in them. The
+   two words would have been at the top left, and the last number at the bottom of column B would have been
+   1116.</p></noscript>
+
+<p>It knows a dozen words: <code>LEN</code>, <code>MID</code>, <code>CODE</code>, <code>CHAR</code>,
+   <code>SUM</code>, <code>COUNT</code>, <code>JOIN</code>, <code>UPPER</code>, <code>LOWER</code>,
+   <code>REPT</code>, <code>ROUND</code> and <code>IF</code>, with the four sums, <code>&amp;</code> for
+   putting two things end to end, and <code>B4:B14</code> for a run of cells. Asked for a word it does not
+   know it says <code>#NAME?</code>, and asked something that cannot be answered it says <code>#VALUE!</code>,
+   and does not elaborate.</p>
+<p>Row 17 asks the one question a sheet cannot do. The cell there has been told to hold whatever it holds.
+   It has been thinking about this since the page was opened and has got as far as an error, which is the
+   honest answer, and further than most.</p>
+<p>Nothing typed here is kept. Open the page again and the two words are back in their cells, and the
+   total at the foot of column B is 1116, as it has been since before there were sheets.</p>
+<p>One thing was found out by accident while the sheet was being tried. Type <code>good morning</code> into
+   <code>A1</code>. It is too long, and the last letter falls off the bottom, and what is left is a different
+   eleven letters altogether. Then look at the total. Nobody arranged that. The sheet was asked whether it
+   meant anything and said <code>#VALUE!</code>.</p>
+<p class="back"><a href="index.html#sum">back to the calculator</a>, which has no memory either, and one cell.</p>
+</main>
+<script>
+(function () {
+  var COLS = 'ABCD', ROWS = 18, body = document.querySelector('#sheet tbody'),
+      where = document.getElementById('where'), working = document.getElementById('working'),
+      verdict = document.getElementById('verdict');
+  if (!body) return;
+
+  // What was typed. Only the top two were typed by anyone; the rest are written here as if they had been.
+  var raw = {
+    A1: 'hello', B1: 'world', C1: '=A1&" "&B1', D1: '=LEN(C1)',
+    A3: 'letter', B3: 'number', C3: 'back again', D3: 'so far',
+    A15: 'all told', B15: '=SUM(B4:B14)', C15: '=JOIN(C4:C14)', D15: '=COUNT(B4:B14)',
+    A16: 'aloud', C16: '=UPPER(C15)', D16: '=ROUND(B15/D15,2)',
+    A17: 'itself', C17: '=C17',
+    A18: 'verdict', C18: '=IF(C15="hello world","as it was","changed")'
+  };
+  for (var n = 1; n <= 11; n++) {
+    var r = n + 3;
+    raw['A' + r] = '=MID(C1,' + n + ',1)';
+    raw['B' + r] = '=CODE(A' + r + ')';
+    raw['C' + r] = '=CHAR(B' + r + ')';
+    raw['D' + r] = n === 1 ? '=B4' : '=D' + (r - 1) + '+B' + r;
+  }
+
+  function Oops(mark) { this.mark = mark; }
+  function num(v) {
+    if (typeof v === 'number') return v;
+    if (v === '' || v == null) return 0;
+    var x = Number(v);
+    if (isNaN(x)) throw new Oops('#VALUE!');
+    return x;
+  }
+  function text(v) { return v == null ? '' : String(v); }
+  function flat(args) {
+    var out = [];
+    args.forEach(function (a) { if (a instanceof Array) out = out.concat(a); else out.push(a); });
+    return out;
+  }
+  function one(v) { if (v instanceof Array) throw new Oops('#VALUE!'); return v; }
+
+  var WORDS = {
+    LEN: function (a) { return text(one(a[0])).length; },
+    MID: function (a) { return text(one(a[0])).substr(Math.max(0, num(one(a[1])) - 1), Math.max(0, num(one(a[2])))); },
+    // A space with nothing in it has no number, and is given none, which is kinder than an error.
+    CODE: function (a) { var s = text(one(a[0])); return s === '' ? '' : s.charCodeAt(0); },
+    CHAR: function (a) { var v = one(a[0]); return v === '' || v == null ? '' : String.fromCharCode(num(v)); },
+    SUM: function (a) { return flat(a).reduce(function (t, v) { return typeof v === 'number' ? t + v : t; }, 0); },
+    COUNT: function (a) { return flat(a).filter(function (v) { return typeof v === 'number'; }).length; },
+    JOIN: function (a) { return flat(a).map(text).join(''); },
+    UPPER: function (a) { return text(one(a[0])).toUpperCase(); },
+    LOWER: function (a) { return text(one(a[0])).toLowerCase(); },
+    REPT: function (a) {
+      var k = Math.floor(num(one(a[1])));
+      if (k < 0 || k > 200) throw new Oops('#VALUE!');
+      return new Array(k + 1).join(text(one(a[0])));
+    },
+    ROUND: function (a) { var p = Math.pow(10, a.length > 1 ? num(one(a[1])) : 0); return Math.round(num(one(a[0])) * p) / p; },
+    IF: function (a) { var c = one(a[0]); return (c === true || (c !== false && c !== '' && c !== 0)) ? one(a[1]) : (a.length > 2 ? one(a[2]) : ''); }
+  };
+
+  var cache = {}, busy = {};
+  function value(id) {
+    if (id in cache) { if (cache[id] instanceof Oops) throw cache[id]; return cache[id]; }
+    if (busy[id]) throw new Oops('#ROUND!');
+    var src = raw[id], out;
+    if (src == null || src === '') out = '';
+    else if (src.charAt(0) !== '=') out = /^\s*-?(\d+\.?\d*|\.\d+)\s*$/.test(src) ? Number(src) : src;
+    else {
+      busy[id] = true;
+      try { out = one(parse(src.slice(1))); }
+      catch (e) { out = e instanceof Oops ? e : new Oops('#VALUE!'); }
+      busy[id] = false;
+    }
+    cache[id] = out;
+    if (out instanceof Oops) throw out;
+    return out;
+  }
+  function known(id) {
+    var m = /^([A-Z])(\d+)$/.exec(id);
+    return m && COLS.indexOf(m[1]) >= 0 && +m[2] >= 1 && +m[2] <= ROWS;
+  }
+
+  // The working out. Sums before joins, joins before comparisons, and brackets before everything.
+  function parse(s) {
+    var toks = s.match(/\s*("[^"]*"|\d+\.?\d*|\.\d+|[A-Za-z]+\d*|<>|<=|>=|[-+*\/&=<>(),:])/g), i = 0;
+    if (!toks || toks.join('').length !== s.replace(/\s+$/, '').length) throw new Oops('#VALUE!');
+    toks = toks.map(function (t) { return t.replace(/^\s+/, ''); });
+    function peek() { return toks[i]; }
+    function take(t) { if (toks[i] !== t) throw new Oops('#VALUE!'); i++; }
+    function compare() {
+      var a = join(), op = peek();
+      if (/^(=|<>|<|>|<=|>=)$/.test(op || '')) {
+        i++;
+        var b = join();
+        a = one(a); b = one(b);
+        if (op === '=') return a === b;
+        if (op === '<>') return a !== b;
+        if (op === '<') return a < b;
+        if (op === '>') return a > b;
+        if (op === '<=') return a <= b;
+        return a >= b;
+      }
+      return a;
+    }
+    function join() {
+      var a = add();
+      while (peek() === '&') { i++; a = text(one(a)) + text(one(add())); }
+      return a;
+    }
+    function add() {
+      var a = mul();
+      while (peek() === '+' || peek() === '-') { var op = toks[i++], b = num(one(mul())); a = op === '+' ? num(one(a)) + b : num(one(a)) - b; }
+      return a;
+    }
+    function mul() {
+      var a = unary();
+      while (peek() === '*' || peek() === '/') {
+        var op = toks[i++], b = num(one(unary()));
+        if (op === '/' && b === 0) throw new Oops('#DIV/0!');
+        a = op === '*' ? num(one(a)) * b : num(one(a)) / b;
+      }
+      return a;
+    }
+    function unary() { if (peek() === '-') { i++; return -num(one(unary())); } return atom(); }
+    function atom() {
+      var t = toks[i++];
+      if (t == null) throw new Oops('#VALUE!');
+      if (t === '(') { var v = compare(); take(')'); return v; }
+      if (t.charAt(0) === '"') return t.slice(1, -1);
+      if (/^[\d.]/.test(t)) return Number(t);
+      var up = t.toUpperCase();
+      if (peek() === '(') {
+        i++;
+        var args = [];
+        if (peek() !== ')') { args.push(compare()); while (peek() === ',') { i++; args.push(compare()); } }
+        take(')');
+        if (!WORDS[up]) throw new Oops('#NAME?');
+        if (!args.length) throw new Oops('#VALUE!');
+        return WORDS[up](args);
+      }
+      if (!/^[A-Z]\d+$/.test(up)) throw new Oops('#NAME?');
+      if (!known(up)) throw new Oops('#REF!');
+      if (peek() === ':') {
+        i++;
+        var end = (toks[i++] || '').toUpperCase();
+        if (!known(end)) throw new Oops('#REF!');
+        var c0 = COLS.indexOf(up.charAt(0)), c1 = COLS.indexOf(end.charAt(0)), r0 = +up.slice(1), r1 = +end.slice(1), run = [];
+        for (var c = Math.min(c0, c1); c <= Math.max(c0, c1); c++)
+          for (var q = Math.min(r0, r1); q <= Math.max(r0, r1); q++) run.push(value(COLS.charAt(c) + q));
+        return run;
+      }
+      return value(up);
+    }
+    var got = compare();
+    if (i < toks.length) throw new Oops('#VALUE!');
+    return got;
+  }
+
+  var boxes = {}, standing = null;
+  function shown(id) {
+    try {
+      var v = value(id);
+      if (v === true) return 'TRUE';
+      if (v === false) return 'FALSE';
+      if (typeof v === 'number') return String(Math.round(v * 1e9) / 1e9);
+      return v;
+    } catch (e) { return e instanceof Oops ? e.mark : '#VALUE!'; }
+  }
+  function settle() {
+    cache = {}; busy = {};
+    Object.keys(boxes).forEach(function (id) {
+      var box = boxes[id], src = raw[id] || '', v = shown(id);
+      if (id !== standing) box.value = v;
+      box.className = (src.charAt(0) === '=' ? 'sum' : '') + (typeof cache[id] === 'number' ? ' num' : '') +
+                      (cache[id] instanceof Oops ? ' bad' : '');
+    });
+    var whole = shown('C1'), total = shown('B15');
+    verdict.textContent = whole === 'hello world'
+      ? 'Eleven rows, one of them a space, which has a number like the rest and is the smallest on the sheet.'
+      : raw.C1 !== '=A1&" "&B1' || /^#/.test(whole)
+        ? 'The join in C1 has been typed over, and the rows below it are now working from whatever is there.'
+        : 'It now says “' + whole + '”, and comes to ' + total + '. The sheet has no opinion. ' +
+          (whole.length > 11 ? 'There are only eleven rows for letters, cut for the first thing said, and the rest has been left off the end.' : 'It was ruled for eleven letters and has left the spare rows empty.');
+  }
+  function stand(id) {
+    standing = id;
+    where.textContent = id || '\u00a0';
+    working.textContent = id ? (raw[id] || '') : '';
+  }
+
+  for (var row = 1; row <= ROWS; row++) {
+    var tr = body.insertRow(), th = document.createElement('th');
+    th.scope = 'row'; th.textContent = row;
+    tr.appendChild(th);
+    for (var col = 0; col < COLS.length; col++) (function (id) {
+      var box = tr.insertCell().appendChild(document.createElement('input'));
+      box.type = 'text'; box.spellcheck = false; box.autocomplete = 'off';
+      box.setAttribute('autocapitalize', 'off');
+      box.setAttribute('aria-label', id);
+      boxes[id] = box;
+      box.addEventListener('focus', function () { stand(id); box.value = raw[id] || ''; box.select(); });
+      box.addEventListener('input', function () { working.textContent = box.value; });
+      box.addEventListener('blur', function () {
+        if (box.value === '') delete raw[id]; else raw[id] = box.value;
+        if (standing === id) stand(null);
+        settle();
+      });
+      box.addEventListener('keydown', function (e) {
+        var to = null, c = COLS.indexOf(id.charAt(0)), q = +id.slice(1);
+        if (e.key === 'Enter' || e.key === 'ArrowDown') to = COLS.charAt(c) + (q + (e.shiftKey && e.key === 'Enter' ? -1 : 1));
+        else if (e.key === 'ArrowUp') to = COLS.charAt(c) + (q - 1);
+        else if (e.key === 'Escape') { box.value = raw[id] || ''; box.blur(); return; }
+        if (!to) return;
+        e.preventDefault();
+        if (boxes[to]) boxes[to].focus(); else box.blur();
+      });
+    })(COLS.charAt(col) + row);
+  }
+  settle();
+})();
+</script>
+</body>
+</html>
