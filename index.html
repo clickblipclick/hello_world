@@ -146,7 +146,13 @@
     ["Haskell", 'main = putStrLn "hello world"'],
     ["SQL", "SELECT 'hello world';"],
     ["Lisp", '(print "hello world")'],
-    ["HTML", "<h1>hello world</h1>"]
+    ["HTML", "<h1>hello world</h1>"],
+    ["PHP", '<?php echo "hello world";'],
+    ["Swift", 'print("hello world")'],
+    ["Kotlin", 'fun main() = println("hello world")'],
+    ["Lua", 'print("hello world")'],
+    ["Elixir", 'IO.puts("hello world")'],
+    ["Perl", 'print "hello world\\n";']
   ];
   var then = document.getElementById("then");
   var out = document.getElementById("out");
@@ -183,9 +189,18 @@
   var i = Math.floor(Math.random() * lines.length);
   var timer;
 
-  button.addEventListener("click", function () {
-    var line = lines[i];
-    i = (i + 1) % lines.length;
+  function slug(k) { return lines[k][0].toLowerCase(); }
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    for (var k = 0; h && k < lines.length; k++) if (slug(k) === h) return k;
+    return -1;
+  }
+  var shown = -1;
+
+  function show(k) {
+    var line = lines[k];
+    shown = k;
+    i = (k + 1) % lines.length;
     clearInterval(timer);
     clearTimeout(copyTimer);
     copyButton.textContent = "copy";
@@ -209,7 +224,19 @@
         ready();
       }
     }, 28);
+  }
+
+  button.addEventListener("click", function () {
+    var k = i;
+    show(k);
+    try { history.replaceState(null, "", "#" + slug(k)); } catch (e) {}
   });
+  function sync() {
+    var k = fromHash();
+    if (k >= 0 && k !== shown) show(k);
+  }
+  window.addEventListener("hashchange", sync);
+  sync();
 })();
 </script>
 </body>
