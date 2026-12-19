@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the hotel · hello world</title>
+<meta name="description" content="Eleven rooms, one for every place in the greeting, and eleven keys on the board behind the desk. All of them are in. The tariff, the rules of the house, and a card for the door.">
+<style>
+  /* No script. A hotel with nobody in it has no business being busy, and this one is not. The keys are
+     tick boxes that have been told to look like keys, and the card for the door is another. Taking a key
+     is ticking it. The house keeps no record of who has what, and when the page is closed every key is
+     back on its hook, which is the only kind of checking out it has ever had to do. */
+  body { margin: 0; background: #0d1321; color: #e8e6df; font-family: Georgia, serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  h1, h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb7a4; margin: 0 0 0.4rem; }
+  h2 { font-size: 0.9rem; margin-top: 3rem; }
+  .lede { color: #6b7388; font-style: italic; margin: 0 0 2rem; }
+  p, li { line-height: 1.55; color: #b9b6ac; }
+  a { color: #7fb7a4; }
+  .desk { --k: #d9cfa6; display: grid; grid-template-columns: repeat(11, 1fr); justify-items: center;
+          margin: 2.2rem 0 0; padding: 1rem 0.4rem 0; border: 1px solid #263048; border-bottom: 0; }
+  .desk b { font: normal 0.95rem ui-monospace, Menlo, Consolas, monospace; color: #7fb7a4;
+            width: 100%; text-align: center; padding-bottom: 0.5rem; border-bottom: 2px solid #263048; }
+  .desk input { appearance: none; -webkit-appearance: none; margin: 0; width: 1.4rem; height: 2.9rem; cursor: pointer;
+                background:
+                  radial-gradient(circle at 50% 0.75rem, transparent 0.19rem, var(--k) 0.22rem, var(--k) 0.4rem, transparent 0.43rem),
+                  linear-gradient(var(--k), var(--k)) 50% 1.15rem / 2px 1.5rem no-repeat,
+                  linear-gradient(var(--k), var(--k)) calc(50% + 3px) 2.2rem / 5px 2px no-repeat,
+                  linear-gradient(var(--k), var(--k)) calc(50% + 2px) 2.5rem / 3px 2px no-repeat;
+                transition: opacity 0.3s, transform 0.3s; transform-origin: 50% 0; }
+  .desk input:hover { transform: rotate(7deg); }
+  .desk input:checked { opacity: 0.14; transform: none; }
+  .desk input:focus-visible { outline: 1px solid #7fb7a4; outline-offset: 1px; }
+  .said { grid-column: 1 / -1; justify-self: stretch; list-style: none; margin: 0.8rem -0.4rem 0; padding: 1rem 1.1rem;
+          border: 1px solid #263048; border-width: 1px 0; min-height: 7.5em; }
+  .said li { display: none; margin: 0 0 0.7rem; font-size: 0.95rem; }
+  .said li.none { display: block; color: #6b7388; font-style: italic; }
+  .desk input:checked ~ .said li.none { display: none; }
+  #k1:checked ~ .said .s1, #k2:checked ~ .said .s2, #k3:checked ~ .said .s3, #k4:checked ~ .said .s4,
+  #k5:checked ~ .said .s5, #k6:checked ~ .said .s6, #k7:checked ~ .said .s7, #k8:checked ~ .said .s8,
+  #k9:checked ~ .said .s9, #k10:checked ~ .said .s10, #k11:checked ~ .said .s11 { display: block; }
+  #k1:checked ~ #k2:checked ~ #k3:checked ~ #k4:checked ~ #k5:checked ~ #k6:checked ~ #k7:checked ~ #k8:checked
+    ~ #k9:checked ~ #k10:checked ~ #k11:checked ~ .said .full { display: block; color: #d9cfa6; font-style: italic; }
+  .said i.no { font-style: normal; font-family: ui-monospace, Menlo, Consolas, monospace; color: #d9cfa6; }
+  .note { color: #6b7388; font-style: italic; font-size: 0.85rem; margin-top: 0.8rem; }
+  dl { margin: 1.4rem 0; display: grid; grid-template-columns: auto 1fr; gap: 0.7rem 1.4rem; }
+  dt { font-variant: small-caps; letter-spacing: 0.06em; color: #d9cfa6; }
+  dd { margin: 0; line-height: 1.5; color: #b9b6ac; }
+  ol { padding-left: 1.4rem; }
+  ol li { margin-bottom: 0.6rem; }
+  .door { display: flex; gap: 1.6rem; align-items: flex-start; margin: 1.6rem 0 0; }
+  .hang { position: relative; flex: none; width: 6.2rem; height: 12.5rem; cursor: pointer; perspective: 40rem; }
+  .hang input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+  .hang span { position: absolute; inset: 0; box-sizing: border-box; padding: 5rem 0.6rem 0; text-align: center;
+               font: 0.72rem/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; text-transform: uppercase;
+               border: 1px solid #d9cfa6; border-radius: 3.1rem 3.1rem 0.3rem 0.3rem; color: #d9cfa6; background: #0d1321;
+               backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.7s; }
+  .hang span::before { content: ""; position: absolute; left: 50%; top: 1rem; width: 2.6rem; height: 2.6rem; margin-left: -1.3rem;
+                       box-sizing: border-box; border: 1px solid currentColor; border-radius: 50%; }
+  .hang .back { transform: rotateY(180deg); color: #7fb7a4; border-color: #7fb7a4; }
+  .hang input:checked ~ .front { transform: rotateY(180deg); }
+  .hang input:checked ~ .back { transform: rotateY(360deg); }
+  .hang input:focus-visible ~ span { outline: 1px solid #7fb7a4; outline-offset: 3px; }
+  .door p { margin: 0 0 0.9rem; }
+  footer { margin-top: 3rem; color: #6b7388; font-style: italic; line-height: 1.55; }
+  @media (prefers-reduced-motion: reduce) { .desk input, .hang span { transition: none; } .desk input:hover { transform: none; } }
+  @media screen and (prefers-color-scheme: light) {
+    body { background: #f1ecdf; color: #1d2433; }
+    h1, h2, a, .desk b { color: #2f6f5e; }
+    .lede, footer, .note, .said li.none { color: #6a6f7d; }
+    p, li, dd { color: #3d4353; }
+    dt, .said i.no { color: #8a6a1f; }
+    .desk { --k: #8a6a1f; border-color: #cfc8b6; }
+    .desk b, .said { border-color: #cfc8b6; }
+    #k1:checked ~ #k2:checked ~ #k3:checked ~ #k4:checked ~ #k5:checked ~ #k6:checked ~ #k7:checked ~ #k8:checked
+      ~ #k9:checked ~ #k10:checked ~ #k11:checked ~ .said .full { color: #8a6a1f; }
+    .hang span { background: #f1ecdf; color: #8a6a1f; border-color: #8a6a1f; }
+    .hang .back { color: #2f6f5e; border-color: #2f6f5e; }
+  }
+  @media print {
+    body { background: #fff; }
+    body, p, li, h1, h2, a, .lede, footer, .note, dt, dd, .desk b { color: #000 !important; }
+    .desk { --k: #000; border-color: #000; }
+    .desk input:checked { opacity: 1; }
+    .said li, .said li.none { display: none !important; }
+    .said::after { content: "All eleven keys are on the board. Paper cannot let a room."; font-style: italic; }
+    .hang span { background: #fff; color: #000; border-color: #000; transition: none; }
+    .door, dl { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>The hotel</h1>
+<p class="lede">Eleven rooms. Vacancies. There have always been vacancies; the sign was painted with the word on
+it, and no second board was ever made to hang over the first.</p>
+
+<p>It was built on the understanding that a place with a name, a forecast and a visitors' book would sooner or
+later have somebody wanting to stop the night. Nobody has. The beds are made regardless, a made bed being the
+only kind there is until someone has slept in it, and the lamp over the door is lit at dusk, which here is
+often.</p>
+
+<p>The rooms are not numbered. They are lettered, in the order of the greeting, one room to every place in it.
+This was thought charming at the time and has given the desk nothing but trouble: there are three rooms called
+<i>l</i> and two called <i>o</i>, and one that has no letter at all. The keys are on the board. Take one down
+and the desk will tell you about the room. Hang it up again when you have heard enough.</p>
+
+<div class="desk" role="group" aria-label="the key board: eleven hooks, eleven keys">
+  <b aria-hidden="true">h</b><b aria-hidden="true">e</b><b aria-hidden="true">l</b><b aria-hidden="true">l</b><b aria-hidden="true">o</b><b aria-hidden="true">&nbsp;</b><b aria-hidden="true">w</b><b aria-hidden="true">o</b><b aria-hidden="true">r</b><b aria-hidden="true">l</b><b aria-hidden="true">d</b>
+  <input type="checkbox" id="k1" aria-label="take the key to room h">
+  <input type="checkbox" id="k2" aria-label="take the key to room e">
+  <input type="checkbox" id="k3" aria-label="take the key to the first room l">
+  <input type="checkbox" id="k4" aria-label="take the key to the second room l">
+  <input type="checkbox" id="k5" aria-label="take the key to the first room o">
+  <input type="checkbox" id="k6" aria-label="take the key to the room with no letter">
+  <input type="checkbox" id="k7" aria-label="take the key to room w">
+  <input type="checkbox" id="k8" aria-label="take the key to the second room o">
+  <input type="checkbox" id="k9" aria-label="take the key to room r">
+  <input type="checkbox" id="k10" aria-label="take the key to the third room l">
+  <input type="checkbox" id="k11" aria-label="take the key to room d">
+  <ul class="said" aria-live="polite">
+    <li class="none">All eleven keys are on the board. This is how the board has looked on every night so far, and
+        the desk has come to think of it as the board's proper appearance.</li>
+    <li class="s1"><i class="no">h</i> &mdash; First on the corridor, and the one that is shown. It is nearest the top
+        of the page and gets the draught from it. Everything began in this room, and it has been repapered since.</li>
+    <li class="s2"><i class="no">e</i> &mdash; The ordinary room. There is more of this letter in the language than
+        of any other and only one of it here, and it has never once been asked for. The desk does not understand
+        it and has stopped trying.</li>
+    <li class="s3"><i class="no">l</i> &mdash; The first of three. The keys to all three were cut alike, and any of
+        them opens any of the others. This was reported to the desk as a fault and entered by the desk as an
+        economy.</li>
+    <li class="s4"><i class="no">l</i> &mdash; The second, through the wall from the first. Each can hear the
+        other. Neither has yet had anything to hear, and the wall is spoken of as thin on no evidence at all.</li>
+    <li class="s5"><i class="no">o</i> &mdash; Round. The furniture stands out in the middle of the floor, there
+        being no straight piece of wall to put it against. Sea view on every side the world happens to be
+        showing.</li>
+    <li class="s6"><i class="no">&nbsp;&nbsp;</i>&mdash; The room with no letter. It is the widest in the house and
+        it is not let. The key is hung with the others because an empty hook would look as though somebody
+        were in. There is nothing in the room. It is cleaned on the same day as the rest, and it takes the
+        longest, and whoever does it comes down quiet.</li>
+    <li class="s7"><i class="no">w</i> &mdash; The big room, on the west side, which is the side things arrive
+        from: the cloud first, and then the afternoon. It was meant for a family. Four beds, all pointing the
+        same way.</li>
+    <li class="s8"><i class="no">o</i> &mdash; The other round one, and the same as the first to the inch. It is
+        let at the same rate and has stood empty exactly as long. At the desk it is thought of as the quieter
+        of the two.</li>
+    <li class="s9"><i class="no">r</i> &mdash; Under the roof. The ceiling comes down on one side and stops
+        short, like the letter. The moon can be seen from the bed when it is round the front. No reduction is
+        made when it is not.</li>
+    <li class="s10"><i class="no">l</i> &mdash; The third, put down at the far end, past the gap, after the other
+        two were found to be adjoining. A guest handed this key by mistake would have a long walk and would
+        get in at the end of it.</li>
+    <li class="s11"><i class="no">d</i> &mdash; The last door. Past it is the fire exit, and past that the rest
+        of the page, which is very long. Guests in this room are reminded that the greeting ends here, and
+        are asked to keep it down.</li>
+    <li class="full">No vacancies. That is every key in the house, and all of them in one hand. The desk has
+        nothing to hang over the sign and has gone to look for a piece of card.</li>
+  </ul>
+</div>
+<p class="note">The board, as it stands. A key taken down leaves its shape behind, so that it can be found again.</p>
+
+<h2>Tariff</h2>
+<dl>
+  <dt>A night</dt>
+  <dd>Charged by the night, as anywhere. There are seven nights to the minute here, so the rate has been
+      kept low, and a guest stopping a full minute is given the weekly terms without having to ask.</dd>
+  <dt>Breakfast</dt>
+  <dd>At dawn, each dawn. The kitchen has the one receipt and serves it plain. Guests are advised to pace
+      themselves.</dd>
+  <dt>Sea view</dt>
+  <dd>All rooms, in turn. The land view is the same window a little later. No supplement is charged for
+      either; the hotel does not feel it can take the credit.</dd>
+  <dt>The room with no letter</dt>
+  <dd>Not let, at any price. An offer was made once, in a bottle. It went past.</dd>
+  <dt>Late arrival</dt>
+  <dd>The door is not locked. Ring, and wait about as long as a comma.</dd>
+  <dt>Settlement</dt>
+  <dd>On leaving. No account has ever been opened, so none is outstanding, and the hotel is prouder of this
+      than it has been advised to say in print.</dd>
+</dl>
+
+<h2>The rules of the house</h2>
+<ol>
+  <li>Keys are to be left at the desk on going out. All keys are at the desk.</li>
+  <li>The world is not to be dragged after ten at night. It is ten at night somewhere on it at every moment.
+      The management is aware of this and regrets the rule, and keeps it.</li>
+  <li>Flags are not to be planted in the rooms. The limit is nine and the carpets are counted.</li>
+  <li>The ship is not a ferry. Guests enquiring after it will be shown the window.</li>
+  <li>The visitors' book is kept at <a href="visitors.html">the way in</a>, not here. Signing it does not
+      amount to having stayed.</li>
+  <li>Guests leaving before breakfast are asked to say so the night before, or about eight seconds earlier.</li>
+</ol>
+
+<h2>For the door</h2>
+<div class="door">
+  <label class="hang">
+    <input type="checkbox" aria-label="turn the card for the door over">
+    <span class="front">please<br>do not<br>disturb</span>
+    <span class="back">please<br>make up<br>the world</span>
+  </label>
+  <div>
+    <p>One to a room, on the inside handle. It has hung this side out on every door since the hotel opened,
+       and in all that time nobody has been disturbed. The management points to the figures.</p>
+    <p>The other side has never been shown. It may be turned over. Somebody will then come up and make the
+       world, which takes no time, it being made already; they will straighten the sea, put the moon back
+       where it was, and go down again without being seen. That part they are very good at.</p>
+  </div>
+</div>
+
+<footer>The places a guest might have come to see are listed in the gazetteer, which is
+<a href="./#gazetteer">back the way you came</a>. Nobody has been to those either. The lamp over the door is
+left on.</footer>
+</main>
+</body>
+</html>
