@@ -67,6 +67,36 @@
     color: var(--muted);
     letter-spacing: 0.02em;
   }
+  .then button {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.5em 0.8em;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .then button:hover { color: var(--accent); }
+  .then button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .out {
+    margin: 0.9em 0 0;
+    min-height: 3.4em;
+    font-size: clamp(0.8rem, 2.4vw, 1.05rem);
+    line-height: 1.5;
+  }
+  .out code {
+    font: inherit;
+    overflow-wrap: anywhere;
+  }
+  .out .lang {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .cursor { animation: none; }
@@ -76,7 +106,61 @@
 <body>
 <main>
   <h1>hello world<span class="cursor" aria-hidden="true"></span></h1>
-  <p class="then">and then&hellip;</p>
+  <p class="then" id="then">and then&hellip;</p>
+  <p class="out" id="out" aria-live="polite"></p>
 </main>
+<script>
+(function () {
+  var lines = [
+    ["Python", 'print("hello world")'],
+    ["JavaScript", 'console.log("hello world");'],
+    ["C", 'puts("hello world");'],
+    ["Go", 'fmt.Println("hello world")'],
+    ["Rust", 'println!("hello world");'],
+    ["Ruby", 'puts "hello world"'],
+    ["Shell", 'echo "hello world"'],
+    ["Java", 'System.out.println("hello world");'],
+    ["Haskell", 'main = putStrLn "hello world"'],
+    ["SQL", "SELECT 'hello world';"],
+    ["Lisp", '(print "hello world")'],
+    ["HTML", "<h1>hello world</h1>"]
+  ];
+  var then = document.getElementById("then");
+  var out = document.getElementById("out");
+  var button = document.createElement("button");
+  button.type = "button";
+  button.textContent = then.textContent;
+  then.textContent = "";
+  then.appendChild(button);
+
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var i = Math.floor(Math.random() * lines.length);
+  var timer;
+
+  button.addEventListener("click", function () {
+    var line = lines[i];
+    i = (i + 1) % lines.length;
+    clearInterval(timer);
+    out.removeAttribute("aria-busy");
+    out.textContent = "";
+    var lang = document.createElement("span");
+    lang.className = "lang";
+    lang.textContent = line[0];
+    var code = document.createElement("code");
+    out.appendChild(lang);
+    out.appendChild(code);
+    if (still) { code.textContent = line[1]; return; }
+    var n = 0;
+    out.setAttribute("aria-busy", "true");
+    timer = setInterval(function () {
+      code.textContent = line[1].slice(0, ++n);
+      if (n >= line[1].length) {
+        clearInterval(timer);
+        out.removeAttribute("aria-busy");
+      }
+    }, 28);
+  });
+})();
+</script>
 </body>
 </html>
