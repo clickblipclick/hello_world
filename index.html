@@ -282,15 +282,31 @@
     try { history.replaceState(null, "", "#" + slug(k)); } catch (e) {}
   }
   button.setAttribute("aria-keyshortcuts", "ArrowRight");
-  button.title = "\u2190 \u2192 keys step through languages";
+  button.title = window.matchMedia("(pointer: coarse)").matches
+    ? "swipe left or right to step through languages"
+    : "\u2190 \u2192 keys step through languages";
   button.addEventListener("click", function () { go(i); });
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === "ArrowRight") go(i);
-    else if (e.key === "ArrowLeft") go(shown < 0 ? i : (shown - 1 + lines.length) % lines.length);
+    else if (e.key === "ArrowLeft") back();
     else return;
     e.preventDefault();
   });
+  function back() { go(shown < 0 ? i : (shown - 1 + lines.length) % lines.length); }
+  var touch = null;
+  document.addEventListener("touchstart", function (e) {
+    touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (!touch) return;
+    var dx = e.changedTouches[0].clientX - touch.x;
+    var dy = e.changedTouches[0].clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    if (dx < 0) go(i); else back();
+  }, { passive: true });
+  document.addEventListener("touchcancel", function () { touch = null; }, { passive: true });
   function sync() {
     var k = fromHash();
     if (k >= 0 && k !== shown) show(k);
