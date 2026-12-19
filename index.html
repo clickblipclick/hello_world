@@ -22917,6 +22917,71 @@ w over 14 o over 14 r over 10 l over 4 d
    Five ends were left hanging. A teacher would have had it all out and begun again.</p>
 <p class="verso small">Nobody was meant to look. It is said the same of the far side of most things here.</p>
 </section>
+<section id="embassy">
+<style>
+  #embassy { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #embassy h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+                color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #embassy > p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #embassy > p.lede { color: #6b7388; font-style: italic; margin-bottom: 1.4rem; }
+  #embassy > p.small { font-size: 0.85rem; color: #6b7388; font-style: italic; }
+  /* The whole of the page's authority over the building: where it stands, and how far from its neighbours.
+     Nothing written here about what is inside it would be obeyed. */
+  #legation { margin: 0 0 1.4rem; }
+  /* The visitor. It is the page's own, so the page may still dress it, and does, wherever it goes. */
+  #legation .visitor { font: 0.9rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.35em; color: #7fb7a4; }
+  /* Shown only where the building has not been put up, which is in browsers older than the treaty. */
+  #legation .field { display: block; margin-top: 0.6rem; font-size: 0.85rem; font-style: italic; line-height: 1.55;
+                     letter-spacing: 0; color: #6b7388; }
+  @media screen and (prefers-color-scheme: light) {
+    #embassy h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #embassy > p { color: #3d4353; }
+    #embassy > p.lede, #embassy > p.small, #legation .field { color: #6a6f7d; }
+    #legation .visitor { color: #2f6f5e; }
+  }
+  @media print { #embassy h2, #embassy > p, #legation .visitor, #legation .field { color: #000; border-color: #000; } }
+</style>
+<h2>The embassy</h2>
+<p class="lede">Everything on this page is under the page's rule, down to the last full stop, with the
+   exception of one small building, which is foreign soil.</p>
+<div id="legation">
+<template shadowrootmode="open">
+<style>
+  /* Inside. The page's stylesheet stops at the door, and so does everything it was going to hand down. What is
+     left is what the browser does when nobody has told it anything: its own typeface, its own two colours,
+     its own blue. Only the fence is local work. */
+  :host { all: initial; display: block; color-scheme: light dark; background: Canvas; color: CanvasText;
+          border: 1px solid GrayText; padding: 0.4em 1em; }
+</style>
+<h3>Embassy of the Browser</h3>
+<p>You have crossed a border. Nothing on this side has been arranged. This is how a page looks before anybody
+   has done anything to it: the typeface the machine came with, the two colours it came with, and
+   <a href="#gazetteer">links the blue they were born</a>. That one leads back abroad, to the gazetteer.</p>
+<hr>
+<p>Visiting hours: all. Visas: not required. In the waiting room at present:</p>
+<p><slot name="visitor">nobody</slot></p>
+<p>It has been let in as it stands. You will notice it is still wearing the page's clothes. A visitor is
+   admitted, not naturalised, and the page's rules follow it through the door as far as its own person and no
+   further.</p>
+<ol>
+  <li>The page's scripts, asking for every paragraph in the document, are not told about the ones in here.</li>
+  <li>Your own search (find in page) is let straight through, being the browser's, which is to say the
+      ambassador's.</li>
+  <li>The numbers on this list were issued by the embassy. The page did not count them and cannot.</li>
+</ol>
+<p><button type="button">Stamp</button> The stamp is the embassy's own and there is no ink in it. The page was
+   not allowed to bring any.</p>
+</template>
+<span class="visitor" slot="visitor" translate="no">hello world</span>
+<span class="field">There ought to be a building round those two words. This browser has not put it up, and they
+   are standing in a field with a visa in their hand. The rest of this notice describes the building.</span>
+</div>
+<p>It is the plainest thing here and the only thing nobody chose. The grey fence was put up by the embassy
+   itself, from the inside, in the browser's own grey; the page supplied the plot and was told that was all
+   it would be supplying.</p>
+<p class="small">Relations are good. The page has never asked what goes on in there, having no means of asking.</p>
+<aside class="pencil"><span>went in to get out of the italics. they gave me a chair. a real one, with serifs.</span></aside>
+</section>
 <section id="safety">
 <style>
   /* A safety card, of the kind kept in the seat pocket. Six panels and, as is the custom, no words on it:
