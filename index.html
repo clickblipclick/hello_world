@@ -44144,6 +44144,145 @@ standing, are you.</p>
 <p class="small inprint">Printed, it is ten thin black lines, which is what a rainbow has always been in a
 newspaper. The colours are as listed. You will have to take them on trust, or use pencils.</p>
 </section>
+<section id="hlb">
+<style>
+  /* The one line. A square, and a single line that calls at every room of it without crossing itself. */
+  #hlb { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #hlb h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #hlb p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #hlb p.lede, #hlb .small { color: #6b7388; font-style: italic; }
+  #hlb .small { font-size: 0.85rem; }
+  #hlb svg { display: block; width: 100%; max-width: 20rem; height: auto; margin: 1.6rem auto 1rem; }
+  #hlb polyline { fill: none; stroke: #7fb7a4; stroke-linecap: square; stroke-linejoin: miter; }
+  #hlb rect { fill: none; stroke: #263048; stroke-width: 1; }
+  #hlb svg text { font: 13px ui-monospace, Menlo, Consolas, monospace; fill: #d9cfa6; text-anchor: middle; }
+  #hlb svg circle { fill: #0d1321; }
+  #hlb .row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0 0 1.2rem; }
+  #hlb button { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.05em; color: #7fb7a4;
+                background: none; border: 1px solid #7fb7a4; padding: 0.5em 1em; cursor: pointer; }
+  #hlb button:hover, #hlb button:focus-visible { background: #7fb7a4; color: #0d1321; outline: none; }
+  #hlb button[disabled] { color: #6b7388; border-color: #263048; background: none; cursor: default; }
+  #hlb output { font: 0.8rem ui-monospace, Menlo, Consolas, monospace; color: #6b7388; letter-spacing: 0.05em; }
+  @media screen and (prefers-color-scheme: light) {
+    #hlb h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #hlb p { color: #3d4353; }
+    #hlb p.lede, #hlb .small, #hlb output { color: #6a6f7d; }
+    #hlb polyline { stroke: #2f6f5e; }
+    #hlb rect { stroke: #cfc8b6; }
+    #hlb svg text { fill: #8a6a1f; }
+    #hlb svg circle { fill: #f1ecdf; }
+    #hlb button { color: #2f6f5e; border-color: #2f6f5e; }
+    #hlb button:hover, #hlb button:focus-visible { background: #2f6f5e; color: #f1ecdf; }
+    #hlb button[disabled] { color: #6a6f7d; border-color: #cfc8b6; background: none; }
+  }
+  @media print {
+    #hlb h2, #hlb p, #hlb p.lede, #hlb .small { color: #000; border-color: #000; }
+    #hlb polyline, #hlb rect { stroke: #000; }
+    #hlb svg text { fill: #000; }
+    #hlb svg circle { fill: #fff; }
+    #hlb .row { display: none; }
+  }
+</style>
+<h2>The one line</h2>
+<p class="lede">A square plot, divided into rooms, and one line that goes into every room exactly once
+and never steps over itself. The greeting is hung along it, a letter to a room, like washing that knows
+where it is going.</p>
+<svg id="hlb-fig" viewBox="0 0 240 240" role="img" aria-labelledby="hlb-t">
+  <title id="hlb-t">A square of sixteen rooms with a single line winding through all of them, and the
+  letters of hello world set along the line in order.</title>
+  <rect x="0.5" y="0.5" width="239" height="239"/>
+  <polyline id="hlb-line" stroke-width="2" points="30,30 90,30 90,90 30,90 30,150 30,210 90,210 90,150 150,150 150,210 210,210 210,150 210,90 150,90 150,30 210,30"/>
+  <g id="hlb-beads">
+    <circle cx="30" cy="30" r="11"/><text x="30" y="34.5">h</text>
+    <circle cx="90" cy="30" r="11"/><text x="90" y="34.5">e</text>
+    <circle cx="90" cy="90" r="11"/><text x="90" y="94.5">l</text>
+    <circle cx="30" cy="90" r="11"/><text x="30" y="94.5">l</text>
+    <circle cx="30" cy="150" r="11"/><text x="30" y="154.5">o</text>
+    <circle cx="90" cy="210" r="11"/><text x="90" y="214.5">w</text>
+    <circle cx="90" cy="150" r="11"/><text x="90" y="154.5">o</text>
+    <circle cx="150" cy="150" r="11"/><text x="150" y="154.5">r</text>
+    <circle cx="150" cy="210" r="11"/><text x="150" y="214.5">l</text>
+    <circle cx="210" cy="210" r="11"/><text x="210" y="214.5">d</text>
+    <circle cx="210" cy="150" r="11"/><text x="210" y="154.5">h</text>
+    <circle cx="210" cy="90" r="11"/><text x="210" y="94.5">e</text>
+    <circle cx="150" cy="90" r="11"/><text x="150" y="94.5">l</text>
+    <circle cx="150" cy="30" r="11"/><text x="150" y="34.5">l</text>
+    <circle cx="210" cy="30" r="11"/><text x="210" y="34.5">o</text>
+  </g>
+</svg>
+<div class="row" id="hlb-row" hidden>
+  <button type="button" id="hlb-less">fewer rooms</button>
+  <button type="button" id="hlb-more">more rooms</button>
+  <output id="hlb-out" for="hlb-less hlb-more"></output>
+</div>
+<p>It starts in the top left corner and finishes in the top right, which are as far apart along the line
+as two rooms can be and, across the top, no distance to speak of. That is the whole trick of it. Two
+letters that sit side by side on the line always sit side by side in the square. Two rooms that share a
+wall may be half the journey apart, and often are.</p>
+<p>Ask for more rooms and each room is cut in four, and the line is taught the same walk again at half
+the size: a cup, two cups stood upright, a cup turned over. The plot gets no bigger. The line gets twice
+as long, or near enough, every time. Carried on for ever it would be a line of no width that had been
+everywhere in a square and left none of it out, which is not something a line is supposed to be able to
+do, and was a scandal when it was first managed.</p>
+<p>The greeting goes round and round it as often as will fit. Any room where the space falls is
+left empty, there being nothing to hang. Past a certain fineness the letters are taken down, since they
+would only be on top of one another, and you are left with the line.</p>
+<p class="small">Sixteen rooms hold the greeting once and five letters over. A plot of four thousand and
+ninety-six holds it three hundred and seventy-two times, with four letters over, and those four are
+<i>hell</i>. Nothing is meant by that. It is what division leaves.</p>
+<script>
+  (function () {
+    var row = document.getElementById('hlb-row'), line = document.getElementById('hlb-line'),
+        beads = document.getElementById('hlb-beads'), out = document.getElementById('hlb-out'),
+        less = document.getElementById('hlb-less'), more = document.getElementById('hlb-more'),
+        title = document.getElementById('hlb-t');
+    if (!row || !line || !beads || !document.createElementNS) return;
+    var NS = 'http://www.w3.org/2000/svg', WORDS = 'hello world', order = 2, MIN = 1, MAX = 6;
+    // Where the d-th step of the walk falls, on a plot n rooms on a side.
+    function room(n, d) {
+      var x = 0, y = 0, t = d, s, rx, ry, q;
+      for (s = 1; s < n; s *= 2) {
+        rx = 1 & (t >> 1); ry = 1 & (t ^ rx);
+        if (ry === 0) {
+          if (rx === 1) { x = s - 1 - x; y = s - 1 - y; }
+          q = x; x = y; y = q;
+        }
+        x += s * rx; y += s * ry; t >>= 2;
+      }
+      return [x, y];
+    }
+    function draw() {
+      var n = 1 << order, rooms = n * n, c = 240 / n, pts = [], d, p, cx, cy, ch, dot, tx;
+      while (beads.firstChild) beads.removeChild(beads.firstChild);
+      for (d = 0; d < rooms; d++) {
+        p = room(n, d); cx = p[0] * c + c / 2; cy = p[1] * c + c / 2;
+        pts.push(cx + ',' + cy);
+        ch = WORDS.charAt(d % WORDS.length);
+        if (order > 3 || ch === ' ') continue;
+        dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('r', c * 0.3);
+        tx = document.createElementNS(NS, 'text');
+        tx.setAttribute('x', cx); tx.setAttribute('y', cy + c * 0.12);
+        tx.setAttribute('style', 'font-size:' + (c * 0.36) + 'px');
+        tx.textContent = ch;
+        beads.appendChild(dot); beads.appendChild(tx);
+      }
+      line.setAttribute('points', pts.join(' '));
+      line.setAttribute('stroke-width', order > 4 ? 1 : 2);
+      less.disabled = order <= MIN; more.disabled = order >= MAX;
+      out.textContent = rooms + ' rooms, ' + (rooms - 1) + ' steps'
+        + (order > 3 ? ', letters taken down' : '');
+      if (title) title.textContent = 'A square of ' + rooms + ' rooms with a single line winding through all of them'
+        + (order > 3 ? '.' : ', and the letters of hello world set along the line in order.');
+    }
+    less.addEventListener('click', function () { if (order > MIN) { order--; draw(); } });
+    more.addEventListener('click', function () { if (order < MAX) { order++; draw(); } });
+    row.hidden = false;
+    draw();
+  })();
+</script>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
