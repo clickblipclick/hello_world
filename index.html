@@ -44054,6 +44054,95 @@ It pulls as hard as you do and takes what comes. When it wins it does not know w
   })();
 </script>
 </section>
+<section id="rbw">
+<style>
+  /* The rainbow. No script in it and nothing to press. It is made of the colours the page already had. */
+  #rbw { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
+  #rbw h2 { font-size: 1.1rem; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase;
+            color: #7fb7a4; border-top: 1px solid #263048; padding-top: 2rem; margin: 0 0 0.4rem; }
+  #rbw p { font-size: 1rem; letter-spacing: 0; line-height: 1.55; color: #b9b6ac; margin: 0 0 0.9rem; }
+  #rbw p.lede, #rbw .small { color: #6b7388; font-style: italic; }
+  #rbw .small { font-size: 0.85rem; }
+  #rbw .inprint { display: none; }
+  #rbw svg { display: block; width: 100%; height: auto; margin: 1.6rem 0 1.2rem; }
+  #rbw svg path { fill: none; }
+  #rbw .b1 { stroke: #b0776a; } #rbw .b2 { stroke: #d9cfa6; } #rbw .b3 { stroke: #7fb7a4; }
+  #rbw .b4 { stroke: #6b7388; } #rbw .b5 { stroke: #263048; }
+  #rbw .first path { stroke-width: 7; }
+  #rbw .second path { stroke-width: 4; opacity: 0.3; }
+  #rbw .ground { stroke: #263048; stroke-width: 1; }
+  #rbw svg text { font: 7px ui-monospace, Menlo, Consolas, monospace; fill: #6b7388; letter-spacing: 0.1em; }
+  #rbw dl { margin: 0 0 1.2rem; display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem;
+            font-size: 0.9rem; line-height: 1.5; color: #b9b6ac; }
+  #rbw dt { font: 0.8rem/1.9 ui-monospace, Menlo, Consolas, monospace; }
+  #rbw dd { margin: 0; }
+  #rbw dt.b1 { color: #b0776a; } #rbw dt.b2 { color: #d9cfa6; } #rbw dt.b3 { color: #7fb7a4; }
+  #rbw dt.b4 { color: #6b7388; } #rbw dt.b5 { color: #263048; }
+  @media screen and (prefers-color-scheme: light) {
+    #rbw h2 { color: #2f6f5e; border-color: #cfc8b6; }
+    #rbw p, #rbw dl { color: #3d4353; }
+    #rbw p.lede, #rbw .small { color: #6a6f7d; }
+    #rbw .b1 { stroke: #8c3f33; } #rbw .b2 { stroke: #8a6a1f; } #rbw .b3 { stroke: #2f6f5e; }
+    #rbw .b4 { stroke: #6a6f7d; } #rbw .b5, #rbw .ground { stroke: #cfc8b6; }
+    #rbw svg text { fill: #6a6f7d; }
+    #rbw dt.b1 { color: #8c3f33; } #rbw dt.b2 { color: #8a6a1f; } #rbw dt.b3 { color: #2f6f5e; }
+    #rbw dt.b4 { color: #6a6f7d; } #rbw dt.b5 { color: #cfc8b6; }
+  }
+  @media print {
+    #rbw h2, #rbw p, #rbw p.lede, #rbw .small, #rbw dl, #rbw dt.b1, #rbw dt.b2, #rbw dt.b3, #rbw dt.b4, #rbw dt.b5
+      { color: #000; border-color: #000; }
+    #rbw svg path, #rbw .ground { stroke: #000; }
+    #rbw .first path, #rbw .second path { stroke-width: 0.6; opacity: 1; }
+    #rbw svg text { fill: #000; }
+    #rbw .inprint { display: block; }
+  }
+</style>
+<h2>The rainbow</h2>
+<p class="lede">It has rained on this place a good deal, by one account and another, and the light has been
+on since the first hour. Nobody thought to stand with their back to the one and look at the other.</p>
+<svg viewBox="0 0 300 170" role="img" aria-labelledby="rbw-t">
+  <title id="rbw-t">A rainbow of five bands standing on a flat horizon, red outermost, with a fainter
+  second bow above it in which the five run the other way.</title>
+  <g class="second">
+    <path class="b1" d="M22 150A128 128 0 0 1 278 150"/>
+    <path class="b2" d="M18 150A132 132 0 0 1 282 150"/>
+    <path class="b3" d="M14 150A136 136 0 0 1 286 150"/>
+    <path class="b4" d="M10 150A140 140 0 0 1 290 150"/>
+    <path class="b5" d="M6 150A144 144 0 0 1 294 150"/>
+  </g>
+  <g class="first">
+    <path class="b1" d="M50 150A100 100 0 0 1 250 150"/>
+    <path class="b2" d="M57 150A93 93 0 0 1 243 150"/>
+    <path class="b3" d="M64 150A86 86 0 0 1 236 150"/>
+    <path class="b4" d="M71 150A79 79 0 0 1 229 150"/>
+    <path class="b5" d="M78 150A72 72 0 0 1 222 150"/>
+  </g>
+  <line class="ground" x1="0" y1="150" x2="300" y2="150"/>
+  <text x="150" y="163" text-anchor="middle">you are standing here, facing away from the light</text>
+</svg>
+<p>A proper one has seven colours, by agreement. This place has five and has never owned another; every
+rule, letter and coastline on it is drawn in one of them. So the bow is five bands wide, and they are laid
+in the order the weather would lay them, long light outside and short light in.</p>
+<dl>
+  <dt class="b1">#b0776a</dt><dd>The outermost. Elsewhere it is the colour of a paper hat, and of not much else.</dd>
+  <dt class="b2">#d9cfa6</dt><dd>The moon's colour, lent for the purpose. The moon was not asked and is not up.</dd>
+  <dt class="b3">#7fb7a4</dt><dd>The world's own, in the middle, which is where a world would put itself.</dd>
+  <dt class="b4">#6b7388</dt><dd>The colour of everything said quietly, including this.</dd>
+  <dt class="b5">#263048</dt><dd>The colour the rules are ruled in. Against this sky it is very nearly not
+  there. That is correct. Nobody has seen indigo in a rainbow either; it was put in to make up the number.</dd>
+</dl>
+<p>There is no orange and no violet. They have not been left out. They were never in the box, and a bow
+can only be bent out of what the light was carrying when it went into the rain.</p>
+<p>The fainter one above is the second bow, which is the same light having gone round the inside of the
+drop once more than it needed to. It comes out tired and backwards: the rule colour outside, the hat colour
+in. The stretch of sky between the two is darker than the sky elsewhere. It has a name, and is the only
+part of a rainbow called after a person.</p>
+<p class="small">It stands on the ground at both ends, as drawn, and there is nothing at either. The page
+has been to look. Come round to the far side and it is not there at all, and neither, from where it was
+standing, are you.</p>
+<p class="small inprint">Printed, it is ten thin black lines, which is what a rainbow has always been in a
+newspaper. The colours are as listed. You will have to take them on trust, or use pencils.</p>
+</section>
 <section id="backmatter">
 <style>
   #backmatter { max-width: 30rem; padding: 0 1.5rem 6rem; width: 100%; box-sizing: border-box; }
