@@ -427,6 +427,15 @@
     out.setAttribute("aria-live", on ? "off" : "polite");
   }
   setPlaying(false);
+  var randomButton = document.createElement("button");
+  randomButton.type = "button";
+  randomButton.textContent = "\u21c4 random";
+  randomButton.title = "jump to a language picked at random";
+  randomButton.addEventListener("click", function () {
+    var k = Math.floor(Math.random() * (lines.length - 1));
+    go(shown >= 0 && k >= shown ? k + 1 : k);
+  });
+  then.appendChild(randomButton);
   playButton.setAttribute("aria-keyshortcuts", "Space");
   playButton.addEventListener("click", function () {
     var on = !playing;
