@@ -143,8 +143,25 @@
     white-space: nowrap;
     transition: color 0.15s;
   }
-  .by a:hover { color: var(--accent); }
-  .by a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .by a:hover, .kin a:hover { color: var(--accent); }
+  .by a:focus-visible, .kin a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .kin {
+    margin: 0.2em 0 0;
+    min-height: 1.5em;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    line-height: 1.5;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+  .kin a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.25em;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
   .run {
     margin: 0.6em 0 0;
     min-height: 1.5em;
@@ -265,6 +282,7 @@
   <p class="out" id="out" aria-live="polite"></p>
   <p class="about" id="about"></p>
   <p class="by" id="by"></p>
+  <p class="kin" id="kin"></p>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
   <nav class="langs" id="langs" aria-label="Languages"></nav>
@@ -438,6 +456,35 @@
     "F#": "a functional-first language for .NET, descended from OCaml",
     "Nim": "Python-like syntax that compiles to C"
   };
+  var parents = {
+    "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
+    "JavaScript": ["Java", "Lisp", "Perl", "Python"],
+    "C": ["Fortran"],
+    "Go": ["C", "Pascal"],
+    "Rust": ["C++", "Haskell", "OCaml"],
+    "Ruby": ["Perl", "Lisp", "Python"],
+    "Java": ["C", "C++"],
+    "Haskell": ["Lisp"],
+    "PHP": ["Perl", "C", "C++", "Java"],
+    "Swift": ["C#", "Haskell", "Python", "Ruby", "Rust"],
+    "Kotlin": ["Java", "Scala", "C#"],
+    "Lua": ["C++", "Lisp"],
+    "Elixir": ["Ruby", "Clojure"],
+    "Perl": ["C", "Shell", "Lisp"],
+    "TypeScript": ["JavaScript", "C#", "Java"],
+    "OCaml": ["C", "Pascal"],
+    "Zig": ["C", "C++", "Go", "Rust"],
+    "C++": ["C"],
+    "C#": ["C++", "Java", "Pascal"],
+    "Scala": ["Java", "Haskell", "OCaml", "Lisp"],
+    "Julia": ["Fortran", "Lisp", "Python", "R", "Ruby"],
+    "R": ["Lisp"],
+    "Dart": ["Java", "JavaScript", "C#"],
+    "BASIC": ["Fortran"],
+    "Clojure": ["Lisp", "Haskell", "Java"],
+    "F#": ["OCaml", "C#", "Haskell"],
+    "Nim": ["Python", "Pascal", "Lisp", "C++"]
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -452,6 +499,31 @@
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
+  var kin = document.getElementById("kin");
+  function index(name) {
+    for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
+    return -1;
+  }
+  function showKin(name) {
+    var names = parents[name];
+    var label = "influenced by ";
+    if (!names) {
+      label = "went on to influence ";
+      names = listed.filter(function (line) {
+        return parents[line[0]] && parents[line[0]].indexOf(name) >= 0;
+      }).map(function (line) { return line[0]; });
+    }
+    kin.textContent = names.length ? label : "";
+    names.forEach(function (other, n) {
+      if (n) kin.appendChild(document.createTextNode(n === names.length - 1 ? " and " : ", "));
+      var a = document.createElement("a");
+      a.href = "#" + slug(index(other));
+      a.textContent = other;
+      a.title = "go to " + other;
+      a.addEventListener("click", function (e) { e.preventDefault(); go(index(other)); });
+      kin.appendChild(a);
+    });
+  }
   var run = document.getElementById("run");
   var then = document.getElementById("then");
   var out = document.getElementById("out");
@@ -705,6 +777,7 @@
     more.textContent = "read more \u2197";
     more.title = "read about " + line[0] + " on Wikipedia";
     by.appendChild(more);
+    showKin(line[0]);
     document.title = "hello world \u00b7 " + line[0];
     code = document.createElement("code");
     if (full) code.className = "full";
