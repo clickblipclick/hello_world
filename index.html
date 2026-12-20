@@ -78,6 +78,7 @@
     cursor: pointer;
     transition: color 0.15s;
   }
+  .then button + button { font-size: 0.8em; letter-spacing: 0.08em; }
   .then button:hover { color: var(--accent); }
   .then button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .out {
@@ -275,6 +276,28 @@
   button.textContent = then.textContent;
   then.textContent = "";
   then.appendChild(button);
+  var playButton = document.createElement("button");
+  var playing = false;
+  var playTimer;
+  playButton.type = "button";
+  then.appendChild(playButton);
+  function setPlaying(on) {
+    playing = on;
+    clearTimeout(playTimer);
+    playButton.textContent = on ? "\u275a\u275a pause" : "\u25b6 play";
+    playButton.setAttribute("aria-pressed", on ? "true" : "false");
+    playButton.title = on ? "stop stepping through languages" : "step through the languages automatically";
+    out.setAttribute("aria-live", on ? "off" : "polite");
+  }
+  setPlaying(false);
+  playButton.addEventListener("click", function () {
+    var on = !playing;
+    setPlaying(on);
+    if (on) go(i, true);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && playing) setPlaying(false);
+  });
 
   var copy = document.getElementById("copy");
   var copyButton = document.createElement("button");
@@ -366,6 +389,8 @@
     out.removeAttribute("aria-busy");
     copy.classList.add("ready");
     run.classList.add("ready");
+    clearTimeout(playTimer);
+    if (playing) playTimer = setTimeout(function () { go(i, true); }, wantFull ? 3200 : 2000);
   }
 
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -395,6 +420,7 @@
     shown = k;
     i = (k + 1) % lines.length;
     clearInterval(timer);
+    clearTimeout(playTimer);
     clearTimeout(copyTimer);
     copyButton.textContent = "copy";
     clearTimeout(linkTimer);
@@ -431,7 +457,8 @@
     }, 28);
   }
 
-  function go(k) {
+  function go(k, auto) {
+    if (!auto && playing) setPlaying(false);
     show(k);
     try { history.replaceState(null, "", "#" + slug(k)); } catch (e) {}
   }
