@@ -268,6 +268,13 @@
     "R": "Rscript hello.R",
     "Dart": "dart run hello.dart"
   };
+  var years = {
+    "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
+    "Shell": 1979, "Java": 1995, "Haskell": 1990, "SQL": 1974, "Lisp": 1958, "HTML": 1993,
+    "PHP": 1995, "Swift": 2014, "Kotlin": 2011, "Lua": 1993, "Elixir": 2012, "Perl": 1987,
+    "TypeScript": 2012, "OCaml": 1996, "Zig": 2016, "C++": 1985, "C#": 2000, "Scala": 2004,
+    "Julia": 2012, "R": 1993, "Dart": 2011
+  };
   var run = document.getElementById("run");
   var then = document.getElementById("then");
   var out = document.getElementById("out");
@@ -408,6 +415,7 @@
     var a = document.createElement("a");
     a.href = "#" + slug(k);
     a.textContent = line[0];
+    a.title = "first appeared in " + years[line[0]];
     a.addEventListener("click", function (e) { e.preventDefault(); go(k); });
     document.getElementById("langs").appendChild(a);
     return a;
@@ -436,6 +444,11 @@
     lang.textContent = line[0];
     var count = document.createElement("span");
     count.className = "count";
+    var year = document.createElement("span");
+    year.className = "count";
+    year.textContent = " \u00b7 " + years[line[0]];
+    year.title = line[0] + " first appeared in " + years[line[0]];
+    lang.appendChild(year);
     count.textContent = " \u00b7 " + (k + 1) + "/" + lines.length;
     lang.appendChild(count);
     document.title = "hello world \u00b7 " + line[0];
