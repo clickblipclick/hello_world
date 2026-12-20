@@ -336,6 +336,7 @@
     out.setAttribute("aria-live", on ? "off" : "polite");
   }
   setPlaying(false);
+  playButton.setAttribute("aria-keyshortcuts", "Space");
   playButton.addEventListener("click", function () {
     var on = !playing;
     setPlaying(on);
@@ -547,11 +548,11 @@
   button.setAttribute("aria-keyshortcuts", "ArrowRight");
   button.title = window.matchMedia("(pointer: coarse)").matches
     ? "swipe left or right to step through languages"
-    : "\u2190 \u2192 keys step through languages, a letter key jumps to one";
+    : "\u2190 \u2192 keys step through languages, a letter key jumps to one, space plays or pauses";
   button.addEventListener("click", function () { go(i); });
   var hint = document.getElementById("hint");
   if (window.matchMedia("(pointer: coarse)").matches) hint.textContent = "swipe left or right to step through languages";
-  else [["\u2190"], ["\u2192", " step through languages \u00b7 "], ["a", "\u2013"], ["z", " jump to one"]].forEach(function (part) {
+  else [["\u2190"], ["\u2192", " step through languages \u00b7 "], ["a", "\u2013"], ["z", " jump to one \u00b7 "], ["space", " play or pause"]].forEach(function (part) {
     var kbd = document.createElement("kbd");
     kbd.textContent = part[0];
     hint.appendChild(kbd);
@@ -561,6 +562,12 @@
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === "ArrowRight") go(i);
     else if (e.key === "ArrowLeft") back();
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(lines.length - 1);
+    else if (e.key === " ") {
+      if (e.target.closest && e.target.closest("button, a, input, select, textarea")) return;
+      playButton.click();
+    }
     else if (e.key.length === 1 && e.key.toLowerCase() !== e.key.toUpperCase()) {
       var c = e.key.toLowerCase();
       for (var d = 1; d <= lines.length; d++) {
