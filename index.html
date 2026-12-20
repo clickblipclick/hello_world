@@ -118,6 +118,17 @@
     color: var(--muted);
     text-wrap: balance;
   }
+  .by a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.25em;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+  .by a:hover { color: var(--accent); }
+  .by a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .run {
     margin: 0.6em 0 0;
     min-height: 1.5em;
@@ -359,6 +370,18 @@
     "F#": "Don Syme",
     "Nim": "Andreas Rumpf"
   };
+  var wikis = {
+    "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
+    "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
+    "Shell": "Bourne_shell", "Java": "Java_(programming_language)", "Haskell": "Haskell", "SQL": "SQL",
+    "Lisp": "Lisp_(programming_language)", "HTML": "HTML", "PHP": "PHP", "Swift": "Swift_(programming_language)",
+    "Kotlin": "Kotlin_(programming_language)", "Lua": "Lua_(programming_language)", "Elixir": "Elixir_(programming_language)",
+    "Perl": "Perl", "TypeScript": "TypeScript", "OCaml": "OCaml", "Zig": "Zig_(programming_language)",
+    "C++": "C%2B%2B", "C#": "C_Sharp_(programming_language)", "Scala": "Scala_(programming_language)",
+    "Julia": "Julia_(programming_language)", "R": "R_(programming_language)", "Dart": "Dart_(programming_language)",
+    "Fortran": "Fortran", "COBOL": "COBOL", "BASIC": "BASIC", "Pascal": "Pascal_(programming_language)",
+    "Clojure": "Clojure", "F#": "F_Sharp_(programming_language)", "Nim": "Nim_(programming_language)"
+  };
   var by = document.getElementById("by");
   var run = document.getElementById("run");
   var then = document.getElementById("then");
@@ -567,7 +590,14 @@
     lang.appendChild(year);
     count.textContent = " \u00b7 " + (k + 1) + "/" + lines.length;
     lang.appendChild(count);
-    by.textContent = "created by " + makers[line[0]];
+    by.textContent = "created by " + makers[line[0]] + " \u00b7 ";
+    var more = document.createElement("a");
+    more.href = "https://en.wikipedia.org/wiki/" + wikis[line[0]];
+    more.target = "_blank";
+    more.rel = "noopener";
+    more.textContent = "read more \u2197";
+    more.title = "read about " + line[0] + " on Wikipedia";
+    by.appendChild(more);
     document.title = "hello world \u00b7 " + line[0];
     code = document.createElement("code");
     if (full) code.className = "full";
