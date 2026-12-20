@@ -169,6 +169,25 @@
   .langs a:hover { color: var(--accent); }
   .langs a[aria-current] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
   .langs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .order {
+    margin: 0.8em 0 0;
+    font-size: clamp(0.65rem, 1.8vw, 0.75rem);
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .order button {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.5em 0.8em;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .order button:hover { color: var(--accent); }
+  .order button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .hint {
     margin: 1.6em 0 0;
     font-size: clamp(0.65rem, 1.8vw, 0.75rem);
@@ -197,6 +216,7 @@
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
   <nav class="langs" id="langs" aria-label="Languages"></nav>
+  <p class="order" id="order"></p>
   <p class="hint" id="hint"></p>
 </main>
 <script>
@@ -416,9 +436,39 @@
     a.href = "#" + slug(k);
     a.textContent = line[0];
     a.title = "first appeared in " + years[line[0]];
-    a.addEventListener("click", function (e) { e.preventDefault(); go(k); });
+    a.addEventListener("click", function (e) { e.preventDefault(); go(links.indexOf(a)); });
     document.getElementById("langs").appendChild(a);
     return a;
+  });
+
+  var count;
+  var listed = lines.slice();
+  var orderButton = document.createElement("button");
+  orderButton.type = "button";
+  document.getElementById("order").appendChild(orderButton);
+  function setOrder(byYear) {
+    var cur = shown >= 0 ? lines[shown] : null;
+    var next = lines[i];
+    var pairs = lines.map(function (line, k) { return { line: line, a: links[k] }; });
+    pairs.sort(function (p, q) {
+      return (byYear && years[p.line[0]] - years[q.line[0]]) || listed.indexOf(p.line) - listed.indexOf(q.line);
+    });
+    var nav = document.getElementById("langs");
+    lines = pairs.map(function (p) { return p.line; });
+    links = pairs.map(function (p) { nav.appendChild(p.a); return p.a; });
+    shown = cur ? lines.indexOf(cur) : -1;
+    i = cur ? (shown + 1) % lines.length : lines.indexOf(next);
+    if (cur && count) count.textContent = " \u00b7 " + (shown + 1) + "/" + lines.length;
+    orderButton.textContent = byYear ? "\u2195 oldest first" : "\u2195 sort by year";
+    orderButton.setAttribute("aria-pressed", byYear ? "true" : "false");
+    orderButton.title = byYear ? "go back to the original order" : "order the languages from oldest to newest";
+  }
+  var byYear = false;
+  try { byYear = localStorage.getItem("order") === "year"; } catch (e) {}
+  setOrder(byYear);
+  orderButton.addEventListener("click", function () {
+    setOrder(byYear = !byYear);
+    try { localStorage.setItem("order", byYear ? "year" : "listed"); } catch (e) {}
   });
 
   function show(k) {
@@ -442,7 +492,7 @@
     var lang = document.createElement("span");
     lang.className = "lang";
     lang.textContent = line[0];
-    var count = document.createElement("span");
+    count = document.createElement("span");
     count.className = "count";
     var year = document.createElement("span");
     year.className = "count";
