@@ -79,6 +79,7 @@
     transition: color 0.15s;
   }
   .then button + button { font-size: 0.8em; letter-spacing: 0.08em; }
+  .then button + button + button { margin-left: -0.4em; }
   .then button:hover { color: var(--accent); }
   .then button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .out {
@@ -405,6 +406,13 @@
   button.textContent = then.textContent;
   then.textContent = "";
   then.appendChild(button);
+  var backButton = document.createElement("button");
+  backButton.type = "button";
+  backButton.textContent = "\u2190 back";
+  backButton.title = "go to the previous language";
+  backButton.setAttribute("aria-keyshortcuts", "ArrowLeft");
+  backButton.addEventListener("click", function () { back(); });
+  then.appendChild(backButton);
   var playButton = document.createElement("button");
   var playing = false;
   var playTimer;
