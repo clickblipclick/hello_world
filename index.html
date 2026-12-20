@@ -141,6 +141,20 @@
   .run.ready { visibility: visible; }
   .run code { font: inherit; }
   .run code::before { content: "$ "; color: var(--accent); user-select: none; }
+  .run button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.2em 0.5em;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: color 0.15s;
+  }
+  .run button::after { content: attr(data-note); color: var(--accent); }
+  .run button:hover { color: var(--accent); }
+  .run button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .copy {
     display: flex;
     flex-wrap: wrap;
@@ -443,6 +457,7 @@
   copy.appendChild(saveButton);
   var linkButton = document.createElement("button");
   var linkTimer;
+  var runTimer;
   linkButton.type = "button";
   linkButton.textContent = "copy link";
   linkButton.title = "copy a link that opens this language";
@@ -490,8 +505,25 @@
     if (on || !program) {
       var cmd = document.createElement("code");
       cmd.textContent = runs[lines[shown][0]];
-      run.appendChild(cmd);
-      run.title = "save as " + fileName(lines[shown][0]) + ", then run this";
+      clearTimeout(runTimer);
+      if (canCopy) {
+        var runButton = document.createElement("button");
+        runButton.type = "button";
+        runButton.setAttribute("aria-label", "copy the command " + cmd.textContent);
+        runButton.appendChild(cmd);
+        runButton.addEventListener("click", function () {
+          navigator.clipboard.writeText(cmd.textContent).then(function () {
+            runButton.dataset.note = " \u00b7 copied";
+          }, function () {
+            runButton.dataset.note = " \u00b7 failed";
+          }).then(function () {
+            clearTimeout(runTimer);
+            runTimer = setTimeout(function () { delete runButton.dataset.note; }, 1400);
+          });
+        });
+        run.appendChild(runButton);
+      } else run.appendChild(cmd);
+      run.title = "save as " + fileName(lines[shown][0]) + ", then run this" + (canCopy ? " \u00b7 click to copy" : "");
     } else run.removeAttribute("title");
     return on;
   }
