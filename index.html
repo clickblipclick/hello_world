@@ -405,12 +405,21 @@
   button.setAttribute("aria-keyshortcuts", "ArrowRight");
   button.title = window.matchMedia("(pointer: coarse)").matches
     ? "swipe left or right to step through languages"
-    : "\u2190 \u2192 keys step through languages";
+    : "\u2190 \u2192 keys step through languages, a letter key jumps to one";
   button.addEventListener("click", function () { go(i); });
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === "ArrowRight") go(i);
     else if (e.key === "ArrowLeft") back();
+    else if (e.key.length === 1 && e.key.toLowerCase() !== e.key.toUpperCase()) {
+      var c = e.key.toLowerCase();
+      for (var d = 1; d <= lines.length; d++) {
+        var k = (shown + d + lines.length) % lines.length;
+        if (lines[k][0].charAt(0).toLowerCase() === c) break;
+      }
+      if (d > lines.length) return;
+      go(k);
+    }
     else return;
     e.preventDefault();
   });
