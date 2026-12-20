@@ -168,6 +168,20 @@
   .langs a:hover { color: var(--accent); }
   .langs a[aria-current] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
   .langs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hint {
+    margin: 1.6em 0 0;
+    font-size: clamp(0.65rem, 1.8vw, 0.75rem);
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .hint:empty { display: none; }
+  .hint kbd {
+    font: inherit;
+    color: var(--fg);
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-radius: 4px;
+    padding: 0.1em 0.45em;
+  }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .cursor { animation: none; }
@@ -182,6 +196,7 @@
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
   <nav class="langs" id="langs" aria-label="Languages"></nav>
+  <p class="hint" id="hint"></p>
 </main>
 <script>
 (function () {
@@ -425,6 +440,14 @@
     ? "swipe left or right to step through languages"
     : "\u2190 \u2192 keys step through languages, a letter key jumps to one";
   button.addEventListener("click", function () { go(i); });
+  var hint = document.getElementById("hint");
+  if (window.matchMedia("(pointer: coarse)").matches) hint.textContent = "swipe left or right to step through languages";
+  else [["\u2190"], ["\u2192", " step through languages \u00b7 "], ["a", "\u2013"], ["z", " jump to one"]].forEach(function (part) {
+    var kbd = document.createElement("kbd");
+    kbd.textContent = part[0];
+    hint.appendChild(kbd);
+    hint.appendChild(document.createTextNode(part[1] || " "));
+  });
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === "ArrowRight") go(i);
