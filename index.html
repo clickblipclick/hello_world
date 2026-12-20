@@ -639,7 +639,8 @@
     lang.appendChild(year);
     count.textContent = " \u00b7 " + (k + 1) + "/" + lines.length;
     lang.appendChild(count);
-    by.textContent = "created by " + makers[line[0]] + " \u00b7 ";
+    var age = new Date().getFullYear() - years[line[0]];
+    by.textContent = "created by " + makers[line[0]] + " \u00b7 " + age + (age === 1 ? " year ago" : " years ago") + " \u00b7 ";
     var more = document.createElement("a");
     more.href = "https://en.wikipedia.org/wiki/" + wikis[line[0]];
     more.target = "_blank";
