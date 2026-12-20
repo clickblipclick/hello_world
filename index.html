@@ -200,6 +200,7 @@
     border-radius: 6px;
     transition: color 0.15s;
   }
+  .langs.years a::after { content: " " attr(data-year); font-size: 0.85em; opacity: 0.65; }
   .langs a:hover { color: var(--accent); }
   .langs a[aria-current] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
   .langs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -574,6 +575,7 @@
     a.href = "#" + slug(k);
     a.textContent = line[0];
     a.title = "first appeared in " + years[line[0]];
+    a.dataset.year = years[line[0]];
     a.addEventListener("click", function (e) { e.preventDefault(); go(links.indexOf(a)); });
     document.getElementById("langs").appendChild(a);
     return a;
@@ -592,6 +594,7 @@
       return (byYear && years[p.line[0]] - years[q.line[0]]) || listed.indexOf(p.line) - listed.indexOf(q.line);
     });
     var nav = document.getElementById("langs");
+    nav.classList.toggle("years", byYear);
     lines = pairs.map(function (p) { return p.line; });
     links = pairs.map(function (p) { nav.appendChild(p.a); return p.a; });
     shown = cur ? lines.indexOf(cur) : -1;
