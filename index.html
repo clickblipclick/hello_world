@@ -248,7 +248,14 @@
     ["Scala", '@main def hello() = println("hello world")'],
     ["Julia", 'println("hello world")'],
     ["R", 'cat("hello world\\n")'],
-    ["Dart", 'void main() => print("hello world");']
+    ["Dart", 'void main() => print("hello world");'],
+    ["Fortran", 'print *, "hello world"'],
+    ["COBOL", 'DISPLAY "hello world".'],
+    ["BASIC", '10 PRINT "hello world"'],
+    ["Pascal", "writeln('hello world');"],
+    ["Clojure", '(println "hello world")'],
+    ["F#", 'printfn "hello world"', "fsharp"],
+    ["Nim", 'echo "hello world"']
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -257,7 +264,10 @@
     "Java": 'public class Hello {\n    public static void main(String[] args) {\n        System.out.println("hello world");\n    }\n}',
     "Zig": 'const std = @import("std");\n\npub fn main() void {\n    std.debug.print("hello world\\n", .{});\n}',
     "C++": '#include <iostream>\n\nint main() {\n    std::cout << "hello world\\n";\n}',
-    "C#": 'using System;\n\nConsole.WriteLine("hello world");'
+    "C#": 'using System;\n\nConsole.WriteLine("hello world");',
+    "Fortran": 'program hello\n    print *, "hello world"\nend program hello',
+    "COBOL": 'IDENTIFICATION DIVISION.\nPROGRAM-ID. HELLO.\nPROCEDURE DIVISION.\n    DISPLAY "hello world".\n    STOP RUN.',
+    "Pascal": "program hello;\nbegin\n  writeln('hello world');\nend."
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -286,14 +296,23 @@
     "Scala": "scala-cli run hello.scala",
     "Julia": "julia hello.jl",
     "R": "Rscript hello.R",
-    "Dart": "dart run hello.dart"
+    "Dart": "dart run hello.dart",
+    "Fortran": "gfortran hello.f90 -o hello && ./hello",
+    "COBOL": "cobc -x -free hello.cob && ./hello",
+    "BASIC": "bwbasic hello.bas",
+    "Pascal": "fpc hello.pas && ./hello",
+    "Clojure": "clojure -M hello.clj",
+    "F#": "dotnet fsi hello.fsx",
+    "Nim": "nim r hello.nim"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
     "Shell": 1979, "Java": 1995, "Haskell": 1990, "SQL": 1974, "Lisp": 1958, "HTML": 1993,
     "PHP": 1995, "Swift": 2014, "Kotlin": 2011, "Lua": 1993, "Elixir": 2012, "Perl": 1987,
     "TypeScript": 2012, "OCaml": 1996, "Zig": 2016, "C++": 1985, "C#": 2000, "Scala": 2004,
-    "Julia": 2012, "R": 1993, "Dart": 2011
+    "Julia": 2012, "R": 1993, "Dart": 2011,
+    "Fortran": 1957, "COBOL": 1959, "BASIC": 1964, "Pascal": 1970, "Clojure": 2007, "F#": 2005,
+    "Nim": 2008
   };
   var run = document.getElementById("run");
   var then = document.getElementById("then");
