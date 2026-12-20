@@ -109,6 +109,18 @@
     text-transform: uppercase;
   }
   .out .count { opacity: 0.7; }
+  .run {
+    margin: 0.6em 0 0;
+    min-height: 1.5em;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    line-height: 1.5;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    visibility: hidden;
+  }
+  .run.ready { visibility: visible; }
+  .run code { font: inherit; }
+  .run code::before { content: "$ "; color: var(--accent); user-select: none; }
   .copy {
     margin: 0.5em 0 0;
     font-size: clamp(0.7rem, 2vw, 0.85rem);
@@ -164,6 +176,7 @@
   <h1>hello world<span class="cursor" aria-hidden="true"></span></h1>
   <p class="then" id="then">and then&hellip;</p>
   <p class="out" id="out" aria-live="polite"></p>
+  <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
   <nav class="langs" id="langs" aria-label="Languages"></nav>
 </main>
@@ -207,6 +220,36 @@
     "C++": '#include <iostream>\n\nint main() {\n    std::cout << "hello world\\n";\n}',
     "C#": 'using System;\n\nConsole.WriteLine("hello world");'
   };
+  var runs = {
+    "Python": "python3 hello.py",
+    "JavaScript": "node hello.js",
+    "C": "cc hello.c -o hello && ./hello",
+    "Go": "go run hello.go",
+    "Rust": "rustc hello.rs && ./hello",
+    "Ruby": "ruby hello.rb",
+    "Shell": "sh hello.sh",
+    "Java": "java Hello.java",
+    "Haskell": "runghc hello.hs",
+    "SQL": "sqlite3 < hello.sql",
+    "Lisp": "sbcl --script hello.lisp",
+    "HTML": "open hello.html",
+    "PHP": "php hello.php",
+    "Swift": "swift hello.swift",
+    "Kotlin": "kotlinc hello.kt -include-runtime -d hello.jar && java -jar hello.jar",
+    "Lua": "lua hello.lua",
+    "Elixir": "elixir hello.exs",
+    "Perl": "perl hello.pl",
+    "TypeScript": "deno run hello.ts",
+    "OCaml": "ocaml hello.ml",
+    "Zig": "zig run hello.zig",
+    "C++": "c++ hello.cpp -o hello && ./hello",
+    "C#": "dotnet run hello.cs",
+    "Scala": "scala-cli run hello.scala",
+    "Julia": "julia hello.jl",
+    "R": "Rscript hello.R",
+    "Dart": "dart run hello.dart"
+  };
+  var run = document.getElementById("run");
   var then = document.getElementById("then");
   var out = document.getElementById("out");
   var button = document.createElement("button");
@@ -253,6 +296,13 @@
     on = on && !!program;
     fullButton.textContent = on ? "one line" : "full program";
     fullButton.setAttribute("aria-pressed", on ? "true" : "false");
+    run.textContent = "";
+    if (on || !program) {
+      var cmd = document.createElement("code");
+      cmd.textContent = runs[lines[shown][0]];
+      run.appendChild(cmd);
+      run.title = "save as " + cmd.textContent.match(/\w+\.\w+/)[0] + ", then run this";
+    } else run.removeAttribute("title");
     return on;
   }
   fullButton.addEventListener("click", function () {
@@ -264,6 +314,7 @@
   function ready() {
     out.removeAttribute("aria-busy");
     copy.classList.add("ready");
+    run.classList.add("ready");
   }
 
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -296,6 +347,7 @@
     clearTimeout(copyTimer);
     copyButton.textContent = "copy";
     copy.classList.remove("ready");
+    run.classList.remove("ready");
     current = line[1];
     setFull(false);
     out.removeAttribute("aria-busy");
