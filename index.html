@@ -119,6 +119,16 @@
     color: var(--muted);
     text-wrap: balance;
   }
+  .about {
+    margin: 0.9em 0 0;
+    min-height: 1.5em;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    line-height: 1.5;
+    color: var(--fg);
+    opacity: 0.85;
+    text-wrap: balance;
+  }
+  .about + .by { margin-top: 0.2em; }
   .by a {
     color: inherit;
     text-decoration: underline;
@@ -248,6 +258,7 @@
   <h1>hello world<span class="cursor" aria-hidden="true"></span></h1>
   <p class="then" id="then">and then&hellip;</p>
   <p class="out" id="out" aria-live="polite"></p>
+  <p class="about" id="about"></p>
   <p class="by" id="by"></p>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
@@ -386,6 +397,42 @@
     "F#": "Don Syme",
     "Nim": "Andreas Rumpf"
   };
+  var abouts = {
+    "Python": "the everyday language of data science, scripting and teaching",
+    "JavaScript": "written in ten days, and now runs in every web browser",
+    "C": "built to write Unix, and still underneath most operating systems",
+    "Go": "made at Google for fast builds and simple concurrent servers",
+    "Rust": "memory safety without a garbage collector, checked at compile time",
+    "Ruby": "designed for programmer happiness, and the language behind Rails",
+    "Shell": "the glue of Unix, joining small programs together with pipes",
+    "Java": "write once, run anywhere, on the Java virtual machine",
+    "Haskell": "purely functional and lazy, with a famously strong type system",
+    "SQL": "says what data you want and leaves the how to the database",
+    "Lisp": "code is data, and the parentheses are the syntax tree",
+    "HTML": "not a programming language, but the markup every web page is made of",
+    "PHP": "began as Personal Home Page tools, and still serves much of the web",
+    "Swift": "Apple's successor to Objective-C for iPhone and Mac apps",
+    "Kotlin": "a more concise language for the JVM, and the default for Android",
+    "Lua": "small enough to embed anywhere, and a favourite for scripting games",
+    "Elixir": "Ruby-like syntax on the Erlang virtual machine, built for staying up",
+    "Perl": "the Swiss Army chainsaw of text processing",
+    "TypeScript": "JavaScript with static types that are erased before it runs",
+    "OCaml": "a practical functional language that infers nearly all its types",
+    "Zig": "a small systems language with no hidden control flow or allocations",
+    "C++": "started as C with Classes, and now runs games, browsers and engines",
+    "C#": "Microsoft's language for .NET, and the scripting language of Unity",
+    "Scala": "blends object-oriented and functional programming on the JVM",
+    "Julia": "aims to be as easy as Python and as fast as C for numerical work",
+    "R": "made by statisticians for statistics, plots and data analysis",
+    "Dart": "Google's language behind the Flutter app framework",
+    "Fortran": "the first widely used high-level language, and still crunching numbers",
+    "COBOL": "written to read like English, and still running banks and payrolls",
+    "BASIC": "made so any student could program, then shipped on every home computer",
+    "Pascal": "designed for teaching structured programming",
+    "Clojure": "a modern Lisp for the JVM, built around immutable data",
+    "F#": "a functional-first language for .NET, descended from OCaml",
+    "Nim": "Python-like syntax that compiles to C"
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -399,6 +446,7 @@
     "Clojure": "Clojure", "F#": "F_Sharp_(programming_language)", "Nim": "Nim_(programming_language)"
   };
   var by = document.getElementById("by");
+  var about = document.getElementById("about");
   var run = document.getElementById("run");
   var then = document.getElementById("then");
   var out = document.getElementById("out");
@@ -643,6 +691,7 @@
     count.textContent = " \u00b7 " + (k + 1) + "/" + lines.length;
     lang.appendChild(count);
     var age = new Date().getFullYear() - years[line[0]];
+    about.textContent = abouts[line[0]];
     by.textContent = "created by " + makers[line[0]] + " \u00b7 " + age + (age === 1 ? " year ago" : " years ago") + " \u00b7 ";
     var more = document.createElement("a");
     more.href = "https://en.wikipedia.org/wiki/" + wikis[line[0]];
