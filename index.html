@@ -287,6 +287,22 @@
   var saveButton = document.createElement("button");
   saveButton.type = "button";
   copy.appendChild(saveButton);
+  var linkButton = document.createElement("button");
+  var linkTimer;
+  linkButton.type = "button";
+  linkButton.textContent = "copy link";
+  linkButton.title = "copy a link that opens this language";
+  if (canCopy) copy.appendChild(linkButton);
+  linkButton.addEventListener("click", function () {
+    navigator.clipboard.writeText(location.href.split("#")[0] + "#" + slug(shown)).then(function () {
+      linkButton.textContent = "link copied";
+    }, function () {
+      linkButton.textContent = "failed";
+    }).then(function () {
+      clearTimeout(linkTimer);
+      linkTimer = setTimeout(function () { linkButton.textContent = "copy link"; }, 1400);
+    });
+  });
   function fileName(name) { return runs[name].match(/\w+\.\w+/)[0]; }
   saveButton.addEventListener("click", function () {
     var name = lines[shown][0];
@@ -366,6 +382,8 @@
     clearInterval(timer);
     clearTimeout(copyTimer);
     copyButton.textContent = "copy";
+    clearTimeout(linkTimer);
+    linkButton.textContent = "copy link";
     copy.classList.remove("ready");
     run.classList.remove("ready");
     var full = setFull(wantFull);
