@@ -281,6 +281,7 @@
   });
   var fullButton = document.createElement("button");
   var code;
+  var wantFull = false;
   fullButton.type = "button";
   copy.appendChild(fullButton);
   var saveButton = document.createElement("button");
@@ -325,7 +326,7 @@
     return on;
   }
   fullButton.addEventListener("click", function () {
-    var on = setFull(fullButton.getAttribute("aria-pressed") !== "true");
+    var on = wantFull = setFull(fullButton.getAttribute("aria-pressed") !== "true");
     current = on ? programs[lines[shown][0]] : lines[shown][1];
     code.className = on ? "full" : "";
     render(current, current.length);
@@ -367,8 +368,8 @@
     copyButton.textContent = "copy";
     copy.classList.remove("ready");
     run.classList.remove("ready");
-    current = line[1];
-    setFull(false);
+    var full = setFull(wantFull);
+    var text = current = full ? programs[line[0]] : line[1];
     out.removeAttribute("aria-busy");
     out.textContent = "";
     var lang = document.createElement("span");
@@ -380,15 +381,17 @@
     lang.appendChild(count);
     document.title = "hello world \u00b7 " + line[0];
     code = document.createElement("code");
+    if (full) code.className = "full";
     out.appendChild(lang);
     out.appendChild(code);
-    function type(n) { render(line[1], n); }
-    if (still) { type(line[1].length); ready(); return; }
+    function type(n) { render(text, n); }
+    if (still) { type(text.length); ready(); return; }
     var n = 0;
+    var step = full ? Math.ceil(text.length / 40) : 1;
     out.setAttribute("aria-busy", "true");
     timer = setInterval(function () {
-      type(++n);
-      if (n >= line[1].length) {
+      type(n = Math.min(n + step, text.length));
+      if (n >= text.length) {
         clearInterval(timer);
         ready();
       }
