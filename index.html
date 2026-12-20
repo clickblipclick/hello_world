@@ -110,6 +110,14 @@
     text-transform: uppercase;
   }
   .out .count { opacity: 0.7; }
+  .by {
+    margin: 0.6em 0 0;
+    min-height: 1.5em;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    line-height: 1.5;
+    color: var(--muted);
+    text-wrap: balance;
+  }
   .run {
     margin: 0.6em 0 0;
     min-height: 1.5em;
@@ -213,6 +221,7 @@
   <h1>hello world<span class="cursor" aria-hidden="true"></span></h1>
   <p class="then" id="then">and then&hellip;</p>
   <p class="out" id="out" aria-live="polite"></p>
+  <p class="by" id="by"></p>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
   <nav class="langs" id="langs" aria-label="Languages"></nav>
@@ -314,6 +323,43 @@
     "Fortran": 1957, "COBOL": 1959, "BASIC": 1964, "Pascal": 1970, "Clojure": 2007, "F#": 2005,
     "Nim": 2008
   };
+  var makers = {
+    "Python": "Guido van Rossum",
+    "JavaScript": "Brendan Eich",
+    "C": "Dennis Ritchie",
+    "Go": "Robert Griesemer, Rob Pike and Ken Thompson",
+    "Rust": "Graydon Hoare",
+    "Ruby": "Yukihiro Matsumoto",
+    "Shell": "Stephen Bourne",
+    "Java": "James Gosling",
+    "Haskell": "a committee of functional programming researchers",
+    "SQL": "Donald Chamberlin and Raymond Boyce",
+    "Lisp": "John McCarthy",
+    "HTML": "Tim Berners-Lee",
+    "PHP": "Rasmus Lerdorf",
+    "Swift": "Chris Lattner",
+    "Kotlin": "Andrey Breslav and the team at JetBrains",
+    "Lua": "Roberto Ierusalimschy, Luiz Henrique de Figueiredo and Waldemar Celes",
+    "Elixir": "Jos\u00e9 Valim",
+    "Perl": "Larry Wall",
+    "TypeScript": "Anders Hejlsberg",
+    "OCaml": "Xavier Leroy and colleagues at Inria",
+    "Zig": "Andrew Kelley",
+    "C++": "Bjarne Stroustrup",
+    "C#": "Anders Hejlsberg",
+    "Scala": "Martin Odersky",
+    "Julia": "Jeff Bezanson, Stefan Karpinski, Viral Shah and Alan Edelman",
+    "R": "Ross Ihaka and Robert Gentleman",
+    "Dart": "Lars Bak and Kasper Lund",
+    "Fortran": "John Backus",
+    "COBOL": "the CODASYL committee, building on Grace Hopper's FLOW-MATIC",
+    "BASIC": "John Kemeny and Thomas Kurtz",
+    "Pascal": "Niklaus Wirth",
+    "Clojure": "Rich Hickey",
+    "F#": "Don Syme",
+    "Nim": "Andreas Rumpf"
+  };
+  var by = document.getElementById("by");
   var run = document.getElementById("run");
   var then = document.getElementById("then");
   var out = document.getElementById("out");
@@ -521,6 +567,7 @@
     lang.appendChild(year);
     count.textContent = " \u00b7 " + (k + 1) + "/" + lines.length;
     lang.appendChild(count);
+    by.textContent = "created by " + makers[line[0]];
     document.title = "hello world \u00b7 " + line[0];
     code = document.createElement("code");
     if (full) code.className = "full";
