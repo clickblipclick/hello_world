@@ -375,7 +375,12 @@
     ["Prolog", ":- write('hello world'), nl."],
     ["ML", 'print "hello world\\n";'],
     ["Objective-C", 'NSLog(@"hello world");'],
-    ["Erlang", 'io:format("hello world~n").']
+    ["Erlang", 'io:format("hello world~n").'],
+    ["Simula", 'OutText("hello world"); OutImage;'],
+    ["Scheme", '(display "hello world")'],
+    ["AWK", 'BEGIN { print "hello world" }'],
+    ["Ada", 'Ada.Text_IO.Put_Line ("hello world");'],
+    ["Tcl", 'puts "hello world"']
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -389,7 +394,9 @@
     "COBOL": 'IDENTIFICATION DIVISION.\nPROGRAM-ID. HELLO.\nPROCEDURE DIVISION.\n    DISPLAY "hello world".\n    STOP RUN.',
     "Pascal": "program hello;\nbegin\n  writeln('hello world');\nend.",
     "Objective-C": '#import <Foundation/Foundation.h>\n\nint main(void) {\n    @autoreleasepool {\n        NSLog(@"hello world");\n    }\n    return 0;\n}',
-    "Erlang": '-module(hello).\n-export([main/0]).\n\nmain() ->\n    io:format("hello world~n").'
+    "Erlang": '-module(hello).\n-export([main/0]).\n\nmain() ->\n    io:format("hello world~n").',
+    "Simula": 'Begin\n    OutText("hello world");\n    OutImage;\nEnd;',
+    "Ada": 'with Ada.Text_IO;\n\nprocedure Hello is\nbegin\n   Ada.Text_IO.Put_Line ("hello world");\nend Hello;'
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -431,7 +438,12 @@
     "Prolog": "swipl -g halt hello.pl",
     "ML": "poly --script hello.sml",
     "Objective-C": "clang -framework Foundation hello.m -o hello && ./hello",
-    "Erlang": "erlc hello.erl && erl -noshell -s hello main -s init stop"
+    "Erlang": "erlc hello.erl && erl -noshell -s hello main -s init stop",
+    "Simula": "cim hello.sim && ./hello",
+    "Scheme": "guile hello.scm",
+    "AWK": "awk -f hello.awk",
+    "Ada": "gnatmake hello.adb && ./hello",
+    "Tcl": "tclsh hello.tcl"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -441,7 +453,7 @@
     "Julia": 2012, "R": 1993, "Dart": 2011,
     "Fortran": 1957, "COBOL": 1959, "BASIC": 1964, "Pascal": 1970, "Clojure": 2007, "F#": 2005,
     "Nim": 2008, "ALGOL": 1958, "Smalltalk": 1972, "Prolog": 1972, "ML": 1973, "Objective-C": 1984,
-    "Erlang": 1986
+    "Erlang": 1986, "Simula": 1967, "Scheme": 1975, "AWK": 1977, "Ada": 1980, "Tcl": 1988
   };
   var makers = {
     "Python": "Guido van Rossum",
@@ -483,7 +495,12 @@
     "Prolog": "Alain Colmerauer and Philippe Roussel",
     "ML": "Robin Milner",
     "Objective-C": "Brad Cox and Tom Love",
-    "Erlang": "Joe Armstrong, Robert Virding and Mike Williams"
+    "Erlang": "Joe Armstrong, Robert Virding and Mike Williams",
+    "Simula": "Ole-Johan Dahl and Kristen Nygaard",
+    "Scheme": "Guy Steele and Gerald Sussman",
+    "AWK": "Alfred Aho, Peter Weinberger and Brian Kernighan",
+    "Ada": "Jean Ichbiah and his team at CII Honeywell Bull",
+    "Tcl": "John Ousterhout"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -525,42 +542,52 @@
     "Prolog": "programs are facts and rules, and running one is asking a question",
     "ML": "born as the meta language of a theorem prover, and the origin of type inference",
     "Objective-C": "C with Smalltalk-style messages, and the language of the Mac and iPhone before Swift",
-    "Erlang": "built at Ericsson for telephone switches that must never go down"
+    "Erlang": "built at Ericsson for telephone switches that must never go down",
+    "Simula": "written for simulations, and the first language with classes and objects",
+    "Scheme": "a minimal Lisp with lexical scope, and a classic first language for teaching",
+    "AWK": "pattern and action pairs run over each line of text, and named after its authors",
+    "Ada": "commissioned by the US Department of Defense for software that must not fail",
+    "Tcl": "a tool command language where everything is a string, made for embedding"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
-    "JavaScript": ["Java", "Lisp", "Perl", "Python"],
+    "JavaScript": ["Java", "Scheme", "Lisp", "Perl", "AWK", "Python"],
     "C": ["ALGOL", "Fortran"],
     "Go": ["C", "Pascal"],
-    "Rust": ["C++", "Haskell", "OCaml", "ML", "Erlang"],
+    "Rust": ["C++", "Haskell", "OCaml", "ML", "Erlang", "Scheme"],
     "Ruby": ["Perl", "Smalltalk", "Lisp", "Python"],
-    "Java": ["C", "C++", "Objective-C", "Smalltalk"],
-    "Haskell": ["ML", "Lisp"],
-    "PHP": ["Perl", "C", "C++", "Java"],
+    "Java": ["C", "C++", "Objective-C", "Smalltalk", "Simula"],
+    "Haskell": ["ML", "Lisp", "Scheme"],
+    "PHP": ["Perl", "C", "C++", "Java", "Tcl"],
     "Swift": ["Objective-C", "C#", "Haskell", "Python", "Ruby", "Rust"],
     "Kotlin": ["Java", "Scala", "C#"],
-    "Lua": ["C++", "Lisp"],
+    "Lua": ["C++", "Lisp", "Scheme"],
     "Elixir": ["Erlang", "Ruby", "Clojure"],
-    "Perl": ["C", "Shell", "Lisp"],
+    "Perl": ["C", "Shell", "AWK", "Lisp"],
     "TypeScript": ["JavaScript", "C#", "Java"],
     "OCaml": ["ML"],
     "Zig": ["C", "C++", "Go", "Rust"],
-    "C++": ["C"],
+    "C++": ["C", "Simula", "Ada"],
     "C#": ["C++", "Java", "Pascal"],
     "Scala": ["Java", "Haskell", "OCaml", "ML", "Erlang", "Lisp"],
     "Julia": ["Fortran", "Lisp", "Python", "R", "Ruby"],
-    "R": ["Lisp"],
+    "R": ["Lisp", "Scheme"],
     "Dart": ["Java", "JavaScript", "C#", "Smalltalk", "Erlang"],
     "BASIC": ["ALGOL", "Fortran"],
-    "Clojure": ["Lisp", "Haskell", "Java"],
+    "Clojure": ["Lisp", "Scheme", "Haskell", "Java"],
     "F#": ["OCaml", "ML", "C#", "Haskell"],
-    "Nim": ["Python", "Pascal", "Lisp", "C++"],
+    "Nim": ["Python", "Pascal", "Ada", "Lisp", "C++"],
     "ALGOL": ["Fortran"],
     "Pascal": ["ALGOL"],
-    "Smalltalk": ["Lisp"],
+    "Smalltalk": ["Lisp", "Simula"],
     "ML": ["Lisp"],
     "Objective-C": ["C", "Smalltalk"],
-    "Erlang": ["Prolog", "Lisp", "Smalltalk"]
+    "Erlang": ["Prolog", "Lisp", "Smalltalk"],
+    "Simula": ["ALGOL"],
+    "Scheme": ["Lisp", "ALGOL"],
+    "AWK": ["C"],
+    "Ada": ["Pascal", "ALGOL", "Simula"],
+    "Tcl": ["Shell", "Lisp", "AWK"]
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -574,7 +601,9 @@
     "Fortran": "Fortran", "COBOL": "COBOL", "BASIC": "BASIC", "Pascal": "Pascal_(programming_language)",
     "Clojure": "Clojure", "F#": "F_Sharp_(programming_language)", "Nim": "Nim_(programming_language)",
     "ALGOL": "ALGOL", "Smalltalk": "Smalltalk", "Prolog": "Prolog", "ML": "ML_(programming_language)",
-    "Objective-C": "Objective-C", "Erlang": "Erlang_(programming_language)"
+    "Objective-C": "Objective-C", "Erlang": "Erlang_(programming_language)",
+    "Simula": "Simula", "Scheme": "Scheme_(programming_language)", "AWK": "AWK",
+    "Ada": "Ada_(programming_language)", "Tcl": "Tcl"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
