@@ -306,6 +306,11 @@
     border-radius: 4px;
     padding: 0.1em 0.45em;
   }
+  .order button + button { margin-left: -0.4em; }
+  .quiz .then button + button, .quiz .hint { display: none; }
+  .quiz:not(.revealed) .about, .quiz:not(.revealed) .by, .quiz:not(.revealed) .kin,
+  .quiz:not(.revealed) .run, .quiz:not(.revealed) .copy, .quiz:not(.revealed) .era { visibility: hidden; }
+  .langs a.miss { text-decoration: line-through; opacity: 0.45; pointer-events: none; }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .cursor { animation: none; }
@@ -777,12 +782,24 @@
     a.textContent = line[0];
     a.title = "first appeared in " + years[line[0]];
     a.dataset.year = years[line[0]];
-    a.addEventListener("click", function (e) { e.preventDefault(); go(links.indexOf(a)); });
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (quiz) guess(links.indexOf(a)); else go(links.indexOf(a));
+    });
     document.getElementById("langs").appendChild(a);
     return a;
   });
 
   var count;
+  var nameSpan;
+  var year;
+  var quiz = false;
+  var revealed = false;
+  var score = 0;
+  var asked = 0;
+  var tries = 0;
+  var missed = "";
+  var main = document.querySelector("main");
   var listed = lines.slice();
   var dots = {};
   var label;
@@ -857,7 +874,7 @@
     links = pairs.map(function (p) { nav.appendChild(p.a); return p.a; });
     shown = cur ? lines.indexOf(cur) : -1;
     i = cur ? (shown + 1) % lines.length : lines.indexOf(next);
-    if (cur && count) count.textContent = " \u00b7 " + (shown + 1) + "/" + lines.length;
+    if (cur) caption();
     orderButton.textContent = byYear ? "\u2195 oldest first" : "\u2195 sort by year";
     orderButton.setAttribute("aria-pressed", byYear ? "true" : "false");
     orderButton.title = byYear ? "go back to the original order" : "order the languages from oldest to newest";
@@ -873,7 +890,6 @@
   function show(k) {
     var line = lines[k];
     if (shown >= 0) links[shown].removeAttribute("aria-current");
-    links[k].setAttribute("aria-current", "true");
     shown = k;
     mark(line[0]);
     label(line[0]);
@@ -886,22 +902,21 @@
     linkButton.textContent = "copy link";
     copy.classList.remove("ready");
     run.classList.remove("ready");
-    var full = setFull(wantFull);
+    var full = setFull(wantFull && !quiz);
     var text = current = full ? programs[line[0]] : line[1];
     out.removeAttribute("aria-busy");
     out.textContent = "";
     var lang = document.createElement("span");
     lang.className = "lang";
-    lang.textContent = line[0];
+    nameSpan = document.createElement("span");
+    lang.appendChild(nameSpan);
     count = document.createElement("span");
     count.className = "count";
-    var year = document.createElement("span");
+    year = document.createElement("span");
     year.className = "count";
-    year.textContent = " \u00b7 " + years[line[0]];
-    year.title = line[0] + " first appeared in " + years[line[0]];
     lang.appendChild(year);
-    count.textContent = " \u00b7 " + (k + 1) + "/" + lines.length;
     lang.appendChild(count);
+    caption();
     var age = new Date().getFullYear() - years[line[0]];
     about.textContent = abouts[line[0]];
     by.textContent = "created by " + makers[line[0]] + " \u00b7 " + age + (age === 1 ? " year ago" : " years ago") + " \u00b7 ";
@@ -913,7 +928,6 @@
     more.title = "read about " + line[0] + " on Wikipedia";
     by.appendChild(more);
     showKin(line[0]);
-    document.title = "hello world \u00b7 " + line[0];
     code = document.createElement("code");
     if (full) code.className = "full";
     out.appendChild(lang);
@@ -932,7 +946,88 @@
     }, 28);
   }
 
+  function caption() {
+    var name = lines[shown][0];
+    var hide = quiz && !revealed;
+    var tally = asked ? " \u00b7 " + score + " of " + asked + " on the first try" : "";
+    if (hide) links[shown].removeAttribute("aria-current");
+    else links[shown].setAttribute("aria-current", "true");
+    nameSpan.textContent = hide ? "which language is this?" : name;
+    year.textContent = hide ? "" : " \u00b7 " + years[name];
+    if (hide) year.removeAttribute("title");
+    else year.title = name + " first appeared in " + years[name];
+    count.textContent = !quiz ? " \u00b7 " + (shown + 1) + "/" + lines.length
+      : hide && missed ? " \u00b7 not " + missed + ", try again"
+      : tally;
+    document.title = hide ? "hello world" : "hello world \u00b7 " + name;
+  }
+  function clearMisses() {
+    links.forEach(function (a) { a.classList.remove("miss"); a.removeAttribute("aria-disabled"); });
+    missed = "";
+  }
+  function ask() {
+    var k = Math.floor(Math.random() * (lines.length - 1));
+    if (shown >= 0 && k >= shown) k++;
+    revealed = false;
+    tries = 0;
+    clearMisses();
+    main.classList.remove("revealed");
+    button.textContent = "give up\u2026";
+    button.title = "show the answer";
+    show(k);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  }
+  function reveal(won) {
+    revealed = true;
+    asked++;
+    if (won) score++;
+    main.classList.add("revealed");
+    button.textContent = "next\u2026";
+    button.title = "guess another language";
+    caption();
+  }
+  function guess(k) {
+    if (revealed || links[k].classList.contains("miss")) return;
+    if (lines[k][1] === lines[shown][1]) {
+      var same = k === shown;
+      reveal(tries === 0);
+      if (!same) show(k);
+      return;
+    }
+    tries++;
+    missed = lines[k][0];
+    links[k].classList.add("miss");
+    links[k].setAttribute("aria-disabled", "true");
+    caption();
+  }
+  var quizButton = document.createElement("button");
+  quizButton.type = "button";
+  document.getElementById("order").appendChild(quizButton);
+  var thenTitle;
+  function setQuiz(on) {
+    quiz = on;
+    revealed = false;
+    main.classList.toggle("quiz", on);
+    main.classList.remove("revealed");
+    clearMisses();
+    quizButton.textContent = on ? "\u2715 stop guessing" : "? guess the language";
+    quizButton.title = on ? "go back to browsing the languages" : "hide the name and guess which language each snippet is written in";
+    quizButton.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) {
+      setPlaying(false);
+      score = asked = 0;
+      ask();
+    } else if (thenTitle) {
+      button.textContent = "and then\u2026";
+      button.title = thenTitle;
+    }
+  }
+  setQuiz(false);
+  quizButton.addEventListener("click", function () {
+    if (quiz) go(shown); else setQuiz(true);
+  });
   function go(k, auto) {
+    if (quiz) setQuiz(false);
     if (!auto && playing) setPlaying(false);
     show(k);
     try { history.replaceState(null, "", "#" + slug(k)); } catch (e) {}
@@ -941,7 +1036,12 @@
   button.title = window.matchMedia("(pointer: coarse)").matches
     ? "swipe left or right to step through languages"
     : "\u2190 \u2192 keys step through languages, a letter key jumps to one, space plays or pauses";
-  button.addEventListener("click", function () { go(i); });
+  thenTitle = button.title;
+  button.addEventListener("click", function () {
+    if (!quiz) go(i);
+    else if (revealed) ask();
+    else reveal(false);
+  });
   var hint = document.getElementById("hint");
   if (window.matchMedia("(pointer: coarse)").matches) hint.textContent = "swipe left or right to step through languages";
   else [["\u2190"], ["\u2192", " step through languages \u00b7 "], ["a", "\u2013"], ["z", " jump to one \u00b7 "], ["space", " play or pause"]].forEach(function (part) {
@@ -952,6 +1052,13 @@
   });
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (quiz) {
+      if (e.key === "ArrowRight") button.click();
+      else if (e.key === "Escape") quizButton.click();
+      else return;
+      e.preventDefault();
+      return;
+    }
     if (e.key === "ArrowRight") go(i);
     else if (e.key === "ArrowLeft") back();
     else if (e.key === "Home") go(0);
@@ -985,12 +1092,16 @@
     var dy = e.changedTouches[0].clientY - touch.y;
     touch = null;
     if (Math.abs(dx) < 50 || Math.abs(dx) < 2 * Math.abs(dy)) return;
-    if (dx < 0) go(i); else back();
+    if (quiz) { if (dx < 0) button.click(); }
+    else if (dx < 0) go(i);
+    else back();
   }, { passive: true });
   document.addEventListener("touchcancel", function () { touch = null; }, { passive: true });
   function sync() {
     var k = fromHash();
-    if (k >= 0 && k !== shown) show(k);
+    if (k < 0 || (k === shown && !quiz)) return;
+    if (quiz) setQuiz(false);
+    show(k);
   }
   window.addEventListener("hashchange", sync);
   sync();
