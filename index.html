@@ -980,15 +980,16 @@
   randomButton.textContent = "\u21c4 random";
   randomButton.title = "jump to a language picked at random";
   randomButton.addEventListener("click", function () {
-    var k = Math.floor(Math.random() * (lines.length - 1));
-    go(shown >= 0 && k >= shown ? k + 1 : k);
+    var pool = [];
+    lines.forEach(function (line, k) { if (k !== shown && !links[k].classList.contains("off")) pool.push(k); });
+    if (pool.length) go(pool[Math.floor(Math.random() * pool.length)]);
   });
   then.appendChild(randomButton);
   playButton.setAttribute("aria-keyshortcuts", "Space");
   playButton.addEventListener("click", function () {
     var on = !playing;
     setPlaying(on);
-    if (on) go(i, true);
+    if (on) go(near(i, 1), true);
   });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && playing) setPlaying(false);
@@ -1179,13 +1180,20 @@
     copy.classList.add("ready");
     run.classList.add("ready");
     clearTimeout(playTimer);
-    if (playing) playTimer = setTimeout(function () { go(i, true); }, wantFull ? 3200 : 2000);
+    if (playing) playTimer = setTimeout(function () { go(near(i, 1), true); }, wantFull ? 3200 : 2000);
   }
 
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var i = Math.floor(Math.random() * lines.length);
   var timer;
 
+  function near(k, d) {
+    for (var n = 0; n < lines.length; n++) {
+      var j = ((k + n * d) % lines.length + lines.length) % lines.length;
+      if (!links[j].classList.contains("off")) return j;
+    }
+    return ((k % lines.length) + lines.length) % lines.length;
+  }
   function slug(k) { return lines[k][2] || lines[k][0].toLowerCase(); }
   function fromHash() {
     var h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
@@ -1317,7 +1325,7 @@
       else dots[line[0]].setAttribute("data-off", "");
     });
     findNote.textContent = !terms.length ? "" : !hits ? "nothing matches"
-      : hits + " of " + lines.length + " \u00b7 enter to " + (hits === 1 ? "go to it" : "step through them");
+      : hits + " of " + lines.length + " \u00b7 " + (hits === 1 ? "enter to go to it" : "enter, \u2192 and play step through them");
   }
   find.addEventListener("input", function () { setFind(find.value); });
   find.addEventListener("focus", function () { if (typing) stopTyping(); });
@@ -1591,7 +1599,7 @@
     : "\u2190 \u2192 keys step through languages, a letter key jumps to one, space plays or pauses";
   thenTitle = button.title;
   button.addEventListener("click", function () {
-    if (!quiz) go(i);
+    if (!quiz) go(near(i, 1));
     else if (revealed) ask();
     else reveal(false);
   });
@@ -1627,10 +1635,10 @@
       e.preventDefault();
       return;
     }
-    if (e.key === "ArrowRight") go(i);
+    if (e.key === "ArrowRight") go(near(i, 1));
     else if (e.key === "ArrowLeft") back();
-    else if (e.key === "Home") go(0);
-    else if (e.key === "End") go(lines.length - 1);
+    else if (e.key === "Home") go(near(0, 1));
+    else if (e.key === "End") go(near(lines.length - 1, -1));
     else if (e.key === " ") {
       if (e.target.closest && e.target.closest("button, a, input, select, textarea")) return;
       playButton.click();
@@ -1647,7 +1655,7 @@
     else return;
     e.preventDefault();
   });
-  function back() { go(shown < 0 ? i : (shown - 1 + lines.length) % lines.length); }
+  function back() { go(shown < 0 ? near(i, 1) : near(shown - 1, -1)); }
   var touch = null;
   document.addEventListener("touchstart", function (e) {
     var wide = e.target.closest && e.target.closest("code.full");
@@ -1661,7 +1669,7 @@
     touch = null;
     if (Math.abs(dx) < 50 || Math.abs(dx) < 2 * Math.abs(dy)) return;
     if (quiz) { if (dx < 0) button.click(); }
-    else if (dx < 0) go(i);
+    else if (dx < 0) go(near(i, 1));
     else back();
   }, { passive: true });
   document.addEventListener("touchcancel", function () { touch = null; }, { passive: true });
