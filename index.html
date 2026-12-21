@@ -478,7 +478,12 @@
     ["TeX", 'hello world \\bye'],
     ["D", 'writeln("hello world");'],
     ["PowerShell", 'Write-Output "hello world"'],
-    ["Raku", 'say "hello world"']
+    ["Raku", 'say "hello world"'],
+    ["APL", "\u2395\u2190'hello world'"],
+    ["Logo", 'print [hello world]'],
+    ["Modula-2", 'WriteString("hello world"); WriteLn;'],
+    ["MATLAB", 'disp("hello world")'],
+    ["Crystal", 'puts "hello world"']
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -495,7 +500,8 @@
     "Erlang": '-module(hello).\n-export([main/0]).\n\nmain() ->\n    io:format("hello world~n").',
     "Simula": 'Begin\n    OutText("hello world");\n    OutImage;\nEnd;',
     "Ada": 'with Ada.Text_IO;\n\nprocedure Hello is\nbegin\n   Ada.Text_IO.Put_Line ("hello world");\nend Hello;',
-    "D": 'import std.stdio;\n\nvoid main() {\n    writeln("hello world");\n}'
+    "D": 'import std.stdio;\n\nvoid main() {\n    writeln("hello world");\n}',
+    "Modula-2": 'MODULE hello;\nFROM InOut IMPORT WriteString, WriteLn;\nBEGIN\n  WriteString("hello world");\n  WriteLn\nEND hello.'
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -547,7 +553,12 @@
     "TeX": "pdftex hello.tex",
     "D": "dmd -run hello.d",
     "PowerShell": "pwsh hello.ps1",
-    "Raku": "raku hello.raku"
+    "Raku": "raku hello.raku",
+    "APL": "dyalogscript hello.apl",
+    "Logo": "ucblogo hello.lg",
+    "Modula-2": "gm2 hello.mod -o hello && ./hello",
+    "MATLAB": "octave hello.m",
+    "Crystal": "crystal run hello.cr"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -558,7 +569,8 @@
     "Fortran": 1957, "COBOL": 1959, "BASIC": 1964, "Pascal": 1970, "Clojure": 2007, "F#": 2005,
     "Nim": 2008, "ALGOL": 1958, "Smalltalk": 1972, "Prolog": 1972, "ML": 1973, "Objective-C": 1984,
     "Erlang": 1986, "Simula": 1967, "Scheme": 1975, "AWK": 1977, "Ada": 1980, "Tcl": 1988,
-    "Forth": 1970, "TeX": 1978, "D": 2001, "PowerShell": 2006, "Raku": 2015
+    "Forth": 1970, "TeX": 1978, "D": 2001, "PowerShell": 2006, "Raku": 2015,
+    "APL": 1966, "Logo": 1967, "Modula-2": 1978, "MATLAB": 1984, "Crystal": 2014
   };
   var makers = {
     "Python": "Guido van Rossum",
@@ -610,7 +622,12 @@
     "TeX": "Donald Knuth",
     "D": "Walter Bright",
     "PowerShell": "Jeffrey Snover",
-    "Raku": "Larry Wall"
+    "Raku": "Larry Wall",
+    "APL": "Kenneth Iverson",
+    "Logo": "Wally Feurzeig, Seymour Papert and Cynthia Solomon",
+    "Modula-2": "Niklaus Wirth",
+    "MATLAB": "Cleve Moler",
+    "Crystal": "Ary Borenszweig, Juan Wajnerman and Brian Cardiff"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -662,7 +679,12 @@
     "TeX": "a typesetting system whose macros turned out to be a programming language too",
     "D": "a fresh start on C++, with garbage collection and quick compiles",
     "PowerShell": "a shell whose pipes carry objects instead of text",
-    "Raku": "began as Perl 6, and took fifteen years to reach its first release"
+    "Raku": "began as Perl 6, and took fifteen years to reach its first release",
+    "APL": "a notation of its own symbols, where whole arrays are worked on at once without loops",
+    "Logo": "made so children could learn by steering a turtle around the floor",
+    "Modula-2": "Pascal's successor, with programs split into modules that are compiled separately",
+    "MATLAB": "a matrix laboratory, written so students could use linear algebra libraries without learning Fortran",
+    "Crystal": "Ruby-like syntax with static types, compiled to native code"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -714,7 +736,12 @@
     "TeX": "nearly every mathematics and physics paper, by way of LaTeX",
     "D": "the Tilix terminal, Weka's storage system and its own compiler",
     "PowerShell": "Windows system administration and Azure automation",
-    "Raku": "the Rakudo compiler, the zef package manager and the Cro web framework"
+    "Raku": "the Rakudo compiler, the zef package manager and the Cro web framework",
+    "APL": "IBM mainframes, trading desks and a famous one-line Game of Life",
+    "Logo": "turtle graphics, school computer labs and the roots of Scratch",
+    "Modula-2": "the Lilith workstation's operating system, 1980s university courses and the onboard software of Russian navigation satellites",
+    "MATLAB": "engineering courses, control systems and signal processing labs",
+    "Crystal": "the Invidious YouTube front end, the Kemal web framework and its own compiler"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -766,13 +793,18 @@
     "TeX": "the Greek word techne, art or craft, so the X is a chi",
     "D": "the letter after C, after starting out as the Mars programming language",
     "PowerShell": "what it is, a more powerful shell, after years under the code name Monad",
-    "Raku": "Rakudo, its main compiler, when Perl 6 was renamed in 2019"
+    "Raku": "Rakudo, its main compiler, when Perl 6 was renamed in 2019",
+    "APL": "A Programming Language, the title of Kenneth Iverson's 1962 book",
+    "Logo": "logos, the Greek for word, since it worked on words where others worked on numbers",
+    "Modula-2": "modular language, the second to carry the name",
+    "MATLAB": "matrix laboratory",
+    "Crystal": "crystal, after starting out under the name Joy"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
     "JavaScript": ["Java", "Scheme", "Lisp", "Perl", "AWK", "Python"],
     "C": ["ALGOL", "Fortran"],
-    "Go": ["C", "Pascal"],
+    "Go": ["C", "Pascal", "Modula-2"],
     "Rust": ["C++", "Haskell", "OCaml", "ML", "Erlang", "Scheme"],
     "Ruby": ["Perl", "Smalltalk", "Lisp", "Python"],
     "Java": ["C", "C++", "Objective-C", "Smalltalk", "Simula"],
@@ -780,7 +812,7 @@
     "PHP": ["Perl", "C", "C++", "Java", "Tcl"],
     "Swift": ["Objective-C", "C#", "Haskell", "Python", "Ruby", "Rust", "D"],
     "Kotlin": ["Java", "Scala", "C#"],
-    "Lua": ["C++", "Lisp", "Scheme"],
+    "Lua": ["C++", "Lisp", "Scheme", "Modula-2"],
     "Elixir": ["Erlang", "Ruby", "Clojure"],
     "Perl": ["C", "Shell", "AWK", "Lisp"],
     "TypeScript": ["JavaScript", "C#", "Java"],
@@ -789,7 +821,7 @@
     "C++": ["C", "Simula", "Ada"],
     "C#": ["C++", "Java", "Pascal"],
     "Scala": ["Java", "Haskell", "OCaml", "ML", "Erlang", "Lisp"],
-    "Julia": ["Fortran", "Lisp", "Python", "R", "Ruby"],
+    "Julia": ["Fortran", "Lisp", "MATLAB", "Python", "R", "Ruby"],
     "R": ["Lisp", "Scheme"],
     "Dart": ["Java", "JavaScript", "C#", "Smalltalk", "Erlang"],
     "BASIC": ["ALGOL", "Fortran"],
@@ -798,7 +830,7 @@
     "Nim": ["Python", "Pascal", "Ada", "Lisp", "C++"],
     "ALGOL": ["Fortran"],
     "Pascal": ["ALGOL"],
-    "Smalltalk": ["Lisp", "Simula"],
+    "Smalltalk": ["Lisp", "Simula", "Logo"],
     "ML": ["Lisp"],
     "Objective-C": ["C", "Smalltalk"],
     "Erlang": ["Prolog", "Lisp", "Smalltalk"],
@@ -810,7 +842,11 @@
     "Forth": ["Lisp"],
     "D": ["C", "C++", "C#", "Java", "Python", "Ruby"],
     "PowerShell": ["Shell", "Perl", "C#", "Tcl", "SQL"],
-    "Raku": ["Perl", "Haskell", "Ruby", "Smalltalk"]
+    "Raku": ["Perl", "Haskell", "Ruby", "Smalltalk"],
+    "Logo": ["Lisp"],
+    "Modula-2": ["Pascal", "ALGOL"],
+    "MATLAB": ["Fortran", "APL"],
+    "Crystal": ["Ruby", "Go", "Rust", "C#"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -825,7 +861,9 @@
     "Prolog": "% like this", "ML": "(* like this *)", "Objective-C": "// like this", "Erlang": "% like this",
     "Simula": "! like this;", "Scheme": "; like this", "AWK": "# like this", "Ada": "-- like this",
     "Tcl": "# like this", "Forth": "\\ like this", "TeX": "% like this", "D": "// like this",
-    "PowerShell": "# like this", "Raku": "# like this"
+    "PowerShell": "# like this", "Raku": "# like this",
+    "APL": "\u235d like this", "Logo": "; like this", "Modula-2": "(* like this *)", "MATLAB": "% like this",
+    "Crystal": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -877,7 +915,12 @@
     "TeX": '\\newcount\\n \\loop \\advance\\n 1 \\number\\n\\ \\ifnum\\n<3 \\repeat',
     "D": 'foreach (i; 1 .. 4) writeln(i);',
     "PowerShell": 'foreach ($i in 1..3) { $i }',
-    "Raku": 'say $_ for 1..3;'
+    "Raku": 'say $_ for 1..3;',
+    "APL": '\u2395\u2190\u236a\u23733',
+    "Logo": 'repeat 3 [print repcount]',
+    "Modula-2": 'FOR i := 1 TO 3 DO WriteInt(i, 1); WriteLn END;',
+    "MATLAB": 'for i = 1:3, disp(i), end',
+    "Crystal": '1.upto(3) { |i| puts i }'
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -929,7 +972,12 @@
     "TeX": "\\def\\greet#1{hello #1}",
     "D": 'void greet(string name) { writeln("hello ", name); }',
     "PowerShell": 'function Greet($name) { "hello $name" }',
-    "Raku": 'sub greet($name) { say "hello $name" }'
+    "Raku": 'sub greet($name) { say "hello $name" }',
+    "APL": "greet\u2190{\u2395\u2190'hello ',\u2375}",
+    "Logo": 'define "greet [[name] [print sentence "hello :name]]',
+    "Modula-2": 'PROCEDURE Greet(name: ARRAY OF CHAR); BEGIN WriteString("hello "); WriteString(name); WriteLn END Greet;',
+    "MATLAB": "greet = @(name) disp(['hello ' name]);",
+    "Crystal": 'def greet(name); puts "hello #{name}"; end'
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -947,7 +995,9 @@
     "Simula": "Simula", "Scheme": "Scheme_(programming_language)", "AWK": "AWK",
     "Ada": "Ada_(programming_language)", "Tcl": "Tcl",
     "Forth": "Forth_(programming_language)", "TeX": "TeX", "D": "D_(programming_language)",
-    "PowerShell": "PowerShell", "Raku": "Raku_(programming_language)"
+    "PowerShell": "PowerShell", "Raku": "Raku_(programming_language)",
+    "APL": "APL_(programming_language)", "Logo": "Logo_(programming_language)", "Modula-2": "Modula-2",
+    "MATLAB": "MATLAB", "Crystal": "Crystal_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -1193,6 +1243,7 @@
   function setFull(on) {
     var program = programs[lines[shown][0]];
     fullButton.hidden = !program;
+    typeButton.hidden = /[^ -~]/.test(lines[shown][1]);
     on = on && !!program;
     fullButton.textContent = on ? "one line" : "full program";
     fullButton.setAttribute("aria-pressed", on ? "true" : "false");
