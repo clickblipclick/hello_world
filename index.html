@@ -441,7 +441,12 @@
     ["Scheme", '(display "hello world")'],
     ["AWK", 'BEGIN { print "hello world" }'],
     ["Ada", 'Ada.Text_IO.Put_Line ("hello world");'],
-    ["Tcl", 'puts "hello world"']
+    ["Tcl", 'puts "hello world"'],
+    ["Forth", '.( hello world) cr'],
+    ["TeX", 'hello world \\bye'],
+    ["D", 'writeln("hello world");'],
+    ["PowerShell", 'Write-Output "hello world"'],
+    ["Raku", 'say "hello world"']
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -457,7 +462,8 @@
     "Objective-C": '#import <Foundation/Foundation.h>\n\nint main(void) {\n    @autoreleasepool {\n        NSLog(@"hello world");\n    }\n    return 0;\n}',
     "Erlang": '-module(hello).\n-export([main/0]).\n\nmain() ->\n    io:format("hello world~n").',
     "Simula": 'Begin\n    OutText("hello world");\n    OutImage;\nEnd;',
-    "Ada": 'with Ada.Text_IO;\n\nprocedure Hello is\nbegin\n   Ada.Text_IO.Put_Line ("hello world");\nend Hello;'
+    "Ada": 'with Ada.Text_IO;\n\nprocedure Hello is\nbegin\n   Ada.Text_IO.Put_Line ("hello world");\nend Hello;',
+    "D": 'import std.stdio;\n\nvoid main() {\n    writeln("hello world");\n}'
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -504,7 +510,12 @@
     "Scheme": "guile hello.scm",
     "AWK": "awk -f hello.awk",
     "Ada": "gnatmake hello.adb && ./hello",
-    "Tcl": "tclsh hello.tcl"
+    "Tcl": "tclsh hello.tcl",
+    "Forth": "gforth hello.fs -e bye",
+    "TeX": "pdftex hello.tex",
+    "D": "dmd -run hello.d",
+    "PowerShell": "pwsh hello.ps1",
+    "Raku": "raku hello.raku"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -514,7 +525,8 @@
     "Julia": 2012, "R": 1993, "Dart": 2011,
     "Fortran": 1957, "COBOL": 1959, "BASIC": 1964, "Pascal": 1970, "Clojure": 2007, "F#": 2005,
     "Nim": 2008, "ALGOL": 1958, "Smalltalk": 1972, "Prolog": 1972, "ML": 1973, "Objective-C": 1984,
-    "Erlang": 1986, "Simula": 1967, "Scheme": 1975, "AWK": 1977, "Ada": 1980, "Tcl": 1988
+    "Erlang": 1986, "Simula": 1967, "Scheme": 1975, "AWK": 1977, "Ada": 1980, "Tcl": 1988,
+    "Forth": 1970, "TeX": 1978, "D": 2001, "PowerShell": 2006, "Raku": 2015
   };
   var makers = {
     "Python": "Guido van Rossum",
@@ -561,7 +573,12 @@
     "Scheme": "Guy Steele and Gerald Sussman",
     "AWK": "Alfred Aho, Peter Weinberger and Brian Kernighan",
     "Ada": "Jean Ichbiah and his team at CII Honeywell Bull",
-    "Tcl": "John Ousterhout"
+    "Tcl": "John Ousterhout",
+    "Forth": "Charles Moore",
+    "TeX": "Donald Knuth",
+    "D": "Walter Bright",
+    "PowerShell": "Jeffrey Snover",
+    "Raku": "Larry Wall"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -608,7 +625,12 @@
     "Scheme": "a minimal Lisp with lexical scope, and a classic first language for teaching",
     "AWK": "pattern and action pairs run over each line of text, made for quick one-liners",
     "Ada": "commissioned by the US Department of Defense for software that must not fail",
-    "Tcl": "a tool command language where everything is a string, made for embedding"
+    "Tcl": "a tool command language where everything is a string, made for embedding",
+    "Forth": "words that push and pop a stack, in a system small enough to fit in a few kilobytes",
+    "TeX": "a typesetting system whose macros turned out to be a programming language too",
+    "D": "a fresh start on C++, with garbage collection and quick compiles",
+    "PowerShell": "a shell whose pipes carry objects instead of text",
+    "Raku": "began as Perl 6, and took fifteen years to reach its first release"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -655,7 +677,12 @@
     "Scheme": "GIMP's Script-Fu, GNU Guix and the textbook Structure and Interpretation of Computer Programs",
     "AWK": "shell one-liners and log-crunching scripts everywhere",
     "Ada": "the Boeing 777's flight software, Paris M\u00e9tro line 14 and air traffic control",
-    "Tcl": "the Tk toolkit, Expect and SQLite's test suite"
+    "Tcl": "the Tk toolkit, Expect and SQLite's test suite",
+    "Forth": "Open Firmware on Sun workstations and PowerPC Macs, and instruments aboard spacecraft",
+    "TeX": "nearly every mathematics and physics paper, by way of LaTeX",
+    "D": "the Tilix terminal, Weka's storage system and its own compiler",
+    "PowerShell": "Windows system administration and Azure automation",
+    "Raku": "the Rakudo compiler, the zef package manager and the Cro web framework"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -702,7 +729,12 @@
     "Scheme": "Schemer, cut short by a file system that allowed only six characters",
     "AWK": "the initials of its authors, Aho, Weinberger and Kernighan",
     "Ada": "Ada Lovelace, who published the first program for Babbage's Analytical Engine in 1843",
-    "Tcl": "tool command language, and pronounced tickle"
+    "Tcl": "tool command language, and pronounced tickle",
+    "Forth": "fourth, cut short by an IBM 1130 that allowed only five-character names",
+    "TeX": "the Greek word techne, art or craft, so the X is a chi",
+    "D": "the letter after C, after starting out as the Mars programming language",
+    "PowerShell": "what it is, a more powerful shell, after years under the code name Monad",
+    "Raku": "Rakudo, its main compiler, when Perl 6 was renamed in 2019"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
@@ -714,7 +746,7 @@
     "Java": ["C", "C++", "Objective-C", "Smalltalk", "Simula"],
     "Haskell": ["ML", "Lisp", "Scheme"],
     "PHP": ["Perl", "C", "C++", "Java", "Tcl"],
-    "Swift": ["Objective-C", "C#", "Haskell", "Python", "Ruby", "Rust"],
+    "Swift": ["Objective-C", "C#", "Haskell", "Python", "Ruby", "Rust", "D"],
     "Kotlin": ["Java", "Scala", "C#"],
     "Lua": ["C++", "Lisp", "Scheme"],
     "Elixir": ["Erlang", "Ruby", "Clojure"],
@@ -742,7 +774,11 @@
     "Scheme": ["Lisp", "ALGOL"],
     "AWK": ["C"],
     "Ada": ["Pascal", "ALGOL", "Simula"],
-    "Tcl": ["Shell", "Lisp", "AWK"]
+    "Tcl": ["Shell", "Lisp", "AWK"],
+    "Forth": ["Lisp"],
+    "D": ["C", "C++", "C#", "Java", "Python", "Ruby"],
+    "PowerShell": ["Shell", "Perl", "C#", "Tcl", "SQL"],
+    "Raku": ["Perl", "Haskell", "Ruby", "Smalltalk"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -756,7 +792,8 @@
     "F#": "// like this", "Nim": "# like this", "ALGOL": "# like this #", "Smalltalk": '"like this"',
     "Prolog": "% like this", "ML": "(* like this *)", "Objective-C": "// like this", "Erlang": "% like this",
     "Simula": "! like this;", "Scheme": "; like this", "AWK": "# like this", "Ada": "-- like this",
-    "Tcl": "# like this"
+    "Tcl": "# like this", "Forth": "\\ like this", "TeX": "% like this", "D": "// like this",
+    "PowerShell": "# like this", "Raku": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -803,7 +840,12 @@
     "Scheme": '(do ((i 1 (+ i 1))) ((> i 3)) (display i) (newline))',
     "AWK": 'BEGIN { for (i = 1; i <= 3; i++) print i }',
     "Ada": "for I in 1 .. 3 loop Ada.Text_IO.Put_Line (I'Image); end loop;",
-    "Tcl": 'for {set i 1} {$i <= 3} {incr i} { puts $i }'
+    "Tcl": 'for {set i 1} {$i <= 3} {incr i} { puts $i }',
+    "Forth": ': three 4 1 do i . loop ; three',
+    "TeX": '\\newcount\\n \\loop \\advance\\n 1 \\number\\n\\ \\ifnum\\n<3 \\repeat',
+    "D": 'foreach (i; 1 .. 4) writeln(i);',
+    "PowerShell": 'foreach ($i in 1..3) { $i }',
+    "Raku": 'say $_ for 1..3;'
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -819,7 +861,9 @@
     "ALGOL": "ALGOL", "Smalltalk": "Smalltalk", "Prolog": "Prolog", "ML": "ML_(programming_language)",
     "Objective-C": "Objective-C", "Erlang": "Erlang_(programming_language)",
     "Simula": "Simula", "Scheme": "Scheme_(programming_language)", "AWK": "AWK",
-    "Ada": "Ada_(programming_language)", "Tcl": "Tcl"
+    "Ada": "Ada_(programming_language)", "Tcl": "Tcl",
+    "Forth": "Forth_(programming_language)", "TeX": "TeX", "D": "D_(programming_language)",
+    "PowerShell": "PowerShell", "Raku": "Raku_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
