@@ -297,6 +297,14 @@
     border-radius: 6px;
     transition: color 0.15s;
   }
+  .langs a code { display: none; font: inherit; letter-spacing: 0; color: var(--fg); overflow-wrap: anywhere; }
+  .langs a code .str { color: var(--accent); }
+  main:not(.quiz) .langs.all { display: grid; grid-template-columns: auto minmax(0, auto); gap: 0; max-width: 100%; text-align: left; }
+  main:not(.quiz) .langs.all a { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: 1.2em; align-items: baseline; padding: 0.3em 0.55em; }
+  main:not(.quiz) .langs.all a span { text-align: right; }
+  main:not(.quiz) .langs.all a code { display: block; opacity: 0.85; }
+  main:not(.quiz) .langs.all a::after { content: none; }
+  .quiz .order .every { display: none; }
   .langs.notes a::after { content: " " attr(data-note); font-size: 0.85em; opacity: 0.65; }
   .langs a:hover { color: var(--accent); }
   .langs a[aria-current] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
@@ -1011,10 +1019,23 @@
   var links = lines.map(function (line, k) {
     var a = document.createElement("a");
     a.href = "#" + slug(k);
-    a.textContent = line[0];
+    var label = document.createElement("span");
+    label.textContent = line[0];
+    a.appendChild(label);
+    var snippet = document.createElement("code");
+    var at = line[1].indexOf("hello world");
+    var str = document.createElement("span");
+    str.className = "str";
+    str.textContent = "hello world";
+    snippet.appendChild(document.createTextNode(line[1].slice(0, at)));
+    snippet.appendChild(str);
+    snippet.appendChild(document.createTextNode(line[1].slice(at + 11)));
+    a.appendChild(snippet);
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      if (quiz) guess(links.indexOf(a)); else go(links.indexOf(a));
+      if (quiz) { guess(links.indexOf(a)); return; }
+      go(links.indexOf(a));
+      if (every && out.getBoundingClientRect().top < 0) out.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
     });
     peek(a, line[0]);
     document.getElementById("langs").appendChild(a);
@@ -1131,6 +1152,24 @@
   orderButton.addEventListener("click", function () {
     setOrder(order = orderNames[(orderNames.indexOf(order) + 1) % orderNames.length]);
     try { localStorage.setItem("order", order); } catch (e) {}
+  });
+  var every = false;
+  var everyButton = document.createElement("button");
+  everyButton.type = "button";
+  everyButton.className = "every";
+  document.getElementById("order").appendChild(everyButton);
+  function setEvery(on) {
+    every = on;
+    document.getElementById("langs").classList.toggle("all", on);
+    everyButton.textContent = on ? "\u2261 just the names" : "\u2261 every hello world";
+    everyButton.title = on ? "list the languages by name only" : "list every language with its hello world beside it, to compare them at a glance";
+    everyButton.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  try { every = localStorage.getItem("every") === "1"; } catch (e) {}
+  setEvery(every);
+  everyButton.addEventListener("click", function () {
+    setEvery(!every);
+    try { localStorage.setItem("every", every ? "1" : "0"); } catch (e) {}
   });
 
   function show(k) {
