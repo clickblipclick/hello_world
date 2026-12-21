@@ -135,7 +135,7 @@
     opacity: 0.85;
     text-wrap: balance;
   }
-  .found {
+  .found, .named {
     margin: 0.2em 0 0;
     min-height: 1.5em;
     font-size: clamp(0.7rem, 2vw, 0.85rem);
@@ -144,6 +144,7 @@
     text-wrap: balance;
   }
   .found + .by { margin-top: 0.2em; }
+  .named { margin-top: 0.2em; }
   .note {
     margin: 0.2em 0 0;
     min-height: 1.5em;
@@ -333,7 +334,7 @@
   }
   .order button + button { margin-left: -0.4em; }
   .quiz .then button + button, .quiz .hint { display: none; }
-  .quiz:not(.revealed) .about, .quiz:not(.revealed) .found, .quiz:not(.revealed) .by, .quiz:not(.revealed) .kin, .quiz:not(.revealed) .note, .quiz:not(.revealed) .loop,
+  .quiz:not(.revealed) .about, .quiz:not(.revealed) .found, .quiz:not(.revealed) .by, .quiz:not(.revealed) .named, .quiz:not(.revealed) .kin, .quiz:not(.revealed) .note, .quiz:not(.revealed) .loop,
   .quiz:not(.revealed) .run, .quiz:not(.revealed) .copy, .quiz:not(.revealed) .era { visibility: hidden; }
   .langs a.miss { text-decoration: line-through; opacity: 0.45; pointer-events: none; }
   @keyframes blink { 50% { opacity: 0; } }
@@ -351,6 +352,7 @@
   <p class="about" id="about"></p>
   <p class="found" id="found"></p>
   <p class="by" id="by"></p>
+  <p class="named" id="named"></p>
   <p class="kin" id="kin"></p>
   <p class="note" id="note"></p>
   <p class="loop" id="loop"></p>
@@ -573,7 +575,7 @@
     "Erlang": "built at Ericsson for telephone switches that must never go down",
     "Simula": "written for simulations, and the first language with classes and objects",
     "Scheme": "a minimal Lisp with lexical scope, and a classic first language for teaching",
-    "AWK": "pattern and action pairs run over each line of text, and named after its authors",
+    "AWK": "pattern and action pairs run over each line of text, made for quick one-liners",
     "Ada": "commissioned by the US Department of Defense for software that must not fail",
     "Tcl": "a tool command language where everything is a string, made for embedding"
   };
@@ -623,6 +625,53 @@
     "AWK": "shell one-liners and log-crunching scripts everywhere",
     "Ada": "the Boeing 777's flight software, Paris M\u00e9tro line 14 and air traffic control",
     "Tcl": "the Tk toolkit, Expect and SQLite's test suite"
+  };
+  var names = {
+    "Python": "Monty Python's Flying Circus, not the snake",
+    "JavaScript": "Java, as a marketing move, after first shipping as Mocha and then LiveScript",
+    "C": "the letter after B, the language it replaced",
+    "Go": "the verb, because it is short and easy to type",
+    "Rust": "the rust fungi, which are remarkably hard to kill",
+    "Ruby": "the gemstone, as a nod to Perl",
+    "Shell": "the outer layer that wraps around the kernel of an operating system",
+    "Java": "Java coffee, after the first name, Oak, turned out to be taken",
+    "Haskell": "the logician Haskell Curry, who also gave his name to currying",
+    "SQL": "Structured Query Language, shortened from SEQUEL over a trademark",
+    "Lisp": "list processor, since everything in it is a list",
+    "HTML": "HyperText Markup Language",
+    "PHP": "PHP: Hypertext Preprocessor, an acronym that contains itself",
+    "Swift": "the fast-flying bird in its logo",
+    "Kotlin": "Kotlin Island near St Petersburg, the way Java is named after an island too",
+    "Lua": "the Portuguese word for moon",
+    "Elixir": "the alchemists' potion, a drop of which is its logo",
+    "Perl": "the pearl of great price, minus a letter because a language called PEARL already existed",
+    "TypeScript": "JavaScript, with the types put in front",
+    "OCaml": "Objective Caml, where Caml was the Categorical Abstract Machine Language",
+    "Zig": "nothing at all, just a short word that no other project was using",
+    "C++": "C's own increment operator, making it one more than C",
+    "C#": "the musical note C sharp, a semitone above C",
+    "Scala": "scalable language, and the Italian word for a staircase",
+    "Julia": "no one in particular, it just seemed like a pretty name",
+    "R": "the first letter of Ross and Robert, and the letter before S, the language it follows",
+    "Dart": "a small, fast thing with a point, after starting out under the codename Dash",
+    "Fortran": "formula translation",
+    "COBOL": "Common Business-Oriented Language",
+    "BASIC": "Beginner's All-purpose Symbolic Instruction Code",
+    "Pascal": "Blaise Pascal, who built a mechanical calculator in the 1640s",
+    "Clojure": "closure, respelled with a j for Java",
+    "F#": "C#, with an F for functional",
+    "Nim": "Nimrod, its original name, shortened in 2014",
+    "ALGOL": "algorithmic language",
+    "Smalltalk": "small talk, a name modest enough that anything it did would be a pleasant surprise",
+    "Prolog": "programmation en logique, French for programming in logic",
+    "ML": "meta language, a language for talking about another language",
+    "Objective-C": "C, with objects added",
+    "Erlang": "the Danish mathematician Agner Krarup Erlang, and it also reads as Ericsson language",
+    "Simula": "simulation language",
+    "Scheme": "Schemer, cut short by a file system that allowed only six characters",
+    "AWK": "the initials of its authors, Aho, Weinberger and Kernighan",
+    "Ada": "Ada Lovelace, who published the first program for Babbage's Analytical Engine in 1843",
+    "Tcl": "tool command language, and pronounced tickle"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
@@ -744,6 +793,7 @@
   var by = document.getElementById("by");
   var about = document.getElementById("about");
   var found = document.getElementById("found");
+  var named = document.getElementById("named");
   var kin = document.getElementById("kin");
   var note = document.getElementById("note");
   var loop = document.getElementById("loop");
@@ -1109,6 +1159,7 @@
     more.textContent = "read more \u2197";
     more.title = "read about " + line[0] + " on Wikipedia";
     by.appendChild(more);
+    named.textContent = "named after " + names[line[0]];
     showKin(line[0]);
     note.textContent = "a comment is written ";
     var remark = document.createElement("code");
