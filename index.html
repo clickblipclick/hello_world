@@ -152,6 +152,15 @@
     color: var(--muted);
   }
   .note code { font: inherit; color: var(--fg); opacity: 0.85; white-space: pre; }
+  .loop {
+    margin: 0.2em 0 0;
+    min-height: 3em;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    line-height: 1.5;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+  .loop code { font: inherit; color: var(--fg); opacity: 0.85; overflow-wrap: anywhere; }
   .by a {
     color: inherit;
     text-decoration: underline;
@@ -324,7 +333,7 @@
   }
   .order button + button { margin-left: -0.4em; }
   .quiz .then button + button, .quiz .hint { display: none; }
-  .quiz:not(.revealed) .about, .quiz:not(.revealed) .found, .quiz:not(.revealed) .by, .quiz:not(.revealed) .kin, .quiz:not(.revealed) .note,
+  .quiz:not(.revealed) .about, .quiz:not(.revealed) .found, .quiz:not(.revealed) .by, .quiz:not(.revealed) .kin, .quiz:not(.revealed) .note, .quiz:not(.revealed) .loop,
   .quiz:not(.revealed) .run, .quiz:not(.revealed) .copy, .quiz:not(.revealed) .era { visibility: hidden; }
   .langs a.miss { text-decoration: line-through; opacity: 0.45; pointer-events: none; }
   @keyframes blink { 50% { opacity: 0; } }
@@ -344,6 +353,7 @@
   <p class="by" id="by"></p>
   <p class="kin" id="kin"></p>
   <p class="note" id="note"></p>
+  <p class="loop" id="loop"></p>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
   <div class="era" id="era" aria-hidden="true"></div>
@@ -668,6 +678,53 @@
     "Simula": "! like this;", "Scheme": "; like this", "AWK": "# like this", "Ada": "-- like this",
     "Tcl": "# like this"
   };
+  var loops = {
+    "Python": 'for i in range(1, 4): print(i)',
+    "JavaScript": 'for (let i = 1; i <= 3; i++) console.log(i);',
+    "C": 'for (int i = 1; i <= 3; i++) printf("%d\\n", i);',
+    "Go": 'for i := 1; i <= 3; i++ { fmt.Println(i) }',
+    "Rust": 'for i in 1..=3 { println!("{i}"); }',
+    "Ruby": '1.upto(3) { |i| puts i }',
+    "Shell": 'for i in 1 2 3; do echo "$i"; done',
+    "Java": 'for (int i = 1; i <= 3; i++) System.out.println(i);',
+    "Haskell": 'main = mapM_ print [1..3]',
+    "SQL": 'SELECT value FROM generate_series(1, 3);',
+    "Lisp": '(loop for i from 1 to 3 do (print i))',
+    "HTML": '<ol><li></li><li></li><li></li></ol>',
+    "PHP": '<?php foreach (range(1, 3) as $i) echo "$i\\n";',
+    "Swift": 'for i in 1...3 { print(i) }',
+    "Kotlin": 'fun main() { for (i in 1..3) println(i) }',
+    "Lua": 'for i = 1, 3 do print(i) end',
+    "Elixir": 'for i <- 1..3, do: IO.puts(i)',
+    "Perl": 'print "$_\\n" for 1..3;',
+    "TypeScript": 'for (let i: number = 1; i <= 3; i++) console.log(i);',
+    "OCaml": 'for i = 1 to 3 do Printf.printf "%d\\n" i done',
+    "Zig": 'for (1..4) |i| std.debug.print("{d}\\n", .{i});',
+    "C++": 'for (int i = 1; i <= 3; i++) std::cout << i << "\\n";',
+    "C#": 'for (int i = 1; i <= 3; i++) Console.WriteLine(i);',
+    "Scala": '@main def count() = for i <- 1 to 3 do println(i)',
+    "Julia": 'for i in 1:3 println(i) end',
+    "R": 'for (i in 1:3) cat(i, "\\n")',
+    "Dart": 'void main() { for (var i = 1; i <= 3; i++) print(i); }',
+    "Fortran": 'do i = 1, 3; print *, i; end do',
+    "COBOL": 'PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3 DISPLAY I END-PERFORM.',
+    "BASIC": '10 FOR I = 1 TO 3: PRINT I: NEXT I',
+    "Pascal": 'for i := 1 to 3 do writeln(i);',
+    "Clojure": '(doseq [i (range 1 4)] (println i))',
+    "F#": 'for i in 1..3 do printfn "%d" i',
+    "Nim": 'for i in 1..3: echo i',
+    "ALGOL": 'FOR i TO 3 DO print((i, newline)) OD',
+    "Smalltalk": '1 to: 3 do: [:i | Transcript showCr: i printString].',
+    "Prolog": ':- forall(between(1, 3, I), (write(I), nl)).',
+    "ML": 'List.app (fn i => print (Int.toString i ^ "\\n")) [1, 2, 3];',
+    "Objective-C": 'for (int i = 1; i <= 3; i++) NSLog(@"%d", i);',
+    "Erlang": '[io:format("~p~n", [I]) || I <- lists:seq(1, 3)].',
+    "Simula": 'for i := 1 step 1 until 3 do begin OutInt(i, 1); OutImage; end;',
+    "Scheme": '(do ((i 1 (+ i 1))) ((> i 3)) (display i) (newline))',
+    "AWK": 'BEGIN { for (i = 1; i <= 3; i++) print i }',
+    "Ada": "for I in 1 .. 3 loop Ada.Text_IO.Put_Line (I'Image); end loop;",
+    "Tcl": 'for {set i 1} {$i <= 3} {incr i} { puts $i }'
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -689,6 +746,7 @@
   var found = document.getElementById("found");
   var kin = document.getElementById("kin");
   var note = document.getElementById("note");
+  var loop = document.getElementById("loop");
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
     return -1;
@@ -1056,6 +1114,10 @@
     var remark = document.createElement("code");
     remark.textContent = comments[line[0]];
     note.appendChild(remark);
+    loop.textContent = "and then, counting to three is ";
+    var counting = document.createElement("code");
+    counting.textContent = loops[line[0]];
+    loop.appendChild(counting);
     code = document.createElement("code");
     if (full) code.className = "full";
     out.appendChild(lang);
