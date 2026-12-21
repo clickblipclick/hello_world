@@ -216,13 +216,42 @@
   .copy button[hidden] { display: none; }
   .copy button:hover { color: var(--accent); }
   .copy button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .era {
+    max-width: 36em;
+    margin: 2em auto 0;
+    padding: 0 0.6em;
+    font-size: clamp(0.6rem, 1.7vw, 0.7rem);
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .era div {
+    position: relative;
+    height: 38px;
+    margin: 0 3px;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  }
+  .era a {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: currentColor;
+    color: inherit;
+    opacity: 0.55;
+    transition: color 0.15s, opacity 0.15s, transform 0.15s;
+  }
+  .era a::before { content: ""; position: absolute; inset: -1px -2px; }
+  .era a:hover { color: var(--accent); opacity: 1; }
+  .era a.on { color: var(--accent); opacity: 1; transform: scale(1.6); }
+  .era p { display: flex; justify-content: space-between; margin: 0.5em 0 0; }
   .langs {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.1em 0.2em;
     max-width: 36em;
-    margin: 2.2em auto 0;
+    margin: 1.2em auto 0;
     font-size: clamp(0.7rem, 2vw, 0.85rem);
     letter-spacing: 0.04em;
   }
@@ -260,6 +289,7 @@
     margin: 1.6em 0 0;
     font-size: clamp(0.65rem, 1.8vw, 0.75rem);
     letter-spacing: 0.06em;
+    line-height: 2.2;
     color: var(--muted);
   }
   .hint:empty { display: none; }
@@ -273,6 +303,7 @@
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .cursor { animation: none; }
+    .era a { transition: none; }
   }
 </style>
 </head>
@@ -286,6 +317,7 @@
   <p class="kin" id="kin"></p>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
+  <div class="era" id="era" aria-hidden="true"></div>
   <nav class="langs" id="langs" aria-label="Languages"></nav>
   <p class="order" id="order"></p>
   <p class="hint" id="hint"></p>
@@ -746,6 +778,38 @@
 
   var count;
   var listed = lines.slice();
+  var dots = {};
+  var dot = null;
+  (function () {
+    var era = document.getElementById("era");
+    var plot = document.createElement("div");
+    var ends = document.createElement("p");
+    var all = listed.map(function (line) { return years[line[0]]; });
+    var first = Math.min.apply(null, all);
+    var last = Math.max.apply(null, all);
+    var stack = {};
+    listed.forEach(function (line) {
+      var name = line[0];
+      var year = years[name];
+      var a = document.createElement("a");
+      stack[year] = (stack[year] || 0) + 1;
+      a.href = "#" + slug(index(name));
+      a.tabIndex = -1;
+      a.title = name + " \u00b7 " + year;
+      a.style.left = (year - first) / (last - first) * 100 + "%";
+      a.style.bottom = stack[year] * 8 - 4 + "px";
+      a.addEventListener("click", function (e) { e.preventDefault(); go(index(name)); });
+      plot.appendChild(a);
+      dots[name] = a;
+    });
+    [first, last].forEach(function (year) {
+      var span = document.createElement("span");
+      span.textContent = year;
+      ends.appendChild(span);
+    });
+    era.appendChild(plot);
+    era.appendChild(ends);
+  })();
   var orderButton = document.createElement("button");
   orderButton.type = "button";
   document.getElementById("order").appendChild(orderButton);
@@ -780,6 +844,9 @@
     if (shown >= 0) links[shown].removeAttribute("aria-current");
     links[k].setAttribute("aria-current", "true");
     shown = k;
+    if (dot) dot.className = "";
+    dot = dots[line[0]];
+    dot.className = "on";
     i = (k + 1) % lines.length;
     clearInterval(timer);
     clearTimeout(playTimer);
