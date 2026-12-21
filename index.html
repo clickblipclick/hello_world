@@ -135,7 +135,15 @@
     opacity: 0.85;
     text-wrap: balance;
   }
-  .about + .by { margin-top: 0.2em; }
+  .found {
+    margin: 0.2em 0 0;
+    min-height: 1.5em;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    line-height: 1.5;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+  .found + .by { margin-top: 0.2em; }
   .by a {
     color: inherit;
     text-decoration: underline;
@@ -308,7 +316,7 @@
   }
   .order button + button { margin-left: -0.4em; }
   .quiz .then button + button, .quiz .hint { display: none; }
-  .quiz:not(.revealed) .about, .quiz:not(.revealed) .by, .quiz:not(.revealed) .kin,
+  .quiz:not(.revealed) .about, .quiz:not(.revealed) .found, .quiz:not(.revealed) .by, .quiz:not(.revealed) .kin,
   .quiz:not(.revealed) .run, .quiz:not(.revealed) .copy, .quiz:not(.revealed) .era { visibility: hidden; }
   .langs a.miss { text-decoration: line-through; opacity: 0.45; pointer-events: none; }
   @keyframes blink { 50% { opacity: 0; } }
@@ -324,6 +332,7 @@
   <p class="then" id="then">and then&hellip;</p>
   <p class="out" id="out" aria-live="polite"></p>
   <p class="about" id="about"></p>
+  <p class="found" id="found"></p>
   <p class="by" id="by"></p>
   <p class="kin" id="kin"></p>
   <p class="run" id="run"></p>
@@ -549,6 +558,53 @@
     "Ada": "commissioned by the US Department of Defense for software that must not fail",
     "Tcl": "a tool command language where everything is a string, made for embedding"
   };
+  var founds = {
+    "Python": "Instagram, Dropbox and most machine learning research",
+    "JavaScript": "every web app, Node.js servers and the packages on npm",
+    "C": "Linux, Git and SQLite",
+    "Go": "Docker, Kubernetes and Terraform",
+    "Rust": "ripgrep, Firefox's CSS engine and newer parts of the Linux kernel",
+    "Ruby": "Rails, Homebrew and the first version of Twitter",
+    "Shell": "install scripts, build pipelines and the startup files in your home directory",
+    "Java": "Minecraft, Elasticsearch and most Android apps before Kotlin",
+    "Haskell": "pandoc, ShellCheck and the xmonad window manager",
+    "SQL": "PostgreSQL, MySQL, SQLite and nearly every app with a database",
+    "Lisp": "Emacs, AutoCAD scripts and the early decades of AI research",
+    "HTML": "every web page, including this one",
+    "PHP": "WordPress, Wikipedia and the first version of Facebook",
+    "Swift": "most new iPhone and Mac apps, and the Vapor web framework",
+    "Kotlin": "most new Android apps, Gradle build scripts and the Ktor framework",
+    "Lua": "World of Warcraft add-ons, Roblox games and Neovim configs",
+    "Elixir": "Discord's chat backend, the Phoenix framework and Livebook",
+    "Perl": "Slashdot, Bugzilla and decades of sysadmin scripts",
+    "TypeScript": "VS Code, Angular and most large web front ends",
+    "OCaml": "the first Rust compiler, the Rocq proof assistant and Jane Street's trading systems",
+    "Zig": "Bun, TigerBeetle and the Ghostty terminal",
+    "C++": "Chrome, Unreal Engine and LLVM",
+    "C#": "Stack Overflow, Terraria and Unity games like Hollow Knight",
+    "Scala": "Apache Spark, Apache Kafka and Akka",
+    "Julia": "climate models, drug trial simulations and Pluto notebooks",
+    "R": "ggplot2, Shiny dashboards and a great many statistics papers",
+    "Dart": "Flutter, and the phone apps built with it",
+    "Fortran": "LAPACK, weather forecasts and climate models",
+    "COBOL": "bank ledgers, payroll runs and government benefit systems",
+    "BASIC": "The Oregon Trail, Hunt the Wumpus and a generation of type-in games",
+    "Pascal": "the first Photoshop, early Macintosh apps and, as Delphi, the Skype client",
+    "Clojure": "Datomic, Metabase and Nubank's banking systems",
+    "F#": "financial models, the Fable compiler and the Paket package manager",
+    "Nim": "its own compiler, the Nitter front end and the Nimbus Ethereum client",
+    "ALGOL": "the Burroughs mainframe operating system and decades of published algorithms",
+    "Smalltalk": "the Xerox Alto's windows, Squeak and the first versions of Scratch",
+    "Prolog": "IBM Watson's language parsing, the first Erlang interpreter and logic courses",
+    "ML": "the LCF, HOL and Isabelle theorem provers",
+    "Objective-C": "NeXTSTEP, Mac OS X's Cocoa and the first wave of iPhone apps",
+    "Erlang": "WhatsApp, RabbitMQ and Ericsson's telephone switches",
+    "Simula": "early simulation studies and decades of Scandinavian university courses",
+    "Scheme": "GIMP's Script-Fu, GNU Guix and the textbook Structure and Interpretation of Computer Programs",
+    "AWK": "shell one-liners and log-crunching scripts everywhere",
+    "Ada": "the Boeing 777's flight software, Paris M\u00e9tro line 14 and air traffic control",
+    "Tcl": "the Tk toolkit, Expect and SQLite's test suite"
+  };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
     "JavaScript": ["Java", "Scheme", "Lisp", "Perl", "AWK", "Python"],
@@ -607,6 +663,7 @@
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
+  var found = document.getElementById("found");
   var kin = document.getElementById("kin");
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
@@ -948,6 +1005,7 @@
     caption();
     var age = new Date().getFullYear() - years[line[0]];
     about.textContent = abouts[line[0]];
+    found.textContent = "found in " + founds[line[0]];
     by.textContent = "created by " + makers[line[0]] + " \u00b7 " + age + (age === 1 ? " year ago" : " years ago") + " \u00b7 ";
     var more = document.createElement("a");
     more.href = "https://en.wikipedia.org/wiki/" + wikis[line[0]];
