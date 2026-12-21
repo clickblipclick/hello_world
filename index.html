@@ -417,6 +417,7 @@
     <p class="note" id="note"></p>
     <p class="loop" id="loop"></p>
     <p class="loop" id="greet"></p>
+    <p class="loop" id="pick"></p>
   </div>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
@@ -979,6 +980,63 @@
     "MATLAB": "greet = @(name) disp(['hello ' name]);",
     "Crystal": 'def greet(name); puts "hello #{name}"; end'
   };
+  var picks = {
+    "Python": 'print("big" if n > 9 else "small")',
+    "JavaScript": 'console.log(n > 9 ? "big" : "small");',
+    "C": 'puts(n > 9 ? "big" : "small");',
+    "Go": 'if n > 9 { fmt.Println("big") } else { fmt.Println("small") }',
+    "Rust": 'println!("{}", if n > 9 { "big" } else { "small" });',
+    "Ruby": 'puts n > 9 ? "big" : "small"',
+    "Shell": 'if [ "$n" -gt 9 ]; then echo big; else echo small; fi',
+    "Java": 'System.out.println(n > 9 ? "big" : "small");',
+    "Haskell": 'putStrLn (if n > 9 then "big" else "small")',
+    "SQL": "SELECT CASE WHEN n > 9 THEN 'big' ELSE 'small' END FROM numbers;",
+    "Lisp": '(print (if (> n 9) "big" "small"))',
+    "HTML": '<picture><source media="(min-width: 900px)" srcset="big.png"><img src="small.png" alt=""></picture>',
+    "PHP": '<?php echo $n > 9 ? "big" : "small";',
+    "Swift": 'print(n > 9 ? "big" : "small")',
+    "Kotlin": 'println(if (n > 9) "big" else "small")',
+    "Lua": 'print(n > 9 and "big" or "small")',
+    "Elixir": 'IO.puts(if n > 9, do: "big", else: "small")',
+    "Perl": 'print $n > 9 ? "big\\n" : "small\\n";',
+    "TypeScript": 'const size: "big" | "small" = n > 9 ? "big" : "small";',
+    "OCaml": 'print_endline (if n > 9 then "big" else "small")',
+    "Zig": 'std.debug.print("{s}\\n", .{if (n > 9) "big" else "small"});',
+    "C++": 'std::cout << (n > 9 ? "big" : "small") << "\\n";',
+    "C#": 'Console.WriteLine(n > 9 ? "big" : "small");',
+    "Scala": 'println(if n > 9 then "big" else "small")',
+    "Julia": 'println(n > 9 ? "big" : "small")',
+    "R": 'cat(if (n > 9) "big" else "small", "\\n")',
+    "Dart": 'print(n > 9 ? "big" : "small");',
+    "Fortran": 'if (n > 9) then; print *, "big"; else; print *, "small"; end if',
+    "COBOL": 'IF N > 9 DISPLAY "big" ELSE DISPLAY "small" END-IF.',
+    "BASIC": '10 IF N > 9 THEN PRINT "big" ELSE PRINT "small"',
+    "Pascal": "if n > 9 then writeln('big') else writeln('small');",
+    "Clojure": '(println (if (> n 9) "big" "small"))',
+    "F#": 'printfn "%s" (if n > 9 then "big" else "small")',
+    "Nim": 'echo(if n > 9: "big" else: "small")',
+    "ALGOL": 'IF n > 9 THEN print("big") ELSE print("small") FI',
+    "Smalltalk": "Transcript showCr: (n > 9 ifTrue: ['big'] ifFalse: ['small']).",
+    "Prolog": 'size(N) :- N > 9 -> write(big) ; write(small).',
+    "ML": 'print (if n > 9 then "big\\n" else "small\\n");',
+    "Objective-C": 'NSLog(@"%@", n > 9 ? @"big" : @"small");',
+    "Erlang": 'io:format("~s~n", [if N > 9 -> "big"; true -> "small" end]).',
+    "Simula": 'if n > 9 then OutText("big") else OutText("small");',
+    "Scheme": '(display (if (> n 9) "big" "small"))',
+    "AWK": '{ print ($1 > 9 ? "big" : "small") }',
+    "Ada": 'Ada.Text_IO.Put_Line (if N > 9 then "big" else "small");',
+    "Tcl": 'puts [expr {$n > 9 ? "big" : "small"}]',
+    "Forth": ': size 9 > if ." big" else ." small" then ;',
+    "TeX": '\\ifnum\\n>9 big\\else small\\fi',
+    "D": 'writeln(n > 9 ? "big" : "small");',
+    "PowerShell": 'if ($n -gt 9) { "big" } else { "small" }',
+    "Raku": 'say $n > 9 ?? "big" !! "small";',
+    "APL": "\u2395\u2190(1+n>9)\u2283'small' 'big'",
+    "Logo": 'ifelse :n > 9 [print "big] [print "small]',
+    "Modula-2": 'IF n > 9 THEN WriteString("big") ELSE WriteString("small") END;',
+    "MATLAB": 'if n > 9, disp("big"), else, disp("small"), end',
+    "Crystal": 'puts n > 9 ? "big" : "small"'
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -1007,6 +1065,7 @@
   var note = document.getElementById("note");
   var loop = document.getElementById("loop");
   var greet = document.getElementById("greet");
+  var pick = document.getElementById("pick");
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
     return -1;
@@ -1502,7 +1561,8 @@
     hello: ["hello world", "its hello world", null],
     note: ["a comment", "how a comment is written in it", comments],
     loop: ["counting to three", "how it counts to three", loops],
-    greet: ["greeting you by name", "a function that greets you by name", greets]
+    greet: ["greeting you by name", "a function that greets you by name", greets],
+    pick: ["choosing between two", "how it chooses between big and small", picks]
   };
   var whatNames = Object.keys(whats);
   var what = "hello";
@@ -1624,6 +1684,9 @@
     var greeting = document.createElement("code");
     greeting.textContent = greets[name];
     row(greet, "greeting you by name is").appendChild(greeting);
+    var choosing = document.createElement("code");
+    choosing.textContent = picks[name];
+    row(pick, "choosing between two is").appendChild(choosing);
   }
   var box = document.getElementById("facts");
   var settled = 0;
