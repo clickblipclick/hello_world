@@ -144,6 +144,14 @@
     text-wrap: balance;
   }
   .found + .by { margin-top: 0.2em; }
+  .note {
+    margin: 0.2em 0 0;
+    min-height: 1.5em;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .note code { font: inherit; color: var(--fg); opacity: 0.85; white-space: pre; }
   .by a {
     color: inherit;
     text-decoration: underline;
@@ -316,7 +324,7 @@
   }
   .order button + button { margin-left: -0.4em; }
   .quiz .then button + button, .quiz .hint { display: none; }
-  .quiz:not(.revealed) .about, .quiz:not(.revealed) .found, .quiz:not(.revealed) .by, .quiz:not(.revealed) .kin,
+  .quiz:not(.revealed) .about, .quiz:not(.revealed) .found, .quiz:not(.revealed) .by, .quiz:not(.revealed) .kin, .quiz:not(.revealed) .note,
   .quiz:not(.revealed) .run, .quiz:not(.revealed) .copy, .quiz:not(.revealed) .era { visibility: hidden; }
   .langs a.miss { text-decoration: line-through; opacity: 0.45; pointer-events: none; }
   @keyframes blink { 50% { opacity: 0; } }
@@ -335,6 +343,7 @@
   <p class="found" id="found"></p>
   <p class="by" id="by"></p>
   <p class="kin" id="kin"></p>
+  <p class="note" id="note"></p>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
   <div class="era" id="era" aria-hidden="true"></div>
@@ -645,6 +654,20 @@
     "Ada": ["Pascal", "ALGOL", "Simula"],
     "Tcl": ["Shell", "Lisp", "AWK"]
   };
+  var comments = {
+    "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
+    "Rust": "// like this", "Ruby": "# like this", "Shell": "# like this", "Java": "// like this",
+    "Haskell": "-- like this", "SQL": "-- like this", "Lisp": "; like this", "HTML": "<!-- like this -->",
+    "PHP": "// like this", "Swift": "// like this", "Kotlin": "// like this", "Lua": "-- like this",
+    "Elixir": "# like this", "Perl": "# like this", "TypeScript": "// like this", "OCaml": "(* like this *)",
+    "Zig": "// like this", "C++": "// like this", "C#": "// like this", "Scala": "// like this",
+    "Julia": "# like this", "R": "# like this", "Dart": "// like this", "Fortran": "! like this",
+    "COBOL": "*> like this", "BASIC": "20 REM like this", "Pascal": "{ like this }", "Clojure": "; like this",
+    "F#": "// like this", "Nim": "# like this", "ALGOL": "# like this #", "Smalltalk": '"like this"',
+    "Prolog": "% like this", "ML": "(* like this *)", "Objective-C": "// like this", "Erlang": "% like this",
+    "Simula": "! like this;", "Scheme": "; like this", "AWK": "# like this", "Ada": "-- like this",
+    "Tcl": "# like this"
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -665,6 +688,7 @@
   var about = document.getElementById("about");
   var found = document.getElementById("found");
   var kin = document.getElementById("kin");
+  var note = document.getElementById("note");
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
     return -1;
@@ -1028,6 +1052,10 @@
     more.title = "read about " + line[0] + " on Wikipedia";
     by.appendChild(more);
     showKin(line[0]);
+    note.textContent = "a comment is written ";
+    var remark = document.createElement("code");
+    remark.textContent = comments[line[0]];
+    note.appendChild(remark);
     code = document.createElement("code");
     if (full) code.className = "full";
     out.appendChild(lang);
