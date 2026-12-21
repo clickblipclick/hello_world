@@ -276,7 +276,7 @@
     border-radius: 6px;
     transition: color 0.15s;
   }
-  .langs.years a::after { content: " " attr(data-year); font-size: 0.85em; opacity: 0.65; }
+  .langs.notes a::after { content: " " attr(data-note); font-size: 0.85em; opacity: 0.65; }
   .langs a:hover { color: var(--accent); }
   .langs a[aria-current] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
   .langs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -866,8 +866,6 @@
     var a = document.createElement("a");
     a.href = "#" + slug(k);
     a.textContent = line[0];
-    a.title = "first appeared in " + years[line[0]];
-    a.dataset.year = years[line[0]];
     a.addEventListener("click", function (e) {
       e.preventDefault();
       if (quiz) guess(links.indexOf(a)); else go(links.indexOf(a));
@@ -947,30 +945,45 @@
   var orderButton = document.createElement("button");
   orderButton.type = "button";
   document.getElementById("order").appendChild(orderButton);
-  function setOrder(byYear) {
+  var orders = {
+    listed: ["original", "in their original order"],
+    year: ["oldest first", "from oldest to newest"],
+    name: ["a to z", "from a to z"],
+    length: ["shortest first", "from the shortest hello world to the longest, counted in characters"]
+  };
+  var orderNames = Object.keys(orders);
+  function setOrder(order) {
     var cur = shown >= 0 ? lines[shown] : null;
     var next = lines[i];
     var pairs = lines.map(function (line, k) { return { line: line, a: links[k] }; });
     pairs.sort(function (p, q) {
-      return (byYear && years[p.line[0]] - years[q.line[0]]) || listed.indexOf(p.line) - listed.indexOf(q.line);
+      return (order === "year" ? years[p.line[0]] - years[q.line[0]]
+        : order === "name" ? p.line[0].toLowerCase().localeCompare(q.line[0].toLowerCase())
+        : order === "length" ? p.line[1].length - q.line[1].length
+        : 0) || listed.indexOf(p.line) - listed.indexOf(q.line);
     });
     var nav = document.getElementById("langs");
-    nav.classList.toggle("years", byYear);
+    nav.classList.toggle("notes", order === "year" || order === "length");
+    pairs.forEach(function (p) {
+      p.a.dataset.note = order === "length" ? p.line[1].length : years[p.line[0]];
+      p.a.title = "first appeared in " + years[p.line[0]] + " \u00b7 " + p.line[1].length + " characters";
+    });
     lines = pairs.map(function (p) { return p.line; });
     links = pairs.map(function (p) { nav.appendChild(p.a); return p.a; });
     shown = cur ? lines.indexOf(cur) : -1;
     i = cur ? (shown + 1) % lines.length : lines.indexOf(next);
     if (cur) caption();
-    orderButton.textContent = byYear ? "\u2195 oldest first" : "\u2195 sort by year";
-    orderButton.setAttribute("aria-pressed", byYear ? "true" : "false");
-    orderButton.title = byYear ? "go back to the original order" : "order the languages from oldest to newest";
+    var after = orderNames[(orderNames.indexOf(order) + 1) % orderNames.length];
+    orderButton.textContent = "\u2195 order: " + orders[order][0];
+    orderButton.title = "the languages are listed " + orders[order][1] + " \u00b7 press to list them " + orders[after][1];
   }
-  var byYear = false;
-  try { byYear = localStorage.getItem("order") === "year"; } catch (e) {}
-  setOrder(byYear);
+  var order = "listed";
+  try { order = localStorage.getItem("order"); } catch (e) {}
+  if (!orders.hasOwnProperty(order)) order = "listed";
+  setOrder(order);
   orderButton.addEventListener("click", function () {
-    setOrder(byYear = !byYear);
-    try { localStorage.setItem("order", byYear ? "year" : "listed"); } catch (e) {}
+    setOrder(order = orderNames[(orderNames.indexOf(order) + 1) % orderNames.length]);
+    try { localStorage.setItem("order", order); } catch (e) {}
   });
 
   function show(k) {
