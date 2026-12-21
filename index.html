@@ -118,6 +118,9 @@
     text-transform: uppercase;
   }
   .out .count { opacity: 0.7; }
+  .out code .next { box-shadow: 0 0.12em 0 var(--accent); }
+  .out code .next.slip { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .out code .rest { opacity: 0.4; }
   .by {
     margin: 0.6em 0 0;
     min-height: 1.5em;
@@ -960,6 +963,68 @@
       linkTimer = setTimeout(function () { linkButton.textContent = "copy link"; }, 1400);
     });
   });
+  var typeButton = document.createElement("button");
+  var typing = null;
+  var typeNote = "";
+  var slipTimer;
+  typeButton.type = "button";
+  typeButton.style.minWidth = "9.6em";
+  if (!window.matchMedia("(pointer: coarse)").matches) copy.appendChild(typeButton);
+  function setTyping(on) {
+    clearTimeout(slipTimer);
+    typing = on ? { text: lines[shown][1], n: 0, slips: 0, start: 0 } : null;
+    typeButton.textContent = on ? "stop typing" : "type it";
+    typeButton.title = on ? "stop, and show the whole line again" : "type this hello world yourself, and see how long it takes";
+    typeButton.setAttribute("aria-pressed", on ? "true" : "false");
+    out.setAttribute("aria-live", on || playing ? "off" : "polite");
+  }
+  setTyping(false);
+  function drawTyping(slip) {
+    render(typing.text, typing.n);
+    var next = document.createElement("span");
+    next.className = slip ? "next slip" : "next";
+    next.textContent = typing.text.charAt(typing.n);
+    var rest = document.createElement("span");
+    rest.className = "rest";
+    rest.textContent = typing.text.slice(typing.n + 1);
+    code.appendChild(next);
+    code.appendChild(rest);
+  }
+  function stopTyping(note) {
+    setTyping(false);
+    typeNote = note || "";
+    render(current, current.length);
+    caption();
+  }
+  function typeKey(key) {
+    if (key === typing.text.charAt(typing.n)) {
+      if (!typing.start) typing.start = Date.now();
+      if (++typing.n < typing.text.length) { drawTyping(); return; }
+      var slips = typing.slips;
+      stopTyping("typed in " + ((Date.now() - typing.start) / 1000).toFixed(1) + "s \u00b7 "
+        + (slips ? slips + (slips === 1 ? " slip" : " slips") : "no slips"));
+      return;
+    }
+    typing.slips++;
+    drawTyping(true);
+    clearTimeout(slipTimer);
+    slipTimer = setTimeout(function () { if (typing) drawTyping(); }, 180);
+  }
+  typeButton.addEventListener("click", function () {
+    if (typing) { stopTyping(); return; }
+    if (quiz) go(shown);
+    else if (playing) setPlaying(false);
+    clearInterval(timer);
+    ready();
+    setFull(false);
+    current = lines[shown][1];
+    code.className = "";
+    setTyping(true);
+    typeNote = "type it out \u00b7 esc to stop";
+    caption();
+    drawTyping();
+    typeButton.blur();
+  });
   function fileName(name) { return runs[name].match(/\w+\.\w+/)[0]; }
   saveButton.addEventListener("click", function () {
     var name = lines[shown][0];
@@ -1016,6 +1081,7 @@
     return on;
   }
   fullButton.addEventListener("click", function () {
+    if (typing || typeNote) { setTyping(false); typeNote = ""; caption(); }
     var on = wantFull = setFull(fullButton.getAttribute("aria-pressed") !== "true");
     current = on ? programs[lines[shown][0]] : lines[shown][1];
     code.className = on ? "full" : "";
@@ -1200,6 +1266,8 @@
     var line = lines[k];
     if (shown >= 0) links[shown].removeAttribute("aria-current");
     settle();
+    setTyping(false);
+    typeNote = "";
     shown = k;
     mark(line[0]);
     label(line[0]);
@@ -1307,7 +1375,7 @@
     year.textContent = hide ? "" : " \u00b7 " + years[name];
     if (hide) year.removeAttribute("title");
     else year.title = name + " first appeared in " + years[name];
-    count.textContent = !quiz ? " \u00b7 " + (shown + 1) + "/" + lines.length
+    count.textContent = typeNote ? " \u00b7 " + typeNote : !quiz ? " \u00b7 " + (shown + 1) + "/" + lines.length
       : hide && missed ? " \u00b7 not " + missed + ", try again"
       : tally;
     document.title = hide ? "hello world" : "hello world \u00b7 " + name;
@@ -1402,6 +1470,15 @@
     hint.appendChild(document.createTextNode(part[1] || " "));
   });
   document.addEventListener("keydown", function (e) {
+    if (typing) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "Escape") { stopTyping(); e.preventDefault(); return; }
+      if (e.key.length !== 1) return;
+      if (e.key === " " && e.target.closest && e.target.closest("button, a")) return;
+      e.preventDefault();
+      if (!e.repeat) typeKey(e.key);
+      return;
+    }
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (quiz) {
       if (e.key === "ArrowRight") button.click();
