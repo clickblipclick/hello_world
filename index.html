@@ -326,7 +326,13 @@
     ["Pascal", "writeln('hello world');"],
     ["Clojure", '(println "hello world")'],
     ["F#", 'printfn "hello world"', "fsharp"],
-    ["Nim", 'echo "hello world"']
+    ["Nim", 'echo "hello world"'],
+    ["ALGOL", 'print(("hello world", newline))'],
+    ["Smalltalk", "Transcript showCr: 'hello world'."],
+    ["Prolog", ":- write('hello world'), nl."],
+    ["ML", 'print "hello world\\n";'],
+    ["Objective-C", 'NSLog(@"hello world");'],
+    ["Erlang", 'io:format("hello world~n").']
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -338,7 +344,9 @@
     "C#": 'using System;\n\nConsole.WriteLine("hello world");',
     "Fortran": 'program hello\n    print *, "hello world"\nend program hello',
     "COBOL": 'IDENTIFICATION DIVISION.\nPROGRAM-ID. HELLO.\nPROCEDURE DIVISION.\n    DISPLAY "hello world".\n    STOP RUN.',
-    "Pascal": "program hello;\nbegin\n  writeln('hello world');\nend."
+    "Pascal": "program hello;\nbegin\n  writeln('hello world');\nend.",
+    "Objective-C": '#import <Foundation/Foundation.h>\n\nint main(void) {\n    @autoreleasepool {\n        NSLog(@"hello world");\n    }\n    return 0;\n}',
+    "Erlang": '-module(hello).\n-export([main/0]).\n\nmain() ->\n    io:format("hello world~n").'
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -374,7 +382,13 @@
     "Pascal": "fpc hello.pas && ./hello",
     "Clojure": "clojure -M hello.clj",
     "F#": "dotnet fsi hello.fsx",
-    "Nim": "nim r hello.nim"
+    "Nim": "nim r hello.nim",
+    "ALGOL": "a68g hello.a68",
+    "Smalltalk": "gst hello.st",
+    "Prolog": "swipl -g halt hello.pl",
+    "ML": "poly --script hello.sml",
+    "Objective-C": "clang -framework Foundation hello.m -o hello && ./hello",
+    "Erlang": "erlc hello.erl && erl -noshell -s hello main -s init stop"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -383,7 +397,8 @@
     "TypeScript": 2012, "OCaml": 1996, "Zig": 2016, "C++": 1985, "C#": 2000, "Scala": 2004,
     "Julia": 2012, "R": 1993, "Dart": 2011,
     "Fortran": 1957, "COBOL": 1959, "BASIC": 1964, "Pascal": 1970, "Clojure": 2007, "F#": 2005,
-    "Nim": 2008
+    "Nim": 2008, "ALGOL": 1958, "Smalltalk": 1972, "Prolog": 1972, "ML": 1973, "Objective-C": 1984,
+    "Erlang": 1986
   };
   var makers = {
     "Python": "Guido van Rossum",
@@ -419,7 +434,13 @@
     "Pascal": "Niklaus Wirth",
     "Clojure": "Rich Hickey",
     "F#": "Don Syme",
-    "Nim": "Andreas Rumpf"
+    "Nim": "Andreas Rumpf",
+    "ALGOL": "a joint committee of European and American computer scientists",
+    "Smalltalk": "Alan Kay, Dan Ingalls and Adele Goldberg",
+    "Prolog": "Alain Colmerauer and Philippe Roussel",
+    "ML": "Robin Milner",
+    "Objective-C": "Brad Cox and Tom Love",
+    "Erlang": "Joe Armstrong, Robert Virding and Mike Williams"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -455,36 +476,48 @@
     "Pascal": "designed for teaching structured programming",
     "Clojure": "a modern Lisp for the JVM, built around immutable data",
     "F#": "a functional-first language for .NET, descended from OCaml",
-    "Nim": "Python-like syntax that compiles to C"
+    "Nim": "Python-like syntax that compiles to C",
+    "ALGOL": "introduced blocks and nested scope, and shaped nearly every language since",
+    "Smalltalk": "everything is an object, and everything happens by sending messages",
+    "Prolog": "programs are facts and rules, and running one is asking a question",
+    "ML": "born as the meta language of a theorem prover, and the origin of type inference",
+    "Objective-C": "C with Smalltalk-style messages, and the language of the Mac and iPhone before Swift",
+    "Erlang": "built at Ericsson for telephone switches that must never go down"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
     "JavaScript": ["Java", "Lisp", "Perl", "Python"],
-    "C": ["Fortran"],
+    "C": ["ALGOL", "Fortran"],
     "Go": ["C", "Pascal"],
-    "Rust": ["C++", "Haskell", "OCaml"],
-    "Ruby": ["Perl", "Lisp", "Python"],
-    "Java": ["C", "C++"],
-    "Haskell": ["Lisp"],
+    "Rust": ["C++", "Haskell", "OCaml", "ML", "Erlang"],
+    "Ruby": ["Perl", "Smalltalk", "Lisp", "Python"],
+    "Java": ["C", "C++", "Objective-C", "Smalltalk"],
+    "Haskell": ["ML", "Lisp"],
     "PHP": ["Perl", "C", "C++", "Java"],
-    "Swift": ["C#", "Haskell", "Python", "Ruby", "Rust"],
+    "Swift": ["Objective-C", "C#", "Haskell", "Python", "Ruby", "Rust"],
     "Kotlin": ["Java", "Scala", "C#"],
     "Lua": ["C++", "Lisp"],
-    "Elixir": ["Ruby", "Clojure"],
+    "Elixir": ["Erlang", "Ruby", "Clojure"],
     "Perl": ["C", "Shell", "Lisp"],
     "TypeScript": ["JavaScript", "C#", "Java"],
-    "OCaml": ["C", "Pascal"],
+    "OCaml": ["ML"],
     "Zig": ["C", "C++", "Go", "Rust"],
     "C++": ["C"],
     "C#": ["C++", "Java", "Pascal"],
-    "Scala": ["Java", "Haskell", "OCaml", "Lisp"],
+    "Scala": ["Java", "Haskell", "OCaml", "ML", "Erlang", "Lisp"],
     "Julia": ["Fortran", "Lisp", "Python", "R", "Ruby"],
     "R": ["Lisp"],
-    "Dart": ["Java", "JavaScript", "C#"],
-    "BASIC": ["Fortran"],
+    "Dart": ["Java", "JavaScript", "C#", "Smalltalk", "Erlang"],
+    "BASIC": ["ALGOL", "Fortran"],
     "Clojure": ["Lisp", "Haskell", "Java"],
-    "F#": ["OCaml", "C#", "Haskell"],
-    "Nim": ["Python", "Pascal", "Lisp", "C++"]
+    "F#": ["OCaml", "ML", "C#", "Haskell"],
+    "Nim": ["Python", "Pascal", "Lisp", "C++"],
+    "ALGOL": ["Fortran"],
+    "Pascal": ["ALGOL"],
+    "Smalltalk": ["Lisp"],
+    "ML": ["Lisp"],
+    "Objective-C": ["C", "Smalltalk"],
+    "Erlang": ["Prolog", "Lisp", "Smalltalk"]
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -496,7 +529,9 @@
     "C++": "C%2B%2B", "C#": "C_Sharp_(programming_language)", "Scala": "Scala_(programming_language)",
     "Julia": "Julia_(programming_language)", "R": "R_(programming_language)", "Dart": "Dart_(programming_language)",
     "Fortran": "Fortran", "COBOL": "COBOL", "BASIC": "BASIC", "Pascal": "Pascal_(programming_language)",
-    "Clojure": "Clojure", "F#": "F_Sharp_(programming_language)", "Nim": "Nim_(programming_language)"
+    "Clojure": "Clojure", "F#": "F_Sharp_(programming_language)", "Nim": "Nim_(programming_language)",
+    "ALGOL": "ALGOL", "Smalltalk": "Smalltalk", "Prolog": "Prolog", "ML": "ML_(programming_language)",
+    "Objective-C": "Objective-C", "Erlang": "Erlang_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
