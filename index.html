@@ -1256,6 +1256,7 @@
     return -1;
   }
   var shown = -1;
+  var codes = {};
   var links = lines.map(function (line, k) {
     var a = document.createElement("a");
     a.href = "#" + slug(k);
@@ -1263,13 +1264,7 @@
     label.textContent = line[0];
     a.appendChild(label);
     var snippet = document.createElement("code");
-    var at = line[1].indexOf("hello world");
-    var str = document.createElement("span");
-    str.className = "str";
-    str.textContent = "hello world";
-    snippet.appendChild(document.createTextNode(line[1].slice(0, at)));
-    snippet.appendChild(str);
-    snippet.appendChild(document.createTextNode(line[1].slice(at + 11)));
+    codes[line[0]] = snippet;
     a.appendChild(snippet);
     a.addEventListener("click", function (e) {
       e.preventDefault();
@@ -1450,7 +1445,46 @@
     everyButton.textContent = on ? "\u2261 just the names" : "\u2261 every hello world";
     everyButton.title = on ? "list the languages by name only" : "list every language with its hello world beside it, to compare them at a glance";
     everyButton.setAttribute("aria-pressed", on ? "true" : "false");
+    whatButton.hidden = !on;
   }
+  var whats = {
+    hello: ["hello world", "its hello world", null],
+    note: ["a comment", "how a comment is written in it", comments],
+    loop: ["counting to three", "how it counts to three", loops],
+    greet: ["greeting you by name", "a function that greets you by name", greets]
+  };
+  var whatNames = Object.keys(whats);
+  var what = "hello";
+  var whatButton = document.createElement("button");
+  whatButton.type = "button";
+  whatButton.className = "every";
+  document.getElementById("order").appendChild(whatButton);
+  function setWhat(next) {
+    what = next;
+    listed.forEach(function (line) {
+      var snippet = codes[line[0]];
+      var table = whats[what][2];
+      snippet.textContent = "";
+      if (table) { snippet.textContent = table[line[0]]; return; }
+      var at = line[1].indexOf("hello world");
+      var str = document.createElement("span");
+      str.className = "str";
+      str.textContent = "hello world";
+      snippet.appendChild(document.createTextNode(line[1].slice(0, at)));
+      snippet.appendChild(str);
+      snippet.appendChild(document.createTextNode(line[1].slice(at + 11)));
+    });
+    var after = whatNames[(whatNames.indexOf(what) + 1) % whatNames.length];
+    whatButton.textContent = "\u25c7 showing: " + whats[what][0];
+    whatButton.title = "each language is listed with " + whats[what][1] + " \u00b7 press to list " + whats[after][1] + " instead";
+  }
+  try { what = localStorage.getItem("what"); } catch (e) {}
+  if (!whats.hasOwnProperty(what)) what = "hello";
+  setWhat(what);
+  whatButton.addEventListener("click", function () {
+    setWhat(whatNames[(whatNames.indexOf(what) + 1) % whatNames.length]);
+    try { localStorage.setItem("what", what); } catch (e) {}
+  });
   try { every = localStorage.getItem("every") === "1"; } catch (e) {}
   setEvery(every);
   everyButton.addEventListener("click", function () {
