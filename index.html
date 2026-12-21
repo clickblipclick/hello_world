@@ -220,7 +220,7 @@
   .copy button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .era {
     max-width: 36em;
-    margin: 2em auto 0;
+    margin: 2.8em auto 0;
     padding: 0 0.6em;
     font-size: clamp(0.6rem, 1.7vw, 0.7rem);
     letter-spacing: 0.08em;
@@ -244,6 +244,9 @@
     transition: color 0.15s, opacity 0.15s, transform 0.15s;
   }
   .era a::before { content: ""; position: absolute; inset: -1px -2px; }
+  .era svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .era path { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.5; vector-effect: non-scaling-stroke; }
+  .era a.rel { color: var(--fg); opacity: 0.9; }
   .era a:hover { color: var(--accent); opacity: 1; }
   .era a.on { color: var(--accent); opacity: 1; transform: scale(1.6); }
   .era p { display: flex; justify-content: space-between; gap: 1em; margin: 0.5em 0 0; }
@@ -782,8 +785,8 @@
   var count;
   var listed = lines.slice();
   var dots = {};
-  var dot = null;
   var label;
+  var mark;
   (function () {
     var era = document.getElementById("era");
     var plot = document.createElement("div");
@@ -792,6 +795,12 @@
     var first = Math.min.apply(null, all);
     var last = Math.max.apply(null, all);
     var stack = {};
+    var at = {};
+    var ns = "http://www.w3.org/2000/svg";
+    var arcs = document.createElementNS(ns, "svg");
+    arcs.setAttribute("viewBox", "0 0 100 38");
+    arcs.setAttribute("preserveAspectRatio", "none");
+    plot.appendChild(arcs);
     listed.forEach(function (line) {
       var name = line[0];
       var year = years[name];
@@ -802,6 +811,7 @@
       a.title = name + " \u00b7 " + year;
       a.style.left = (year - first) / (last - first) * 100 + "%";
       a.style.bottom = stack[year] * 8 - 4 + "px";
+      at[name] = [(year - first) / (last - first) * 100, 39 - stack[year] * 8];
       a.addEventListener("click", function (e) { e.preventDefault(); go(index(name)); });
       a.addEventListener("mouseenter", function () { label(name); });
       a.addEventListener("mouseleave", function () { label(shown >= 0 ? lines[shown][0] : ""); });
@@ -814,6 +824,20 @@
       ends.appendChild(span);
     });
     label = function (name) { ends.children[1].textContent = name ? name + " \u00b7 " + years[name] : ""; };
+    mark = function (name) {
+      var kin = (parents[name] || []).concat(listed.filter(function (line) {
+        return parents[line[0]] && parents[line[0]].indexOf(name) >= 0;
+      }).map(function (line) { return line[0]; }));
+      for (var other in dots) dots[other].className = other === name ? "on" : kin.indexOf(other) >= 0 ? "rel" : "";
+      while (arcs.firstChild) arcs.removeChild(arcs.firstChild);
+      kin.forEach(function (other) {
+        var p = at[name], q = at[other];
+        var path = document.createElementNS(ns, "path");
+        var top = Math.min(p[1], q[1]) - 8 - Math.abs(p[0] - q[0]) * 0.35;
+        path.setAttribute("d", "M" + p[0] + " " + p[1] + "Q" + (p[0] + q[0]) / 2 + " " + top + " " + q[0] + " " + q[1]);
+        arcs.appendChild(path);
+      });
+    };
     era.appendChild(plot);
     era.appendChild(ends);
   })();
@@ -851,9 +875,7 @@
     if (shown >= 0) links[shown].removeAttribute("aria-current");
     links[k].setAttribute("aria-current", "true");
     shown = k;
-    if (dot) dot.className = "";
-    dot = dots[line[0]];
-    dot.className = "on";
+    mark(line[0]);
     label(line[0]);
     i = (k + 1) % lines.length;
     clearInterval(timer);
