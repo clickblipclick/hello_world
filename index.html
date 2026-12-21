@@ -996,13 +996,25 @@
     render(current, current.length);
     caption();
   }
+  var bests = {};
+  try { bests = JSON.parse(localStorage.getItem("bests")) || {}; } catch (e) {}
+  if (typeof bests !== "object") bests = {};
+  function secs(ms) { return (ms / 1000).toFixed(1) + "s"; }
   function typeKey(key) {
     if (key === typing.text.charAt(typing.n)) {
       if (!typing.start) typing.start = Date.now();
       if (++typing.n < typing.text.length) { drawTyping(); return; }
       var slips = typing.slips;
-      stopTyping("typed in " + ((Date.now() - typing.start) / 1000).toFixed(1) + "s \u00b7 "
-        + (slips ? slips + (slips === 1 ? " slip" : " slips") : "no slips"));
+      var took = Date.now() - typing.start;
+      var name = lines[shown][0];
+      var best = bests[name];
+      if (!(best <= took)) {
+        bests[name] = took;
+        try { localStorage.setItem("bests", JSON.stringify(bests)); } catch (e) {}
+      }
+      stopTyping("typed in " + secs(took) + " \u00b7 "
+        + (slips ? slips + (slips === 1 ? " slip" : " slips") : "no slips")
+        + (!best ? "" : best <= took ? " \u00b7 best " + secs(best) : " \u00b7 new best, was " + secs(best)));
       return;
     }
     typing.slips++;
@@ -1020,7 +1032,8 @@
     current = lines[shown][1];
     code.className = "";
     setTyping(true);
-    typeNote = "type it out \u00b7 esc to stop";
+    var best = bests[lines[shown][0]];
+    typeNote = "type it out \u00b7 esc to stop" + (best > 0 ? " \u00b7 best " + secs(best) : "");
     caption();
     drawTyping();
     typeButton.blur();
