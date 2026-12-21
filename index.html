@@ -234,6 +234,7 @@
       #facts b + span { color: var(--fg); opacity: 0.85; }
       #facts b + span code { opacity: 1; }
       #facts .lead { display: none; }
+      #facts > .loop { min-height: 0; }
     }
   }
   .copy {
@@ -415,6 +416,7 @@
     <p class="kin" id="kin"></p>
     <p class="note" id="note"></p>
     <p class="loop" id="loop"></p>
+    <p class="loop" id="greet"></p>
   </div>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
@@ -877,6 +879,58 @@
     "PowerShell": 'foreach ($i in 1..3) { $i }',
     "Raku": 'say $_ for 1..3;'
   };
+  var greets = {
+    "Python": 'def greet(name): print("hello", name)',
+    "JavaScript": 'function greet(name) { console.log("hello " + name); }',
+    "C": 'void greet(const char *name) { printf("hello %s\\n", name); }',
+    "Go": 'func greet(name string) { fmt.Println("hello", name) }',
+    "Rust": 'fn greet(name: &str) { println!("hello {name}"); }',
+    "Ruby": 'def greet(name); puts "hello #{name}"; end',
+    "Shell": 'greet() { echo "hello $1"; }',
+    "Java": 'static void greet(String name) { System.out.println("hello " + name); }',
+    "Haskell": 'greet name = putStrLn ("hello " ++ name)',
+    "SQL": "CREATE FUNCTION greet(name text) RETURNS text RETURN 'hello ' || name;",
+    "Lisp": '(defun greet (name) (format t "hello ~a~%" name))',
+    "HTML": '<template id="greet">hello <slot name="name"></slot></template>',
+    "PHP": '<?php function greet($name) { echo "hello $name\\n"; }',
+    "Swift": 'func greet(_ name: String) { print("hello \\(name)") }',
+    "Kotlin": 'fun greet(name: String) = println("hello $name")',
+    "Lua": 'function greet(name) print("hello " .. name) end',
+    "Elixir": 'greet = fn name -> IO.puts("hello #{name}") end',
+    "Perl": 'sub greet { my ($name) = @_; print "hello $name\\n"; }',
+    "TypeScript": 'function greet(name: string): void { console.log("hello " + name); }',
+    "OCaml": 'let greet name = print_endline ("hello " ^ name)',
+    "Zig": 'fn greet(name: []const u8) void { std.debug.print("hello {s}\\n", .{name}); }',
+    "C++": 'void greet(const std::string& name) { std::cout << "hello " << name << "\\n"; }',
+    "C#": 'void Greet(string name) => Console.WriteLine($"hello {name}");',
+    "Scala": 'def greet(name: String) = println(s"hello $name")',
+    "Julia": 'greet(name) = println("hello ", name)',
+    "R": 'greet <- function(name) cat("hello", name, "\\n")',
+    "Dart": 'void greet(String name) => print("hello $name");',
+    "Fortran": 'subroutine greet(name); character(*) :: name; print *, "hello ", name; end subroutine',
+    "COBOL": 'GREET. DISPLAY "hello " WS-NAME.',
+    "BASIC": '10 DEF FNG$(N$) = "hello " + N$',
+    "Pascal": "procedure greet(name: string); begin writeln('hello ', name); end;",
+    "Clojure": '(defn greet [name] (println "hello" name))',
+    "F#": 'let greet name = printfn "hello %s" name',
+    "Nim": 'proc greet(name: string) = echo "hello ", name',
+    "ALGOL": 'PROC greet = (STRING name) VOID: print(("hello ", name, newline))',
+    "Smalltalk": "greet := [:name | Transcript showCr: 'hello ', name].",
+    "Prolog": "greet(Name) :- write('hello '), write(Name), nl.",
+    "ML": 'fun greet name = print ("hello " ^ name ^ "\\n");',
+    "Objective-C": 'void greet(NSString *name) { NSLog(@"hello %@", name); }',
+    "Erlang": 'greet(Name) -> io:format("hello ~s~n", [Name]).',
+    "Simula": 'procedure greet(name); text name; begin OutText("hello "); OutText(name); OutImage; end;',
+    "Scheme": '(define (greet name) (display "hello ") (display name) (newline))',
+    "AWK": 'function greet(name) { print "hello " name }',
+    "Ada": 'procedure Greet (Name : String) is begin Ada.Text_IO.Put_Line ("hello " & Name); end Greet;',
+    "Tcl": 'proc greet {name} { puts "hello $name" }',
+    "Forth": ': greet ( addr len -- ) ." hello " type cr ;',
+    "TeX": "\\def\\greet#1{hello #1}",
+    "D": 'void greet(string name) { writeln("hello ", name); }',
+    "PowerShell": 'function Greet($name) { "hello $name" }',
+    "Raku": 'sub greet($name) { say "hello $name" }'
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -902,6 +956,7 @@
   var kin = document.getElementById("kin");
   var note = document.getElementById("note");
   var loop = document.getElementById("loop");
+  var greet = document.getElementById("greet");
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
     return -1;
@@ -1481,6 +1536,9 @@
     lead.className = "lead";
     lead.textContent = "and then, ";
     counted.previousSibling.insertBefore(lead, counted.previousSibling.firstChild);
+    var greeting = document.createElement("code");
+    greeting.textContent = greets[name];
+    row(greet, "greeting you by name is").appendChild(greeting);
   }
   var box = document.getElementById("facts");
   var settled = 0;
