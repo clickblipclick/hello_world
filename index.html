@@ -315,6 +315,35 @@
     border-radius: 6px;
     transition: color 0.15s;
   }
+  .find {
+    margin: 1.4em 0 0;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .find input {
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--fg);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 0;
+    padding: 0.4em 0.2em;
+    width: 17em;
+    max-width: 100%;
+    text-align: center;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .find input::placeholder { color: var(--muted); opacity: 1; }
+  .find input:focus-visible { outline: 0; border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+  .find span { display: block; min-height: 1.5em; margin-top: 0.3em; font-size: 0.9em; line-height: 1.5; }
+  .find + .langs { margin-top: 0.3em; }
+  @media (pointer: coarse) { .find input { font-size: 16px; } }
+  .quiz .find { visibility: hidden; }
+  .langs a.off { opacity: 0.25; }
+  .era a[data-off]:not(.on):not(.peek):not(:hover) { opacity: 0.15; }
   .langs a code { display: none; font: inherit; letter-spacing: 0; color: var(--fg); overflow-wrap: anywhere; }
   .langs a code .str { color: var(--accent); }
   main:not(.quiz) .langs.all { display: grid; grid-template-columns: auto minmax(0, auto); gap: 0; max-width: 100%; text-align: left; }
@@ -390,6 +419,7 @@
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
   <div class="era" id="era" aria-hidden="true"></div>
+  <p class="find" id="find"></p>
   <nav class="langs" id="langs" aria-label="Languages"></nav>
   <p class="order" id="order"></p>
   <p class="hint" id="hint"></p>
@@ -1257,6 +1287,52 @@
     era.appendChild(plot);
     era.appendChild(ends);
   })();
+  var find = document.createElement("input");
+  var findNote = document.createElement("span");
+  var hay = {};
+  find.type = "search";
+  find.placeholder = "search the languages";
+  find.autocomplete = "off";
+  find.spellcheck = false;
+  find.setAttribute("autocapitalize", "off");
+  find.setAttribute("aria-label", "search the languages by name, year, maker or anything said about them");
+  find.setAttribute("aria-keyshortcuts", "/");
+  find.title = "try a name, a year, a person or a word like google, jvm or teaching";
+  findNote.setAttribute("role", "status");
+  document.getElementById("find").appendChild(find);
+  document.getElementById("find").appendChild(findNote);
+  listed.forEach(function (line) {
+    var name = line[0];
+    hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name]].join("\n").toLowerCase();
+  });
+  function setFind(text) {
+    if (find.value !== text) find.value = text;
+    var terms = text.toLowerCase().split(/\s+/).filter(Boolean);
+    var hits = 0;
+    lines.forEach(function (line, k) {
+      var hit = terms.every(function (term) { return hay[line[0]].indexOf(term) >= 0; });
+      if (hit) hits++;
+      links[k].classList.toggle("off", !hit);
+      if (hit) dots[line[0]].removeAttribute("data-off");
+      else dots[line[0]].setAttribute("data-off", "");
+    });
+    findNote.textContent = !terms.length ? "" : !hits ? "nothing matches"
+      : hits + " of " + lines.length + " \u00b7 enter to " + (hits === 1 ? "go to it" : "step through them");
+  }
+  find.addEventListener("input", function () { setFind(find.value); });
+  find.addEventListener("focus", function () { if (typing) stopTyping(); });
+  find.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (find.value) setFind(""); else find.blur();
+      e.preventDefault();
+    } else if (e.key === "Enter" && find.value.trim()) {
+      for (var d = 1; d <= lines.length; d++) {
+        var k = (shown + d + lines.length) % lines.length;
+        if (!links[k].classList.contains("off")) { go(k); break; }
+      }
+      e.preventDefault();
+    }
+  });
   var orderButton = document.createElement("button");
   orderButton.type = "button";
   document.getElementById("order").appendChild(orderButton);
@@ -1490,6 +1566,7 @@
     quizButton.title = on ? "go back to browsing the languages" : "hide the name and guess which language each snippet is written in";
     quizButton.setAttribute("aria-pressed", on ? "true" : "false");
     if (on) {
+      setFind("");
       setPlaying(false);
       score = asked = 0;
       ask();
@@ -1520,13 +1597,19 @@
   });
   var hint = document.getElementById("hint");
   if (window.matchMedia("(pointer: coarse)").matches) hint.textContent = "swipe left or right to step through languages";
-  else [["\u2190"], ["\u2192", " step through languages \u00b7 "], ["a", "\u2013"], ["z", " jump to one \u00b7 "], ["space", " play or pause"]].forEach(function (part) {
+  else [["\u2190"], ["\u2192", " step through languages \u00b7 "], ["a", "\u2013"], ["z", " jump to one \u00b7 "], ["space", " play or pause \u00b7 "], ["/", " search"]].forEach(function (part) {
     var kbd = document.createElement("kbd");
     kbd.textContent = part[0];
     hint.appendChild(kbd);
     hint.appendChild(document.createTextNode(part[1] || " "));
   });
   document.addEventListener("keydown", function (e) {
+    if (e.target === find) return;
+    if (e.key === "/" && !typing && !quiz && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      find.focus();
+      e.preventDefault();
+      return;
+    }
     if (typing) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "Escape") { stopTyping(); e.preventDefault(); return; }
