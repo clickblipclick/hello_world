@@ -193,7 +193,7 @@
   }
   .run {
     margin: 0.6em 0 0;
-    min-height: 1.5em;
+    min-height: 1.9em;
     font-size: clamp(0.7rem, 2vw, 0.85rem);
     line-height: 1.5;
     color: var(--muted);
@@ -217,10 +217,12 @@
   .run button::after { content: attr(data-note); color: var(--accent); }
   .run button:hover { color: var(--accent); }
   .run button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #facts { display: flow-root; }
   .copy {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-content: flex-start;
     gap: 0.5em;
     margin: 0.5em 0 0;
     font-size: clamp(0.7rem, 2vw, 0.85rem);
@@ -350,13 +352,15 @@
   <h1>hello world<span class="cursor" aria-hidden="true"></span></h1>
   <p class="then" id="then">and then&hellip;</p>
   <p class="out" id="out" aria-live="polite"></p>
-  <p class="about" id="about"></p>
-  <p class="found" id="found"></p>
-  <p class="by" id="by"></p>
-  <p class="named" id="named"></p>
-  <p class="kin" id="kin"></p>
-  <p class="note" id="note"></p>
-  <p class="loop" id="loop"></p>
+  <div id="facts">
+    <p class="about" id="about"></p>
+    <p class="found" id="found"></p>
+    <p class="by" id="by"></p>
+    <p class="named" id="named"></p>
+    <p class="kin" id="kin"></p>
+    <p class="note" id="note"></p>
+    <p class="loop" id="loop"></p>
+  </div>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
   <div class="era" id="era" aria-hidden="true"></div>
@@ -1132,6 +1136,7 @@
   function show(k) {
     var line = lines[k];
     if (shown >= 0) links[shown].removeAttribute("aria-current");
+    settle();
     shown = k;
     mark(line[0]);
     label(line[0]);
@@ -1159,27 +1164,7 @@
     lang.appendChild(year);
     lang.appendChild(count);
     caption();
-    var age = new Date().getFullYear() - years[line[0]];
-    about.textContent = abouts[line[0]];
-    found.textContent = "found in " + founds[line[0]];
-    by.textContent = "created by " + makers[line[0]] + " \u00b7 " + age + (age === 1 ? " year ago" : " years ago") + " \u00b7 ";
-    var more = document.createElement("a");
-    more.href = "https://en.wikipedia.org/wiki/" + wikis[line[0]];
-    more.target = "_blank";
-    more.rel = "noopener";
-    more.textContent = "read more \u2197";
-    more.title = "read about " + line[0] + " on Wikipedia";
-    by.appendChild(more);
-    named.textContent = "named after " + names[line[0]];
-    showKin(line[0]);
-    note.textContent = "a comment is written ";
-    var remark = document.createElement("code");
-    remark.textContent = comments[line[0]];
-    note.appendChild(remark);
-    loop.textContent = "and then, counting to three is ";
-    var counting = document.createElement("code");
-    counting.textContent = loops[line[0]];
-    loop.appendChild(counting);
+    facts(line[0]);
     code = document.createElement("code");
     if (full) code.className = "full";
     out.appendChild(lang);
@@ -1197,6 +1182,53 @@
       }
     }, 28);
   }
+
+  function facts(name) {
+    var age = new Date().getFullYear() - years[name];
+    about.textContent = abouts[name];
+    found.textContent = "found in " + founds[name];
+    by.textContent = "created by " + makers[name] + " \u00b7 " + age + (age === 1 ? " year ago" : " years ago") + " \u00b7 ";
+    var more = document.createElement("a");
+    more.href = "https://en.wikipedia.org/wiki/" + wikis[name];
+    more.target = "_blank";
+    more.rel = "noopener";
+    more.textContent = "read more \u2197";
+    more.title = "read about " + name + " on Wikipedia";
+    by.appendChild(more);
+    named.textContent = "named after " + names[name];
+    showKin(name);
+    note.textContent = "a comment is written ";
+    var remark = document.createElement("code");
+    remark.textContent = comments[name];
+    note.appendChild(remark);
+    loop.textContent = "and then, counting to three is ";
+    var counting = document.createElement("code");
+    counting.textContent = loops[name];
+    loop.appendChild(counting);
+  }
+  var box = document.getElementById("facts");
+  var settled = 0;
+  function settle() {
+    var width = document.documentElement.clientWidth;
+    if (width === settled) return;
+    settled = width;
+    box.style.minHeight = copy.style.minHeight = "";
+    var tall = 0, deep = 0;
+    listed.forEach(function (line) {
+      facts(line[0]);
+      fullButton.hidden = !programs[line[0]];
+      saveButton.textContent = "save " + fileName(line[0]);
+      tall = Math.max(tall, box.offsetHeight);
+      deep = Math.max(deep, copy.offsetHeight);
+    });
+    box.style.minHeight = tall + "px";
+    copy.style.minHeight = deep + "px";
+    if (shown < 0) return;
+    facts(lines[shown][0]);
+    fullButton.hidden = !programs[lines[shown][0]];
+    saveButton.textContent = "save " + fileName(lines[shown][0]);
+  }
+  window.addEventListener("resize", function () { if (shown >= 0) settle(); });
 
   function caption() {
     var name = lines[shown][0];
