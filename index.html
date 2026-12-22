@@ -238,6 +238,19 @@
   }
   .versus select:hover { border-color: var(--accent); }
   .versus select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .fold button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .fold button:hover { color: var(--accent); }
+  .fold button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #facts.folded:not(.seeking) > .note, #facts.folded:not(.seeking) > .loop { display: none; }
   #facts code.vs { display: block; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
   #facts code.vs:empty { display: none; }
   #facts code.vs::before { content: attr(data-vs) " "; color: var(--muted); font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -441,6 +454,7 @@
     <p class="named" id="when"></p>
     <p class="kin" id="kin"></p>
     <p class="named versus" id="versus"></p>
+    <p class="named fold" id="fold"></p>
     <p class="note" id="note"></p>
     <p class="loop" id="loop"></p>
     <p class="loop" id="greet"></p>
@@ -1580,6 +1594,33 @@
       if (shown >= 0) settle();
     });
   })();
+  var folded = false;
+  try { folded = localStorage.getItem("folded") === "1"; } catch (e) {}
+  (function () {
+    var facts = document.getElementById("facts");
+    var value = row(document.getElementById("fold"), "written in it");
+    var foldButton = document.createElement("button");
+    var words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+    var many = facts.querySelectorAll(".note, .loop").length;
+    many = (words[many] || many) + " examples";
+    foldButton.type = "button";
+    value.appendChild(foldButton);
+    function setFolded(on) {
+      folded = on;
+      facts.classList.toggle("folded", on);
+      foldButton.textContent = on ? "\u25b8 show " + many : "\u25be " + many + " \u00b7 hide them";
+      foldButton.title = on ? "show how a comment, a loop, a function and more are written in each language"
+        : "fold the examples away, to keep the timeline and the list of languages close";
+      foldButton.setAttribute("aria-expanded", on ? "false" : "true");
+    }
+    setFolded(folded);
+    foldButton.addEventListener("click", function () {
+      setFolded(!folded);
+      try { localStorage.setItem("folded", folded ? "1" : "0"); } catch (e) {}
+      settled = 0;
+      if (shown >= 0) settle();
+    });
+  })();
   function example(el, text, table, name) {
     var value = row(el, text);
     var code = document.createElement("code");
@@ -2014,7 +2055,12 @@
     if (find.value !== text) find.value = text;
     var terms = text.toLowerCase().split(/\s+/).filter(Boolean);
     var fresh = terms.join(" ") !== sought.join(" ");
+    var opened = !terms.length !== !sought.length;
     sought = terms;
+    if (box && opened) {
+      box.classList.toggle("seeking", terms.length > 0);
+      if (folded) { settled = 0; if (shown >= 0) settle(); }
+    }
     var hits = 0;
     lines.forEach(function (line, k) {
       var hit = terms.every(function (term) { return hay[line[0]].indexOf(term) >= 0; });
@@ -2245,7 +2291,7 @@
     var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
     var nodes = [];
     var node;
-    while ((node = walker.nextNode())) if (!node.parentNode.closest("b, i, select")) nodes.push(node);
+    while ((node = walker.nextNode())) if (!node.parentNode.closest("b, i, select, button")) nodes.push(node);
     nodes.forEach(function (node) {
       var text = node.nodeValue;
       var low = text.toLowerCase();
