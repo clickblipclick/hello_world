@@ -426,6 +426,7 @@
     <p class="loop" id="loop"></p>
     <p class="loop" id="greet"></p>
     <p class="loop" id="keep"></p>
+    <p class="loop" id="list"></p>
     <p class="loop" id="pick"></p>
   </div>
   <p class="run" id="run"></p>
@@ -1086,6 +1087,63 @@
     "MATLAB": "n = 10;",
     "Crystal": "n = 10"
   };
+  var lists = {
+    "Python": "xs = [1, 2, 3]",
+    "JavaScript": "const xs = [1, 2, 3];",
+    "C": "int xs[] = {1, 2, 3};",
+    "Go": "xs := []int{1, 2, 3}",
+    "Rust": "let xs = vec![1, 2, 3];",
+    "Ruby": "xs = [1, 2, 3]",
+    "Shell": "set -- 1 2 3",
+    "Java": "var xs = List.of(1, 2, 3);",
+    "Haskell": "xs = [1, 2, 3]",
+    "SQL": "INSERT INTO numbers (n) VALUES (1), (2), (3);",
+    "Lisp": "(defparameter xs (list 1 2 3))",
+    "HTML": "<ol><li>one</li><li>two</li><li>three</li></ol>",
+    "PHP": "<?php $xs = [1, 2, 3];",
+    "Swift": "let xs = [1, 2, 3]",
+    "Kotlin": "val xs = listOf(1, 2, 3)",
+    "Lua": "local xs = {1, 2, 3}",
+    "Elixir": "xs = [1, 2, 3]",
+    "Perl": "my @xs = (1, 2, 3);",
+    "TypeScript": "const xs: number[] = [1, 2, 3];",
+    "OCaml": "let xs = [1; 2; 3]",
+    "Zig": "const xs = [_]i32{ 1, 2, 3 };",
+    "C++": "std::vector<int> xs{1, 2, 3};",
+    "C#": "int[] xs = [1, 2, 3];",
+    "Scala": "val xs = List(1, 2, 3)",
+    "Julia": "xs = [1, 2, 3]",
+    "R": "xs <- c(1, 2, 3)",
+    "Dart": "var xs = [1, 2, 3];",
+    "Fortran": "integer :: xs(3) = [1, 2, 3]",
+    "COBOL": "01 XS. 05 X PIC 9 OCCURS 3 TIMES.",
+    "BASIC": "10 DIM X(3): X(1) = 1: X(2) = 2: X(3) = 3",
+    "Pascal": "const xs: array[1..3] of integer = (1, 2, 3);",
+    "Clojure": "(def xs [1 2 3])",
+    "F#": "let xs = [1; 2; 3]",
+    "Nim": "let xs = @[1, 2, 3]",
+    "ALGOL": "[]INT xs = (1, 2, 3);",
+    "Smalltalk": "xs := #(1 2 3).",
+    "Prolog": "xs([1, 2, 3]).",
+    "ML": "val xs = [1, 2, 3];",
+    "Objective-C": "NSArray *xs = @[@1, @2, @3];",
+    "Erlang": "Xs = [1, 2, 3].",
+    "Simula": "integer array xs(1:3);",
+    "Scheme": "(define xs (list 1 2 3))",
+    "AWK": 'BEGIN { split("1 2 3", xs) }',
+    "Ada": "Xs : array (1 .. 3) of Integer := (1, 2, 3);",
+    "Tcl": "set xs [list 1 2 3]",
+    "Forth": "create xs 1 , 2 , 3 ,",
+    "TeX": "\\def\\xs{\\do{1}\\do{2}\\do{3}}",
+    "D": "auto xs = [1, 2, 3];",
+    "PowerShell": "$xs = 1, 2, 3",
+    "Raku": "my @xs = 1, 2, 3;",
+    "APL": "xs\u21901 2 3",
+    "Logo": 'make "xs [1 2 3]',
+    "Modula-2": "VAR xs: ARRAY [1..3] OF INTEGER;",
+    "MATLAB": "xs = [1 2 3];",
+    "Crystal": "xs = [1, 2, 3]"
+  };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
     "JavaScript": 'console.log(n > 9 ? "big" : "small");',
@@ -1173,6 +1231,7 @@
   var loop = document.getElementById("loop");
   var greet = document.getElementById("greet");
   var keep = document.getElementById("keep");
+  var list = document.getElementById("list");
   var pick = document.getElementById("pick");
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
@@ -1678,6 +1737,7 @@
     loop: ["counting to three", "how it counts to three", loops],
     greet: ["greeting you by name", "a function that greets you by name", greets],
     keep: ["remembering a number", "how it remembers a number", keeps],
+    list: ["a list of three", "how it keeps a list of three things", lists],
     pick: ["choosing between two", "how it chooses between big and small", picks]
   };
   var whatNames = Object.keys(whats);
@@ -1804,6 +1864,9 @@
     var keeping = document.createElement("code");
     keeping.textContent = keeps[name];
     row(keep, "remembering a number is").appendChild(keeping);
+    var listing = document.createElement("code");
+    listing.textContent = lists[name];
+    row(list, "a list of three is").appendChild(listing);
     var choosing = document.createElement("code");
     choosing.textContent = picks[name];
     row(pick, "choosing between two is").appendChild(choosing);
