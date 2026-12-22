@@ -432,6 +432,7 @@
     <p class="loop" id="pick"></p>
     <p class="loop" id="shout"></p>
     <p class="loop" id="sum"></p>
+    <p class="loop" id="size"></p>
   </div>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
@@ -1319,6 +1320,63 @@
     "MATLAB": "disp(6 * 7)",
     "Crystal": "puts 6 * 7"
   };
+  var counts = {
+    "Python": "print(len(\"hello world\"))",
+    "JavaScript": "console.log(\"hello world\".length);",
+    "C": "printf(\"%zu\\n\", strlen(\"hello world\"));",
+    "Go": "fmt.Println(len(\"hello world\"))",
+    "Rust": "println!(\"{}\", \"hello world\".len());",
+    "Ruby": "puts \"hello world\".length",
+    "Shell": "s=\"hello world\"; echo ${#s}",
+    "Java": "System.out.println(\"hello world\".length());",
+    "Haskell": "main = print (length \"hello world\")",
+    "SQL": "SELECT length('hello world');",
+    "Lisp": "(print (length \"hello world\"))",
+    "HTML": "<input value=\"hello world\" maxlength=\"11\">",
+    "PHP": "<?php echo strlen(\"hello world\");",
+    "Swift": "print(\"hello world\".count)",
+    "Kotlin": "fun main() = println(\"hello world\".length)",
+    "Lua": "print(#\"hello world\")",
+    "Elixir": "IO.puts(String.length(\"hello world\"))",
+    "Perl": "print length(\"hello world\"), \"\\n\";",
+    "TypeScript": "console.log(\"hello world\".length satisfies number);",
+    "OCaml": "print_int (String.length \"hello world\")",
+    "Zig": "std.debug.print(\"{d}\\n\", .{\"hello world\".len});",
+    "C++": "std::cout << std::string(\"hello world\").size() << \"\\n\";",
+    "C#": "Console.WriteLine(\"hello world\".Length);",
+    "Scala": "@main def count() = println(\"hello world\".length)",
+    "Julia": "println(length(\"hello world\"))",
+    "R": "cat(nchar(\"hello world\"), \"\\n\")",
+    "Dart": "void main() => print(\"hello world\".length);",
+    "Fortran": "print *, len(\"hello world\")",
+    "COBOL": "DISPLAY FUNCTION LENGTH(\"hello world\").",
+    "BASIC": "10 PRINT LEN(\"hello world\")",
+    "Pascal": "writeln(length('hello world'));",
+    "Clojure": "(println (count \"hello world\"))",
+    "F#": "printfn \"%d\" \"hello world\".Length",
+    "Nim": "echo \"hello world\".len",
+    "ALGOL": "print((UPB \"hello world\", newline))",
+    "Smalltalk": "Transcript showCr: 'hello world' size printString.",
+    "Prolog": ":- atom_length('hello world', N), write(N), nl.",
+    "ML": "print (Int.toString (size \"hello world\") ^ \"\\n\");",
+    "Objective-C": "NSLog(@\"%lu\", [@\"hello world\" length]);",
+    "Erlang": "io:format(\"~p~n\", [length(\"hello world\")]).",
+    "Simula": "OutInt(Copy(\"hello world\").Length, 2); OutImage;",
+    "Scheme": "(display (string-length \"hello world\"))",
+    "AWK": "BEGIN { print length(\"hello world\") }",
+    "Ada": "Ada.Text_IO.Put_Line (Integer'Image (String'(\"hello world\")'Length));",
+    "Tcl": "puts [string length \"hello world\"]",
+    "Forth": "s\" hello world\" nip . cr",
+    "TeX": "\\setbox0\\hbox{hello world} \\the\\wd0 \\bye",
+    "D": "writeln(\"hello world\".length);",
+    "PowerShell": "\"hello world\".Length",
+    "Raku": "say \"hello world\".chars",
+    "APL": "\u2395\u2190\u2262'hello world'",
+    "Logo": "print count \"|hello world|",
+    "Modula-2": "WriteCard(Length(\"hello world\"), 2); WriteLn;",
+    "MATLAB": "disp(strlength(\"hello world\"))",
+    "Crystal": "puts \"hello world\".size"
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -1353,6 +1411,7 @@
   var pick = document.getElementById("pick");
   var shout = document.getElementById("shout");
   var sum = document.getElementById("sum");
+  var size = document.getElementById("size");
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
     return -1;
@@ -1767,7 +1826,7 @@
   listed.forEach(function (line) {
     var name = line[0];
     hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name], times[years[name]],
-      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name], sums[name]].join("\n").toLowerCase();
+      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name], sums[name], counts[name]].join("\n").toLowerCase();
   });
   function setFind(text) {
     if (find.value !== text) find.value = text;
@@ -1865,7 +1924,8 @@
     list: ["a list of three", "how it keeps a list of three things", lists],
     pick: ["choosing between two", "how it chooses between big and small", picks],
     shout: ["shouting it", "how it shouts hello world in capitals", shouts],
-    sum: ["six times seven", "how it works out six times seven", sums]
+    sum: ["six times seven", "how it works out six times seven", sums],
+    size: ["measuring it", "how it measures how long hello world is", counts]
   };
   var whatNames = Object.keys(whats);
   var what = "hello";
@@ -2006,6 +2066,9 @@
     var summing = document.createElement("code");
     summing.textContent = sums[name];
     row(sum, "six times seven is").appendChild(summing);
+    var counting = document.createElement("code");
+    counting.textContent = counts[name];
+    row(size, "measuring it is").appendChild(counting);
     if (sought.length) highlight();
   }
   function highlight() {
