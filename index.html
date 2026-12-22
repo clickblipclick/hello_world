@@ -425,6 +425,7 @@
     <p class="note" id="note"></p>
     <p class="loop" id="loop"></p>
     <p class="loop" id="greet"></p>
+    <p class="loop" id="keep"></p>
     <p class="loop" id="pick"></p>
   </div>
   <p class="run" id="run"></p>
@@ -1028,6 +1029,63 @@
     "MATLAB": "greet = @(name) disp(['hello ' name]);",
     "Crystal": 'def greet(name); puts "hello #{name}"; end'
   };
+  var keeps = {
+    "Python": "n = 10",
+    "JavaScript": "let n = 10;",
+    "C": "int n = 10;",
+    "Go": "n := 10",
+    "Rust": "let n = 10;",
+    "Ruby": "n = 10",
+    "Shell": "n=10",
+    "Java": "int n = 10;",
+    "Haskell": "n = 10",
+    "SQL": "INSERT INTO numbers (n) VALUES (10);",
+    "Lisp": "(defparameter n 10)",
+    "HTML": '<input type="number" name="n" value="10">',
+    "PHP": "<?php $n = 10;",
+    "Swift": "let n = 10",
+    "Kotlin": "val n = 10",
+    "Lua": "local n = 10",
+    "Elixir": "n = 10",
+    "Perl": "my $n = 10;",
+    "TypeScript": "const n: number = 10;",
+    "OCaml": "let n = 10",
+    "Zig": "const n: i32 = 10;",
+    "C++": "auto n = 10;",
+    "C#": "var n = 10;",
+    "Scala": "val n = 10",
+    "Julia": "n = 10",
+    "R": "n <- 10",
+    "Dart": "var n = 10;",
+    "Fortran": "integer :: n = 10",
+    "COBOL": "01 N PIC 99 VALUE 10.",
+    "BASIC": "10 LET N = 10",
+    "Pascal": "n := 10;",
+    "Clojure": "(def n 10)",
+    "F#": "let n = 10",
+    "Nim": "let n = 10",
+    "ALGOL": "INT n := 10;",
+    "Smalltalk": "n := 10.",
+    "Prolog": "n(10).",
+    "ML": "val n = 10;",
+    "Objective-C": "NSInteger n = 10;",
+    "Erlang": "N = 10.",
+    "Simula": "n := 10;",
+    "Scheme": "(define n 10)",
+    "AWK": "BEGIN { n = 10 }",
+    "Ada": "N : Integer := 10;",
+    "Tcl": "set n 10",
+    "Forth": "variable n  10 n !",
+    "TeX": "\\newcount\\n \\n=10",
+    "D": "auto n = 10;",
+    "PowerShell": "$n = 10",
+    "Raku": "my $n = 10;",
+    "APL": "n\u219010",
+    "Logo": 'make "n 10',
+    "Modula-2": "n := 10;",
+    "MATLAB": "n = 10;",
+    "Crystal": "n = 10"
+  };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
     "JavaScript": 'console.log(n > 9 ? "big" : "small");',
@@ -1114,6 +1172,7 @@
   var note = document.getElementById("note");
   var loop = document.getElementById("loop");
   var greet = document.getElementById("greet");
+  var keep = document.getElementById("keep");
   var pick = document.getElementById("pick");
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
@@ -1618,6 +1677,7 @@
     note: ["a comment", "how a comment is written in it", comments],
     loop: ["counting to three", "how it counts to three", loops],
     greet: ["greeting you by name", "a function that greets you by name", greets],
+    keep: ["remembering a number", "how it remembers a number", keeps],
     pick: ["choosing between two", "how it chooses between big and small", picks]
   };
   var whatNames = Object.keys(whats);
@@ -1741,6 +1801,9 @@
     var greeting = document.createElement("code");
     greeting.textContent = greets[name];
     row(greet, "greeting you by name is").appendChild(greeting);
+    var keeping = document.createElement("code");
+    keeping.textContent = keeps[name];
+    row(keep, "remembering a number is").appendChild(keeping);
     var choosing = document.createElement("code");
     choosing.textContent = picks[name];
     row(pick, "choosing between two is").appendChild(choosing);
