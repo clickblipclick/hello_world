@@ -466,6 +466,7 @@
     <p class="loop" id="size"></p>
     <p class="loop" id="ask"></p>
     <p class="loop" id="none"></p>
+    <p class="loop" id="join"></p>
   </div>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
@@ -1524,6 +1525,63 @@
     "MATLAB": "[]",
     "Crystal": "nil"
   };
+  var joins = {
+    "Python": "print(\"hello \" + \"world\")",
+    "JavaScript": "console.log(\"hello \" + \"world\");",
+    "C": "char s[12] = \"hello \"; puts(strcat(s, \"world\"));",
+    "Go": "fmt.Println(\"hello \" + \"world\")",
+    "Rust": "println!(\"{}\", \"hello \".to_owned() + \"world\");",
+    "Ruby": "puts \"hello \" + \"world\"",
+    "Shell": "a=\"hello \"; b=\"world\"; echo \"$a$b\"",
+    "Java": "System.out.println(\"hello \" + \"world\");",
+    "Haskell": "main = putStrLn (\"hello \" ++ \"world\")",
+    "SQL": "SELECT 'hello ' || 'world';",
+    "Lisp": "(print (concatenate 'string \"hello \" \"world\"))",
+    "HTML": "<span>hello </span><span>world</span>",
+    "PHP": "<?php echo \"hello \" . \"world\";",
+    "Swift": "print(\"hello \" + \"world\")",
+    "Kotlin": "fun main() = println(\"hello \" + \"world\")",
+    "Lua": "print(\"hello \" .. \"world\")",
+    "Elixir": "IO.puts(\"hello \" <> \"world\")",
+    "Perl": "print \"hello \" . \"world\", \"\\n\";",
+    "TypeScript": "const s: string = \"hello \" + \"world\";",
+    "OCaml": "print_endline (\"hello \" ^ \"world\")",
+    "Zig": "std.debug.print(\"{s}\\n\", .{\"hello \" ++ \"world\"});",
+    "C++": "std::cout << std::string(\"hello \") + \"world\" << \"\\n\";",
+    "C#": "Console.WriteLine(\"hello \" + \"world\");",
+    "Scala": "@main def join() = println(\"hello \" + \"world\")",
+    "Julia": "println(\"hello \" * \"world\")",
+    "R": "cat(paste0(\"hello \", \"world\"), \"\\n\")",
+    "Dart": "void main() => print(\"hello \" + \"world\");",
+    "Fortran": "print *, \"hello \" // \"world\"",
+    "COBOL": "STRING \"hello \" \"world\" DELIMITED BY SIZE INTO s.",
+    "BASIC": "10 PRINT \"hello \" + \"world\"",
+    "Pascal": "writeln('hello ' + 'world');",
+    "Clojure": "(println (str \"hello \" \"world\"))",
+    "F#": "printfn \"%s\" (\"hello \" + \"world\")",
+    "Nim": "echo \"hello \" & \"world\"",
+    "ALGOL": "print((\"hello \" + \"world\", new line))",
+    "Smalltalk": "Transcript showCr: 'hello ', 'world'.",
+    "Prolog": ":- atom_concat('hello ', world, X), write(X), nl.",
+    "ML": "print (\"hello \" ^ \"world\" ^ \"\\n\");",
+    "Objective-C": "NSLog(@\"%@\", [@\"hello \" stringByAppendingString:@\"world\"]);",
+    "Erlang": "io:format(\"~s~n\", [\"hello \" ++ \"world\"]).",
+    "Simula": "OutText(\"hello \" & \"world\"); OutImage;",
+    "Scheme": "(display (string-append \"hello \" \"world\"))",
+    "AWK": "BEGIN { print \"hello \" \"world\" }",
+    "Ada": "Ada.Text_IO.Put_Line (\"hello \" & \"world\");",
+    "Tcl": "puts [string cat \"hello \" \"world\"]",
+    "Forth": "s\" hello \" s\" world\" s+ type",
+    "TeX": "\\def\\a{hello }\\def\\b{world}\\a\\b \\bye",
+    "D": "writeln(\"hello \" ~ \"world\");",
+    "PowerShell": "\"hello \" + \"world\"",
+    "Raku": "say \"hello \" ~ \"world\"",
+    "APL": "\u2395\u2190'hello ','world'",
+    "Logo": "print sentence \"hello \"world",
+    "Modula-2": "Concat(\"hello \", \"world\", s); WriteString(s);",
+    "MATLAB": "disp(\"hello \" + \"world\")",
+    "Crystal": "puts \"hello \" + \"world\""
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -1561,6 +1619,7 @@
   var size = document.getElementById("size");
   var asking = document.getElementById("ask");
   var none = document.getElementById("none");
+  var join = document.getElementById("join");
   var versus = "";
   try { versus = localStorage.getItem("versus") || ""; } catch (e) {}
   var versusPick = document.createElement("select");
@@ -2049,7 +2108,7 @@
   listed.forEach(function (line) {
     var name = line[0];
     hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name], times[years[name]],
-      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name], sums[name], counts[name], asks[name], nones[name]].join("\n").toLowerCase();
+      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name], sums[name], counts[name], asks[name], nones[name], joins[name]].join("\n").toLowerCase();
   });
   function setFind(text) {
     if (find.value !== text) find.value = text;
@@ -2155,7 +2214,8 @@
     sum: ["six times seven", "how it works out six times seven", sums],
     size: ["measuring it", "how it measures how long hello world is", counts],
     ask: ["asking your name", "how it asks your name and says hello", asks],
-    none: ["nothing at all", "how it writes nothing at all", nones]
+    none: ["nothing at all", "how it writes nothing at all", nones],
+    join: ["joining two words", "how it joins hello and world together", joins]
   };
   var whatNames = Object.keys(whats);
   var what = "hello";
@@ -2285,6 +2345,7 @@
     example(size, "measuring it is", counts, name);
     example(asking, "asking your name is", asks, name);
     example(none, "nothing at all is", nones, name);
+    example(join, "joining two words is", joins, name);
     if (sought.length) highlight();
   }
   function highlight() {
