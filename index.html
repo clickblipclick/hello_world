@@ -225,6 +225,22 @@
   #facts i { font-style: inherit; }
   #facts b + span { color: var(--fg); opacity: 0.85; }
   #facts b + span code { opacity: 1; }
+  .versus select {
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 6px;
+    margin: -0.1em 0;
+    padding: 0 0.3em;
+    max-width: 100%;
+    cursor: pointer;
+  }
+  .versus select:hover { border-color: var(--accent); }
+  .versus select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #facts code.vs { display: block; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #facts code.vs:empty { display: none; }
+  #facts code.vs::before { content: attr(data-vs) " "; color: var(--muted); font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; }
   #facts mark { color: inherit; background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 2px; }
   @media (min-width: 48em) {
     @supports (grid-template-columns: subgrid) {
@@ -402,7 +418,7 @@
   }
   .order button + button { margin-left: -0.4em; }
   .quiz .then button + button, .quiz .hint { display: none; }
-  .quiz:not(.revealed) .about, .quiz:not(.revealed) .found, .quiz:not(.revealed) .by, .quiz:not(.revealed) .named, .quiz:not(.revealed) .kin, .quiz:not(.revealed) .note, .quiz:not(.revealed) .loop,
+  .quiz:not(.revealed) .about, .quiz:not(.revealed) .found, .quiz:not(.revealed) .by, .quiz:not(.revealed) .named, .quiz:not(.revealed) .kin, .quiz:not(.revealed) .note, .quiz:not(.revealed) .versus, .quiz:not(.revealed) .loop,
   .quiz:not(.revealed) .run, .quiz:not(.revealed) .copy, .quiz:not(.revealed) .era { visibility: hidden; }
   .langs a.miss { text-decoration: line-through; opacity: 0.45; pointer-events: none; }
   @keyframes blink { 50% { opacity: 0; } }
@@ -424,6 +440,7 @@
     <p class="named" id="named"></p>
     <p class="named" id="when"></p>
     <p class="kin" id="kin"></p>
+    <p class="named versus" id="versus"></p>
     <p class="note" id="note"></p>
     <p class="loop" id="loop"></p>
     <p class="loop" id="greet"></p>
@@ -1412,6 +1429,53 @@
   var shout = document.getElementById("shout");
   var sum = document.getElementById("sum");
   var size = document.getElementById("size");
+  var versus = "";
+  try { versus = localStorage.getItem("versus") || ""; } catch (e) {}
+  var versusPick = document.createElement("select");
+  var versusCode = document.createElement("code");
+  (function () {
+    var el = document.getElementById("versus");
+    var b = document.createElement("b");
+    var value = document.createElement("span");
+    b.textContent = "set it beside ";
+    versusPick.setAttribute("aria-label", "set another language beside this one, to compare how each thing is written");
+    versusPick.title = "pick a second language to see its version under every example";
+    [""].concat(lines.map(function (line) { return line[0]; }).sort(function (p, q) {
+      return p.toLowerCase() < q.toLowerCase() ? -1 : 1;
+    })).forEach(function (name) {
+      var option = document.createElement("option");
+      option.value = name;
+      option.textContent = name || "nothing";
+      versusPick.appendChild(option);
+    });
+    versusPick.value = versus;
+    versus = versusPick.value;
+    versusCode.className = "vs";
+    value.appendChild(versusPick);
+    value.appendChild(versusCode);
+    el.appendChild(b);
+    el.appendChild(value);
+    versusPick.addEventListener("change", function () {
+      versus = versusPick.value;
+      try { localStorage.setItem("versus", versus); } catch (e) {}
+      settled = 0;
+      if (shown >= 0) settle();
+    });
+  })();
+  function example(el, text, table, name) {
+    var value = row(el, text);
+    var code = document.createElement("code");
+    code.textContent = table[name];
+    value.appendChild(code);
+    if (versus && versus !== name) {
+      var other = document.createElement("code");
+      other.className = "vs";
+      other.setAttribute("data-vs", versus);
+      other.textContent = table[versus];
+      value.appendChild(other);
+    }
+    return value;
+  }
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
     return -1;
@@ -2037,45 +2101,29 @@
     row(named, "named after").textContent = names[name];
     row(when, "that same year").textContent = times[years[name]];
     showKin(name);
-    var remark = document.createElement("code");
-    remark.textContent = comments[name];
-    row(note, "a comment is written").appendChild(remark);
-    var counting = document.createElement("code");
-    counting.textContent = loops[name];
-    var counted = row(loop, "counting to three is");
-    counted.appendChild(counting);
+    var other = versus && versus !== name;
+    versusCode.textContent = other ? lines[index(versus)][1] : "";
+    if (other) versusCode.setAttribute("data-vs", versus);
+    example(note, "a comment is written", comments, name);
+    var counted = example(loop, "counting to three is", loops, name);
     var lead = document.createElement("span");
     lead.className = "lead";
     lead.textContent = "and then, ";
     counted.previousSibling.insertBefore(lead, counted.previousSibling.firstChild);
-    var greeting = document.createElement("code");
-    greeting.textContent = greets[name];
-    row(greet, "greeting you by name is").appendChild(greeting);
-    var keeping = document.createElement("code");
-    keeping.textContent = keeps[name];
-    row(keep, "remembering a number is").appendChild(keeping);
-    var listing = document.createElement("code");
-    listing.textContent = lists[name];
-    row(list, "a list of three is").appendChild(listing);
-    var choosing = document.createElement("code");
-    choosing.textContent = picks[name];
-    row(pick, "choosing between two is").appendChild(choosing);
-    var shouting = document.createElement("code");
-    shouting.textContent = shouts[name];
-    row(shout, "shouting it is").appendChild(shouting);
-    var summing = document.createElement("code");
-    summing.textContent = sums[name];
-    row(sum, "six times seven is").appendChild(summing);
-    var counting = document.createElement("code");
-    counting.textContent = counts[name];
-    row(size, "measuring it is").appendChild(counting);
+    example(greet, "greeting you by name is", greets, name);
+    example(keep, "remembering a number is", keeps, name);
+    example(list, "a list of three is", lists, name);
+    example(pick, "choosing between two is", picks, name);
+    example(shout, "shouting it is", shouts, name);
+    example(sum, "six times seven is", sums, name);
+    example(size, "measuring it is", counts, name);
     if (sought.length) highlight();
   }
   function highlight() {
     var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
     var nodes = [];
     var node;
-    while ((node = walker.nextNode())) if (!node.parentNode.closest("b, i")) nodes.push(node);
+    while ((node = walker.nextNode())) if (!node.parentNode.closest("b, i, select")) nodes.push(node);
     nodes.forEach(function (node) {
       var text = node.nodeValue;
       var low = text.toLowerCase();
@@ -2231,7 +2279,7 @@
     hint.appendChild(document.createTextNode(part[1] || " "));
   });
   document.addEventListener("keydown", function (e) {
-    if (e.target === find) return;
+    if (e.target === find || e.target === versusPick) return;
     if (e.key === "/" && !typing && !quiz && !e.altKey && !e.ctrlKey && !e.metaKey) {
       find.focus();
       e.preventDefault();
