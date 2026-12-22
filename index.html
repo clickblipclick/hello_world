@@ -431,6 +431,7 @@
     <p class="loop" id="list"></p>
     <p class="loop" id="pick"></p>
     <p class="loop" id="shout"></p>
+    <p class="loop" id="sum"></p>
   </div>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
@@ -1261,6 +1262,63 @@
     "MATLAB": "disp(upper(\"hello world\"))",
     "Crystal": "puts \"hello world\".upcase"
   };
+  var sums = {
+    "Python": "print(6 * 7)",
+    "JavaScript": "console.log(6 * 7);",
+    "C": "printf(\"%d\\n\", 6 * 7);",
+    "Go": "fmt.Println(6 * 7)",
+    "Rust": "println!(\"{}\", 6 * 7);",
+    "Ruby": "puts 6 * 7",
+    "Shell": "echo $((6 * 7))",
+    "Java": "System.out.println(6 * 7);",
+    "Haskell": "main = print (6 * 7)",
+    "SQL": "SELECT 6 * 7;",
+    "Lisp": "(print (* 6 7))",
+    "HTML": "<math><mn>6</mn><mo>\u00d7</mo><mn>7</mn><mo>=</mo><mn>42</mn></math>",
+    "PHP": "<?php echo 6 * 7;",
+    "Swift": "print(6 * 7)",
+    "Kotlin": "fun main() = println(6 * 7)",
+    "Lua": "print(6 * 7)",
+    "Elixir": "IO.puts(6 * 7)",
+    "Perl": "print 6 * 7, \"\\n\";",
+    "TypeScript": "console.log((6 * 7) satisfies number);",
+    "OCaml": "print_int (6 * 7)",
+    "Zig": "std.debug.print(\"{d}\\n\", .{6 * 7});",
+    "C++": "std::cout << 6 * 7 << \"\\n\";",
+    "C#": "Console.WriteLine(6 * 7);",
+    "Scala": "@main def answer() = println(6 * 7)",
+    "Julia": "println(6 * 7)",
+    "R": "cat(6 * 7, \"\\n\")",
+    "Dart": "void main() => print(6 * 7);",
+    "Fortran": "print *, 6 * 7",
+    "COBOL": "MULTIPLY 6 BY 7 GIVING N. DISPLAY N.",
+    "BASIC": "10 PRINT 6 * 7",
+    "Pascal": "writeln(6 * 7);",
+    "Clojure": "(println (* 6 7))",
+    "F#": "printfn \"%d\" (6 * 7)",
+    "Nim": "echo 6 * 7",
+    "ALGOL": "print((6 * 7, newline))",
+    "Smalltalk": "Transcript showCr: (6 * 7) printString.",
+    "Prolog": ":- X is 6 * 7, write(X), nl.",
+    "ML": "print (Int.toString (6 * 7) ^ \"\\n\");",
+    "Objective-C": "NSLog(@\"%d\", 6 * 7);",
+    "Erlang": "io:format(\"~p~n\", [6 * 7]).",
+    "Simula": "OutInt(6 * 7, 2); OutImage;",
+    "Scheme": "(display (* 6 7))",
+    "AWK": "BEGIN { print 6 * 7 }",
+    "Ada": "Ada.Text_IO.Put_Line (Integer'Image (6 * 7));",
+    "Tcl": "puts [expr {6 * 7}]",
+    "Forth": "6 7 * . cr",
+    "TeX": "\\newcount\\n \\n=6 \\multiply\\n by 7 \\number\\n \\bye",
+    "D": "writeln(6 * 7);",
+    "PowerShell": "6 * 7",
+    "Raku": "say 6 * 7",
+    "APL": "\u2395\u21906\u00d77",
+    "Logo": "print 6 * 7",
+    "Modula-2": "WriteInt(6 * 7, 2); WriteLn;",
+    "MATLAB": "disp(6 * 7)",
+    "Crystal": "puts 6 * 7"
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -1294,6 +1352,7 @@
   var list = document.getElementById("list");
   var pick = document.getElementById("pick");
   var shout = document.getElementById("shout");
+  var sum = document.getElementById("sum");
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
     return -1;
@@ -1708,7 +1767,7 @@
   listed.forEach(function (line) {
     var name = line[0];
     hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name], times[years[name]],
-      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name]].join("\n").toLowerCase();
+      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name], sums[name]].join("\n").toLowerCase();
   });
   function setFind(text) {
     if (find.value !== text) find.value = text;
@@ -1805,7 +1864,8 @@
     keep: ["remembering a number", "how it remembers a number", keeps],
     list: ["a list of three", "how it keeps a list of three things", lists],
     pick: ["choosing between two", "how it chooses between big and small", picks],
-    shout: ["shouting it", "how it shouts hello world in capitals", shouts]
+    shout: ["shouting it", "how it shouts hello world in capitals", shouts],
+    sum: ["six times seven", "how it works out six times seven", sums]
   };
   var whatNames = Object.keys(whats);
   var what = "hello";
@@ -1943,6 +2003,9 @@
     var shouting = document.createElement("code");
     shouting.textContent = shouts[name];
     row(shout, "shouting it is").appendChild(shouting);
+    var summing = document.createElement("code");
+    summing.textContent = sums[name];
+    row(sum, "six times seven is").appendChild(summing);
     if (sought.length) highlight();
   }
   function highlight() {
