@@ -255,6 +255,8 @@
   #facts.folded:not(.seeking) > .note, #facts.folded:not(.seeking) > .loop { display: none; }
   #facts code.vs { display: block; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
   #facts code.vs:empty { display: none; }
+  #facts .tie { display: block; }
+  #facts .tie:empty { display: none; }
   #facts code.vs::before { content: attr(data-vs) " "; color: var(--muted); font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; }
   #facts mark { color: inherit; background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 2px; }
   @media (min-width: 48em) {
@@ -1804,13 +1806,14 @@ c 'orld';</code></pre>
   try { versus = localStorage.getItem("versus") || ""; } catch (e) {}
   var versusPick = document.createElement("select");
   var versusCode = document.createElement("code");
+  var versusTie = document.createElement("i");
   (function () {
     var el = document.getElementById("versus");
     var b = document.createElement("b");
     var value = document.createElement("span");
     b.textContent = "set it beside ";
     versusPick.setAttribute("aria-label", "set another language beside this one, to compare how each thing is written");
-    versusPick.title = "pick a second language to see its version under every example";
+    versusPick.title = "pick a second language to see how the two are related, and its version under every example";
     [""].concat(lines.map(function (line) { return line[0]; }).sort(function (p, q) {
       return p.toLowerCase() < q.toLowerCase() ? -1 : 1;
     })).forEach(function (name) {
@@ -1823,6 +1826,8 @@ c 'orld';</code></pre>
     versus = versusPick.value;
     versusCode.className = "vs";
     value.appendChild(versusPick);
+    versusTie.className = "tie";
+    value.appendChild(versusTie);
     value.appendChild(versusCode);
     el.appendChild(b);
     el.appendChild(value);
@@ -1906,6 +1911,54 @@ c 'orld';</code></pre>
       if (line.length + 1 > best.length) best = [other].concat(line);
     });
     return lineages[name] = best;
+  }
+  var reaches = {};
+  // every older language a language goes back to, with how many steps away it is and the step that leads to it
+  function reach(name) {
+    if (reaches[name]) return reaches[name];
+    var far = {}, queue = [name];
+    far[name] = { d: 0 };
+    for (var n = 0; n < queue.length; n++) {
+      (parents[queue[n]] || []).forEach(function (other) {
+        if (far[other] || years[other] >= years[queue[n]]) return;
+        far[other] = { d: far[queue[n]].d + 1, via: queue[n] };
+        queue.push(other);
+      });
+    }
+    return reaches[name] = far;
+  }
+  function series(names) {
+    return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+  // how the language set beside this one is related to it: which came first, and what joins them
+  function tie(name, other) {
+    var gap = years[other] - years[name];
+    var parts = [other + " came " + (!gap ? "the same year"
+      : Math.abs(gap) + (Math.abs(gap) === 1 ? " year " : " years ") + (gap > 0 ? "later" : "earlier"))];
+    var mine = parents[name] || [], its = parents[other] || [];
+    var up = mine.indexOf(other) >= 0, down = its.indexOf(name) >= 0;
+    var far = reach(name), farther = reach(other);
+    function through(far, from, to) {
+      var mid = [];
+      for (var at = far[to].via; at !== from; at = far[at].via) mid.push(at);
+      return series(mid);
+    }
+    var joined = true;
+    if (up && down) parts.push("each drew on the other");
+    else if (up) parts.push(name + " drew on it");
+    else if (down) parts.push("it drew on " + name);
+    else if (far[other]) parts.push(name + " goes back to it through " + through(far, name, other));
+    else if (farther[name]) parts.push("it goes back to " + name + " through " + through(farther, other, name));
+    else joined = false;
+    var both = mine.filter(function (p) { return its.indexOf(p) >= 0; });
+    if (both.length) parts.push("both drew on " + series(both));
+    else if (!joined) {
+      var shared = Object.keys(far).filter(function (p) { return farther[p]; });
+      var least = Math.min.apply(null, shared.map(function (p) { return far[p].d + farther[p].d; }));
+      shared = shared.filter(function (p) { return far[p].d + farther[p].d === least; }).slice(0, 3);
+      parts.push(shared.length ? "both go back to " + series(shared) : "no line of influence joins them here");
+    }
+    return parts.join(" \u00b7 ");
   }
   function showKin(name) {
     kin.textContent = "";
@@ -2597,6 +2650,7 @@ c 'orld';</code></pre>
     var other = versus && versus !== name;
     versusCode.textContent = other ? lines[index(versus)][1] : "";
     if (other) versusCode.setAttribute("data-vs", versus);
+    versusTie.textContent = other ? tie(name, versus) : "";
     example(note, "a comment is written", comments, name);
     var counted = example(loop, "counting to three is", loops, name);
     var lead = document.createElement("span");
