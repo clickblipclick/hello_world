@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hello world</title>
-<meta name="description" content="hello world, and then…">
+<meta name="description" content="Hello world in one programming language after another, from Fortran in 1957 to Zig in 2016: who made each one, what it grew out of, and how it counts, greets and shouts.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14151a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://helloworldandthen.com/">
 <meta property="og:title" content="hello world">
-<meta property="og:description" content="hello world, and then…">
+<meta property="og:description" content="Hello world in one programming language after another, from Fortran in 1957 to Zig in 2016: who made each one, what it grew out of, and how it counts, greets and shouts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://helloworldandthen.com/">
 <meta property="og:image" content="https://helloworldandthen.com/og.png">
@@ -512,12 +512,40 @@
     .cursor { animation: none; }
     .era a { transition: none; }
   }
+  .plain { margin: 1.6em auto 2.2em; font-size: clamp(0.75rem, 2.2vw, 0.95rem); line-height: 1.5; }
+  .plain dl { display: inline-grid; grid-template-columns: auto auto; gap: 0.5em 1.4em; margin: 0; text-align: left; }
+  .plain dt { color: var(--muted); text-align: right; white-space: nowrap; }
+  .plain dd { margin: 0; overflow-wrap: anywhere; }
+  .plain code { font: inherit; }
+  .plain p { margin: 1.6em 0 0; color: var(--muted); font-size: 0.85em; text-wrap: balance; }
+  @media (max-width: 480px) {
+    .plain dl { display: block; text-align: center; }
+    .plain dt { text-align: center; margin-top: 0.8em; }
+  }
 </style>
+<noscript><style>#out, #facts, #run, #copy, #era, #find, #langs, #order, #hint { display: none; }</style></noscript>
 </head>
 <body>
 <main>
   <h1>hello world<span class="cursor" aria-hidden="true"></span></h1>
   <p class="then" id="then">and then&hellip;</p>
+  <noscript>
+    <div class="plain">
+      <dl>
+      <dt>Fortran &middot; 1957</dt><dd><code>print *, &quot;hello world&quot;</code></dd>
+      <dt>Lisp &middot; 1958</dt><dd><code>(print &quot;hello world&quot;)</code></dd>
+      <dt>BASIC &middot; 1964</dt><dd><code>10 PRINT &quot;hello world&quot;</code></dd>
+      <dt>C &middot; 1972</dt><dd><code>puts(&quot;hello world&quot;);</code></dd>
+      <dt>Shell &middot; 1979</dt><dd><code>echo &quot;hello world&quot;</code></dd>
+      <dt>Python &middot; 1991</dt><dd><code>print(&quot;hello world&quot;)</code></dd>
+      <dt>JavaScript &middot; 1995</dt><dd><code>console.log(&quot;hello world&quot;);</code></dd>
+      <dt>Go &middot; 2009</dt><dd><code>fmt.Println(&quot;hello world&quot;)</code></dd>
+      <dt>Rust &middot; 2012</dt><dd><code>println!(&quot;hello world&quot;);</code></dd>
+      <dt>Zig &middot; 2016</dt><dd><code>std.debug.print(&quot;hello world\n&quot;, .{});</code></dd>
+      </dl>
+      <p>With JavaScript on, this page steps through many more languages, with who made each one, what it grew out of, and how it counts, greets and shouts.</p>
+    </div>
+  </noscript>
   <p class="out" id="out" aria-live="polite"></p>
   <div id="facts">
     <p class="about" id="about"></p>
