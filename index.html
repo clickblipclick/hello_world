@@ -222,8 +222,10 @@
   .run button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #facts { display: flow-root; }
   #facts b { font-weight: inherit; }
+  #facts i { font-style: inherit; }
   #facts b + span { color: var(--fg); opacity: 0.85; }
   #facts b + span code { opacity: 1; }
+  #facts mark { color: inherit; background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 2px; }
   @media (min-width: 48em) {
     @supports (grid-template-columns: subgrid) {
       main { width: 100%; }
@@ -1691,24 +1693,28 @@
   var find = document.createElement("input");
   var findNote = document.createElement("span");
   var hay = {};
+  var sought = [];
   find.type = "search";
   find.placeholder = "search the languages";
   find.autocomplete = "off";
   find.spellcheck = false;
   find.setAttribute("autocapitalize", "off");
-  find.setAttribute("aria-label", "search the languages by name, year, maker or anything said about them");
+  find.setAttribute("aria-label", "search the languages by name, year, maker, anything said about them or anything written in them");
   find.setAttribute("aria-keyshortcuts", "/");
-  find.title = "try a name, a year, a person or a word like google, jvm, teaching or arcades";
+  find.title = "try a name, a year, a person, a word like google, jvm, teaching or arcades, or a piece of code like println, := or upcase";
   findNote.setAttribute("role", "status");
   document.getElementById("find").appendChild(find);
   document.getElementById("find").appendChild(findNote);
   listed.forEach(function (line) {
     var name = line[0];
-    hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name], times[years[name]]].join("\n").toLowerCase();
+    hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name], times[years[name]],
+      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name]].join("\n").toLowerCase();
   });
   function setFind(text) {
     if (find.value !== text) find.value = text;
     var terms = text.toLowerCase().split(/\s+/).filter(Boolean);
+    var fresh = terms.join(" ") !== sought.join(" ");
+    sought = terms;
     var hits = 0;
     lines.forEach(function (line, k) {
       var hit = terms.every(function (term) { return hay[line[0]].indexOf(term) >= 0; });
@@ -1719,6 +1725,7 @@
     });
     findNote.textContent = !terms.length ? "" : !hits ? "nothing matches"
       : hits + " of " + lines.length + " \u00b7 " + (hits === 1 ? "enter to go to it" : "enter, \u2192 and play step through them");
+    if (fresh && shown >= 0) facts(lines[shown][0]);
   }
   find.addEventListener("input", function () { setFind(find.value); });
   find.addEventListener("focus", function () { if (typing) stopTyping(); });
@@ -1896,7 +1903,10 @@
     about.textContent = abouts[name];
     row(found, "found in").textContent = founds[name];
     var maker = row(by, "created by");
-    maker.textContent = makers[name] + " \u00b7 " + age + (age === 1 ? " year ago" : " years ago") + " \u00b7 ";
+    maker.textContent = makers[name];
+    var ago = document.createElement("i");
+    ago.textContent = " \u00b7 " + age + (age === 1 ? " year ago" : " years ago") + " \u00b7 ";
+    maker.appendChild(ago);
     var more = document.createElement("a");
     more.href = "https://en.wikipedia.org/wiki/" + wikis[name];
     more.target = "_blank";
@@ -1933,6 +1943,37 @@
     var shouting = document.createElement("code");
     shouting.textContent = shouts[name];
     row(shout, "shouting it is").appendChild(shouting);
+    if (sought.length) highlight();
+  }
+  function highlight() {
+    var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    var node;
+    while ((node = walker.nextNode())) if (!node.parentNode.closest("b, i")) nodes.push(node);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var low = text.toLowerCase();
+      if (low.length !== text.length) return;
+      var spans = [];
+      sought.forEach(function (term) {
+        for (var at = low.indexOf(term); at >= 0; at = low.indexOf(term, at + term.length)) spans.push([at, at + term.length]);
+      });
+      if (!spans.length) return;
+      spans.sort(function (p, q) { return p[0] - q[0]; });
+      var piece = document.createDocumentFragment();
+      var done = 0;
+      spans.forEach(function (span) {
+        if (span[1] <= done) return;
+        var from = Math.max(span[0], done);
+        if (from > done) piece.appendChild(document.createTextNode(text.slice(done, from)));
+        var hit = document.createElement("mark");
+        hit.textContent = text.slice(from, span[1]);
+        piece.appendChild(hit);
+        done = span[1];
+      });
+      if (done < text.length) piece.appendChild(document.createTextNode(text.slice(done)));
+      node.parentNode.replaceChild(piece, node);
+    });
   }
   var box = document.getElementById("facts");
   var settled = 0;
