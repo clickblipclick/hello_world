@@ -451,6 +451,7 @@
     <p class="loop" id="sum"></p>
     <p class="loop" id="size"></p>
     <p class="loop" id="ask"></p>
+    <p class="loop" id="none"></p>
   </div>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
@@ -1452,6 +1453,63 @@
     "MATLAB": "disp(\"hello \" + input(\"\", \"s\"))",
     "Crystal": "puts \"hello #{gets}\""
   };
+  var nones = {
+    "Python": "None",
+    "JavaScript": "null",
+    "C": "NULL",
+    "Go": "nil",
+    "Rust": "None",
+    "Ruby": "nil",
+    "Shell": "\"\"",
+    "Java": "null",
+    "Haskell": "Nothing",
+    "SQL": "NULL",
+    "Lisp": "nil",
+    "HTML": "<div></div>",
+    "PHP": "null",
+    "Swift": "nil",
+    "Kotlin": "null",
+    "Lua": "nil",
+    "Elixir": "nil",
+    "Perl": "undef",
+    "TypeScript": "undefined",
+    "OCaml": "None",
+    "Zig": "null",
+    "C++": "nullptr",
+    "C#": "null",
+    "Scala": "None",
+    "Julia": "nothing",
+    "R": "NULL",
+    "Dart": "null",
+    "Fortran": "null()",
+    "COBOL": "NULL",
+    "BASIC": "\"\"",
+    "Pascal": "nil",
+    "Clojure": "nil",
+    "F#": "None",
+    "Nim": "nil",
+    "ALGOL": "NIL",
+    "Smalltalk": "nil",
+    "Prolog": "[]",
+    "ML": "NONE",
+    "Objective-C": "nil",
+    "Erlang": "undefined",
+    "Simula": "none",
+    "Scheme": "'()",
+    "AWK": "\"\"",
+    "Ada": "null",
+    "Tcl": "{}",
+    "Forth": "0",
+    "TeX": "\\relax",
+    "D": "null",
+    "PowerShell": "$null",
+    "Raku": "Nil",
+    "APL": "\u236c",
+    "Logo": "[]",
+    "Modula-2": "NIL",
+    "MATLAB": "[]",
+    "Crystal": "nil"
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -1488,6 +1546,7 @@
   var sum = document.getElementById("sum");
   var size = document.getElementById("size");
   var asking = document.getElementById("ask");
+  var none = document.getElementById("none");
   var versus = "";
   try { versus = localStorage.getItem("versus") || ""; } catch (e) {}
   var versusPick = document.createElement("select");
@@ -1949,7 +2008,7 @@
   listed.forEach(function (line) {
     var name = line[0];
     hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name], times[years[name]],
-      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name], sums[name], counts[name], asks[name]].join("\n").toLowerCase();
+      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name], sums[name], counts[name], asks[name], nones[name]].join("\n").toLowerCase();
   });
   function setFind(text) {
     if (find.value !== text) find.value = text;
@@ -2049,7 +2108,8 @@
     shout: ["shouting it", "how it shouts hello world in capitals", shouts],
     sum: ["six times seven", "how it works out six times seven", sums],
     size: ["measuring it", "how it measures how long hello world is", counts],
-    ask: ["asking your name", "how it asks your name and says hello", asks]
+    ask: ["asking your name", "how it asks your name and says hello", asks],
+    none: ["nothing at all", "how it writes nothing at all", nones]
   };
   var whatNames = Object.keys(whats);
   var what = "hello";
@@ -2178,6 +2238,7 @@
     example(sum, "six times seven is", sums, name);
     example(size, "measuring it is", counts, name);
     example(asking, "asking your name is", asks, name);
+    example(none, "nothing at all is", nones, name);
     if (sought.length) highlight();
   }
   function highlight() {
