@@ -1923,7 +1923,7 @@ c 'orld';</code></pre>
         a.href = "#" + slug(index(other));
         a.textContent = other;
         a.title = "go to " + other;
-        a.addEventListener("click", function (e) { e.preventDefault(); go(index(other)); });
+        a.addEventListener("click", function (e) { e.preventDefault(); go(index(other), false, true); });
         peek(a, other);
         span.appendChild(a);
       });
@@ -1939,7 +1939,7 @@ c 'orld';</code></pre>
       a.href = "#" + slug(index(other));
       a.textContent = other;
       a.title = other + ", " + years[other];
-      a.addEventListener("click", function (e) { e.preventDefault(); go(index(other)); });
+      a.addEventListener("click", function (e) { e.preventDefault(); go(index(other), false, true); });
       peek(a, other);
       span.appendChild(a);
     });
@@ -2245,7 +2245,7 @@ c 'orld';</code></pre>
     a.addEventListener("click", function (e) {
       e.preventDefault();
       if (quiz) { guess(links.indexOf(a)); return; }
-      go(links.indexOf(a));
+      go(links.indexOf(a), false, true);
       if (every && out.getBoundingClientRect().top < 0) out.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
     });
     peek(a, line[0]);
@@ -2292,7 +2292,7 @@ c 'orld';</code></pre>
       a.style.left = (year - first) / (last - first) * 100 + "%";
       a.style.bottom = stack[year] * 8 - 4 + "px";
       at[name] = [(year - first) / (last - first) * 100, 39 - stack[year] * 8];
-      a.addEventListener("click", function (e) { e.preventDefault(); go(index(name)); });
+      a.addEventListener("click", function (e) { e.preventDefault(); go(index(name), false, true); });
       a.addEventListener("mouseenter", function () { label(name); });
       a.addEventListener("mouseleave", function () { label(shown >= 0 ? lines[shown][0] : ""); });
       plot.appendChild(a);
@@ -2750,11 +2750,20 @@ c 'orld';</code></pre>
   quizButton.addEventListener("click", function () {
     if (quiz) go(shown); else setQuiz(true);
   });
-  function go(k, auto) {
+  function go(k, auto, jump) {
+    // following a link to a language adds a step to the browser's history, so its back button returns
+    // to the language the link was on; stepping, playing and random only replace the current step
+    var from = jump && !quiz && shown >= 0 && shown !== k ? shown : -1;
     if (quiz) setQuiz(false);
     if (!auto && playing) setPlaying(false);
     show(k);
-    try { history.replaceState(null, "", "#" + slug(k)); } catch (e) {}
+    try {
+      if (from >= 0) {
+        history.replaceState(null, "", "#" + slug(from));
+        history.pushState(null, "", "#" + slug(k));
+      }
+      else history.replaceState(null, "", "#" + slug(k));
+    } catch (e) {}
   }
   button.setAttribute("aria-keyshortcuts", "ArrowRight");
   button.title = window.matchMedia("(pointer: coarse)").matches
@@ -2776,7 +2785,7 @@ c 'orld';</code></pre>
       a.title = "go to " + name;
       a.addEventListener("click", function (e) {
         e.preventDefault();
-        go(index(name));
+        go(index(name), false, true);
         if (out.getBoundingClientRect().top < 0) out.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
       });
       peek(a, name);
