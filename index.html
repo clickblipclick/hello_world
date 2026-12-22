@@ -1867,6 +1867,18 @@ c 'orld';</code></pre>
     el.appendChild(value);
     return value;
   }
+  var lineages = {};
+  function lineage(name) {
+    if (lineages[name]) return lineages[name];
+    var best = [];
+    lineages[name] = best;
+    (parents[name] || []).forEach(function (other) {
+      if (years[other] >= years[name]) return;
+      var line = lineage(other);
+      if (line.length + 1 > best.length) best = [other].concat(line);
+    });
+    return lineages[name] = best;
+  }
   function showKin(name) {
     kin.textContent = "";
     var heirs = listed.filter(function (line) {
@@ -1889,6 +1901,21 @@ c 'orld';</code></pre>
       });
       kin.appendChild(line);
     });
+    var back = lineage(name);
+    if (back.length < 2) return;
+    var line = document.createElement("span");
+    var span = row(line, "its longest line back");
+    back.forEach(function (other, n) {
+      if (n) span.appendChild(document.createTextNode(" \u2190 "));
+      var a = document.createElement("a");
+      a.href = "#" + slug(index(other));
+      a.textContent = other;
+      a.title = other + ", " + years[other];
+      a.addEventListener("click", function (e) { e.preventDefault(); go(index(other)); });
+      peek(a, other);
+      span.appendChild(a);
+    });
+    kin.appendChild(line);
   }
   var run = document.getElementById("run");
   var then = document.getElementById("then");
@@ -2802,6 +2829,14 @@ c 'orld';</code></pre>
     var taker = most(function (name) { return (parents[name] || []).length; });
     say(giver.names, giver.names.length > 1 ? " each" : "", " went on to influence " + giver.score + " of the others, more than any other. ",
       taker.names, giver.names.length > 1 || taker.names.length > 1 ? " each" : "", " borrowed from " + taker.score + ", the most of any.");
+    var deep = most(function (name) { return lineage(name).length; });
+    deep.names.slice(0, 1).forEach(function (name) {
+      var chain = ["The longest line of influence is " + (deep.score + 1) + " languages long: ", link(name)];
+      lineage(name).forEach(function (other) { chain.push(", which drew on ", link(other)); });
+      chain.push(".");
+      if (deep.names.length > 1) chain.push(" ", deep.names.slice(1), deep.names.length > 2 ? " go" : " goes", " back just as far.");
+      say.apply(null, chain);
+    });
     var alone = all.filter(function (name) { return !(parents[name] || []).length; });
     if (alone.length) say(alone, alone.length > 1 ? " were" : " was", " influenced by none of the rest.");
     box.hidden = false;
