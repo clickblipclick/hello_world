@@ -222,6 +222,8 @@
   .run button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #facts { display: flow-root; }
   #facts b { font-weight: inherit; }
+  #facts b + span { color: var(--fg); opacity: 0.85; }
+  #facts b + span code { opacity: 1; }
   @media (min-width: 48em) {
     @supports (grid-template-columns: subgrid) {
       main { width: 100%; }
@@ -231,8 +233,6 @@
       #facts > .kin { display: contents; }
       #facts > .kin > span { margin-top: 0.2em; }
       #facts b { text-align: right; }
-      #facts b + span { color: var(--fg); opacity: 0.85; }
-      #facts b + span code { opacity: 1; }
       #facts .lead { display: none; }
       #facts > .loop { min-height: 0; }
     }
