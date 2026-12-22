@@ -377,7 +377,25 @@
   }
   .find input::placeholder { color: var(--muted); opacity: 1; }
   .find input:focus-visible { outline: 0; border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
-  .find span { display: block; min-height: 1.5em; margin-top: 0.3em; font-size: 0.9em; line-height: 1.5; }
+  .find > span { display: block; min-height: 1.5em; margin-top: 0.3em; font-size: 0.9em; line-height: 1.5; }
+  .find > span[hidden] { display: none; }
+  .find button {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    margin: -0.5em 0;
+    padding: 0.5em 0.35em;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.25em;
+    transition: color 0.15s;
+  }
+  .find button:hover { color: var(--accent); }
+  .find button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .find + .langs { margin-top: 0.3em; }
   @media (pointer: coarse) { .find input { font-size: 16px; } }
   .quiz .find { visibility: hidden; }
@@ -2150,7 +2168,10 @@
     era.appendChild(ends);
   })();
   var find = document.createElement("input");
+  var findRow = document.createElement("span");
   var findNote = document.createElement("span");
+  var findClear = document.createElement("button");
+  var findTry = document.createElement("span");
   var hay = {};
   var sought = [];
   find.type = "search";
@@ -2163,7 +2184,30 @@
   find.title = "try a name, a year, a person, a word like google, jvm, compiled, teaching or arcades, or a piece of code like println, := or upcase";
   findNote.setAttribute("role", "status");
   document.getElementById("find").appendChild(find);
-  document.getElementById("find").appendChild(findNote);
+  findClear.type = "button";
+  findClear.textContent = "clear";
+  findClear.title = "clear the search and show every language again";
+  findRow.appendChild(findNote);
+  findRow.appendChild(document.createTextNode(" \u00b7 "));
+  findRow.appendChild(findClear);
+  findTry.appendChild(document.createTextNode("try "));
+  ["jvm", "1995", "teaching", "games", "println", ":="].forEach(function (term) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = term;
+    b.title = "pick out the languages that match " + term;
+    b.addEventListener("click", function () { seek(term); });
+    findTry.appendChild(b);
+  });
+  findClear.addEventListener("click", function () { seek(""); });
+  function seek(term) {
+    if (typing) stopTyping();
+    setFind(term);
+    if (!window.matchMedia("(pointer: coarse)").matches) find.focus();
+  }
+  findRow.hidden = true;
+  document.getElementById("find").appendChild(findRow);
+  document.getElementById("find").appendChild(findTry);
   listed.forEach(function (line) {
     var name = line[0];
     hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], kinds[name], names[name], times[years[name]],
@@ -2187,6 +2231,8 @@
       if (hit) dots[line[0]].removeAttribute("data-off");
       else dots[line[0]].setAttribute("data-off", "");
     });
+    findRow.hidden = !terms.length;
+    findTry.hidden = !!terms.length;
     findNote.textContent = !terms.length ? "" : !hits ? "nothing matches"
       : hits + " of " + lines.length + " \u00b7 " + (hits === 1 ? "enter to go to it" : "enter, \u2192 and play step through them");
     if (fresh && shown >= 0) facts(lines[shown][0]);
