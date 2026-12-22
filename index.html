@@ -174,8 +174,8 @@
     white-space: nowrap;
     transition: color 0.15s;
   }
-  .by a:hover, .kin a:hover { color: var(--accent); }
-  .by a:focus-visible, .kin a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .by a:hover, .kin a:hover, .origin a:hover { color: var(--accent); }
+  .by a:focus-visible, .kin a:focus-visible, .origin a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .kin {
     margin: 0.2em 0 0;
     min-height: 3em;
@@ -478,6 +478,17 @@
     text-wrap: pretty;
   }
   .origin cite { color: var(--fg); }
+  .origin a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.25em;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+  .origin + .origin { margin-top: 0; }
+  .origin[hidden] { display: none; }
   .origin pre {
     display: inline-block;
     margin: 0.9em 0 0;
@@ -553,6 +564,9 @@ c 'orld';</code></pre>
 {
     printf("hello, world\n");
 }</code></pre>
+  </details>
+  <details class="origin" id="sums" hidden>
+    <summary></summary>
   </details>
   <p class="hint" id="hint"></p>
 </main>
@@ -2697,6 +2711,101 @@ c 'orld';</code></pre>
     else if (revealed) ask();
     else reveal(false);
   });
+  (function () {
+    var box = document.getElementById("sums");
+    var all = listed.map(function (line) { return line[0]; });
+    function link(name) {
+      var a = document.createElement("a");
+      a.href = "#" + slug(index(name));
+      a.textContent = name;
+      a.title = "go to " + name;
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        go(index(name));
+        if (out.getBoundingClientRect().top < 0) out.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+      });
+      peek(a, name);
+      return a;
+    }
+    function say() {
+      var p = document.createElement("p");
+      for (var n = 0; n < arguments.length; n++) {
+        var part = arguments[n];
+        if (typeof part === "string" || typeof part === "number") p.appendChild(document.createTextNode(part));
+        else if (part.nodeType) p.appendChild(part);
+        else part.forEach(function (name, k) {
+          if (k) p.appendChild(document.createTextNode(k === part.length - 1 ? " and " : ", "));
+          p.appendChild(link(name));
+        });
+      }
+      box.appendChild(p);
+    }
+    function most(score) {
+      var best = -Infinity, names = [];
+      all.forEach(function (name) {
+        var s = score(name);
+        if (s > best) { best = s; names = [name]; }
+        else if (s === best) names.push(name);
+      });
+      return { names: names, score: best };
+    }
+    function is(names) { return names.length > 1 ? " are " : " is "; }
+    var size = {};
+    listed.forEach(function (line) { size[line[0]] = line[1].length; });
+    var heirs = {};
+    all.forEach(function (name) {
+      (parents[name] || []).forEach(function (other) { heirs[other] = (heirs[other] || 0) + 1; });
+    });
+    var byYear = {}, byDecade = {};
+    all.forEach(function (name) {
+      var y = years[name], d = y - y % 10;
+      (byYear[y] = byYear[y] || []).push(name);
+      (byDecade[d] = byDecade[d] || []).push(name);
+    });
+    function busiest(groups) {
+      var keys = Object.keys(groups), top = 0;
+      keys.forEach(function (key) { top = Math.max(top, groups[key].length); });
+      return keys.filter(function (key) { return groups[key].length === top; });
+    }
+    box.querySelector("summary").textContent = "the " + all.length + " languages in numbers";
+
+    var oldest = most(function (name) { return -years[name]; });
+    var newest = most(function (name) { return years[name]; });
+    say("The oldest", is(oldest.names), oldest.names, ", from " + -oldest.score + ", and the newest", is(newest.names), newest.names,
+      ", from " + newest.score + ": " + (newest.score - -oldest.score) + " years of saying the same two words.");
+
+    var years1 = busiest(byYear);
+    var busy = [years1.length > 1 ? "The busiest years were " : "The busiest year was "];
+    years1.forEach(function (y, k) {
+      if (k) busy.push(k === years1.length - 1 ? ", and " : ", ");
+      busy.push(y, ", which brought ", byYear[y]);
+    });
+    busy.push(".");
+    say.apply(null, busy);
+    var decades = busiest(byDecade);
+    say("The busiest decade" + (decades.length > 1 ? "s were the " : " was the ") + decades.map(function (d) { return d + "s"; }).join(" and the ")
+      + ", with " + byDecade[decades[0]].length + " of them" + (decades.length > 1 ? " each" : "") + ".");
+
+    var short = most(function (name) { return -size[name]; });
+    var long = most(function (name) { return size[name]; });
+    say("The shortest hello world", is(short.names), short.names, ", at " + -short.score + " characters, and the longest", is(long.names),
+      long.names, ", at " + long.score + ".");
+
+    var words = ["print", "write", "puts", "echo", "display", "say"].map(function (word) {
+      return [word, listed.filter(function (line) { return line[1].toLowerCase().indexOf(word) >= 0; }).length];
+    }).filter(function (pair) { return pair[1]; }).sort(function (a, b) { return b[1] - a[1]; });
+    say("The word " + words.map(function (pair, k) {
+      return pair[0] + (k ? " in " + pair[1] : " turns up in " + pair[1] + " of the hello worlds");
+    }).join(", ") + ".");
+
+    var giver = most(function (name) { return heirs[name] || 0; });
+    var taker = most(function (name) { return (parents[name] || []).length; });
+    say(giver.names, giver.names.length > 1 ? " each" : "", " went on to influence " + giver.score + " of the others, more than any other. ",
+      taker.names, giver.names.length > 1 || taker.names.length > 1 ? " each" : "", " borrowed from " + taker.score + ", the most of any.");
+    var alone = all.filter(function (name) { return !(parents[name] || []).length; });
+    if (alone.length) say(alone, alone.length > 1 ? " were" : " was", " influenced by none of the rest.");
+    box.hidden = false;
+  })();
   var hint = document.getElementById("hint");
   if (window.matchMedia("(pointer: coarse)").matches) hint.textContent = "swipe left or right to step through languages";
   else [["\u2190"], ["\u2192", " step through languages \u00b7 "], ["a", "\u2013"], ["z", " jump to one \u00b7 "], ["space", " play or pause \u00b7 "], ["/", " search"]].forEach(function (part) {
