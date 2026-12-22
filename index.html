@@ -450,6 +450,7 @@
     <p class="loop" id="shout"></p>
     <p class="loop" id="sum"></p>
     <p class="loop" id="size"></p>
+    <p class="loop" id="ask"></p>
   </div>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
@@ -1394,6 +1395,63 @@
     "MATLAB": "disp(strlength(\"hello world\"))",
     "Crystal": "puts \"hello world\".size"
   };
+  var asks = {
+    "Python": "print(\"hello\", input())",
+    "JavaScript": "console.log(\"hello \" + prompt());",
+    "C": "char name[80]; scanf(\"%79s\", name); printf(\"hello %s\\n\", name);",
+    "Go": "var name string; fmt.Scanln(&name); fmt.Println(\"hello\", name)",
+    "Rust": "let mut name = String::new(); std::io::stdin().read_line(&mut name).unwrap(); println!(\"hello {}\", name.trim());",
+    "Ruby": "puts \"hello #{gets.chomp}\"",
+    "Shell": "read name; echo \"hello $name\"",
+    "Java": "System.out.println(\"hello \" + new Scanner(System.in).nextLine());",
+    "Haskell": "main = getLine >>= putStrLn . (\"hello \" ++)",
+    "SQL": "SELECT 'hello ' || :name;",
+    "Lisp": "(format t \"hello ~a~%\" (read-line))",
+    "HTML": "<input name=\"name\" placeholder=\"your name\">",
+    "PHP": "<?php echo \"hello \" . trim(fgets(STDIN));",
+    "Swift": "print(\"hello\", readLine()!)",
+    "Kotlin": "fun main() = println(\"hello \" + readln())",
+    "Lua": "print(\"hello \" .. io.read())",
+    "Elixir": "IO.puts(\"hello \" <> String.trim(IO.gets(\"\")))",
+    "Perl": "chomp(my $name = <STDIN>); print \"hello $name\\n\";",
+    "TypeScript": "console.log(\"hello \" + (prompt() ?? \"world\"));",
+    "OCaml": "print_endline (\"hello \" ^ read_line ())",
+    "Zig": "var buf: [80]u8 = undefined; var in = std.fs.File.stdin().reader(&buf); std.debug.print(\"hello {s}\\n\", .{try in.interface.takeDelimiterExclusive('\\n')});",
+    "C++": "std::string name; std::getline(std::cin, name); std::cout << \"hello \" << name << \"\\n\";",
+    "C#": "Console.WriteLine(\"hello \" + Console.ReadLine());",
+    "Scala": "@main def ask() = println(\"hello \" + scala.io.StdIn.readLine())",
+    "Julia": "println(\"hello \", readline())",
+    "R": "cat(\"hello\", readLines(\"stdin\", n = 1), \"\\n\")",
+    "Dart": "void main() => print(\"hello ${stdin.readLineSync()}\");",
+    "Fortran": "character(80) :: name; read *, name; print *, \"hello \", trim(name)",
+    "COBOL": "ACCEPT WS-NAME. DISPLAY \"hello \" WS-NAME.",
+    "BASIC": "10 INPUT N$: PRINT \"hello \"; N$",
+    "Pascal": "readln(name); writeln('hello ', name);",
+    "Clojure": "(println \"hello\" (read-line))",
+    "F#": "printfn \"hello %s\" (stdin.ReadLine())",
+    "Nim": "echo \"hello \", readLine(stdin)",
+    "ALGOL": "STRING name; read((name, newline)); print((\"hello \", name, newline))",
+    "Smalltalk": "Transcript showCr: 'hello ', stdin nextLine.",
+    "Prolog": ":- read_line_to_string(user_input, Name), format(\"hello ~w~n\", [Name]).",
+    "ML": "print (\"hello \" ^ valOf (TextIO.inputLine TextIO.stdIn));",
+    "Objective-C": "char name[80]; scanf(\"%79s\", name); NSLog(@\"hello %s\", name);",
+    "Erlang": "io:format(\"hello ~s\", [io:get_line(\"\")]).",
+    "Simula": "InImage; OutText(\"hello \"); OutText(SysIn.Image.Strip); OutImage;",
+    "Scheme": "(display (string-append \"hello \" (read-line)))",
+    "AWK": "{ print \"hello \" $0 }",
+    "Ada": "Ada.Text_IO.Put_Line (\"hello \" & Ada.Text_IO.Get_Line);",
+    "Tcl": "puts \"hello [gets stdin]\"",
+    "Forth": "pad 80 accept .( hello ) pad swap type cr",
+    "TeX": "\\read16 to \\name hello \\name \\bye",
+    "D": "write(\"hello \", readln());",
+    "PowerShell": "\"hello $(Read-Host)\"",
+    "Raku": "say \"hello \" ~ prompt()",
+    "APL": "\u2395\u2190'hello ',\u235e",
+    "Logo": "print sentence \"hello readlist",
+    "Modula-2": "ReadString(name); WriteString(\"hello \"); WriteString(name); WriteLn;",
+    "MATLAB": "disp(\"hello \" + input(\"\", \"s\"))",
+    "Crystal": "puts \"hello #{gets}\""
+  };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
     "Go": "Go_(programming_language)", "Rust": "Rust_(programming_language)", "Ruby": "Ruby_(programming_language)",
@@ -1429,6 +1487,7 @@
   var shout = document.getElementById("shout");
   var sum = document.getElementById("sum");
   var size = document.getElementById("size");
+  var asking = document.getElementById("ask");
   var versus = "";
   try { versus = localStorage.getItem("versus") || ""; } catch (e) {}
   var versusPick = document.createElement("select");
@@ -1890,7 +1949,7 @@
   listed.forEach(function (line) {
     var name = line[0];
     hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name], times[years[name]],
-      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name], sums[name], counts[name]].join("\n").toLowerCase();
+      comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name], sums[name], counts[name], asks[name]].join("\n").toLowerCase();
   });
   function setFind(text) {
     if (find.value !== text) find.value = text;
@@ -1989,7 +2048,8 @@
     pick: ["choosing between two", "how it chooses between big and small", picks],
     shout: ["shouting it", "how it shouts hello world in capitals", shouts],
     sum: ["six times seven", "how it works out six times seven", sums],
-    size: ["measuring it", "how it measures how long hello world is", counts]
+    size: ["measuring it", "how it measures how long hello world is", counts],
+    ask: ["asking your name", "how it asks your name and says hello", asks]
   };
   var whatNames = Object.keys(whats);
   var what = "hello";
@@ -2117,6 +2177,7 @@
     example(shout, "shouting it is", shouts, name);
     example(sum, "six times seven is", sums, name);
     example(size, "measuring it is", counts, name);
+    example(asking, "asking your name is", asks, name);
     if (sought.length) highlight();
   }
   function highlight() {
