@@ -301,8 +301,11 @@
   .era a:hover { color: var(--accent); opacity: 1; }
   .era a.peek { color: var(--accent); opacity: 1; transform: scale(1.3); }
   .era a.on { color: var(--accent); opacity: 1; transform: scale(1.6); }
-  .era p { display: flex; justify-content: space-between; gap: 1em; margin: 0.5em 0 0; }
-  .era p span:nth-child(2) { color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .era i { position: absolute; bottom: -5px; width: 1px; height: 4px; background: currentColor; opacity: 0.5; }
+  .era p { margin: 0; line-height: 1.5; }
+  .era .decades { position: relative; height: 1.5em; margin: 0.6em 3px 0; }
+  .era .decades span { position: absolute; transform: translateX(-50%); }
+  .era .now { min-height: 1.5em; margin-top: 0.3em; text-align: center; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .langs {
     display: flex;
     flex-wrap: wrap;
@@ -1478,12 +1481,18 @@
       plot.appendChild(a);
       dots[name] = a;
     });
-    [first, "", last].forEach(function (year) {
+    var decades = document.createElement("p");
+    decades.className = "decades";
+    ends.className = "now";
+    for (var decade = Math.ceil(first / 10) * 10; decade <= last; decade += 10) {
+      var tick = document.createElement("i");
       var span = document.createElement("span");
-      span.textContent = year;
-      ends.appendChild(span);
-    });
-    label = function (name) { ends.children[1].textContent = name ? name + " \u00b7 " + years[name] : ""; };
+      tick.style.left = span.style.left = (decade - first) / (last - first) * 100 + "%";
+      span.textContent = decade;
+      plot.appendChild(tick);
+      decades.appendChild(span);
+    }
+    label = function (name) { ends.textContent = name ? name + " \u00b7 " + years[name] : ""; };
     mark = function (name) {
       var kin = (parents[name] || []).concat(listed.filter(function (line) {
         return parents[line[0]] && parents[line[0]].indexOf(name) >= 0;
@@ -1499,6 +1508,7 @@
       });
     };
     era.appendChild(plot);
+    era.appendChild(decades);
     era.appendChild(ends);
   })();
   var find = document.createElement("input");
