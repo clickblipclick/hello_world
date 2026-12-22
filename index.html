@@ -146,7 +146,7 @@
     color: var(--muted);
     text-wrap: balance;
   }
-  .found + .by { margin-top: 0.2em; }
+  .found + .by, .named + .by { margin-top: 0.2em; }
   .named { margin-top: 0.2em; }
   .note {
     margin: 0.2em 0 0;
@@ -449,6 +449,7 @@
   <div id="facts">
     <p class="about" id="about"></p>
     <p class="found" id="found"></p>
+    <p class="named" id="kind"></p>
     <p class="by" id="by"></p>
     <p class="named" id="named"></p>
     <p class="named" id="when"></p>
@@ -889,6 +890,63 @@
     "Modula-2": "modular language, the second to carry the name",
     "MATLAB": "matrix laboratory",
     "Crystal": "crystal, after starting out under the name Joy"
+  };
+  var kinds = {
+    "Python": "dynamically typed, and run by an interpreter",
+    "JavaScript": "dynamically typed, and compiled on the fly by the engine that runs it",
+    "C": "statically typed, and compiled ahead of time to machine code",
+    "Go": "statically typed, and compiled to a single binary with a garbage collector inside",
+    "Rust": "statically typed, and compiled to machine code, with memory checked by the compiler instead of a garbage collector",
+    "Ruby": "dynamically typed, and run by an interpreter",
+    "Shell": "untyped, since everything is a string, and run a line at a time by an interpreter",
+    "Java": "statically typed, and compiled to bytecode for the JVM",
+    "Haskell": "statically typed with the types inferred, lazy, and compiled to machine code",
+    "SQL": "declarative: you say what you want and the database plans how to get it",
+    "Lisp": "dynamically typed, and interpreted or compiled, often from a live prompt",
+    "HTML": "markup rather than a program: it describes a page and the browser draws it",
+    "PHP": "dynamically typed, and run by an interpreter, afresh for each request",
+    "Swift": "statically typed with the types inferred, and compiled to machine code",
+    "Kotlin": "statically typed with the types inferred, and compiled to bytecode for the JVM",
+    "Lua": "dynamically typed, and run by a small interpreter built to be embedded",
+    "Elixir": "dynamically typed, and compiled to bytecode for the Erlang virtual machine",
+    "Perl": "dynamically typed, and run by an interpreter",
+    "TypeScript": "statically typed, with the types erased when it is compiled to JavaScript",
+    "OCaml": "statically typed with the types inferred, and compiled to bytecode or machine code",
+    "Zig": "statically typed, and compiled to machine code, with memory managed by hand",
+    "C++": "statically typed, and compiled ahead of time to machine code",
+    "C#": "statically typed, and compiled to bytecode for the .NET runtime",
+    "Scala": "statically typed with the types inferred, and compiled to bytecode for the JVM",
+    "Julia": "dynamically typed, and compiled to machine code just before each function first runs",
+    "R": "dynamically typed, and run by an interpreter, with every value a vector",
+    "Dart": "statically typed, and compiled to machine code or to JavaScript",
+    "Fortran": "statically typed, and compiled to machine code",
+    "COBOL": "statically typed, with the size of every field declared, and compiled to machine code",
+    "BASIC": "typed by the name of the variable, with a $ marking a string, and traditionally interpreted",
+    "Pascal": "statically and strictly typed, and compiled in a single pass",
+    "Clojure": "dynamically typed, and compiled to bytecode for the JVM",
+    "F#": "statically typed with the types inferred, and compiled to bytecode for the .NET runtime",
+    "Nim": "statically typed, and compiled to C and from there to machine code",
+    "ALGOL": "statically typed, and compiled",
+    "Smalltalk": "dynamically typed, and compiled to bytecode inside a live image that is never switched off",
+    "Prolog": "dynamically typed and declarative: you state facts and rules and it searches for answers",
+    "ML": "statically typed, among the first to infer the types for you, and compiled",
+    "Objective-C": "statically typed like C, with messages looked up as it runs, and compiled to machine code",
+    "Erlang": "dynamically typed, and compiled to bytecode for its own virtual machine, the BEAM",
+    "Simula": "statically typed, and compiled",
+    "Scheme": "dynamically typed, and interpreted or compiled",
+    "AWK": "dynamically typed, with strings and numbers turning into each other as needed, and interpreted",
+    "Ada": "statically and strictly typed, and compiled to machine code",
+    "Tcl": "untyped, since everything is a string, and run by an interpreter",
+    "Forth": "untyped, just numbers on a stack, and compiled a word at a time as you type",
+    "TeX": "a macro language: untyped, and expanded piece by piece as it is read",
+    "D": "statically typed, and compiled to machine code, with a garbage collector you can switch off",
+    "PowerShell": "dynamically typed, and run by an interpreter on the .NET runtime",
+    "Raku": "gradually typed, checking the types you choose to give, and compiled to bytecode for its own virtual machine",
+    "APL": "dynamically typed, and interpreted, with every value an array",
+    "Logo": "dynamically typed, and interpreted",
+    "Modula-2": "statically and strictly typed, and compiled a module at a time",
+    "MATLAB": "dynamically typed, and interpreted, with every value a matrix",
+    "Crystal": "statically typed with the types inferred, and compiled to machine code"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
@@ -1606,6 +1664,7 @@
   var about = document.getElementById("about");
   var found = document.getElementById("found");
   var named = document.getElementById("named");
+  var kind = document.getElementById("kind");
   var when = document.getElementById("when");
   var kin = document.getElementById("kin");
   var note = document.getElementById("note");
@@ -2101,13 +2160,13 @@
   find.setAttribute("autocapitalize", "off");
   find.setAttribute("aria-label", "search the languages by name, year, maker, anything said about them or anything written in them");
   find.setAttribute("aria-keyshortcuts", "/");
-  find.title = "try a name, a year, a person, a word like google, jvm, teaching or arcades, or a piece of code like println, := or upcase";
+  find.title = "try a name, a year, a person, a word like google, jvm, compiled, teaching or arcades, or a piece of code like println, := or upcase";
   findNote.setAttribute("role", "status");
   document.getElementById("find").appendChild(find);
   document.getElementById("find").appendChild(findNote);
   listed.forEach(function (line) {
     var name = line[0];
-    hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name], times[years[name]],
+    hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], kinds[name], names[name], times[years[name]],
       comments[name], loops[name], greets[name], keeps[name], lists[name], picks[name], shouts[name], sums[name], counts[name], asks[name], nones[name], joins[name]].join("\n").toLowerCase();
   });
   function setFind(text) {
@@ -2312,6 +2371,7 @@
     var age = new Date().getFullYear() - years[name];
     about.textContent = abouts[name];
     row(found, "found in").textContent = founds[name];
+    row(kind, "it is").textContent = kinds[name];
     var maker = row(by, "created by");
     maker.textContent = makers[name];
     var ago = document.createElement("i");
