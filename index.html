@@ -413,6 +413,7 @@
     <p class="found" id="found"></p>
     <p class="by" id="by"></p>
     <p class="named" id="named"></p>
+    <p class="named" id="when"></p>
     <p class="kin" id="kin"></p>
     <p class="note" id="note"></p>
     <p class="loop" id="loop"></p>
@@ -572,6 +573,46 @@
     "Erlang": 1986, "Simula": 1967, "Scheme": 1975, "AWK": 1977, "Ada": 1980, "Tcl": 1988,
     "Forth": 1970, "TeX": 1978, "D": 2001, "PowerShell": 2006, "Raku": 2015,
     "APL": 1966, "Logo": 1967, "Modula-2": 1978, "MATLAB": 1984, "Crystal": 2014
+  };
+  var times = {
+    1957: "Sputnik, the first satellite, went into orbit",
+    1958: "the first integrated circuit was demonstrated and NASA was founded",
+    1959: "Luna 3 sent back the first pictures of the far side of the Moon",
+    1964: "IBM announced the System/360, a whole family of computers that ran the same software",
+    1966: "ELIZA, the first chatbot, was holding conversations at MIT",
+    1967: "the first cash machine opened, at a bank in London",
+    1970: "Unix time began counting, from midnight on the first of January",
+    1972: "Pong arrived in arcades",
+    1973: "the first call was made from a handheld mobile phone",
+    1974: "Intel released the 8080, the chip the first home computers were built around",
+    1975: "Microsoft was founded, to sell BASIC for the Altair",
+    1977: "the Apple II went on sale and the Voyager probes left for the outer planets",
+    1978: "Space Invaders arrived in arcades",
+    1979: "VisiCalc, the first spreadsheet, gave people a reason to buy a computer",
+    1980: "Pac-Man arrived in arcades",
+    1984: "the Apple Macintosh went on sale",
+    1985: "the first .com domain was registered and Windows 1.0 was released",
+    1986: "Brain, the first virus for the IBM PC, began to spread",
+    1987: "the GIF was introduced",
+    1988: "the Morris worm became the first to spread widely across the internet",
+    1990: "Tim Berners-Lee wrote the first web browser and server, and Hubble was launched",
+    1991: "the first website went online and Linus Torvalds announced Linux",
+    1993: "the Mosaic browser put pictures on the web and Doom was released",
+    1995: "Amazon sold its first book and Toy Story became the first computer-animated feature film",
+    1996: "Deep Blue won its first game against the world chess champion",
+    2000: "the year 2000 bug came and went, and the dot-com bubble burst",
+    2001: "Wikipedia was started and the first iPod went on sale",
+    2004: "Facebook started in a college dorm and Gmail opened by invitation",
+    2005: "Linus Torvalds wrote Git and the first video was uploaded to YouTube",
+    2006: "the first tweet was sent",
+    2007: "the first iPhone went on sale",
+    2008: "GitHub and Stack Overflow both opened",
+    2009: "the first bitcoin was mined and the first version of Minecraft was released",
+    2011: "IBM's Watson won at Jeopardy! against two of its greatest champions",
+    2012: "the Raspberry Pi went on sale and the Curiosity rover landed on Mars",
+    2014: "the Heartbleed bug was found in OpenSSL and a probe first landed on a comet",
+    2015: "New Horizons flew past Pluto and Let's Encrypt issued its first certificate",
+    2016: "AlphaGo beat Lee Sedol, one of the world's best players, at Go"
   };
   var makers = {
     "Python": "Guido van Rossum",
@@ -1061,6 +1102,7 @@
   var about = document.getElementById("about");
   var found = document.getElementById("found");
   var named = document.getElementById("named");
+  var when = document.getElementById("when");
   var kin = document.getElementById("kin");
   var note = document.getElementById("note");
   var loop = document.getElementById("loop");
@@ -1465,13 +1507,13 @@
   find.setAttribute("autocapitalize", "off");
   find.setAttribute("aria-label", "search the languages by name, year, maker or anything said about them");
   find.setAttribute("aria-keyshortcuts", "/");
-  find.title = "try a name, a year, a person or a word like google, jvm or teaching";
+  find.title = "try a name, a year, a person or a word like google, jvm, teaching or arcades";
   findNote.setAttribute("role", "status");
   document.getElementById("find").appendChild(find);
   document.getElementById("find").appendChild(findNote);
   listed.forEach(function (line) {
     var name = line[0];
-    hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name]].join("\n").toLowerCase();
+    hay[name] = [name, line[1], years[name], makers[name], abouts[name], founds[name], names[name], times[years[name]]].join("\n").toLowerCase();
   });
   function setFind(text) {
     if (find.value !== text) find.value = text;
@@ -1669,6 +1711,7 @@
     more.title = "read about " + name + " on Wikipedia";
     maker.appendChild(more);
     row(named, "named after").textContent = names[name];
+    row(when, "that same year").textContent = times[years[name]];
     showKin(name);
     var remark = document.createElement("code");
     remark.textContent = comments[name];
