@@ -2901,11 +2901,12 @@ c 'orld';</code></pre>
   function show(k) {
     var line = lines[k];
     if (shown >= 0) links[shown].removeAttribute("aria-current");
+    // the facts have to be on the page before settle can measure how much room the tallest set needs
+    document.getElementById("facts").classList.remove("idle");
     settle();
     setTyping(false);
     typeNote = "";
     shown = k;
-    document.getElementById("facts").classList.remove("idle");
     mark(line[0]);
     label(line[0]);
     if (!quiz) see(line[0]);
