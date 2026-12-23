@@ -445,6 +445,8 @@
   .langs a { position: relative; }
   .langs a.seen::before { content: ""; position: absolute; left: 0.12em; top: 50%; width: 0.28em; height: 0.28em; margin-top: -0.14em; border-radius: 50%; background: var(--accent); opacity: 0.7; }
   .quiz .langs a.seen::before, .quiz .order .seen { display: none; }
+  main:not(.quiz) .langs.all a.seen::before { content: none; }
+  main:not(.quiz) .langs.all a.seen > span::before { content: ""; display: inline-block; width: 0.28em; height: 0.28em; margin-right: 0.4em; border-radius: 50%; background: var(--accent); opacity: 0.7; vertical-align: 0.22em; }
   .era a[data-off]:not(.on):not(.vs):not(.peek):not(:hover) { opacity: 0.15; }
   .langs a code { display: none; font: inherit; letter-spacing: 0; color: var(--fg); overflow-wrap: anywhere; }
   .langs a code .str { color: var(--accent); }
