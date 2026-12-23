@@ -289,7 +289,6 @@
       #facts > .kin { display: contents; }
       #facts > .kin > span { margin-top: 0.2em; }
       #facts b { text-align: right; }
-      #facts .lead { display: none; }
       #facts > .loop { min-height: 0; }
     }
   }
@@ -2989,11 +2988,7 @@ c 'orld';</code></pre>
     }
     sames = 0;
     example(note, "a comment is written", comments, name);
-    var counted = example(loop, "counting to three is", loops, name);
-    var lead = document.createElement("span");
-    lead.className = "lead";
-    lead.textContent = "and then, ";
-    counted.previousSibling.insertBefore(lead, counted.previousSibling.firstChild);
+    example(loop, "counting to three is", loops, name);
     example(greet, "greeting you by name is", greets, name);
     example(keep, "remembering a number is", keeps, name);
     example(list, "a list of three is", lists, name);
