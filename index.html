@@ -2230,10 +2230,11 @@ c 'orld';</code></pre>
   }
   linkButton.type = "button";
   linkButton.textContent = "copy link";
-  linkButton.title = "copy a link that opens this language";
+  linkButton.title = "copy a link that opens this language, with the one set beside it";
   if (canCopy) copy.appendChild(linkButton);
   linkButton.addEventListener("click", function () {
-    navigator.clipboard.writeText(location.href.split("#")[0] + "#" + slug(shown)).then(function () {
+    var beside = versus && versus !== lines[shown][0] ? "-vs-" + slug(index(versus)) : "";
+    navigator.clipboard.writeText(location.href.split("#")[0] + "#" + slug(shown) + beside).then(function () {
       linkButton.textContent = "link copied";
     }, function () {
       linkButton.textContent = "failed";
@@ -2400,10 +2401,14 @@ c 'orld';</code></pre>
     }
     return ((k % lines.length) + lines.length) % lines.length;
   }
+  var hashVersus = "";
   function slug(k) { return lines[k][2] || lines[k][0].toLowerCase(); }
   function fromHash() {
-    var h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-    for (var k = 0; h && k < lines.length; k++) if (slug(k) === h) return k;
+    // a link can name a second language to set beside the first, as in #python-vs-ruby
+    var h = decodeURIComponent(location.hash.slice(1)).toLowerCase().split("-vs-");
+    hashVersus = "";
+    for (var k = 0; h[1] && k < lines.length; k++) if (slug(k) === h[1]) hashVersus = lines[k][0];
+    for (k = 0; h[0] && k < lines.length; k++) if (slug(k) === h[0]) return k;
     return -1;
   }
   var shown = -1;
@@ -3127,7 +3132,16 @@ c 'orld';</code></pre>
   document.addEventListener("touchcancel", function () { touch = null; }, { passive: true });
   function sync() {
     var k = fromHash();
-    if (k < 0 || (k === shown && !quiz)) return;
+    var beside = k >= 0 && hashVersus && hashVersus !== versus;
+    if (beside) {
+      versus = versusPick.value = hashVersus;
+      settled = 0;
+    }
+    if (k < 0) return;
+    if (k === shown && !quiz) {
+      if (beside) settle();
+      return;
+    }
     if (quiz) setQuiz(false);
     show(k);
   }
