@@ -713,7 +713,8 @@ c 'orld';</code></pre>
     ["Groovy", 'println "hello world"'],
     ["CoffeeScript", 'console.log "hello world"'],
     ["V", "println('hello world')"],
-    ["Rexx", 'say "hello world"']
+    ["Rexx", 'say "hello world"'],
+    ["Icon", 'write("hello world")']
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -734,7 +735,8 @@ c 'orld';</code></pre>
     "Modula-2": 'MODULE hello;\nFROM InOut IMPORT WriteString, WriteLn;\nBEGIN\n  WriteString("hello world");\n  WriteLn\nEND hello.',
     "Visual Basic": "Imports System\n\nModule Hello\n    Sub Main()\n        Console.WriteLine(\"hello world\")\n    End Sub\nEnd Module",
     "Racket": "#lang racket\n\n(displayln \"hello world\")",
-    "Rexx": '/* Rexx */\nsay "hello world"'
+    "Rexx": '/* Rexx */\nsay "hello world"',
+    "Icon": 'procedure main()\n    write("hello world")\nend'
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -797,7 +799,8 @@ c 'orld';</code></pre>
     "Groovy": "groovy hello.groovy",
     "CoffeeScript": "coffee hello.coffee",
     "V": "v run hello.v",
-    "Rexx": "rexx hello.rexx"
+    "Rexx": "rexx hello.rexx",
+    "Icon": "icon hello.icn"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -815,7 +818,8 @@ c 'orld';</code></pre>
     "Groovy": 2003,
     "CoffeeScript": 2009,
     "V": 2019,
-    "Rexx": 1979
+    "Rexx": 1979,
+    "Icon": 1977
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -920,7 +924,8 @@ c 'orld';</code></pre>
     "Groovy": "James Strachan",
     "CoffeeScript": "Jeremy Ashkenas",
     "V": "Alexander Medvednikov",
-    "Rexx": "Mike Cowlishaw"
+    "Rexx": "Mike Cowlishaw",
+    "Icon": "Ralph Griswold"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -983,7 +988,8 @@ c 'orld';</code></pre>
     "Groovy": "a looser, scriptable companion to Java that runs on the same JVM",
     "CoffeeScript": "a thin coat of cleaner syntax over JavaScript, much of which JavaScript later took for itself",
     "V": "a small, fast-compiling language in the spirit of Go, built in the open and largely by one person",
-    "Rexx": "the scripting language of IBM's mainframes, designed to be easy for people to read rather than for machines to parse"
+    "Rexx": "the scripting language of IBM's mainframes, designed to be easy for people to read rather than for machines to parse",
+    "Icon": "a language where an expression succeeds or fails instead of being true or false, and can go on to give one result after another"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1046,7 +1052,8 @@ c 'orld';</code></pre>
     "Groovy": "Gradle build scripts, Jenkins pipelines and the Grails web framework",
     "CoffeeScript": "the Atom editor, Dropbox's web client and the Rails apps of the early 2010s",
     "V": "the Vinix operating system, the Ved editor and its own compiler",
-    "Rexx": "z/OS and VM job scripts, OS/2 and, as ARexx, the Amiga"
+    "Rexx": "z/OS and VM job scripts, OS/2 and, as ARexx, the Amiga",
+    "Icon": "text-processing research, compiler courses at the University of Arizona and the generators Python took from it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1109,7 +1116,8 @@ c 'orld';</code></pre>
     "Groovy": "groovy, the 1960s word for anything excellent",
     "CoffeeScript": "JavaScript, with Java swapped for another word for coffee",
     "V": "Volt, the chat app it was first written to build",
-    "Rexx": "Restructured Extended Executor, after the EXEC languages it took over from"
+    "Rexx": "Restructured Extended Executor, after the EXEC languages it took over from",
+    "Icon": "nothing in particular, though iconoclast came up when it was chosen, years before the little pictures on a screen took the word"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1172,10 +1180,11 @@ c 'orld';</code></pre>
     "Groovy": "dynamically typed with static types optional, and compiled to bytecode for the JVM",
     "CoffeeScript": "dynamically typed, and compiled to JavaScript",
     "V": "statically typed with the types inferred, and compiled to machine code by way of C",
-    "Rexx": "untyped, since everything is a string, and run by an interpreter"
+    "Rexx": "untyped, since everything is a string, and run by an interpreter",
+    "Icon": "dynamically typed, and compiled to bytecode for its own interpreter"
   };
   var parents = {
-    "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
+    "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon"],
     "JavaScript": ["Java", "Scheme", "Lisp", "Perl", "AWK", "Python"],
     "C": ["ALGOL", "Fortran"],
     "Go": ["C", "Pascal", "Modula-2"],
@@ -1226,7 +1235,8 @@ c 'orld';</code></pre>
     "Groovy": ["Java", "Python", "Ruby", "Smalltalk", "Perl"],
     "CoffeeScript": ["JavaScript", "Ruby", "Python", "Haskell"],
     "V": ["Go", "Rust", "Swift", "Kotlin", "Python"],
-    "Rexx": ["ALGOL"]
+    "Rexx": ["ALGOL"],
+    "Icon": ["ALGOL", "C"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1249,7 +1259,8 @@ c 'orld';</code></pre>
     "Groovy": "// like this",
     "CoffeeScript": "# like this",
     "V": "// like this",
-    "Rexx": "/* like this */"
+    "Rexx": "/* like this */",
+    "Icon": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1312,7 +1323,8 @@ c 'orld';</code></pre>
     "Groovy": "(1..3).each { println it }",
     "CoffeeScript": "console.log i for i in [1..3]",
     "V": "for i in 1 .. 4 { println(i) }",
-    "Rexx": "do i = 1 to 3; say i; end"
+    "Rexx": "do i = 1 to 3; say i; end",
+    "Icon": "every write(1 to 3)"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1375,7 +1387,8 @@ c 'orld';</code></pre>
     "Groovy": "def greet(name) { println \"hello $name\" }",
     "CoffeeScript": "greet = (name) -> console.log \"hello #{name}\"",
     "V": "fn greet(name string) { println('hello ${name}') }",
-    "Rexx": 'greet: procedure; parse arg name; say "hello" name; return'
+    "Rexx": 'greet: procedure; parse arg name; say "hello" name; return',
+    "Icon": 'procedure greet(name); write("hello ", name); end'
   };
   var keeps = {
     "Python": "n = 10",
@@ -1438,7 +1451,8 @@ c 'orld';</code></pre>
     "Groovy": "def n = 10",
     "CoffeeScript": "n = 10",
     "V": "n := 10",
-    "Rexx": "n = 10"
+    "Rexx": "n = 10",
+    "Icon": "n := 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1501,7 +1515,8 @@ c 'orld';</code></pre>
     "Groovy": "def xs = [1, 2, 3]",
     "CoffeeScript": "xs = [1, 2, 3]",
     "V": "xs := [1, 2, 3]",
-    "Rexx": "xs.1 = 1; xs.2 = 2; xs.3 = 3"
+    "Rexx": "xs.1 = 1; xs.2 = 2; xs.3 = 3",
+    "Icon": "xs := [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1564,7 +1579,8 @@ c 'orld';</code></pre>
     "Groovy": "println(n > 9 ? \"big\" : \"small\")",
     "CoffeeScript": "console.log if n > 9 then \"big\" else \"small\"",
     "V": "println(if n > 9 { 'big' } else { 'small' })",
-    "Rexx": 'if n > 9 then say "big"; else say "small"'
+    "Rexx": 'if n > 9 then say "big"; else say "small"',
+    "Icon": 'write(if n > 9 then "big" else "small")'
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1627,7 +1643,8 @@ c 'orld';</code></pre>
     "Groovy": "println \"hello world\".toUpperCase()",
     "CoffeeScript": "console.log \"hello world\".toUpperCase()",
     "V": "println('hello world'.to_upper())",
-    "Rexx": 'say translate("hello world")'
+    "Rexx": 'say translate("hello world")',
+    "Icon": 'write(map("hello world", &lcase, &ucase))'
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1690,7 +1707,8 @@ c 'orld';</code></pre>
     "Groovy": "println 6 * 7",
     "CoffeeScript": "console.log 6 * 7",
     "V": "println(6 * 7)",
-    "Rexx": "say 6 * 7"
+    "Rexx": "say 6 * 7",
+    "Icon": "write(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -1753,7 +1771,8 @@ c 'orld';</code></pre>
     "Groovy": "println \"hello world\".length()",
     "CoffeeScript": "console.log \"hello world\".length",
     "V": "println('hello world'.len)",
-    "Rexx": 'say length("hello world")'
+    "Rexx": 'say length("hello world")',
+    "Icon": 'write(*"hello world")'
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -1816,7 +1835,8 @@ c 'orld';</code></pre>
     "Groovy": "println \"hello \" + System.in.newReader().readLine()",
     "CoffeeScript": "rl = require(\"readline\").createInterface input: process.stdin; rl.question \"\", (name) -> console.log \"hello \" + name; rl.close()",
     "V": "println('hello ' + os.input(''))",
-    "Rexx": 'parse pull name; say "hello" name'
+    "Rexx": 'parse pull name; say "hello" name',
+    "Icon": 'write("hello ", read())'
   };
   var nones = {
     "Python": "None",
@@ -1879,7 +1899,8 @@ c 'orld';</code></pre>
     "Groovy": "null",
     "CoffeeScript": "null",
     "V": "none",
-    "Rexx": '""'
+    "Rexx": '""',
+    "Icon": "&null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -1942,7 +1963,8 @@ c 'orld';</code></pre>
     "Groovy": "println \"hello \" + \"world\"",
     "CoffeeScript": "console.log \"hello \" + \"world\"",
     "V": "println('hello ' + 'world')",
-    "Rexx": 'say "hello " || "world"'
+    "Rexx": 'say "hello " || "world"',
+    "Icon": 'write("hello " || "world")'
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -1968,7 +1990,8 @@ c 'orld';</code></pre>
     "Groovy": "Apache_Groovy",
     "CoffeeScript": "CoffeeScript",
     "V": "V_(programming_language)",
-    "Rexx": "Rexx"
+    "Rexx": "Rexx",
+    "Icon": "Icon_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
