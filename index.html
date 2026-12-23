@@ -2502,6 +2502,10 @@ c 'orld';</code></pre>
   var revealed = false;
   var score = 0;
   var asked = 0;
+  var deck = [];
+  var streak = 0;
+  var bestRun = 0;
+  try { bestRun = +localStorage.getItem("streak") || 0; } catch (e) {}
   var tries = 0;
   var missed = "";
   var main = document.querySelector("main");
@@ -2931,7 +2935,8 @@ c 'orld';</code></pre>
   function caption() {
     var name = lines[shown][0];
     var hide = quiz && !revealed;
-    var tally = asked ? " \u00b7 " + score + " of " + asked + " on the first try" : "";
+    var tally = asked ? " \u00b7 " + score + " of " + asked + " on the first try"
+      + (streak > 1 ? " \u00b7 " + streak + " in a row" + (streak >= bestRun ? ", your best" : "") : "") : "";
     if (hide) links[shown].removeAttribute("aria-current");
     else links[shown].setAttribute("aria-current", "true");
     nameSpan.textContent = hide ? "which language is this?" : name;
@@ -2949,8 +2954,12 @@ c 'orld';</code></pre>
     missed = "";
   }
   function ask() {
-    var k = Math.floor(Math.random() * (lines.length - 1));
-    if (shown >= 0 && k >= shown) k++;
+    // deal every language once, in a shuffled order, before any comes round again
+    if (!deck.length) {
+      for (var n = 0; n < lines.length; n++) deck.splice(Math.floor(Math.random() * (n + 1)), 0, n);
+      if (deck[deck.length - 1] === shown) deck.unshift(deck.pop());
+    }
+    var k = deck.pop();
     revealed = false;
     tries = 0;
     clearMisses();
@@ -2964,6 +2973,11 @@ c 'orld';</code></pre>
     revealed = true;
     asked++;
     if (won) score++;
+    streak = won ? streak + 1 : 0;
+    if (streak > bestRun) {
+      bestRun = streak;
+      try { localStorage.setItem("streak", streak); } catch (e) {}
+    }
     main.classList.add("revealed");
     button.textContent = "next\u2026";
     button.title = "guess another language";
@@ -2994,12 +3008,13 @@ c 'orld';</code></pre>
     main.classList.remove("revealed");
     clearMisses();
     quizButton.textContent = on ? "\u2715 stop guessing" : "? guess the language";
-    quizButton.title = on ? "go back to browsing the languages" : "hide the name and guess which language each snippet is written in \u00b7 a wrong guess tells you whether the answer is older or newer";
+    quizButton.title = on ? "go back to browsing the languages" : "hide the name and guess which language each snippet is written in \u00b7 a wrong guess tells you whether the answer is older or newer \u00b7 every language comes up once before any repeats" + (bestRun > 1 ? " \u00b7 your best run is " + bestRun + " in a row" : "");
     quizButton.setAttribute("aria-pressed", on ? "true" : "false");
     if (on) {
       setFind("");
       setPlaying(false);
-      score = asked = 0;
+      score = asked = streak = 0;
+      deck = [];
       ask();
       // the button that starts the game sits below the names, so bring the snippet back into view
       if (out.getBoundingClientRect().top < 0) out.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
