@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hello world</title>
-<meta name="description" content="Hello world in one programming language after another, from Fortran in 1957 to Zig in 2016: who made each one, what it grew out of, and how it counts, greets and shouts.">
+<meta name="description" content="Hello world in one programming language after another, from Fortran in 1957 to V in 2019: who made each one, what it grew out of, and how it counts, greets and shouts.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14151a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://helloworldandthen.com/">
 <meta property="og:title" content="hello world">
-<meta property="og:description" content="Hello world in one programming language after another, from Fortran in 1957 to Zig in 2016: who made each one, what it grew out of, and how it counts, greets and shouts.">
+<meta property="og:description" content="Hello world in one programming language after another, from Fortran in 1957 to V in 2019: who made each one, what it grew out of, and how it counts, greets and shouts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://helloworldandthen.com/">
 <meta property="og:image" content="https://helloworldandthen.com/og.png">
@@ -545,6 +545,7 @@
       <dt>Go &middot; 2009</dt><dd><code>fmt.Println(&quot;hello world&quot;)</code></dd>
       <dt>Rust &middot; 2012</dt><dd><code>println!(&quot;hello world&quot;);</code></dd>
       <dt>Zig &middot; 2016</dt><dd><code>std.debug.print(&quot;hello world\n&quot;, .{});</code></dd>
+      <dt>V &middot; 2019</dt><dd><code>println('hello world')</code></dd>
       </dl>
       <p>With JavaScript on, this page steps through many more languages, with who made each one, what it grew out of, and how it counts, greets and shouts.</p>
     </div>
@@ -658,7 +659,12 @@ c 'orld';</code></pre>
     ["Logo", 'print [hello world]'],
     ["Modula-2", 'WriteString("hello world"); WriteLn;'],
     ["MATLAB", 'disp("hello world")'],
-    ["Crystal", 'puts "hello world"']
+    ["Crystal", 'puts "hello world"'],
+    ["Visual Basic", 'Console.WriteLine("hello world")', "visual-basic"],
+    ["Racket", '(displayln "hello world")'],
+    ["Groovy", 'println "hello world"'],
+    ["CoffeeScript", 'console.log "hello world"'],
+    ["V", "println('hello world')"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -676,7 +682,9 @@ c 'orld';</code></pre>
     "Simula": 'Begin\n    OutText("hello world");\n    OutImage;\nEnd;',
     "Ada": 'with Ada.Text_IO;\n\nprocedure Hello is\nbegin\n   Ada.Text_IO.Put_Line ("hello world");\nend Hello;',
     "D": 'import std.stdio;\n\nvoid main() {\n    writeln("hello world");\n}',
-    "Modula-2": 'MODULE hello;\nFROM InOut IMPORT WriteString, WriteLn;\nBEGIN\n  WriteString("hello world");\n  WriteLn\nEND hello.'
+    "Modula-2": 'MODULE hello;\nFROM InOut IMPORT WriteString, WriteLn;\nBEGIN\n  WriteString("hello world");\n  WriteLn\nEND hello.',
+    "Visual Basic": "Imports System\n\nModule Hello\n    Sub Main()\n        Console.WriteLine(\"hello world\")\n    End Sub\nEnd Module",
+    "Racket": "#lang racket\n\n(displayln \"hello world\")"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -733,7 +741,12 @@ c 'orld';</code></pre>
     "Logo": "ucblogo hello.lg",
     "Modula-2": "gm2 hello.mod -o hello && ./hello",
     "MATLAB": "octave hello.m",
-    "Crystal": "crystal run hello.cr"
+    "Crystal": "crystal run hello.cr",
+    "Visual Basic": "vbnc hello.vb && mono hello.exe",
+    "Racket": "racket hello.rkt",
+    "Groovy": "groovy hello.groovy",
+    "CoffeeScript": "coffee hello.coffee",
+    "V": "v run hello.v"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -745,7 +758,12 @@ c 'orld';</code></pre>
     "Nim": 2008, "ALGOL": 1958, "Smalltalk": 1972, "Prolog": 1972, "ML": 1973, "Objective-C": 1984,
     "Erlang": 1986, "Simula": 1967, "Scheme": 1975, "AWK": 1977, "Ada": 1980, "Tcl": 1988,
     "Forth": 1970, "TeX": 1978, "D": 2001, "PowerShell": 2006, "Raku": 2015,
-    "APL": 1966, "Logo": 1967, "Modula-2": 1978, "MATLAB": 1984, "Crystal": 2014
+    "APL": 1966, "Logo": 1967, "Modula-2": 1978, "MATLAB": 1984, "Crystal": 2014,
+    "Visual Basic": 1991,
+    "Racket": 1995,
+    "Groovy": 2003,
+    "CoffeeScript": 2009,
+    "V": 2019
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -775,6 +793,7 @@ c 'orld';</code></pre>
     1996: "Deep Blue won its first game against the world chess champion",
     2000: "the year 2000 bug came and went, and the dot-com bubble burst",
     2001: "Wikipedia was started and the first iPod went on sale",
+    2003: "the Human Genome Project was declared complete and the iTunes Music Store opened",
     2004: "Facebook started in a college dorm and Gmail opened by invitation",
     2005: "Linus Torvalds wrote Git and the first video was uploaded to YouTube",
     2006: "the first tweet was sent",
@@ -785,7 +804,8 @@ c 'orld';</code></pre>
     2012: "the Raspberry Pi went on sale and the Curiosity rover landed on Mars",
     2014: "the Heartbleed bug was found in OpenSSL and a probe first landed on a comet",
     2015: "New Horizons flew past Pluto and Let's Encrypt issued its first certificate",
-    2016: "AlphaGo beat Lee Sedol, one of the world's best players, at Go"
+    2016: "AlphaGo beat Lee Sedol, one of the world's best players, at Go",
+    2019: "the first picture of a black hole was published"
   };
   var makers = {
     "Python": "Guido van Rossum",
@@ -842,7 +862,12 @@ c 'orld';</code></pre>
     "Logo": "Wally Feurzeig, Seymour Papert and Cynthia Solomon",
     "Modula-2": "Niklaus Wirth",
     "MATLAB": "Cleve Moler",
-    "Crystal": "Ary Borenszweig, Juan Wajnerman and Brian Cardiff"
+    "Crystal": "Ary Borenszweig, Juan Wajnerman and Brian Cardiff",
+    "Visual Basic": "Alan Cooper and the team at Microsoft",
+    "Racket": "Matthias Felleisen and the PLT group",
+    "Groovy": "James Strachan",
+    "CoffeeScript": "Jeremy Ashkenas",
+    "V": "Alexander Medvednikov"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -899,7 +924,12 @@ c 'orld';</code></pre>
     "Logo": "made so children could learn by steering a turtle around the floor",
     "Modula-2": "Pascal's successor, with programs split into modules that are compiled separately",
     "MATLAB": "a matrix laboratory, written so students could use linear algebra libraries without learning Fortran",
-    "Crystal": "Ruby-like syntax with static types, compiled to native code"
+    "Crystal": "Ruby-like syntax with static types, compiled to native code",
+    "Visual Basic": "let anyone build a Windows program by drawing its windows and filling in the code behind each button",
+    "Racket": "a Scheme that grew into a language for making other languages",
+    "Groovy": "a looser, scriptable companion to Java that runs on the same JVM",
+    "CoffeeScript": "a thin coat of cleaner syntax over JavaScript, much of which JavaScript later took for itself",
+    "V": "a small, fast-compiling language in the spirit of Go, built in the open and largely by one person"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -956,7 +986,12 @@ c 'orld';</code></pre>
     "Logo": "turtle graphics, school computer labs and the roots of Scratch",
     "Modula-2": "the Lilith workstation's operating system, 1980s university courses and the onboard software of Russian navigation satellites",
     "MATLAB": "engineering courses, control systems and signal processing labs",
-    "Crystal": "the Invidious YouTube front end, the Kemal web framework and its own compiler"
+    "Crystal": "the Invidious YouTube front end, the Kemal web framework and its own compiler",
+    "Visual Basic": "1990s office software, Excel macros and countless in-house business tools",
+    "Racket": "the DrRacket teaching environment, the textbook How to Design Programs and Arc, the language Hacker News is written in",
+    "Groovy": "Gradle build scripts, Jenkins pipelines and the Grails web framework",
+    "CoffeeScript": "the Atom editor, Dropbox's web client and the Rails apps of the early 2010s",
+    "V": "the Vinix operating system, the Ved editor and its own compiler"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1013,7 +1048,12 @@ c 'orld';</code></pre>
     "Logo": "logos, the Greek for word, since it worked on words where others worked on numbers",
     "Modula-2": "modular language, the second to carry the name",
     "MATLAB": "matrix laboratory",
-    "Crystal": "crystal, after starting out under the name Joy"
+    "Crystal": "crystal, after starting out under the name Joy",
+    "Visual Basic": "BASIC, and the windows you drew by hand before writing any code",
+    "Racket": "racket, as in a scheme, when PLT Scheme was renamed in 2010",
+    "Groovy": "groovy, the 1960s word for anything excellent",
+    "CoffeeScript": "JavaScript, with Java swapped for another word for coffee",
+    "V": "Volt, the chat app it was first written to build"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1070,7 +1110,12 @@ c 'orld';</code></pre>
     "Logo": "dynamically typed, and interpreted",
     "Modula-2": "statically and strictly typed, and compiled a module at a time",
     "MATLAB": "dynamically typed, and interpreted, with every value a matrix",
-    "Crystal": "statically typed with the types inferred, and compiled to machine code"
+    "Crystal": "statically typed with the types inferred, and compiled to machine code",
+    "Visual Basic": "statically typed, and these days compiled to bytecode for the .NET runtime",
+    "Racket": "dynamically typed, and compiled to machine code as it is loaded",
+    "Groovy": "dynamically typed with static types optional, and compiled to bytecode for the JVM",
+    "CoffeeScript": "dynamically typed, and compiled to JavaScript",
+    "V": "statically typed with the types inferred, and compiled to machine code by way of C"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
@@ -1083,7 +1128,7 @@ c 'orld';</code></pre>
     "Haskell": ["ML", "Lisp", "Scheme"],
     "PHP": ["Perl", "C", "C++", "Java", "Tcl"],
     "Swift": ["Objective-C", "C#", "Haskell", "Python", "Ruby", "Rust", "D"],
-    "Kotlin": ["Java", "Scala", "C#"],
+    "Kotlin": ["Java", "Scala", "C#", "Groovy"],
     "Lua": ["C++", "Lisp", "Scheme", "Modula-2"],
     "Elixir": ["Erlang", "Ruby", "Clojure"],
     "Perl": ["C", "Shell", "AWK", "Lisp"],
@@ -1097,7 +1142,7 @@ c 'orld';</code></pre>
     "R": ["Lisp", "Scheme"],
     "Dart": ["Java", "JavaScript", "C#", "Smalltalk", "Erlang"],
     "BASIC": ["ALGOL", "Fortran"],
-    "Clojure": ["Lisp", "Scheme", "Haskell", "Java"],
+    "Clojure": ["Lisp", "Scheme", "Haskell", "Java", "Racket"],
     "F#": ["OCaml", "ML", "C#", "Haskell"],
     "Nim": ["Python", "Pascal", "Ada", "Lisp", "C++"],
     "ALGOL": ["Fortran"],
@@ -1118,7 +1163,12 @@ c 'orld';</code></pre>
     "Logo": ["Lisp"],
     "Modula-2": ["Pascal", "ALGOL"],
     "MATLAB": ["Fortran", "APL"],
-    "Crystal": ["Ruby", "Go", "Rust", "C#"]
+    "Crystal": ["Ruby", "Go", "Rust", "C#"],
+    "Visual Basic": ["BASIC"],
+    "Racket": ["Scheme", "Lisp"],
+    "Groovy": ["Java", "Python", "Ruby", "Smalltalk", "Perl"],
+    "CoffeeScript": ["JavaScript", "Ruby", "Python", "Haskell"],
+    "V": ["Go", "Rust", "Swift", "Kotlin", "Python"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1135,7 +1185,12 @@ c 'orld';</code></pre>
     "Tcl": "# like this", "Forth": "\\ like this", "TeX": "% like this", "D": "// like this",
     "PowerShell": "# like this", "Raku": "# like this",
     "APL": "\u235d like this", "Logo": "; like this", "Modula-2": "(* like this *)", "MATLAB": "% like this",
-    "Crystal": "# like this"
+    "Crystal": "# like this",
+    "Visual Basic": "' like this",
+    "Racket": "; like this",
+    "Groovy": "// like this",
+    "CoffeeScript": "# like this",
+    "V": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1192,7 +1247,12 @@ c 'orld';</code></pre>
     "Logo": 'repeat 3 [print repcount]',
     "Modula-2": 'FOR i := 1 TO 3 DO WriteInt(i, 1); WriteLn END;',
     "MATLAB": 'for i = 1:3, disp(i), end',
-    "Crystal": '1.upto(3) { |i| puts i }'
+    "Crystal": '1.upto(3) { |i| puts i }',
+    "Visual Basic": "For i As Integer = 1 To 3 : Console.WriteLine(i) : Next",
+    "Racket": "(for ([i (in-range 1 4)]) (displayln i))",
+    "Groovy": "(1..3).each { println it }",
+    "CoffeeScript": "console.log i for i in [1..3]",
+    "V": "for i in 1 .. 4 { println(i) }"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1249,7 +1309,12 @@ c 'orld';</code></pre>
     "Logo": 'define "greet [[name] [print sentence "hello :name]]',
     "Modula-2": 'PROCEDURE Greet(name: ARRAY OF CHAR); BEGIN WriteString("hello "); WriteString(name); WriteLn END Greet;',
     "MATLAB": "greet = @(name) disp(['hello ' name]);",
-    "Crystal": 'def greet(name); puts "hello #{name}"; end'
+    "Crystal": 'def greet(name); puts "hello #{name}"; end',
+    "Visual Basic": "Dim greet = Sub(name As String) Console.WriteLine(\"hello \" & name)",
+    "Racket": "(define (greet name) (printf \"hello ~a\\n\" name))",
+    "Groovy": "def greet(name) { println \"hello $name\" }",
+    "CoffeeScript": "greet = (name) -> console.log \"hello #{name}\"",
+    "V": "fn greet(name string) { println('hello ${name}') }"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1306,7 +1371,12 @@ c 'orld';</code></pre>
     "Logo": 'make "n 10',
     "Modula-2": "n := 10;",
     "MATLAB": "n = 10;",
-    "Crystal": "n = 10"
+    "Crystal": "n = 10",
+    "Visual Basic": "Dim n = 10",
+    "Racket": "(define n 10)",
+    "Groovy": "def n = 10",
+    "CoffeeScript": "n = 10",
+    "V": "n := 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1363,7 +1433,12 @@ c 'orld';</code></pre>
     "Logo": 'make "xs [1 2 3]',
     "Modula-2": "VAR xs: ARRAY [1..3] OF INTEGER;",
     "MATLAB": "xs = [1 2 3];",
-    "Crystal": "xs = [1, 2, 3]"
+    "Crystal": "xs = [1, 2, 3]",
+    "Visual Basic": "Dim xs = {1, 2, 3}",
+    "Racket": "(define xs (list 1 2 3))",
+    "Groovy": "def xs = [1, 2, 3]",
+    "CoffeeScript": "xs = [1, 2, 3]",
+    "V": "xs := [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1420,7 +1495,12 @@ c 'orld';</code></pre>
     "Logo": 'ifelse :n > 9 [print "big] [print "small]',
     "Modula-2": 'IF n > 9 THEN WriteString("big") ELSE WriteString("small") END;',
     "MATLAB": 'if n > 9, disp("big"), else, disp("small"), end',
-    "Crystal": 'puts n > 9 ? "big" : "small"'
+    "Crystal": 'puts n > 9 ? "big" : "small"',
+    "Visual Basic": "Console.WriteLine(If(n > 9, \"big\", \"small\"))",
+    "Racket": "(displayln (if (> n 9) \"big\" \"small\"))",
+    "Groovy": "println(n > 9 ? \"big\" : \"small\")",
+    "CoffeeScript": "console.log if n > 9 then \"big\" else \"small\"",
+    "V": "println(if n > 9 { 'big' } else { 'small' })"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1477,7 +1557,12 @@ c 'orld';</code></pre>
     "Logo": "print map \"uppercase [hello world]",
     "Modula-2": "FOR i := 0 TO 10 DO Write(CAP(s[i])) END;",
     "MATLAB": "disp(upper(\"hello world\"))",
-    "Crystal": "puts \"hello world\".upcase"
+    "Crystal": "puts \"hello world\".upcase",
+    "Visual Basic": "Console.WriteLine(\"hello world\".ToUpper())",
+    "Racket": "(displayln (string-upcase \"hello world\"))",
+    "Groovy": "println \"hello world\".toUpperCase()",
+    "CoffeeScript": "console.log \"hello world\".toUpperCase()",
+    "V": "println('hello world'.to_upper())"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1534,7 +1619,12 @@ c 'orld';</code></pre>
     "Logo": "print 6 * 7",
     "Modula-2": "WriteInt(6 * 7, 2); WriteLn;",
     "MATLAB": "disp(6 * 7)",
-    "Crystal": "puts 6 * 7"
+    "Crystal": "puts 6 * 7",
+    "Visual Basic": "Console.WriteLine(6 * 7)",
+    "Racket": "(displayln (* 6 7))",
+    "Groovy": "println 6 * 7",
+    "CoffeeScript": "console.log 6 * 7",
+    "V": "println(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -1591,7 +1681,12 @@ c 'orld';</code></pre>
     "Logo": "print count \"|hello world|",
     "Modula-2": "WriteCard(Length(\"hello world\"), 2); WriteLn;",
     "MATLAB": "disp(strlength(\"hello world\"))",
-    "Crystal": "puts \"hello world\".size"
+    "Crystal": "puts \"hello world\".size",
+    "Visual Basic": "Console.WriteLine(\"hello world\".Length)",
+    "Racket": "(displayln (string-length \"hello world\"))",
+    "Groovy": "println \"hello world\".length()",
+    "CoffeeScript": "console.log \"hello world\".length",
+    "V": "println('hello world'.len)"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -1648,7 +1743,12 @@ c 'orld';</code></pre>
     "Logo": "print sentence \"hello readlist",
     "Modula-2": "ReadString(name); WriteString(\"hello \"); WriteString(name); WriteLn;",
     "MATLAB": "disp(\"hello \" + input(\"\", \"s\"))",
-    "Crystal": "puts \"hello #{gets}\""
+    "Crystal": "puts \"hello #{gets}\"",
+    "Visual Basic": "Console.WriteLine(\"hello \" & Console.ReadLine())",
+    "Racket": "(printf \"hello ~a\\n\" (read-line))",
+    "Groovy": "println \"hello \" + System.in.newReader().readLine()",
+    "CoffeeScript": "console.log \"hello \" + prompt()",
+    "V": "println('hello ' + os.input(''))"
   };
   var nones = {
     "Python": "None",
@@ -1705,7 +1805,12 @@ c 'orld';</code></pre>
     "Logo": "[]",
     "Modula-2": "NIL",
     "MATLAB": "[]",
-    "Crystal": "nil"
+    "Crystal": "nil",
+    "Visual Basic": "Nothing",
+    "Racket": "(void)",
+    "Groovy": "null",
+    "CoffeeScript": "null",
+    "V": "none"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -1762,7 +1867,12 @@ c 'orld';</code></pre>
     "Logo": "print sentence \"hello \"world",
     "Modula-2": "Concat(\"hello \", \"world\", s); WriteString(s);",
     "MATLAB": "disp(\"hello \" + \"world\")",
-    "Crystal": "puts \"hello \" + \"world\""
+    "Crystal": "puts \"hello \" + \"world\"",
+    "Visual Basic": "Console.WriteLine(\"hello \" & \"world\")",
+    "Racket": "(displayln (string-append \"hello \" \"world\"))",
+    "Groovy": "println \"hello \" + \"world\"",
+    "CoffeeScript": "console.log \"hello \" + \"world\"",
+    "V": "println('hello ' + 'world')"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -1782,7 +1892,12 @@ c 'orld';</code></pre>
     "Forth": "Forth_(programming_language)", "TeX": "TeX", "D": "D_(programming_language)",
     "PowerShell": "PowerShell", "Raku": "Raku_(programming_language)",
     "APL": "APL_(programming_language)", "Logo": "Logo_(programming_language)", "Modula-2": "Modula-2",
-    "MATLAB": "MATLAB", "Crystal": "Crystal_(programming_language)"
+    "MATLAB": "MATLAB", "Crystal": "Crystal_(programming_language)",
+    "Visual Basic": "Visual_Basic_(classic)",
+    "Racket": "Racket_(programming_language)",
+    "Groovy": "Apache_Groovy",
+    "CoffeeScript": "CoffeeScript",
+    "V": "V_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
