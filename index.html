@@ -2873,7 +2873,8 @@ c 'orld';</code></pre>
     if (hide) year.removeAttribute("title");
     else year.title = name + " first appeared in " + years[name];
     count.textContent = typeNote ? " \u00b7 " + typeNote : !quiz ? " \u00b7 " + (shown + 1) + "/" + lines.length
-      : hide && missed ? " \u00b7 not " + missed + ", try again"
+      : hide && missed ? " \u00b7 not " + missed + ", " + (years[missed] === years[name] ? "though it is from the same year"
+        : "this one is " + (years[missed] < years[name] ? "newer" : "older"))
       : tally;
     document.title = hide ? "hello world" : "hello world \u00b7 " + name;
   }
@@ -2927,13 +2928,15 @@ c 'orld';</code></pre>
     main.classList.remove("revealed");
     clearMisses();
     quizButton.textContent = on ? "\u2715 stop guessing" : "? guess the language";
-    quizButton.title = on ? "go back to browsing the languages" : "hide the name and guess which language each snippet is written in";
+    quizButton.title = on ? "go back to browsing the languages" : "hide the name and guess which language each snippet is written in \u00b7 a wrong guess tells you whether the answer is older or newer";
     quizButton.setAttribute("aria-pressed", on ? "true" : "false");
     if (on) {
       setFind("");
       setPlaying(false);
       score = asked = 0;
       ask();
+      // the button that starts the game sits below the names, so bring the snippet back into view
+      if (out.getBoundingClientRect().top < 0) out.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
     } else if (thenTitle) {
       button.textContent = "and then\u2026";
       button.title = thenTitle;
