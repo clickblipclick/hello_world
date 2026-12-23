@@ -241,7 +241,7 @@
   }
   .versus select:hover { border-color: var(--accent); }
   .versus select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .fold button {
+  .versus button, .fold button {
     font: inherit;
     color: inherit;
     background: none;
@@ -251,8 +251,9 @@
     cursor: pointer;
     transition: color 0.15s;
   }
-  .fold button:hover { color: var(--accent); }
-  .fold button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .versus button { margin-left: 0.6em; }
+  .versus button:hover, .fold button:hover { color: var(--accent); }
+  .versus button:focus-visible, .fold button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #facts.folded:not(.seeking) > .note, #facts.folded:not(.seeking) > .loop { display: none; }
   #facts code.vs { display: block; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
   #facts code.vs:empty { display: none; }
@@ -1931,6 +1932,7 @@ c 'orld';</code></pre>
   var versusPick = document.createElement("select");
   var versusCode = document.createElement("code");
   var versusTie = document.createElement("i");
+  var versusSwap = document.createElement("button");
   (function () {
     var el = document.getElementById("versus");
     var b = document.createElement("b");
@@ -1950,6 +1952,20 @@ c 'orld';</code></pre>
     versus = versusPick.value;
     versusCode.className = "vs";
     value.appendChild(versusPick);
+    // trade places: show the language set beside this one, with this one set beside it
+    versusSwap.type = "button";
+    versusSwap.textContent = "\u21c4 swap";
+    versusSwap.hidden = true;
+    value.appendChild(versusSwap);
+    versusSwap.addEventListener("click", function () {
+      if (shown < 0 || !versus || versus === lines[shown][0]) return;
+      var to = index(versus);
+      versus = versusPick.value = lines[shown][0];
+      try { localStorage.setItem("versus", versus); } catch (e) {}
+      settled = 0;
+      go(to, false, true);
+      versusSwap.focus();
+    });
     versusTie.className = "tie";
     value.appendChild(versusTie);
     value.appendChild(versusCode);
@@ -2794,6 +2810,8 @@ c 'orld';</code></pre>
     versusCode.textContent = other ? (alike ? "the same" : lines[index(versus)][1]) : "";
     versusCode.classList.toggle("same", !!alike);
     if (other) versusCode.setAttribute("data-vs", versus);
+    versusSwap.hidden = !other;
+    if (other) versusSwap.title = "show " + versus + ", with " + name + " set beside it";
     sames = 0;
     example(note, "a comment is written", comments, name);
     var counted = example(loop, "counting to three is", loops, name);
