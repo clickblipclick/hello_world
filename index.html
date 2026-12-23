@@ -256,6 +256,7 @@
   #facts.folded:not(.seeking) > .note, #facts.folded:not(.seeking) > .loop { display: none; }
   #facts code.vs { display: block; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
   #facts code.vs:empty { display: none; }
+  #facts code.vs.same { color: var(--muted); font-style: italic; }
   #facts .tie { display: block; }
   #facts .tie:empty { display: none; }
   #facts code.vs::before { content: attr(data-vs) " "; color: var(--muted); font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -1987,6 +1988,7 @@ c 'orld';</code></pre>
       if (shown >= 0) settle();
     });
   })();
+  var sames = 0;
   function example(el, text, table, name) {
     var value = row(el, text);
     var code = document.createElement("code");
@@ -1996,7 +1998,11 @@ c 'orld';</code></pre>
       var other = document.createElement("code");
       other.className = "vs";
       other.setAttribute("data-vs", versus);
-      other.textContent = table[versus];
+      // a line the two languages write alike says so, rather than repeating itself
+      var same = table[versus] === table[name];
+      other.classList.toggle("same", same);
+      other.textContent = same ? "the same" : table[versus];
+      if (same) sames++;
       value.appendChild(other);
     }
     return value;
@@ -2776,9 +2782,11 @@ c 'orld';</code></pre>
     row(when, "that same year").textContent = times[years[name]];
     showKin(name);
     var other = versus && versus !== name;
-    versusCode.textContent = other ? lines[index(versus)][1] : "";
+    var alike = other && lines[index(versus)][1] === lines[index(name)][1];
+    versusCode.textContent = other ? (alike ? "the same" : lines[index(versus)][1]) : "";
+    versusCode.classList.toggle("same", !!alike);
     if (other) versusCode.setAttribute("data-vs", versus);
-    versusTie.textContent = other ? tie(name, versus) : "";
+    sames = 0;
     example(note, "a comment is written", comments, name);
     var counted = example(loop, "counting to three is", loops, name);
     var lead = document.createElement("span");
@@ -2795,6 +2803,9 @@ c 'orld';</code></pre>
     example(asking, "asking your name is", asks, name);
     example(none, "nothing at all is", nones, name);
     example(join, "joining two words is", joins, name);
+    var words = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "all twelve"];
+    versusTie.textContent = other ? tie(name, versus) + " \u00b7 " + (sames === 12 ? "all twelve examples are"
+      : words[sames] + " of the twelve examples " + (sames === 1 ? "is" : "are")) + " written the same" : "";
     if (sought.length) highlight();
   }
   function highlight() {
