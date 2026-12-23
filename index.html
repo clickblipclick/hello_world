@@ -442,6 +442,9 @@
   @media (pointer: coarse) { .find input { font-size: 16px; } }
   .quiz .find { visibility: hidden; }
   .langs a.off { opacity: 0.25; }
+  .langs a { position: relative; }
+  .langs a.seen::before { content: ""; position: absolute; left: 0.12em; top: 50%; width: 0.28em; height: 0.28em; margin-top: -0.14em; border-radius: 50%; background: var(--accent); opacity: 0.7; }
+  .quiz .langs a.seen::before, .quiz .order .seen { display: none; }
   .era a[data-off]:not(.on):not(.vs):not(.peek):not(:hover) { opacity: 0.15; }
   .langs a code { display: none; font: inherit; letter-spacing: 0; color: var(--fg); overflow-wrap: anywhere; }
   .langs a code .str { color: var(--accent); }
@@ -2306,10 +2309,12 @@ c 'orld';</code></pre>
   var randomButton = document.createElement("button");
   randomButton.type = "button";
   randomButton.textContent = "\u21c4 random";
-  randomButton.title = "jump to a language picked at random";
+  randomButton.title = "jump to a language picked at random, from the ones you have not seen yet while any are left";
   randomButton.addEventListener("click", function () {
     var pool = [];
     lines.forEach(function (line, k) { if (k !== shown && !links[k].classList.contains("off")) pool.push(k); });
+    var fresh = pool.filter(function (k) { return !seen[lines[k][0]]; });
+    if (fresh.length) pool = fresh;
     if (pool.length) go(pool[Math.floor(Math.random() * pool.length)]);
   });
   then.appendChild(randomButton);
@@ -2900,6 +2905,7 @@ c 'orld';</code></pre>
     document.getElementById("facts").classList.remove("idle");
     mark(line[0]);
     label(line[0]);
+    if (!quiz) see(line[0]);
     i = (k + 1) % lines.length;
     clearInterval(timer);
     clearTimeout(playTimer);
@@ -3139,6 +3145,50 @@ c 'orld';</code></pre>
   var quizButton = document.createElement("button");
   quizButton.type = "button";
   document.getElementById("order").appendChild(quizButton);
+  // remember which languages have been shown, mark them in the list, and offer one not seen yet
+  var seen = {};
+  try {
+    (JSON.parse(localStorage.getItem("seen")) || []).forEach(function (name) { if (years.hasOwnProperty(name)) seen[name] = true; });
+  } catch (e) { seen = {}; }
+  var seenButton = document.createElement("button");
+  seenButton.type = "button";
+  seenButton.className = "seen";
+  document.getElementById("order").appendChild(seenButton);
+  function tally() {
+    var n = 0;
+    lines.forEach(function (line, k) {
+      var on = !!seen[line[0]];
+      links[k].classList.toggle("seen", on);
+      if (on) n++;
+    });
+    var all = n === lines.length;
+    seenButton.hidden = n < 2;
+    seenButton.textContent = all ? "\u2713 seen all " + n + " \u00b7 start over" : "\u2713 seen " + n + " of " + lines.length;
+    seenButton.title = all ? "you have seen every language \u00b7 press to clear the marks and start again"
+      : "the languages you have seen are marked with a dot, and remembered on this device \u00b7 press for one you have not seen yet";
+  }
+  function see(name) {
+    if (seen[name]) return;
+    seen[name] = true;
+    try { localStorage.setItem("seen", JSON.stringify(Object.keys(seen))); } catch (e) {}
+    tally();
+  }
+  seenButton.addEventListener("click", function () {
+    var pool = [];
+    lines.forEach(function (line, k) { if (!seen[line[0]]) pool.push(k); });
+    if (!pool.length) {
+      seen = {};
+      if (shown >= 0) seen[lines[shown][0]] = true;
+      try { localStorage.setItem("seen", JSON.stringify(Object.keys(seen))); } catch (e) {}
+      tally();
+      return;
+    }
+    var open = pool.filter(function (k) { return !links[k].classList.contains("off"); });
+    if (!open.length) setFind("");
+    else pool = open;
+    go(pool[Math.floor(Math.random() * pool.length)]);
+  });
+  tally();
   var thenTitle;
   function setQuiz(on) {
     quiz = on;
