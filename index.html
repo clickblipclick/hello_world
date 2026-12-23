@@ -118,6 +118,8 @@
     text-transform: uppercase;
   }
   .out .count { opacity: 0.7; }
+  .out .clue { display: block; margin-top: 0.5em; color: var(--muted); font-size: 0.8em; text-wrap: balance; }
+  .out .clue code { font-size: 1em; color: var(--fg); opacity: 0.85; white-space: pre-wrap; }
   .out code .next { box-shadow: 0 0.12em 0 var(--accent); }
   .out code .next.slip { background: color-mix(in srgb, var(--accent) 45%, transparent); }
   .out code .rest { opacity: 0.4; }
@@ -3064,6 +3066,24 @@ c 'orld';</code></pre>
     links[k].classList.add("miss");
     links[k].setAttribute("aria-disabled", "true");
     caption();
+    clue();
+  }
+  // from the second wrong guess on, each one shows another line written in the language,
+  // passing over any line that would give its name away
+  function clue() {
+    var name = lines[shown][0];
+    var keys = ["loop", "greet", "keep", "list", "pick"].filter(function (key) {
+      return name.length < 3 || whats[key][2][name].toLowerCase().indexOf(name.toLowerCase()) < 0;
+    });
+    var key = keys[tries - 2];
+    if (!key) return;
+    var line = document.createElement("span");
+    line.className = "clue";
+    line.textContent = (tries === 2 ? "a clue \u00b7 " : "another \u00b7 ") + whats[key][0] + " is ";
+    var written = document.createElement("code");
+    written.textContent = whats[key][2][name];
+    line.appendChild(written);
+    out.appendChild(line);
   }
   var quizButton = document.createElement("button");
   quizButton.type = "button";
@@ -3076,7 +3096,7 @@ c 'orld';</code></pre>
     main.classList.remove("revealed");
     clearMisses();
     quizButton.textContent = on ? "\u2715 stop guessing" : "? guess the language";
-    quizButton.title = on ? "go back to browsing the languages" : "hide the name and guess which language each snippet is written in \u00b7 a wrong guess tells you whether the answer is older or newer \u00b7 every language comes up once before any repeats" + (bestRun > 1 ? " \u00b7 your best run is " + bestRun + " in a row" : "");
+    quizButton.title = on ? "go back to browsing the languages" : "hide the name and guess which language each snippet is written in \u00b7 a wrong guess tells you whether the answer is older or newer, and a second one shows how it counts to three \u00b7 every language comes up once before any repeats" + (bestRun > 1 ? " \u00b7 your best run is " + bestRun + " in a row" : "");
     quizButton.setAttribute("aria-pressed", on ? "true" : "false");
     if (on) {
       setFind("");
