@@ -359,7 +359,22 @@
   .era i { position: absolute; bottom: -5px; width: 1px; height: 4px; background: currentColor; opacity: 0.5; }
   .era p { margin: 0; line-height: 1.5; }
   .era .decades { position: relative; height: 1.5em; margin: 0.6em 3px 0; }
-  .era .decades span { position: absolute; transform: translateX(-50%); }
+  .era .decades button {
+    position: absolute;
+    transform: translateX(-50%);
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    padding: 0 0.4em;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .era .decades button::before { content: ""; position: absolute; inset: -0.5em 0; }
+  .era .decades button:hover { color: var(--accent); }
+  .era .decades button[aria-pressed="true"] { color: var(--fg); box-shadow: 0 1px 0 var(--accent); }
   .era .now { min-height: 1.5em; margin-top: 0.3em; text-align: center; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .langs {
     display: flex;
@@ -2537,6 +2552,7 @@ c 'orld';</code></pre>
   var main = document.querySelector("main");
   var listed = lines.slice();
   var dots = {};
+  var decadeButtons = {};
   var label;
   var mark;
   (function () {
@@ -2575,11 +2591,21 @@ c 'orld';</code></pre>
     ends.className = "now";
     for (var decade = Math.ceil(first / 10) * 10; decade <= last; decade += 10) {
       var tick = document.createElement("i");
-      var span = document.createElement("span");
+      var span = document.createElement("button");
       tick.style.left = span.style.left = (decade - first) / (last - first) * 100 + "%";
+      span.type = "button";
+      span.tabIndex = -1;
       span.textContent = decade;
       plot.appendChild(tick);
       decades.appendChild(span);
+      (function (span, term) {
+        var some = all.filter(function (year) { return Math.floor(year / 10) * 10 + "s" === term; }).length;
+        span.title = "pick out the " + some + " language" + (some === 1 ? "" : "s") + " of the " + term;
+        span.addEventListener("click", function () { seek(sought.join(" ") === term ? "" : term); });
+        span.addEventListener("mouseenter", function () { ends.textContent = "the " + term + " \u00b7 " + some + " language" + (some === 1 ? "" : "s"); });
+        span.addEventListener("mouseleave", function () { label(shown >= 0 && !(quiz && !revealed) ? lines[shown][0] : ""); });
+        decadeButtons[term] = span;
+      })(span, decade + "s");
     }
     label = function (name) {
       var beside = name && versus && versus !== name && shown >= 0 && lines[shown][0] === name;
@@ -2615,9 +2641,9 @@ c 'orld';</code></pre>
   find.autocomplete = "off";
   find.spellcheck = false;
   find.setAttribute("autocapitalize", "off");
-  find.setAttribute("aria-label", "search the languages by name, year, maker, anything said about them or anything written in them");
+  find.setAttribute("aria-label", "search the languages by name, year, decade, maker, anything said about them or anything written in them");
   find.setAttribute("aria-keyshortcuts", "/");
-  find.title = "try a name, a year, a person, a word like google, jvm, compiled, teaching or arcades, or a piece of code like println, := or upcase";
+  find.title = "try a name, a year, a decade like 1970s, a person, a word like google, jvm, compiled, teaching or arcades, or a piece of code like println, := or upcase";
   findNote.setAttribute("role", "status");
   document.getElementById("find").appendChild(find);
   findClear.type = "button";
@@ -2627,7 +2653,7 @@ c 'orld';</code></pre>
   findRow.appendChild(document.createTextNode(" \u00b7 "));
   findRow.appendChild(findClear);
   findTry.appendChild(document.createTextNode("try "));
-  ["jvm", "1995", "teaching", "games", "println", ":="].forEach(function (term) {
+  ["jvm", "1990s", "teaching", "games", "println", ":="].forEach(function (term) {
     var b = document.createElement("button");
     b.type = "button";
     b.textContent = term;
@@ -2661,12 +2687,17 @@ c 'orld';</code></pre>
     }
     var hits = 0;
     lines.forEach(function (line, k) {
-      var hit = terms.every(function (term) { return hay[line[0]].indexOf(term) >= 0; });
+      var hit = terms.every(function (term) {
+        // a decade, written 1990s, picks out the languages of those ten years
+        if (/^\d{3}0s$/.test(term) && Math.floor(years[line[0]] / 10) * 10 + "s" === term) return true;
+        return hay[line[0]].indexOf(term) >= 0;
+      });
       if (hit) hits++;
       links[k].classList.toggle("off", !hit);
       if (hit) dots[line[0]].removeAttribute("data-off");
       else dots[line[0]].setAttribute("data-off", "");
     });
+    for (var decade in decadeButtons) decadeButtons[decade].setAttribute("aria-pressed", terms.join(" ") === decade ? "true" : "false");
     findRow.hidden = !terms.length;
     findTry.hidden = !!terms.length;
     findNote.textContent = !terms.length ? "" : !hits ? "nothing matches"
