@@ -289,6 +289,7 @@
     visibility: hidden;
   }
   .copy.ready { visibility: visible; }
+  .copy + #facts { margin-top: 1.6em; }
   .copy button {
     font: inherit;
     color: inherit;
@@ -549,6 +550,8 @@
     </div>
   </noscript>
   <p class="out" id="out" aria-live="polite"></p>
+  <p class="run" id="run"></p>
+  <p class="copy" id="copy"></p>
   <div id="facts">
     <p class="about" id="about"></p>
     <p class="found" id="found"></p>
@@ -572,8 +575,6 @@
     <p class="loop" id="none"></p>
     <p class="loop" id="join"></p>
   </div>
-  <p class="run" id="run"></p>
-  <p class="copy" id="copy"></p>
   <div class="era" id="era" aria-hidden="true"></div>
   <p class="find" id="find"></p>
   <nav class="langs" id="langs" aria-label="Languages"></nav>
@@ -2226,7 +2227,7 @@ c 'orld';</code></pre>
     fullButton.setAttribute("aria-pressed", on ? "true" : "false");
     saveButton.textContent = "save " + fileName(lines[shown][0]);
     run.textContent = "";
-    if (on || !program) {
+    {
       var cmd = document.createElement("code");
       cmd.textContent = runs[lines[shown][0]];
       clearTimeout(runTimer);
@@ -2247,7 +2248,7 @@ c 'orld';</code></pre>
         });
         run.appendChild(runButton);
       } else run.appendChild(cmd);
-      (runButton || cmd).title = "save as " + fileName(lines[shown][0]) + ", then run this" + (canCopy ? " \u00b7 click to copy" : "");
+      (runButton || cmd).title = (program && !on ? "this line is one of a longer program \u00b7 " : "") + "save as " + fileName(lines[shown][0]) + ", then run this" + (canCopy ? " \u00b7 click to copy" : "");
       run.appendChild(printed(lines[shown][0]));
     }
     return on;
