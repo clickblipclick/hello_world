@@ -712,7 +712,8 @@ c 'orld';</code></pre>
     ["Racket", '(displayln "hello world")'],
     ["Groovy", 'println "hello world"'],
     ["CoffeeScript", 'console.log "hello world"'],
-    ["V", "println('hello world')"]
+    ["V", "println('hello world')"],
+    ["Rexx", 'say "hello world"']
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -732,7 +733,8 @@ c 'orld';</code></pre>
     "D": 'import std.stdio;\n\nvoid main() {\n    writeln("hello world");\n}',
     "Modula-2": 'MODULE hello;\nFROM InOut IMPORT WriteString, WriteLn;\nBEGIN\n  WriteString("hello world");\n  WriteLn\nEND hello.',
     "Visual Basic": "Imports System\n\nModule Hello\n    Sub Main()\n        Console.WriteLine(\"hello world\")\n    End Sub\nEnd Module",
-    "Racket": "#lang racket\n\n(displayln \"hello world\")"
+    "Racket": "#lang racket\n\n(displayln \"hello world\")",
+    "Rexx": '/* Rexx */\nsay "hello world"'
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -794,7 +796,8 @@ c 'orld';</code></pre>
     "Racket": "racket hello.rkt",
     "Groovy": "groovy hello.groovy",
     "CoffeeScript": "coffee hello.coffee",
-    "V": "v run hello.v"
+    "V": "v run hello.v",
+    "Rexx": "rexx hello.rexx"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -811,7 +814,8 @@ c 'orld';</code></pre>
     "Racket": 1995,
     "Groovy": 2003,
     "CoffeeScript": 2009,
-    "V": 2019
+    "V": 2019,
+    "Rexx": 1979
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -915,7 +919,8 @@ c 'orld';</code></pre>
     "Racket": "Matthias Felleisen and the PLT group",
     "Groovy": "James Strachan",
     "CoffeeScript": "Jeremy Ashkenas",
-    "V": "Alexander Medvednikov"
+    "V": "Alexander Medvednikov",
+    "Rexx": "Mike Cowlishaw"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -977,7 +982,8 @@ c 'orld';</code></pre>
     "Racket": "a Scheme that grew into a language for making other languages",
     "Groovy": "a looser, scriptable companion to Java that runs on the same JVM",
     "CoffeeScript": "a thin coat of cleaner syntax over JavaScript, much of which JavaScript later took for itself",
-    "V": "a small, fast-compiling language in the spirit of Go, built in the open and largely by one person"
+    "V": "a small, fast-compiling language in the spirit of Go, built in the open and largely by one person",
+    "Rexx": "the scripting language of IBM's mainframes, designed to be easy for people to read rather than for machines to parse"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1039,7 +1045,8 @@ c 'orld';</code></pre>
     "Racket": "the DrRacket teaching environment, the textbook How to Design Programs and Arc, the language Hacker News is written in",
     "Groovy": "Gradle build scripts, Jenkins pipelines and the Grails web framework",
     "CoffeeScript": "the Atom editor, Dropbox's web client and the Rails apps of the early 2010s",
-    "V": "the Vinix operating system, the Ved editor and its own compiler"
+    "V": "the Vinix operating system, the Ved editor and its own compiler",
+    "Rexx": "z/OS and VM job scripts, OS/2 and, as ARexx, the Amiga"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1101,7 +1108,8 @@ c 'orld';</code></pre>
     "Racket": "racket, as in a scheme, when PLT Scheme was renamed in 2010",
     "Groovy": "groovy, the 1960s word for anything excellent",
     "CoffeeScript": "JavaScript, with Java swapped for another word for coffee",
-    "V": "Volt, the chat app it was first written to build"
+    "V": "Volt, the chat app it was first written to build",
+    "Rexx": "Restructured Extended Executor, after the EXEC languages it took over from"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1163,7 +1171,8 @@ c 'orld';</code></pre>
     "Racket": "dynamically typed, and compiled to machine code as it is loaded",
     "Groovy": "dynamically typed with static types optional, and compiled to bytecode for the JVM",
     "CoffeeScript": "dynamically typed, and compiled to JavaScript",
-    "V": "statically typed with the types inferred, and compiled to machine code by way of C"
+    "V": "statically typed with the types inferred, and compiled to machine code by way of C",
+    "Rexx": "untyped, since everything is a string, and run by an interpreter"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl"],
@@ -1216,7 +1225,8 @@ c 'orld';</code></pre>
     "Racket": ["Scheme", "Lisp"],
     "Groovy": ["Java", "Python", "Ruby", "Smalltalk", "Perl"],
     "CoffeeScript": ["JavaScript", "Ruby", "Python", "Haskell"],
-    "V": ["Go", "Rust", "Swift", "Kotlin", "Python"]
+    "V": ["Go", "Rust", "Swift", "Kotlin", "Python"],
+    "Rexx": ["ALGOL"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1238,7 +1248,8 @@ c 'orld';</code></pre>
     "Racket": "; like this",
     "Groovy": "// like this",
     "CoffeeScript": "# like this",
-    "V": "// like this"
+    "V": "// like this",
+    "Rexx": "/* like this */"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1300,7 +1311,8 @@ c 'orld';</code></pre>
     "Racket": "(for ([i (in-range 1 4)]) (displayln i))",
     "Groovy": "(1..3).each { println it }",
     "CoffeeScript": "console.log i for i in [1..3]",
-    "V": "for i in 1 .. 4 { println(i) }"
+    "V": "for i in 1 .. 4 { println(i) }",
+    "Rexx": "do i = 1 to 3; say i; end"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1362,7 +1374,8 @@ c 'orld';</code></pre>
     "Racket": "(define (greet name) (printf \"hello ~a\\n\" name))",
     "Groovy": "def greet(name) { println \"hello $name\" }",
     "CoffeeScript": "greet = (name) -> console.log \"hello #{name}\"",
-    "V": "fn greet(name string) { println('hello ${name}') }"
+    "V": "fn greet(name string) { println('hello ${name}') }",
+    "Rexx": 'greet: procedure; parse arg name; say "hello" name; return'
   };
   var keeps = {
     "Python": "n = 10",
@@ -1424,7 +1437,8 @@ c 'orld';</code></pre>
     "Racket": "(define n 10)",
     "Groovy": "def n = 10",
     "CoffeeScript": "n = 10",
-    "V": "n := 10"
+    "V": "n := 10",
+    "Rexx": "n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1486,7 +1500,8 @@ c 'orld';</code></pre>
     "Racket": "(define xs (list 1 2 3))",
     "Groovy": "def xs = [1, 2, 3]",
     "CoffeeScript": "xs = [1, 2, 3]",
-    "V": "xs := [1, 2, 3]"
+    "V": "xs := [1, 2, 3]",
+    "Rexx": "xs.1 = 1; xs.2 = 2; xs.3 = 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1548,7 +1563,8 @@ c 'orld';</code></pre>
     "Racket": "(displayln (if (> n 9) \"big\" \"small\"))",
     "Groovy": "println(n > 9 ? \"big\" : \"small\")",
     "CoffeeScript": "console.log if n > 9 then \"big\" else \"small\"",
-    "V": "println(if n > 9 { 'big' } else { 'small' })"
+    "V": "println(if n > 9 { 'big' } else { 'small' })",
+    "Rexx": 'if n > 9 then say "big"; else say "small"'
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1610,7 +1626,8 @@ c 'orld';</code></pre>
     "Racket": "(displayln (string-upcase \"hello world\"))",
     "Groovy": "println \"hello world\".toUpperCase()",
     "CoffeeScript": "console.log \"hello world\".toUpperCase()",
-    "V": "println('hello world'.to_upper())"
+    "V": "println('hello world'.to_upper())",
+    "Rexx": 'say translate("hello world")'
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1672,7 +1689,8 @@ c 'orld';</code></pre>
     "Racket": "(displayln (* 6 7))",
     "Groovy": "println 6 * 7",
     "CoffeeScript": "console.log 6 * 7",
-    "V": "println(6 * 7)"
+    "V": "println(6 * 7)",
+    "Rexx": "say 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -1734,7 +1752,8 @@ c 'orld';</code></pre>
     "Racket": "(displayln (string-length \"hello world\"))",
     "Groovy": "println \"hello world\".length()",
     "CoffeeScript": "console.log \"hello world\".length",
-    "V": "println('hello world'.len)"
+    "V": "println('hello world'.len)",
+    "Rexx": 'say length("hello world")'
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -1796,7 +1815,8 @@ c 'orld';</code></pre>
     "Racket": "(printf \"hello ~a\\n\" (read-line))",
     "Groovy": "println \"hello \" + System.in.newReader().readLine()",
     "CoffeeScript": "rl = require(\"readline\").createInterface input: process.stdin; rl.question \"\", (name) -> console.log \"hello \" + name; rl.close()",
-    "V": "println('hello ' + os.input(''))"
+    "V": "println('hello ' + os.input(''))",
+    "Rexx": 'parse pull name; say "hello" name'
   };
   var nones = {
     "Python": "None",
@@ -1858,7 +1878,8 @@ c 'orld';</code></pre>
     "Racket": "(void)",
     "Groovy": "null",
     "CoffeeScript": "null",
-    "V": "none"
+    "V": "none",
+    "Rexx": '""'
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -1920,7 +1941,8 @@ c 'orld';</code></pre>
     "Racket": "(displayln (string-append \"hello \" \"world\"))",
     "Groovy": "println \"hello \" + \"world\"",
     "CoffeeScript": "console.log \"hello \" + \"world\"",
-    "V": "println('hello ' + 'world')"
+    "V": "println('hello ' + 'world')",
+    "Rexx": 'say "hello " || "world"'
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -1945,7 +1967,8 @@ c 'orld';</code></pre>
     "Racket": "Racket_(programming_language)",
     "Groovy": "Apache_Groovy",
     "CoffeeScript": "CoffeeScript",
-    "V": "V_(programming_language)"
+    "V": "V_(programming_language)",
+    "Rexx": "Rexx"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
