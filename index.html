@@ -2249,9 +2249,9 @@ c 'orld';</code></pre>
     }).map(function (line) { return line[0]; });
     [["influenced by", parents[name] || []], ["went on to influence", heirs]].forEach(function (pair) {
       var names = pair[1];
-      if (!names.length) return;
       var line = document.createElement("span");
       var span = row(line, pair[0]);
+      if (!names.length) span.textContent = "none of the others here";
       names.forEach(function (other, n) {
         if (n) span.appendChild(document.createTextNode(n === names.length - 1 ? " and " : ", "));
         var a = document.createElement("a");
