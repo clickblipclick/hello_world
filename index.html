@@ -251,6 +251,21 @@
     cursor: pointer;
     transition: color 0.15s;
   }
+  #facts .across {
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.25em;
+    transition: color 0.15s;
+  }
+  #facts .across:hover { color: var(--accent); }
+  #facts .across:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .versus button { margin-left: 0.6em; }
   .versus button:hover, .fold button:hover { color: var(--accent); }
   .versus button:focus-visible, .fold button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -2023,6 +2038,17 @@ c 'orld';</code></pre>
   var sames = 0;
   function example(el, text, table, name) {
     var value = row(el, text);
+    // the label lists the same example in every language, further down the page
+    var key = whatNames.filter(function (k) { return whats[k][2] === table; })[0];
+    var all = document.createElement("button");
+    all.type = "button";
+    all.className = "across";
+    all.textContent = text;
+    all.title = "see " + whats[key][0] + " in every language, in the list further down";
+    all.addEventListener("click", function () { across(key); });
+    value.previousSibling.textContent = "";
+    value.previousSibling.appendChild(all);
+    value.previousSibling.appendChild(document.createTextNode(" "));
     var code = document.createElement("code");
     code.textContent = table[name];
     value.appendChild(code);
@@ -2764,6 +2790,17 @@ c 'orld';</code></pre>
     setWhat(whatNames[(whatNames.indexOf(what) + 1) % whatNames.length]);
     try { localStorage.setItem("what", what); } catch (e) {}
   });
+  // list one of the examples in every language, and bring the language being shown into view there
+  function across(key) {
+    var k = shown;
+    setPlaying(false);
+    if (quiz) go(k);
+    setWhat(key);
+    setEvery(true);
+    try { localStorage.setItem("what", key); localStorage.setItem("every", "1"); } catch (e) {}
+    links[k].scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+    links[k].focus({ preventScroll: true });
+  }
   try { every = localStorage.getItem("every") === "1"; } catch (e) {}
   setEvery(every);
   everyButton.addEventListener("click", function () {
