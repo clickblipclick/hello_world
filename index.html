@@ -509,6 +509,11 @@
   .quiz .then button + button, .quiz .hint { display: none; }
   .quiz:not(.revealed) .about, .quiz:not(.revealed) .found, .quiz:not(.revealed) .by, .quiz:not(.revealed) .named, .quiz:not(.revealed) .kin, .quiz:not(.revealed) .note, .quiz:not(.revealed) .versus, .quiz:not(.revealed) .loop,
   .quiz:not(.revealed) .run, .quiz:not(.revealed) .copy, .quiz:not(.revealed) .era { visibility: hidden; }
+  main.quiz { display: flex; flex-direction: column; }
+  .quiz > .langs, .quiz > .order { order: 1; }
+  .quiz > .langs { margin-top: 0.6em; }
+  .quiz > .era, .quiz > #facts { width: 100%; }
+  .quiz > .run, .quiz > .copy, .quiz > #facts, .quiz > .era, .quiz > .find, .quiz > .hint { order: 2; }
   .langs a.miss { text-decoration: line-through; opacity: 0.45; pointer-events: none; }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
@@ -1680,7 +1685,7 @@ c 'orld';</code></pre>
     "APL": "\u2395\u2190\u2262'hello world'",
     "Logo": "print count \"|hello world|",
     "Modula-2": "WriteCard(Length(\"hello world\"), 2); WriteLn;",
-    "MATLAB": "disp(strlength(\"hello world\"))",
+    "MATLAB": "disp(length('hello world'))",
     "Crystal": "puts \"hello world\".size",
     "Visual Basic": "Console.WriteLine(\"hello world\".Length)",
     "Racket": "(displayln (string-length \"hello world\"))",
@@ -1742,7 +1747,7 @@ c 'orld';</code></pre>
     "APL": "\u2395\u2190'hello ',\u235e",
     "Logo": "print sentence \"hello readlist",
     "Modula-2": "ReadString(name); WriteString(\"hello \"); WriteString(name); WriteLn;",
-    "MATLAB": "disp(\"hello \" + input(\"\", \"s\"))",
+    "MATLAB": "disp(['hello ' input('', 's')])",
     "Crystal": "puts \"hello #{gets}\"",
     "Visual Basic": "Console.WriteLine(\"hello \" & Console.ReadLine())",
     "Racket": "(printf \"hello ~a\\n\" (read-line))",
@@ -1866,7 +1871,7 @@ c 'orld';</code></pre>
     "APL": "\u2395\u2190'hello ','world'",
     "Logo": "print sentence \"hello \"world",
     "Modula-2": "Concat(\"hello \", \"world\", s); WriteString(s);",
-    "MATLAB": "disp(\"hello \" + \"world\")",
+    "MATLAB": "disp(['hello ' 'world'])",
     "Crystal": "puts \"hello \" + \"world\"",
     "Visual Basic": "Console.WriteLine(\"hello \" & \"world\")",
     "Racket": "(displayln (string-append \"hello \" \"world\"))",
