@@ -1933,6 +1933,7 @@ c 'orld';</code></pre>
   var versusCode = document.createElement("code");
   var versusTie = document.createElement("i");
   var versusSwap = document.createElement("button");
+  var versusNear = document.createElement("button");
   (function () {
     var el = document.getElementById("versus");
     var b = document.createElement("b");
@@ -1964,6 +1965,16 @@ c 'orld';</code></pre>
       try { localStorage.setItem("versus", versus); } catch (e) {}
       settled = 0;
       go(to, false, true);
+      versusSwap.focus();
+    });
+    // with nothing set beside it, offer the language that writes its examples most alike
+    versusNear.type = "button";
+    versusNear.hidden = true;
+    value.appendChild(versusNear);
+    versusNear.addEventListener("click", function () {
+      if (shown < 0) return;
+      versusPick.value = nearest(lines[shown][0]);
+      versusPick.dispatchEvent(new Event("change"));
       versusSwap.focus();
     });
     versusTie.className = "tie";
@@ -2027,6 +2038,30 @@ c 'orld';</code></pre>
       value.appendChild(other);
     }
     return value;
+  }
+  // how alike two lines of code are, from 0 to 1, by the pairs of neighbouring characters they share
+  function alike(a, b) {
+    if (a === b) return 1;
+    var pairs = {};
+    var both = 0;
+    var k;
+    for (k = 0; k < a.length - 1; k++) pairs[a.substr(k, 2)] = (pairs[a.substr(k, 2)] || 0) + 1;
+    for (k = 0; k < b.length - 1; k++) if (pairs[b.substr(k, 2)] > 0) { pairs[b.substr(k, 2)]--; both++; }
+    return 2 * both / (Math.max(a.length - 1, 0) + Math.max(b.length - 1, 0) || 1);
+  }
+  // the other language whose hello world and twelve examples are written most like this one's
+  var nears = {};
+  function nearest(name) {
+    if (nears[name]) return nears[name];
+    var tables = [comments, loops, greets, keeps, lists, picks, shouts, sums, counts, asks, nones, joins];
+    var best = -1;
+    lines.forEach(function (line) {
+      if (line[0] === name) return;
+      var sum = alike(line[1], lines[index(name)][1]);
+      tables.forEach(function (table) { sum += alike(table[line[0]], table[name]); });
+      if (sum > best) { best = sum; nears[name] = line[0]; }
+    });
+    return nears[name];
   }
   function index(name) {
     for (var k = 0; k < lines.length; k++) if (lines[k][0] === name) return k;
@@ -2812,6 +2847,11 @@ c 'orld';</code></pre>
     if (other) versusCode.setAttribute("data-vs", versus);
     versusSwap.hidden = !other;
     if (other) versusSwap.title = "show " + versus + ", with " + name + " set beside it";
+    versusNear.hidden = !!other;
+    if (!other) {
+      versusNear.textContent = "reads most like " + nearest(name);
+      versusNear.title = "of the other " + (lines.length - 1) + " languages, " + nearest(name) + " writes hello world and the twelve examples most like " + name + " does \u00b7 set it beside";
+    }
     sames = 0;
     example(note, "a comment is written", comments, name);
     var counted = example(loop, "counting to three is", loops, name);
