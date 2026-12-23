@@ -223,6 +223,7 @@
   .run samp.said { font-style: italic; color: var(--muted); }
   .run button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #facts { display: flow-root; }
+  #facts.idle { display: none; }
   #facts b { font-weight: inherit; }
   #facts i { font-style: inherit; }
   #facts b + span { color: var(--fg); opacity: 0.85; }
@@ -558,7 +559,7 @@
   <p class="out" id="out" aria-live="polite"></p>
   <p class="run" id="run"></p>
   <p class="copy" id="copy"></p>
-  <div id="facts">
+  <div id="facts" class="idle">
     <p class="about" id="about"></p>
     <p class="found" id="found"></p>
     <p class="named" id="kind"></p>
@@ -2703,6 +2704,7 @@ c 'orld';</code></pre>
     setTyping(false);
     typeNote = "";
     shown = k;
+    document.getElementById("facts").classList.remove("idle");
     mark(line[0]);
     label(line[0]);
     i = (k + 1) % lines.length;
