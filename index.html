@@ -275,6 +275,7 @@
   #facts code.vs { display: block; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
   #facts code.vs:empty { display: none; }
   #facts code.vs.same { color: var(--muted); font-style: italic; }
+  #facts code.vs .shared { color: var(--muted); }
   #facts .tie { display: block; }
   #facts .tie:empty { display: none; }
   #facts code.vs::before { content: attr(data-vs) " "; color: var(--muted); font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -2076,11 +2077,59 @@ c 'orld';</code></pre>
       // a line the two languages write alike says so, rather than repeating itself
       var same = table[versus] === table[name];
       other.classList.toggle("same", same);
-      other.textContent = same ? "the same" : table[versus];
+      if (same) other.textContent = "the same";
+      else differ(other, table[name], table[versus], versus);
       if (same) sames++;
       value.appendChild(other);
     }
     return value;
+  }
+  // split a line of code into strings, words, numbers and single marks, with the spaces dropped
+  function pieces(text) {
+    var found = [];
+    var re = /"[^"]*"|'[^']*'|[A-Za-z_][A-Za-z_0-9]*|\d+|[^\sA-Za-z_0-9]/g;
+    var m;
+    while ((m = re.exec(text))) found.push([m[0], m.index]);
+    return found;
+  }
+  // write the second language's line into el, with the pieces it shares with the first one's dimmed,
+  // so that what it writes differently stands out
+  function differ(el, mine, theirs, name) {
+    var a = pieces(mine);
+    var b = pieces(theirs);
+    var long = [];
+    var x, y;
+    for (x = a.length; x >= 0; x--) {
+      long[x] = [];
+      for (y = b.length; y >= 0; y--) {
+        long[x][y] = x === a.length || y === b.length ? 0
+          : a[x][0] === b[y][0] ? long[x + 1][y + 1] + 1
+          : Math.max(long[x + 1][y], long[x][y + 1]);
+      }
+    }
+    var kept = [];
+    for (x = 0, y = 0; x < a.length && y < b.length;) {
+      if (a[x][0] === b[y][0]) { kept[y] = true; x++; y++; }
+      else if (long[x + 1][y] >= long[x][y + 1]) x++;
+      else y++;
+    }
+    el.textContent = "";
+    el.removeAttribute("title");
+    // nothing in common, or nothing apart but the spacing: leave the line as it is
+    if (!long[0][0] || long[0][0] === b.length) { el.textContent = theirs; return; }
+    for (y = 0; y < b.length;) {
+      var end = y;
+      while (end + 1 < b.length && !kept[end + 1] === !kept[y]) end++;
+      var text = theirs.slice(y ? b[y][1] : 0, end + 1 < b.length ? b[end + 1][1] : theirs.length);
+      if (kept[y]) {
+        var span = document.createElement("span");
+        span.className = "shared";
+        span.textContent = text;
+        el.appendChild(span);
+      } else el.appendChild(document.createTextNode(text));
+      y = end + 1;
+    }
+    el.title = "the dimmed parts are written the same in both \u00b7 what " + name + " writes differently stands out";
   }
   // how alike two lines of code are, from 0 to 1, by the pairs of neighbouring characters they share
   function alike(a, b) {
@@ -2916,7 +2965,9 @@ c 'orld';</code></pre>
     showKin(name);
     var other = versus && versus !== name;
     var alike = other && lines[index(versus)][1] === lines[index(name)][1];
-    versusCode.textContent = other ? (alike ? "the same" : lines[index(versus)][1]) : "";
+    versusCode.removeAttribute("title");
+    if (other && !alike) differ(versusCode, lines[index(name)][1], lines[index(versus)][1], versus);
+    else versusCode.textContent = other ? "the same" : "";
     versusCode.classList.toggle("same", !!alike);
     if (other) versusCode.setAttribute("data-vs", versus);
     versusSwap.hidden = !other;
