@@ -1695,7 +1695,7 @@ c 'orld';</code></pre>
   };
   var asks = {
     "Python": "print(\"hello\", input())",
-    "JavaScript": "console.log(\"hello \" + prompt());",
+    "JavaScript": "const rl = require(\"readline\").createInterface({ input: process.stdin }); rl.question(\"\", (name) => { console.log(\"hello \" + name); rl.close(); });",
     "C": "char name[80]; scanf(\"%79s\", name); printf(\"hello %s\\n\", name);",
     "Go": "var name string; fmt.Scanln(&name); fmt.Println(\"hello\", name)",
     "Rust": "let mut name = String::new(); std::io::stdin().read_line(&mut name).unwrap(); println!(\"hello {}\", name.trim());",
@@ -1752,7 +1752,7 @@ c 'orld';</code></pre>
     "Visual Basic": "Console.WriteLine(\"hello \" & Console.ReadLine())",
     "Racket": "(printf \"hello ~a\\n\" (read-line))",
     "Groovy": "println \"hello \" + System.in.newReader().readLine()",
-    "CoffeeScript": "console.log \"hello \" + prompt()",
+    "CoffeeScript": "rl = require(\"readline\").createInterface input: process.stdin; rl.question \"\", (name) -> console.log \"hello \" + name; rl.close()",
     "V": "println('hello ' + os.input(''))"
   };
   var nones = {
