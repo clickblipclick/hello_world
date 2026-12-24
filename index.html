@@ -715,7 +715,8 @@ c 'orld';</code></pre>
     ["V", "println('hello world')"],
     ["Rexx", 'say "hello world"'],
     ["Icon", 'write("hello world")'],
-    ["SNOBOL", 'OUTPUT = "hello world"']
+    ["SNOBOL", 'OUTPUT = "hello world"'],
+    ["PL/I", "put skip list('hello world');", "pli"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -738,7 +739,8 @@ c 'orld';</code></pre>
     "Racket": "#lang racket\n\n(displayln \"hello world\")",
     "Rexx": '/* Rexx */\nsay "hello world"',
     "Icon": 'procedure main()\n    write("hello world")\nend',
-    "SNOBOL": '        OUTPUT = "hello world"\nEND'
+    "SNOBOL": '        OUTPUT = "hello world"\nEND',
+    "PL/I": "hello: procedure options(main);\n    put skip list('hello world');\nend hello;"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -803,7 +805,8 @@ c 'orld';</code></pre>
     "V": "v run hello.v",
     "Rexx": "rexx hello.rexx",
     "Icon": "icon hello.icn",
-    "SNOBOL": "snobol4 hello.sno"
+    "SNOBOL": "snobol4 hello.sno",
+    "PL/I": "plic -C hello.pli && ld -e main -o hello hello.o -lprf && ./hello"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -823,7 +826,8 @@ c 'orld';</code></pre>
     "V": 2019,
     "Rexx": 1979,
     "Icon": 1977,
-    "SNOBOL": 1962
+    "SNOBOL": 1962,
+    "PL/I": 1964
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -931,7 +935,8 @@ c 'orld';</code></pre>
     "V": "Alexander Medvednikov",
     "Rexx": "Mike Cowlishaw",
     "Icon": "Ralph Griswold",
-    "SNOBOL": "David Farber, Ralph Griswold and Ivan Polonsky"
+    "SNOBOL": "David Farber, Ralph Griswold and Ivan Polonsky",
+    "PL/I": "a committee drawn from IBM and SHARE, the group of its customers"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -996,7 +1001,8 @@ c 'orld';</code></pre>
     "V": "a small, fast-compiling language in the spirit of Go, built in the open and largely by one person",
     "Rexx": "the scripting language of IBM's mainframes, designed to be easy for people to read rather than for machines to parse",
     "Icon": "a language where an expression succeeds or fails instead of being true or false, and can go on to give one result after another",
-    "SNOBOL": "a language made for matching patterns in text, where every statement succeeds or fails and can jump to a label either way"
+    "SNOBOL": "a language made for matching patterns in text, where every statement succeeds or fails and can jump to a label either way",
+    "PL/I": "IBM's attempt at one language for science and business alike, taking from Fortran, COBOL and ALGOL all at once"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1061,7 +1067,8 @@ c 'orld';</code></pre>
     "V": "the Vinix operating system, the Ved editor and its own compiler",
     "Rexx": "z/OS and VM job scripts, OS/2 and, as ARexx, the Amiga",
     "Icon": "text-processing research, compiler courses at the University of Arizona and the generators Python took from it",
-    "SNOBOL": "Bell Labs in the 1960s, early computing in the humanities and SPITBOL, its fast compiler"
+    "SNOBOL": "Bell Labs in the 1960s, early computing in the humanities and SPITBOL, its fast compiler",
+    "PL/I": "Multics, the operating system Unix was named as a pun on, and decades of IBM mainframe applications"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1126,7 +1133,8 @@ c 'orld';</code></pre>
     "V": "Volt, the chat app it was first written to build",
     "Rexx": "Restructured Extended Executor, after the EXEC languages it took over from",
     "Icon": "nothing in particular, though iconoclast came up when it was chosen, years before the little pictures on a screen took the word",
-    "SNOBOL": "a snowball's chance in hell, which is what its makers said they had of finding a name; String Oriented Symbolic Language was fitted to it afterwards"
+    "SNOBOL": "a snowball's chance in hell, which is what its makers said they had of finding a name; String Oriented Symbolic Language was fitted to it afterwards",
+    "PL/I": "Programming Language One, with a Roman numeral; it was NPL, for New Programming Language, until that clashed with Britain's National Physical Laboratory"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1191,7 +1199,8 @@ c 'orld';</code></pre>
     "V": "statically typed with the types inferred, and compiled to machine code by way of C",
     "Rexx": "untyped, since everything is a string, and run by an interpreter",
     "Icon": "dynamically typed, and compiled to bytecode for its own interpreter",
-    "SNOBOL": "dynamically typed, and run by an interpreter"
+    "SNOBOL": "dynamically typed, and run by an interpreter",
+    "PL/I": "statically typed, though it will quietly convert almost anything to anything else, and compiled to machine code"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon"],
@@ -1245,8 +1254,9 @@ c 'orld';</code></pre>
     "Groovy": ["Java", "Python", "Ruby", "Smalltalk", "Perl"],
     "CoffeeScript": ["JavaScript", "Ruby", "Python", "Haskell"],
     "V": ["Go", "Rust", "Swift", "Kotlin", "Python"],
-    "Rexx": ["ALGOL"],
-    "Icon": ["SNOBOL", "ALGOL", "C"]
+    "Rexx": ["PL/I", "ALGOL"],
+    "Icon": ["SNOBOL", "ALGOL", "C"],
+    "PL/I": ["Fortran", "COBOL", "ALGOL"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1271,7 +1281,8 @@ c 'orld';</code></pre>
     "V": "// like this",
     "Rexx": "/* like this */",
     "Icon": "# like this",
-    "SNOBOL": "* like this"
+    "SNOBOL": "* like this",
+    "PL/I": "/* like this */"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1336,7 +1347,8 @@ c 'orld';</code></pre>
     "V": "for i in 1 .. 4 { println(i) }",
     "Rexx": "do i = 1 to 3; say i; end",
     "Icon": "every write(1 to 3)",
-    "SNOBOL": "LOOP I = I + 1; OUTPUT = LE(I, 3) I :S(LOOP)"
+    "SNOBOL": "LOOP I = I + 1; OUTPUT = LE(I, 3) I :S(LOOP)",
+    "PL/I": "do i = 1 to 3; put skip list(i); end;"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1401,7 +1413,8 @@ c 'orld';</code></pre>
     "V": "fn greet(name string) { println('hello ${name}') }",
     "Rexx": 'greet: procedure; parse arg name; say "hello" name; return',
     "Icon": 'procedure greet(name); write("hello ", name); end',
-    "SNOBOL": 'DEFINE("GREET(NAME)") :(END);GREET OUTPUT = "hello " NAME :(RETURN)'
+    "SNOBOL": 'DEFINE("GREET(NAME)") :(END);GREET OUTPUT = "hello " NAME :(RETURN)',
+    "PL/I": "greet: procedure(name); declare name character(*); put skip list('hello ' || name); end greet;"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1466,7 +1479,8 @@ c 'orld';</code></pre>
     "V": "n := 10",
     "Rexx": "n = 10",
     "Icon": "n := 10",
-    "SNOBOL": "N = 10"
+    "SNOBOL": "N = 10",
+    "PL/I": "declare n fixed binary init(10);"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1531,7 +1545,8 @@ c 'orld';</code></pre>
     "V": "xs := [1, 2, 3]",
     "Rexx": "xs.1 = 1; xs.2 = 2; xs.3 = 3",
     "Icon": "xs := [1, 2, 3]",
-    "SNOBOL": "XS = ARRAY(3); XS<1> = 1; XS<2> = 2; XS<3> = 3"
+    "SNOBOL": "XS = ARRAY(3); XS<1> = 1; XS<2> = 2; XS<3> = 3",
+    "PL/I": "declare xs(3) fixed binary init(1, 2, 3);"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1596,7 +1611,8 @@ c 'orld';</code></pre>
     "V": "println(if n > 9 { 'big' } else { 'small' })",
     "Rexx": 'if n > 9 then say "big"; else say "small"',
     "Icon": 'write(if n > 9 then "big" else "small")',
-    "SNOBOL": 'OUTPUT = GT(N, 9) "big" :S(END); OUTPUT = "small"'
+    "SNOBOL": 'OUTPUT = GT(N, 9) "big" :S(END); OUTPUT = "small"',
+    "PL/I": "if n > 9 then put skip list('big'); else put skip list('small');"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1661,7 +1677,8 @@ c 'orld';</code></pre>
     "V": "println('hello world'.to_upper())",
     "Rexx": 'say translate("hello world")',
     "Icon": 'write(map("hello world", &lcase, &ucase))',
-    "SNOBOL": 'OUTPUT = REPLACE("hello world", &LCASE, &UCASE)'
+    "SNOBOL": 'OUTPUT = REPLACE("hello world", &LCASE, &UCASE)',
+    "PL/I": "put skip list(uppercase('hello world'));"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1726,7 +1743,8 @@ c 'orld';</code></pre>
     "V": "println(6 * 7)",
     "Rexx": "say 6 * 7",
     "Icon": "write(6 * 7)",
-    "SNOBOL": "OUTPUT = 6 * 7"
+    "SNOBOL": "OUTPUT = 6 * 7",
+    "PL/I": "put skip list(6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -1791,7 +1809,8 @@ c 'orld';</code></pre>
     "V": "println('hello world'.len)",
     "Rexx": 'say length("hello world")',
     "Icon": 'write(*"hello world")',
-    "SNOBOL": 'OUTPUT = SIZE("hello world")'
+    "SNOBOL": 'OUTPUT = SIZE("hello world")',
+    "PL/I": "put skip list(length('hello world'));"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -1856,7 +1875,8 @@ c 'orld';</code></pre>
     "V": "println('hello ' + os.input(''))",
     "Rexx": 'parse pull name; say "hello" name',
     "Icon": 'write("hello ", read())',
-    "SNOBOL": 'OUTPUT = "hello " INPUT'
+    "SNOBOL": 'OUTPUT = "hello " INPUT',
+    "PL/I": "get list(name); put skip list('hello ' || name);"
   };
   var nones = {
     "Python": "None",
@@ -1921,7 +1941,8 @@ c 'orld';</code></pre>
     "V": "none",
     "Rexx": '""',
     "Icon": "&null",
-    "SNOBOL": '""'
+    "SNOBOL": '""',
+    "PL/I": "null()"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -1986,7 +2007,8 @@ c 'orld';</code></pre>
     "V": "println('hello ' + 'world')",
     "Rexx": 'say "hello " || "world"',
     "Icon": 'write("hello " || "world")',
-    "SNOBOL": 'OUTPUT = "hello " "world"'
+    "SNOBOL": 'OUTPUT = "hello " "world"',
+    "PL/I": "put skip list('hello ' || 'world');"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2014,7 +2036,8 @@ c 'orld';</code></pre>
     "V": "V_(programming_language)",
     "Rexx": "Rexx",
     "Icon": "Icon_(programming_language)",
-    "SNOBOL": "SNOBOL"
+    "SNOBOL": "SNOBOL",
+    "PL/I": "PL/I"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
