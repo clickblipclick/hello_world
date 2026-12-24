@@ -718,7 +718,8 @@ c 'orld';</code></pre>
     ["SNOBOL", 'OUTPUT = "hello world"'],
     ["PL/I", "put skip list('hello world');", "pli"],
     ["BCPL", 'writes("hello world*n")'],
-    ["B", 'printf("hello world*n");']
+    ["B", 'printf("hello world*n");'],
+    ["Eiffel", 'print ("hello world%N")']
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -744,7 +745,8 @@ c 'orld';</code></pre>
     "SNOBOL": '        OUTPUT = "hello world"\nEND',
     "PL/I": "hello: procedure options(main);\n    put skip list('hello world');\nend hello;",
     "BCPL": "GET \"libhdr\"\n\nLET start() = VALOF\n{ writes(\"hello world*n\")\n  RESULTIS 0\n}",
-    "B": "main() {\n  printf(\"hello world*n\");\n}"
+    "B": "main() {\n  printf(\"hello world*n\");\n}",
+    "Eiffel": "class HELLO\ncreate make\nfeature\n    make\n        do\n            print (\"hello world%N\")\n        end\nend"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -812,7 +814,8 @@ c 'orld';</code></pre>
     "SNOBOL": "snobol4 hello.sno",
     "PL/I": "plic -C hello.pli && ld -e main -o hello hello.o -lprf && ./hello",
     "BCPL": "cintsys -c bcpl hello.b to hello && cintsys -c hello",
-    "B": "abc -o hello hello.b && ./hello"
+    "B": "abc -o hello hello.b && ./hello",
+    "Eiffel": "se c hello.e -o hello && ./hello"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -835,7 +838,8 @@ c 'orld';</code></pre>
     "SNOBOL": 1962,
     "PL/I": 1964,
     "BCPL": 1967,
-    "B": 1969
+    "B": 1969,
+    "Eiffel": 1986
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -947,7 +951,8 @@ c 'orld';</code></pre>
     "SNOBOL": "David Farber, Ralph Griswold and Ivan Polonsky",
     "PL/I": "a committee drawn from IBM and SHARE, the group of its customers",
     "BCPL": "Martin Richards",
-    "B": "Ken Thompson, with Dennis Ritchie"
+    "B": "Ken Thompson, with Dennis Ritchie",
+    "Eiffel": "Bertrand Meyer"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1015,7 +1020,8 @@ c 'orld';</code></pre>
     "SNOBOL": "a language made for matching patterns in text, where every statement succeeds or fails and can jump to a label either way",
     "PL/I": "IBM's attempt at one language for science and business alike, taking from Fortran, COBOL and ALGOL all at once",
     "BCPL": "a small typeless language for writing compilers, cut down from CPL until it could actually be built, and the grandparent of C",
-    "B": "BCPL squeezed to fit a PDP-7 with 8K words of memory, keeping one type, the machine word, and bringing in the braces and operators C went on to keep"
+    "B": "BCPL squeezed to fit a PDP-7 with 8K words of memory, keeping one type, the machine word, and bringing in the braces and operators C went on to keep",
+    "Eiffel": "an object-oriented language built around design by contract, where every routine can state what it requires of its caller and what it promises in return"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1083,7 +1089,8 @@ c 'orld';</code></pre>
     "SNOBOL": "Bell Labs in the 1960s, early computing in the humanities and SPITBOL, its fast compiler",
     "PL/I": "Multics, the operating system Unix was named as a pun on, and decades of IBM mainframe applications",
     "BCPL": "the first compilers made to be carried from one machine to the next, the Xerox Alto's software and the first AmigaDOS",
-    "B": "the early Unix utilities on the PDP-7 and PDP-11, and Honeywell mainframes for years afterwards"
+    "B": "the early Unix utilities on the PDP-7 and PDP-11, and Honeywell mainframes for years afterwards",
+    "Eiffel": "banking and defence systems, software engineering courses at ETH Zurich and the contracts later borrowed by D, Ada and others"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1151,7 +1158,8 @@ c 'orld';</code></pre>
     "SNOBOL": "a snowball's chance in hell, which is what its makers said they had of finding a name; String Oriented Symbolic Language was fitted to it afterwards",
     "PL/I": "Programming Language One, with a Roman numeral; it was NPL, for New Programming Language, until that clashed with Britain's National Physical Laboratory",
     "BCPL": "Basic Combined Programming Language, the basic part of CPL, which had been the Cambridge and then the Combined Programming Language",
-    "B": "most likely BCPL cut short, though Ritchie allowed it might be Bon, an earlier language Thompson had named after his wife Bonnie"
+    "B": "most likely BCPL cut short, though Ritchie allowed it might be Bon, an earlier language Thompson had named after his wife Bonnie",
+    "Eiffel": "Gustave Eiffel, whose tower went up on time and within budget from a small number of simple parts used again and again"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1219,7 +1227,8 @@ c 'orld';</code></pre>
     "SNOBOL": "dynamically typed, and run by an interpreter",
     "PL/I": "statically typed, though it will quietly convert almost anything to anything else, and compiled to machine code",
     "BCPL": "untyped, since every value is one machine word, and compiled by way of an intermediate code made to be easy to move between machines",
-    "B": "untyped, since every value is one machine word, and compiled to threaded code that a small interpreter steps through"
+    "B": "untyped, since every value is one machine word, and compiled to threaded code that a small interpreter steps through",
+    "Eiffel": "statically typed, and compiled, usually by way of C"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon"],
@@ -1227,7 +1236,7 @@ c 'orld';</code></pre>
     "C": ["B", "BCPL", "ALGOL", "Fortran"],
     "Go": ["C", "Pascal", "Modula-2"],
     "Rust": ["C++", "Haskell", "OCaml", "ML", "Erlang", "Scheme"],
-    "Ruby": ["Perl", "Smalltalk", "Lisp", "Python"],
+    "Ruby": ["Perl", "Smalltalk", "Lisp", "Python", "Eiffel"],
     "Java": ["C", "C++", "Objective-C", "Smalltalk", "Simula"],
     "Haskell": ["ML", "Lisp", "Scheme"],
     "PHP": ["Perl", "C", "C++", "Java", "Tcl"],
@@ -1261,7 +1270,7 @@ c 'orld';</code></pre>
     "Ada": ["Pascal", "ALGOL", "Simula"],
     "Tcl": ["Shell", "Lisp", "AWK"],
     "Forth": ["Lisp"],
-    "D": ["C", "C++", "C#", "Java", "Python", "Ruby"],
+    "D": ["C", "C++", "C#", "Java", "Python", "Ruby", "Eiffel"],
     "PowerShell": ["Shell", "Perl", "C#", "Tcl", "SQL"],
     "Raku": ["Perl", "Haskell", "Ruby", "Smalltalk"],
     "Logo": ["Lisp"],
@@ -1277,7 +1286,8 @@ c 'orld';</code></pre>
     "Icon": ["SNOBOL", "ALGOL", "C"],
     "PL/I": ["Fortran", "COBOL", "ALGOL"],
     "BCPL": ["ALGOL"],
-    "B": ["BCPL"]
+    "B": ["BCPL"],
+    "Eiffel": ["Simula", "Ada", "ALGOL"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1305,7 +1315,8 @@ c 'orld';</code></pre>
     "SNOBOL": "* like this",
     "PL/I": "/* like this */",
     "BCPL": "// like this",
-    "B": "/* like this */"
+    "B": "/* like this */",
+    "Eiffel": "-- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1373,7 +1384,8 @@ c 'orld';</code></pre>
     "SNOBOL": "LOOP I = I + 1; OUTPUT = LE(I, 3) I :S(LOOP)",
     "PL/I": "do i = 1 to 3; put skip list(i); end;",
     "BCPL": "FOR i = 1 TO 3 DO writef(\"%n*n\", i)",
-    "B": "auto i; i = 1; while (i <= 3) printf(\"%d*n\", i++);"
+    "B": "auto i; i = 1; while (i <= 3) printf(\"%d*n\", i++);",
+    "Eiffel": "from i := 1 until i > 3 loop print (i.out + \"%N\"); i := i + 1 end"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1441,7 +1453,8 @@ c 'orld';</code></pre>
     "SNOBOL": 'DEFINE("GREET(NAME)") :(END);GREET OUTPUT = "hello " NAME :(RETURN)',
     "PL/I": "greet: procedure(name); declare name character(*); put skip list('hello ' || name); end greet;",
     "BCPL": "LET greet(name) BE writef(\"hello %s*n\", name)",
-    "B": "greet(name) { printf(\"hello %s*n\", name); }"
+    "B": "greet(name) { printf(\"hello %s*n\", name); }",
+    "Eiffel": "greet (name: STRING) do print (\"hello \" + name + \"%N\") end"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1509,7 +1522,8 @@ c 'orld';</code></pre>
     "SNOBOL": "N = 10",
     "PL/I": "declare n fixed binary init(10);",
     "BCPL": "LET n = 10",
-    "B": "auto n; n = 10;"
+    "B": "auto n; n = 10;",
+    "Eiffel": "n := 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1577,7 +1591,8 @@ c 'orld';</code></pre>
     "SNOBOL": "XS = ARRAY(3); XS<1> = 1; XS<2> = 2; XS<3> = 3",
     "PL/I": "declare xs(3) fixed binary init(1, 2, 3);",
     "BCPL": "LET xs = TABLE 1, 2, 3",
-    "B": "xs[3] 1, 2, 3;"
+    "B": "xs[3] 1, 2, 3;",
+    "Eiffel": "xs := <<1, 2, 3>>"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1645,7 +1660,8 @@ c 'orld';</code></pre>
     "SNOBOL": 'OUTPUT = GT(N, 9) "big" :S(END); OUTPUT = "small"',
     "PL/I": "if n > 9 then put skip list('big'); else put skip list('small');",
     "BCPL": "writes(n > 9 -> \"big\", \"small\")",
-    "B": "printf(n > 9 ? \"big*n\" : \"small*n\");"
+    "B": "printf(n > 9 ? \"big*n\" : \"small*n\");",
+    "Eiffel": "if n > 9 then print (\"big\") else print (\"small\") end"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1713,7 +1729,8 @@ c 'orld';</code></pre>
     "SNOBOL": 'OUTPUT = REPLACE("hello world", &LCASE, &UCASE)',
     "PL/I": "put skip list(uppercase('hello world'));",
     "BCPL": "LET s = \"hello world\"; FOR i = 1 TO s%0 DO wrch(capitalch(s%i))",
-    "B": "auto i, c; i = 0; while ((c = char(\"hello world\", i++)) != '*e') putchar(c >= 'a' & c <= 'z' ? c - 040 : c);"
+    "B": "auto i, c; i = 0; while ((c = char(\"hello world\", i++)) != '*e') putchar(c >= 'a' & c <= 'z' ? c - 040 : c);",
+    "Eiffel": "print ((\"hello world\").as_upper)"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1781,7 +1798,8 @@ c 'orld';</code></pre>
     "SNOBOL": "OUTPUT = 6 * 7",
     "PL/I": "put skip list(6 * 7);",
     "BCPL": "writen(6 * 7)",
-    "B": "printf(\"%d*n\", 6 * 7);"
+    "B": "printf(\"%d*n\", 6 * 7);",
+    "Eiffel": "print (6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -1849,7 +1867,8 @@ c 'orld';</code></pre>
     "SNOBOL": 'OUTPUT = SIZE("hello world")',
     "PL/I": "put skip list(length('hello world'));",
     "BCPL": "writen(\"hello world\"%0)",
-    "B": "auto n; n = 0; while (char(\"hello world\", n) != '*e') n++; printf(\"%d*n\", n);"
+    "B": "auto n; n = 0; while (char(\"hello world\", n) != '*e') n++; printf(\"%d*n\", n);",
+    "Eiffel": "print ((\"hello world\").count)"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -1917,7 +1936,8 @@ c 'orld';</code></pre>
     "SNOBOL": 'OUTPUT = "hello " INPUT',
     "PL/I": "get list(name); put skip list('hello ' || name);",
     "BCPL": "writes(\"hello \"); { LET ch = rdch(); IF ch = '*n' BREAK; wrch(ch) } REPEAT",
-    "B": "auto c; printf(\"hello \"); while ((c = getchar()) != '*n') putchar(c);"
+    "B": "auto c; printf(\"hello \"); while ((c = getchar()) != '*n') putchar(c);",
+    "Eiffel": "io.read_line; print (\"hello \" + io.last_string)"
   };
   var nones = {
     "Python": "None",
@@ -1985,7 +2005,8 @@ c 'orld';</code></pre>
     "SNOBOL": '""',
     "PL/I": "null()",
     "BCPL": "0",
-    "B": "0"
+    "B": "0",
+    "Eiffel": "Void"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2053,7 +2074,8 @@ c 'orld';</code></pre>
     "SNOBOL": 'OUTPUT = "hello " "world"',
     "PL/I": "put skip list('hello ' || 'world');",
     "BCPL": "writes(\"hello \"); writes(\"world\")",
-    "B": "printf(\"%s%s*n\", \"hello \", \"world\");"
+    "B": "printf(\"%s%s*n\", \"hello \", \"world\");",
+    "Eiffel": "print (\"hello \" + \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2084,7 +2106,8 @@ c 'orld';</code></pre>
     "SNOBOL": "SNOBOL",
     "PL/I": "PL/I",
     "BCPL": "BCPL",
-    "B": "B_(programming_language)"
+    "B": "B_(programming_language)",
+    "Eiffel": "Eiffel_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
