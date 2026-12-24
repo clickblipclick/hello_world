@@ -729,7 +729,8 @@ c 'orld';</code></pre>
     ["Dylan", "format-out(\"hello world\\n\");"],
     ["J", "echo 'hello world'"],
     ["K", "`0:\"hello world\\n\""],
-    ["Rebol", "print \"hello world\""]
+    ["Rebol", "print \"hello world\""],
+    ["Mathematica", "Print[\"hello world\"]"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -764,7 +765,8 @@ c 'orld';</code></pre>
     "Dylan": "Module: hello\n\nformat-out(\"hello world\\n\");",
     "J": "echo 'hello world'\nexit ''",
     "K": "`0:\"hello world\\n\"\n_exit 0",
-    "Rebol": "REBOL [Title: \"hello\"]\nprint \"hello world\""
+    "Rebol": "REBOL [Title: \"hello\"]\nprint \"hello world\"",
+    "Mathematica": "Print[\"hello world\"]"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -843,7 +845,8 @@ c 'orld';</code></pre>
     "Dylan": "make-dylan-app hello && cp hello.dylan hello/ && cd hello && dylan-compiler -build hello.lid && _build/bin/hello",
     "J": "jconsole hello.ijs",
     "K": "k hello.k",
-    "Rebol": "rebol -q hello.r"
+    "Rebol": "rebol -q hello.r",
+    "Mathematica": "wolframscript -file hello.wl"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -877,7 +880,8 @@ c 'orld';</code></pre>
     "Dylan": 1992,
     "J": 1990,
     "K": 1993,
-    "Rebol": 1997
+    "Rebol": 1997,
+    "Mathematica": 1988
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1003,7 +1007,8 @@ c 'orld';</code></pre>
     "Dylan": "Andrew Shalit, David Moon and others at Apple's research lab in Cambridge, Massachusetts, with Carnegie Mellon and Harlequin",
     "J": "Kenneth Iverson and Roger Hui",
     "K": "Arthur Whitney, who founded Kx Systems with Janet Lustgarten that year to sell it",
-    "Rebol": "Carl Sassenrath, who had written the multitasking kernel of the Commodore Amiga a decade before"
+    "Rebol": "Carl Sassenrath, who had written the multitasking kernel of the Commodore Amiga a decade before",
+    "Mathematica": "Stephen Wolfram, with Theodore Gray, Jerry Keiper, Roman Maeder and others at Wolfram Research"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1082,7 +1087,8 @@ c 'orld';</code></pre>
     "Dylan": "Lisp and its object system given an ALGOL-like syntax, dynamic all the way down yet meant to compile into small, fast programs",
     "J": "APL rewritten for the plain keyboard, with its symbols traded for ASCII spellings and programs built by combining verbs without naming what they work on",
     "K": "APL boiled down to a few dozen ASCII symbols, each meaning one thing with one argument and another with two, and built on lists and dictionaries in place of APL's many-dimensioned arrays",
-    "Rebol": "a small language for sending data and code between machines, where a program is itself a block of data and dates, money, files, web addresses and email addresses can all be written straight into it"
+    "Rebol": "a small language for sending data and code between machines, where a program is itself a block of data and dates, money, files, web addresses and email addresses can all be written straight into it",
+    "Mathematica": "a system for doing mathematics by computer, in symbols as readily as in numbers, where everything from a formula to a picture is an expression and a program is a set of rules for rewriting them"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1161,7 +1167,8 @@ c 'orld';</code></pre>
     "Dylan": "nowhere near the Newton it was designed for, which shipped with other languages; it lives on as Open Dylan, and in Python, whose order for searching several parent classes was worked out for it",
     "J": "data analysis and finance, and behind the array languages since: Arthur Whitney's one-page sketch of an interpreter was its seed, and he went on to write K",
     "K": "banks and trading floors, first at UBS, which for some years had it to itself, and since then underneath kdb+, the database that keeps and searches market prices tick by tick",
-    "Rebol": "scripts and small tools kept going by a devoted community, in Red, the open-source language made in its image, and in JSON, which Douglas Crockford has said took its cue from Rebol's way of writing data down"
+    "Rebol": "scripts and small tools kept going by a devoted community, in Red, the open-source language made in its image, and in JSON, which Douglas Crockford has said took its cue from Rebol's way of writing data down",
+    "Mathematica": "physics and mathematics departments, in Wolfram Alpha, which is written in it, and in the notebook, the mix of text, code and results in one document that it shipped with and Jupyter later spread everywhere"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1240,7 +1247,8 @@ c 'orld';</code></pre>
     "Dylan": "dynamic language, run together",
     "J": "the letter J, picked, Roger Hui said, because it is easy to type",
     "K": "the letter K, a single letter like A, the APL that Arthur Whitney had written at Morgan Stanley before it",
-    "Rebol": "Relative Expression-Based Object Language, said like rebel"
+    "Rebol": "Relative Expression-Based Object Language, said like rebel",
+    "Mathematica": "mathematics in Latin dress, a name Steve Jobs suggested; the language underneath has been called the Wolfram Language since 2013"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1319,7 +1327,8 @@ c 'orld';</code></pre>
     "Dylan": "dynamically typed, with optional type declarations the compiler puts to use, garbage collected, and compiled to machine code",
     "J": "dynamically typed, and interpreted, with every value an array",
     "K": "dynamically typed, and interpreted, by an interpreter kept famously small",
-    "Rebol": "dynamically typed, and interpreted, with dozens of kinds of value built in"
+    "Rebol": "dynamically typed, and interpreted, with dozens of kinds of value built in",
+    "Mathematica": "dynamically typed, and interpreted, by rewriting expressions with rules until nothing changes"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan"],
@@ -1342,11 +1351,11 @@ c 'orld';</code></pre>
     "C++": ["C", "Simula", "Ada", "CLU"],
     "C#": ["C++", "Java", "Pascal", "Modula-3"],
     "Scala": ["Java", "Haskell", "OCaml", "ML", "Erlang", "Lisp"],
-    "Julia": ["Fortran", "Lisp", "MATLAB", "Python", "R", "Ruby", "Dylan"],
+    "Julia": ["Fortran", "Lisp", "MATLAB", "Python", "R", "Ruby", "Dylan", "Mathematica"],
     "R": ["Lisp", "Scheme"],
     "Dart": ["Java", "JavaScript", "C#", "Smalltalk", "Erlang"],
     "BASIC": ["ALGOL", "Fortran"],
-    "Clojure": ["Lisp", "Scheme", "Haskell", "Java", "Racket"],
+    "Clojure": ["Lisp", "Scheme", "Haskell", "Java", "Racket", "Mathematica"],
     "F#": ["OCaml", "ML", "C#", "Haskell"],
     "Nim": ["Python", "Pascal", "Ada", "Lisp", "C++", "Oberon", "Modula-3"],
     "ALGOL": ["Fortran"],
@@ -1388,7 +1397,8 @@ c 'orld';</code></pre>
     "Dylan": ["Lisp", "Scheme", "ALGOL"],
     "J": ["APL"],
     "K": ["APL", "Scheme"],
-    "Rebol": ["Lisp", "Forth", "Logo", "Self"]
+    "Rebol": ["Lisp", "Forth", "Logo", "Self"],
+    "Mathematica": ["Lisp", "APL", "C", "Prolog"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1427,7 +1437,8 @@ c 'orld';</code></pre>
     "Dylan": "// like this",
     "J": "NB. like this",
     "K": "/ like this",
-    "Rebol": "; like this"
+    "Rebol": "; like this",
+    "Mathematica": "(* like this *)"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1506,7 +1517,8 @@ c 'orld';</code></pre>
     "Dylan": "for (i from 1 to 3) format-out(\"%d\\n\", i) end;",
     "J": "echo\"0 >: i. 3",
     "K": "`0:,/($1+!3),'\"\\n\"",
-    "Rebol": "repeat i 3 [print i]"
+    "Rebol": "repeat i 3 [print i]",
+    "Mathematica": "Do[Print[i], {i, 3}]"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1585,7 +1597,8 @@ c 'orld';</code></pre>
     "Dylan": "define function greet (name :: <string>) format-out(\"hello %s\\n\", name) end;",
     "J": "greet =: {{ echo 'hello ', y }}",
     "K": "greet:{`0:\"hello \",x,\"\\n\"}",
-    "Rebol": "greet: func [name] [print [\"hello\" name]]"
+    "Rebol": "greet: func [name] [print [\"hello\" name]]",
+    "Mathematica": "greet[name_] := Print[\"hello \", name]"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1664,7 +1677,8 @@ c 'orld';</code></pre>
     "Dylan": "let n = 10;",
     "J": "n =: 10",
     "K": "n:10",
-    "Rebol": "n: 10"
+    "Rebol": "n: 10",
+    "Mathematica": "n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1743,7 +1757,8 @@ c 'orld';</code></pre>
     "Dylan": "let xs = #[1, 2, 3];",
     "J": "xs =: 1 2 3",
     "K": "xs:1 2 3",
-    "Rebol": "xs: [1 2 3]"
+    "Rebol": "xs: [1 2 3]",
+    "Mathematica": "xs = {1, 2, 3}"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1822,7 +1837,8 @@ c 'orld';</code></pre>
     "Dylan": "format-out(\"%s\\n\", if (n > 9) \"big\" else \"small\" end);",
     "J": "echo > (n > 9) { 'small' ; 'big'",
     "K": "`0::[n>9;\"big\";\"small\"],\"\\n\"",
-    "Rebol": "print either n > 9 [\"big\"] [\"small\"]"
+    "Rebol": "print either n > 9 [\"big\"] [\"small\"]",
+    "Mathematica": "Print[If[n > 9, \"big\", \"small\"]]"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1901,7 +1917,8 @@ c 'orld';</code></pre>
     "Dylan": "format-out(\"%s\\n\", as-uppercase(\"hello world\"));",
     "J": "echo toupper 'hello world'",
     "K": "s:\"hello world\"; `0:(_ci(_ic s)-32*(s>\"`\")&s<\"{\"),\"\\n\"",
-    "Rebol": "print uppercase \"hello world\""
+    "Rebol": "print uppercase \"hello world\"",
+    "Mathematica": "Print[ToUpperCase[\"hello world\"]]"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1980,7 +1997,8 @@ c 'orld';</code></pre>
     "Dylan": "format-out(\"%d\\n\", 6 * 7);",
     "J": "echo 6 * 7",
     "K": "`0:($6*7),\"\\n\"",
-    "Rebol": "print 6 * 7"
+    "Rebol": "print 6 * 7",
+    "Mathematica": "Print[6 * 7]"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2059,7 +2077,8 @@ c 'orld';</code></pre>
     "Dylan": "format-out(\"%d\\n\", size(\"hello world\"));",
     "J": "echo # 'hello world'",
     "K": "`0:($#\"hello world\"),\"\\n\"",
-    "Rebol": "print length? \"hello world\""
+    "Rebol": "print length? \"hello world\"",
+    "Mathematica": "Print[StringLength[\"hello world\"]]"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2138,7 +2157,8 @@ c 'orld';</code></pre>
     "Dylan": "format-out(\"hello %s\\n\", read-line(*standard-input*));",
     "J": "echo 'hello ', 1!:1 ] 1",
     "K": "`0:\"hello \",(0:`),\"\\n\"",
-    "Rebol": "print [\"hello\" input]"
+    "Rebol": "print [\"hello\" input]",
+    "Mathematica": "Print[\"hello \", InputString[]]"
   };
   var nones = {
     "Python": "None",
@@ -2217,7 +2237,8 @@ c 'orld';</code></pre>
     "Dylan": "#f",
     "J": "''",
     "K": "_n",
-    "Rebol": "none"
+    "Rebol": "none",
+    "Mathematica": "Null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2296,7 +2317,8 @@ c 'orld';</code></pre>
     "Dylan": "format-out(\"%s\\n\", concatenate(\"hello \", \"world\"));",
     "J": "echo 'hello ', 'world'",
     "K": "`0:\"hello \",\"world\\n\"",
-    "Rebol": "print join \"hello \" \"world\""
+    "Rebol": "print join \"hello \" \"world\"",
+    "Mathematica": "Print[\"hello \" <> \"world\"]"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2338,7 +2360,8 @@ c 'orld';</code></pre>
     "Dylan": "Dylan_(programming_language)",
     "J": "J_(programming_language)",
     "K": "K_(programming_language)",
-    "Rebol": "Rebol"
+    "Rebol": "Rebol",
+    "Mathematica": "Wolfram_Language"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
