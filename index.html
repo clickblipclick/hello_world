@@ -721,7 +721,8 @@ c 'orld';</code></pre>
     ["B", 'printf("hello world*n");'],
     ["Eiffel", 'print ("hello world%N")'],
     ["CLU", "stream$putl(po, \"hello world\")"],
-    ["Oberon", "Out.String(\"hello world\"); Out.Ln"]
+    ["Oberon", "Out.String(\"hello world\"); Out.Ln"],
+    ["PostScript", "(hello world) ="]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -750,7 +751,8 @@ c 'orld';</code></pre>
     "B": "main() {\n  printf(\"hello world*n\");\n}",
     "Eiffel": "class HELLO\ncreate make\nfeature\n    make\n        do\n            print (\"hello world%N\")\n        end\nend",
     "CLU": "start_up = proc ()\n    po: stream := stream$primary_output()\n    stream$putl(po, \"hello world\")\nend start_up",
-    "Oberon": "MODULE hello;\nIMPORT Out;\nBEGIN\n  Out.String(\"hello world\"); Out.Ln\nEND hello."
+    "Oberon": "MODULE hello;\nIMPORT Out;\nBEGIN\n  Out.String(\"hello world\"); Out.Ln\nEND hello.",
+    "PostScript": "%!PS\n(hello world) ="
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -821,7 +823,8 @@ c 'orld';</code></pre>
     "B": "abc -o hello hello.b && ./hello",
     "Eiffel": "se c hello.e -o hello && ./hello",
     "CLU": "pclu -compile hello.clu && plink -o hello hello.o && ./hello",
-    "Oberon": "obc -o hello hello.m && ./hello"
+    "Oberon": "obc -o hello hello.m && ./hello",
+    "PostScript": "gs -q -dNODISPLAY -dBATCH hello.ps"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -847,7 +850,8 @@ c 'orld';</code></pre>
     "B": 1969,
     "Eiffel": 1986,
     "CLU": 1975,
-    "Oberon": 1987
+    "Oberon": 1987,
+    "PostScript": 1982
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -867,6 +871,7 @@ c 'orld';</code></pre>
     1978: "Space Invaders arrived in arcades",
     1979: "VisiCalc, the first spreadsheet, gave people a reason to buy a computer",
     1980: "Pac-Man arrived in arcades",
+    1982: "the Commodore 64 went on sale and the first compact discs reached the shops",
     1984: "the Apple Macintosh went on sale",
     1985: "the first .com domain was registered and Windows 1.0 was released",
     1986: "Brain, the first virus for the IBM PC, began to spread",
@@ -962,7 +967,8 @@ c 'orld';</code></pre>
     "B": "Ken Thompson, with Dennis Ritchie",
     "Eiffel": "Bertrand Meyer",
     "CLU": "Barbara Liskov and her students at MIT",
-    "Oberon": "Niklaus Wirth, with J\u00fcrg Gutknecht, at ETH Zurich"
+    "Oberon": "Niklaus Wirth, with J\u00fcrg Gutknecht, at ETH Zurich",
+    "PostScript": "John Warnock and Chuck Geschke, with Doug Brotz, Ed Taft and Bill Paxton, at Adobe"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1033,7 +1039,8 @@ c 'orld';</code></pre>
     "B": "BCPL squeezed to fit a PDP-7 with 8K words of memory, keeping one type, the machine word, and bringing in the braces and operators C went on to keep",
     "Eiffel": "an object-oriented language built around design by contract, where every routine can state what it requires of its caller and what it promises in return",
     "CLU": "a language built to try out data abstraction, where a cluster keeps a type's representation to itself and hands out only its operations",
-    "Oberon": "Modula-2 with most of it taken out and one thing put in, records that extend other records, described in a report sixteen pages long"
+    "Oberon": "Modula-2 with most of it taken out and one thing put in, records that extend other records, described in a report sixteen pages long",
+    "PostScript": "a stack-based language for describing printed pages, in which a document is a program the printer runs to draw itself"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1104,7 +1111,8 @@ c 'orld';</code></pre>
     "B": "the early Unix utilities on the PDP-7 and PDP-11, and Honeywell mainframes for years afterwards",
     "Eiffel": "banking and defence systems, software engineering courses at ETH Zurich and the contracts later borrowed by D, Ada and others",
     "CLU": "research at MIT and Argus, its successor for distributed programs, more than in industry; its iterators, exceptions and generic types are now found almost everywhere",
-    "Oberon": "the Oberon System, a whole operating system written in it at ETH Zurich, and in Go, whose packages, declarations and methods follow it"
+    "Oberon": "the Oberon System, a whole operating system written in it at ETH Zurich, and in Go, whose packages, declarations and methods follow it",
+    "PostScript": "the Apple LaserWriter and the desktop publishing that followed it, laser printers ever since, and PDF, which keeps its way of drawing and drops the programming"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1175,7 +1183,8 @@ c 'orld';</code></pre>
     "B": "most likely BCPL cut short, though Ritchie allowed it might be Bon, an earlier language Thompson had named after his wife Bonnie",
     "Eiffel": "Gustave Eiffel, whose tower went up on time and within budget from a small number of simple parts used again and again",
     "CLU": "cluster, its word for the module that defines an abstract data type",
-    "Oberon": "the moon of Uranus, which Voyager 2 flew past in 1986 with a precision Wirth admired"
+    "Oberon": "the moon of Uranus, which Voyager 2 flew past in 1986 with a precision Wirth admired",
+    "PostScript": "nothing its makers put on record; the language it grew out of at Xerox PARC was JaM, for John Warnock and Martin Newell"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1246,7 +1255,8 @@ c 'orld';</code></pre>
     "B": "untyped, since every value is one machine word, and compiled to threaded code that a small interpreter steps through",
     "Eiffel": "statically typed, and compiled, usually by way of C",
     "CLU": "statically typed, compiled and garbage collected",
-    "Oberon": "statically and strictly typed, compiled a module at a time and garbage collected"
+    "Oberon": "statically and strictly typed, compiled a module at a time and garbage collected",
+    "PostScript": "dynamically typed, and interpreted, usually by the printer itself, with every value passed on a stack"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU"],
@@ -1307,7 +1317,8 @@ c 'orld';</code></pre>
     "B": ["BCPL"],
     "Eiffel": ["Simula", "Ada", "ALGOL"],
     "CLU": ["ALGOL", "Lisp", "Simula"],
-    "Oberon": ["Modula-2", "Pascal"]
+    "Oberon": ["Modula-2", "Pascal"],
+    "PostScript": ["Lisp"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1338,7 +1349,8 @@ c 'orld';</code></pre>
     "B": "/* like this */",
     "Eiffel": "-- like this",
     "CLU": "% like this",
-    "Oberon": "(* like this *)"
+    "Oberon": "(* like this *)",
+    "PostScript": "% like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1409,7 +1421,8 @@ c 'orld';</code></pre>
     "B": "auto i; i = 1; while (i <= 3) printf(\"%d*n\", i++);",
     "Eiffel": "from i := 1 until i > 3 loop print (i.out + \"%N\"); i := i + 1 end",
     "CLU": "for i: int in int$from_to(1, 3) do stream$putl(po, int$unparse(i)) end",
-    "Oberon": "FOR i := 1 TO 3 DO Out.Int(i, 0); Out.Ln END"
+    "Oberon": "FOR i := 1 TO 3 DO Out.Int(i, 0); Out.Ln END",
+    "PostScript": "1 1 3 { = } for"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1480,7 +1493,8 @@ c 'orld';</code></pre>
     "B": "greet(name) { printf(\"hello %s*n\", name); }",
     "Eiffel": "greet (name: STRING) do print (\"hello \" + name + \"%N\") end",
     "CLU": "greet = proc (name: string) stream$putl(stream$primary_output(), \"hello \" || name) end greet",
-    "Oberon": "PROCEDURE Greet(name: ARRAY OF CHAR); BEGIN Out.String(\"hello \"); Out.String(name); Out.Ln END Greet;"
+    "Oberon": "PROCEDURE Greet(name: ARRAY OF CHAR); BEGIN Out.String(\"hello \"); Out.String(name); Out.Ln END Greet;",
+    "PostScript": "/greet { (hello ) print = } def"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1551,7 +1565,8 @@ c 'orld';</code></pre>
     "B": "auto n; n = 10;",
     "Eiffel": "n := 10",
     "CLU": "n: int := 10",
-    "Oberon": "n := 10"
+    "Oberon": "n := 10",
+    "PostScript": "/n 10 def"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1622,7 +1637,8 @@ c 'orld';</code></pre>
     "B": "xs[3] 1, 2, 3;",
     "Eiffel": "xs := <<1, 2, 3>>",
     "CLU": "xs: array[int] := array[int]$[1, 2, 3]",
-    "Oberon": "VAR xs: ARRAY 3 OF INTEGER;"
+    "Oberon": "VAR xs: ARRAY 3 OF INTEGER;",
+    "PostScript": "/xs [1 2 3] def"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1693,7 +1709,8 @@ c 'orld';</code></pre>
     "B": "printf(n > 9 ? \"big*n\" : \"small*n\");",
     "Eiffel": "if n > 9 then print (\"big\") else print (\"small\") end",
     "CLU": "if n > 9 then stream$putl(po, \"big\") else stream$putl(po, \"small\") end",
-    "Oberon": "IF n > 9 THEN Out.String(\"big\") ELSE Out.String(\"small\") END"
+    "Oberon": "IF n > 9 THEN Out.String(\"big\") ELSE Out.String(\"small\") END",
+    "PostScript": "n 9 gt { (big) } { (small) } ifelse ="
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1764,7 +1781,8 @@ c 'orld';</code></pre>
     "B": "auto i, c; i = 0; while ((c = char(\"hello world\", i++)) != '*e') putchar(c >= 'a' & c <= 'z' ? c - 040 : c);",
     "Eiffel": "print ((\"hello world\").as_upper)",
     "CLU": "for c: char in string$chars(\"hello world\") do if c >= 'a' cand c <= 'z' then c := char$i2c(char$c2i(c) - 32) end stream$putc(po, c) end",
-    "Oberon": "FOR i := 0 TO 10 DO Out.Char(CAP(s[i])) END"
+    "Oberon": "FOR i := 0 TO 10 DO Out.Char(CAP(s[i])) END",
+    "PostScript": "(hello world) { dup 97 ge { 32 sub } if (x) dup 0 4 -1 roll put print } forall"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1835,7 +1853,8 @@ c 'orld';</code></pre>
     "B": "printf(\"%d*n\", 6 * 7);",
     "Eiffel": "print (6 * 7)",
     "CLU": "stream$putl(po, int$unparse(6 * 7))",
-    "Oberon": "Out.Int(6 * 7, 0); Out.Ln"
+    "Oberon": "Out.Int(6 * 7, 0); Out.Ln",
+    "PostScript": "6 7 mul ="
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -1906,7 +1925,8 @@ c 'orld';</code></pre>
     "B": "auto n; n = 0; while (char(\"hello world\", n) != '*e') n++; printf(\"%d*n\", n);",
     "Eiffel": "print ((\"hello world\").count)",
     "CLU": "stream$putl(po, int$unparse(string$size(\"hello world\")))",
-    "Oberon": "Out.Int(Strings.Length(\"hello world\"), 0); Out.Ln"
+    "Oberon": "Out.Int(Strings.Length(\"hello world\"), 0); Out.Ln",
+    "PostScript": "(hello world) length ="
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -1977,7 +1997,8 @@ c 'orld';</code></pre>
     "B": "auto c; printf(\"hello \"); while ((c = getchar()) != '*n') putchar(c);",
     "Eiffel": "io.read_line; print (\"hello \" + io.last_string)",
     "CLU": "stream$putl(po, \"hello \" || stream$getl(stream$primary_input()))",
-    "Oberon": "In.Line(name); Out.String(\"hello \"); Out.String(name); Out.Ln"
+    "Oberon": "In.Line(name); Out.String(\"hello \"); Out.String(name); Out.Ln",
+    "PostScript": "(hello ) print (%stdin) (r) file 80 string readline pop ="
   };
   var nones = {
     "Python": "None",
@@ -2048,7 +2069,8 @@ c 'orld';</code></pre>
     "B": "0",
     "Eiffel": "Void",
     "CLU": "nil",
-    "Oberon": "NIL"
+    "Oberon": "NIL",
+    "PostScript": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2119,7 +2141,8 @@ c 'orld';</code></pre>
     "B": "printf(\"%s%s*n\", \"hello \", \"world\");",
     "Eiffel": "print (\"hello \" + \"world\")",
     "CLU": "stream$putl(po, \"hello \" || \"world\")",
-    "Oberon": "s := \"hello \"; Strings.Append(\"world\", s); Out.String(s)"
+    "Oberon": "s := \"hello \"; Strings.Append(\"world\", s); Out.String(s)",
+    "PostScript": "(hello ) print (world) ="
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2153,7 +2176,8 @@ c 'orld';</code></pre>
     "B": "B_(programming_language)",
     "Eiffel": "Eiffel_(programming_language)",
     "CLU": "CLU_(programming_language)",
-    "Oberon": "Oberon_(programming_language)"
+    "Oberon": "Oberon_(programming_language)",
+    "PostScript": "PostScript"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
