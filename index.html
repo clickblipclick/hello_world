@@ -714,7 +714,8 @@ c 'orld';</code></pre>
     ["CoffeeScript", 'console.log "hello world"'],
     ["V", "println('hello world')"],
     ["Rexx", 'say "hello world"'],
-    ["Icon", 'write("hello world")']
+    ["Icon", 'write("hello world")'],
+    ["SNOBOL", 'OUTPUT = "hello world"']
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -736,7 +737,8 @@ c 'orld';</code></pre>
     "Visual Basic": "Imports System\n\nModule Hello\n    Sub Main()\n        Console.WriteLine(\"hello world\")\n    End Sub\nEnd Module",
     "Racket": "#lang racket\n\n(displayln \"hello world\")",
     "Rexx": '/* Rexx */\nsay "hello world"',
-    "Icon": 'procedure main()\n    write("hello world")\nend'
+    "Icon": 'procedure main()\n    write("hello world")\nend',
+    "SNOBOL": '        OUTPUT = "hello world"\nEND'
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -800,7 +802,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "coffee hello.coffee",
     "V": "v run hello.v",
     "Rexx": "rexx hello.rexx",
-    "Icon": "icon hello.icn"
+    "Icon": "icon hello.icn",
+    "SNOBOL": "snobol4 hello.sno"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -819,12 +822,14 @@ c 'orld';</code></pre>
     "CoffeeScript": 2009,
     "V": 2019,
     "Rexx": 1979,
-    "Icon": 1977
+    "Icon": 1977,
+    "SNOBOL": 1962
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
     1958: "the first integrated circuit was demonstrated and NASA was founded",
     1959: "Luna 3 sent back the first pictures of the far side of the Moon",
+    1962: "Telstar relayed the first live television across the Atlantic and Spacewar! was being played at MIT",
     1964: "IBM announced the System/360, a whole family of computers that ran the same software",
     1966: "ELIZA, the first chatbot, was holding conversations at MIT",
     1967: "the first cash machine opened, at a bank in London",
@@ -925,7 +930,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "Jeremy Ashkenas",
     "V": "Alexander Medvednikov",
     "Rexx": "Mike Cowlishaw",
-    "Icon": "Ralph Griswold"
+    "Icon": "Ralph Griswold",
+    "SNOBOL": "David Farber, Ralph Griswold and Ivan Polonsky"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -989,7 +995,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "a thin coat of cleaner syntax over JavaScript, much of which JavaScript later took for itself",
     "V": "a small, fast-compiling language in the spirit of Go, built in the open and largely by one person",
     "Rexx": "the scripting language of IBM's mainframes, designed to be easy for people to read rather than for machines to parse",
-    "Icon": "a language where an expression succeeds or fails instead of being true or false, and can go on to give one result after another"
+    "Icon": "a language where an expression succeeds or fails instead of being true or false, and can go on to give one result after another",
+    "SNOBOL": "a language made for matching patterns in text, where every statement succeeds or fails and can jump to a label either way"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1053,7 +1060,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "the Atom editor, Dropbox's web client and the Rails apps of the early 2010s",
     "V": "the Vinix operating system, the Ved editor and its own compiler",
     "Rexx": "z/OS and VM job scripts, OS/2 and, as ARexx, the Amiga",
-    "Icon": "text-processing research, compiler courses at the University of Arizona and the generators Python took from it"
+    "Icon": "text-processing research, compiler courses at the University of Arizona and the generators Python took from it",
+    "SNOBOL": "Bell Labs in the 1960s, early computing in the humanities and SPITBOL, its fast compiler"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1117,7 +1125,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "JavaScript, with Java swapped for another word for coffee",
     "V": "Volt, the chat app it was first written to build",
     "Rexx": "Restructured Extended Executor, after the EXEC languages it took over from",
-    "Icon": "nothing in particular, though iconoclast came up when it was chosen, years before the little pictures on a screen took the word"
+    "Icon": "nothing in particular, though iconoclast came up when it was chosen, years before the little pictures on a screen took the word",
+    "SNOBOL": "a snowball's chance in hell, which is what its makers said they had of finding a name; String Oriented Symbolic Language was fitted to it afterwards"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1181,7 +1190,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "dynamically typed, and compiled to JavaScript",
     "V": "statically typed with the types inferred, and compiled to machine code by way of C",
     "Rexx": "untyped, since everything is a string, and run by an interpreter",
-    "Icon": "dynamically typed, and compiled to bytecode for its own interpreter"
+    "Icon": "dynamically typed, and compiled to bytecode for its own interpreter",
+    "SNOBOL": "dynamically typed, and run by an interpreter"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon"],
@@ -1195,7 +1205,7 @@ c 'orld';</code></pre>
     "PHP": ["Perl", "C", "C++", "Java", "Tcl"],
     "Swift": ["Objective-C", "C#", "Haskell", "Python", "Ruby", "Rust", "D"],
     "Kotlin": ["Java", "Scala", "C#", "Groovy"],
-    "Lua": ["C++", "Lisp", "Scheme", "Modula-2"],
+    "Lua": ["C++", "Lisp", "Scheme", "Modula-2", "SNOBOL"],
     "Elixir": ["Erlang", "Ruby", "Clojure"],
     "Perl": ["C", "Shell", "AWK", "Lisp"],
     "TypeScript": ["JavaScript", "C#", "Java"],
@@ -1219,7 +1229,7 @@ c 'orld';</code></pre>
     "Erlang": ["Prolog", "Lisp", "Smalltalk"],
     "Simula": ["ALGOL"],
     "Scheme": ["Lisp", "ALGOL"],
-    "AWK": ["C"],
+    "AWK": ["C", "SNOBOL"],
     "Ada": ["Pascal", "ALGOL", "Simula"],
     "Tcl": ["Shell", "Lisp", "AWK"],
     "Forth": ["Lisp"],
@@ -1236,7 +1246,7 @@ c 'orld';</code></pre>
     "CoffeeScript": ["JavaScript", "Ruby", "Python", "Haskell"],
     "V": ["Go", "Rust", "Swift", "Kotlin", "Python"],
     "Rexx": ["ALGOL"],
-    "Icon": ["ALGOL", "C"]
+    "Icon": ["SNOBOL", "ALGOL", "C"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1260,7 +1270,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "# like this",
     "V": "// like this",
     "Rexx": "/* like this */",
-    "Icon": "# like this"
+    "Icon": "# like this",
+    "SNOBOL": "* like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1324,7 +1335,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "console.log i for i in [1..3]",
     "V": "for i in 1 .. 4 { println(i) }",
     "Rexx": "do i = 1 to 3; say i; end",
-    "Icon": "every write(1 to 3)"
+    "Icon": "every write(1 to 3)",
+    "SNOBOL": "LOOP I = I + 1; OUTPUT = LE(I, 3) I :S(LOOP)"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1388,7 +1400,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "greet = (name) -> console.log \"hello #{name}\"",
     "V": "fn greet(name string) { println('hello ${name}') }",
     "Rexx": 'greet: procedure; parse arg name; say "hello" name; return',
-    "Icon": 'procedure greet(name); write("hello ", name); end'
+    "Icon": 'procedure greet(name); write("hello ", name); end',
+    "SNOBOL": 'DEFINE("GREET(NAME)") :(END);GREET OUTPUT = "hello " NAME :(RETURN)'
   };
   var keeps = {
     "Python": "n = 10",
@@ -1452,7 +1465,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "n = 10",
     "V": "n := 10",
     "Rexx": "n = 10",
-    "Icon": "n := 10"
+    "Icon": "n := 10",
+    "SNOBOL": "N = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1516,7 +1530,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "xs = [1, 2, 3]",
     "V": "xs := [1, 2, 3]",
     "Rexx": "xs.1 = 1; xs.2 = 2; xs.3 = 3",
-    "Icon": "xs := [1, 2, 3]"
+    "Icon": "xs := [1, 2, 3]",
+    "SNOBOL": "XS = ARRAY(3); XS<1> = 1; XS<2> = 2; XS<3> = 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1580,7 +1595,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "console.log if n > 9 then \"big\" else \"small\"",
     "V": "println(if n > 9 { 'big' } else { 'small' })",
     "Rexx": 'if n > 9 then say "big"; else say "small"',
-    "Icon": 'write(if n > 9 then "big" else "small")'
+    "Icon": 'write(if n > 9 then "big" else "small")',
+    "SNOBOL": 'OUTPUT = GT(N, 9) "big" :S(END); OUTPUT = "small"'
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1644,7 +1660,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "console.log \"hello world\".toUpperCase()",
     "V": "println('hello world'.to_upper())",
     "Rexx": 'say translate("hello world")',
-    "Icon": 'write(map("hello world", &lcase, &ucase))'
+    "Icon": 'write(map("hello world", &lcase, &ucase))',
+    "SNOBOL": 'OUTPUT = REPLACE("hello world", &LCASE, &UCASE)'
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1708,7 +1725,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "console.log 6 * 7",
     "V": "println(6 * 7)",
     "Rexx": "say 6 * 7",
-    "Icon": "write(6 * 7)"
+    "Icon": "write(6 * 7)",
+    "SNOBOL": "OUTPUT = 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -1772,7 +1790,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "console.log \"hello world\".length",
     "V": "println('hello world'.len)",
     "Rexx": 'say length("hello world")',
-    "Icon": 'write(*"hello world")'
+    "Icon": 'write(*"hello world")',
+    "SNOBOL": 'OUTPUT = SIZE("hello world")'
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -1836,7 +1855,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "rl = require(\"readline\").createInterface input: process.stdin; rl.question \"\", (name) -> console.log \"hello \" + name; rl.close()",
     "V": "println('hello ' + os.input(''))",
     "Rexx": 'parse pull name; say "hello" name',
-    "Icon": 'write("hello ", read())'
+    "Icon": 'write("hello ", read())',
+    "SNOBOL": 'OUTPUT = "hello " INPUT'
   };
   var nones = {
     "Python": "None",
@@ -1900,7 +1920,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "null",
     "V": "none",
     "Rexx": '""',
-    "Icon": "&null"
+    "Icon": "&null",
+    "SNOBOL": '""'
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -1964,7 +1985,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "console.log \"hello \" + \"world\"",
     "V": "println('hello ' + 'world')",
     "Rexx": 'say "hello " || "world"',
-    "Icon": 'write("hello " || "world")'
+    "Icon": 'write("hello " || "world")',
+    "SNOBOL": 'OUTPUT = "hello " "world"'
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -1991,7 +2013,8 @@ c 'orld';</code></pre>
     "CoffeeScript": "CoffeeScript",
     "V": "V_(programming_language)",
     "Rexx": "Rexx",
-    "Icon": "Icon_(programming_language)"
+    "Icon": "Icon_(programming_language)",
+    "SNOBOL": "SNOBOL"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
