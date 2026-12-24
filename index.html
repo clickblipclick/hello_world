@@ -723,7 +723,8 @@ c 'orld';</code></pre>
     ["CLU", "stream$putl(po, \"hello world\")"],
     ["Oberon", "Out.String(\"hello world\"); Out.Ln"],
     ["PostScript", "(hello world) ="],
-    ["Miranda", "main = \"hello world\\n\""]
+    ["Miranda", "main = \"hello world\\n\""],
+    ["Self", "'hello world' printLine"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -826,7 +827,8 @@ c 'orld';</code></pre>
     "CLU": "pclu -compile hello.clu && plink -o hello hello.o && ./hello",
     "Oberon": "obc -o hello hello.m && ./hello",
     "PostScript": "gs -q -dNODISPLAY -dBATCH hello.ps",
-    "Miranda": "mira -exec hello.m"
+    "Miranda": "mira -exec hello.m",
+    "Self": "Self -f hello.self"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -854,7 +856,8 @@ c 'orld';</code></pre>
     "CLU": 1975,
     "Oberon": 1987,
     "PostScript": 1982,
-    "Miranda": 1985
+    "Miranda": 1985,
+    "Self": 1987
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -972,7 +975,8 @@ c 'orld';</code></pre>
     "CLU": "Barbara Liskov and her students at MIT",
     "Oberon": "Niklaus Wirth, with J\u00fcrg Gutknecht, at ETH Zurich",
     "PostScript": "John Warnock and Chuck Geschke, with Doug Brotz, Ed Taft and Bill Paxton, at Adobe",
-    "Miranda": "David Turner, at the University of Kent and his own company, Research Software"
+    "Miranda": "David Turner, at the University of Kent and his own company, Research Software",
+    "Self": "David Ungar and Randall Smith, at Xerox PARC and then Stanford and Sun"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1045,7 +1049,8 @@ c 'orld';</code></pre>
     "CLU": "a language built to try out data abstraction, where a cluster keeps a type's representation to itself and hands out only its operations",
     "Oberon": "Modula-2 with most of it taken out and one thing put in, records that extend other records, described in a report sixteen pages long",
     "PostScript": "a stack-based language for describing printed pages, in which a document is a program the printer runs to draw itself",
-    "Miranda": "a lazy, purely functional language with inferred types, the first of its kind to be sold and supported as a product"
+    "Miranda": "a lazy, purely functional language with inferred types, the first of its kind to be sold and supported as a product",
+    "Self": "Smalltalk with the classes taken out: an object is a set of slots, and a new one is made by copying an old one"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1118,7 +1123,8 @@ c 'orld';</code></pre>
     "CLU": "research at MIT and Argus, its successor for distributed programs, more than in industry; its iterators, exceptions and generic types are now found almost everywhere",
     "Oberon": "the Oberon System, a whole operating system written in it at ETH Zurich, and in Go, whose packages, declarations and methods follow it",
     "PostScript": "the Apple LaserWriter and the desktop publishing that followed it, laser printers ever since, and PDF, which keeps its way of drawing and drops the programming",
-    "Miranda": "university teaching through the 1980s and 1990s, and in Haskell, whose committee first asked to build on it and, turned down, still kept much of its look"
+    "Miranda": "university teaching through the 1980s and 1990s, and in Haskell, whose committee first asked to build on it and, turned down, still kept much of its look",
+    "Self": "JavaScript, which took its prototypes, and in every fast JavaScript and Java engine, whose just-in-time tricks were worked out to make it quick"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1191,7 +1197,8 @@ c 'orld';</code></pre>
     "CLU": "cluster, its word for the module that defines an abstract data type",
     "Oberon": "the moon of Uranus, which Voyager 2 flew past in 1986 with a precision Wirth admired",
     "PostScript": "nothing its makers put on record; the language it grew out of at Xerox PARC was JaM, for John Warnock and Martin Newell",
-    "Miranda": "the Latin for to be admired, and the heroine of The Tempest, who marvels at a brave new world"
+    "Miranda": "the Latin for to be admired, and the heroine of The Tempest, who marvels at a brave new world",
+    "Self": "the word an object uses for itself, and the one receiver that never has to be written down"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1264,11 +1271,12 @@ c 'orld';</code></pre>
     "CLU": "statically typed, compiled and garbage collected",
     "Oberon": "statically and strictly typed, compiled a module at a time and garbage collected",
     "PostScript": "dynamically typed, and interpreted, usually by the printer itself, with every value passed on a stack",
-    "Miranda": "statically typed with the types inferred, lazy, and compiled to combinators that an interpreter reduces"
+    "Miranda": "statically typed with the types inferred, lazy, and compiled to combinators that an interpreter reduces",
+    "Self": "dynamically typed and prototype-based, compiled to machine code as it runs by a compiler that guesses the types and recompiles what turns out hot"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU"],
-    "JavaScript": ["Java", "Scheme", "Lisp", "Perl", "AWK", "Python"],
+    "JavaScript": ["Java", "Scheme", "Self", "Lisp", "Perl", "AWK", "Python"],
     "C": ["B", "BCPL", "ALGOL", "Fortran"],
     "Go": ["C", "Pascal", "Modula-2", "Oberon"],
     "Rust": ["C++", "Haskell", "OCaml", "ML", "Erlang", "Scheme"],
@@ -1327,7 +1335,8 @@ c 'orld';</code></pre>
     "CLU": ["ALGOL", "Lisp", "Simula"],
     "Oberon": ["Modula-2", "Pascal"],
     "PostScript": ["Lisp"],
-    "Miranda": ["ML"]
+    "Miranda": ["ML"],
+    "Self": ["Smalltalk"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1360,7 +1369,8 @@ c 'orld';</code></pre>
     "CLU": "% like this",
     "Oberon": "(* like this *)",
     "PostScript": "% like this",
-    "Miranda": "|| like this"
+    "Miranda": "|| like this",
+    "Self": "\"like this\""
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1433,7 +1443,8 @@ c 'orld';</code></pre>
     "CLU": "for i: int in int$from_to(1, 3) do stream$putl(po, int$unparse(i)) end",
     "Oberon": "FOR i := 1 TO 3 DO Out.Int(i, 0); Out.Ln END",
     "PostScript": "1 1 3 { = } for",
-    "Miranda": "main = lay (map shownum [1..3])"
+    "Miranda": "main = lay (map shownum [1..3])",
+    "Self": "1 to: 3 Do: [ | :i | i printLine ]"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1506,7 +1517,8 @@ c 'orld';</code></pre>
     "CLU": "greet = proc (name: string) stream$putl(stream$primary_output(), \"hello \" || name) end greet",
     "Oberon": "PROCEDURE Greet(name: ARRAY OF CHAR); BEGIN Out.String(\"hello \"); Out.String(name); Out.Ln END Greet;",
     "PostScript": "/greet { (hello ) print = } def",
-    "Miranda": "greet name = \"hello \" ++ name ++ \"\\n\""
+    "Miranda": "greet name = \"hello \" ++ name ++ \"\\n\"",
+    "Self": "greet: name = ( ('hello ', name) printLine )"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1579,7 +1591,8 @@ c 'orld';</code></pre>
     "CLU": "n: int := 10",
     "Oberon": "n := 10",
     "PostScript": "/n 10 def",
-    "Miranda": "n = 10"
+    "Miranda": "n = 10",
+    "Self": "| n <- 10 |"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1652,7 +1665,8 @@ c 'orld';</code></pre>
     "CLU": "xs: array[int] := array[int]$[1, 2, 3]",
     "Oberon": "VAR xs: ARRAY 3 OF INTEGER;",
     "PostScript": "/xs [1 2 3] def",
-    "Miranda": "xs = [1, 2, 3]"
+    "Miranda": "xs = [1, 2, 3]",
+    "Self": "xs: (1 & 2 & 3) asVector"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1725,7 +1739,8 @@ c 'orld';</code></pre>
     "CLU": "if n > 9 then stream$putl(po, \"big\") else stream$putl(po, \"small\") end",
     "Oberon": "IF n > 9 THEN Out.String(\"big\") ELSE Out.String(\"small\") END",
     "PostScript": "n 9 gt { (big) } { (small) } ifelse =",
-    "Miranda": "size = \"big\", if n > 9; = \"small\", otherwise"
+    "Miranda": "size = \"big\", if n > 9; = \"small\", otherwise",
+    "Self": "(n > 9 ifTrue: 'big' False: 'small') printLine"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1798,7 +1813,8 @@ c 'orld';</code></pre>
     "CLU": "for c: char in string$chars(\"hello world\") do if c >= 'a' cand c <= 'z' then c := char$i2c(char$c2i(c) - 32) end stream$putc(po, c) end",
     "Oberon": "FOR i := 0 TO 10 DO Out.Char(CAP(s[i])) END",
     "PostScript": "(hello world) { dup 97 ge { 32 sub } if (x) dup 0 4 -1 roll put print } forall",
-    "Miranda": "main = map up \"hello world\" where up c = decode (code c - 32), if c >= 'a'; = c, otherwise"
+    "Miranda": "main = map up \"hello world\" where up c = decode (code c - 32), if c >= 'a'; = c, otherwise",
+    "Self": "'hello world' capitalizeAll printLine"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1871,7 +1887,8 @@ c 'orld';</code></pre>
     "CLU": "stream$putl(po, int$unparse(6 * 7))",
     "Oberon": "Out.Int(6 * 7, 0); Out.Ln",
     "PostScript": "6 7 mul =",
-    "Miranda": "main = shownum (6 * 7) ++ \"\\n\""
+    "Miranda": "main = shownum (6 * 7) ++ \"\\n\"",
+    "Self": "(6 * 7) printLine"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -1944,7 +1961,8 @@ c 'orld';</code></pre>
     "CLU": "stream$putl(po, int$unparse(string$size(\"hello world\")))",
     "Oberon": "Out.Int(Strings.Length(\"hello world\"), 0); Out.Ln",
     "PostScript": "(hello world) length =",
-    "Miranda": "main = shownum (#\"hello world\") ++ \"\\n\""
+    "Miranda": "main = shownum (#\"hello world\") ++ \"\\n\"",
+    "Self": "'hello world' size printLine"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2017,7 +2035,8 @@ c 'orld';</code></pre>
     "CLU": "stream$putl(po, \"hello \" || stream$getl(stream$primary_input()))",
     "Oberon": "In.Line(name); Out.String(\"hello \"); Out.String(name); Out.Ln",
     "PostScript": "(hello ) print (%stdin) (r) file 80 string readline pop =",
-    "Miranda": "main = \"hello \" ++ hd (lines $-) ++ \"\\n\""
+    "Miranda": "main = \"hello \" ++ hd (lines $-) ++ \"\\n\"",
+    "Self": "('hello ', stdin readLine) printLine"
   };
   var nones = {
     "Python": "None",
@@ -2090,7 +2109,8 @@ c 'orld';</code></pre>
     "CLU": "nil",
     "Oberon": "NIL",
     "PostScript": "null",
-    "Miranda": "[]"
+    "Miranda": "[]",
+    "Self": "nil"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2163,7 +2183,8 @@ c 'orld';</code></pre>
     "CLU": "stream$putl(po, \"hello \" || \"world\")",
     "Oberon": "s := \"hello \"; Strings.Append(\"world\", s); Out.String(s)",
     "PostScript": "(hello ) print (world) =",
-    "Miranda": "main = \"hello \" ++ \"world\\n\""
+    "Miranda": "main = \"hello \" ++ \"world\\n\"",
+    "Self": "('hello ', 'world') printLine"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2199,7 +2220,8 @@ c 'orld';</code></pre>
     "CLU": "CLU_(programming_language)",
     "Oberon": "Oberon_(programming_language)",
     "PostScript": "PostScript",
-    "Miranda": "Miranda_(programming_language)"
+    "Miranda": "Miranda_(programming_language)",
+    "Self": "Self_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
