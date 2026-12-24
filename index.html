@@ -725,7 +725,8 @@ c 'orld';</code></pre>
     ["PostScript", "(hello world) ="],
     ["Miranda", "main = \"hello world\\n\""],
     ["Self", "'hello world' printLine"],
-    ["Modula-3", "IO.Put(\"hello world\\n\");"]
+    ["Modula-3", "IO.Put(\"hello world\\n\");"],
+    ["Dylan", "format-out(\"hello world\\n\");"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -756,7 +757,8 @@ c 'orld';</code></pre>
     "CLU": "start_up = proc ()\n    po: stream := stream$primary_output()\n    stream$putl(po, \"hello world\")\nend start_up",
     "Oberon": "MODULE hello;\nIMPORT Out;\nBEGIN\n  Out.String(\"hello world\"); Out.Ln\nEND hello.",
     "PostScript": "%!PS\n(hello world) =",
-    "Modula-3": "MODULE Hello EXPORTS Main;\nIMPORT IO;\nBEGIN\n  IO.Put(\"hello world\\n\");\nEND Hello."
+    "Modula-3": "MODULE Hello EXPORTS Main;\nIMPORT IO;\nBEGIN\n  IO.Put(\"hello world\\n\");\nEND Hello.",
+    "Dylan": "Module: hello\n\nformat-out(\"hello world\\n\");"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -831,7 +833,8 @@ c 'orld';</code></pre>
     "PostScript": "gs -q -dNODISPLAY -dBATCH hello.ps",
     "Miranda": "mira -exec hello.m",
     "Self": "Self -f hello.self",
-    "Modula-3": "cm3 -o hello Hello.m3 && ./hello"
+    "Modula-3": "cm3 -o hello Hello.m3 && ./hello",
+    "Dylan": "make-dylan-app hello && cp hello.dylan hello/ && cd hello && dylan-compiler -build hello.lid && _build/bin/hello"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -861,7 +864,8 @@ c 'orld';</code></pre>
     "PostScript": 1982,
     "Miranda": 1985,
     "Self": 1987,
-    "Modula-3": 1988
+    "Modula-3": 1988,
+    "Dylan": 1992
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -889,6 +893,7 @@ c 'orld';</code></pre>
     1988: "the Morris worm became the first to spread widely across the internet",
     1990: "Tim Berners-Lee wrote the first web browser and server, and Hubble was launched",
     1991: "the first website went online and Linus Torvalds announced Linux",
+    1992: "the first text message was sent, and it read Merry Christmas",
     1993: "the Mosaic browser put pictures on the web and Doom was released",
     1995: "Amazon sold its first book and Toy Story became the first computer-animated feature film",
     1996: "Deep Blue won its first game against the world chess champion",
@@ -981,7 +986,8 @@ c 'orld';</code></pre>
     "PostScript": "John Warnock and Chuck Geschke, with Doug Brotz, Ed Taft and Bill Paxton, at Adobe",
     "Miranda": "David Turner, at the University of Kent and his own company, Research Software",
     "Self": "David Ungar and Randall Smith, at Xerox PARC and then Stanford and Sun",
-    "Modula-3": "Luca Cardelli, James Donahue, Lucille Glassman, Mick Jordan, Bill Kalsow and Greg Nelson, at DEC's Systems Research Center and Olivetti's research centre"
+    "Modula-3": "Luca Cardelli, James Donahue, Lucille Glassman, Mick Jordan, Bill Kalsow and Greg Nelson, at DEC's Systems Research Center and Olivetti's research centre",
+    "Dylan": "Andrew Shalit, David Moon and others at Apple's research lab in Cambridge, Massachusetts, with Carnegie Mellon and Harlequin"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1056,7 +1062,8 @@ c 'orld';</code></pre>
     "PostScript": "a stack-based language for describing printed pages, in which a document is a program the printer runs to draw itself",
     "Miranda": "a lazy, purely functional language with inferred types, the first of its kind to be sold and supported as a product",
     "Self": "Smalltalk with the classes taken out: an object is a set of slots, and a new one is made by copying an old one",
-    "Modula-3": "Modula-2 grown up for big systems, with objects, exceptions, threads, generics and a garbage collector, and every unsafe trick fenced into modules marked UNSAFE"
+    "Modula-3": "Modula-2 grown up for big systems, with objects, exceptions, threads, generics and a garbage collector, and every unsafe trick fenced into modules marked UNSAFE",
+    "Dylan": "Lisp and its object system given an ALGOL-like syntax, dynamic all the way down yet meant to compile into small, fast programs"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1131,7 +1138,8 @@ c 'orld';</code></pre>
     "PostScript": "the Apple LaserWriter and the desktop publishing that followed it, laser printers ever since, and PDF, which keeps its way of drawing and drops the programming",
     "Miranda": "university teaching through the 1980s and 1990s, and in Haskell, whose committee first asked to build on it and, turned down, still kept much of its look",
     "Self": "JavaScript, which took its prototypes, and in every fast JavaScript and Java engine, whose just-in-time tricks were worked out to make it quick",
-    "Modula-3": "the SPIN operating system, CVSup, the tool that kept FreeBSD's sources in step, and in Python, whose modules, exceptions and explicit self were borrowed from it"
+    "Modula-3": "the SPIN operating system, CVSup, the tool that kept FreeBSD's sources in step, and in Python, whose modules, exceptions and explicit self were borrowed from it",
+    "Dylan": "nowhere near the Newton it was designed for, which shipped with other languages; it lives on as Open Dylan, and in Python, whose order for searching several parent classes was worked out for it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1206,7 +1214,8 @@ c 'orld';</code></pre>
     "PostScript": "nothing its makers put on record; the language it grew out of at Xerox PARC was JaM, for John Warnock and Martin Newell",
     "Miranda": "the Latin for to be admired, and the heroine of The Tempest, who marvels at a brave new world",
     "Self": "the word an object uses for itself, and the one receiver that never has to be written down",
-    "Modula-3": "the third Modula, a name Niklaus Wirth gave his blessing to though the design was not his"
+    "Modula-3": "the third Modula, a name Niklaus Wirth gave his blessing to though the design was not his",
+    "Dylan": "dynamic language, run together"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1281,15 +1290,16 @@ c 'orld';</code></pre>
     "PostScript": "dynamically typed, and interpreted, usually by the printer itself, with every value passed on a stack",
     "Miranda": "statically typed with the types inferred, lazy, and compiled to combinators that an interpreter reduces",
     "Self": "dynamically typed and prototype-based, compiled to machine code as it runs by a compiler that guesses the types and recompiles what turns out hot",
-    "Modula-3": "statically and strictly typed, with types that match by structure, garbage collected, and compiled a module at a time"
+    "Modula-3": "statically and strictly typed, with types that match by structure, garbage collected, and compiled a module at a time",
+    "Dylan": "dynamically typed, with optional type declarations the compiler puts to use, garbage collected, and compiled to machine code"
   };
   var parents = {
-    "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3"],
+    "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan"],
     "JavaScript": ["Java", "Scheme", "Self", "Lisp", "Perl", "AWK", "Python"],
     "C": ["B", "BCPL", "ALGOL", "Fortran"],
     "Go": ["C", "Pascal", "Modula-2", "Oberon"],
     "Rust": ["C++", "Haskell", "OCaml", "ML", "Erlang", "Scheme"],
-    "Ruby": ["Perl", "Smalltalk", "Lisp", "Python", "Eiffel", "CLU"],
+    "Ruby": ["Perl", "Smalltalk", "Lisp", "Python", "Eiffel", "CLU", "Dylan"],
     "Java": ["C", "C++", "Objective-C", "Smalltalk", "Simula", "Modula-3"],
     "Haskell": ["ML", "Lisp", "Scheme", "Miranda"],
     "PHP": ["Perl", "C", "C++", "Java", "Tcl"],
@@ -1304,7 +1314,7 @@ c 'orld';</code></pre>
     "C++": ["C", "Simula", "Ada", "CLU"],
     "C#": ["C++", "Java", "Pascal", "Modula-3"],
     "Scala": ["Java", "Haskell", "OCaml", "ML", "Erlang", "Lisp"],
-    "Julia": ["Fortran", "Lisp", "MATLAB", "Python", "R", "Ruby"],
+    "Julia": ["Fortran", "Lisp", "MATLAB", "Python", "R", "Ruby", "Dylan"],
     "R": ["Lisp", "Scheme"],
     "Dart": ["Java", "JavaScript", "C#", "Smalltalk", "Erlang"],
     "BASIC": ["ALGOL", "Fortran"],
@@ -1346,7 +1356,8 @@ c 'orld';</code></pre>
     "PostScript": ["Lisp"],
     "Miranda": ["ML"],
     "Self": ["Smalltalk"],
-    "Modula-3": ["Modula-2", "Oberon", "Pascal", "ALGOL"]
+    "Modula-3": ["Modula-2", "Oberon", "Pascal", "ALGOL"],
+    "Dylan": ["Lisp", "Scheme", "ALGOL"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1381,7 +1392,8 @@ c 'orld';</code></pre>
     "PostScript": "% like this",
     "Miranda": "|| like this",
     "Self": "\"like this\"",
-    "Modula-3": "(* like this *)"
+    "Modula-3": "(* like this *)",
+    "Dylan": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1456,7 +1468,8 @@ c 'orld';</code></pre>
     "PostScript": "1 1 3 { = } for",
     "Miranda": "main = lay (map shownum [1..3])",
     "Self": "1 to: 3 Do: [ | :i | i printLine ]",
-    "Modula-3": "FOR i := 1 TO 3 DO IO.PutInt(i); IO.Put(\"\\n\") END;"
+    "Modula-3": "FOR i := 1 TO 3 DO IO.PutInt(i); IO.Put(\"\\n\") END;",
+    "Dylan": "for (i from 1 to 3) format-out(\"%d\\n\", i) end;"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1531,7 +1544,8 @@ c 'orld';</code></pre>
     "PostScript": "/greet { (hello ) print = } def",
     "Miranda": "greet name = \"hello \" ++ name ++ \"\\n\"",
     "Self": "greet: name = ( ('hello ', name) printLine )",
-    "Modula-3": "PROCEDURE Greet(name: TEXT) = BEGIN IO.Put(\"hello \" & name & \"\\n\") END Greet;"
+    "Modula-3": "PROCEDURE Greet(name: TEXT) = BEGIN IO.Put(\"hello \" & name & \"\\n\") END Greet;",
+    "Dylan": "define function greet (name :: <string>) format-out(\"hello %s\\n\", name) end;"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1606,7 +1620,8 @@ c 'orld';</code></pre>
     "PostScript": "/n 10 def",
     "Miranda": "n = 10",
     "Self": "| n <- 10 |",
-    "Modula-3": "VAR n := 10;"
+    "Modula-3": "VAR n := 10;",
+    "Dylan": "let n = 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1681,7 +1696,8 @@ c 'orld';</code></pre>
     "PostScript": "/xs [1 2 3] def",
     "Miranda": "xs = [1, 2, 3]",
     "Self": "xs: (1 & 2 & 3) asVector",
-    "Modula-3": "VAR xs := ARRAY [1..3] OF INTEGER {1, 2, 3};"
+    "Modula-3": "VAR xs := ARRAY [1..3] OF INTEGER {1, 2, 3};",
+    "Dylan": "let xs = #[1, 2, 3];"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1756,7 +1772,8 @@ c 'orld';</code></pre>
     "PostScript": "n 9 gt { (big) } { (small) } ifelse =",
     "Miranda": "size = \"big\", if n > 9; = \"small\", otherwise",
     "Self": "(n > 9 ifTrue: 'big' False: 'small') printLine",
-    "Modula-3": "IF n > 9 THEN IO.Put(\"big\\n\") ELSE IO.Put(\"small\\n\") END;"
+    "Modula-3": "IF n > 9 THEN IO.Put(\"big\\n\") ELSE IO.Put(\"small\\n\") END;",
+    "Dylan": "format-out(\"%s\\n\", if (n > 9) \"big\" else \"small\" end);"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1831,7 +1848,8 @@ c 'orld';</code></pre>
     "PostScript": "(hello world) { dup 97 ge { 32 sub } if (x) dup 0 4 -1 roll put print } forall",
     "Miranda": "main = map up \"hello world\" where up c = decode (code c - 32), if c >= 'a'; = c, otherwise",
     "Self": "'hello world' capitalizeAll printLine",
-    "Modula-3": "FOR i := 0 TO Text.Length(s) - 1 DO IO.PutChar(ASCII.Upper[Text.GetChar(s, i)]) END;"
+    "Modula-3": "FOR i := 0 TO Text.Length(s) - 1 DO IO.PutChar(ASCII.Upper[Text.GetChar(s, i)]) END;",
+    "Dylan": "format-out(\"%s\\n\", as-uppercase(\"hello world\"));"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1906,7 +1924,8 @@ c 'orld';</code></pre>
     "PostScript": "6 7 mul =",
     "Miranda": "main = shownum (6 * 7) ++ \"\\n\"",
     "Self": "(6 * 7) printLine",
-    "Modula-3": "IO.PutInt(6 * 7); IO.Put(\"\\n\");"
+    "Modula-3": "IO.PutInt(6 * 7); IO.Put(\"\\n\");",
+    "Dylan": "format-out(\"%d\\n\", 6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -1981,7 +2000,8 @@ c 'orld';</code></pre>
     "PostScript": "(hello world) length =",
     "Miranda": "main = shownum (#\"hello world\") ++ \"\\n\"",
     "Self": "'hello world' size printLine",
-    "Modula-3": "IO.PutInt(Text.Length(\"hello world\")); IO.Put(\"\\n\");"
+    "Modula-3": "IO.PutInt(Text.Length(\"hello world\")); IO.Put(\"\\n\");",
+    "Dylan": "format-out(\"%d\\n\", size(\"hello world\"));"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2056,7 +2076,8 @@ c 'orld';</code></pre>
     "PostScript": "(hello ) print (%stdin) (r) file 80 string readline pop =",
     "Miranda": "main = \"hello \" ++ hd (lines $-) ++ \"\\n\"",
     "Self": "('hello ', stdin readLine) printLine",
-    "Modula-3": "IO.Put(\"hello \" & IO.GetLine() & \"\\n\");"
+    "Modula-3": "IO.Put(\"hello \" & IO.GetLine() & \"\\n\");",
+    "Dylan": "format-out(\"hello %s\\n\", read-line(*standard-input*));"
   };
   var nones = {
     "Python": "None",
@@ -2131,7 +2152,8 @@ c 'orld';</code></pre>
     "PostScript": "null",
     "Miranda": "[]",
     "Self": "nil",
-    "Modula-3": "NIL"
+    "Modula-3": "NIL",
+    "Dylan": "#f"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2206,7 +2228,8 @@ c 'orld';</code></pre>
     "PostScript": "(hello ) print (world) =",
     "Miranda": "main = \"hello \" ++ \"world\\n\"",
     "Self": "('hello ', 'world') printLine",
-    "Modula-3": "IO.Put(\"hello \" & \"world\" & \"\\n\");"
+    "Modula-3": "IO.Put(\"hello \" & \"world\" & \"\\n\");",
+    "Dylan": "format-out(\"%s\\n\", concatenate(\"hello \", \"world\"));"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2244,7 +2267,8 @@ c 'orld';</code></pre>
     "PostScript": "PostScript",
     "Miranda": "Miranda_(programming_language)",
     "Self": "Self_(programming_language)",
-    "Modula-3": "Modula-3"
+    "Modula-3": "Modula-3",
+    "Dylan": "Dylan_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
