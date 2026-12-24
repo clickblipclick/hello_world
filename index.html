@@ -719,7 +719,8 @@ c 'orld';</code></pre>
     ["PL/I", "put skip list('hello world');", "pli"],
     ["BCPL", 'writes("hello world*n")'],
     ["B", 'printf("hello world*n");'],
-    ["Eiffel", 'print ("hello world%N")']
+    ["Eiffel", 'print ("hello world%N")'],
+    ["CLU", "stream$putl(po, \"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -746,7 +747,8 @@ c 'orld';</code></pre>
     "PL/I": "hello: procedure options(main);\n    put skip list('hello world');\nend hello;",
     "BCPL": "GET \"libhdr\"\n\nLET start() = VALOF\n{ writes(\"hello world*n\")\n  RESULTIS 0\n}",
     "B": "main() {\n  printf(\"hello world*n\");\n}",
-    "Eiffel": "class HELLO\ncreate make\nfeature\n    make\n        do\n            print (\"hello world%N\")\n        end\nend"
+    "Eiffel": "class HELLO\ncreate make\nfeature\n    make\n        do\n            print (\"hello world%N\")\n        end\nend",
+    "CLU": "start_up = proc ()\n    po: stream := stream$primary_output()\n    stream$putl(po, \"hello world\")\nend start_up"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -815,7 +817,8 @@ c 'orld';</code></pre>
     "PL/I": "plic -C hello.pli && ld -e main -o hello hello.o -lprf && ./hello",
     "BCPL": "cintsys -c bcpl hello.b to hello && cintsys -c hello",
     "B": "abc -o hello hello.b && ./hello",
-    "Eiffel": "se c hello.e -o hello && ./hello"
+    "Eiffel": "se c hello.e -o hello && ./hello",
+    "CLU": "pclu -compile hello.clu && plink -o hello hello.o && ./hello"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -839,7 +842,8 @@ c 'orld';</code></pre>
     "PL/I": 1964,
     "BCPL": 1967,
     "B": 1969,
-    "Eiffel": 1986
+    "Eiffel": 1986,
+    "CLU": 1975
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -952,7 +956,8 @@ c 'orld';</code></pre>
     "PL/I": "a committee drawn from IBM and SHARE, the group of its customers",
     "BCPL": "Martin Richards",
     "B": "Ken Thompson, with Dennis Ritchie",
-    "Eiffel": "Bertrand Meyer"
+    "Eiffel": "Bertrand Meyer",
+    "CLU": "Barbara Liskov and her students at MIT"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1021,7 +1026,8 @@ c 'orld';</code></pre>
     "PL/I": "IBM's attempt at one language for science and business alike, taking from Fortran, COBOL and ALGOL all at once",
     "BCPL": "a small typeless language for writing compilers, cut down from CPL until it could actually be built, and the grandparent of C",
     "B": "BCPL squeezed to fit a PDP-7 with 8K words of memory, keeping one type, the machine word, and bringing in the braces and operators C went on to keep",
-    "Eiffel": "an object-oriented language built around design by contract, where every routine can state what it requires of its caller and what it promises in return"
+    "Eiffel": "an object-oriented language built around design by contract, where every routine can state what it requires of its caller and what it promises in return",
+    "CLU": "a language built to try out data abstraction, where a cluster keeps a type's representation to itself and hands out only its operations"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1090,7 +1096,8 @@ c 'orld';</code></pre>
     "PL/I": "Multics, the operating system Unix was named as a pun on, and decades of IBM mainframe applications",
     "BCPL": "the first compilers made to be carried from one machine to the next, the Xerox Alto's software and the first AmigaDOS",
     "B": "the early Unix utilities on the PDP-7 and PDP-11, and Honeywell mainframes for years afterwards",
-    "Eiffel": "banking and defence systems, software engineering courses at ETH Zurich and the contracts later borrowed by D, Ada and others"
+    "Eiffel": "banking and defence systems, software engineering courses at ETH Zurich and the contracts later borrowed by D, Ada and others",
+    "CLU": "research at MIT and Argus, its successor for distributed programs, more than in industry; its iterators, exceptions and generic types are now found almost everywhere"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1159,7 +1166,8 @@ c 'orld';</code></pre>
     "PL/I": "Programming Language One, with a Roman numeral; it was NPL, for New Programming Language, until that clashed with Britain's National Physical Laboratory",
     "BCPL": "Basic Combined Programming Language, the basic part of CPL, which had been the Cambridge and then the Combined Programming Language",
     "B": "most likely BCPL cut short, though Ritchie allowed it might be Bon, an earlier language Thompson had named after his wife Bonnie",
-    "Eiffel": "Gustave Eiffel, whose tower went up on time and within budget from a small number of simple parts used again and again"
+    "Eiffel": "Gustave Eiffel, whose tower went up on time and within budget from a small number of simple parts used again and again",
+    "CLU": "cluster, its word for the module that defines an abstract data type"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1228,27 +1236,28 @@ c 'orld';</code></pre>
     "PL/I": "statically typed, though it will quietly convert almost anything to anything else, and compiled to machine code",
     "BCPL": "untyped, since every value is one machine word, and compiled by way of an intermediate code made to be easy to move between machines",
     "B": "untyped, since every value is one machine word, and compiled to threaded code that a small interpreter steps through",
-    "Eiffel": "statically typed, and compiled, usually by way of C"
+    "Eiffel": "statically typed, and compiled, usually by way of C",
+    "CLU": "statically typed, compiled and garbage collected"
   };
   var parents = {
-    "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon"],
+    "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU"],
     "JavaScript": ["Java", "Scheme", "Lisp", "Perl", "AWK", "Python"],
     "C": ["B", "BCPL", "ALGOL", "Fortran"],
     "Go": ["C", "Pascal", "Modula-2"],
     "Rust": ["C++", "Haskell", "OCaml", "ML", "Erlang", "Scheme"],
-    "Ruby": ["Perl", "Smalltalk", "Lisp", "Python", "Eiffel"],
+    "Ruby": ["Perl", "Smalltalk", "Lisp", "Python", "Eiffel", "CLU"],
     "Java": ["C", "C++", "Objective-C", "Smalltalk", "Simula"],
     "Haskell": ["ML", "Lisp", "Scheme"],
     "PHP": ["Perl", "C", "C++", "Java", "Tcl"],
-    "Swift": ["Objective-C", "C#", "Haskell", "Python", "Ruby", "Rust", "D"],
+    "Swift": ["Objective-C", "C#", "Haskell", "Python", "Ruby", "Rust", "D", "CLU"],
     "Kotlin": ["Java", "Scala", "C#", "Groovy"],
-    "Lua": ["C++", "Lisp", "Scheme", "Modula-2", "SNOBOL"],
+    "Lua": ["C++", "Lisp", "Scheme", "Modula-2", "SNOBOL", "CLU"],
     "Elixir": ["Erlang", "Ruby", "Clojure"],
     "Perl": ["C", "Shell", "AWK", "Lisp"],
     "TypeScript": ["JavaScript", "C#", "Java"],
     "OCaml": ["ML"],
     "Zig": ["C", "C++", "Go", "Rust"],
-    "C++": ["C", "Simula", "Ada"],
+    "C++": ["C", "Simula", "Ada", "CLU"],
     "C#": ["C++", "Java", "Pascal"],
     "Scala": ["Java", "Haskell", "OCaml", "ML", "Erlang", "Lisp"],
     "Julia": ["Fortran", "Lisp", "MATLAB", "Python", "R", "Ruby"],
@@ -1267,7 +1276,7 @@ c 'orld';</code></pre>
     "Simula": ["ALGOL"],
     "Scheme": ["Lisp", "ALGOL"],
     "AWK": ["C", "SNOBOL"],
-    "Ada": ["Pascal", "ALGOL", "Simula"],
+    "Ada": ["Pascal", "ALGOL", "Simula", "CLU"],
     "Tcl": ["Shell", "Lisp", "AWK"],
     "Forth": ["Lisp"],
     "D": ["C", "C++", "C#", "Java", "Python", "Ruby", "Eiffel"],
@@ -1287,7 +1296,8 @@ c 'orld';</code></pre>
     "PL/I": ["Fortran", "COBOL", "ALGOL"],
     "BCPL": ["ALGOL"],
     "B": ["BCPL"],
-    "Eiffel": ["Simula", "Ada", "ALGOL"]
+    "Eiffel": ["Simula", "Ada", "ALGOL"],
+    "CLU": ["ALGOL", "Lisp", "Simula"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1316,7 +1326,8 @@ c 'orld';</code></pre>
     "PL/I": "/* like this */",
     "BCPL": "// like this",
     "B": "/* like this */",
-    "Eiffel": "-- like this"
+    "Eiffel": "-- like this",
+    "CLU": "% like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1385,7 +1396,8 @@ c 'orld';</code></pre>
     "PL/I": "do i = 1 to 3; put skip list(i); end;",
     "BCPL": "FOR i = 1 TO 3 DO writef(\"%n*n\", i)",
     "B": "auto i; i = 1; while (i <= 3) printf(\"%d*n\", i++);",
-    "Eiffel": "from i := 1 until i > 3 loop print (i.out + \"%N\"); i := i + 1 end"
+    "Eiffel": "from i := 1 until i > 3 loop print (i.out + \"%N\"); i := i + 1 end",
+    "CLU": "for i: int in int$from_to(1, 3) do stream$putl(po, int$unparse(i)) end"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1454,7 +1466,8 @@ c 'orld';</code></pre>
     "PL/I": "greet: procedure(name); declare name character(*); put skip list('hello ' || name); end greet;",
     "BCPL": "LET greet(name) BE writef(\"hello %s*n\", name)",
     "B": "greet(name) { printf(\"hello %s*n\", name); }",
-    "Eiffel": "greet (name: STRING) do print (\"hello \" + name + \"%N\") end"
+    "Eiffel": "greet (name: STRING) do print (\"hello \" + name + \"%N\") end",
+    "CLU": "greet = proc (name: string) stream$putl(stream$primary_output(), \"hello \" || name) end greet"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1523,7 +1536,8 @@ c 'orld';</code></pre>
     "PL/I": "declare n fixed binary init(10);",
     "BCPL": "LET n = 10",
     "B": "auto n; n = 10;",
-    "Eiffel": "n := 10"
+    "Eiffel": "n := 10",
+    "CLU": "n: int := 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1592,7 +1606,8 @@ c 'orld';</code></pre>
     "PL/I": "declare xs(3) fixed binary init(1, 2, 3);",
     "BCPL": "LET xs = TABLE 1, 2, 3",
     "B": "xs[3] 1, 2, 3;",
-    "Eiffel": "xs := <<1, 2, 3>>"
+    "Eiffel": "xs := <<1, 2, 3>>",
+    "CLU": "xs: array[int] := array[int]$[1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1661,7 +1676,8 @@ c 'orld';</code></pre>
     "PL/I": "if n > 9 then put skip list('big'); else put skip list('small');",
     "BCPL": "writes(n > 9 -> \"big\", \"small\")",
     "B": "printf(n > 9 ? \"big*n\" : \"small*n\");",
-    "Eiffel": "if n > 9 then print (\"big\") else print (\"small\") end"
+    "Eiffel": "if n > 9 then print (\"big\") else print (\"small\") end",
+    "CLU": "if n > 9 then stream$putl(po, \"big\") else stream$putl(po, \"small\") end"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1730,7 +1746,8 @@ c 'orld';</code></pre>
     "PL/I": "put skip list(uppercase('hello world'));",
     "BCPL": "LET s = \"hello world\"; FOR i = 1 TO s%0 DO wrch(capitalch(s%i))",
     "B": "auto i, c; i = 0; while ((c = char(\"hello world\", i++)) != '*e') putchar(c >= 'a' & c <= 'z' ? c - 040 : c);",
-    "Eiffel": "print ((\"hello world\").as_upper)"
+    "Eiffel": "print ((\"hello world\").as_upper)",
+    "CLU": "for c: char in string$chars(\"hello world\") do if c >= 'a' cand c <= 'z' then c := char$i2c(char$c2i(c) - 32) end stream$putc(po, c) end"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -1799,7 +1816,8 @@ c 'orld';</code></pre>
     "PL/I": "put skip list(6 * 7);",
     "BCPL": "writen(6 * 7)",
     "B": "printf(\"%d*n\", 6 * 7);",
-    "Eiffel": "print (6 * 7)"
+    "Eiffel": "print (6 * 7)",
+    "CLU": "stream$putl(po, int$unparse(6 * 7))"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -1868,7 +1886,8 @@ c 'orld';</code></pre>
     "PL/I": "put skip list(length('hello world'));",
     "BCPL": "writen(\"hello world\"%0)",
     "B": "auto n; n = 0; while (char(\"hello world\", n) != '*e') n++; printf(\"%d*n\", n);",
-    "Eiffel": "print ((\"hello world\").count)"
+    "Eiffel": "print ((\"hello world\").count)",
+    "CLU": "stream$putl(po, int$unparse(string$size(\"hello world\")))"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -1937,7 +1956,8 @@ c 'orld';</code></pre>
     "PL/I": "get list(name); put skip list('hello ' || name);",
     "BCPL": "writes(\"hello \"); { LET ch = rdch(); IF ch = '*n' BREAK; wrch(ch) } REPEAT",
     "B": "auto c; printf(\"hello \"); while ((c = getchar()) != '*n') putchar(c);",
-    "Eiffel": "io.read_line; print (\"hello \" + io.last_string)"
+    "Eiffel": "io.read_line; print (\"hello \" + io.last_string)",
+    "CLU": "stream$putl(po, \"hello \" || stream$getl(stream$primary_input()))"
   };
   var nones = {
     "Python": "None",
@@ -2006,7 +2026,8 @@ c 'orld';</code></pre>
     "PL/I": "null()",
     "BCPL": "0",
     "B": "0",
-    "Eiffel": "Void"
+    "Eiffel": "Void",
+    "CLU": "nil"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2075,7 +2096,8 @@ c 'orld';</code></pre>
     "PL/I": "put skip list('hello ' || 'world');",
     "BCPL": "writes(\"hello \"); writes(\"world\")",
     "B": "printf(\"%s%s*n\", \"hello \", \"world\");",
-    "Eiffel": "print (\"hello \" + \"world\")"
+    "Eiffel": "print (\"hello \" + \"world\")",
+    "CLU": "stream$putl(po, \"hello \" || \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2107,7 +2129,8 @@ c 'orld';</code></pre>
     "PL/I": "PL/I",
     "BCPL": "BCPL",
     "B": "B_(programming_language)",
-    "Eiffel": "Eiffel_(programming_language)"
+    "Eiffel": "Eiffel_(programming_language)",
+    "CLU": "CLU_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
