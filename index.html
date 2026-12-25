@@ -743,7 +743,8 @@ c 'orld';</code></pre>
     ["Emacs Lisp", "(message \"hello world\")", "emacs-lisp"],
     ["Elm", "main = text \"hello world\""],
     ["Chapel", "writeln(\"hello world\");"],
-    ["Gleam", "io.println(\"hello world\")"]
+    ["Gleam", "io.println(\"hello world\")"],
+    ["PureScript", "log \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -789,7 +790,8 @@ c 'orld';</code></pre>
     "Odin": "package main\n\nimport \"core:fmt\"\n\nmain :: proc() {\n\tfmt.println(\"hello world\")\n}",
     "Idris": "module Main\n\nmain : IO ()\nmain = putStrLn \"hello world\"",
     "Elm": "import Html exposing (text)\n\nmain =\n    text \"hello world\"",
-    "Gleam": "import gleam/io\n\npub fn main() {\n  io.println(\"hello world\")\n}"
+    "Gleam": "import gleam/io\n\npub fn main() {\n  io.println(\"hello world\")\n}",
+    "PureScript": "module Main where\n\nimport Prelude\nimport Effect (Effect)\nimport Effect.Console (log)\n\nmain :: Effect Unit\nmain = log \"hello world\""
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -881,7 +883,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "emacs --script hello.el",
     "Elm": "elm make src/Hello.elm",
     "Chapel": "chpl hello.chpl && ./hello",
-    "Gleam": "gleam new hello && cp hello.gleam hello/src && cd hello && gleam run"
+    "Gleam": "gleam new hello && cp hello.gleam hello/src && cd hello && gleam run",
+    "PureScript": "spago init && cp Main.purs src && spago run"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -928,7 +931,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": 1985,
     "Elm": 2012,
     "Chapel": 2009,
-    "Gleam": 2016
+    "Gleam": 2016,
+    "PureScript": 2013
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -973,6 +977,7 @@ c 'orld';</code></pre>
     2009: "the first bitcoin was mined and the first version of Minecraft was released",
     2011: "IBM's Watson won at Jeopardy! against two of its greatest champions",
     2012: "the Raspberry Pi went on sale and the Curiosity rover landed on Mars",
+    2013: "Edward Snowden disclosed the surveillance programmes of the NSA, and Docker was first released",
     2014: "the Heartbleed bug was found in OpenSSL and a probe first landed on a comet",
     2015: "New Horizons flew past Pluto and Let's Encrypt issued its first certificate",
     2016: "AlphaGo beat Lee Sedol, one of the world's best players, at Go",
@@ -1068,7 +1073,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "Richard Stallman, for GNU Emacs, and the editor's many maintainers since",
     "Elm": "Evan Czaplicki, who designed it for his undergraduate thesis at Harvard and went on working on it at Prezi and then NoRedInk",
     "Chapel": "Brad Chamberlain and a team at Cray, the supercomputer maker, in a DARPA programme to make supercomputers easier to program; the work carries on at Hewlett Packard Enterprise, which bought Cray in 2019",
-    "Gleam": "Louis Pilfold, who began it as a project of his own and now works on it full time, paid by its sponsors; version 1.0 came out in 2024"
+    "Gleam": "Louis Pilfold, who began it as a project of his own and now works on it full time, paid by its sponsors; version 1.0 came out in 2024",
+    "PureScript": "Phil Freeman, who began it in 2013 and led it for its first years; a team of volunteers has kept it since"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1160,7 +1166,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "the Lisp that the Emacs editor is written in and can be rewritten in while it runs, so that every key you press calls a function you are free to read, change or replace",
     "Elm": "a small, purely functional language for building web pages, which set out to have no errors while it runs and compiler messages kind enough to learn from, and whose way of making a page from a model, an update and a view was borrowed well beyond it",
     "Chapel": "a language for parallel computing that sets out to be as easy to write as a script and as fast as Fortran, where the same program can run on a laptop or be spread across the thousands of nodes of a supercomputer",
-    "Gleam": "a small, friendly functional language with static types for the Erlang virtual machine, which brings a compiler that catches mistakes early to the platform Erlang and Elixir built for staying up, and can be compiled to JavaScript as well"
+    "Gleam": "a small, friendly functional language with static types for the Erlang virtual machine, which brings a compiler that catches mistakes early to the platform Erlang and Elixir built for staying up, and can be compiled to JavaScript as well",
+    "PureScript": "a purely functional language in the manner of Haskell that compiles to JavaScript a person can read, strict where Haskell is lazy, made to bring Haskell's types to the browser without bringing a heavy runtime along"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1252,7 +1259,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "Emacs itself, most of which is written in it, and in the thousands of packages people have added, Org mode and the Git front end Magit among them",
     "Elm": "NoRedInk, whose site for teaching writing is hundreds of thousands of lines of it, and in Redux, the JavaScript library that took its design from the Elm Architecture",
     "Chapel": "Arkouda, which lets a Python notebook work on tables too big for one machine by holding them across a supercomputer, and in CHAMPS, a simulator of the air flowing round aircraft, written at Polytechnique Montr\u00e9al",
-    "Gleam": "web servers written with Wisp and web pages written with Lustre, a framework in the manner of Elm, and running in the same systems as Erlang and Elixir code, which it can call and be called by"
+    "Gleam": "web servers written with Wisp and web pages written with Lustre, a framework in the manner of Elm, and running in the same systems as Erlang and Elixir code, which it can call and be called by",
+    "PureScript": "web front ends built with its libraries Halogen and React Basic, at companies such as Lumi and Awake Security, and in the book PureScript by Example, which its author wrote to teach it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1344,7 +1352,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "Emacs, the editor it was made for, whose own name is short for editor macros",
     "Elm": "the elm tree, most likely; its author has never made much of the name",
     "Chapel": "the Cascade High Productivity Language, Cascade being the name of Cray's project in the programme it came from",
-    "Gleam": "the word for a small bright light, it seems; its mascot is Lucy, a pink starfish that glows"
+    "Gleam": "the word for a small bright light, it seems; its mascot is Lucy, a pink starfish that glows",
+    "PureScript": "pure, for purely functional, and script, for the JavaScript it compiles to"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1436,7 +1445,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "dynamically typed, and interpreted, compiled to bytecode or, since 2021, to machine code, with variables that were dynamically scoped until lexical scope arrived as an option in 2012",
     "Elm": "statically typed with the types inferred, purely functional, and compiled to JavaScript, with no null and no exceptions to throw",
     "Chapel": "statically typed with most of the types inferred, and compiled to machine code, with loops and arrays that can be told to spread themselves across the cores of a machine or the nodes of a cluster",
-    "Gleam": "statically typed with the types inferred, with no null, no exceptions and no loops but recursion, and compiled to Erlang or to JavaScript"
+    "Gleam": "statically typed with the types inferred, with no null, no exceptions and no loops but recursion, and compiled to Erlang or to JavaScript",
+    "PureScript": "statically typed with the types inferred, purely functional and strictly evaluated, and compiled to JavaScript, with records whose fields are tracked by row types"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1518,7 +1528,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
     "Chapel": ["Ada", "C#", "C", "Fortran", "C++", "Java"],
-    "Gleam": ["Erlang", "Elixir", "Elm", "Rust", "OCaml", "Go", "JavaScript"]
+    "Gleam": ["Erlang", "Elixir", "Elm", "Rust", "OCaml", "Go", "JavaScript"],
+    "PureScript": ["Haskell", "JavaScript", "Elm", "F#", "OCaml", "ML"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1570,7 +1581,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": ";; like this",
     "Elm": "-- like this",
     "Chapel": "// like this",
-    "Gleam": "// like this"
+    "Gleam": "// like this",
+    "PureScript": "-- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1662,7 +1674,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "(dotimes (i 3) (message \"%d\" (1+ i)))",
     "Elm": "main = text (String.join \" \" (List.map String.fromInt (List.range 1 3)))",
     "Chapel": "for i in 1..3 do writeln(i);",
-    "Gleam": "list.each([1, 2, 3], fn(i) { io.println(int.to_string(i)) })"
+    "Gleam": "list.each([1, 2, 3], fn(i) { io.println(int.to_string(i)) })",
+    "PureScript": "main = for_ (1 .. 3) logShow"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1754,7 +1767,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "(defun greet (name) (message \"hello %s\" name))",
     "Elm": "greet name = text (\"hello \" ++ name)",
     "Chapel": "proc greet(name: string) { writeln(\"hello \", name); }",
-    "Gleam": "fn greet(name) { io.println(\"hello \" <> name) }"
+    "Gleam": "fn greet(name) { io.println(\"hello \" <> name) }",
+    "PureScript": "greet :: String -> Effect Unit\ngreet name = log (\"hello \" <> name)"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1846,7 +1860,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "(setq n 10)",
     "Elm": "n = 10",
     "Chapel": "var n = 10;",
-    "Gleam": "let n = 10"
+    "Gleam": "let n = 10",
+    "PureScript": "n :: Int\nn = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1938,7 +1953,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "(setq xs '(1 2 3))",
     "Elm": "xs = [ 1, 2, 3 ]",
     "Chapel": "var xs = [1, 2, 3];",
-    "Gleam": "let xs = [1, 2, 3]"
+    "Gleam": "let xs = [1, 2, 3]",
+    "PureScript": "xs :: Array Int\nxs = [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2030,7 +2046,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "(message (if (> n 9) \"big\" \"small\"))",
     "Elm": "main = text (if n > 9 then \"big\" else \"small\")",
     "Chapel": "writeln(if n > 9 then \"big\" else \"small\");",
-    "Gleam": "io.println(case n > 9 {\n  True -> \"big\"\n  False -> \"small\"\n})"
+    "Gleam": "io.println(case n > 9 {\n  True -> \"big\"\n  False -> \"small\"\n})",
+    "PureScript": "main = log (if n > 9 then \"big\" else \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2122,7 +2139,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "(message (upcase \"hello world\"))",
     "Elm": "main = text (String.toUpper \"hello world\")",
     "Chapel": "writeln(\"hello world\".toUpper());",
-    "Gleam": "io.println(string.uppercase(\"hello world\"))"
+    "Gleam": "io.println(string.uppercase(\"hello world\"))",
+    "PureScript": "main = log (toUpper \"hello world\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2214,7 +2232,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "(message \"%d\" (* 6 7))",
     "Elm": "main = text (String.fromInt (6 * 7))",
     "Chapel": "writeln(6 * 7);",
-    "Gleam": "io.println(int.to_string(6 * 7))"
+    "Gleam": "io.println(int.to_string(6 * 7))",
+    "PureScript": "main = logShow (6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2306,7 +2325,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "(message \"%d\" (length \"hello world\"))",
     "Elm": "main = text (String.fromInt (String.length \"hello world\"))",
     "Chapel": "writeln(\"hello world\".size);",
-    "Gleam": "io.println(int.to_string(string.length(\"hello world\")))"
+    "Gleam": "io.println(int.to_string(string.length(\"hello world\")))",
+    "PureScript": "main = logShow (length \"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2398,7 +2418,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "(message \"hello %s\" (read-string \"\"))",
     "Elm": "main = Browser.sandbox { init = \"\", update = \\name _ -> name, view = \\name -> div [] [ input [ onInput identity ] [], text (\"hello \" ++ name) ] }",
     "Chapel": "writeln(\"hello \", readLine().strip());",
-    "Gleam": "let assert Ok(name) = input.input(\"\")\nio.println(\"hello \" <> string.trim(name))"
+    "Gleam": "let assert Ok(name) = input.input(\"\")\nio.println(\"hello \" <> string.trim(name))",
+    "PureScript": "main = window >>= prompt \"\" >>= \\name -> log (\"hello \" <> fromMaybe \"\" name)"
   };
   var nones = {
     "Python": "None",
@@ -2490,7 +2511,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "nil",
     "Elm": "Nothing",
     "Chapel": "nil",
-    "Gleam": "None"
+    "Gleam": "None",
+    "PureScript": "Nothing"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2582,7 +2604,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "(message (concat \"hello \" \"world\"))",
     "Elm": "main = text (\"hello \" ++ \"world\")",
     "Chapel": "writeln(\"hello \" + \"world\");",
-    "Gleam": "io.println(\"hello \" <> \"world\")"
+    "Gleam": "io.println(\"hello \" <> \"world\")",
+    "PureScript": "main = log (\"hello \" <> \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2637,7 +2660,8 @@ c 'orld';</code></pre>
     "Emacs Lisp": "Emacs_Lisp",
     "Elm": "Elm_(programming_language)",
     "Chapel": "Chapel_(programming_language)",
-    "Gleam": "Gleam_(programming_language)"
+    "Gleam": "Gleam_(programming_language)",
+    "PureScript": "PureScript"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
