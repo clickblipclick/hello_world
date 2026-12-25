@@ -738,7 +738,8 @@ c 'orld';</code></pre>
     ["AppleScript", "display dialog \"hello world\""],
     ["Factor", "\"hello world\" print"],
     ["Haxe", "Sys.println(\"hello world\");"],
-    ["Odin", "fmt.println(\"hello world\")"]
+    ["Odin", "fmt.println(\"hello world\")"],
+    ["Idris", "putStrLn \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -781,7 +782,8 @@ c 'orld';</code></pre>
     "AppleScript": "display dialog \"hello world\"",
     "Factor": "USE: io\n\n\"hello world\" print",
     "Haxe": "class Hello {\n    static function main() {\n        Sys.println(\"hello world\");\n    }\n}",
-    "Odin": "package main\n\nimport \"core:fmt\"\n\nmain :: proc() {\n\tfmt.println(\"hello world\")\n}"
+    "Odin": "package main\n\nimport \"core:fmt\"\n\nmain :: proc() {\n\tfmt.println(\"hello world\")\n}",
+    "Idris": "module Main\n\nmain : IO ()\nmain = putStrLn \"hello world\""
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -868,7 +870,8 @@ c 'orld';</code></pre>
     "AppleScript": "osascript hello.applescript",
     "Factor": "factor hello.factor",
     "Haxe": "haxe --run Hello.hx",
-    "Odin": "odin run hello.odin -file"
+    "Odin": "odin run hello.odin -file",
+    "Idris": "idris2 hello.idr --exec main"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -910,7 +913,8 @@ c 'orld';</code></pre>
     "AppleScript": 1993,
     "Factor": 2003,
     "Haxe": 2005,
-    "Odin": 2016
+    "Odin": 2016,
+    "Idris": 2007
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1045,7 +1049,8 @@ c 'orld';</code></pre>
     "AppleScript": "a team at Apple that included William Cook, Warren Harris, Kurt Piersol and Jens Alfke",
     "Factor": "Slava Pestov, joined in time by Doug Coleman, Daniel Ehrenberg, Joe Groff, John Benediktsson and others",
     "Haxe": "Nicolas Cannasse at Motion Twin, a games studio in Bordeaux, and since 2012 the Haxe Foundation",
-    "Odin": "Bill Hall, who goes by gingerBill, joined in time by the people of JangaFX and other contributors"
+    "Odin": "Bill Hall, who goes by gingerBill, joined in time by the people of JangaFX and other contributors",
+    "Idris": "Edwin Brady at the University of St Andrews, who rewrote it from the ground up as Idris 2, released in 2020"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1132,7 +1137,8 @@ c 'orld';</code></pre>
     "AppleScript": "a scripting language written to read like English, in the mould of HyperCard's HyperTalk, made so that people who are not programmers could tell the applications on a Macintosh what to do and have one of them work with another",
     "Factor": "a stack language in the line of Forth, where a program is a row of words that each take their arguments from a stack and leave their results on it, grown up with objects, garbage collection, quotations to pass code around and an optimizing compiler",
     "Haxe": "one language written once and compiled into many others, JavaScript, C++, C#, Java, Python, Lua and PHP among them, so that the same code can run in the browser, on the server, on a phone and on a games console",
-    "Odin": "a plain alternative to C for the programs C is still used for, games and graphics above all, with slices, a built-in way to choose how memory is allocated, array arithmetic and no hidden control flow, and without classes, exceptions or a garbage collector"
+    "Odin": "a plain alternative to C for the programs C is still used for, games and graphics above all, with slices, a built-in way to choose how memory is allocated, array arithmetic and no hidden control flow, and without classes, exceptions or a garbage collector",
+    "Idris": "a purely functional language with dependent types, where a type may be worked out from a value, so that the type of a list can say how many things are in it and the compiler will hold the program to that, written so that the types come first and the machine helps fill in the rest"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1219,7 +1225,8 @@ c 'orld';</code></pre>
     "AppleScript": "every Mac since System 7, in the publishing workflows that drove QuarkXPress and Photoshop through the night, and behind Automator and the scripts people still keep to tidy their files, mail and music",
     "Factor": "a game its author was writing in Java, which it began as the scripting language for, and now in its own web framework, Furnace, which serves the Factor website and the concatenative.org wiki",
     "Haxe": "the games Dead Cells, Northgard, Papers, Please and Dicey Dungeons, and in Friday Night Funkin', built on the HaxeFlixel engine",
-    "Odin": "EmberGen, JangaFX's tool for simulating fire, smoke and explosions in real time, which is used on games and films and is written in it from top to bottom"
+    "Odin": "EmberGen, JangaFX's tool for simulating fire, smoke and explosions in real time, which is used on games and films and is written in it from top to bottom",
+    "Idris": "research and teaching on programming with dependent types, in the book Type-Driven Development with Idris, and in its own compiler, since Idris 2 is written in Idris"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1306,7 +1313,8 @@ c 'orld';</code></pre>
     "AppleScript": "Apple's language for scripts; it was built to come in dialects, and for a few years could be written in French or Japanese as well as English",
     "Factor": "factoring, most likely, the stack programmer's word for breaking a definition into smaller ones until each does one thing",
     "Haxe": "nothing in particular; its author wanted something short with an X in it, wrote it haXe until 2012, and says it like hex",
-    "Odin": "Odin, most likely, the one-eyed Norse god of wisdom"
+    "Odin": "Odin, most likely, the one-eyed Norse god of wisdom",
+    "Idris": "Idris the dragon, who sings in the Welsh children's television programme Ivor the Engine"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1393,7 +1401,8 @@ c 'orld';</code></pre>
     "AppleScript": "dynamically typed, and compiled to bytecode that the system runs, with most of the work done by sending messages called Apple events to other applications",
     "Factor": "dynamically typed, and compiled to machine code inside a live image, with a quick compiler for the code you have just typed and an optimizing one for the rest",
     "Haxe": "statically typed with the types inferred, and compiled to the source code of other languages, or to bytecode for its own HashLink virtual machine",
-    "Odin": "statically and strongly typed, and compiled ahead of time to machine code through LLVM, with the memory managed by hand"
+    "Odin": "statically and strongly typed, and compiled ahead of time to machine code through LLVM, with the memory managed by hand",
+    "Idris": "statically typed with dependent types, checked for whether each function covers every case and comes to an end, and compiled, by Idris 2, to Scheme that Chez Scheme turns into machine code"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1470,7 +1479,8 @@ c 'orld';</code></pre>
     "AppleScript": ["Self"],
     "Factor": ["Forth", "Lisp", "Self"],
     "Haxe": ["JavaScript", "OCaml", "Java"],
-    "Odin": ["Pascal", "C", "Go", "Oberon"]
+    "Odin": ["Pascal", "C", "Go", "Oberon"],
+    "Idris": ["Haskell", "ML"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1517,7 +1527,8 @@ c 'orld';</code></pre>
     "AppleScript": "-- like this",
     "Factor": "! like this",
     "Haxe": "// like this",
-    "Odin": "// like this"
+    "Odin": "// like this",
+    "Idris": "-- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1604,7 +1615,8 @@ c 'orld';</code></pre>
     "AppleScript": "repeat with i from 1 to 3\n    display dialog i\nend repeat",
     "Factor": "3 [ 1 + . ] each-integer",
     "Haxe": "for (i in 1...4) Sys.println(i);",
-    "Odin": "for i in 1..=3 { fmt.println(i) }"
+    "Odin": "for i in 1..=3 { fmt.println(i) }",
+    "Idris": "main = for_ [1..3] printLn"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1691,7 +1703,8 @@ c 'orld';</code></pre>
     "AppleScript": "on greet(name)\n    display dialog \"hello \" & name\nend greet",
     "Factor": ": greet ( name -- ) \"hello \" prepend print ;",
     "Haxe": "function greet(name:String) { Sys.println(\"hello \" + name); }",
-    "Odin": "greet :: proc(name: string) { fmt.println(\"hello\", name) }"
+    "Odin": "greet :: proc(name: string) { fmt.println(\"hello\", name) }",
+    "Idris": "greet : String -> IO ()\ngreet name = putStrLn (\"hello \" ++ name)"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1778,7 +1791,8 @@ c 'orld';</code></pre>
     "AppleScript": "set n to 10",
     "Factor": "SYMBOL: n\n10 n set",
     "Haxe": "var n = 10;",
-    "Odin": "n := 10"
+    "Odin": "n := 10",
+    "Idris": "n : Int\nn = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1865,7 +1879,8 @@ c 'orld';</code></pre>
     "AppleScript": "set xs to {1, 2, 3}",
     "Factor": "CONSTANT: xs { 1 2 3 }",
     "Haxe": "var xs = [1, 2, 3];",
-    "Odin": "xs := []int{1, 2, 3}"
+    "Odin": "xs := []int{1, 2, 3}",
+    "Idris": "xs : List Int\nxs = [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1952,7 +1967,8 @@ c 'orld';</code></pre>
     "AppleScript": "if n > 9 then\n    display dialog \"big\"\nelse\n    display dialog \"small\"\nend if",
     "Factor": "n get 9 > \"big\" \"small\" ? print",
     "Haxe": "Sys.println(n > 9 ? \"big\" : \"small\");",
-    "Odin": "fmt.println(\"big\" if n > 9 else \"small\")"
+    "Odin": "fmt.println(\"big\" if n > 9 else \"small\")",
+    "Idris": "putStrLn (if n > 9 then \"big\" else \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2039,7 +2055,8 @@ c 'orld';</code></pre>
     "AppleScript": "display dialog (do shell script \"echo hello world | tr a-z A-Z\")",
     "Factor": "\"hello world\" >upper print",
     "Haxe": "Sys.println(\"hello world\".toUpperCase());",
-    "Odin": "fmt.println(strings.to_upper(\"hello world\"))"
+    "Odin": "fmt.println(strings.to_upper(\"hello world\"))",
+    "Idris": "main = putStrLn (toUpper \"hello world\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2126,7 +2143,8 @@ c 'orld';</code></pre>
     "AppleScript": "display dialog 6 * 7",
     "Factor": "6 7 * .",
     "Haxe": "Sys.println(6 * 7);",
-    "Odin": "fmt.println(6 * 7)"
+    "Odin": "fmt.println(6 * 7)",
+    "Idris": "main = printLn (6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2213,7 +2231,8 @@ c 'orld';</code></pre>
     "AppleScript": "display dialog (length of \"hello world\")",
     "Factor": "\"hello world\" length .",
     "Haxe": "Sys.println(\"hello world\".length);",
-    "Odin": "fmt.println(len(\"hello world\"))"
+    "Odin": "fmt.println(len(\"hello world\"))",
+    "Idris": "main = printLn (length \"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2300,7 +2319,8 @@ c 'orld';</code></pre>
     "AppleScript": "display dialog \"name?\" default answer \"\"\ndisplay dialog \"hello \" & text returned of result",
     "Factor": "\"hello \" readln append print",
     "Haxe": "Sys.println(\"hello \" + Sys.stdin().readLine());",
-    "Odin": "buf: [256]byte\ngot, _ := os.read(os.stdin, buf[:])\nfmt.println(\"hello\", strings.trim_space(string(buf[:got])))"
+    "Odin": "buf: [256]byte\ngot, _ := os.read(os.stdin, buf[:])\nfmt.println(\"hello\", strings.trim_space(string(buf[:got])))",
+    "Idris": "main = getLine >>= \\name => putStrLn (\"hello \" ++ name)"
   };
   var nones = {
     "Python": "None",
@@ -2387,7 +2407,8 @@ c 'orld';</code></pre>
     "AppleScript": "missing value",
     "Factor": "f",
     "Haxe": "null",
-    "Odin": "nil"
+    "Odin": "nil",
+    "Idris": "Nothing"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2474,7 +2495,8 @@ c 'orld';</code></pre>
     "AppleScript": "display dialog \"hello \" & \"world\"",
     "Factor": "\"hello \" \"world\" append print",
     "Haxe": "Sys.println(\"hello \" + \"world\");",
-    "Odin": "fmt.println(strings.concatenate({\"hello \", \"world\"}))"
+    "Odin": "fmt.println(strings.concatenate({\"hello \", \"world\"}))",
+    "Idris": "main = putStrLn (\"hello \" ++ \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2524,7 +2546,8 @@ c 'orld';</code></pre>
     "AppleScript": "AppleScript",
     "Factor": "Factor_(programming_language)",
     "Haxe": "Haxe",
-    "Odin": "Odin_(programming_language)"
+    "Odin": "Odin_(programming_language)",
+    "Idris": "Idris_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
