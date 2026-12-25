@@ -750,7 +750,8 @@ c 'orld';</code></pre>
     ["Ceylon", "print(\"hello world\");"],
     ["GDScript", "print(\"hello world\")"],
     ["HyperTalk", "answer \"hello world\""],
-    ["ActionScript", "trace(\"hello world\");"]
+    ["ActionScript", "trace(\"hello world\");"],
+    ["Vim script", "echo \"hello world\"", "vim-script"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -901,7 +902,8 @@ c 'orld';</code></pre>
     "Ceylon": "mkdir source && mv hello.ceylon source && ceylon compile && ceylon run default",
     "GDScript": "godot --headless --script hello.gd",
     "HyperTalk": "# paste hello.hypertalk into a button's script in HyperCard, then click the button",
-    "ActionScript": "# paste hello.as into the Actions panel of the first frame in Flash, then test the movie"
+    "ActionScript": "# paste hello.as into the Actions panel of the first frame in Flash, then test the movie",
+    "Vim script": "vim -S hello.vim"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -955,7 +957,8 @@ c 'orld';</code></pre>
     "Ceylon": 2011,
     "GDScript": 2014,
     "HyperTalk": 1987,
-    "ActionScript": 2000
+    "ActionScript": 2000,
+    "Vim script": 1998
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -988,6 +991,7 @@ c 'orld';</code></pre>
     1995: "Amazon sold its first book and Toy Story became the first computer-animated feature film",
     1996: "Deep Blue won its first game against the world chess champion",
     1997: "Pathfinder set the first rover rolling on Mars and Google registered its domain name",
+    1998: "Google was founded and the first piece of the International Space Station was launched",
     2000: "the year 2000 bug came and went, and the dot-com bubble burst",
     2001: "Wikipedia was started and the first iPod went on sale",
     2002: "the first Roomba set off across a living-room floor and Mozilla 1.0 was released",
@@ -1103,7 +1107,8 @@ c 'orld';</code></pre>
     "Ceylon": "Gavin King, the author of Hibernate, who led it at Red Hat; it was first shown in 2011, reached version 1.0 in 2013, and was given to the Eclipse Foundation in 2017",
     "GDScript": "Juan Linietsky and Ariel Manzur, who wrote it for their Godot game engine after trying Lua and then Python inside the engine and finding neither sat well there; the engine was opened to the public in 2014, and the Godot Foundation keeps it now",
     "HyperTalk": "Dan Winkler, who wrote it at Apple for HyperCard, the program Bill Atkinson designed; HyperCard came free with every new Macintosh from August 1987, and Apple stopped selling it in 2004",
-    "ActionScript": "Gary Grossman at Macromedia, who wrote it for Flash 5 in 2000; Adobe bought Macromedia in 2005, brought out the much stricter ActionScript 3 the next year, and switched Flash Player off at the end of 2020"
+    "ActionScript": "Gary Grossman at Macromedia, who wrote it for Flash 5 in 2000; Adobe bought Macromedia in 2005, brought out the much stricter ActionScript 3 the next year, and switched Flash Player off at the end of 2020",
+    "Vim script": "Bram Moolenaar, who released Vim in 1991 and gave it a scripting language of its own in version 5 in 1998; he looked after both until he died in 2023, having rewritten the language the year before as the much faster Vim9 script"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1202,7 +1207,8 @@ c 'orld';</code></pre>
     "Ceylon": "an object-oriented language for the Java virtual machine and for JavaScript, built around union and intersection types, written A|B and A&B, where a value that might be missing has a type that says so, and modules are part of the language rather than left to a build tool",
     "GDScript": "the scripting language of the Godot game engine, which looks like Python and is built to live inside the engine's editor, where a script is attached to a node in a scene and the editor knows the scene well enough to complete the names in it",
     "HyperTalk": "the scripting language of HyperCard, written to read like English, where a program is a stack of cards with buttons and fields on them and a script is what one of those does when it is clicked, so that people who had never programmed found they could",
-    "ActionScript": "the language of Flash, a dialect of JavaScript that grew out of the handful of actions a Flash button could carry out, and for a decade the way to make a web page move, play a video or be a game"
+    "ActionScript": "the language of Flash, a dialect of JavaScript that grew out of the handful of actions a Flash button could carry out, and for a decade the way to make a web page move, play a video or be a game",
+    "Vim script": "the language the Vim editor is set up and extended in, grown out of the commands typed after a colon, so that every line of a script is something that could have been typed into the editor by hand"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1301,7 +1307,8 @@ c 'orld';</code></pre>
     "Ceylon": "few places now: it never drew many people away from Java, and Kotlin, first shown the same year, took the place it had aimed for",
     "GDScript": "games made with Godot, such as Brotato, Dome Keeper and Cassette Beasts, and in the many small games made for game jams, where a free engine with a language that takes an afternoon to learn is hard to beat",
     "HyperTalk": "the HyperCard stacks of the late 1980s and 1990s, made by teachers, hobbyists and children as much as by programmers; Myst was first built as a set of them, and Ward Cunningham's wiki grew out of a stack he kept",
-    "ActionScript": "the Flash games and cartoons of the 2000s, on Newgrounds and Homestar Runner and in FarmVille, and in the video player YouTube used for its first ten years"
+    "ActionScript": "the Flash games and cartoons of the 2000s, on Newgrounds and Homestar Runner and in FarmVille, and in the video player YouTube used for its first ten years",
+    "Vim script": "the vimrc file of everyone who uses Vim, and the thousands of plugins written for it, from fugitive and NERDTree to the colour schemes"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1400,7 +1407,8 @@ c 'orld';</code></pre>
     "Ceylon": "the old name of Sri Lanka, an island known for tea, as Java is an island known for coffee",
     "GDScript": "GD for Godot, the engine it was made for, which was named after Samuel Beckett's play Waiting for Godot",
     "HyperTalk": "HyperCard, the program it was made for, and talk, because it was meant to be written the way a person would say it",
-    "ActionScript": "actions, which is what Flash called the few commands, such as play, stop and go to a frame, that could be attached to a button or a frame before there was a language, and script"
+    "ActionScript": "actions, which is what Flash called the few commands, such as play, stop and go to a frame, that could be attached to a button or a frame before there was a language, and script",
+    "Vim script": "Vim, which first stood for Vi IMitation and from 1993 for Vi IMproved, after vi, the Unix editor it set out to copy, and script; it is often written as one word, Vimscript, or called VimL"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1499,7 +1507,8 @@ c 'orld';</code></pre>
     "Ceylon": "statically typed, with union and intersection types and null kept apart by the type system, garbage collected, and compiled to bytecode for the JVM or to JavaScript",
     "GDScript": "dynamically typed, with type hints that can be added a line at a time, indented like Python, with memory counted by reference rather than garbage collected, and compiled to bytecode that runs inside the Godot engine",
     "HyperTalk": "dynamically typed, with every value a string underneath, and interpreted inside HyperCard, where a script is a set of handlers for messages that pass from a button to its card, then to the background and the stack",
-    "ActionScript": "dynamically typed at first and, from ActionScript 3, statically typed where a type is written after a colon, with classes and packages, compiled to bytecode for the virtual machine in Flash Player, and garbage collected"
+    "ActionScript": "dynamically typed at first and, from ActionScript 3, statically typed where a type is written after a colon, with classes and packages, compiled to bytecode for the virtual machine in Flash Player, and garbage collected",
+    "Vim script": "dynamically typed, with lists and dictionaries since Vim 7, and interpreted by the editor one line at a time; Vim9 script adds optional type declarations and compiles its functions"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1588,7 +1597,8 @@ c 'orld';</code></pre>
     "Ceylon": ["Java", "Scala", "Smalltalk", "ML", "Lisp"],
     "GDScript": ["Python"],
     "HyperTalk": ["Pascal"],
-    "ActionScript": ["JavaScript", "HyperTalk", "Java"]
+    "ActionScript": ["JavaScript", "HyperTalk", "Java"],
+    "Vim script": ["C", "Python"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1647,7 +1657,8 @@ c 'orld';</code></pre>
     "Ceylon": "// like this",
     "GDScript": "# like this",
     "HyperTalk": "-- like this",
-    "ActionScript": "// like this"
+    "ActionScript": "// like this",
+    "Vim script": "\" like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1746,7 +1757,8 @@ c 'orld';</code></pre>
     "Ceylon": "for (i in 1..3) {\n    print(i);\n}",
     "GDScript": "for i in range(1, 4):\n    print(i)",
     "HyperTalk": "repeat with i = 1 to 3\n  answer i\nend repeat",
-    "ActionScript": "for (var i:int = 1; i <= 3; i++) trace(i);"
+    "ActionScript": "for (var i:int = 1; i <= 3; i++) trace(i);",
+    "Vim script": "for i in range(1, 3)\n  echo i\nendfor"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1845,7 +1857,8 @@ c 'orld';</code></pre>
     "Ceylon": "void greet(String name) {\n    print(\"hello ``name``\");\n}",
     "GDScript": "func greet(name):\n    print(\"hello \", name)",
     "HyperTalk": "on greet name\n  answer \"hello\" && name\nend greet",
-    "ActionScript": "function greet(name:String):void {\n    trace(\"hello \" + name);\n}"
+    "ActionScript": "function greet(name:String):void {\n    trace(\"hello \" + name);\n}",
+    "Vim script": "function! Greet(name)\n  echo \"hello \" . a:name\nendfunction"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1944,7 +1957,8 @@ c 'orld';</code></pre>
     "Ceylon": "Integer n = 10;",
     "GDScript": "var n = 10",
     "HyperTalk": "put 10 into n",
-    "ActionScript": "var n:int = 10;"
+    "ActionScript": "var n:int = 10;",
+    "Vim script": "let n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2043,7 +2057,8 @@ c 'orld';</code></pre>
     "Ceylon": "Integer[] xs = [1, 2, 3];",
     "GDScript": "var xs = [1, 2, 3]",
     "HyperTalk": "put \"1,2,3\" into xs",
-    "ActionScript": "var xs:Array = [1, 2, 3];"
+    "ActionScript": "var xs:Array = [1, 2, 3];",
+    "Vim script": "let xs = [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2142,7 +2157,8 @@ c 'orld';</code></pre>
     "Ceylon": "print(if (n > 9) then \"big\" else \"small\");",
     "GDScript": "print(\"big\" if n > 9 else \"small\")",
     "HyperTalk": "if n > 9 then answer \"big\" else answer \"small\"",
-    "ActionScript": "trace(n > 9 ? \"big\" : \"small\");"
+    "ActionScript": "trace(n > 9 ? \"big\" : \"small\");",
+    "Vim script": "echo n > 9 ? \"big\" : \"small\""
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2241,7 +2257,8 @@ c 'orld';</code></pre>
     "Ceylon": "print(\"hello world\".uppercased);",
     "GDScript": "print(\"hello world\".to_upper())",
     "HyperTalk": "put \"hello world\" into s\nrepeat with i = 1 to the length of s\n  get charToNum(char i of s)\n  if it > 96 and it < 123 then put numToChar(it - 32) into char i of s\nend repeat\nanswer s",
-    "ActionScript": "trace(\"hello world\".toUpperCase());"
+    "ActionScript": "trace(\"hello world\".toUpperCase());",
+    "Vim script": "echo toupper(\"hello world\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2340,7 +2357,8 @@ c 'orld';</code></pre>
     "Ceylon": "print(6 * 7);",
     "GDScript": "print(6 * 7)",
     "HyperTalk": "answer 6 * 7",
-    "ActionScript": "trace(6 * 7);"
+    "ActionScript": "trace(6 * 7);",
+    "Vim script": "echo 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2439,7 +2457,8 @@ c 'orld';</code></pre>
     "Ceylon": "print(\"hello world\".size);",
     "GDScript": "print(\"hello world\".length())",
     "HyperTalk": "answer the length of \"hello world\"",
-    "ActionScript": "trace(\"hello world\".length);"
+    "ActionScript": "trace(\"hello world\".length);",
+    "Vim script": "echo strlen(\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2538,7 +2557,8 @@ c 'orld';</code></pre>
     "Ceylon": "print(\"hello \" + (process.readLine() else \"\"));",
     "GDScript": "print(\"hello \", OS.read_string_from_stdin().strip_edges())",
     "HyperTalk": "ask \"name?\"\nanswer \"hello\" && it",
-    "ActionScript": "var field:TextField = new TextField();\nfield.type = TextFieldType.INPUT;\nfield.border = true;\naddChild(field);\nfield.addEventListener(KeyboardEvent.KEY_DOWN, function (e:KeyboardEvent):void {\n    if (e.keyCode == Keyboard.ENTER) trace(\"hello \" + field.text);\n});"
+    "ActionScript": "var field:TextField = new TextField();\nfield.type = TextFieldType.INPUT;\nfield.border = true;\naddChild(field);\nfield.addEventListener(KeyboardEvent.KEY_DOWN, function (e:KeyboardEvent):void {\n    if (e.keyCode == Keyboard.ENTER) trace(\"hello \" + field.text);\n});",
+    "Vim script": "let name = input(\"name? \")\necho \"hello \" . name"
   };
   var nones = {
     "Python": "None",
@@ -2637,7 +2657,8 @@ c 'orld';</code></pre>
     "Ceylon": "null",
     "GDScript": "null",
     "HyperTalk": "empty",
-    "ActionScript": "null"
+    "ActionScript": "null",
+    "Vim script": "v:null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2736,7 +2757,8 @@ c 'orld';</code></pre>
     "Ceylon": "print(\"hello \" + \"world\");",
     "GDScript": "print(\"hello \" + \"world\")",
     "HyperTalk": "answer \"hello \" & \"world\"",
-    "ActionScript": "trace(\"hello \" + \"world\");"
+    "ActionScript": "trace(\"hello \" + \"world\");",
+    "Vim script": "echo \"hello \" . \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2798,7 +2820,8 @@ c 'orld';</code></pre>
     "Ceylon": "Ceylon_(programming_language)",
     "GDScript": "Godot_(game_engine)",
     "HyperTalk": "HyperTalk",
-    "ActionScript": "ActionScript"
+    "ActionScript": "ActionScript",
+    "Vim script": "Vim_(text_editor)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -3223,6 +3246,7 @@ c 'orld';</code></pre>
     "AppleScript": "a dialog box opens, saying hello world, with Cancel and OK to press",
     "HyperTalk": "a dialog box opens, saying hello world, with OK to press",
     "ActionScript": "the Output panel in Flash, with hello world in it",
+    "Vim script": "Vim opens, with hello world on its bottom line",
     "Elm": "index.html, a web page that says hello world"
   };
   function printed(name) {
