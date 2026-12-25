@@ -748,7 +748,8 @@ c 'orld';</code></pre>
     ["Lean", "IO.println \"hello world\""],
     ["Pony", "env.out.print(\"hello world\")"],
     ["Ceylon", "print(\"hello world\");"],
-    ["GDScript", "print(\"hello world\")"]
+    ["GDScript", "print(\"hello world\")"],
+    ["HyperTalk", "answer \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -799,7 +800,8 @@ c 'orld';</code></pre>
     "Lean": "def main : IO Unit :=\n  IO.println \"hello world\"",
     "Pony": "actor Main\n  new create(env: Env) =>\n    env.out.print(\"hello world\")",
     "Ceylon": "shared void run() {\n    print(\"hello world\");\n}",
-    "GDScript": "extends SceneTree\n\nfunc _init():\n    print(\"hello world\")\n    quit()"
+    "GDScript": "extends SceneTree\n\nfunc _init():\n    print(\"hello world\")\n    quit()",
+    "HyperTalk": "on mouseUp\n  answer \"hello world\"\nend mouseUp"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -896,7 +898,8 @@ c 'orld';</code></pre>
     "Lean": "lean --run hello.lean",
     "Pony": "mkdir hello && mv hello.pony hello && cd hello && ponyc && ./hello",
     "Ceylon": "mkdir source && mv hello.ceylon source && ceylon compile && ceylon run default",
-    "GDScript": "godot --headless --script hello.gd"
+    "GDScript": "godot --headless --script hello.gd",
+    "HyperTalk": "# paste hello.hypertalk into a button's script in HyperCard, then click the button"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -948,7 +951,8 @@ c 'orld';</code></pre>
     "Lean": 2013,
     "Pony": 2015,
     "Ceylon": 2011,
-    "GDScript": 2014
+    "GDScript": 2014,
+    "HyperTalk": 1987
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1094,7 +1098,8 @@ c 'orld';</code></pre>
     "Lean": "Leonardo de Moura, who began it at Microsoft Research in 2013; Lean 4, which he rewrote with Sebastian Ullrich so that most of it is written in Lean itself, was first released in 2021, and a non-profit, the Lean Focused Research Organization, has kept it since 2023",
     "Pony": "Sylvan Clebsch, who built it at a company called Causality and worked out its type system at Imperial College London with Sophia Drossopoulou; it was opened to the public in 2015, and volunteers keep it now",
     "Ceylon": "Gavin King, the author of Hibernate, who led it at Red Hat; it was first shown in 2011, reached version 1.0 in 2013, and was given to the Eclipse Foundation in 2017",
-    "GDScript": "Juan Linietsky and Ariel Manzur, who wrote it for their Godot game engine after trying Lua and then Python inside the engine and finding neither sat well there; the engine was opened to the public in 2014, and the Godot Foundation keeps it now"
+    "GDScript": "Juan Linietsky and Ariel Manzur, who wrote it for their Godot game engine after trying Lua and then Python inside the engine and finding neither sat well there; the engine was opened to the public in 2014, and the Godot Foundation keeps it now",
+    "HyperTalk": "Dan Winkler, who wrote it at Apple for HyperCard, the program Bill Atkinson designed; HyperCard came free with every new Macintosh from August 1987, and Apple stopped selling it in 2004"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1191,7 +1196,8 @@ c 'orld';</code></pre>
     "Lean": "a proof assistant and a functional programming language in one, where a mathematical statement can be written down as a type and its proof as a program, and a small kernel checks every step, so that a theorem proved in it is as sure as the kernel is",
     "Pony": "an object-oriented language built on actors, each with its own state and its own queue of messages, where the type of every reference says who else may read or write the thing it points to, so that a program with a data race in it does not compile",
     "Ceylon": "an object-oriented language for the Java virtual machine and for JavaScript, built around union and intersection types, written A|B and A&B, where a value that might be missing has a type that says so, and modules are part of the language rather than left to a build tool",
-    "GDScript": "the scripting language of the Godot game engine, which looks like Python and is built to live inside the engine's editor, where a script is attached to a node in a scene and the editor knows the scene well enough to complete the names in it"
+    "GDScript": "the scripting language of the Godot game engine, which looks like Python and is built to live inside the engine's editor, where a script is attached to a node in a scene and the editor knows the scene well enough to complete the names in it",
+    "HyperTalk": "the scripting language of HyperCard, written to read like English, where a program is a stack of cards with buttons and fields on them and a script is what one of those does when it is clicked, so that people who had never programmed found they could"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1288,7 +1294,8 @@ c 'orld';</code></pre>
     "Lean": "mathlib, a library of more than a million lines of mathematics checked by machine, in the Liquid Tensor Experiment, which verified a proof by Peter Scholze that he was not sure of himself, and at Amazon, to prove things about its Cedar policy language",
     "Pony": "Wallaroo, an engine for processing streams of data that Wallaroo Labs wrote in it, and in the thinking behind Project Verona at Microsoft Research, where its designer went on to work",
     "Ceylon": "few places now: it never drew many people away from Java, and Kotlin, first shown the same year, took the place it had aimed for",
-    "GDScript": "games made with Godot, such as Brotato, Dome Keeper and Cassette Beasts, and in the many small games made for game jams, where a free engine with a language that takes an afternoon to learn is hard to beat"
+    "GDScript": "games made with Godot, such as Brotato, Dome Keeper and Cassette Beasts, and in the many small games made for game jams, where a free engine with a language that takes an afternoon to learn is hard to beat",
+    "HyperTalk": "the HyperCard stacks of the late 1980s and 1990s, made by teachers, hobbyists and children as much as by programmers; Myst was first built as a set of them, and Ward Cunningham's wiki grew out of a stack he kept"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1385,7 +1392,8 @@ c 'orld';</code></pre>
     "Lean": "the plain word, it seems, for something spare, as the small kernel that checks every proof was meant to be",
     "Pony": "the old answer to a long list of wishes, \u201cand I want a pony\u201d, which is what a friend said when Clebsch told him everything a language ought to have",
     "Ceylon": "the old name of Sri Lanka, an island known for tea, as Java is an island known for coffee",
-    "GDScript": "GD for Godot, the engine it was made for, which was named after Samuel Beckett's play Waiting for Godot"
+    "GDScript": "GD for Godot, the engine it was made for, which was named after Samuel Beckett's play Waiting for Godot",
+    "HyperTalk": "HyperCard, the program it was made for, and talk, because it was meant to be written the way a person would say it"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1482,11 +1490,12 @@ c 'orld';</code></pre>
     "Lean": "statically typed with dependent types, where a proposition is a type and a proof is a value of it, purely functional and strictly evaluated, and compiled through C to machine code",
     "Pony": "statically typed, with reference capabilities such as iso, val and ref that say what may be shared between actors, garbage collected one actor at a time with no pause for the whole program, and compiled ahead of time through LLVM",
     "Ceylon": "statically typed, with union and intersection types and null kept apart by the type system, garbage collected, and compiled to bytecode for the JVM or to JavaScript",
-    "GDScript": "dynamically typed, with type hints that can be added a line at a time, indented like Python, with memory counted by reference rather than garbage collected, and compiled to bytecode that runs inside the Godot engine"
+    "GDScript": "dynamically typed, with type hints that can be added a line at a time, indented like Python, with memory counted by reference rather than garbage collected, and compiled to bytecode that runs inside the Godot engine",
+    "HyperTalk": "dynamically typed, with every value a string underneath, and interpreted inside HyperCard, where a script is a set of handlers for messages that pass from a button to its card, then to the background and the stack"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
-    "JavaScript": ["Java", "Scheme", "Self", "Lisp", "Perl", "AWK", "Python"],
+    "JavaScript": ["Java", "Scheme", "Self", "Lisp", "Perl", "AWK", "Python", "HyperTalk"],
     "C": ["B", "BCPL", "ALGOL", "Fortran"],
     "Go": ["C", "Pascal", "Modula-2", "Oberon"],
     "Rust": ["C++", "Haskell", "OCaml", "ML", "Erlang", "Scheme"],
@@ -1556,7 +1565,7 @@ c 'orld';</code></pre>
     "Io": ["Smalltalk", "Self", "Lisp", "Lua"],
     "ABC": ["ALGOL", "SETL"],
     "SETL": ["ALGOL"],
-    "AppleScript": ["Self"],
+    "AppleScript": ["HyperTalk", "Self"],
     "Factor": ["Forth", "Lisp", "Self"],
     "Haxe": ["JavaScript", "OCaml", "Java"],
     "Odin": ["Pascal", "C", "Go", "Oberon"],
@@ -1569,7 +1578,8 @@ c 'orld';</code></pre>
     "Lean": ["ML", "Haskell"],
     "Pony": ["Erlang"],
     "Ceylon": ["Java", "Scala", "Smalltalk", "ML", "Lisp"],
-    "GDScript": ["Python"]
+    "GDScript": ["Python"],
+    "HyperTalk": ["Pascal"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1626,7 +1636,8 @@ c 'orld';</code></pre>
     "Lean": "-- like this",
     "Pony": "// like this",
     "Ceylon": "// like this",
-    "GDScript": "# like this"
+    "GDScript": "# like this",
+    "HyperTalk": "-- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1723,7 +1734,8 @@ c 'orld';</code></pre>
     "Lean": "def main : IO Unit := do\n  for i in [1, 2, 3] do IO.println i",
     "Pony": "for i in Range(1, 4) do\n  env.out.print(i.string())\nend",
     "Ceylon": "for (i in 1..3) {\n    print(i);\n}",
-    "GDScript": "for i in range(1, 4):\n    print(i)"
+    "GDScript": "for i in range(1, 4):\n    print(i)",
+    "HyperTalk": "repeat with i = 1 to 3\n  answer i\nend repeat"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1820,7 +1832,8 @@ c 'orld';</code></pre>
     "Lean": "def greet (name : String) : IO Unit :=\n  IO.println s!\"hello {name}\"",
     "Pony": "fun greet(env: Env, name: String) =>\n  env.out.print(\"hello \" + name)",
     "Ceylon": "void greet(String name) {\n    print(\"hello ``name``\");\n}",
-    "GDScript": "func greet(name):\n    print(\"hello \", name)"
+    "GDScript": "func greet(name):\n    print(\"hello \", name)",
+    "HyperTalk": "on greet name\n  answer \"hello\" && name\nend greet"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1917,7 +1930,8 @@ c 'orld';</code></pre>
     "Lean": "def n : Nat := 10",
     "Pony": "let n: U32 = 10",
     "Ceylon": "Integer n = 10;",
-    "GDScript": "var n = 10"
+    "GDScript": "var n = 10",
+    "HyperTalk": "put 10 into n"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2014,7 +2028,8 @@ c 'orld';</code></pre>
     "Lean": "def xs : List Nat := [1, 2, 3]",
     "Pony": "let xs: Array[U32] = [1; 2; 3]",
     "Ceylon": "Integer[] xs = [1, 2, 3];",
-    "GDScript": "var xs = [1, 2, 3]"
+    "GDScript": "var xs = [1, 2, 3]",
+    "HyperTalk": "put \"1,2,3\" into xs"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2111,7 +2126,8 @@ c 'orld';</code></pre>
     "Lean": "IO.println (if n > 9 then \"big\" else \"small\")",
     "Pony": "env.out.print(if n > 9 then \"big\" else \"small\" end)",
     "Ceylon": "print(if (n > 9) then \"big\" else \"small\");",
-    "GDScript": "print(\"big\" if n > 9 else \"small\")"
+    "GDScript": "print(\"big\" if n > 9 else \"small\")",
+    "HyperTalk": "if n > 9 then answer \"big\" else answer \"small\""
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2208,7 +2224,8 @@ c 'orld';</code></pre>
     "Lean": "IO.println (\"hello world\".toUpper)",
     "Pony": "env.out.print(\"hello world\".upper())",
     "Ceylon": "print(\"hello world\".uppercased);",
-    "GDScript": "print(\"hello world\".to_upper())"
+    "GDScript": "print(\"hello world\".to_upper())",
+    "HyperTalk": "put \"hello world\" into s\nrepeat with i = 1 to the length of s\n  get charToNum(char i of s)\n  if it > 96 and it < 123 then put numToChar(it - 32) into char i of s\nend repeat\nanswer s"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2305,7 +2322,8 @@ c 'orld';</code></pre>
     "Lean": "IO.println (6 * 7)",
     "Pony": "env.out.print((U32(6) * 7).string())",
     "Ceylon": "print(6 * 7);",
-    "GDScript": "print(6 * 7)"
+    "GDScript": "print(6 * 7)",
+    "HyperTalk": "answer 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2402,7 +2420,8 @@ c 'orld';</code></pre>
     "Lean": "IO.println (\"hello world\".length)",
     "Pony": "env.out.print(\"hello world\".size().string())",
     "Ceylon": "print(\"hello world\".size);",
-    "GDScript": "print(\"hello world\".length())"
+    "GDScript": "print(\"hello world\".length())",
+    "HyperTalk": "answer the length of \"hello world\""
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2499,7 +2518,8 @@ c 'orld';</code></pre>
     "Lean": "def main : IO Unit := do\n  let name <- (<- IO.getStdin).getLine\n  IO.println s!\"hello {name.trim}\"",
     "Pony": "env.input(object iso is InputNotify\n  fun ref apply(data: Array[U8] iso) =>\n    env.out.print(\"hello \" + String.from_array(consume data))\nend)",
     "Ceylon": "print(\"hello \" + (process.readLine() else \"\"));",
-    "GDScript": "print(\"hello \", OS.read_string_from_stdin().strip_edges())"
+    "GDScript": "print(\"hello \", OS.read_string_from_stdin().strip_edges())",
+    "HyperTalk": "ask \"name?\"\nanswer \"hello\" && it"
   };
   var nones = {
     "Python": "None",
@@ -2596,7 +2616,8 @@ c 'orld';</code></pre>
     "Lean": "none",
     "Pony": "None",
     "Ceylon": "null",
-    "GDScript": "null"
+    "GDScript": "null",
+    "HyperTalk": "empty"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2693,7 +2714,8 @@ c 'orld';</code></pre>
     "Lean": "IO.println (\"hello \" ++ \"world\")",
     "Pony": "env.out.print(\"hello \" + \"world\")",
     "Ceylon": "print(\"hello \" + \"world\");",
-    "GDScript": "print(\"hello \" + \"world\")"
+    "GDScript": "print(\"hello \" + \"world\")",
+    "HyperTalk": "answer \"hello \" & \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2753,7 +2775,8 @@ c 'orld';</code></pre>
     "Lean": "Lean_(proof_assistant)",
     "Pony": "Pony_(programming_language)",
     "Ceylon": "Ceylon_(programming_language)",
-    "GDScript": "Godot_(game_engine)"
+    "GDScript": "Godot_(game_engine)",
+    "HyperTalk": "HyperTalk"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -3176,6 +3199,7 @@ c 'orld';</code></pre>
     "HTML": "a browser opens, with hello world as its heading",
     "TeX": "hello.pdf, a single page that says hello world",
     "AppleScript": "a dialog box opens, saying hello world, with Cancel and OK to press",
+    "HyperTalk": "a dialog box opens, saying hello world, with OK to press",
     "Elm": "index.html, a web page that says hello world"
   };
   function printed(name) {
