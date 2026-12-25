@@ -736,7 +736,8 @@ c 'orld';</code></pre>
     ["ABC", "WRITE \"hello world\" /"],
     ["SETL", "print(\"hello world\");"],
     ["AppleScript", "display dialog \"hello world\""],
-    ["Factor", "\"hello world\" print"]
+    ["Factor", "\"hello world\" print"],
+    ["Haxe", "Sys.println(\"hello world\");"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -777,7 +778,8 @@ c 'orld';</code></pre>
     "ABC": "WRITE \"hello world\" /",
     "SETL": "program hello;\n  print(\"hello world\");\nend program;",
     "AppleScript": "display dialog \"hello world\"",
-    "Factor": "USE: io\n\n\"hello world\" print"
+    "Factor": "USE: io\n\n\"hello world\" print",
+    "Haxe": "class Hello {\n    static function main() {\n        Sys.println(\"hello world\");\n    }\n}"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -862,7 +864,8 @@ c 'orld';</code></pre>
     "ABC": "abc hello.abc",
     "SETL": "setl hello.setl",
     "AppleScript": "osascript hello.applescript",
-    "Factor": "factor hello.factor"
+    "Factor": "factor hello.factor",
+    "Haxe": "haxe --run Hello.hx"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -902,7 +905,8 @@ c 'orld';</code></pre>
     "ABC": 1987,
     "SETL": 1969,
     "AppleScript": 1993,
-    "Factor": 2003
+    "Factor": 2003,
+    "Haxe": 2005
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1035,7 +1039,8 @@ c 'orld';</code></pre>
     "ABC": "Lambert Meertens, Leo Geurts and Steven Pemberton at CWI in Amsterdam, where Guido van Rossum spent some years as a programmer on the team",
     "SETL": "Jack Schwartz at the Courant Institute of New York University, a mathematician who wanted programs written the way mathematics is",
     "AppleScript": "a team at Apple that included William Cook, Warren Harris, Kurt Piersol and Jens Alfke",
-    "Factor": "Slava Pestov, joined in time by Doug Coleman, Daniel Ehrenberg, Joe Groff, John Benediktsson and others"
+    "Factor": "Slava Pestov, joined in time by Doug Coleman, Daniel Ehrenberg, Joe Groff, John Benediktsson and others",
+    "Haxe": "Nicolas Cannasse at Motion Twin, a games studio in Bordeaux, and since 2012 the Haxe Foundation"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1120,7 +1125,8 @@ c 'orld';</code></pre>
     "ABC": "a language for beginners meant to take the place of BASIC, with blocks marked by indentation alone, five kinds of value and no declarations, numbers that stay exact however large they grow, and an environment that keeps your work without your ever saving a file",
     "SETL": "a language built on the set theory of the mathematician, with sets, tuples and maps as its values and the set-builder notation of a textbook, written as it would be on a blackboard, as the way to make them",
     "AppleScript": "a scripting language written to read like English, in the mould of HyperCard's HyperTalk, made so that people who are not programmers could tell the applications on a Macintosh what to do and have one of them work with another",
-    "Factor": "a stack language in the line of Forth, where a program is a row of words that each take their arguments from a stack and leave their results on it, grown up with objects, garbage collection, quotations to pass code around and an optimizing compiler"
+    "Factor": "a stack language in the line of Forth, where a program is a row of words that each take their arguments from a stack and leave their results on it, grown up with objects, garbage collection, quotations to pass code around and an optimizing compiler",
+    "Haxe": "one language written once and compiled into many others, JavaScript, C++, C#, Java, Python, Lua and PHP among them, so that the same code can run in the browser, on the server, on a phone and on a games console"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1205,7 +1211,8 @@ c 'orld';</code></pre>
     "ABC": "few places for long, and in Python: Guido van Rossum, who had worked on it, kept its indentation, its colons and its high-level built-in types, and set out to mend what he thought had held it back",
     "SETL": "the first validated Ada compiler, NYU's Ada/Ed, which was written in it, and in ABC, whose designer Lambert Meertens had spent a year with the SETL group, and so in Python",
     "AppleScript": "every Mac since System 7, in the publishing workflows that drove QuarkXPress and Photoshop through the night, and behind Automator and the scripts people still keep to tidy their files, mail and music",
-    "Factor": "a game its author was writing in Java, which it began as the scripting language for, and now in its own web framework, Furnace, which serves the Factor website and the concatenative.org wiki"
+    "Factor": "a game its author was writing in Java, which it began as the scripting language for, and now in its own web framework, Furnace, which serves the Factor website and the concatenative.org wiki",
+    "Haxe": "the games Dead Cells, Northgard, Papers, Please and Dicey Dungeons, and in Friday Night Funkin', built on the HaxeFlixel engine"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1290,7 +1297,8 @@ c 'orld';</code></pre>
     "ABC": "as simple as ABC; while it was being designed it went by the working title B, no relation to Ken Thompson's",
     "SETL": "SET Language, for the sets it is built on",
     "AppleScript": "Apple's language for scripts; it was built to come in dialects, and for a few years could be written in French or Japanese as well as English",
-    "Factor": "factoring, most likely, the stack programmer's word for breaking a definition into smaller ones until each does one thing"
+    "Factor": "factoring, most likely, the stack programmer's word for breaking a definition into smaller ones until each does one thing",
+    "Haxe": "nothing in particular; its author wanted something short with an X in it, wrote it haXe until 2012, and says it like hex"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1375,7 +1383,8 @@ c 'orld';</code></pre>
     "ABC": "statically typed, and interpreted, with every type worked out from how a name is used and none ever declared",
     "SETL": "dynamically typed, and compiled to code for a small machine of its own that an interpreter then runs",
     "AppleScript": "dynamically typed, and compiled to bytecode that the system runs, with most of the work done by sending messages called Apple events to other applications",
-    "Factor": "dynamically typed, and compiled to machine code inside a live image, with a quick compiler for the code you have just typed and an optimizing one for the rest"
+    "Factor": "dynamically typed, and compiled to machine code inside a live image, with a quick compiler for the code you have just typed and an optimizing one for the rest",
+    "Haxe": "statically typed with the types inferred, and compiled to the source code of other languages, or to bytecode for its own HashLink virtual machine"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1450,7 +1459,8 @@ c 'orld';</code></pre>
     "ABC": ["ALGOL", "SETL"],
     "SETL": ["ALGOL"],
     "AppleScript": ["Self"],
-    "Factor": ["Forth", "Lisp", "Self"]
+    "Factor": ["Forth", "Lisp", "Self"],
+    "Haxe": ["JavaScript", "OCaml", "Java"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1495,7 +1505,8 @@ c 'orld';</code></pre>
     "ABC": "\\ like this",
     "SETL": "-- like this",
     "AppleScript": "-- like this",
-    "Factor": "! like this"
+    "Factor": "! like this",
+    "Haxe": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1580,7 +1591,8 @@ c 'orld';</code></pre>
     "ABC": "FOR i IN {1..3}: WRITE i /",
     "SETL": "for i in [1..3] loop print(i); end loop;",
     "AppleScript": "repeat with i from 1 to 3\n    display dialog i\nend repeat",
-    "Factor": "3 [ 1 + . ] each-integer"
+    "Factor": "3 [ 1 + . ] each-integer",
+    "Haxe": "for (i in 1...4) Sys.println(i);"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1665,7 +1677,8 @@ c 'orld';</code></pre>
     "ABC": "HOW TO GREET name: WRITE \"hello \" ^ name /",
     "SETL": "proc greet(name); print(\"hello\", name); end proc;",
     "AppleScript": "on greet(name)\n    display dialog \"hello \" & name\nend greet",
-    "Factor": ": greet ( name -- ) \"hello \" prepend print ;"
+    "Factor": ": greet ( name -- ) \"hello \" prepend print ;",
+    "Haxe": "function greet(name:String) { Sys.println(\"hello \" + name); }"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1750,7 +1763,8 @@ c 'orld';</code></pre>
     "ABC": "PUT 10 IN n",
     "SETL": "n := 10;",
     "AppleScript": "set n to 10",
-    "Factor": "SYMBOL: n\n10 n set"
+    "Factor": "SYMBOL: n\n10 n set",
+    "Haxe": "var n = 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1835,7 +1849,8 @@ c 'orld';</code></pre>
     "ABC": "PUT {1; 2; 3} IN xs",
     "SETL": "xs := [1, 2, 3];",
     "AppleScript": "set xs to {1, 2, 3}",
-    "Factor": "CONSTANT: xs { 1 2 3 }"
+    "Factor": "CONSTANT: xs { 1 2 3 }",
+    "Haxe": "var xs = [1, 2, 3];"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1920,7 +1935,8 @@ c 'orld';</code></pre>
     "ABC": "SELECT:\n    n > 9: WRITE \"big\" /\n    ELSE: WRITE \"small\" /",
     "SETL": "print(if n > 9 then \"big\" else \"small\" end if);",
     "AppleScript": "if n > 9 then\n    display dialog \"big\"\nelse\n    display dialog \"small\"\nend if",
-    "Factor": "n get 9 > \"big\" \"small\" ? print"
+    "Factor": "n get 9 > \"big\" \"small\" ? print",
+    "Haxe": "Sys.println(n > 9 ? \"big\" : \"small\");"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2005,7 +2021,8 @@ c 'orld';</code></pre>
     "ABC": "WRITE upper \"hello world\" /",
     "SETL": "print(to_upper(\"hello world\"));",
     "AppleScript": "display dialog (do shell script \"echo hello world | tr a-z A-Z\")",
-    "Factor": "\"hello world\" >upper print"
+    "Factor": "\"hello world\" >upper print",
+    "Haxe": "Sys.println(\"hello world\".toUpperCase());"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2090,7 +2107,8 @@ c 'orld';</code></pre>
     "ABC": "WRITE 6 * 7 /",
     "SETL": "print(6 * 7);",
     "AppleScript": "display dialog 6 * 7",
-    "Factor": "6 7 * ."
+    "Factor": "6 7 * .",
+    "Haxe": "Sys.println(6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2175,7 +2193,8 @@ c 'orld';</code></pre>
     "ABC": "WRITE #\"hello world\" /",
     "SETL": "print(#\"hello world\");",
     "AppleScript": "display dialog (length of \"hello world\")",
-    "Factor": "\"hello world\" length ."
+    "Factor": "\"hello world\" length .",
+    "Haxe": "Sys.println(\"hello world\".length);"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2260,7 +2279,8 @@ c 'orld';</code></pre>
     "ABC": "READ name RAW\nWRITE \"hello \" ^ name /",
     "SETL": "get(name); print(\"hello\", name);",
     "AppleScript": "display dialog \"name?\" default answer \"\"\ndisplay dialog \"hello \" & text returned of result",
-    "Factor": "\"hello \" readln append print"
+    "Factor": "\"hello \" readln append print",
+    "Haxe": "Sys.println(\"hello \" + Sys.stdin().readLine());"
   };
   var nones = {
     "Python": "None",
@@ -2345,7 +2365,8 @@ c 'orld';</code></pre>
     "ABC": "\"\"",
     "SETL": "om",
     "AppleScript": "missing value",
-    "Factor": "f"
+    "Factor": "f",
+    "Haxe": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2430,7 +2451,8 @@ c 'orld';</code></pre>
     "ABC": "WRITE \"hello \" ^ \"world\" /",
     "SETL": "print(\"hello \" + \"world\");",
     "AppleScript": "display dialog \"hello \" & \"world\"",
-    "Factor": "\"hello \" \"world\" append print"
+    "Factor": "\"hello \" \"world\" append print",
+    "Haxe": "Sys.println(\"hello \" + \"world\");"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2478,7 +2500,8 @@ c 'orld';</code></pre>
     "ABC": "ABC_(programming_language)",
     "SETL": "SETL",
     "AppleScript": "AppleScript",
-    "Factor": "Factor_(programming_language)"
+    "Factor": "Factor_(programming_language)",
+    "Haxe": "Haxe"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
