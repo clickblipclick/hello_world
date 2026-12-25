@@ -746,7 +746,8 @@ c 'orld';</code></pre>
     ["Gleam", "io.println(\"hello world\")"],
     ["PureScript", "log \"hello world\""],
     ["Lean", "IO.println \"hello world\""],
-    ["Pony", "env.out.print(\"hello world\")"]
+    ["Pony", "env.out.print(\"hello world\")"],
+    ["Ceylon", "print(\"hello world\");"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -795,7 +796,8 @@ c 'orld';</code></pre>
     "Gleam": "import gleam/io\n\npub fn main() {\n  io.println(\"hello world\")\n}",
     "PureScript": "module Main where\n\nimport Prelude\nimport Effect (Effect)\nimport Effect.Console (log)\n\nmain :: Effect Unit\nmain = log \"hello world\"",
     "Lean": "def main : IO Unit :=\n  IO.println \"hello world\"",
-    "Pony": "actor Main\n  new create(env: Env) =>\n    env.out.print(\"hello world\")"
+    "Pony": "actor Main\n  new create(env: Env) =>\n    env.out.print(\"hello world\")",
+    "Ceylon": "shared void run() {\n    print(\"hello world\");\n}"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -890,7 +892,8 @@ c 'orld';</code></pre>
     "Gleam": "gleam new hello && cp hello.gleam hello/src && cd hello && gleam run",
     "PureScript": "spago init && cp Main.purs src && spago run",
     "Lean": "lean --run hello.lean",
-    "Pony": "mkdir hello && mv hello.pony hello && cd hello && ponyc && ./hello"
+    "Pony": "mkdir hello && mv hello.pony hello && cd hello && ponyc && ./hello",
+    "Ceylon": "mkdir source && mv hello.ceylon source && ceylon compile && ceylon run default"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -940,7 +943,8 @@ c 'orld';</code></pre>
     "Gleam": 2016,
     "PureScript": 2013,
     "Lean": 2013,
-    "Pony": 2015
+    "Pony": 2015,
+    "Ceylon": 2011
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1084,7 +1088,8 @@ c 'orld';</code></pre>
     "Gleam": "Louis Pilfold, who began it as a project of his own and now works on it full time, paid by its sponsors; version 1.0 came out in 2024",
     "PureScript": "Phil Freeman, who began it in 2013 and led it for its first years; a team of volunteers has kept it since",
     "Lean": "Leonardo de Moura, who began it at Microsoft Research in 2013; Lean 4, which he rewrote with Sebastian Ullrich so that most of it is written in Lean itself, was first released in 2021, and a non-profit, the Lean Focused Research Organization, has kept it since 2023",
-    "Pony": "Sylvan Clebsch, who built it at a company called Causality and worked out its type system at Imperial College London with Sophia Drossopoulou; it was opened to the public in 2015, and volunteers keep it now"
+    "Pony": "Sylvan Clebsch, who built it at a company called Causality and worked out its type system at Imperial College London with Sophia Drossopoulou; it was opened to the public in 2015, and volunteers keep it now",
+    "Ceylon": "Gavin King, the author of Hibernate, who led it at Red Hat; it was first shown in 2011, reached version 1.0 in 2013, and was given to the Eclipse Foundation in 2017"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1179,7 +1184,8 @@ c 'orld';</code></pre>
     "Gleam": "a small, friendly functional language with static types for the Erlang virtual machine, which brings a compiler that catches mistakes early to the platform Erlang and Elixir built for staying up, and can be compiled to JavaScript as well",
     "PureScript": "a purely functional language in the manner of Haskell that compiles to JavaScript a person can read, strict where Haskell is lazy, made to bring Haskell's types to the browser without bringing a heavy runtime along",
     "Lean": "a proof assistant and a functional programming language in one, where a mathematical statement can be written down as a type and its proof as a program, and a small kernel checks every step, so that a theorem proved in it is as sure as the kernel is",
-    "Pony": "an object-oriented language built on actors, each with its own state and its own queue of messages, where the type of every reference says who else may read or write the thing it points to, so that a program with a data race in it does not compile"
+    "Pony": "an object-oriented language built on actors, each with its own state and its own queue of messages, where the type of every reference says who else may read or write the thing it points to, so that a program with a data race in it does not compile",
+    "Ceylon": "an object-oriented language for the Java virtual machine and for JavaScript, built around union and intersection types, written A|B and A&B, where a value that might be missing has a type that says so, and modules are part of the language rather than left to a build tool"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1274,7 +1280,8 @@ c 'orld';</code></pre>
     "Gleam": "web servers written with Wisp and web pages written with Lustre, a framework in the manner of Elm, and running in the same systems as Erlang and Elixir code, which it can call and be called by",
     "PureScript": "web front ends built with its libraries Halogen and React Basic, at companies such as Lumi and Awake Security, and in the book PureScript by Example, which its author wrote to teach it",
     "Lean": "mathlib, a library of more than a million lines of mathematics checked by machine, in the Liquid Tensor Experiment, which verified a proof by Peter Scholze that he was not sure of himself, and at Amazon, to prove things about its Cedar policy language",
-    "Pony": "Wallaroo, an engine for processing streams of data that Wallaroo Labs wrote in it, and in the thinking behind Project Verona at Microsoft Research, where its designer went on to work"
+    "Pony": "Wallaroo, an engine for processing streams of data that Wallaroo Labs wrote in it, and in the thinking behind Project Verona at Microsoft Research, where its designer went on to work",
+    "Ceylon": "few places now: it never drew many people away from Java, and Kotlin, first shown the same year, took the place it had aimed for"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1369,7 +1376,8 @@ c 'orld';</code></pre>
     "Gleam": "the word for a small bright light, it seems; its mascot is Lucy, a pink starfish that glows",
     "PureScript": "pure, for purely functional, and script, for the JavaScript it compiles to",
     "Lean": "the plain word, it seems, for something spare, as the small kernel that checks every proof was meant to be",
-    "Pony": "the old answer to a long list of wishes, \u201cand I want a pony\u201d, which is what a friend said when Clebsch told him everything a language ought to have"
+    "Pony": "the old answer to a long list of wishes, \u201cand I want a pony\u201d, which is what a friend said when Clebsch told him everything a language ought to have",
+    "Ceylon": "the old name of Sri Lanka, an island known for tea, as Java is an island known for coffee"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1464,7 +1472,8 @@ c 'orld';</code></pre>
     "Gleam": "statically typed with the types inferred, with no null, no exceptions and no loops but recursion, and compiled to Erlang or to JavaScript",
     "PureScript": "statically typed with the types inferred, purely functional and strictly evaluated, and compiled to JavaScript, with records whose fields are tracked by row types",
     "Lean": "statically typed with dependent types, where a proposition is a type and a proof is a value of it, purely functional and strictly evaluated, and compiled through C to machine code",
-    "Pony": "statically typed, with reference capabilities such as iso, val and ref that say what may be shared between actors, garbage collected one actor at a time with no pause for the whole program, and compiled ahead of time through LLVM"
+    "Pony": "statically typed, with reference capabilities such as iso, val and ref that say what may be shared between actors, garbage collected one actor at a time with no pause for the whole program, and compiled ahead of time through LLVM",
+    "Ceylon": "statically typed, with union and intersection types and null kept apart by the type system, garbage collected, and compiled to bytecode for the JVM or to JavaScript"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1549,7 +1558,8 @@ c 'orld';</code></pre>
     "Gleam": ["Erlang", "Elixir", "Elm", "Rust", "OCaml", "Go", "JavaScript"],
     "PureScript": ["Haskell", "JavaScript", "Elm", "F#", "OCaml", "ML"],
     "Lean": ["ML", "Haskell"],
-    "Pony": ["Erlang"]
+    "Pony": ["Erlang"],
+    "Ceylon": ["Java", "Scala", "Smalltalk", "ML", "Lisp"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1604,7 +1614,8 @@ c 'orld';</code></pre>
     "Gleam": "// like this",
     "PureScript": "-- like this",
     "Lean": "-- like this",
-    "Pony": "// like this"
+    "Pony": "// like this",
+    "Ceylon": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1699,7 +1710,8 @@ c 'orld';</code></pre>
     "Gleam": "list.each([1, 2, 3], fn(i) { io.println(int.to_string(i)) })",
     "PureScript": "main = for_ (1 .. 3) logShow",
     "Lean": "def main : IO Unit := do\n  for i in [1, 2, 3] do IO.println i",
-    "Pony": "for i in Range(1, 4) do\n  env.out.print(i.string())\nend"
+    "Pony": "for i in Range(1, 4) do\n  env.out.print(i.string())\nend",
+    "Ceylon": "for (i in 1..3) {\n    print(i);\n}"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1794,7 +1806,8 @@ c 'orld';</code></pre>
     "Gleam": "fn greet(name) { io.println(\"hello \" <> name) }",
     "PureScript": "greet :: String -> Effect Unit\ngreet name = log (\"hello \" <> name)",
     "Lean": "def greet (name : String) : IO Unit :=\n  IO.println s!\"hello {name}\"",
-    "Pony": "fun greet(env: Env, name: String) =>\n  env.out.print(\"hello \" + name)"
+    "Pony": "fun greet(env: Env, name: String) =>\n  env.out.print(\"hello \" + name)",
+    "Ceylon": "void greet(String name) {\n    print(\"hello ``name``\");\n}"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1889,7 +1902,8 @@ c 'orld';</code></pre>
     "Gleam": "let n = 10",
     "PureScript": "n :: Int\nn = 10",
     "Lean": "def n : Nat := 10",
-    "Pony": "let n: U32 = 10"
+    "Pony": "let n: U32 = 10",
+    "Ceylon": "Integer n = 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1984,7 +1998,8 @@ c 'orld';</code></pre>
     "Gleam": "let xs = [1, 2, 3]",
     "PureScript": "xs :: Array Int\nxs = [1, 2, 3]",
     "Lean": "def xs : List Nat := [1, 2, 3]",
-    "Pony": "let xs: Array[U32] = [1; 2; 3]"
+    "Pony": "let xs: Array[U32] = [1; 2; 3]",
+    "Ceylon": "Integer[] xs = [1, 2, 3];"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2079,7 +2094,8 @@ c 'orld';</code></pre>
     "Gleam": "io.println(case n > 9 {\n  True -> \"big\"\n  False -> \"small\"\n})",
     "PureScript": "main = log (if n > 9 then \"big\" else \"small\")",
     "Lean": "IO.println (if n > 9 then \"big\" else \"small\")",
-    "Pony": "env.out.print(if n > 9 then \"big\" else \"small\" end)"
+    "Pony": "env.out.print(if n > 9 then \"big\" else \"small\" end)",
+    "Ceylon": "print(if (n > 9) then \"big\" else \"small\");"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2174,7 +2190,8 @@ c 'orld';</code></pre>
     "Gleam": "io.println(string.uppercase(\"hello world\"))",
     "PureScript": "main = log (toUpper \"hello world\")",
     "Lean": "IO.println (\"hello world\".toUpper)",
-    "Pony": "env.out.print(\"hello world\".upper())"
+    "Pony": "env.out.print(\"hello world\".upper())",
+    "Ceylon": "print(\"hello world\".uppercased);"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2269,7 +2286,8 @@ c 'orld';</code></pre>
     "Gleam": "io.println(int.to_string(6 * 7))",
     "PureScript": "main = logShow (6 * 7)",
     "Lean": "IO.println (6 * 7)",
-    "Pony": "env.out.print((U32(6) * 7).string())"
+    "Pony": "env.out.print((U32(6) * 7).string())",
+    "Ceylon": "print(6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2364,7 +2382,8 @@ c 'orld';</code></pre>
     "Gleam": "io.println(int.to_string(string.length(\"hello world\")))",
     "PureScript": "main = logShow (length \"hello world\")",
     "Lean": "IO.println (\"hello world\".length)",
-    "Pony": "env.out.print(\"hello world\".size().string())"
+    "Pony": "env.out.print(\"hello world\".size().string())",
+    "Ceylon": "print(\"hello world\".size);"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2459,7 +2478,8 @@ c 'orld';</code></pre>
     "Gleam": "let assert Ok(name) = input.input(\"\")\nio.println(\"hello \" <> string.trim(name))",
     "PureScript": "main = window >>= prompt \"\" >>= \\name -> log (\"hello \" <> fromMaybe \"\" name)",
     "Lean": "def main : IO Unit := do\n  let name <- (<- IO.getStdin).getLine\n  IO.println s!\"hello {name.trim}\"",
-    "Pony": "env.input(object iso is InputNotify\n  fun ref apply(data: Array[U8] iso) =>\n    env.out.print(\"hello \" + String.from_array(consume data))\nend)"
+    "Pony": "env.input(object iso is InputNotify\n  fun ref apply(data: Array[U8] iso) =>\n    env.out.print(\"hello \" + String.from_array(consume data))\nend)",
+    "Ceylon": "print(\"hello \" + (process.readLine() else \"\"));"
   };
   var nones = {
     "Python": "None",
@@ -2554,7 +2574,8 @@ c 'orld';</code></pre>
     "Gleam": "None",
     "PureScript": "Nothing",
     "Lean": "none",
-    "Pony": "None"
+    "Pony": "None",
+    "Ceylon": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2649,7 +2670,8 @@ c 'orld';</code></pre>
     "Gleam": "io.println(\"hello \" <> \"world\")",
     "PureScript": "main = log (\"hello \" <> \"world\")",
     "Lean": "IO.println (\"hello \" ++ \"world\")",
-    "Pony": "env.out.print(\"hello \" + \"world\")"
+    "Pony": "env.out.print(\"hello \" + \"world\")",
+    "Ceylon": "print(\"hello \" + \"world\");"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2707,7 +2729,8 @@ c 'orld';</code></pre>
     "Gleam": "Gleam_(programming_language)",
     "PureScript": "PureScript",
     "Lean": "Lean_(proof_assistant)",
-    "Pony": "Pony_(programming_language)"
+    "Pony": "Pony_(programming_language)",
+    "Ceylon": "Ceylon_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
