@@ -733,7 +733,8 @@ c 'orld';</code></pre>
     ["Rebol", "print \"hello world\""],
     ["Mathematica", "Print[\"hello world\"]"],
     ["Io", "\"hello world\" println"],
-    ["ABC", "WRITE \"hello world\" /"]
+    ["ABC", "WRITE \"hello world\" /"],
+    ["SETL", "print(\"hello world\");"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -771,7 +772,8 @@ c 'orld';</code></pre>
     "Rebol": "REBOL [Title: \"hello\"]\nprint \"hello world\"",
     "Mathematica": "Print[\"hello world\"]",
     "Io": "\"hello world\" println",
-    "ABC": "WRITE \"hello world\" /"
+    "ABC": "WRITE \"hello world\" /",
+    "SETL": "program hello;\n  print(\"hello world\");\nend program;"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -853,7 +855,8 @@ c 'orld';</code></pre>
     "Rebol": "rebol -q hello.r",
     "Mathematica": "wolframscript -file hello.wl",
     "Io": "io hello.io",
-    "ABC": "abc hello.abc"
+    "ABC": "abc hello.abc",
+    "SETL": "setl hello.setl"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -890,7 +893,8 @@ c 'orld';</code></pre>
     "Rebol": 1997,
     "Mathematica": 1988,
     "Io": 2002,
-    "ABC": 1987
+    "ABC": 1987,
+    "SETL": 1969
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1020,7 +1024,8 @@ c 'orld';</code></pre>
     "Rebol": "Carl Sassenrath, who had written the multitasking kernel of the Commodore Amiga a decade before",
     "Mathematica": "Stephen Wolfram, with Theodore Gray, Jerry Keiper, Roman Maeder and others at Wolfram Research",
     "Io": "Steve Dekorte",
-    "ABC": "Lambert Meertens, Leo Geurts and Steven Pemberton at CWI in Amsterdam, where Guido van Rossum spent some years as a programmer on the team"
+    "ABC": "Lambert Meertens, Leo Geurts and Steven Pemberton at CWI in Amsterdam, where Guido van Rossum spent some years as a programmer on the team",
+    "SETL": "Jack Schwartz at the Courant Institute of New York University, a mathematician who wanted programs written the way mathematics is"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1102,7 +1107,8 @@ c 'orld';</code></pre>
     "Rebol": "a small language for sending data and code between machines, where a program is itself a block of data and dates, money, files, web addresses and email addresses can all be written straight into it",
     "Mathematica": "a system for doing mathematics by computer, in symbols as readily as in numbers, where everything from a formula to a picture is an expression and a program is a set of rules for rewriting them",
     "Io": "a tiny prototype-based language where everything is an object and everything happens by sending messages, if and for included, and where a program is a tree of messages that it can look at and rewrite as it runs",
-    "ABC": "a language for beginners meant to take the place of BASIC, with blocks marked by indentation alone, five kinds of value and no declarations, numbers that stay exact however large they grow, and an environment that keeps your work without your ever saving a file"
+    "ABC": "a language for beginners meant to take the place of BASIC, with blocks marked by indentation alone, five kinds of value and no declarations, numbers that stay exact however large they grow, and an environment that keeps your work without your ever saving a file",
+    "SETL": "a language built on the set theory of the mathematician, with sets, tuples and maps as its values and the set-builder notation of a textbook, written as it would be on a blackboard, as the way to make them"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1184,7 +1190,8 @@ c 'orld';</code></pre>
     "Rebol": "scripts and small tools kept going by a devoted community, in Red, the open-source language made in its image, and in JSON, which Douglas Crockford has said took its cue from Rebol's way of writing data down",
     "Mathematica": "physics and mathematics departments, in Wolfram Alpha, which is written in it, and in the notebook, the mix of text, code and results in one document that it shipped with and Jupyter later spread everywhere",
     "Io": "Bruce Tate's book Seven Languages in Seven Weeks, which gave it a week of its own, and in Ioke and Potion, small languages made in its image",
-    "ABC": "few places for long, and in Python: Guido van Rossum, who had worked on it, kept its indentation, its colons and its high-level built-in types, and set out to mend what he thought had held it back"
+    "ABC": "few places for long, and in Python: Guido van Rossum, who had worked on it, kept its indentation, its colons and its high-level built-in types, and set out to mend what he thought had held it back",
+    "SETL": "the first validated Ada compiler, NYU's Ada/Ed, which was written in it, and in ABC, whose designer Lambert Meertens had spent a year with the SETL group, and so in Python"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1266,7 +1273,8 @@ c 'orld';</code></pre>
     "Rebol": "Relative Expression-Based Object Language, said like rebel",
     "Mathematica": "mathematics in Latin dress, a name Steve Jobs suggested; the language underneath has been called the Wolfram Language since 2013",
     "Io": "the letters I and O, a name as small as the language, shared with a moon of Jupiter and with the usual shorthand for input and output",
-    "ABC": "as simple as ABC; while it was being designed it went by the working title B, no relation to Ken Thompson's"
+    "ABC": "as simple as ABC; while it was being designed it went by the working title B, no relation to Ken Thompson's",
+    "SETL": "SET Language, for the sets it is built on"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1348,7 +1356,8 @@ c 'orld';</code></pre>
     "Rebol": "dynamically typed, and interpreted, with dozens of kinds of value built in",
     "Mathematica": "dynamically typed, and interpreted, by rewriting expressions with rules until nothing changes",
     "Io": "dynamically typed, and interpreted, with new objects made by cloning old ones, and coroutines and actors built in",
-    "ABC": "statically typed, and interpreted, with every type worked out from how a name is used and none ever declared"
+    "ABC": "statically typed, and interpreted, with every type worked out from how a name is used and none ever declared",
+    "SETL": "dynamically typed, and compiled to code for a small machine of its own that an interpreter then runs"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1420,7 +1429,8 @@ c 'orld';</code></pre>
     "Rebol": ["Lisp", "Forth", "Logo", "Self"],
     "Mathematica": ["Lisp", "APL", "C", "Prolog"],
     "Io": ["Smalltalk", "Self", "Lisp", "Lua"],
-    "ABC": ["ALGOL"]
+    "ABC": ["ALGOL", "SETL"],
+    "SETL": ["ALGOL"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1462,7 +1472,8 @@ c 'orld';</code></pre>
     "Rebol": "; like this",
     "Mathematica": "(* like this *)",
     "Io": "// like this",
-    "ABC": "\\ like this"
+    "ABC": "\\ like this",
+    "SETL": "-- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1544,7 +1555,8 @@ c 'orld';</code></pre>
     "Rebol": "repeat i 3 [print i]",
     "Mathematica": "Do[Print[i], {i, 3}]",
     "Io": "for(i, 1, 3, i println)",
-    "ABC": "FOR i IN {1..3}: WRITE i /"
+    "ABC": "FOR i IN {1..3}: WRITE i /",
+    "SETL": "for i in [1..3] loop print(i); end loop;"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1626,7 +1638,8 @@ c 'orld';</code></pre>
     "Rebol": "greet: func [name] [print [\"hello\" name]]",
     "Mathematica": "greet[name_] := Print[\"hello \", name]",
     "Io": "greet := method(name, (\"hello \" .. name) println)",
-    "ABC": "HOW TO GREET name: WRITE \"hello \" ^ name /"
+    "ABC": "HOW TO GREET name: WRITE \"hello \" ^ name /",
+    "SETL": "proc greet(name); print(\"hello\", name); end proc;"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1708,7 +1721,8 @@ c 'orld';</code></pre>
     "Rebol": "n: 10",
     "Mathematica": "n = 10",
     "Io": "n := 10",
-    "ABC": "PUT 10 IN n"
+    "ABC": "PUT 10 IN n",
+    "SETL": "n := 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1790,7 +1804,8 @@ c 'orld';</code></pre>
     "Rebol": "xs: [1 2 3]",
     "Mathematica": "xs = {1, 2, 3}",
     "Io": "xs := list(1, 2, 3)",
-    "ABC": "PUT {1; 2; 3} IN xs"
+    "ABC": "PUT {1; 2; 3} IN xs",
+    "SETL": "xs := [1, 2, 3];"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1872,7 +1887,8 @@ c 'orld';</code></pre>
     "Rebol": "print either n > 9 [\"big\"] [\"small\"]",
     "Mathematica": "Print[If[n > 9, \"big\", \"small\"]]",
     "Io": "if(n > 9, \"big\", \"small\") println",
-    "ABC": "SELECT:\n    n > 9: WRITE \"big\" /\n    ELSE: WRITE \"small\" /"
+    "ABC": "SELECT:\n    n > 9: WRITE \"big\" /\n    ELSE: WRITE \"small\" /",
+    "SETL": "print(if n > 9 then \"big\" else \"small\" end if);"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1954,7 +1970,8 @@ c 'orld';</code></pre>
     "Rebol": "print uppercase \"hello world\"",
     "Mathematica": "Print[ToUpperCase[\"hello world\"]]",
     "Io": "\"hello world\" asUppercase println",
-    "ABC": "WRITE upper \"hello world\" /"
+    "ABC": "WRITE upper \"hello world\" /",
+    "SETL": "print(to_upper(\"hello world\"));"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2036,7 +2053,8 @@ c 'orld';</code></pre>
     "Rebol": "print 6 * 7",
     "Mathematica": "Print[6 * 7]",
     "Io": "(6 * 7) println",
-    "ABC": "WRITE 6 * 7 /"
+    "ABC": "WRITE 6 * 7 /",
+    "SETL": "print(6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2118,7 +2136,8 @@ c 'orld';</code></pre>
     "Rebol": "print length? \"hello world\"",
     "Mathematica": "Print[StringLength[\"hello world\"]]",
     "Io": "\"hello world\" size println",
-    "ABC": "WRITE #\"hello world\" /"
+    "ABC": "WRITE #\"hello world\" /",
+    "SETL": "print(#\"hello world\");"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2200,7 +2219,8 @@ c 'orld';</code></pre>
     "Rebol": "print [\"hello\" input]",
     "Mathematica": "Print[\"hello \", InputString[]]",
     "Io": "(\"hello \" .. File standardInput readLine) println",
-    "ABC": "READ name RAW\nWRITE \"hello \" ^ name /"
+    "ABC": "READ name RAW\nWRITE \"hello \" ^ name /",
+    "SETL": "get(name); print(\"hello\", name);"
   };
   var nones = {
     "Python": "None",
@@ -2282,7 +2302,8 @@ c 'orld';</code></pre>
     "Rebol": "none",
     "Mathematica": "Null",
     "Io": "nil",
-    "ABC": "\"\""
+    "ABC": "\"\"",
+    "SETL": "om"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2364,7 +2385,8 @@ c 'orld';</code></pre>
     "Rebol": "print join \"hello \" \"world\"",
     "Mathematica": "Print[\"hello \" <> \"world\"]",
     "Io": "(\"hello \" .. \"world\") println",
-    "ABC": "WRITE \"hello \" ^ \"world\" /"
+    "ABC": "WRITE \"hello \" ^ \"world\" /",
+    "SETL": "print(\"hello \" + \"world\");"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2409,7 +2431,8 @@ c 'orld';</code></pre>
     "Rebol": "Rebol",
     "Mathematica": "Wolfram_Language",
     "Io": "Io_(programming_language)",
-    "ABC": "ABC_(programming_language)"
+    "ABC": "ABC_(programming_language)",
+    "SETL": "SETL"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
