@@ -756,7 +756,8 @@ c 'orld';</code></pre>
     ["Hack", "echo \"hello world\\n\";"],
     ["Scratch", "say [hello world]"],
     ["jq", "\"hello world\""],
-    ["Janet", "(print \"hello world\")"]
+    ["Janet", "(print \"hello world\")"],
+    ["Nix", "\"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -915,7 +916,8 @@ c 'orld';</code></pre>
     "Hack": "hhvm hello.hack",
     "Scratch": "# snap the blocks in hello.scratch together at scratch.mit.edu, then click the green flag",
     "jq": "jq -rn -f hello.jq",
-    "Janet": "janet hello.janet"
+    "Janet": "janet hello.janet",
+    "Nix": "nix-instantiate --eval hello.nix"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -975,7 +977,8 @@ c 'orld';</code></pre>
     "Hack": 2014,
     "Scratch": 2007,
     "jq": 2012,
-    "Janet": 2017
+    "Janet": 2017,
+    "Nix": 2003
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1131,7 +1134,8 @@ c 'orld';</code></pre>
     "Hack": "Julien Verlaguet, Alok Menghrajani and Drew Paroski, with many others at Facebook, which announced it in March 2014, by which time nearly all of its own PHP had been moved over to it",
     "Scratch": "Mitchel Resnick and the Lifelong Kindergarten group at the MIT Media Lab, with John Maloney as its lead programmer; they began in 2003, working with children at after-school computer clubhouses, and put it on the web in 2007",
     "jq": "Stephen Dolan, who wrote it in 2012 while a graduate student at Cambridge, first in Haskell and then again in C; it went five years without a release before a new group of maintainers took it up and brought out version 1.7 in 2023",
-    "Janet": "Calvin Rose, who began it in 2017, the year after he wrote the first Fennel compiler; this time he made the whole of the language himself, virtual machine and garbage collector included, in C, and has led it since"
+    "Janet": "Calvin Rose, who began it in 2017, the year after he wrote the first Fennel compiler; this time he made the whole of the language himself, virtual machine and garbage collector included, in C, and has led it since",
+    "Nix": "Eelco Dolstra, who began it in 2003 as a doctoral student at Utrecht University and set it out in his 2006 thesis, The Purely Functional Software Deployment Model; that same year Armijn Hemel, a master's student there, used it to build a whole Linux system, which became NixOS"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1236,7 +1240,8 @@ c 'orld';</code></pre>
     "Hack": "PHP with a type checker: Facebook had millions of lines of PHP and could not stop to rewrite them, so it made a language that let types be added one file at a time, and checked them in the moment it takes to save a file",
     "Scratch": "a language with nothing to type wrong: its commands are coloured blocks that are dragged out of a palette and snapped together, shaped so that only the ones that make sense will fit, and what they move is a cat on a stage",
     "jq": "a language for taking JSON apart at the command line: a program is a chain of filters joined by pipes, each handed the value the last one gave, and the shortest program of all is a single dot, which passes its input through untouched",
-    "Janet": "a Lisp small enough to be handed over as one C file and a header, made to be built into other programs or to stand on its own; it has parsing expression grammars where other languages have regular expressions, and can pack a script and its interpreter into a single executable"
+    "Janet": "a Lisp small enough to be handed over as one C file and a header, made to be built into other programs or to stand on its own; it has parsing expression grammars where other languages have regular expressions, and can pack a script and its interpreter into a single executable",
+    "Nix": "a language for describing how software is built: a package is a function from the things it needs to the thing it makes, and because nothing else can reach in, the same expression builds the same result on any machine, with each version kept under its own hash beside the others so that an upgrade can be rolled back"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1341,7 +1346,8 @@ c 'orld';</code></pre>
     "Hack": "Facebook, whose site is tens of millions of lines of it, and Slack, which moved its PHP backend over to it a few years later",
     "Scratch": "school classrooms and code clubs around the world, the first week of Harvard's CS50, and scratch.mit.edu, where more than a hundred million people have signed up and every project shared can be opened, looked inside and remixed",
     "jq": "shell scripts and terminals everywhere, on the far side of a pipe from curl, kubectl or the aws command, picking the one field that was wanted out of a page of JSON",
-    "Janet": "small command-line tools and scripts, programs that want a scripting language inside them, the TIC-80 fantasy console, which took it on beside Lua and Fennel, and Bauble, Ian Henry's playground for drawing three-dimensional shapes in code; Henry also wrote the book Janet for Mortals"
+    "Janet": "small command-line tools and scripts, programs that want a scripting language inside them, the TIC-80 fantasy console, which took it on beside Lua and Fennel, and Bauble, Ian Henry's playground for drawing three-dimensional shapes in code; Henry also wrote the book Janet for Mortals",
+    "Nix": "NixOS, a Linux distribution whose whole configuration is one expression, and Nixpkgs, a collection of more than a hundred thousand packages and among the most active repositories on GitHub; also development environments that are the same on every machine, on Linux and macOS alike"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1446,7 +1452,8 @@ c 'orld';</code></pre>
     "Hack": "hack, the programmer's word for a quick and clever piece of work, which Facebook had made its own: its headquarters stand at 1 Hacker Way; the machine that runs the language is HHVM, the HipHop Virtual Machine",
     "Scratch": "scratching, what a hip-hop DJ does to mix records by moving them back and forth under the needle, because it was made for mixing pictures, sounds and other people's projects into something new",
     "jq": "JSON and query, cut down to a letter each, short enough to type between two pipes; it is written without a capital, and its manual calls it sed for JSON data",
-    "Janet": "Janet, the friendly being in the television comedy The Good Place, who knows nearly everything there is to know and appears the moment her name is called"
+    "Janet": "Janet, the friendly being in the television comedy The Good Place, who knows nearly everything there is to know and appears the moment her name is called",
+    "Nix": "niks, the Dutch for nothing, because a package being built sees nothing that has not been declared as one of its inputs; its logo is a snowflake, nix being Latin for snow"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1551,7 +1558,8 @@ c 'orld';</code></pre>
     "Hack": "gradually typed, with generics, nullable types and async functions; a checker written in OCaml watches the files and reports errors as they are saved, and HHVM compiles them just in time as they run",
     "Scratch": "dynamically typed, with numbers, text and true or false turned into one another as needed, and capital letters counted the same as small ones; every sprite carries its own scripts, which are set off by events and run side by side; the first version was written in Smalltalk, the second in ActionScript and the third in JavaScript",
     "jq": "dynamically typed, with JSON's six kinds of value and no others, and purely functional, with nothing that can be changed once made; an expression may give no results, one or many, and backtracks through them as Icon does; compiled to bytecode for its own small interpreter",
-    "Janet": "dynamically typed, with each data structure in two forms, one that can be changed and one that cannot: arrays and tuples, tables and structs, buffers and strings; compiled to bytecode for a register machine of its own, with a garbage collector, and with fibers for doing several things at once"
+    "Janet": "dynamically typed, with each data structure in two forms, one that can be changed and one that cannot: arrays and tuples, tables and structs, buffers and strings; compiled to bytecode for a register machine of its own, with a garbage collector, and with fibers for doing several things at once",
+    "Nix": "dynamically typed, purely functional and lazy, so that a value is worked out only when something asks for it, which is what lets Nixpkgs be one enormous expression of which only the needed part is ever evaluated; there are no statements, only expressions, and its chief data structure is the attribute set; run by an interpreter written in C++"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1646,7 +1654,8 @@ c 'orld';</code></pre>
     "Hack": ["PHP", "Java", "C#", "OCaml"],
     "Scratch": ["Logo", "Smalltalk"],
     "jq": ["Icon", "Haskell", "Shell", "AWK"],
-    "Janet": ["Lua", "Clojure", "Lisp"]
+    "Janet": ["Lua", "Clojure", "Lisp"],
+    "Nix": ["Haskell"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1711,7 +1720,8 @@ c 'orld';</code></pre>
     "Hack": "// like this",
     "Scratch": "// like this",
     "jq": "# like this",
-    "Janet": "# like this"
+    "Janet": "# like this",
+    "Nix": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1816,7 +1826,8 @@ c 'orld';</code></pre>
     "Hack": "for ($i = 1; $i <= 3; $i++) {\n  echo \"$i\\n\";\n}",
     "Scratch": "set [i v] to (1)\nrepeat (3)\n  say (i) for (1) seconds\n  change [i v] by (1)\nend",
     "jq": "range(1; 4)",
-    "Janet": "(for i 1 4 (print i))"
+    "Janet": "(for i 1 4 (print i))",
+    "Nix": "builtins.genList (i: i + 1) 3"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1921,7 +1932,8 @@ c 'orld';</code></pre>
     "Hack": "function greet(string $name): void {\n  echo \"hello $name\\n\";\n}",
     "Scratch": "define greet (name)\nsay (join [hello ] (name))",
     "jq": "def greet(name): \"hello \\(name)\";",
-    "Janet": "(defn greet [name] (print \"hello \" name))"
+    "Janet": "(defn greet [name] (print \"hello \" name))",
+    "Nix": "let greet = name: \"hello ${name}\"; in greet \"world\""
   };
   var keeps = {
     "Python": "n = 10",
@@ -2026,7 +2038,8 @@ c 'orld';</code></pre>
     "Hack": "$n = 10;",
     "Scratch": "set [n v] to (10)",
     "jq": "10 as $n | $n",
-    "Janet": "(def n 10)"
+    "Janet": "(def n 10)",
+    "Nix": "let n = 10; in n"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2131,7 +2144,8 @@ c 'orld';</code></pre>
     "Hack": "$xs = vec[1, 2, 3];",
     "Scratch": "add (1) to [xs v]\nadd (2) to [xs v]\nadd (3) to [xs v]",
     "jq": "[1, 2, 3] as $xs | $xs",
-    "Janet": "(def xs @[1 2 3])"
+    "Janet": "(def xs @[1 2 3])",
+    "Nix": "let xs = [ 1 2 3 ]; in xs"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2236,7 +2250,8 @@ c 'orld';</code></pre>
     "Hack": "echo $n > 9 ? \"big\" : \"small\";",
     "Scratch": "if <(n) > (9)> then\n  say [big]\nelse\n  say [small]\nend",
     "jq": "if $n > 9 then \"big\" else \"small\" end",
-    "Janet": "(print (if (> n 9) \"big\" \"small\"))"
+    "Janet": "(print (if (> n 9) \"big\" \"small\"))",
+    "Nix": "if n > 9 then \"big\" else \"small\""
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2341,7 +2356,8 @@ c 'orld';</code></pre>
     "Hack": "echo HH\\Lib\\Str\\uppercase(\"hello world\");",
     "Scratch": "set [out v] to []\nset [i v] to (1)\nrepeat (length of [hello world])\n  set [k v] to (1)\n  repeat until <(letter (k) of [ABCDEFGHIJKLMNOPQRSTUVWXYZ ]) = (letter (i) of [hello world])>\n    change [k v] by (1)\n  end\n  set [out v] to (join (out) (letter (k) of [ABCDEFGHIJKLMNOPQRSTUVWXYZ ]))\n  change [i v] by (1)\nend\nsay (out)",
     "jq": "\"hello world\" | ascii_upcase",
-    "Janet": "(print (string/ascii-upper \"hello world\"))"
+    "Janet": "(print (string/ascii-upper \"hello world\"))",
+    "Nix": "with import <nixpkgs> { }; lib.toUpper \"hello world\""
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2446,7 +2462,8 @@ c 'orld';</code></pre>
     "Hack": "echo 6 * 7;",
     "Scratch": "say ((6) * (7))",
     "jq": "6 * 7",
-    "Janet": "(print (* 6 7))"
+    "Janet": "(print (* 6 7))",
+    "Nix": "6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2551,7 +2568,8 @@ c 'orld';</code></pre>
     "Hack": "echo HH\\Lib\\Str\\length(\"hello world\");",
     "Scratch": "say (length of [hello world])",
     "jq": "\"hello world\" | length",
-    "Janet": "(print (length \"hello world\"))"
+    "Janet": "(print (length \"hello world\"))",
+    "Nix": "builtins.stringLength \"hello world\""
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2656,7 +2674,8 @@ c 'orld';</code></pre>
     "Hack": "echo \"hello \" . trim(fgets(HH\\stdin()));",
     "Scratch": "ask [name?] and wait\nsay (join [hello ] (answer))",
     "jq": "\"hello \\(input)\"",
-    "Janet": "(print \"hello \" (string/trim (file/read stdin :line)))"
+    "Janet": "(print \"hello \" (string/trim (file/read stdin :line)))",
+    "Nix": "{ name }: \"hello ${name}\""
   };
   var nones = {
     "Python": "None",
@@ -2761,7 +2780,8 @@ c 'orld';</code></pre>
     "Hack": "null",
     "Scratch": "[]",
     "jq": "null",
-    "Janet": "nil"
+    "Janet": "nil",
+    "Nix": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2866,7 +2886,8 @@ c 'orld';</code></pre>
     "Hack": "echo \"hello \" . \"world\";",
     "Scratch": "say (join [hello ] [world])",
     "jq": "\"hello \" + \"world\"",
-    "Janet": "(print (string \"hello \" \"world\"))"
+    "Janet": "(print (string \"hello \" \"world\"))",
+    "Nix": "\"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2934,7 +2955,8 @@ c 'orld';</code></pre>
     "Hack": "Hack_(programming_language)",
     "Scratch": "Scratch_(programming_language)",
     "jq": "Jq_(programming_language)",
-    "Janet": "Janet_(programming_language)"
+    "Janet": "Janet_(programming_language)",
+    "Nix": "Nix_(package_manager)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -3351,7 +3373,8 @@ c 'orld';</code></pre>
   var runTimer;
   var prints = {
     "Lisp": '"hello world"',
-    "Fortran": " hello world"
+    "Fortran": " hello world",
+    "Nix": '"hello world"'
   };
   var saids = {
     "HTML": "a browser opens, with hello world as its heading",
@@ -3380,6 +3403,7 @@ c 'orld';</code></pre>
     }
     samp.textContent = text;
     samp.title = name === "Lisp" ? "what it prints \u00b7 print writes a string the way it would be read back, quotes and all"
+      : name === "Nix" ? "what it prints \u00b7 nix-instantiate shows the value the file comes to, and shows a string in its quotes"
       : name === "Fortran" ? "what it prints \u00b7 list-directed output starts with a space"
       : name === "Objective-C" ? "what it prints \u00b7 NSLog stamps each line with the time and the process"
       : "what it prints";
