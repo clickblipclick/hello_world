@@ -754,7 +754,8 @@ c 'orld';</code></pre>
     ["Vim script", "echo \"hello world\"", "vim-script"],
     ["Fennel", "(print \"hello world\")"],
     ["Hack", "echo \"hello world\\n\";"],
-    ["Scratch", "say [hello world]"]
+    ["Scratch", "say [hello world]"],
+    ["jq", "\"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -911,7 +912,8 @@ c 'orld';</code></pre>
     "Vim script": "vim -S hello.vim",
     "Fennel": "fennel hello.fnl",
     "Hack": "hhvm hello.hack",
-    "Scratch": "# snap the blocks in hello.scratch together at scratch.mit.edu, then click the green flag"
+    "Scratch": "# snap the blocks in hello.scratch together at scratch.mit.edu, then click the green flag",
+    "jq": "jq -rn -f hello.jq"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -969,7 +971,8 @@ c 'orld';</code></pre>
     "Vim script": 1998,
     "Fennel": 2016,
     "Hack": 2014,
-    "Scratch": 2007
+    "Scratch": 2007,
+    "jq": 2012
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1122,7 +1125,8 @@ c 'orld';</code></pre>
     "Vim script": "Bram Moolenaar, who released Vim in 1991 and gave it a scripting language of its own in version 5 in 1998; he looked after both until he died in 2023, having rewritten the language the year before as the much faster Vim9 script",
     "Fennel": "Calvin Rose, who wrote the first compiler in 2016 and went on to make Janet, and Phil Hagelberg, the author of Clojure's build tool Leiningen, who took it up in 2018 and has led it since",
     "Hack": "Julien Verlaguet, Alok Menghrajani and Drew Paroski, with many others at Facebook, which announced it in March 2014, by which time nearly all of its own PHP had been moved over to it",
-    "Scratch": "Mitchel Resnick and the Lifelong Kindergarten group at the MIT Media Lab, with John Maloney as its lead programmer; they began in 2003, working with children at after-school computer clubhouses, and put it on the web in 2007"
+    "Scratch": "Mitchel Resnick and the Lifelong Kindergarten group at the MIT Media Lab, with John Maloney as its lead programmer; they began in 2003, working with children at after-school computer clubhouses, and put it on the web in 2007",
+    "jq": "Stephen Dolan, who wrote it in 2012 while a graduate student at Cambridge, first in Haskell and then again in C; it went five years without a release before a new group of maintainers took it up and brought out version 1.7 in 2023"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1225,7 +1229,8 @@ c 'orld';</code></pre>
     "Vim script": "the language the Vim editor is set up and extended in, grown out of the commands typed after a colon, so that every line of a script is something that could have been typed into the editor by hand",
     "Fennel": "a Lisp that compiles to Lua and leaves nothing of itself behind in the output, so that it goes wherever Lua goes, into games, editors and small devices, as fast as Lua is, but with macros, pattern matching and parentheses",
     "Hack": "PHP with a type checker: Facebook had millions of lines of PHP and could not stop to rewrite them, so it made a language that let types be added one file at a time, and checked them in the moment it takes to save a file",
-    "Scratch": "a language with nothing to type wrong: its commands are coloured blocks that are dragged out of a palette and snapped together, shaped so that only the ones that make sense will fit, and what they move is a cat on a stage"
+    "Scratch": "a language with nothing to type wrong: its commands are coloured blocks that are dragged out of a palette and snapped together, shaped so that only the ones that make sense will fit, and what they move is a cat on a stage",
+    "jq": "a language for taking JSON apart at the command line: a program is a chain of filters joined by pipes, each handed the value the last one gave, and the shortest program of all is a single dot, which passes its input through untouched"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1328,7 +1333,8 @@ c 'orld';</code></pre>
     "Vim script": "the vimrc file of everyone who uses Vim, and the thousands of plugins written for it, from fugitive and NERDTree to the colour schemes",
     "Fennel": "Neovim configurations, games made with the LÖVE engine and the TIC-80 fantasy console, both of which are scripted in Lua, and many of the entries to the Lisp Game Jam",
     "Hack": "Facebook, whose site is tens of millions of lines of it, and Slack, which moved its PHP backend over to it a few years later",
-    "Scratch": "school classrooms and code clubs around the world, the first week of Harvard's CS50, and scratch.mit.edu, where more than a hundred million people have signed up and every project shared can be opened, looked inside and remixed"
+    "Scratch": "school classrooms and code clubs around the world, the first week of Harvard's CS50, and scratch.mit.edu, where more than a hundred million people have signed up and every project shared can be opened, looked inside and remixed",
+    "jq": "shell scripts and terminals everywhere, on the far side of a pipe from curl, kubectl or the aws command, picking the one field that was wanted out of a page of JSON"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1431,7 +1437,8 @@ c 'orld';</code></pre>
     "Vim script": "Vim, which first stood for Vi IMitation and from 1993 for Vi IMproved, after vi, the Unix editor it set out to copy, and script; it is often written as one word, Vimscript, or called VimL",
     "Fennel": "fennel, the feathery herb that tastes of aniseed; its files end in .fnl, the name with the vowels taken out",
     "Hack": "hack, the programmer's word for a quick and clever piece of work, which Facebook had made its own: its headquarters stand at 1 Hacker Way; the machine that runs the language is HHVM, the HipHop Virtual Machine",
-    "Scratch": "scratching, what a hip-hop DJ does to mix records by moving them back and forth under the needle, because it was made for mixing pictures, sounds and other people's projects into something new"
+    "Scratch": "scratching, what a hip-hop DJ does to mix records by moving them back and forth under the needle, because it was made for mixing pictures, sounds and other people's projects into something new",
+    "jq": "JSON and query, cut down to a letter each, short enough to type between two pipes; it is written without a capital, and its manual calls it sed for JSON data"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1534,7 +1541,8 @@ c 'orld';</code></pre>
     "Vim script": "dynamically typed, with lists and dictionaries since Vim 7, and interpreted by the editor one line at a time; Vim9 script adds optional type declarations and compiles its functions",
     "Fennel": "dynamically typed, with Lua's table as its one data structure, and compiled to Lua source for a Lua interpreter to run; its macros run while it compiles, and an undeclared variable is an error then rather than a nil later",
     "Hack": "gradually typed, with generics, nullable types and async functions; a checker written in OCaml watches the files and reports errors as they are saved, and HHVM compiles them just in time as they run",
-    "Scratch": "dynamically typed, with numbers, text and true or false turned into one another as needed, and capital letters counted the same as small ones; every sprite carries its own scripts, which are set off by events and run side by side; the first version was written in Smalltalk, the second in ActionScript and the third in JavaScript"
+    "Scratch": "dynamically typed, with numbers, text and true or false turned into one another as needed, and capital letters counted the same as small ones; every sprite carries its own scripts, which are set off by events and run side by side; the first version was written in Smalltalk, the second in ActionScript and the third in JavaScript",
+    "jq": "dynamically typed, with JSON's six kinds of value and no others, and purely functional, with nothing that can be changed once made; an expression may give no results, one or many, and backtracks through them as Icon does; compiled to bytecode for its own small interpreter"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1627,7 +1635,8 @@ c 'orld';</code></pre>
     "Vim script": ["C", "Python"],
     "Fennel": ["Lua", "Lisp", "Clojure"],
     "Hack": ["PHP", "Java", "C#", "OCaml"],
-    "Scratch": ["Logo", "Smalltalk"]
+    "Scratch": ["Logo", "Smalltalk"],
+    "jq": ["Icon", "Haskell", "Shell", "AWK"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1690,7 +1699,8 @@ c 'orld';</code></pre>
     "Vim script": "\" like this",
     "Fennel": "; like this",
     "Hack": "// like this",
-    "Scratch": "// like this"
+    "Scratch": "// like this",
+    "jq": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1793,7 +1803,8 @@ c 'orld';</code></pre>
     "Vim script": "for i in range(1, 3)\n  echo i\nendfor",
     "Fennel": "(for [i 1 3] (print i))",
     "Hack": "for ($i = 1; $i <= 3; $i++) {\n  echo \"$i\\n\";\n}",
-    "Scratch": "set [i v] to (1)\nrepeat (3)\n  say (i) for (1) seconds\n  change [i v] by (1)\nend"
+    "Scratch": "set [i v] to (1)\nrepeat (3)\n  say (i) for (1) seconds\n  change [i v] by (1)\nend",
+    "jq": "range(1; 4)"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1896,7 +1907,8 @@ c 'orld';</code></pre>
     "Vim script": "function! Greet(name)\n  echo \"hello \" . a:name\nendfunction",
     "Fennel": "(fn greet [name] (print (.. \"hello \" name)))",
     "Hack": "function greet(string $name): void {\n  echo \"hello $name\\n\";\n}",
-    "Scratch": "define greet (name)\nsay (join [hello ] (name))"
+    "Scratch": "define greet (name)\nsay (join [hello ] (name))",
+    "jq": "def greet(name): \"hello \\(name)\";"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1999,7 +2011,8 @@ c 'orld';</code></pre>
     "Vim script": "let n = 10",
     "Fennel": "(local n 10)",
     "Hack": "$n = 10;",
-    "Scratch": "set [n v] to (10)"
+    "Scratch": "set [n v] to (10)",
+    "jq": "10 as $n | $n"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2102,7 +2115,8 @@ c 'orld';</code></pre>
     "Vim script": "let xs = [1, 2, 3]",
     "Fennel": "(local xs [1 2 3])",
     "Hack": "$xs = vec[1, 2, 3];",
-    "Scratch": "add (1) to [xs v]\nadd (2) to [xs v]\nadd (3) to [xs v]"
+    "Scratch": "add (1) to [xs v]\nadd (2) to [xs v]\nadd (3) to [xs v]",
+    "jq": "[1, 2, 3] as $xs | $xs"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2205,7 +2219,8 @@ c 'orld';</code></pre>
     "Vim script": "echo n > 9 ? \"big\" : \"small\"",
     "Fennel": "(print (if (> n 9) \"big\" \"small\"))",
     "Hack": "echo $n > 9 ? \"big\" : \"small\";",
-    "Scratch": "if <(n) > (9)> then\n  say [big]\nelse\n  say [small]\nend"
+    "Scratch": "if <(n) > (9)> then\n  say [big]\nelse\n  say [small]\nend",
+    "jq": "if $n > 9 then \"big\" else \"small\" end"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2308,7 +2323,8 @@ c 'orld';</code></pre>
     "Vim script": "echo toupper(\"hello world\")",
     "Fennel": "(print (string.upper \"hello world\"))",
     "Hack": "echo HH\\Lib\\Str\\uppercase(\"hello world\");",
-    "Scratch": "set [out v] to []\nset [i v] to (1)\nrepeat (length of [hello world])\n  set [k v] to (1)\n  repeat until <(letter (k) of [ABCDEFGHIJKLMNOPQRSTUVWXYZ ]) = (letter (i) of [hello world])>\n    change [k v] by (1)\n  end\n  set [out v] to (join (out) (letter (k) of [ABCDEFGHIJKLMNOPQRSTUVWXYZ ]))\n  change [i v] by (1)\nend\nsay (out)"
+    "Scratch": "set [out v] to []\nset [i v] to (1)\nrepeat (length of [hello world])\n  set [k v] to (1)\n  repeat until <(letter (k) of [ABCDEFGHIJKLMNOPQRSTUVWXYZ ]) = (letter (i) of [hello world])>\n    change [k v] by (1)\n  end\n  set [out v] to (join (out) (letter (k) of [ABCDEFGHIJKLMNOPQRSTUVWXYZ ]))\n  change [i v] by (1)\nend\nsay (out)",
+    "jq": "\"hello world\" | ascii_upcase"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2411,7 +2427,8 @@ c 'orld';</code></pre>
     "Vim script": "echo 6 * 7",
     "Fennel": "(print (* 6 7))",
     "Hack": "echo 6 * 7;",
-    "Scratch": "say ((6) * (7))"
+    "Scratch": "say ((6) * (7))",
+    "jq": "6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2514,7 +2531,8 @@ c 'orld';</code></pre>
     "Vim script": "echo strlen(\"hello world\")",
     "Fennel": "(print (length \"hello world\"))",
     "Hack": "echo HH\\Lib\\Str\\length(\"hello world\");",
-    "Scratch": "say (length of [hello world])"
+    "Scratch": "say (length of [hello world])",
+    "jq": "\"hello world\" | length"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2617,7 +2635,8 @@ c 'orld';</code></pre>
     "Vim script": "let name = input(\"name? \")\necho \"hello \" . name",
     "Fennel": "(print (.. \"hello \" (io.read)))",
     "Hack": "echo \"hello \" . trim(fgets(HH\\stdin()));",
-    "Scratch": "ask [name?] and wait\nsay (join [hello ] (answer))"
+    "Scratch": "ask [name?] and wait\nsay (join [hello ] (answer))",
+    "jq": "\"hello \\(input)\""
   };
   var nones = {
     "Python": "None",
@@ -2720,7 +2739,8 @@ c 'orld';</code></pre>
     "Vim script": "v:null",
     "Fennel": "nil",
     "Hack": "null",
-    "Scratch": "[]"
+    "Scratch": "[]",
+    "jq": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2823,7 +2843,8 @@ c 'orld';</code></pre>
     "Vim script": "echo \"hello \" . \"world\"",
     "Fennel": "(print (.. \"hello \" \"world\"))",
     "Hack": "echo \"hello \" . \"world\";",
-    "Scratch": "say (join [hello ] [world])"
+    "Scratch": "say (join [hello ] [world])",
+    "jq": "\"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2889,7 +2910,8 @@ c 'orld';</code></pre>
     "Vim script": "Vim_(text_editor)",
     "Fennel": "Fennel_(programming_language)",
     "Hack": "Hack_(programming_language)",
-    "Scratch": "Scratch_(programming_language)"
+    "Scratch": "Scratch_(programming_language)",
+    "jq": "Jq_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
