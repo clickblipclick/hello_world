@@ -735,7 +735,8 @@ c 'orld';</code></pre>
     ["Io", "\"hello world\" println"],
     ["ABC", "WRITE \"hello world\" /"],
     ["SETL", "print(\"hello world\");"],
-    ["AppleScript", "display dialog \"hello world\""]
+    ["AppleScript", "display dialog \"hello world\""],
+    ["Factor", "\"hello world\" print"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -775,7 +776,8 @@ c 'orld';</code></pre>
     "Io": "\"hello world\" println",
     "ABC": "WRITE \"hello world\" /",
     "SETL": "program hello;\n  print(\"hello world\");\nend program;",
-    "AppleScript": "display dialog \"hello world\""
+    "AppleScript": "display dialog \"hello world\"",
+    "Factor": "USE: io\n\n\"hello world\" print"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -859,7 +861,8 @@ c 'orld';</code></pre>
     "Io": "io hello.io",
     "ABC": "abc hello.abc",
     "SETL": "setl hello.setl",
-    "AppleScript": "osascript hello.applescript"
+    "AppleScript": "osascript hello.applescript",
+    "Factor": "factor hello.factor"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -898,7 +901,8 @@ c 'orld';</code></pre>
     "Io": 2002,
     "ABC": 1987,
     "SETL": 1969,
-    "AppleScript": 1993
+    "AppleScript": 1993,
+    "Factor": 2003
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1030,7 +1034,8 @@ c 'orld';</code></pre>
     "Io": "Steve Dekorte",
     "ABC": "Lambert Meertens, Leo Geurts and Steven Pemberton at CWI in Amsterdam, where Guido van Rossum spent some years as a programmer on the team",
     "SETL": "Jack Schwartz at the Courant Institute of New York University, a mathematician who wanted programs written the way mathematics is",
-    "AppleScript": "a team at Apple that included William Cook, Warren Harris, Kurt Piersol and Jens Alfke"
+    "AppleScript": "a team at Apple that included William Cook, Warren Harris, Kurt Piersol and Jens Alfke",
+    "Factor": "Slava Pestov, joined in time by Doug Coleman, Daniel Ehrenberg, Joe Groff, John Benediktsson and others"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1114,7 +1119,8 @@ c 'orld';</code></pre>
     "Io": "a tiny prototype-based language where everything is an object and everything happens by sending messages, if and for included, and where a program is a tree of messages that it can look at and rewrite as it runs",
     "ABC": "a language for beginners meant to take the place of BASIC, with blocks marked by indentation alone, five kinds of value and no declarations, numbers that stay exact however large they grow, and an environment that keeps your work without your ever saving a file",
     "SETL": "a language built on the set theory of the mathematician, with sets, tuples and maps as its values and the set-builder notation of a textbook, written as it would be on a blackboard, as the way to make them",
-    "AppleScript": "a scripting language written to read like English, in the mould of HyperCard's HyperTalk, made so that people who are not programmers could tell the applications on a Macintosh what to do and have one of them work with another"
+    "AppleScript": "a scripting language written to read like English, in the mould of HyperCard's HyperTalk, made so that people who are not programmers could tell the applications on a Macintosh what to do and have one of them work with another",
+    "Factor": "a stack language in the line of Forth, where a program is a row of words that each take their arguments from a stack and leave their results on it, grown up with objects, garbage collection, quotations to pass code around and an optimizing compiler"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1198,7 +1204,8 @@ c 'orld';</code></pre>
     "Io": "Bruce Tate's book Seven Languages in Seven Weeks, which gave it a week of its own, and in Ioke and Potion, small languages made in its image",
     "ABC": "few places for long, and in Python: Guido van Rossum, who had worked on it, kept its indentation, its colons and its high-level built-in types, and set out to mend what he thought had held it back",
     "SETL": "the first validated Ada compiler, NYU's Ada/Ed, which was written in it, and in ABC, whose designer Lambert Meertens had spent a year with the SETL group, and so in Python",
-    "AppleScript": "every Mac since System 7, in the publishing workflows that drove QuarkXPress and Photoshop through the night, and behind Automator and the scripts people still keep to tidy their files, mail and music"
+    "AppleScript": "every Mac since System 7, in the publishing workflows that drove QuarkXPress and Photoshop through the night, and behind Automator and the scripts people still keep to tidy their files, mail and music",
+    "Factor": "a game its author was writing in Java, which it began as the scripting language for, and now in its own web framework, Furnace, which serves the Factor website and the concatenative.org wiki"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1282,7 +1289,8 @@ c 'orld';</code></pre>
     "Io": "the letters I and O, a name as small as the language, shared with a moon of Jupiter and with the usual shorthand for input and output",
     "ABC": "as simple as ABC; while it was being designed it went by the working title B, no relation to Ken Thompson's",
     "SETL": "SET Language, for the sets it is built on",
-    "AppleScript": "Apple's language for scripts; it was built to come in dialects, and for a few years could be written in French or Japanese as well as English"
+    "AppleScript": "Apple's language for scripts; it was built to come in dialects, and for a few years could be written in French or Japanese as well as English",
+    "Factor": "factoring, most likely, the stack programmer's word for breaking a definition into smaller ones until each does one thing"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1366,7 +1374,8 @@ c 'orld';</code></pre>
     "Io": "dynamically typed, and interpreted, with new objects made by cloning old ones, and coroutines and actors built in",
     "ABC": "statically typed, and interpreted, with every type worked out from how a name is used and none ever declared",
     "SETL": "dynamically typed, and compiled to code for a small machine of its own that an interpreter then runs",
-    "AppleScript": "dynamically typed, and compiled to bytecode that the system runs, with most of the work done by sending messages called Apple events to other applications"
+    "AppleScript": "dynamically typed, and compiled to bytecode that the system runs, with most of the work done by sending messages called Apple events to other applications",
+    "Factor": "dynamically typed, and compiled to machine code inside a live image, with a quick compiler for the code you have just typed and an optimizing one for the rest"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1440,7 +1449,8 @@ c 'orld';</code></pre>
     "Io": ["Smalltalk", "Self", "Lisp", "Lua"],
     "ABC": ["ALGOL", "SETL"],
     "SETL": ["ALGOL"],
-    "AppleScript": ["Self"]
+    "AppleScript": ["Self"],
+    "Factor": ["Forth", "Lisp", "Self"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1484,7 +1494,8 @@ c 'orld';</code></pre>
     "Io": "// like this",
     "ABC": "\\ like this",
     "SETL": "-- like this",
-    "AppleScript": "-- like this"
+    "AppleScript": "-- like this",
+    "Factor": "! like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1568,7 +1579,8 @@ c 'orld';</code></pre>
     "Io": "for(i, 1, 3, i println)",
     "ABC": "FOR i IN {1..3}: WRITE i /",
     "SETL": "for i in [1..3] loop print(i); end loop;",
-    "AppleScript": "repeat with i from 1 to 3\n    display dialog i\nend repeat"
+    "AppleScript": "repeat with i from 1 to 3\n    display dialog i\nend repeat",
+    "Factor": "3 [ 1 + . ] each-integer"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1652,7 +1664,8 @@ c 'orld';</code></pre>
     "Io": "greet := method(name, (\"hello \" .. name) println)",
     "ABC": "HOW TO GREET name: WRITE \"hello \" ^ name /",
     "SETL": "proc greet(name); print(\"hello\", name); end proc;",
-    "AppleScript": "on greet(name)\n    display dialog \"hello \" & name\nend greet"
+    "AppleScript": "on greet(name)\n    display dialog \"hello \" & name\nend greet",
+    "Factor": ": greet ( name -- ) \"hello \" prepend print ;"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1736,7 +1749,8 @@ c 'orld';</code></pre>
     "Io": "n := 10",
     "ABC": "PUT 10 IN n",
     "SETL": "n := 10;",
-    "AppleScript": "set n to 10"
+    "AppleScript": "set n to 10",
+    "Factor": "SYMBOL: n\n10 n set"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1820,7 +1834,8 @@ c 'orld';</code></pre>
     "Io": "xs := list(1, 2, 3)",
     "ABC": "PUT {1; 2; 3} IN xs",
     "SETL": "xs := [1, 2, 3];",
-    "AppleScript": "set xs to {1, 2, 3}"
+    "AppleScript": "set xs to {1, 2, 3}",
+    "Factor": "CONSTANT: xs { 1 2 3 }"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1904,7 +1919,8 @@ c 'orld';</code></pre>
     "Io": "if(n > 9, \"big\", \"small\") println",
     "ABC": "SELECT:\n    n > 9: WRITE \"big\" /\n    ELSE: WRITE \"small\" /",
     "SETL": "print(if n > 9 then \"big\" else \"small\" end if);",
-    "AppleScript": "if n > 9 then\n    display dialog \"big\"\nelse\n    display dialog \"small\"\nend if"
+    "AppleScript": "if n > 9 then\n    display dialog \"big\"\nelse\n    display dialog \"small\"\nend if",
+    "Factor": "n get 9 > \"big\" \"small\" ? print"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -1988,7 +2004,8 @@ c 'orld';</code></pre>
     "Io": "\"hello world\" asUppercase println",
     "ABC": "WRITE upper \"hello world\" /",
     "SETL": "print(to_upper(\"hello world\"));",
-    "AppleScript": "display dialog (do shell script \"echo hello world | tr a-z A-Z\")"
+    "AppleScript": "display dialog (do shell script \"echo hello world | tr a-z A-Z\")",
+    "Factor": "\"hello world\" >upper print"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2072,7 +2089,8 @@ c 'orld';</code></pre>
     "Io": "(6 * 7) println",
     "ABC": "WRITE 6 * 7 /",
     "SETL": "print(6 * 7);",
-    "AppleScript": "display dialog 6 * 7"
+    "AppleScript": "display dialog 6 * 7",
+    "Factor": "6 7 * ."
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2156,7 +2174,8 @@ c 'orld';</code></pre>
     "Io": "\"hello world\" size println",
     "ABC": "WRITE #\"hello world\" /",
     "SETL": "print(#\"hello world\");",
-    "AppleScript": "display dialog (length of \"hello world\")"
+    "AppleScript": "display dialog (length of \"hello world\")",
+    "Factor": "\"hello world\" length ."
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2240,7 +2259,8 @@ c 'orld';</code></pre>
     "Io": "(\"hello \" .. File standardInput readLine) println",
     "ABC": "READ name RAW\nWRITE \"hello \" ^ name /",
     "SETL": "get(name); print(\"hello\", name);",
-    "AppleScript": "display dialog \"name?\" default answer \"\"\ndisplay dialog \"hello \" & text returned of result"
+    "AppleScript": "display dialog \"name?\" default answer \"\"\ndisplay dialog \"hello \" & text returned of result",
+    "Factor": "\"hello \" readln append print"
   };
   var nones = {
     "Python": "None",
@@ -2324,7 +2344,8 @@ c 'orld';</code></pre>
     "Io": "nil",
     "ABC": "\"\"",
     "SETL": "om",
-    "AppleScript": "missing value"
+    "AppleScript": "missing value",
+    "Factor": "f"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2408,7 +2429,8 @@ c 'orld';</code></pre>
     "Io": "(\"hello \" .. \"world\") println",
     "ABC": "WRITE \"hello \" ^ \"world\" /",
     "SETL": "print(\"hello \" + \"world\");",
-    "AppleScript": "display dialog \"hello \" & \"world\""
+    "AppleScript": "display dialog \"hello \" & \"world\"",
+    "Factor": "\"hello \" \"world\" append print"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2455,7 +2477,8 @@ c 'orld';</code></pre>
     "Io": "Io_(programming_language)",
     "ABC": "ABC_(programming_language)",
     "SETL": "SETL",
-    "AppleScript": "AppleScript"
+    "AppleScript": "AppleScript",
+    "Factor": "Factor_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -2876,7 +2899,8 @@ c 'orld';</code></pre>
   };
   var saids = {
     "HTML": "a browser opens, with hello world as its heading",
-    "TeX": "hello.pdf, a single page that says hello world"
+    "TeX": "hello.pdf, a single page that says hello world",
+    "AppleScript": "a dialog box opens, saying hello world, with Cancel and OK to press"
   };
   function printed(name) {
     var samp = document.createElement("samp");
