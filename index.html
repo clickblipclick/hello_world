@@ -755,7 +755,8 @@ c 'orld';</code></pre>
     ["Fennel", "(print \"hello world\")"],
     ["Hack", "echo \"hello world\\n\";"],
     ["Scratch", "say [hello world]"],
-    ["jq", "\"hello world\""]
+    ["jq", "\"hello world\""],
+    ["Janet", "(print \"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -913,7 +914,8 @@ c 'orld';</code></pre>
     "Fennel": "fennel hello.fnl",
     "Hack": "hhvm hello.hack",
     "Scratch": "# snap the blocks in hello.scratch together at scratch.mit.edu, then click the green flag",
-    "jq": "jq -rn -f hello.jq"
+    "jq": "jq -rn -f hello.jq",
+    "Janet": "janet hello.janet"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -972,7 +974,8 @@ c 'orld';</code></pre>
     "Fennel": 2016,
     "Hack": 2014,
     "Scratch": 2007,
-    "jq": 2012
+    "jq": 2012,
+    "Janet": 2017
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1022,6 +1025,7 @@ c 'orld';</code></pre>
     2014: "the Heartbleed bug was found in OpenSSL and a probe first landed on a comet",
     2015: "New Horizons flew past Pluto and Let's Encrypt issued its first certificate",
     2016: "AlphaGo beat Lee Sedol, one of the world's best players, at Go",
+    2017: "a total eclipse of the Sun crossed the United States from coast to coast, and two neutron stars were caught colliding by their gravitational waves",
     2019: "the first picture of a black hole was published"
   };
   var makers = {
@@ -1126,7 +1130,8 @@ c 'orld';</code></pre>
     "Fennel": "Calvin Rose, who wrote the first compiler in 2016 and went on to make Janet, and Phil Hagelberg, the author of Clojure's build tool Leiningen, who took it up in 2018 and has led it since",
     "Hack": "Julien Verlaguet, Alok Menghrajani and Drew Paroski, with many others at Facebook, which announced it in March 2014, by which time nearly all of its own PHP had been moved over to it",
     "Scratch": "Mitchel Resnick and the Lifelong Kindergarten group at the MIT Media Lab, with John Maloney as its lead programmer; they began in 2003, working with children at after-school computer clubhouses, and put it on the web in 2007",
-    "jq": "Stephen Dolan, who wrote it in 2012 while a graduate student at Cambridge, first in Haskell and then again in C; it went five years without a release before a new group of maintainers took it up and brought out version 1.7 in 2023"
+    "jq": "Stephen Dolan, who wrote it in 2012 while a graduate student at Cambridge, first in Haskell and then again in C; it went five years without a release before a new group of maintainers took it up and brought out version 1.7 in 2023",
+    "Janet": "Calvin Rose, who began it in 2017, the year after he wrote the first Fennel compiler; this time he made the whole of the language himself, virtual machine and garbage collector included, in C, and has led it since"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1230,7 +1235,8 @@ c 'orld';</code></pre>
     "Fennel": "a Lisp that compiles to Lua and leaves nothing of itself behind in the output, so that it goes wherever Lua goes, into games, editors and small devices, as fast as Lua is, but with macros, pattern matching and parentheses",
     "Hack": "PHP with a type checker: Facebook had millions of lines of PHP and could not stop to rewrite them, so it made a language that let types be added one file at a time, and checked them in the moment it takes to save a file",
     "Scratch": "a language with nothing to type wrong: its commands are coloured blocks that are dragged out of a palette and snapped together, shaped so that only the ones that make sense will fit, and what they move is a cat on a stage",
-    "jq": "a language for taking JSON apart at the command line: a program is a chain of filters joined by pipes, each handed the value the last one gave, and the shortest program of all is a single dot, which passes its input through untouched"
+    "jq": "a language for taking JSON apart at the command line: a program is a chain of filters joined by pipes, each handed the value the last one gave, and the shortest program of all is a single dot, which passes its input through untouched",
+    "Janet": "a Lisp small enough to be handed over as one C file and a header, made to be built into other programs or to stand on its own; it has parsing expression grammars where other languages have regular expressions, and can pack a script and its interpreter into a single executable"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1334,7 +1340,8 @@ c 'orld';</code></pre>
     "Fennel": "Neovim configurations, games made with the LÖVE engine and the TIC-80 fantasy console, both of which are scripted in Lua, and many of the entries to the Lisp Game Jam",
     "Hack": "Facebook, whose site is tens of millions of lines of it, and Slack, which moved its PHP backend over to it a few years later",
     "Scratch": "school classrooms and code clubs around the world, the first week of Harvard's CS50, and scratch.mit.edu, where more than a hundred million people have signed up and every project shared can be opened, looked inside and remixed",
-    "jq": "shell scripts and terminals everywhere, on the far side of a pipe from curl, kubectl or the aws command, picking the one field that was wanted out of a page of JSON"
+    "jq": "shell scripts and terminals everywhere, on the far side of a pipe from curl, kubectl or the aws command, picking the one field that was wanted out of a page of JSON",
+    "Janet": "small command-line tools and scripts, programs that want a scripting language inside them, the TIC-80 fantasy console, which took it on beside Lua and Fennel, and Bauble, Ian Henry's playground for drawing three-dimensional shapes in code; Henry also wrote the book Janet for Mortals"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1438,7 +1445,8 @@ c 'orld';</code></pre>
     "Fennel": "fennel, the feathery herb that tastes of aniseed; its files end in .fnl, the name with the vowels taken out",
     "Hack": "hack, the programmer's word for a quick and clever piece of work, which Facebook had made its own: its headquarters stand at 1 Hacker Way; the machine that runs the language is HHVM, the HipHop Virtual Machine",
     "Scratch": "scratching, what a hip-hop DJ does to mix records by moving them back and forth under the needle, because it was made for mixing pictures, sounds and other people's projects into something new",
-    "jq": "JSON and query, cut down to a letter each, short enough to type between two pipes; it is written without a capital, and its manual calls it sed for JSON data"
+    "jq": "JSON and query, cut down to a letter each, short enough to type between two pipes; it is written without a capital, and its manual calls it sed for JSON data",
+    "Janet": "Janet, the friendly being in the television comedy The Good Place, who knows nearly everything there is to know and appears the moment her name is called"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1542,7 +1550,8 @@ c 'orld';</code></pre>
     "Fennel": "dynamically typed, with Lua's table as its one data structure, and compiled to Lua source for a Lua interpreter to run; its macros run while it compiles, and an undeclared variable is an error then rather than a nil later",
     "Hack": "gradually typed, with generics, nullable types and async functions; a checker written in OCaml watches the files and reports errors as they are saved, and HHVM compiles them just in time as they run",
     "Scratch": "dynamically typed, with numbers, text and true or false turned into one another as needed, and capital letters counted the same as small ones; every sprite carries its own scripts, which are set off by events and run side by side; the first version was written in Smalltalk, the second in ActionScript and the third in JavaScript",
-    "jq": "dynamically typed, with JSON's six kinds of value and no others, and purely functional, with nothing that can be changed once made; an expression may give no results, one or many, and backtracks through them as Icon does; compiled to bytecode for its own small interpreter"
+    "jq": "dynamically typed, with JSON's six kinds of value and no others, and purely functional, with nothing that can be changed once made; an expression may give no results, one or many, and backtracks through them as Icon does; compiled to bytecode for its own small interpreter",
+    "Janet": "dynamically typed, with each data structure in two forms, one that can be changed and one that cannot: arrays and tuples, tables and structs, buffers and strings; compiled to bytecode for a register machine of its own, with a garbage collector, and with fibers for doing several things at once"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1636,7 +1645,8 @@ c 'orld';</code></pre>
     "Fennel": ["Lua", "Lisp", "Clojure"],
     "Hack": ["PHP", "Java", "C#", "OCaml"],
     "Scratch": ["Logo", "Smalltalk"],
-    "jq": ["Icon", "Haskell", "Shell", "AWK"]
+    "jq": ["Icon", "Haskell", "Shell", "AWK"],
+    "Janet": ["Lua", "Clojure", "Lisp"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1700,7 +1710,8 @@ c 'orld';</code></pre>
     "Fennel": "; like this",
     "Hack": "// like this",
     "Scratch": "// like this",
-    "jq": "# like this"
+    "jq": "# like this",
+    "Janet": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1804,7 +1815,8 @@ c 'orld';</code></pre>
     "Fennel": "(for [i 1 3] (print i))",
     "Hack": "for ($i = 1; $i <= 3; $i++) {\n  echo \"$i\\n\";\n}",
     "Scratch": "set [i v] to (1)\nrepeat (3)\n  say (i) for (1) seconds\n  change [i v] by (1)\nend",
-    "jq": "range(1; 4)"
+    "jq": "range(1; 4)",
+    "Janet": "(for i 1 4 (print i))"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1908,7 +1920,8 @@ c 'orld';</code></pre>
     "Fennel": "(fn greet [name] (print (.. \"hello \" name)))",
     "Hack": "function greet(string $name): void {\n  echo \"hello $name\\n\";\n}",
     "Scratch": "define greet (name)\nsay (join [hello ] (name))",
-    "jq": "def greet(name): \"hello \\(name)\";"
+    "jq": "def greet(name): \"hello \\(name)\";",
+    "Janet": "(defn greet [name] (print \"hello \" name))"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2012,7 +2025,8 @@ c 'orld';</code></pre>
     "Fennel": "(local n 10)",
     "Hack": "$n = 10;",
     "Scratch": "set [n v] to (10)",
-    "jq": "10 as $n | $n"
+    "jq": "10 as $n | $n",
+    "Janet": "(def n 10)"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2116,7 +2130,8 @@ c 'orld';</code></pre>
     "Fennel": "(local xs [1 2 3])",
     "Hack": "$xs = vec[1, 2, 3];",
     "Scratch": "add (1) to [xs v]\nadd (2) to [xs v]\nadd (3) to [xs v]",
-    "jq": "[1, 2, 3] as $xs | $xs"
+    "jq": "[1, 2, 3] as $xs | $xs",
+    "Janet": "(def xs @[1 2 3])"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2220,7 +2235,8 @@ c 'orld';</code></pre>
     "Fennel": "(print (if (> n 9) \"big\" \"small\"))",
     "Hack": "echo $n > 9 ? \"big\" : \"small\";",
     "Scratch": "if <(n) > (9)> then\n  say [big]\nelse\n  say [small]\nend",
-    "jq": "if $n > 9 then \"big\" else \"small\" end"
+    "jq": "if $n > 9 then \"big\" else \"small\" end",
+    "Janet": "(print (if (> n 9) \"big\" \"small\"))"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2324,7 +2340,8 @@ c 'orld';</code></pre>
     "Fennel": "(print (string.upper \"hello world\"))",
     "Hack": "echo HH\\Lib\\Str\\uppercase(\"hello world\");",
     "Scratch": "set [out v] to []\nset [i v] to (1)\nrepeat (length of [hello world])\n  set [k v] to (1)\n  repeat until <(letter (k) of [ABCDEFGHIJKLMNOPQRSTUVWXYZ ]) = (letter (i) of [hello world])>\n    change [k v] by (1)\n  end\n  set [out v] to (join (out) (letter (k) of [ABCDEFGHIJKLMNOPQRSTUVWXYZ ]))\n  change [i v] by (1)\nend\nsay (out)",
-    "jq": "\"hello world\" | ascii_upcase"
+    "jq": "\"hello world\" | ascii_upcase",
+    "Janet": "(print (string/ascii-upper \"hello world\"))"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2428,7 +2445,8 @@ c 'orld';</code></pre>
     "Fennel": "(print (* 6 7))",
     "Hack": "echo 6 * 7;",
     "Scratch": "say ((6) * (7))",
-    "jq": "6 * 7"
+    "jq": "6 * 7",
+    "Janet": "(print (* 6 7))"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2532,7 +2550,8 @@ c 'orld';</code></pre>
     "Fennel": "(print (length \"hello world\"))",
     "Hack": "echo HH\\Lib\\Str\\length(\"hello world\");",
     "Scratch": "say (length of [hello world])",
-    "jq": "\"hello world\" | length"
+    "jq": "\"hello world\" | length",
+    "Janet": "(print (length \"hello world\"))"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2636,7 +2655,8 @@ c 'orld';</code></pre>
     "Fennel": "(print (.. \"hello \" (io.read)))",
     "Hack": "echo \"hello \" . trim(fgets(HH\\stdin()));",
     "Scratch": "ask [name?] and wait\nsay (join [hello ] (answer))",
-    "jq": "\"hello \\(input)\""
+    "jq": "\"hello \\(input)\"",
+    "Janet": "(print \"hello \" (string/trim (file/read stdin :line)))"
   };
   var nones = {
     "Python": "None",
@@ -2740,7 +2760,8 @@ c 'orld';</code></pre>
     "Fennel": "nil",
     "Hack": "null",
     "Scratch": "[]",
-    "jq": "null"
+    "jq": "null",
+    "Janet": "nil"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2844,7 +2865,8 @@ c 'orld';</code></pre>
     "Fennel": "(print (.. \"hello \" \"world\"))",
     "Hack": "echo \"hello \" . \"world\";",
     "Scratch": "say (join [hello ] [world])",
-    "jq": "\"hello \" + \"world\""
+    "jq": "\"hello \" + \"world\"",
+    "Janet": "(print (string \"hello \" \"world\"))"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2911,7 +2933,8 @@ c 'orld';</code></pre>
     "Fennel": "Fennel_(programming_language)",
     "Hack": "Hack_(programming_language)",
     "Scratch": "Scratch_(programming_language)",
-    "jq": "Jq_(programming_language)"
+    "jq": "Jq_(programming_language)",
+    "Janet": "Janet_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
