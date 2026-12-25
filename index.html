@@ -740,7 +740,8 @@ c 'orld';</code></pre>
     ["Haxe", "Sys.println(\"hello world\");"],
     ["Odin", "fmt.println(\"hello world\")"],
     ["Idris", "putStrLn \"hello world\""],
-    ["Emacs Lisp", "(message \"hello world\")", "emacs-lisp"]
+    ["Emacs Lisp", "(message \"hello world\")", "emacs-lisp"],
+    ["Elm", "main = text \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -784,7 +785,8 @@ c 'orld';</code></pre>
     "Factor": "USE: io\n\n\"hello world\" print",
     "Haxe": "class Hello {\n    static function main() {\n        Sys.println(\"hello world\");\n    }\n}",
     "Odin": "package main\n\nimport \"core:fmt\"\n\nmain :: proc() {\n\tfmt.println(\"hello world\")\n}",
-    "Idris": "module Main\n\nmain : IO ()\nmain = putStrLn \"hello world\""
+    "Idris": "module Main\n\nmain : IO ()\nmain = putStrLn \"hello world\"",
+    "Elm": "import Html exposing (text)\n\nmain =\n    text \"hello world\""
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -873,7 +875,8 @@ c 'orld';</code></pre>
     "Haxe": "haxe --run Hello.hx",
     "Odin": "odin run hello.odin -file",
     "Idris": "idris2 hello.idr --exec main",
-    "Emacs Lisp": "emacs --script hello.el"
+    "Emacs Lisp": "emacs --script hello.el",
+    "Elm": "elm make src/Hello.elm"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -917,7 +920,8 @@ c 'orld';</code></pre>
     "Haxe": 2005,
     "Odin": 2016,
     "Idris": 2007,
-    "Emacs Lisp": 1985
+    "Emacs Lisp": 1985,
+    "Elm": 2012
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1054,7 +1058,8 @@ c 'orld';</code></pre>
     "Haxe": "Nicolas Cannasse at Motion Twin, a games studio in Bordeaux, and since 2012 the Haxe Foundation",
     "Odin": "Bill Hall, who goes by gingerBill, joined in time by the people of JangaFX and other contributors",
     "Idris": "Edwin Brady at the University of St Andrews, who rewrote it from the ground up as Idris 2, released in 2020",
-    "Emacs Lisp": "Richard Stallman, for GNU Emacs, and the editor's many maintainers since"
+    "Emacs Lisp": "Richard Stallman, for GNU Emacs, and the editor's many maintainers since",
+    "Elm": "Evan Czaplicki, who designed it for his undergraduate thesis at Harvard and went on working on it at Prezi and then NoRedInk"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1143,7 +1148,8 @@ c 'orld';</code></pre>
     "Haxe": "one language written once and compiled into many others, JavaScript, C++, C#, Java, Python, Lua and PHP among them, so that the same code can run in the browser, on the server, on a phone and on a games console",
     "Odin": "a plain alternative to C for the programs C is still used for, games and graphics above all, with slices, a built-in way to choose how memory is allocated, array arithmetic and no hidden control flow, and without classes, exceptions or a garbage collector",
     "Idris": "a purely functional language with dependent types, where a type may be worked out from a value, so that the type of a list can say how many things are in it and the compiler will hold the program to that, written so that the types come first and the machine helps fill in the rest",
-    "Emacs Lisp": "the Lisp that the Emacs editor is written in and can be rewritten in while it runs, so that every key you press calls a function you are free to read, change or replace"
+    "Emacs Lisp": "the Lisp that the Emacs editor is written in and can be rewritten in while it runs, so that every key you press calls a function you are free to read, change or replace",
+    "Elm": "a small, purely functional language for building web pages, which set out to have no errors while it runs and compiler messages kind enough to learn from, and whose way of making a page from a model, an update and a view was borrowed well beyond it"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1232,7 +1238,8 @@ c 'orld';</code></pre>
     "Haxe": "the games Dead Cells, Northgard, Papers, Please and Dicey Dungeons, and in Friday Night Funkin', built on the HaxeFlixel engine",
     "Odin": "EmberGen, JangaFX's tool for simulating fire, smoke and explosions in real time, which is used on games and films and is written in it from top to bottom",
     "Idris": "research and teaching on programming with dependent types, in the book Type-Driven Development with Idris, and in its own compiler, since Idris 2 is written in Idris",
-    "Emacs Lisp": "Emacs itself, most of which is written in it, and in the thousands of packages people have added, Org mode and the Git front end Magit among them"
+    "Emacs Lisp": "Emacs itself, most of which is written in it, and in the thousands of packages people have added, Org mode and the Git front end Magit among them",
+    "Elm": "NoRedInk, whose site for teaching writing is hundreds of thousands of lines of it, and in Redux, the JavaScript library that took its design from the Elm Architecture"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1321,7 +1328,8 @@ c 'orld';</code></pre>
     "Haxe": "nothing in particular; its author wanted something short with an X in it, wrote it haXe until 2012, and says it like hex",
     "Odin": "Odin, most likely, the one-eyed Norse god of wisdom",
     "Idris": "Idris the dragon, who sings in the Welsh children's television programme Ivor the Engine",
-    "Emacs Lisp": "Emacs, the editor it was made for, whose own name is short for editor macros"
+    "Emacs Lisp": "Emacs, the editor it was made for, whose own name is short for editor macros",
+    "Elm": "the elm tree, most likely; its author has never made much of the name"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1410,7 +1418,8 @@ c 'orld';</code></pre>
     "Haxe": "statically typed with the types inferred, and compiled to the source code of other languages, or to bytecode for its own HashLink virtual machine",
     "Odin": "statically and strongly typed, and compiled ahead of time to machine code through LLVM, with the memory managed by hand",
     "Idris": "statically typed with dependent types, checked for whether each function covers every case and comes to an end, and compiled, by Idris 2, to Scheme that Chez Scheme turns into machine code",
-    "Emacs Lisp": "dynamically typed, and interpreted, compiled to bytecode or, since 2021, to machine code, with variables that were dynamically scoped until lexical scope arrived as an option in 2012"
+    "Emacs Lisp": "dynamically typed, and interpreted, compiled to bytecode or, since 2021, to machine code, with variables that were dynamically scoped until lexical scope arrived as an option in 2012",
+    "Elm": "statically typed with the types inferred, purely functional, and compiled to JavaScript, with no null and no exceptions to throw"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1489,7 +1498,8 @@ c 'orld';</code></pre>
     "Haxe": ["JavaScript", "OCaml", "Java"],
     "Odin": ["Pascal", "C", "Go", "Oberon"],
     "Idris": ["Haskell", "ML"],
-    "Emacs Lisp": ["Lisp"]
+    "Emacs Lisp": ["Lisp"],
+    "Elm": ["Haskell", "ML", "OCaml", "F#"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1538,7 +1548,8 @@ c 'orld';</code></pre>
     "Haxe": "// like this",
     "Odin": "// like this",
     "Idris": "-- like this",
-    "Emacs Lisp": ";; like this"
+    "Emacs Lisp": ";; like this",
+    "Elm": "-- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1627,7 +1638,8 @@ c 'orld';</code></pre>
     "Haxe": "for (i in 1...4) Sys.println(i);",
     "Odin": "for i in 1..=3 { fmt.println(i) }",
     "Idris": "main = for_ [1..3] printLn",
-    "Emacs Lisp": "(dotimes (i 3) (message \"%d\" (1+ i)))"
+    "Emacs Lisp": "(dotimes (i 3) (message \"%d\" (1+ i)))",
+    "Elm": "main = text (String.join \" \" (List.map String.fromInt (List.range 1 3)))"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1716,7 +1728,8 @@ c 'orld';</code></pre>
     "Haxe": "function greet(name:String) { Sys.println(\"hello \" + name); }",
     "Odin": "greet :: proc(name: string) { fmt.println(\"hello\", name) }",
     "Idris": "greet : String -> IO ()\ngreet name = putStrLn (\"hello \" ++ name)",
-    "Emacs Lisp": "(defun greet (name) (message \"hello %s\" name))"
+    "Emacs Lisp": "(defun greet (name) (message \"hello %s\" name))",
+    "Elm": "greet name = text (\"hello \" ++ name)"
   };
   var keeps = {
     "Python": "n = 10",
@@ -1805,7 +1818,8 @@ c 'orld';</code></pre>
     "Haxe": "var n = 10;",
     "Odin": "n := 10",
     "Idris": "n : Int\nn = 10",
-    "Emacs Lisp": "(setq n 10)"
+    "Emacs Lisp": "(setq n 10)",
+    "Elm": "n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -1894,7 +1908,8 @@ c 'orld';</code></pre>
     "Haxe": "var xs = [1, 2, 3];",
     "Odin": "xs := []int{1, 2, 3}",
     "Idris": "xs : List Int\nxs = [1, 2, 3]",
-    "Emacs Lisp": "(setq xs '(1 2 3))"
+    "Emacs Lisp": "(setq xs '(1 2 3))",
+    "Elm": "xs = [ 1, 2, 3 ]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -1983,7 +1998,8 @@ c 'orld';</code></pre>
     "Haxe": "Sys.println(n > 9 ? \"big\" : \"small\");",
     "Odin": "fmt.println(\"big\" if n > 9 else \"small\")",
     "Idris": "putStrLn (if n > 9 then \"big\" else \"small\")",
-    "Emacs Lisp": "(message (if (> n 9) \"big\" \"small\"))"
+    "Emacs Lisp": "(message (if (> n 9) \"big\" \"small\"))",
+    "Elm": "main = text (if n > 9 then \"big\" else \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2072,7 +2088,8 @@ c 'orld';</code></pre>
     "Haxe": "Sys.println(\"hello world\".toUpperCase());",
     "Odin": "fmt.println(strings.to_upper(\"hello world\"))",
     "Idris": "main = putStrLn (toUpper \"hello world\")",
-    "Emacs Lisp": "(message (upcase \"hello world\"))"
+    "Emacs Lisp": "(message (upcase \"hello world\"))",
+    "Elm": "main = text (String.toUpper \"hello world\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2161,7 +2178,8 @@ c 'orld';</code></pre>
     "Haxe": "Sys.println(6 * 7);",
     "Odin": "fmt.println(6 * 7)",
     "Idris": "main = printLn (6 * 7)",
-    "Emacs Lisp": "(message \"%d\" (* 6 7))"
+    "Emacs Lisp": "(message \"%d\" (* 6 7))",
+    "Elm": "main = text (String.fromInt (6 * 7))"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2250,7 +2268,8 @@ c 'orld';</code></pre>
     "Haxe": "Sys.println(\"hello world\".length);",
     "Odin": "fmt.println(len(\"hello world\"))",
     "Idris": "main = printLn (length \"hello world\")",
-    "Emacs Lisp": "(message \"%d\" (length \"hello world\"))"
+    "Emacs Lisp": "(message \"%d\" (length \"hello world\"))",
+    "Elm": "main = text (String.fromInt (String.length \"hello world\"))"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2339,7 +2358,8 @@ c 'orld';</code></pre>
     "Haxe": "Sys.println(\"hello \" + Sys.stdin().readLine());",
     "Odin": "buf: [256]byte\ngot, _ := os.read(os.stdin, buf[:])\nfmt.println(\"hello\", strings.trim_space(string(buf[:got])))",
     "Idris": "main = getLine >>= \\name => putStrLn (\"hello \" ++ name)",
-    "Emacs Lisp": "(message \"hello %s\" (read-string \"\"))"
+    "Emacs Lisp": "(message \"hello %s\" (read-string \"\"))",
+    "Elm": "main = Browser.sandbox { init = \"\", update = \\name _ -> name, view = \\name -> div [] [ input [ onInput identity ] [], text (\"hello \" ++ name) ] }"
   };
   var nones = {
     "Python": "None",
@@ -2428,7 +2448,8 @@ c 'orld';</code></pre>
     "Haxe": "null",
     "Odin": "nil",
     "Idris": "Nothing",
-    "Emacs Lisp": "nil"
+    "Emacs Lisp": "nil",
+    "Elm": "Nothing"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2517,7 +2538,8 @@ c 'orld';</code></pre>
     "Haxe": "Sys.println(\"hello \" + \"world\");",
     "Odin": "fmt.println(strings.concatenate({\"hello \", \"world\"}))",
     "Idris": "main = putStrLn (\"hello \" ++ \"world\")",
-    "Emacs Lisp": "(message (concat \"hello \" \"world\"))"
+    "Emacs Lisp": "(message (concat \"hello \" \"world\"))",
+    "Elm": "main = text (\"hello \" ++ \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -2569,7 +2591,8 @@ c 'orld';</code></pre>
     "Haxe": "Haxe",
     "Odin": "Odin_(programming_language)",
     "Idris": "Idris_(programming_language)",
-    "Emacs Lisp": "Emacs_Lisp"
+    "Emacs Lisp": "Emacs_Lisp",
+    "Elm": "Elm_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -2991,7 +3014,8 @@ c 'orld';</code></pre>
   var saids = {
     "HTML": "a browser opens, with hello world as its heading",
     "TeX": "hello.pdf, a single page that says hello world",
-    "AppleScript": "a dialog box opens, saying hello world, with Cancel and OK to press"
+    "AppleScript": "a dialog box opens, saying hello world, with Cancel and OK to press",
+    "Elm": "index.html, a web page that says hello world"
   };
   function printed(name) {
     var samp = document.createElement("samp");
