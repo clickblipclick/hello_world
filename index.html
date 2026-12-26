@@ -771,7 +771,8 @@ c 'orld';</code></pre>
     ["Pike", "write(\"hello world\\n\");"],
     ["Euphoria", "puts(1, \"hello world\\n\")"],
     ["Squirrel", "print(\"hello world\\n\")"],
-    ["Hy", "(print \"hello world\")"]
+    ["Hy", "(print \"hello world\")"],
+    ["AutoHotkey", "MsgBox \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -948,7 +949,8 @@ c 'orld';</code></pre>
     "Pike": "pike hello.pike",
     "Euphoria": "eui hello.ex",
     "Squirrel": "sq hello.nut",
-    "Hy": "hy hello.hy"
+    "Hy": "hy hello.hy",
+    "AutoHotkey": "AutoHotkey64 hello.ahk"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1022,7 +1024,8 @@ c 'orld';</code></pre>
     "Pike": 1994,
     "Euphoria": 1993,
     "Squirrel": 2003,
-    "Hy": 2013
+    "Hy": 2013,
+    "AutoHotkey": 2003
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1194,7 +1197,8 @@ c 'orld';</code></pre>
     "Pike": "Fredrik H\u00fcbinette, a student at Link\u00f6ping in Sweden, who in 1994 wrote \u00b5LPC, a fresh interpreter for LPC, the language Lars Pensj\u00f6 had made in 1989 for building text adventure worlds, because the original's licence forbade commercial use; in 1996 the web server company that became Roxen hired him and the language was renamed Pike, and Link\u00f6ping University has helped to keep it since",
     "Euphoria": "Robert Craig, who wrote the first version on an Atari Mega-ST and in July 1993 released it for DOS as shareware through Rapid Deployment Software, his company in Toronto; in 2006 he gave the whole of it away as open source, and a group of its users, the OpenEuphoria Group, has kept it since and brought out version 4 in 2010",
     "Squirrel": "Alberto Demichelis, an Italian game programmer who had been scripting games in Lua at Crytek and wanted something as small with C-like syntax, classes and memory freed at a moment he could predict; he released the first version in September 2003 and has kept it since, on his own and in the open",
-    "Hy": "Paul Tagliamonte, a Debian developer then working at the Sunlight Foundation in Washington, who began it at the end of 2012 and showed it in a lightning talk at PyCon in March 2013; Kodi Arfer has led it for most of the years since, and brought out version 1.0 in 2024"
+    "Hy": "Paul Tagliamonte, a Debian developer then working at the Sunlight Foundation in Washington, who began it at the end of 2012 and showed it in a lightning talk at PyCon in March 2013; Kodi Arfer has led it for most of the years since, and brought out version 1.0 in 2024",
+    "AutoHotkey": "Chris Mallett, who had asked for hotkeys to be added to AutoIt, an earlier Windows automation language, and when that came to nothing began an interpreter of his own; he released the first public beta in November 2003, Steve Gray, known as Lexikos, took over its development some years later, and version 2.0, which rewrote the syntax, came out in December 2022"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1313,7 +1317,8 @@ c 'orld';</code></pre>
     "Pike": "an interpreted language that reads like C and behaves like a scripting language: braces, semicolons and declared types on the page, with strings, arrays, mappings and sets built in, memory looked after for it, and a program that can be compiled and loaded while another is running, a habit it keeps from the multi-user games it grew out of",
     "Euphoria": "a small interpreted language built on two ideas, the atom, which is one number, and the sequence, which is a row of atoms and other sequences: a string is a sequence of character codes, a table is a sequence of sequences, and arithmetic done to a sequence is done to everything in it; its words are spelled out, with end if and end for rather than braces",
     "Squirrel": "a scripting language made to be embedded in a larger program, a game above all, in the way Lua is: braces and semicolons a C++ programmer already knows, with tables, arrays, classes, generators and coroutines built in, and a compiler and virtual machine that come to about seven thousand lines of C++",
-    "Hy": "a Lisp that lives inside Python: its parentheses are read into Python's own syntax tree and handed to the ordinary Python interpreter, so that every Python library can be imported as it stands and Python can import Hy in return, with macros added that rewrite the code before it runs"
+    "Hy": "a Lisp that lives inside Python: its parentheses are read into Python's own syntax tree and handed to the ordinary Python interpreter, so that every Python library can be imported as it stands and Python can import Hy in return, with macros added that rewrite the code before it runs",
+    "AutoHotkey": "a scripting language for driving Windows by keyboard and mouse: a line can bind a key combination to a piece of code, swap one key for another, or expand a few typed letters into a paragraph, and a script, once started, sits in the system tray and waits for its keys to be pressed"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1432,7 +1437,8 @@ c 'orld';</code></pre>
     "Pike": "the Roxen web server, which is written in it and was its reason for being kept, and the servers behind Opera Mini, which for years fetched web pages and squeezed them down for phones; before either, as \u00b5LPC, it ran text adventure games",
     "Euphoria": "DOS games, utilities and small business programs written by hobbyists in the 1990s, when its interpreter outran the BASICs it stood beside; later Windows and Linux tools, among them the editor that comes with it, which is written in the language itself",
     "Squirrel": "games and the things built on them: Valve put it in Left 4 Dead 2, Portal 2 and Counter-Strike: Global Offensive for scripting levels, Respawn's Titanfall and Apex Legends run on a version of it, OpenTTD has its computer players written in it, and Electric Imp put it on its internet-connected devices",
-    "Hy": "Python projects whose authors wanted macros and parentheses, data analysis and machine learning scripts among them, since NumPy and the rest are there to be imported; Mark Watson wrote a book on artificial intelligence programming in it, A Lisp Programmer Living in Python-Land"
+    "Hy": "Python projects whose authors wanted macros and parentheses, data analysis and machine learning scripts among them, since NumPy and the rest are there to be imported; Mark Watson wrote a book on artificial intelligence programming in it, A Lisp Programmer Living in Python-Land",
+    "AutoHotkey": "Windows desktops, where it remaps keys, expands abbreviations, fills in forms and clicks through programs that offer no other way to be automated; players use it for game macros, and offices and hospitals use it to save typing the same thing a hundred times a day"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1551,7 +1557,8 @@ c 'orld';</code></pre>
     "Pike": "the fish, a long freshwater hunter with a great many teeth; \u00b5LPC was thought too awkward a name to sell, so in 1996 it was traded for a short one, and source files have ended in .pike since",
     "Euphoria": "the feeling, and also, by its maker's account, End-User Programming with Hierarchical Objects for Robust Interpreted Applications, though the initials look to have been fitted to the word rather than the other way about; source files end in .ex",
     "Squirrel": "the animal, a small quick one that keeps a store for later; the joke is finished by its source files, which end in .nut",
-    "Hy": "nothing its documentation gives an account of: two letters, said like hi, and often written Hylang to tell it from other things called hy; its mascot is a cuttlefish called Cuddles, and source files end in .hy"
+    "Hy": "nothing its documentation gives an account of: two letters, said like hi, and often written Hylang to tell it from other things called hy; its mascot is a cuttlefish called Cuddles, and source files end in .hy",
+    "AutoHotkey": "what it does: hotkeys, the key combinations that set a script going, made automatic; it is shortened to AHK, and source files end in .ahk"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1670,7 +1677,8 @@ c 'orld';</code></pre>
     "Pike": "typed as strictly as the programmer cares to say: a variable may be an int, an int or a string, written int|string, or mixed, which is anything at all, and the compiler checks what it has been told; object-oriented, with a program standing where other languages have a class; compiled to bytecode and run by a virtual machine, with memory freed by counting references and a collector for the cycles",
     "Euphoria": "typed with four built-in types, atom, integer, sequence and object, the last of which is anything at all; a programmer can add more by writing a function that says yes or no to a value, and the check is made as the program runs; interpreted, with subscripts and uninitialised variables checked, and with a translator to C for when that is not fast enough",
     "Squirrel": "dynamically typed, with integers and floats kept apart; object-oriented twice over, with classes and single inheritance and also tables that hand what they cannot answer to a delegate; compiled to bytecode and run by a small virtual machine, with memory freed by counting references and a collector to call on for the cycles",
-    "Hy": "typed exactly as Python is, dynamically and strongly, with Python's own lists, dictionaries, classes and exceptions under Lisp syntax; compiled to a Python syntax tree and from there to Python bytecode, so that it runs at Python's speed, and a tool that comes with it, hy2py, will print the Python it turned into"
+    "Hy": "typed exactly as Python is, dynamically and strongly, with Python's own lists, dictionaries, classes and exceptions under Lisp syntax; compiled to a Python syntax tree and from there to Python bytecode, so that it runs at Python's speed, and a tool that comes with it, hy2py, will print the Python it turned into",
+    "AutoHotkey": "dynamically typed, with strings, integers, floats and objects, and numbers and numeric strings passed freely between each other; object-oriented by prototypes, with classes written over them; interpreted, with the whole script read and checked before any of it runs, on Windows only, and a script can be bound up with the interpreter into a single .exe"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1856,7 +1864,8 @@ c 'orld';</code></pre>
     "Pike": "// like this",
     "Euphoria": "-- like this",
     "Squirrel": "// like this",
-    "Hy": "; like this"
+    "Hy": "; like this",
+    "AutoHotkey": "; like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1975,7 +1984,8 @@ c 'orld';</code></pre>
     "Pike": "for (int i = 1; i <= 3; i++) write(\"%d\\n\", i);",
     "Euphoria": "for i = 1 to 3 do ? i end for",
     "Squirrel": "for (local i = 1; i <= 3; i++) print(i + \"\\n\")",
-    "Hy": "(for [i (range 1 4)] (print i))"
+    "Hy": "(for [i (range 1 4)] (print i))",
+    "AutoHotkey": "Loop 3\n    MsgBox A_Index"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2094,7 +2104,8 @@ c 'orld';</code></pre>
     "Pike": "void greet(string name) { write(\"hello \" + name + \"\\n\"); }",
     "Euphoria": "procedure greet(sequence name) puts(1, \"hello \" & name & \"\\n\") end procedure",
     "Squirrel": "function greet(name) { print(\"hello \" + name + \"\\n\") }",
-    "Hy": "(defn greet [name] (print (+ \"hello \" name)))"
+    "Hy": "(defn greet [name] (print (+ \"hello \" name)))",
+    "AutoHotkey": "greet(name) => MsgBox(\"hello \" name)"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2213,7 +2224,8 @@ c 'orld';</code></pre>
     "Pike": "int n = 10;",
     "Euphoria": "integer n = 10",
     "Squirrel": "local n = 10",
-    "Hy": "(setv n 10)"
+    "Hy": "(setv n 10)",
+    "AutoHotkey": "n := 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2332,7 +2344,8 @@ c 'orld';</code></pre>
     "Pike": "array(int) xs = ({ 1, 2, 3 });",
     "Euphoria": "sequence xs = {1, 2, 3}",
     "Squirrel": "local xs = [1, 2, 3]",
-    "Hy": "(setv xs [1 2 3])"
+    "Hy": "(setv xs [1 2 3])",
+    "AutoHotkey": "xs := [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2451,7 +2464,8 @@ c 'orld';</code></pre>
     "Pike": "write(n > 9 ? \"big\\n\" : \"small\\n\");",
     "Euphoria": "if n > 9 then puts(1, \"big\\n\") else puts(1, \"small\\n\") end if",
     "Squirrel": "print(n > 9 ? \"big\\n\" : \"small\\n\")",
-    "Hy": "(print (if (> n 9) \"big\" \"small\"))"
+    "Hy": "(print (if (> n 9) \"big\" \"small\"))",
+    "AutoHotkey": "MsgBox n > 9 ? \"big\" : \"small\""
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2570,7 +2584,8 @@ c 'orld';</code></pre>
     "Pike": "write(upper_case(\"hello world\") + \"\\n\");",
     "Euphoria": "include std/text.e\nputs(1, upper(\"hello world\") & \"\\n\")",
     "Squirrel": "print(\"hello world\".toupper() + \"\\n\")",
-    "Hy": "(print (.upper \"hello world\"))"
+    "Hy": "(print (.upper \"hello world\"))",
+    "AutoHotkey": "MsgBox StrUpper(\"hello world\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2689,7 +2704,8 @@ c 'orld';</code></pre>
     "Pike": "write(\"%d\\n\", 6 * 7);",
     "Euphoria": "? 6 * 7",
     "Squirrel": "print(6 * 7 + \"\\n\")",
-    "Hy": "(print (* 6 7))"
+    "Hy": "(print (* 6 7))",
+    "AutoHotkey": "MsgBox 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2808,7 +2824,8 @@ c 'orld';</code></pre>
     "Pike": "write(\"%d\\n\", sizeof(\"hello world\"));",
     "Euphoria": "? length(\"hello world\")",
     "Squirrel": "print(\"hello world\".len() + \"\\n\")",
-    "Hy": "(print (len \"hello world\"))"
+    "Hy": "(print (len \"hello world\"))",
+    "AutoHotkey": "MsgBox StrLen(\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2927,7 +2944,8 @@ c 'orld';</code></pre>
     "Pike": "write(\"hello \" + Stdio.stdin->gets() + \"\\n\");",
     "Euphoria": "puts(1, \"hello \" & gets(0))",
     "Squirrel": "local name = \"\"\nlocal c\nwhile ((c = stdin.readn('b')) != '\\n') name += c.tochar()\nprint(\"hello \" + name + \"\\n\")",
-    "Hy": "(print (+ \"hello \" (input)))"
+    "Hy": "(print (+ \"hello \" (input)))",
+    "AutoHotkey": "MsgBox \"hello \" InputBox().Value"
   };
   var nones = {
     "Python": "None",
@@ -3046,7 +3064,8 @@ c 'orld';</code></pre>
     "Pike": "UNDEFINED",
     "Euphoria": "{}",
     "Squirrel": "null",
-    "Hy": "None"
+    "Hy": "None",
+    "AutoHotkey": "unset"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3165,7 +3184,8 @@ c 'orld';</code></pre>
     "Pike": "write(\"hello \" + \"world\\n\");",
     "Euphoria": "puts(1, \"hello \" & \"world\\n\")",
     "Squirrel": "print(\"hello \" + \"world\\n\")",
-    "Hy": "(print (+ \"hello \" \"world\"))"
+    "Hy": "(print (+ \"hello \" \"world\"))",
+    "AutoHotkey": "MsgBox \"hello \" . \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3247,7 +3267,8 @@ c 'orld';</code></pre>
     "Pike": "Pike_(programming_language)",
     "Euphoria": "Euphoria_(programming_language)",
     "Squirrel": "Squirrel_(programming_language)",
-    "Hy": "Hy_(programming_language)"
+    "Hy": "Hy_(programming_language)",
+    "AutoHotkey": "AutoHotkey"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
