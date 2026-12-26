@@ -763,7 +763,8 @@ c 'orld';</code></pre>
     ["Red", "print \"hello world\""],
     ["Wren", "System.print(\"hello world\")"],
     ["fish", "echo \"hello world\""],
-    ["Nushell", "print \"hello world\""]
+    ["Nushell", "print \"hello world\""],
+    ["Vala", "print (\"hello world\\n\");"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -819,7 +820,8 @@ c 'orld';</code></pre>
     "Hack": "<<__EntryPoint>>\nfunction main(): void {\n  echo \"hello world\\n\";\n}",
     "Scratch": "when green flag clicked\nsay [hello world]",
     "MUMPS": "hello\n write \"hello world\",!\n quit",
-    "Red": "Red [Title: \"hello\"]\n\nprint \"hello world\""
+    "Red": "Red [Title: \"hello\"]\n\nprint \"hello world\"",
+    "Vala": "void main () {\n    print (\"hello world\\n\");\n}"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -931,7 +933,8 @@ c 'orld';</code></pre>
     "Red": "red hello.red",
     "Wren": "wren_cli hello.wren",
     "fish": "fish hello.fish",
-    "Nushell": "nu hello.nu"
+    "Nushell": "nu hello.nu",
+    "Vala": "vala hello.vala"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -998,7 +1001,8 @@ c 'orld';</code></pre>
     "Red": 2011,
     "Wren": 2013,
     "fish": 2005,
-    "Nushell": 2019
+    "Nushell": 2019,
+    "Vala": 2006
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1161,7 +1165,8 @@ c 'orld';</code></pre>
     "Red": "Nenad Rakocevic, who had written the Cheyenne web server in Rebol and first showed Red in 2011, at a Rebol conference in the Netherlands; he wrote its first compiler in Rebol itself, and has led the work since",
     "Wren": "Bob Nystrom, the author of Game Programming Patterns and Crafting Interpreters, who began it in 2013 while working on Dart at Google; the second half of Crafting Interpreters builds a virtual machine much like Wren's, and other maintainers have kept the language since",
     "fish": "Axel Liljencrantz, a Swedish programmer who released it in February 2005; he stepped back a few years later, and Peter Ammon, who goes by ridiculousfish, took it up in 2012 and brought out fish 2.0 the year after; it was written in C, then C++, and since version 4.0 in 2025 in Rust",
-    "Nushell": "Sophia Turner, Yehuda Katz and Andr\u00e9s Robalino, who announced it in August 2019; Turner had worked on TypeScript at Microsoft and on Rust at Mozilla, and Katz was one of the makers of Ember.js and of Cargo, the tool that builds Rust; it is written in Rust, and a few hundred people have added to it since"
+    "Nushell": "Sophia Turner, Yehuda Katz and Andr\u00e9s Robalino, who announced it in August 2019; Turner had worked on TypeScript at Microsoft and on Rust at Mozilla, and Katz was one of the makers of Ember.js and of Cargo, the tool that builds Rust; it is written in Rust, and a few hundred people have added to it since",
+    "Vala": "J\u00fcrg Billeter and Raffaele Sandrini, who began it in 2006 because they wanted to write programs for the GNOME desktop in something higher than C; within months the compiler was written in Vala itself, and it has been kept under GNOME's roof since, for many years now by Rico Tzschichholz"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1273,7 +1278,8 @@ c 'orld';</code></pre>
     "Red": "an open-source language made in the image of Rebol, with the same blocks of data that are also code and the same small dialects built for one job each, but compiled to machine code; it carries a second language inside it, Red/System, with the reach of C, so that one tool can be used for everything from a device driver to a window with buttons in it",
     "Wren": "a scripting language made to be embedded in a larger program, as Lua is, but built on classes rather than tables: everything is an object, every operator is a method call, and concurrency comes from fibers, small threads that hand control to one another; its site sums it up as Smalltalk in a Lua-sized package with a dash of Erlang",
     "fish": "a shell made for the person typing into it rather than for the scripts it runs: it colours a command as it is typed, red until it is one that exists, offers the rest of the line in grey from what was typed before, and learns a program's options by reading its manual pages; to get there it gave up the syntax every shell since Bourne's had kept, so a script written for sh will not run in it",
-    "Nushell": "a shell whose pipes carry tables rather than text: ls gives back rows with a name, a type, a size and a date, and the next command can ask for the ones over a megabyte or sort them by age, with no cutting a line of text apart at its spaces to find the third word; a file of JSON, CSV or TOML opens as the same kind of table, and so does the answer from a web address"
+    "Nushell": "a shell whose pipes carry tables rather than text: ls gives back rows with a name, a type, a size and a date, and the next command can ask for the ones over a megabyte or sort them by age, with no cutting a line of text apart at its spaces to find the third word; a file of JSON, CSV or TOML opens as the same kind of table, and so does the answer from a web address",
+    "Vala": "a language that looks like C# and turns into C: the compiler writes out plain C built on GObject, the object system under GTK and GNOME, and a C compiler does the rest, so a program gets classes, interfaces, generics, lambdas, signals and properties without a virtual machine or a runtime of its own, and can call any C library, and be called from C, at no cost"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1385,7 +1391,8 @@ c 'orld';</code></pre>
     "Red": "small tools and scripts with windows and buttons, written in a few lines and handed over as a single file that needs nothing installed; its whole toolchain, compiler included, is one program of about a megabyte, where others run to hundreds",
     "Wren": "small games and the tools that make them: TIC-80, the fantasy console, takes it as one of its languages, the DOME framework is scripted in nothing else, and the luxe game engine is built around it",
     "fish": "the terminals of programmers who chose it over the shell their system came with, and a few Linux distributions, CachyOS and Garuda among them, that hand it to everyone from the start; its grey suggestions have since been copied into other shells, zsh above all, by a plugin that names fish as its model",
-    "Nushell": "the terminals of programmers who chose it over the shell their system came with, on Windows as much as on Linux and macOS, since its commands are its own and behave the same on all three; and a good deal of small work with data, turning one format into another or picking a few fields out of a log"
+    "Nushell": "the terminals of programmers who chose it over the shell their system came with, on Windows as much as on Linux and macOS, since its commands are its own and behave the same on all three; and a good deal of small work with data, turning one format into another or picking a few fields out of a log",
+    "Vala": "the Linux desktop: elementary OS, whose own apps and Pantheon desktop are nearly all written in it, and GNOME programs such as the Shotwell photo manager, the Geary mail reader and the calculator"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1497,7 +1504,8 @@ c 'orld';</code></pre>
     "Red": "the colour, a short name that begins as Rebol does, for a language that set out to be Rebol again, open and compiled; the dialect underneath it is called Red/System, and every program must start with the word Red and a block, which may be empty",
     "Wren": "a wren, one of the smallest songbirds there is and one of the loudest for its size; the language is kept as small as its name, with a virtual machine its author counts at under four thousand semicolons of C",
     "fish": "friendly interactive shell, written without a capital, as the command is typed; friendly because it is meant to work as it comes, with nothing to configure first",
-    "Nushell": "a new kind of shell, cut short; shorter still is Nu, which is what its makers call the language, the command that starts it and the ending of its scripts"
+    "Nushell": "a new kind of shell, cut short; shorter still is Nu, which is what its makers call the language, the command that starts it and the ending of its scripts",
+    "Vala": "nothing its makers have explained; the name gives its source files their ending, .vala, beside .vapi for the files that describe a C library to it, and its sister language Genie puts a Python-like syntax over the same compiler"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1609,7 +1617,8 @@ c 'orld';</code></pre>
     "Red": "dynamically typed, with around fifty kinds of value built in, dates, money, files, web and email addresses among them; a program is a block of data until something evaluates it, as in Lisp, and there are no keywords at all; interpreted or compiled ahead of time to native code, across Windows, macOS and Linux from any one of them, with Red/System beneath it statically typed",
     "Wren": "dynamically typed and class-based, with single inheritance and no way to add a method to a class once it is written, which is much of what makes it fast; compiled in a single pass to bytecode and run by a small virtual machine with a garbage collector, with fibers in place of threads",
     "fish": "untyped, since everything is a string, and every variable is a list of strings, numbered from one; a variable is put into a command just as it is, never split again at its spaces, which does away with most of the quoting a Bourne shell asks for; blocks close with the word end rather than fi, done and esac; run a line at a time by an interpreter",
-    "Nushell": "typed, with whole numbers, file sizes, lengths of time, dates, records and tables among its kinds of value, so that 2mb and 3wk are things it can add to and compare; a script is read through and checked before any of it runs, so a mistyped command stops it at the start rather than halfway; a variable cannot be changed unless it is declared with mut; interpreted"
+    "Nushell": "typed, with whole numbers, file sizes, lengths of time, dates, records and tables among its kinds of value, so that 2mb and 3wk are things it can add to and compare; a script is read through and checked before any of it runs, so a mistyped command stops it at the start rather than halfway; a variable cannot be changed unless it is declared with mut; interpreted",
+    "Vala": "statically typed, with var to let the compiler work out a local's type; memory is managed by counting references, done in the C the compiler writes, with no garbage collector; compiled to C and from there to machine code"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1709,7 +1718,8 @@ c 'orld';</code></pre>
     "Red": ["Rebol", "Lua", "Scala"],
     "Wren": ["Smalltalk", "Lua", "Erlang"],
     "fish": ["Shell"],
-    "Nushell": ["PowerShell", "Shell", "Rust"]
+    "Nushell": ["PowerShell", "Shell", "Rust"],
+    "Vala": ["C#", "Java", "C"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1781,7 +1791,8 @@ c 'orld';</code></pre>
     "Red": "; like this",
     "Wren": "// like this",
     "fish": "# like this",
-    "Nushell": "# like this"
+    "Nushell": "# like this",
+    "Vala": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1893,7 +1904,8 @@ c 'orld';</code></pre>
     "Red": "repeat i 3 [print i]",
     "Wren": "for (i in 1..3) System.print(i)",
     "fish": "for i in (seq 3); echo $i; end",
-    "Nushell": "for i in 1..3 { print $i }"
+    "Nushell": "for i in 1..3 { print $i }",
+    "Vala": "for (int i = 1; i <= 3; i++) print (\"%d\\n\", i);"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2005,7 +2017,8 @@ c 'orld';</code></pre>
     "Red": "greet: func [name] [print [\"hello\" name]]",
     "Wren": "var greet = Fn.new {|name| System.print(\"hello \" + name) }",
     "fish": "function greet; echo \"hello $argv[1]\"; end",
-    "Nushell": "def greet [name] { print $\"hello ($name)\" }"
+    "Nushell": "def greet [name] { print $\"hello ($name)\" }",
+    "Vala": "void greet (string name) { print (\"hello %s\\n\", name); }"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2117,7 +2130,8 @@ c 'orld';</code></pre>
     "Red": "n: 10",
     "Wren": "var n = 10",
     "fish": "set n 10",
-    "Nushell": "let n = 10"
+    "Nushell": "let n = 10",
+    "Vala": "var n = 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2229,7 +2243,8 @@ c 'orld';</code></pre>
     "Red": "xs: [1 2 3]",
     "Wren": "var xs = [1, 2, 3]",
     "fish": "set xs 1 2 3",
-    "Nushell": "let xs = [1 2 3]"
+    "Nushell": "let xs = [1 2 3]",
+    "Vala": "int[] xs = { 1, 2, 3 };"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2341,7 +2356,8 @@ c 'orld';</code></pre>
     "Red": "print either n > 9 [\"big\"] [\"small\"]",
     "Wren": "System.print(n > 9 ? \"big\" : \"small\")",
     "fish": "if test $n -gt 9; echo big; else; echo small; end",
-    "Nushell": "print (if $n > 9 { \"big\" } else { \"small\" })"
+    "Nushell": "print (if $n > 9 { \"big\" } else { \"small\" })",
+    "Vala": "print (n > 9 ? \"big\\n\" : \"small\\n\");"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2453,7 +2469,8 @@ c 'orld';</code></pre>
     "Red": "print uppercase \"hello world\"",
     "Wren": "System.print(\"hello world\".bytes.map {|b| String.fromByte(b > 96 ? b - 32 : b) }.join())",
     "fish": "string upper \"hello world\"",
-    "Nushell": "print (\"hello world\" | str upcase)"
+    "Nushell": "print (\"hello world\" | str upcase)",
+    "Vala": "print (\"%s\\n\", \"hello world\".up ());"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2565,7 +2582,8 @@ c 'orld';</code></pre>
     "Red": "print 6 * 7",
     "Wren": "System.print(6 * 7)",
     "fish": "math \"6 * 7\"",
-    "Nushell": "print (6 * 7)"
+    "Nushell": "print (6 * 7)",
+    "Vala": "print (\"%d\\n\", 6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2677,7 +2695,8 @@ c 'orld';</code></pre>
     "Red": "print length? \"hello world\"",
     "Wren": "System.print(\"hello world\".count)",
     "fish": "string length \"hello world\"",
-    "Nushell": "print (\"hello world\" | str length)"
+    "Nushell": "print (\"hello world\" | str length)",
+    "Vala": "print (\"%d\\n\", \"hello world\".length);"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2789,7 +2808,8 @@ c 'orld';</code></pre>
     "Red": "print [\"hello\" input]",
     "Wren": "import \"io\" for Stdin\nSystem.print(\"hello \" + Stdin.readLine())",
     "fish": "read name; echo \"hello $name\"",
-    "Nushell": "print $\"hello (input)\""
+    "Nushell": "print $\"hello (input)\"",
+    "Vala": "print (\"hello %s\\n\", stdin.read_line ());"
   };
   var nones = {
     "Python": "None",
@@ -2901,7 +2921,8 @@ c 'orld';</code></pre>
     "Red": "none",
     "Wren": "null",
     "fish": "\"\"",
-    "Nushell": "null"
+    "Nushell": "null",
+    "Vala": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3013,7 +3034,8 @@ c 'orld';</code></pre>
     "Red": "print rejoin [\"hello \" \"world\"]",
     "Wren": "System.print(\"hello \" + \"world\")",
     "fish": "string join \"\" \"hello \" \"world\"",
-    "Nushell": "print (\"hello \" + \"world\")"
+    "Nushell": "print (\"hello \" + \"world\")",
+    "Vala": "print (\"hello \" + \"world\\n\");"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3088,7 +3110,8 @@ c 'orld';</code></pre>
     "Red": "Red_(programming_language)",
     "Wren": "Wren_(programming_language)",
     "fish": "Fish_(Unix_shell)",
-    "Nushell": "Nushell"
+    "Nushell": "Nushell",
+    "Vala": "Vala_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
