@@ -778,7 +778,8 @@ c 'orld';</code></pre>
     ["Processing", "println(\"hello world\");"],
     ["VBScript", "WScript.Echo \"hello world\""],
     ["LiveScript", "console.log 'hello world'"],
-    ["Luau", "print(\"hello world\")"]
+    ["Luau", "print(\"hello world\")"],
+    ["Starlark", "print(\"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -963,7 +964,8 @@ c 'orld';</code></pre>
     "Processing": "mkdir hello && mv hello.pde hello && processing-java --sketch=$PWD/hello --run",
     "VBScript": "cscript //nologo hello.vbs",
     "LiveScript": "lsc hello.ls",
-    "Luau": "luau hello.luau"
+    "Luau": "luau hello.luau",
+    "Starlark": "starlark hello.star"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1044,7 +1046,8 @@ c 'orld';</code></pre>
     "Processing": 2001,
     "VBScript": 1996,
     "LiveScript": 2011,
-    "Luau": 2019
+    "Luau": 2019,
+    "Starlark": 2015
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1223,7 +1226,8 @@ c 'orld';</code></pre>
     "Processing": "Casey Reas and Ben Fry, then graduate students in John Maeda's Aesthetics and Computation Group at the MIT Media Lab, who began it in 2001 as a successor to Maeda's Design By Numbers and still look after it, now through the Processing Foundation",
     "VBScript": "Microsoft, which cut Visual Basic down to a scripting language and shipped it in Internet Explorer 3.0 in August 1996, as its answer to the JavaScript in Netscape's browser; it went into the web server that winter and into Windows itself with Windows 98, and in October 2023 Microsoft said it would be retired, switched off by default in a later release of Windows and then removed",
     "LiveScript": "Satoshi Murakami, who had forked CoffeeScript in 2010 into a language of his own called Coco, and George Zahariev, who took Coco in 2011, gave it the habits of a functional language and has kept it since; its compiler is written in LiveScript",
-    "Luau": "Roblox, whose engineers, Arseny Kapoulkine first among them, spent the 2010s replacing piece by piece the Lua 5.1 that its games ran on, with a new compiler, a new interpreter and then a type checker; it was given a name of its own in 2019 and released as open source in November 2021"
+    "Luau": "Roblox, whose engineers, Arseny Kapoulkine first among them, spent the 2010s replacing piece by piece the Lua 5.1 that its games ran on, with a new compiler, a new interpreter and then a type checker; it was given a name of its own in 2019 and released as open source in November 2021",
+    "Starlark": "Google's Bazel team, with Laurent Le Brun leading the design; the build files of Blaze, the tool Google used inside the company, had once been run by a real Python interpreter, and Starlark was made to keep that look while taking away whatever made a build unrepeatable; it came out with Bazel in 2015, and Alan Donovan later wrote a second implementation in Go"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1349,7 +1353,8 @@ c 'orld';</code></pre>
     "Processing": "Java with the ceremony taken off, made so that artists and designers could learn to program by drawing: a program is called a sketch, a window opens the moment it runs, and two functions, setup and draw, are enough to put something moving on the screen sixty times a second",
     "VBScript": "Visual Basic with the compiler, the forms and the types taken away: a small language that programs already installed on Windows agree to run, in a web page, on a web server, or straight from a file on the desktop, where through COM it can drive Excel, the file system, the registry and anything else on the machine that will take orders",
     "LiveScript": "CoffeeScript pushed further towards Haskell: functions that take their arguments one at a time when asked, operators that can be passed around like values, pipes that feed one result into the next call, and pattern matching on the shape of a list, all of it compiled to plain JavaScript; it also mended CoffeeScript's habit of quietly reusing a variable from an outer scope",
-    "Luau": "Lua 5.1 grown up inside Roblox: the same small language, with types that can be written beside a name or left for the checker to work out, a faster interpreter, and a sandbox tight enough to run code written by strangers on a child's phone; nearly every Lua 5.1 program is still a Luau program"
+    "Luau": "Lua 5.1 grown up inside Roblox: the same small language, with types that can be written beside a name or left for the checker to work out, a faster interpreter, and a sandbox tight enough to run code written by strangers on a child's phone; nearly every Lua 5.1 program is still a Luau program",
+    "Starlark": "Python with most of it taken away, for writing down how software is built: no classes, no exceptions, no clock, no files and no random numbers, so that running the same build file twice always gives the same answer, and thousands of them can be read at once without getting in one another's way"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1475,7 +1480,8 @@ c 'orld';</code></pre>
     "Processing": "art schools and design courses around the world, generative art and data visualisation shown in galleries and museums, and the editor that the Arduino software was built from; p5.js carries the same ideas into the web browser",
     "VBScript": "Classic ASP, the web pages of the late 1990s that were written in it on Microsoft's servers, and the logon scripts and administrative chores of Windows networks for twenty years after; also ILOVEYOU, the worm that arrived as an email attachment in May 2000 and reached tens of millions of computers in days",
     "LiveScript": "prelude.ls, the library of list functions its author wrote to go with it, and the web projects of people who wanted Haskell's manners in the browser in the early 2010s; Taiwan's g0v civic programmers, Audrey Tang among them, wrote much of their early work in it",
-    "Luau": "Roblox, where every game on the platform is scripted in it, most of them by players who started out as children writing their first lines of code; other studios have since embedded it in their own engines, as they once did Lua"
+    "Luau": "Roblox, where every game on the platform is scripted in it, most of them by players who started out as children writing their first lines of code; other studios have since embedded it in their own engines, as they once did Lua",
+    "Starlark": "the BUILD and .bzl files of Bazel, which builds Google's open-source projects and a good many other companies' code; Buck2, Meta's build tool, which uses an implementation written in Rust; and tools such as Tilt that wanted a configuration language people already knew how to read"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1601,7 +1607,8 @@ c 'orld';</code></pre>
     "Processing": "what a computer does, in the plainest word its makers could find; the name was already taken on the web, so the site began at proce55ing.net and the language was written Proce55ing until processing.org could be had",
     "VBScript": "Visual Basic, Scripting Edition, which is its full name: the scripting cut of Visual Basic, with nothing visual left in it; source files end in .vbs",
     "LiveScript": "the name JavaScript itself went by for a few months in 1995, after Mocha and before Netscape and Sun agreed on the one that stuck; its author took it up again as a nod to that history; source files end in .ls and the compiler is called lsc",
-    "Luau": "Lua, with a letter added to mark where the dialect parts from it; a luau is also a Hawaiian feast; source files end in .luau"
+    "Luau": "Lua, with a letter added to mark where the dialect parts from it; a luau is also a Hawaiian feast; source files end in .luau",
+    "Starlark": "Skylark, its first name, changed in 2018 when the language was given a specification and a home of its own apart from Bazel; Bazel's files end in .bzl, and elsewhere they usually end in .star"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1727,7 +1734,8 @@ c 'orld';</code></pre>
     "Processing": "statically typed, as Java is, because underneath it is Java: a sketch is wrapped in a class, turned into Java source and compiled to bytecode for the JVM, with a library of drawing functions already in reach and no class, main method or imports to write",
     "VBScript": "dynamically typed, with a single type, the Variant, that holds whatever it is given; object-based, with classes added in version 5 but no inheritance; interpreted by whichever host loads it, the browser, the web server or Windows Script Host, on Windows only, and case-insensitive throughout",
     "LiveScript": "dynamically typed, as JavaScript is, and compiled to JavaScript source; functional by leaning, with currying, composition, pipes and comprehensions, but with classes and inheritance kept too; dashes are allowed inside names and turned into camel case, and a backslash before a word makes it a string",
-    "Luau": "gradually typed: a script with no annotations runs as Lua would, and types can be added a line at a time, checked before the program runs and inferred where they are left out; compiled to bytecode for its own virtual machine, garbage-collected, and sandboxed, with no access to files or the network unless the host program hands it over"
+    "Luau": "gradually typed: a script with no annotations runs as Lua would, and types can be added a line at a time, checked before the program runs and inferred where they are left out; compiled to bytecode for its own virtual machine, garbage-collected, and sandboxed, with no access to files or the network unless the host program hands it over",
+    "Starlark": "dynamically typed and run by an interpreter, of which there are three, in Java, Go and Rust; deliberately less than a full programming language: there is no while loop and a function may not call itself, so every program is sure to finish, and once a file has been loaded its values are frozen and can never be changed again"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1840,7 +1848,8 @@ c 'orld';</code></pre>
     "Processing": ["Java","Logo","PostScript","C"],
     "VBScript": ["Visual Basic"],
     "LiveScript": ["CoffeeScript","JavaScript","Haskell","F#"],
-    "Luau": ["Lua","TypeScript"]
+    "Luau": ["Lua","TypeScript"],
+    "Starlark": ["Python"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1926,7 +1935,8 @@ c 'orld';</code></pre>
     "Processing": "// like this",
     "VBScript": "' like this",
     "LiveScript": "# like this",
-    "Luau": "-- like this"
+    "Luau": "-- like this",
+    "Starlark": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2052,7 +2062,8 @@ c 'orld';</code></pre>
     "Processing": "for (int i = 1; i <= 3; i++) println(i);",
     "VBScript": "For i = 1 To 3 : WScript.Echo i : Next",
     "LiveScript": "for i from 1 to 3 then console.log i",
-    "Luau": "for i = 1, 3 do print(i) end"
+    "Luau": "for i = 1, 3 do print(i) end",
+    "Starlark": "[print(i) for i in range(1, 4)]"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2178,7 +2189,8 @@ c 'orld';</code></pre>
     "Processing": "void greet(String name) { println(\"hello \" + name); }",
     "VBScript": "Sub Greet(name) : WScript.Echo \"hello \" & name : End Sub",
     "LiveScript": "greet = (name) -> console.log \"hello #name\"",
-    "Luau": "local function greet(name: string) print(\"hello \" .. name) end"
+    "Luau": "local function greet(name: string) print(\"hello \" .. name) end",
+    "Starlark": "def greet(name): print(\"hello\", name)"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2304,7 +2316,8 @@ c 'orld';</code></pre>
     "Processing": "int n = 10;",
     "VBScript": "n = 10",
     "LiveScript": "n = 10",
-    "Luau": "local n = 10"
+    "Luau": "local n = 10",
+    "Starlark": "n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2430,7 +2443,8 @@ c 'orld';</code></pre>
     "Processing": "int[] xs = {1, 2, 3};",
     "VBScript": "xs = Array(1, 2, 3)",
     "LiveScript": "xs = [1 2 3]",
-    "Luau": "local xs = {1, 2, 3}"
+    "Luau": "local xs = {1, 2, 3}",
+    "Starlark": "xs = [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2556,7 +2570,8 @@ c 'orld';</code></pre>
     "Processing": "println(n > 9 ? \"big\" : \"small\");",
     "VBScript": "If n > 9 Then WScript.Echo \"big\" Else WScript.Echo \"small\"",
     "LiveScript": "console.log if n > 9 then \\big else \\small",
-    "Luau": "print(if n > 9 then \"big\" else \"small\")"
+    "Luau": "print(if n > 9 then \"big\" else \"small\")",
+    "Starlark": "print(\"big\" if n > 9 else \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2682,7 +2697,8 @@ c 'orld';</code></pre>
     "Processing": "println(\"hello world\".toUpperCase());",
     "VBScript": "WScript.Echo UCase(\"hello world\")",
     "LiveScript": "console.log 'hello world'.to-upper-case!",
-    "Luau": "print(string.upper(\"hello world\"))"
+    "Luau": "print(string.upper(\"hello world\"))",
+    "Starlark": "print(\"hello world\".upper())"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2808,7 +2824,8 @@ c 'orld';</code></pre>
     "Processing": "println(6 * 7);",
     "VBScript": "WScript.Echo 6 * 7",
     "LiveScript": "console.log 6 * 7",
-    "Luau": "print(6 * 7)"
+    "Luau": "print(6 * 7)",
+    "Starlark": "print(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2934,7 +2951,8 @@ c 'orld';</code></pre>
     "Processing": "println(\"hello world\".length());",
     "VBScript": "WScript.Echo Len(\"hello world\")",
     "LiveScript": "console.log 'hello world'.length",
-    "Luau": "print(#\"hello world\")"
+    "Luau": "print(#\"hello world\")",
+    "Starlark": "print(len(\"hello world\"))"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3060,7 +3078,8 @@ c 'orld';</code></pre>
     "Processing": "String name = \"\";\nvoid draw() {}\nvoid keyPressed() {\n  if (key == ENTER || key == RETURN) println(\"hello \" + name);\n  else if (key != CODED) name += key;\n}",
     "VBScript": "WScript.Echo \"hello \" & WScript.StdIn.ReadLine",
     "LiveScript": "console.log 'hello ' + require(\\fs).read-file-sync(0 \\utf8).trim!",
-    "Luau": "print(\"hello \" .. require(\"@lune/stdio\").prompt(\"text\"))"
+    "Luau": "print(\"hello \" .. require(\"@lune/stdio\").prompt(\"text\"))",
+    "Starlark": "def greet(ctx): print(\"hello \" + ctx.attr.who)"
   };
   var nones = {
     "Python": "None",
@@ -3186,7 +3205,8 @@ c 'orld';</code></pre>
     "Processing": "null",
     "VBScript": "Nothing",
     "LiveScript": "void",
-    "Luau": "nil"
+    "Luau": "nil",
+    "Starlark": "None"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3312,7 +3332,8 @@ c 'orld';</code></pre>
     "Processing": "println(\"hello \" + \"world\");",
     "VBScript": "WScript.Echo \"hello \" & \"world\"",
     "LiveScript": "console.log 'hello ' + 'world'",
-    "Luau": "print(\"hello \" .. \"world\")"
+    "Luau": "print(\"hello \" .. \"world\")",
+    "Starlark": "print(\"hello \" + \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3401,7 +3422,8 @@ c 'orld';</code></pre>
     "Processing": "Processing",
     "VBScript": "VBScript",
     "LiveScript": "LiveScript_(programming_language)",
-    "Luau": "Luau_(programming_language)"
+    "Luau": "Luau_(programming_language)",
+    "Starlark": "Bazel_(software)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
