@@ -761,7 +761,8 @@ c 'orld';</code></pre>
     ["sed", "s/.*/hello world/"],
     ["MUMPS", "write \"hello world\",!"],
     ["Red", "print \"hello world\""],
-    ["Wren", "System.print(\"hello world\")"]
+    ["Wren", "System.print(\"hello world\")"],
+    ["fish", "echo \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -927,7 +928,8 @@ c 'orld';</code></pre>
     "sed": "echo | sed -f hello.sed",
     "MUMPS": "yottadb hello.m && yottadb -run hello",
     "Red": "red hello.red",
-    "Wren": "wren_cli hello.wren"
+    "Wren": "wren_cli hello.wren",
+    "fish": "fish hello.fish"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -992,7 +994,8 @@ c 'orld';</code></pre>
     "sed": 1974,
     "MUMPS": 1966,
     "Red": 2011,
-    "Wren": 2013
+    "Wren": 2013,
+    "fish": 2005
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1153,7 +1156,8 @@ c 'orld';</code></pre>
     "sed": "Lee McMahon, who wrote it at Bell Labs in 1973 and 1974, after Ken Thompson had cut grep out of the editor ed and shown that one of its commands could stand as a program of its own; it went out to the world with Version 7 Unix in 1979",
     "MUMPS": "Neil Pappalardo, Robert Greenes and Curt Marble, who wrote it in 1966 and 1967 in Octo Barnett's Laboratory of Computer Science at Massachusetts General Hospital in Boston, on a PDP-7 with a few thousand words of memory; Pappalardo left in 1969 to found Meditech, which still sells hospital software written in its descendants",
     "Red": "Nenad Rakocevic, who had written the Cheyenne web server in Rebol and first showed Red in 2011, at a Rebol conference in the Netherlands; he wrote its first compiler in Rebol itself, and has led the work since",
-    "Wren": "Bob Nystrom, the author of Game Programming Patterns and Crafting Interpreters, who began it in 2013 while working on Dart at Google; the second half of Crafting Interpreters builds a virtual machine much like Wren's, and other maintainers have kept the language since"
+    "Wren": "Bob Nystrom, the author of Game Programming Patterns and Crafting Interpreters, who began it in 2013 while working on Dart at Google; the second half of Crafting Interpreters builds a virtual machine much like Wren's, and other maintainers have kept the language since",
+    "fish": "Axel Liljencrantz, a Swedish programmer who released it in February 2005; he stepped back a few years later, and Peter Ammon, who goes by ridiculousfish, took it up in 2012 and brought out fish 2.0 the year after; it was written in C, then C++, and since version 4.0 in 2025 in Rust"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1263,7 +1267,8 @@ c 'orld';</code></pre>
     "sed": "a stream editor: the commands of the line editor ed, set to run with nobody at the keyboard, over each line of a file as it goes by; since it holds only one line at a time, it could edit files far too big for ed to fit in memory",
     "MUMPS": "a language with a database built into it: put a caret before a variable's name and it is kept on disk rather than in memory, as a tree of values that every user shares, with no file to open and no query to write; it was made so that a whole hospital could keep its records on one small computer, many people at once, and took its shape from JOSS, the RAND Corporation's language for typing sums at a terminal",
     "Red": "an open-source language made in the image of Rebol, with the same blocks of data that are also code and the same small dialects built for one job each, but compiled to machine code; it carries a second language inside it, Red/System, with the reach of C, so that one tool can be used for everything from a device driver to a window with buttons in it",
-    "Wren": "a scripting language made to be embedded in a larger program, as Lua is, but built on classes rather than tables: everything is an object, every operator is a method call, and concurrency comes from fibers, small threads that hand control to one another; its site sums it up as Smalltalk in a Lua-sized package with a dash of Erlang"
+    "Wren": "a scripting language made to be embedded in a larger program, as Lua is, but built on classes rather than tables: everything is an object, every operator is a method call, and concurrency comes from fibers, small threads that hand control to one another; its site sums it up as Smalltalk in a Lua-sized package with a dash of Erlang",
+    "fish": "a shell made for the person typing into it rather than for the scripts it runs: it colours a command as it is typed, red until it is one that exists, offers the rest of the line in grey from what was typed before, and learns a program's options by reading its manual pages; to get there it gave up the syntax every shell since Bourne's had kept, so a script written for sh will not run in it"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1373,7 +1378,8 @@ c 'orld';</code></pre>
     "sed": "every Unix since 1979, and shell scripts, makefiles and build systems everywhere, most often as a single s command between two pipes, putting one word in place of another",
     "MUMPS": "hospitals above all: Epic and Meditech, whose systems hold a large share of the medical records in the United States, and VistA, which the Department of Veterans Affairs wrote for its own hospitals; also the ledgers of banks, and the databases Cach\u00e9, GT.M and YottaDB that grew out of it",
     "Red": "small tools and scripts with windows and buttons, written in a few lines and handed over as a single file that needs nothing installed; its whole toolchain, compiler included, is one program of about a megabyte, where others run to hundreds",
-    "Wren": "small games and the tools that make them: TIC-80, the fantasy console, takes it as one of its languages, the DOME framework is scripted in nothing else, and the luxe game engine is built around it"
+    "Wren": "small games and the tools that make them: TIC-80, the fantasy console, takes it as one of its languages, the DOME framework is scripted in nothing else, and the luxe game engine is built around it",
+    "fish": "the terminals of programmers who chose it over the shell their system came with, and a few Linux distributions, CachyOS and Garuda among them, that hand it to everyone from the start; its grey suggestions have since been copied into other shells, zsh above all, by a plugin that names fish as its model"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1483,7 +1489,8 @@ c 'orld';</code></pre>
     "sed": "stream editor, because it edits text as it streams past, rather than a file opened and held; it is written without a capital, as the command is typed",
     "MUMPS": "Massachusetts General Hospital Utility Multi-Programming System; since the 1990s it has also gone by plain M, for those who would rather a language for hospitals did not share its name with a disease",
     "Red": "the colour, a short name that begins as Rebol does, for a language that set out to be Rebol again, open and compiled; the dialect underneath it is called Red/System, and every program must start with the word Red and a block, which may be empty",
-    "Wren": "a wren, one of the smallest songbirds there is and one of the loudest for its size; the language is kept as small as its name, with a virtual machine its author counts at under four thousand semicolons of C"
+    "Wren": "a wren, one of the smallest songbirds there is and one of the loudest for its size; the language is kept as small as its name, with a virtual machine its author counts at under four thousand semicolons of C",
+    "fish": "friendly interactive shell, written without a capital, as the command is typed; friendly because it is meant to work as it comes, with nothing to configure first"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1593,7 +1600,8 @@ c 'orld';</code></pre>
     "sed": "untyped, with nothing but text: there are no numbers and no variables, only two buffers, the pattern space, which holds the line at hand, and the hold space, which keeps something for later, so that counting is done in tally marks; labels and branches are its only control flow, and it has all the same been shown able to compute anything a computer can; interpreted",
     "MUMPS": "untyped, since every value is a string, read as a number whenever arithmetic asks for one; there is no operator precedence at all, only left to right, so 1+2*3 comes to 9; every command can be cut down to its first letter, so that old programs are written in w and s rather than write and set, and a space in the wrong place changes the meaning; interpreted, and an ANSI standard since 1977",
     "Red": "dynamically typed, with around fifty kinds of value built in, dates, money, files, web and email addresses among them; a program is a block of data until something evaluates it, as in Lisp, and there are no keywords at all; interpreted or compiled ahead of time to native code, across Windows, macOS and Linux from any one of them, with Red/System beneath it statically typed",
-    "Wren": "dynamically typed and class-based, with single inheritance and no way to add a method to a class once it is written, which is much of what makes it fast; compiled in a single pass to bytecode and run by a small virtual machine with a garbage collector, with fibers in place of threads"
+    "Wren": "dynamically typed and class-based, with single inheritance and no way to add a method to a class once it is written, which is much of what makes it fast; compiled in a single pass to bytecode and run by a small virtual machine with a garbage collector, with fibers in place of threads",
+    "fish": "untyped, since everything is a string, and every variable is a list of strings, numbered from one; a variable is put into a command just as it is, never split again at its spaces, which does away with most of the quoting a Bourne shell asks for; blocks close with the word end rather than fi, done and esac; run a line at a time by an interpreter"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1691,7 +1699,8 @@ c 'orld';</code></pre>
     "Janet": ["Lua", "Clojure", "Lisp"],
     "Nix": ["Haskell"],
     "Red": ["Rebol", "Lua", "Scala"],
-    "Wren": ["Smalltalk", "Lua", "Erlang"]
+    "Wren": ["Smalltalk", "Lua", "Erlang"],
+    "fish": ["Shell"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1761,7 +1770,8 @@ c 'orld';</code></pre>
     "sed": "# like this",
     "MUMPS": "; like this",
     "Red": "; like this",
-    "Wren": "// like this"
+    "Wren": "// like this",
+    "fish": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1871,7 +1881,8 @@ c 'orld';</code></pre>
     "sed": "s/.*/1/\n:a\np\ny/12/23/\n/3/!ba",
     "MUMPS": "for i=1:1:3 write i,!",
     "Red": "repeat i 3 [print i]",
-    "Wren": "for (i in 1..3) System.print(i)"
+    "Wren": "for (i in 1..3) System.print(i)",
+    "fish": "for i in (seq 3); echo $i; end"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -1981,7 +1992,8 @@ c 'orld';</code></pre>
     "sed": "s/.*/hello &/",
     "MUMPS": "greet(name)\n write \"hello \",name,!\n quit",
     "Red": "greet: func [name] [print [\"hello\" name]]",
-    "Wren": "var greet = Fn.new {|name| System.print(\"hello \" + name) }"
+    "Wren": "var greet = Fn.new {|name| System.print(\"hello \" + name) }",
+    "fish": "function greet; echo \"hello $argv[1]\"; end"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2091,7 +2103,8 @@ c 'orld';</code></pre>
     "sed": "s/.*/10/\nh",
     "MUMPS": "set n=10",
     "Red": "n: 10",
-    "Wren": "var n = 10"
+    "Wren": "var n = 10",
+    "fish": "set n 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2201,7 +2214,8 @@ c 'orld';</code></pre>
     "sed": "s/.*/1\\n2\\n3/",
     "MUMPS": "set xs(1)=1,xs(2)=2,xs(3)=3",
     "Red": "xs: [1 2 3]",
-    "Wren": "var xs = [1, 2, 3]"
+    "Wren": "var xs = [1, 2, 3]",
+    "fish": "set xs 1 2 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2311,7 +2325,8 @@ c 'orld';</code></pre>
     "sed": "s/^[1-9][0-9][0-9]*$/big/\nt\ns/.*/small/",
     "MUMPS": "write $select(n>9:\"big\",1:\"small\"),!",
     "Red": "print either n > 9 [\"big\"] [\"small\"]",
-    "Wren": "System.print(n > 9 ? \"big\" : \"small\")"
+    "Wren": "System.print(n > 9 ? \"big\" : \"small\")",
+    "fish": "if test $n -gt 9; echo big; else; echo small; end"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2421,7 +2436,8 @@ c 'orld';</code></pre>
     "sed": "s/.*/hello world/\ny/abcdefghijklmnopqrstuvwxyz/ABCDEFGHIJKLMNOPQRSTUVWXYZ/",
     "MUMPS": "write $translate(\"hello world\",\"abcdefghijklmnopqrstuvwxyz\",\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"),!",
     "Red": "print uppercase \"hello world\"",
-    "Wren": "System.print(\"hello world\".bytes.map {|b| String.fromByte(b > 96 ? b - 32 : b) }.join())"
+    "Wren": "System.print(\"hello world\".bytes.map {|b| String.fromByte(b > 96 ? b - 32 : b) }.join())",
+    "fish": "string upper \"hello world\""
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2531,7 +2547,8 @@ c 'orld';</code></pre>
     "sed": "s/.*/xxxxxx/\ns/x/xxxxxxx/g",
     "MUMPS": "write 6*7,!",
     "Red": "print 6 * 7",
-    "Wren": "System.print(6 * 7)"
+    "Wren": "System.print(6 * 7)",
+    "fish": "math \"6 * 7\""
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2641,7 +2658,8 @@ c 'orld';</code></pre>
     "sed": "s/.*/hello world/\ns/./x/g",
     "MUMPS": "write $length(\"hello world\"),!",
     "Red": "print length? \"hello world\"",
-    "Wren": "System.print(\"hello world\".count)"
+    "Wren": "System.print(\"hello world\".count)",
+    "fish": "string length \"hello world\""
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2751,7 +2769,8 @@ c 'orld';</code></pre>
     "sed": "s/^/hello /",
     "MUMPS": "read name write \"hello \",name,!",
     "Red": "print [\"hello\" input]",
-    "Wren": "import \"io\" for Stdin\nSystem.print(\"hello \" + Stdin.readLine())"
+    "Wren": "import \"io\" for Stdin\nSystem.print(\"hello \" + Stdin.readLine())",
+    "fish": "read name; echo \"hello $name\""
   };
   var nones = {
     "Python": "None",
@@ -2861,7 +2880,8 @@ c 'orld';</code></pre>
     "sed": "s/.*//",
     "MUMPS": "\"\"",
     "Red": "none",
-    "Wren": "null"
+    "Wren": "null",
+    "fish": "\"\""
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -2971,7 +2991,8 @@ c 'orld';</code></pre>
     "sed": "s/.*/hello /\ns/$/world/",
     "MUMPS": "write \"hello \"_\"world\",!",
     "Red": "print rejoin [\"hello \" \"world\"]",
-    "Wren": "System.print(\"hello \" + \"world\")"
+    "Wren": "System.print(\"hello \" + \"world\")",
+    "fish": "string join \"\" \"hello \" \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3044,7 +3065,8 @@ c 'orld';</code></pre>
     "sed": "Sed",
     "MUMPS": "MUMPS",
     "Red": "Red_(programming_language)",
-    "Wren": "Wren_(programming_language)"
+    "Wren": "Wren_(programming_language)",
+    "fish": "Fish_(Unix_shell)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
