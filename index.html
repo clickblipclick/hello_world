@@ -766,7 +766,8 @@ c 'orld';</code></pre>
     ["Nushell", "print \"hello world\""],
     ["Vala", "print (\"hello world\\n\");"],
     ["Reason", "print_endline(\"hello world\");"],
-    ["ReScript", "Console.log(\"hello world\")"]
+    ["ReScript", "Console.log(\"hello world\")"],
+    ["Pike", "write(\"hello world\\n\");"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -823,7 +824,8 @@ c 'orld';</code></pre>
     "Scratch": "when green flag clicked\nsay [hello world]",
     "MUMPS": "hello\n write \"hello world\",!\n quit",
     "Red": "Red [Title: \"hello\"]\n\nprint \"hello world\"",
-    "Vala": "void main () {\n    print (\"hello world\\n\");\n}"
+    "Vala": "void main () {\n    print (\"hello world\\n\");\n}",
+    "Pike": "int main() {\n    write(\"hello world\\n\");\n    return 0;\n}"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -938,7 +940,8 @@ c 'orld';</code></pre>
     "Nushell": "nu hello.nu",
     "Vala": "vala hello.vala",
     "Reason": "refmt --print ml hello.re | ocaml -stdin",
-    "ReScript": "rescript build && node src/hello.res.js"
+    "ReScript": "rescript build && node src/hello.res.js",
+    "Pike": "pike hello.pike"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1008,7 +1011,8 @@ c 'orld';</code></pre>
     "Nushell": 2019,
     "Vala": 2006,
     "Reason": 2016,
-    "ReScript": 2020
+    "ReScript": 2020,
+    "Pike": 1994
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1038,6 +1042,7 @@ c 'orld';</code></pre>
     1991: "the first website went online and Linus Torvalds announced Linux",
     1992: "the first text message was sent, and it read Merry Christmas",
     1993: "the Mosaic browser put pictures on the web and Doom was released",
+    1994: "Netscape Navigator was released and the first PlayStation went on sale in Japan",
     1995: "Amazon sold its first book and Toy Story became the first computer-animated feature film",
     1996: "Deep Blue won its first game against the world chess champion",
     1997: "Pathfinder set the first rover rolling on Mars and Google registered its domain name",
@@ -1175,7 +1180,8 @@ c 'orld';</code></pre>
     "Nushell": "Sophia Turner, Yehuda Katz and Andr\u00e9s Robalino, who announced it in August 2019; Turner had worked on TypeScript at Microsoft and on Rust at Mozilla, and Katz was one of the makers of Ember.js and of Cargo, the tool that builds Rust; it is written in Rust, and a few hundred people have added to it since",
     "Vala": "J\u00fcrg Billeter and Raffaele Sandrini, who began it in 2006 because they wanted to write programs for the GNOME desktop in something higher than C; within months the compiler was written in Vala itself, and it has been kept under GNOME's roof since, for many years now by Rico Tzschichholz",
     "Reason": "Jordan Walke, who had made React at Facebook and wrote its first prototype in Standard ML; he and a small team there announced Reason in 2016, and Cheng Lou, among others, carried much of the early work; in 2020 the compiler most people used it with, BuckleScript, took a syntax of its own and the name ReScript, and Reason went on beside it",
-    "ReScript": "Hongbo Zhang, who began it at Bloomberg in 2016 as BuckleScript, a compiler that turned OCaml into JavaScript a person could read, and carried it on at Facebook, where it became the usual way to compile Reason for the browser; in August 2020 he, Cheng Lou and the rest of its team gave it a syntax of its own and one name for the whole, ReScript, and a small association now keeps it"
+    "ReScript": "Hongbo Zhang, who began it at Bloomberg in 2016 as BuckleScript, a compiler that turned OCaml into JavaScript a person could read, and carried it on at Facebook, where it became the usual way to compile Reason for the browser; in August 2020 he, Cheng Lou and the rest of its team gave it a syntax of its own and one name for the whole, ReScript, and a small association now keeps it",
+    "Pike": "Fredrik H\u00fcbinette, a student at Link\u00f6ping in Sweden, who in 1994 wrote \u00b5LPC, a fresh interpreter for LPC, the language Lars Pensj\u00f6 had made in 1989 for building text adventure worlds, because the original's licence forbade commercial use; in 1996 the web server company that became Roxen hired him and the language was renamed Pike, and Link\u00f6ping University has helped to keep it since"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1290,7 +1296,8 @@ c 'orld';</code></pre>
     "Nushell": "a shell whose pipes carry tables rather than text: ls gives back rows with a name, a type, a size and a date, and the next command can ask for the ones over a megabyte or sort them by age, with no cutting a line of text apart at its spaces to find the third word; a file of JSON, CSV or TOML opens as the same kind of table, and so does the answer from a web address",
     "Vala": "a language that looks like C# and turns into C: the compiler writes out plain C built on GObject, the object system under GTK and GNOME, and a C compiler does the rest, so a program gets classes, interfaces, generics, lambdas, signals and properties without a virtual machine or a runtime of its own, and can call any C library, and be called from C, at no cost",
     "Reason": "OCaml in other clothes: the same compiler, the same types and the same libraries, behind a syntax of braces, semicolons and arrow functions made to look familiar to someone coming from JavaScript; a tool called refmt turns one spelling into the other and back, and the result can be compiled to machine code as OCaml is, or to JavaScript to run in a browser",
-    "ReScript": "a typed language made for one job, compiling to JavaScript: each file becomes one JavaScript file that reads much as if a person had written it, the compiler is quick enough to finish between a keystroke and the next, and the types, inferred as in OCaml, are sound, so a program that compiles will not find undefined where it was promised a string"
+    "ReScript": "a typed language made for one job, compiling to JavaScript: each file becomes one JavaScript file that reads much as if a person had written it, the compiler is quick enough to finish between a keystroke and the next, and the types, inferred as in OCaml, are sound, so a program that compiles will not find undefined where it was promised a string",
+    "Pike": "an interpreted language that reads like C and behaves like a scripting language: braces, semicolons and declared types on the page, with strings, arrays, mappings and sets built in, memory looked after for it, and a program that can be compiled and loaded while another is running, a habit it keeps from the multi-user games it grew out of"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1405,7 +1412,8 @@ c 'orld';</code></pre>
     "Nushell": "the terminals of programmers who chose it over the shell their system came with, on Windows as much as on Linux and macOS, since its commands are its own and behave the same on all three; and a good deal of small work with data, turning one format into another or picking a few fields out of a log",
     "Vala": "the Linux desktop: elementary OS, whose own apps and Pantheon desktop are nearly all written in it, and GNOME programs such as the Shotwell photo manager, the Geary mail reader and the calculator",
     "Reason": "Facebook, where about half of the Messenger website was moved into it within a year or so, and the first version of ReasonReact, which let React components be written with OCaml's types; much of that work now lives on in ReScript, and Reason itself reaches the browser through a compiler called Melange",
-    "ReScript": "web front ends, most of them built with React, for which its own team keeps the bindings; under its old name of BuckleScript it compiled the Reason code of Facebook's Messenger website, and since the rename it has been taken up by a scattering of smaller companies that wanted stricter types than TypeScript gives"
+    "ReScript": "web front ends, most of them built with React, for which its own team keeps the bindings; under its old name of BuckleScript it compiled the Reason code of Facebook's Messenger website, and since the rename it has been taken up by a scattering of smaller companies that wanted stricter types than TypeScript gives",
+    "Pike": "the Roxen web server, which is written in it and was its reason for being kept, and the servers behind Opera Mini, which for years fetched web pages and squeezed them down for phones; before either, as \u00b5LPC, it ran text adventure games"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1520,7 +1528,8 @@ c 'orld';</code></pre>
     "Nushell": "a new kind of shell, cut short; shorter still is Nu, which is what its makers call the language, the command that starts it and the ending of its scripts",
     "Vala": "nothing its makers have explained; the name gives its source files their ending, .vala, beside .vapi for the files that describe a C library to it, and its sister language Genie puts a Python-like syntax over the same compiler",
     "Reason": "the plain English word, with no story its makers have told; it was called ReasonML for some years, after its website and to make it easier to search for, and its source files end in .re",
-    "ReScript": "the Re of Reason joined to the Script of BuckleScript, the two names its parts went by until August 2020, when one compiler, one syntax and one website were put under a single name; its source files end in .res"
+    "ReScript": "the Re of Reason joined to the Script of BuckleScript, the two names its parts went by until August 2020, when one compiler, one syntax and one website were put under a single name; its source files end in .res",
+    "Pike": "the fish, a long freshwater hunter with a great many teeth; \u00b5LPC was thought too awkward a name to sell, so in 1996 it was traded for a short one, and source files have ended in .pike since"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1635,7 +1644,8 @@ c 'orld';</code></pre>
     "Nushell": "typed, with whole numbers, file sizes, lengths of time, dates, records and tables among its kinds of value, so that 2mb and 3wk are things it can add to and compare; a script is read through and checked before any of it runs, so a mistyped command stops it at the start rather than halfway; a variable cannot be changed unless it is declared with mut; interpreted",
     "Vala": "statically typed, with var to let the compiler work out a local's type; memory is managed by counting references, done in the C the compiler writes, with no garbage collector; compiled to C and from there to machine code",
     "Reason": "statically typed with the types inferred, as in OCaml, with variants and pattern matching and no null, only an option that may be None; a new syntax rather than a new language, so what follows the parser is OCaml's own compiler, to bytecode or machine code, or another to JavaScript",
-    "ReScript": "statically typed with the types inferred and sound, with variants, records and pattern matching, and no null or undefined of its own, only an option that may be None; compiled to JavaScript, and to nothing else: the road back to OCaml's machine code was given up when it left Reason"
+    "ReScript": "statically typed with the types inferred and sound, with variants, records and pattern matching, and no null or undefined of its own, only an option that may be None; compiled to JavaScript, and to nothing else: the road back to OCaml's machine code was given up when it left Reason",
+    "Pike": "typed as strictly as the programmer cares to say: a variable may be an int, an int or a string, written int|string, or mixed, which is anything at all, and the compiler checks what it has been told; object-oriented, with a program standing where other languages have a class; compiled to bytecode and run by a virtual machine, with memory freed by counting references and a collector for the cycles"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1738,7 +1748,8 @@ c 'orld';</code></pre>
     "Nushell": ["PowerShell", "Shell", "Rust"],
     "Vala": ["C#", "Java", "C"],
     "Reason": ["OCaml", "JavaScript", "ML"],
-    "ReScript": ["Reason", "OCaml", "JavaScript"]
+    "ReScript": ["Reason", "OCaml", "JavaScript"],
+    "Pike": ["C", "C++"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1813,7 +1824,8 @@ c 'orld';</code></pre>
     "Nushell": "# like this",
     "Vala": "// like this",
     "Reason": "/* like this */",
-    "ReScript": "// like this"
+    "ReScript": "// like this",
+    "Pike": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1928,7 +1940,8 @@ c 'orld';</code></pre>
     "Nushell": "for i in 1..3 { print $i }",
     "Vala": "for (int i = 1; i <= 3; i++) print (\"%d\\n\", i);",
     "Reason": "for (i in 1 to 3) { Printf.printf(\"%d\\n\", i); };",
-    "ReScript": "for i in 1 to 3 { Console.log(i) }"
+    "ReScript": "for i in 1 to 3 { Console.log(i) }",
+    "Pike": "for (int i = 1; i <= 3; i++) write(\"%d\\n\", i);"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2043,7 +2056,8 @@ c 'orld';</code></pre>
     "Nushell": "def greet [name] { print $\"hello ($name)\" }",
     "Vala": "void greet (string name) { print (\"hello %s\\n\", name); }",
     "Reason": "let greet = name => print_endline(\"hello \" ++ name);",
-    "ReScript": "let greet = name => Console.log(\"hello \" ++ name)"
+    "ReScript": "let greet = name => Console.log(\"hello \" ++ name)",
+    "Pike": "void greet(string name) { write(\"hello \" + name + \"\\n\"); }"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2158,7 +2172,8 @@ c 'orld';</code></pre>
     "Nushell": "let n = 10",
     "Vala": "var n = 10;",
     "Reason": "let n = 10;",
-    "ReScript": "let n = 10"
+    "ReScript": "let n = 10",
+    "Pike": "int n = 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2273,7 +2288,8 @@ c 'orld';</code></pre>
     "Nushell": "let xs = [1 2 3]",
     "Vala": "int[] xs = { 1, 2, 3 };",
     "Reason": "let xs = [1, 2, 3];",
-    "ReScript": "let xs = [1, 2, 3]"
+    "ReScript": "let xs = [1, 2, 3]",
+    "Pike": "array(int) xs = ({ 1, 2, 3 });"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2388,7 +2404,8 @@ c 'orld';</code></pre>
     "Nushell": "print (if $n > 9 { \"big\" } else { \"small\" })",
     "Vala": "print (n > 9 ? \"big\\n\" : \"small\\n\");",
     "Reason": "print_endline(n > 9 ? \"big\" : \"small\");",
-    "ReScript": "Console.log(n > 9 ? \"big\" : \"small\")"
+    "ReScript": "Console.log(n > 9 ? \"big\" : \"small\")",
+    "Pike": "write(n > 9 ? \"big\\n\" : \"small\\n\");"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2503,7 +2520,8 @@ c 'orld';</code></pre>
     "Nushell": "print (\"hello world\" | str upcase)",
     "Vala": "print (\"%s\\n\", \"hello world\".up ());",
     "Reason": "print_endline(String.uppercase_ascii(\"hello world\"));",
-    "ReScript": "Console.log(String.toUpperCase(\"hello world\"))"
+    "ReScript": "Console.log(String.toUpperCase(\"hello world\"))",
+    "Pike": "write(upper_case(\"hello world\") + \"\\n\");"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2618,7 +2636,8 @@ c 'orld';</code></pre>
     "Nushell": "print (6 * 7)",
     "Vala": "print (\"%d\\n\", 6 * 7);",
     "Reason": "print_int(6 * 7);",
-    "ReScript": "Console.log(6 * 7)"
+    "ReScript": "Console.log(6 * 7)",
+    "Pike": "write(\"%d\\n\", 6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2733,7 +2752,8 @@ c 'orld';</code></pre>
     "Nushell": "print (\"hello world\" | str length)",
     "Vala": "print (\"%d\\n\", \"hello world\".length);",
     "Reason": "print_int(String.length(\"hello world\"));",
-    "ReScript": "Console.log(String.length(\"hello world\"))"
+    "ReScript": "Console.log(String.length(\"hello world\"))",
+    "Pike": "write(\"%d\\n\", sizeof(\"hello world\"));"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2848,7 +2868,8 @@ c 'orld';</code></pre>
     "Nushell": "print $\"hello (input)\"",
     "Vala": "print (\"hello %s\\n\", stdin.read_line ());",
     "Reason": "print_endline(\"hello \" ++ read_line());",
-    "ReScript": "@val external prompt: string => string = \"prompt\"\nConsole.log(\"hello \" ++ prompt(\"\"))"
+    "ReScript": "@val external prompt: string => string = \"prompt\"\nConsole.log(\"hello \" ++ prompt(\"\"))",
+    "Pike": "write(\"hello \" + Stdio.stdin->gets() + \"\\n\");"
   };
   var nones = {
     "Python": "None",
@@ -2963,7 +2984,8 @@ c 'orld';</code></pre>
     "Nushell": "null",
     "Vala": "null",
     "Reason": "None",
-    "ReScript": "None"
+    "ReScript": "None",
+    "Pike": "UNDEFINED"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3078,7 +3100,8 @@ c 'orld';</code></pre>
     "Nushell": "print (\"hello \" + \"world\")",
     "Vala": "print (\"hello \" + \"world\\n\");",
     "Reason": "print_endline(\"hello \" ++ \"world\");",
-    "ReScript": "Console.log(\"hello \" ++ \"world\")"
+    "ReScript": "Console.log(\"hello \" ++ \"world\")",
+    "Pike": "write(\"hello \" + \"world\\n\");"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3156,7 +3179,8 @@ c 'orld';</code></pre>
     "Nushell": "Nushell",
     "Vala": "Vala_(programming_language)",
     "Reason": "Reason_(programming_language)",
-    "ReScript": "ReScript"
+    "ReScript": "ReScript",
+    "Pike": "Pike_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
