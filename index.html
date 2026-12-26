@@ -768,7 +768,8 @@ c 'orld';</code></pre>
     ["Vala", "print (\"hello world\\n\");"],
     ["Reason", "print_endline(\"hello world\");"],
     ["ReScript", "Console.log(\"hello world\")"],
-    ["Pike", "write(\"hello world\\n\");"]
+    ["Pike", "write(\"hello world\\n\");"],
+    ["Euphoria", "puts(1, \"hello world\\n\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -942,7 +943,8 @@ c 'orld';</code></pre>
     "Vala": "vala hello.vala",
     "Reason": "refmt --print ml hello.re | ocaml -stdin",
     "ReScript": "rescript build && node src/hello.res.js",
-    "Pike": "pike hello.pike"
+    "Pike": "pike hello.pike",
+    "Euphoria": "eui hello.ex"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1013,7 +1015,8 @@ c 'orld';</code></pre>
     "Vala": 2006,
     "Reason": 2016,
     "ReScript": 2020,
-    "Pike": 1994
+    "Pike": 1994,
+    "Euphoria": 1993
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1182,7 +1185,8 @@ c 'orld';</code></pre>
     "Vala": "J\u00fcrg Billeter and Raffaele Sandrini, who began it in 2006 because they wanted to write programs for the GNOME desktop in something higher than C; within months the compiler was written in Vala itself, and it has been kept under GNOME's roof since, for many years now by Rico Tzschichholz",
     "Reason": "Jordan Walke, who had made React at Facebook and wrote its first prototype in Standard ML; he and a small team there announced Reason in 2016, and Cheng Lou, among others, carried much of the early work; in 2020 the compiler most people used it with, BuckleScript, took a syntax of its own and the name ReScript, and Reason went on beside it",
     "ReScript": "Hongbo Zhang, who began it at Bloomberg in 2016 as BuckleScript, a compiler that turned OCaml into JavaScript a person could read, and carried it on at Facebook, where it became the usual way to compile Reason for the browser; in August 2020 he, Cheng Lou and the rest of its team gave it a syntax of its own and one name for the whole, ReScript, and a small association now keeps it",
-    "Pike": "Fredrik H\u00fcbinette, a student at Link\u00f6ping in Sweden, who in 1994 wrote \u00b5LPC, a fresh interpreter for LPC, the language Lars Pensj\u00f6 had made in 1989 for building text adventure worlds, because the original's licence forbade commercial use; in 1996 the web server company that became Roxen hired him and the language was renamed Pike, and Link\u00f6ping University has helped to keep it since"
+    "Pike": "Fredrik H\u00fcbinette, a student at Link\u00f6ping in Sweden, who in 1994 wrote \u00b5LPC, a fresh interpreter for LPC, the language Lars Pensj\u00f6 had made in 1989 for building text adventure worlds, because the original's licence forbade commercial use; in 1996 the web server company that became Roxen hired him and the language was renamed Pike, and Link\u00f6ping University has helped to keep it since",
+    "Euphoria": "Robert Craig, who wrote the first version on an Atari Mega-ST and in July 1993 released it for DOS as shareware through Rapid Deployment Software, his company in Toronto; in 2006 he gave the whole of it away as open source, and a group of its users, the OpenEuphoria Group, has kept it since and brought out version 4 in 2010"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1298,7 +1302,8 @@ c 'orld';</code></pre>
     "Vala": "a language that looks like C# and turns into C: the compiler writes out plain C built on GObject, the object system under GTK and GNOME, and a C compiler does the rest, so a program gets classes, interfaces, generics, lambdas, signals and properties without a virtual machine or a runtime of its own, and can call any C library, and be called from C, at no cost",
     "Reason": "OCaml in other clothes: the same compiler, the same types and the same libraries, behind a syntax of braces, semicolons and arrow functions made to look familiar to someone coming from JavaScript; a tool called refmt turns one spelling into the other and back, and the result can be compiled to machine code as OCaml is, or to JavaScript to run in a browser",
     "ReScript": "a typed language made for one job, compiling to JavaScript: each file becomes one JavaScript file that reads much as if a person had written it, the compiler is quick enough to finish between a keystroke and the next, and the types, inferred as in OCaml, are sound, so a program that compiles will not find undefined where it was promised a string",
-    "Pike": "an interpreted language that reads like C and behaves like a scripting language: braces, semicolons and declared types on the page, with strings, arrays, mappings and sets built in, memory looked after for it, and a program that can be compiled and loaded while another is running, a habit it keeps from the multi-user games it grew out of"
+    "Pike": "an interpreted language that reads like C and behaves like a scripting language: braces, semicolons and declared types on the page, with strings, arrays, mappings and sets built in, memory looked after for it, and a program that can be compiled and loaded while another is running, a habit it keeps from the multi-user games it grew out of",
+    "Euphoria": "a small interpreted language built on two ideas, the atom, which is one number, and the sequence, which is a row of atoms and other sequences: a string is a sequence of character codes, a table is a sequence of sequences, and arithmetic done to a sequence is done to everything in it; its words are spelled out, with end if and end for rather than braces"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1414,7 +1419,8 @@ c 'orld';</code></pre>
     "Vala": "the Linux desktop: elementary OS, whose own apps and Pantheon desktop are nearly all written in it, and GNOME programs such as the Shotwell photo manager, the Geary mail reader and the calculator",
     "Reason": "Facebook, where about half of the Messenger website was moved into it within a year or so, and the first version of ReasonReact, which let React components be written with OCaml's types; much of that work now lives on in ReScript, and Reason itself reaches the browser through a compiler called Melange",
     "ReScript": "web front ends, most of them built with React, for which its own team keeps the bindings; under its old name of BuckleScript it compiled the Reason code of Facebook's Messenger website, and since the rename it has been taken up by a scattering of smaller companies that wanted stricter types than TypeScript gives",
-    "Pike": "the Roxen web server, which is written in it and was its reason for being kept, and the servers behind Opera Mini, which for years fetched web pages and squeezed them down for phones; before either, as \u00b5LPC, it ran text adventure games"
+    "Pike": "the Roxen web server, which is written in it and was its reason for being kept, and the servers behind Opera Mini, which for years fetched web pages and squeezed them down for phones; before either, as \u00b5LPC, it ran text adventure games",
+    "Euphoria": "DOS games, utilities and small business programs written by hobbyists in the 1990s, when its interpreter outran the BASICs it stood beside; later Windows and Linux tools, among them the editor that comes with it, which is written in the language itself"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1530,7 +1536,8 @@ c 'orld';</code></pre>
     "Vala": "nothing its makers have explained; the name gives its source files their ending, .vala, beside .vapi for the files that describe a C library to it, and its sister language Genie puts a Python-like syntax over the same compiler",
     "Reason": "the plain English word, with no story its makers have told; it was called ReasonML for some years, after its website and to make it easier to search for, and its source files end in .re",
     "ReScript": "the Re of Reason joined to the Script of BuckleScript, the two names its parts went by until August 2020, when one compiler, one syntax and one website were put under a single name; its source files end in .res",
-    "Pike": "the fish, a long freshwater hunter with a great many teeth; \u00b5LPC was thought too awkward a name to sell, so in 1996 it was traded for a short one, and source files have ended in .pike since"
+    "Pike": "the fish, a long freshwater hunter with a great many teeth; \u00b5LPC was thought too awkward a name to sell, so in 1996 it was traded for a short one, and source files have ended in .pike since",
+    "Euphoria": "the feeling, and also, by its maker's account, End-User Programming with Hierarchical Objects for Robust Interpreted Applications, though the initials look to have been fitted to the word rather than the other way about; source files end in .ex"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1646,7 +1653,8 @@ c 'orld';</code></pre>
     "Vala": "statically typed, with var to let the compiler work out a local's type; memory is managed by counting references, done in the C the compiler writes, with no garbage collector; compiled to C and from there to machine code",
     "Reason": "statically typed with the types inferred, as in OCaml, with variants and pattern matching and no null, only an option that may be None; a new syntax rather than a new language, so what follows the parser is OCaml's own compiler, to bytecode or machine code, or another to JavaScript",
     "ReScript": "statically typed with the types inferred and sound, with variants, records and pattern matching, and no null or undefined of its own, only an option that may be None; compiled to JavaScript, and to nothing else: the road back to OCaml's machine code was given up when it left Reason",
-    "Pike": "typed as strictly as the programmer cares to say: a variable may be an int, an int or a string, written int|string, or mixed, which is anything at all, and the compiler checks what it has been told; object-oriented, with a program standing where other languages have a class; compiled to bytecode and run by a virtual machine, with memory freed by counting references and a collector for the cycles"
+    "Pike": "typed as strictly as the programmer cares to say: a variable may be an int, an int or a string, written int|string, or mixed, which is anything at all, and the compiler checks what it has been told; object-oriented, with a program standing where other languages have a class; compiled to bytecode and run by a virtual machine, with memory freed by counting references and a collector for the cycles",
+    "Euphoria": "typed with four built-in types, atom, integer, sequence and object, the last of which is anything at all; a programmer can add more by writing a function that says yes or no to a value, and the check is made as the program runs; interpreted, with subscripts and uninitialised variables checked, and with a translator to C for when that is not fast enough"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1750,7 +1758,8 @@ c 'orld';</code></pre>
     "Vala": ["C#", "Java", "C"],
     "Reason": ["OCaml", "JavaScript", "ML"],
     "ReScript": ["Reason", "OCaml", "JavaScript"],
-    "Pike": ["C", "C++"]
+    "Pike": ["C", "C++"],
+    "Euphoria": ["BASIC"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1826,7 +1835,8 @@ c 'orld';</code></pre>
     "Vala": "// like this",
     "Reason": "/* like this */",
     "ReScript": "// like this",
-    "Pike": "// like this"
+    "Pike": "// like this",
+    "Euphoria": "-- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1942,7 +1952,8 @@ c 'orld';</code></pre>
     "Vala": "for (int i = 1; i <= 3; i++) print (\"%d\\n\", i);",
     "Reason": "for (i in 1 to 3) { Printf.printf(\"%d\\n\", i); };",
     "ReScript": "for i in 1 to 3 { Console.log(i) }",
-    "Pike": "for (int i = 1; i <= 3; i++) write(\"%d\\n\", i);"
+    "Pike": "for (int i = 1; i <= 3; i++) write(\"%d\\n\", i);",
+    "Euphoria": "for i = 1 to 3 do ? i end for"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2058,7 +2069,8 @@ c 'orld';</code></pre>
     "Vala": "void greet (string name) { print (\"hello %s\\n\", name); }",
     "Reason": "let greet = name => print_endline(\"hello \" ++ name);",
     "ReScript": "let greet = name => Console.log(\"hello \" ++ name)",
-    "Pike": "void greet(string name) { write(\"hello \" + name + \"\\n\"); }"
+    "Pike": "void greet(string name) { write(\"hello \" + name + \"\\n\"); }",
+    "Euphoria": "procedure greet(sequence name) puts(1, \"hello \" & name & \"\\n\") end procedure"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2174,7 +2186,8 @@ c 'orld';</code></pre>
     "Vala": "var n = 10;",
     "Reason": "let n = 10;",
     "ReScript": "let n = 10",
-    "Pike": "int n = 10;"
+    "Pike": "int n = 10;",
+    "Euphoria": "integer n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2290,7 +2303,8 @@ c 'orld';</code></pre>
     "Vala": "int[] xs = { 1, 2, 3 };",
     "Reason": "let xs = [1, 2, 3];",
     "ReScript": "let xs = [1, 2, 3]",
-    "Pike": "array(int) xs = ({ 1, 2, 3 });"
+    "Pike": "array(int) xs = ({ 1, 2, 3 });",
+    "Euphoria": "sequence xs = {1, 2, 3}"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2406,7 +2420,8 @@ c 'orld';</code></pre>
     "Vala": "print (n > 9 ? \"big\\n\" : \"small\\n\");",
     "Reason": "print_endline(n > 9 ? \"big\" : \"small\");",
     "ReScript": "Console.log(n > 9 ? \"big\" : \"small\")",
-    "Pike": "write(n > 9 ? \"big\\n\" : \"small\\n\");"
+    "Pike": "write(n > 9 ? \"big\\n\" : \"small\\n\");",
+    "Euphoria": "if n > 9 then puts(1, \"big\\n\") else puts(1, \"small\\n\") end if"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2522,7 +2537,8 @@ c 'orld';</code></pre>
     "Vala": "print (\"%s\\n\", \"hello world\".up ());",
     "Reason": "print_endline(String.uppercase_ascii(\"hello world\"));",
     "ReScript": "Console.log(String.toUpperCase(\"hello world\"))",
-    "Pike": "write(upper_case(\"hello world\") + \"\\n\");"
+    "Pike": "write(upper_case(\"hello world\") + \"\\n\");",
+    "Euphoria": "include std/text.e\nputs(1, upper(\"hello world\") & \"\\n\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2638,7 +2654,8 @@ c 'orld';</code></pre>
     "Vala": "print (\"%d\\n\", 6 * 7);",
     "Reason": "print_int(6 * 7);",
     "ReScript": "Console.log(6 * 7)",
-    "Pike": "write(\"%d\\n\", 6 * 7);"
+    "Pike": "write(\"%d\\n\", 6 * 7);",
+    "Euphoria": "? 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2754,7 +2771,8 @@ c 'orld';</code></pre>
     "Vala": "print (\"%d\\n\", \"hello world\".length);",
     "Reason": "print_int(String.length(\"hello world\"));",
     "ReScript": "Console.log(String.length(\"hello world\"))",
-    "Pike": "write(\"%d\\n\", sizeof(\"hello world\"));"
+    "Pike": "write(\"%d\\n\", sizeof(\"hello world\"));",
+    "Euphoria": "? length(\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2870,7 +2888,8 @@ c 'orld';</code></pre>
     "Vala": "print (\"hello %s\\n\", stdin.read_line ());",
     "Reason": "print_endline(\"hello \" ++ read_line());",
     "ReScript": "@val external prompt: string => string = \"prompt\"\nConsole.log(\"hello \" ++ prompt(\"\"))",
-    "Pike": "write(\"hello \" + Stdio.stdin->gets() + \"\\n\");"
+    "Pike": "write(\"hello \" + Stdio.stdin->gets() + \"\\n\");",
+    "Euphoria": "puts(1, \"hello \" & gets(0))"
   };
   var nones = {
     "Python": "None",
@@ -2986,7 +3005,8 @@ c 'orld';</code></pre>
     "Vala": "null",
     "Reason": "None",
     "ReScript": "None",
-    "Pike": "UNDEFINED"
+    "Pike": "UNDEFINED",
+    "Euphoria": "{}"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3102,7 +3122,8 @@ c 'orld';</code></pre>
     "Vala": "print (\"hello \" + \"world\\n\");",
     "Reason": "print_endline(\"hello \" ++ \"world\");",
     "ReScript": "Console.log(\"hello \" ++ \"world\")",
-    "Pike": "write(\"hello \" + \"world\\n\");"
+    "Pike": "write(\"hello \" + \"world\\n\");",
+    "Euphoria": "puts(1, \"hello \" & \"world\\n\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3181,7 +3202,8 @@ c 'orld';</code></pre>
     "Vala": "Vala_(programming_language)",
     "Reason": "Reason_(programming_language)",
     "ReScript": "ReScript",
-    "Pike": "Pike_(programming_language)"
+    "Pike": "Pike_(programming_language)",
+    "Euphoria": "Euphoria_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
