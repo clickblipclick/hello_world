@@ -4396,14 +4396,18 @@ c 'orld';</code></pre>
     if (width === settled) return;
     settled = width;
     box.style.minHeight = copy.style.minHeight = "";
-    var tall = 0, deep = 0;
+    var talls = [], deep = 0;
     listed.forEach(function (line) {
       facts(line[0]);
       fullButton.hidden = !programs[line[0]];
       saveButton.textContent = "save " + fileName(line[0]);
-      tall = Math.max(tall, box.offsetHeight);
+      talls.push(box.offsetHeight);
       deep = Math.max(deep, copy.offsetHeight);
     });
+    // room for four languages in five, not for the longest: the few with the most to say
+    // push the timeline down, rather than every other one leaving a gap as tall as they are
+    talls.sort(function (a, b) { return a - b; });
+    var tall = talls[Math.floor((talls.length - 1) * 0.8)] || 0;
     box.style.minHeight = tall + "px";
     copy.style.minHeight = deep + "px";
     if (shown < 0) return;
