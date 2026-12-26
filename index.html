@@ -776,7 +776,8 @@ c 'orld';</code></pre>
     ["MoonScript", "print \"hello world\""],
     ["Delphi", "Writeln('hello world');"],
     ["Processing", "println(\"hello world\");"],
-    ["VBScript", "WScript.Echo \"hello world\""]
+    ["VBScript", "WScript.Echo \"hello world\""],
+    ["LiveScript", "console.log 'hello world'"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -959,7 +960,8 @@ c 'orld';</code></pre>
     "MoonScript": "moon hello.moon",
     "Delphi": "dcc32 hello.dpr && hello.exe",
     "Processing": "mkdir hello && mv hello.pde hello && processing-java --sketch=$PWD/hello --run",
-    "VBScript": "cscript //nologo hello.vbs"
+    "VBScript": "cscript //nologo hello.vbs",
+    "LiveScript": "lsc hello.ls"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1038,7 +1040,8 @@ c 'orld';</code></pre>
     "MoonScript": 2011,
     "Delphi": 1995,
     "Processing": 2001,
-    "VBScript": 1996
+    "VBScript": 1996,
+    "LiveScript": 2011
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1215,7 +1218,8 @@ c 'orld';</code></pre>
     "MoonScript": "Leaf Corcoran, a programmer known as leafo, who released the first version in 2011 and wrote its compiler in Lua and then, once it could manage it, in MoonScript itself; he went on to write Lapis, a web framework, in it, and on top of that itch.io, the marketplace for independent games he opened in 2013",
     "Delphi": "Anders Hejlsberg and the team at Borland, in California, where he had already written Turbo Pascal, the compiler that sold for $49.95 and made Pascal the language of the early PC; a year after Delphi came out Microsoft hired him away, and there he went on to design C# and then TypeScript",
     "Processing": "Casey Reas and Ben Fry, then graduate students in John Maeda's Aesthetics and Computation Group at the MIT Media Lab, who began it in 2001 as a successor to Maeda's Design By Numbers and still look after it, now through the Processing Foundation",
-    "VBScript": "Microsoft, which cut Visual Basic down to a scripting language and shipped it in Internet Explorer 3.0 in August 1996, as its answer to the JavaScript in Netscape's browser; it went into the web server that winter and into Windows itself with Windows 98, and in October 2023 Microsoft said it would be retired, switched off by default in a later release of Windows and then removed"
+    "VBScript": "Microsoft, which cut Visual Basic down to a scripting language and shipped it in Internet Explorer 3.0 in August 1996, as its answer to the JavaScript in Netscape's browser; it went into the web server that winter and into Windows itself with Windows 98, and in October 2023 Microsoft said it would be retired, switched off by default in a later release of Windows and then removed",
+    "LiveScript": "Satoshi Murakami, who had forked CoffeeScript in 2010 into a language of his own called Coco, and George Zahariev, who took Coco in 2011, gave it the habits of a functional language and has kept it since; its compiler is written in LiveScript"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1339,7 +1343,8 @@ c 'orld';</code></pre>
     "MoonScript": "a language that compiles to Lua, as CoffeeScript does to JavaScript: indentation in place of do and end, arrows for functions, variables local unless said otherwise, and classes, list comprehensions and string interpolation laid over a language that has none of them, with what comes out being plain Lua that any Lua program can call",
     "Delphi": "Pascal grown into a tool for building Windows programs by drawing them: drop buttons and grids onto a form, double-click one, and write what it does, with a compiler fast enough that the whole program is rebuilt in the time it takes to notice, and a single .exe at the end that needs nothing else installed",
     "Processing": "Java with the ceremony taken off, made so that artists and designers could learn to program by drawing: a program is called a sketch, a window opens the moment it runs, and two functions, setup and draw, are enough to put something moving on the screen sixty times a second",
-    "VBScript": "Visual Basic with the compiler, the forms and the types taken away: a small language that programs already installed on Windows agree to run, in a web page, on a web server, or straight from a file on the desktop, where through COM it can drive Excel, the file system, the registry and anything else on the machine that will take orders"
+    "VBScript": "Visual Basic with the compiler, the forms and the types taken away: a small language that programs already installed on Windows agree to run, in a web page, on a web server, or straight from a file on the desktop, where through COM it can drive Excel, the file system, the registry and anything else on the machine that will take orders",
+    "LiveScript": "CoffeeScript pushed further towards Haskell: functions that take their arguments one at a time when asked, operators that can be passed around like values, pipes that feed one result into the next call, and pattern matching on the shape of a list, all of it compiled to plain JavaScript; it also mended CoffeeScript's habit of quietly reusing a variable from an outer scope"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1463,7 +1468,8 @@ c 'orld';</code></pre>
     "MoonScript": "itch.io, the marketplace for independent games, whose site is written in it, and Lapis, the web framework underneath it, which runs on OpenResty inside the Nginx web server; games made with L\u00d6VE, the Lua game framework, are written in it too",
     "Delphi": "the Skype client for Windows, the first versions of FL Studio, Total Commander, Inno Setup and a great deal of the business software written in the late 1990s that is still running in banks, pharmacies and factories",
     "Processing": "art schools and design courses around the world, generative art and data visualisation shown in galleries and museums, and the editor that the Arduino software was built from; p5.js carries the same ideas into the web browser",
-    "VBScript": "Classic ASP, the web pages of the late 1990s that were written in it on Microsoft's servers, and the logon scripts and administrative chores of Windows networks for twenty years after; also ILOVEYOU, the worm that arrived as an email attachment in May 2000 and reached tens of millions of computers in days"
+    "VBScript": "Classic ASP, the web pages of the late 1990s that were written in it on Microsoft's servers, and the logon scripts and administrative chores of Windows networks for twenty years after; also ILOVEYOU, the worm that arrived as an email attachment in May 2000 and reached tens of millions of computers in days",
+    "LiveScript": "prelude.ls, the library of list functions its author wrote to go with it, and the web projects of people who wanted Haskell's manners in the browser in the early 2010s; Taiwan's g0v civic programmers, Audrey Tang among them, wrote much of their early work in it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1587,7 +1593,8 @@ c 'orld';</code></pre>
     "MoonScript": "Lua, which is the Portuguese word for moon: a script for the moon; source files end in .moon, the compiler is called moonc, and the command that runs a file without keeping the Lua is moon",
     "Delphi": "the oracle at Delphi: it was the codename for a tool meant to talk to Oracle databases, and if you want to talk to the oracle, you go to Delphi; the name was meant to be dropped before release and was kept because people liked it",
     "Processing": "what a computer does, in the plainest word its makers could find; the name was already taken on the web, so the site began at proce55ing.net and the language was written Proce55ing until processing.org could be had",
-    "VBScript": "Visual Basic, Scripting Edition, which is its full name: the scripting cut of Visual Basic, with nothing visual left in it; source files end in .vbs"
+    "VBScript": "Visual Basic, Scripting Edition, which is its full name: the scripting cut of Visual Basic, with nothing visual left in it; source files end in .vbs",
+    "LiveScript": "the name JavaScript itself went by for a few months in 1995, after Mocha and before Netscape and Sun agreed on the one that stuck; its author took it up again as a nod to that history; source files end in .ls and the compiler is called lsc"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1711,7 +1718,8 @@ c 'orld';</code></pre>
     "MoonScript": "typed exactly as Lua is, dynamically, with the table as its one structure; object-oriented with classes and single inheritance, which the compiler builds out of Lua's metatables; compiled to Lua source, line for line where it can be, and from there run by Lua or LuaJIT, with errors reported against the lines of the original file",
     "Delphi": "statically and strongly typed, and object-oriented with classes, single inheritance, interfaces and properties, on top of everything Pascal already had; compiled straight to native machine code, a unit at a time, with memory freed by hand except for strings, dynamic arrays and interfaces, which are counted by reference",
     "Processing": "statically typed, as Java is, because underneath it is Java: a sketch is wrapped in a class, turned into Java source and compiled to bytecode for the JVM, with a library of drawing functions already in reach and no class, main method or imports to write",
-    "VBScript": "dynamically typed, with a single type, the Variant, that holds whatever it is given; object-based, with classes added in version 5 but no inheritance; interpreted by whichever host loads it, the browser, the web server or Windows Script Host, on Windows only, and case-insensitive throughout"
+    "VBScript": "dynamically typed, with a single type, the Variant, that holds whatever it is given; object-based, with classes added in version 5 but no inheritance; interpreted by whichever host loads it, the browser, the web server or Windows Script Host, on Windows only, and case-insensitive throughout",
+    "LiveScript": "dynamically typed, as JavaScript is, and compiled to JavaScript source; functional by leaning, with currying, composition, pipes and comprehensions, but with classes and inheritance kept too; dashes are allowed inside names and turned into camel case, and a backslash before a word makes it a string"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1822,7 +1830,8 @@ c 'orld';</code></pre>
     "MoonScript": ["Lua", "CoffeeScript"],
     "Delphi": ["Pascal"],
     "Processing": ["Java","Logo","PostScript","C"],
-    "VBScript": ["Visual Basic"]
+    "VBScript": ["Visual Basic"],
+    "LiveScript": ["CoffeeScript","JavaScript","Haskell","F#"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1906,7 +1915,8 @@ c 'orld';</code></pre>
     "MoonScript": "-- like this",
     "Delphi": "// like this",
     "Processing": "// like this",
-    "VBScript": "' like this"
+    "VBScript": "' like this",
+    "LiveScript": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2030,7 +2040,8 @@ c 'orld';</code></pre>
     "MoonScript": "for i = 1, 3 do print i",
     "Delphi": "for i := 1 to 3 do Writeln(i);",
     "Processing": "for (int i = 1; i <= 3; i++) println(i);",
-    "VBScript": "For i = 1 To 3 : WScript.Echo i : Next"
+    "VBScript": "For i = 1 To 3 : WScript.Echo i : Next",
+    "LiveScript": "for i from 1 to 3 then console.log i"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2154,7 +2165,8 @@ c 'orld';</code></pre>
     "MoonScript": "greet = (name) -> print \"hello \" .. name",
     "Delphi": "procedure Greet(const Name: string); begin Writeln('hello ', Name); end;",
     "Processing": "void greet(String name) { println(\"hello \" + name); }",
-    "VBScript": "Sub Greet(name) : WScript.Echo \"hello \" & name : End Sub"
+    "VBScript": "Sub Greet(name) : WScript.Echo \"hello \" & name : End Sub",
+    "LiveScript": "greet = (name) -> console.log \"hello #name\""
   };
   var keeps = {
     "Python": "n = 10",
@@ -2278,7 +2290,8 @@ c 'orld';</code></pre>
     "MoonScript": "n = 10",
     "Delphi": "var n := 10;",
     "Processing": "int n = 10;",
-    "VBScript": "n = 10"
+    "VBScript": "n = 10",
+    "LiveScript": "n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2402,7 +2415,8 @@ c 'orld';</code></pre>
     "MoonScript": "xs = {1, 2, 3}",
     "Delphi": "var xs: TArray<Integer> := [1, 2, 3];",
     "Processing": "int[] xs = {1, 2, 3};",
-    "VBScript": "xs = Array(1, 2, 3)"
+    "VBScript": "xs = Array(1, 2, 3)",
+    "LiveScript": "xs = [1 2 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2526,7 +2540,8 @@ c 'orld';</code></pre>
     "MoonScript": "print if n > 9 then \"big\" else \"small\"",
     "Delphi": "Writeln(IfThen(n > 9, 'big', 'small'));",
     "Processing": "println(n > 9 ? \"big\" : \"small\");",
-    "VBScript": "If n > 9 Then WScript.Echo \"big\" Else WScript.Echo \"small\""
+    "VBScript": "If n > 9 Then WScript.Echo \"big\" Else WScript.Echo \"small\"",
+    "LiveScript": "console.log if n > 9 then \\big else \\small"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2650,7 +2665,8 @@ c 'orld';</code></pre>
     "MoonScript": "print string.upper \"hello world\"",
     "Delphi": "Writeln(UpperCase('hello world'));",
     "Processing": "println(\"hello world\".toUpperCase());",
-    "VBScript": "WScript.Echo UCase(\"hello world\")"
+    "VBScript": "WScript.Echo UCase(\"hello world\")",
+    "LiveScript": "console.log 'hello world'.to-upper-case!"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2774,7 +2790,8 @@ c 'orld';</code></pre>
     "MoonScript": "print 6 * 7",
     "Delphi": "Writeln(6 * 7);",
     "Processing": "println(6 * 7);",
-    "VBScript": "WScript.Echo 6 * 7"
+    "VBScript": "WScript.Echo 6 * 7",
+    "LiveScript": "console.log 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2898,7 +2915,8 @@ c 'orld';</code></pre>
     "MoonScript": "print #\"hello world\"",
     "Delphi": "Writeln(Length('hello world'));",
     "Processing": "println(\"hello world\".length());",
-    "VBScript": "WScript.Echo Len(\"hello world\")"
+    "VBScript": "WScript.Echo Len(\"hello world\")",
+    "LiveScript": "console.log 'hello world'.length"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3022,7 +3040,8 @@ c 'orld';</code></pre>
     "MoonScript": "print \"hello \" .. io.read!",
     "Delphi": "Readln(Name); Writeln('hello ', Name);",
     "Processing": "String name = \"\";\nvoid draw() {}\nvoid keyPressed() {\n  if (key == ENTER || key == RETURN) println(\"hello \" + name);\n  else if (key != CODED) name += key;\n}",
-    "VBScript": "WScript.Echo \"hello \" & WScript.StdIn.ReadLine"
+    "VBScript": "WScript.Echo \"hello \" & WScript.StdIn.ReadLine",
+    "LiveScript": "console.log 'hello ' + require(\\fs).read-file-sync(0 \\utf8).trim!"
   };
   var nones = {
     "Python": "None",
@@ -3146,7 +3165,8 @@ c 'orld';</code></pre>
     "MoonScript": "nil",
     "Delphi": "nil",
     "Processing": "null",
-    "VBScript": "Nothing"
+    "VBScript": "Nothing",
+    "LiveScript": "void"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3270,7 +3290,8 @@ c 'orld';</code></pre>
     "MoonScript": "print \"hello \" .. \"world\"",
     "Delphi": "Writeln('hello ' + 'world');",
     "Processing": "println(\"hello \" + \"world\");",
-    "VBScript": "WScript.Echo \"hello \" & \"world\""
+    "VBScript": "WScript.Echo \"hello \" & \"world\"",
+    "LiveScript": "console.log 'hello ' + 'world'"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3357,7 +3378,8 @@ c 'orld';</code></pre>
     "MoonScript": "MoonScript",
     "Delphi": "Delphi_(software)",
     "Processing": "Processing",
-    "VBScript": "VBScript"
+    "VBScript": "VBScript",
+    "LiveScript": "LiveScript_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
