@@ -764,7 +764,8 @@ c 'orld';</code></pre>
     ["Wren", "System.print(\"hello world\")"],
     ["fish", "echo \"hello world\""],
     ["Nushell", "print \"hello world\""],
-    ["Vala", "print (\"hello world\\n\");"]
+    ["Vala", "print (\"hello world\\n\");"],
+    ["Reason", "print_endline(\"hello world\");"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -934,7 +935,8 @@ c 'orld';</code></pre>
     "Wren": "wren_cli hello.wren",
     "fish": "fish hello.fish",
     "Nushell": "nu hello.nu",
-    "Vala": "vala hello.vala"
+    "Vala": "vala hello.vala",
+    "Reason": "refmt --print ml hello.re | ocaml -stdin"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1002,7 +1004,8 @@ c 'orld';</code></pre>
     "Wren": 2013,
     "fish": 2005,
     "Nushell": 2019,
-    "Vala": 2006
+    "Vala": 2006,
+    "Reason": 2016
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1166,7 +1169,8 @@ c 'orld';</code></pre>
     "Wren": "Bob Nystrom, the author of Game Programming Patterns and Crafting Interpreters, who began it in 2013 while working on Dart at Google; the second half of Crafting Interpreters builds a virtual machine much like Wren's, and other maintainers have kept the language since",
     "fish": "Axel Liljencrantz, a Swedish programmer who released it in February 2005; he stepped back a few years later, and Peter Ammon, who goes by ridiculousfish, took it up in 2012 and brought out fish 2.0 the year after; it was written in C, then C++, and since version 4.0 in 2025 in Rust",
     "Nushell": "Sophia Turner, Yehuda Katz and Andr\u00e9s Robalino, who announced it in August 2019; Turner had worked on TypeScript at Microsoft and on Rust at Mozilla, and Katz was one of the makers of Ember.js and of Cargo, the tool that builds Rust; it is written in Rust, and a few hundred people have added to it since",
-    "Vala": "J\u00fcrg Billeter and Raffaele Sandrini, who began it in 2006 because they wanted to write programs for the GNOME desktop in something higher than C; within months the compiler was written in Vala itself, and it has been kept under GNOME's roof since, for many years now by Rico Tzschichholz"
+    "Vala": "J\u00fcrg Billeter and Raffaele Sandrini, who began it in 2006 because they wanted to write programs for the GNOME desktop in something higher than C; within months the compiler was written in Vala itself, and it has been kept under GNOME's roof since, for many years now by Rico Tzschichholz",
+    "Reason": "Jordan Walke, who had made React at Facebook and wrote its first prototype in Standard ML; he and a small team there announced Reason in 2016, and Cheng Lou, among others, carried much of the early work; in 2020 the compiler most people used it with, BuckleScript, took a syntax of its own and the name ReScript, and Reason went on beside it"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1279,7 +1283,8 @@ c 'orld';</code></pre>
     "Wren": "a scripting language made to be embedded in a larger program, as Lua is, but built on classes rather than tables: everything is an object, every operator is a method call, and concurrency comes from fibers, small threads that hand control to one another; its site sums it up as Smalltalk in a Lua-sized package with a dash of Erlang",
     "fish": "a shell made for the person typing into it rather than for the scripts it runs: it colours a command as it is typed, red until it is one that exists, offers the rest of the line in grey from what was typed before, and learns a program's options by reading its manual pages; to get there it gave up the syntax every shell since Bourne's had kept, so a script written for sh will not run in it",
     "Nushell": "a shell whose pipes carry tables rather than text: ls gives back rows with a name, a type, a size and a date, and the next command can ask for the ones over a megabyte or sort them by age, with no cutting a line of text apart at its spaces to find the third word; a file of JSON, CSV or TOML opens as the same kind of table, and so does the answer from a web address",
-    "Vala": "a language that looks like C# and turns into C: the compiler writes out plain C built on GObject, the object system under GTK and GNOME, and a C compiler does the rest, so a program gets classes, interfaces, generics, lambdas, signals and properties without a virtual machine or a runtime of its own, and can call any C library, and be called from C, at no cost"
+    "Vala": "a language that looks like C# and turns into C: the compiler writes out plain C built on GObject, the object system under GTK and GNOME, and a C compiler does the rest, so a program gets classes, interfaces, generics, lambdas, signals and properties without a virtual machine or a runtime of its own, and can call any C library, and be called from C, at no cost",
+    "Reason": "OCaml in other clothes: the same compiler, the same types and the same libraries, behind a syntax of braces, semicolons and arrow functions made to look familiar to someone coming from JavaScript; a tool called refmt turns one spelling into the other and back, and the result can be compiled to machine code as OCaml is, or to JavaScript to run in a browser"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1392,7 +1397,8 @@ c 'orld';</code></pre>
     "Wren": "small games and the tools that make them: TIC-80, the fantasy console, takes it as one of its languages, the DOME framework is scripted in nothing else, and the luxe game engine is built around it",
     "fish": "the terminals of programmers who chose it over the shell their system came with, and a few Linux distributions, CachyOS and Garuda among them, that hand it to everyone from the start; its grey suggestions have since been copied into other shells, zsh above all, by a plugin that names fish as its model",
     "Nushell": "the terminals of programmers who chose it over the shell their system came with, on Windows as much as on Linux and macOS, since its commands are its own and behave the same on all three; and a good deal of small work with data, turning one format into another or picking a few fields out of a log",
-    "Vala": "the Linux desktop: elementary OS, whose own apps and Pantheon desktop are nearly all written in it, and GNOME programs such as the Shotwell photo manager, the Geary mail reader and the calculator"
+    "Vala": "the Linux desktop: elementary OS, whose own apps and Pantheon desktop are nearly all written in it, and GNOME programs such as the Shotwell photo manager, the Geary mail reader and the calculator",
+    "Reason": "Facebook, where about half of the Messenger website was moved into it within a year or so, and the first version of ReasonReact, which let React components be written with OCaml's types; much of that work now lives on in ReScript, and Reason itself reaches the browser through a compiler called Melange"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1505,7 +1511,8 @@ c 'orld';</code></pre>
     "Wren": "a wren, one of the smallest songbirds there is and one of the loudest for its size; the language is kept as small as its name, with a virtual machine its author counts at under four thousand semicolons of C",
     "fish": "friendly interactive shell, written without a capital, as the command is typed; friendly because it is meant to work as it comes, with nothing to configure first",
     "Nushell": "a new kind of shell, cut short; shorter still is Nu, which is what its makers call the language, the command that starts it and the ending of its scripts",
-    "Vala": "nothing its makers have explained; the name gives its source files their ending, .vala, beside .vapi for the files that describe a C library to it, and its sister language Genie puts a Python-like syntax over the same compiler"
+    "Vala": "nothing its makers have explained; the name gives its source files their ending, .vala, beside .vapi for the files that describe a C library to it, and its sister language Genie puts a Python-like syntax over the same compiler",
+    "Reason": "the plain English word, with no story its makers have told; it was called ReasonML for some years, after its website and to make it easier to search for, and its source files end in .re"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1618,7 +1625,8 @@ c 'orld';</code></pre>
     "Wren": "dynamically typed and class-based, with single inheritance and no way to add a method to a class once it is written, which is much of what makes it fast; compiled in a single pass to bytecode and run by a small virtual machine with a garbage collector, with fibers in place of threads",
     "fish": "untyped, since everything is a string, and every variable is a list of strings, numbered from one; a variable is put into a command just as it is, never split again at its spaces, which does away with most of the quoting a Bourne shell asks for; blocks close with the word end rather than fi, done and esac; run a line at a time by an interpreter",
     "Nushell": "typed, with whole numbers, file sizes, lengths of time, dates, records and tables among its kinds of value, so that 2mb and 3wk are things it can add to and compare; a script is read through and checked before any of it runs, so a mistyped command stops it at the start rather than halfway; a variable cannot be changed unless it is declared with mut; interpreted",
-    "Vala": "statically typed, with var to let the compiler work out a local's type; memory is managed by counting references, done in the C the compiler writes, with no garbage collector; compiled to C and from there to machine code"
+    "Vala": "statically typed, with var to let the compiler work out a local's type; memory is managed by counting references, done in the C the compiler writes, with no garbage collector; compiled to C and from there to machine code",
+    "Reason": "statically typed with the types inferred, as in OCaml, with variants and pattern matching and no null, only an option that may be None; a new syntax rather than a new language, so what follows the parser is OCaml's own compiler, to bytecode or machine code, or another to JavaScript"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1719,7 +1727,8 @@ c 'orld';</code></pre>
     "Wren": ["Smalltalk", "Lua", "Erlang"],
     "fish": ["Shell"],
     "Nushell": ["PowerShell", "Shell", "Rust"],
-    "Vala": ["C#", "Java", "C"]
+    "Vala": ["C#", "Java", "C"],
+    "Reason": ["OCaml", "JavaScript", "ML"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1792,7 +1801,8 @@ c 'orld';</code></pre>
     "Wren": "// like this",
     "fish": "# like this",
     "Nushell": "# like this",
-    "Vala": "// like this"
+    "Vala": "// like this",
+    "Reason": "/* like this */"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -1905,7 +1915,8 @@ c 'orld';</code></pre>
     "Wren": "for (i in 1..3) System.print(i)",
     "fish": "for i in (seq 3); echo $i; end",
     "Nushell": "for i in 1..3 { print $i }",
-    "Vala": "for (int i = 1; i <= 3; i++) print (\"%d\\n\", i);"
+    "Vala": "for (int i = 1; i <= 3; i++) print (\"%d\\n\", i);",
+    "Reason": "for (i in 1 to 3) { Printf.printf(\"%d\\n\", i); };"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2018,7 +2029,8 @@ c 'orld';</code></pre>
     "Wren": "var greet = Fn.new {|name| System.print(\"hello \" + name) }",
     "fish": "function greet; echo \"hello $argv[1]\"; end",
     "Nushell": "def greet [name] { print $\"hello ($name)\" }",
-    "Vala": "void greet (string name) { print (\"hello %s\\n\", name); }"
+    "Vala": "void greet (string name) { print (\"hello %s\\n\", name); }",
+    "Reason": "let greet = name => print_endline(\"hello \" ++ name);"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2131,7 +2143,8 @@ c 'orld';</code></pre>
     "Wren": "var n = 10",
     "fish": "set n 10",
     "Nushell": "let n = 10",
-    "Vala": "var n = 10;"
+    "Vala": "var n = 10;",
+    "Reason": "let n = 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2244,7 +2257,8 @@ c 'orld';</code></pre>
     "Wren": "var xs = [1, 2, 3]",
     "fish": "set xs 1 2 3",
     "Nushell": "let xs = [1 2 3]",
-    "Vala": "int[] xs = { 1, 2, 3 };"
+    "Vala": "int[] xs = { 1, 2, 3 };",
+    "Reason": "let xs = [1, 2, 3];"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2357,7 +2371,8 @@ c 'orld';</code></pre>
     "Wren": "System.print(n > 9 ? \"big\" : \"small\")",
     "fish": "if test $n -gt 9; echo big; else; echo small; end",
     "Nushell": "print (if $n > 9 { \"big\" } else { \"small\" })",
-    "Vala": "print (n > 9 ? \"big\\n\" : \"small\\n\");"
+    "Vala": "print (n > 9 ? \"big\\n\" : \"small\\n\");",
+    "Reason": "print_endline(n > 9 ? \"big\" : \"small\");"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2470,7 +2485,8 @@ c 'orld';</code></pre>
     "Wren": "System.print(\"hello world\".bytes.map {|b| String.fromByte(b > 96 ? b - 32 : b) }.join())",
     "fish": "string upper \"hello world\"",
     "Nushell": "print (\"hello world\" | str upcase)",
-    "Vala": "print (\"%s\\n\", \"hello world\".up ());"
+    "Vala": "print (\"%s\\n\", \"hello world\".up ());",
+    "Reason": "print_endline(String.uppercase_ascii(\"hello world\"));"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2583,7 +2599,8 @@ c 'orld';</code></pre>
     "Wren": "System.print(6 * 7)",
     "fish": "math \"6 * 7\"",
     "Nushell": "print (6 * 7)",
-    "Vala": "print (\"%d\\n\", 6 * 7);"
+    "Vala": "print (\"%d\\n\", 6 * 7);",
+    "Reason": "print_int(6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2696,7 +2713,8 @@ c 'orld';</code></pre>
     "Wren": "System.print(\"hello world\".count)",
     "fish": "string length \"hello world\"",
     "Nushell": "print (\"hello world\" | str length)",
-    "Vala": "print (\"%d\\n\", \"hello world\".length);"
+    "Vala": "print (\"%d\\n\", \"hello world\".length);",
+    "Reason": "print_int(String.length(\"hello world\"));"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -2809,7 +2827,8 @@ c 'orld';</code></pre>
     "Wren": "import \"io\" for Stdin\nSystem.print(\"hello \" + Stdin.readLine())",
     "fish": "read name; echo \"hello $name\"",
     "Nushell": "print $\"hello (input)\"",
-    "Vala": "print (\"hello %s\\n\", stdin.read_line ());"
+    "Vala": "print (\"hello %s\\n\", stdin.read_line ());",
+    "Reason": "print_endline(\"hello \" ++ read_line());"
   };
   var nones = {
     "Python": "None",
@@ -2922,7 +2941,8 @@ c 'orld';</code></pre>
     "Wren": "null",
     "fish": "\"\"",
     "Nushell": "null",
-    "Vala": "null"
+    "Vala": "null",
+    "Reason": "None"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3035,7 +3055,8 @@ c 'orld';</code></pre>
     "Wren": "System.print(\"hello \" + \"world\")",
     "fish": "string join \"\" \"hello \" \"world\"",
     "Nushell": "print (\"hello \" + \"world\")",
-    "Vala": "print (\"hello \" + \"world\\n\");"
+    "Vala": "print (\"hello \" + \"world\\n\");",
+    "Reason": "print_endline(\"hello \" ++ \"world\");"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3111,7 +3132,8 @@ c 'orld';</code></pre>
     "Wren": "Wren_(programming_language)",
     "fish": "Fish_(Unix_shell)",
     "Nushell": "Nushell",
-    "Vala": "Vala_(programming_language)"
+    "Vala": "Vala_(programming_language)",
+    "Reason": "Reason_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
