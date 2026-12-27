@@ -801,7 +801,8 @@ c 'orld';</code></pre>
     ["ALGOL 68", "print((\"hello world\", new line))", "algol-68"],
     ["Solidity", "string public greeting = \"hello world\";"],
     ["Mercury", "io.write_string(\"hello world\\n\", !IO)"],
-    ["Clean", "fwrites \"hello world\\n\" console"]
+    ["Clean", "fwrites \"hello world\\n\" console"],
+    ["dBASE", "? \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1017,7 +1018,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "a68g hello.a68",
     "Solidity": "solc --bin hello.sol",
     "Mercury": "mmc hello.m && ./hello",
-    "Clean": "clm -nt hello -o hello && ./hello  # from hello.icl"
+    "Clean": "clm -nt hello -o hello && ./hello  # from hello.icl",
+    "dBASE": "# save it as hello.prg, then type DO hello at the dot prompt"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1119,7 +1121,8 @@ c 'orld';</code></pre>
     "ALGOL 68": 1968,
     "Solidity": 2014,
     "Mercury": 1995,
-    "Clean": 1987
+    "Clean": 1987,
+    "dBASE": 1979
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1323,7 +1326,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "Adriaan van Wijngaarden, with Barry Mailloux, John Peck and Cornelis Koster, for the working group of the International Federation for Information Processing that had been asked for a successor to ALGOL 60; their report was accepted in December 1968 over a minority, Edsger Dijkstra and Tony Hoare among them, who signed a dissent calling it a failure, and a revised report was agreed in 1973",
     "Solidity": "Gavin Wood, who proposed it in August 2014 while Ethereum was still being built, and Christian Reitwiessner, who led the team that made it, with Alex Beregszaszi among the others; its compiler was ready before the Ethereum network itself was switched on in July 2015",
     "Mercury": "Zoltan Somogyi, with Fergus Henderson and Thomas Conway, at the University of Melbourne, where work on it began in 1993 and the first release went out in April 1995; its compiler was written in Mercury from the start, and was first run by a Prolog system until it could compile itself",
-    "Clean": "Rinus Plasmeijer and Marko van Eekelen, with their research group at the Catholic University of Nijmegen in the Netherlands, now Radboud University, where it began in 1987 as the bare core of Lean, an experimental language for rewriting graphs, meant for other compilers to translate into; it grew into a language to be written by hand, took on its uniqueness types in the 1990s, and since version 2.0 in 2001 its compiler has been written in Clean"
+    "Clean": "Rinus Plasmeijer and Marko van Eekelen, with their research group at the Catholic University of Nijmegen in the Netherlands, now Radboud University, where it began in 1987 as the bare core of Lean, an experimental language for rewriting graphs, meant for other compilers to translate into; it grew into a language to be written by hand, took on its uniqueness types in the 1990s, and since version 2.0 in 2001 its compiler has been written in Clean",
+    "dBASE": "Wayne Ratliff, a programmer at the Jet Propulsion Laboratory in California, who wrote it at home in 1978, in assembly language on a kit computer, to work out the odds in the office football pool; he modelled it on JPLDIS, a database system the laboratory ran on its mainframe, called it Vulcan, and sold it by mail from 1979. George Tate and Hal Lashlee of Ashton-Tate took it on in 1980 and renamed it dBASE II, and Borland bought the company in 1991"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1470,7 +1474,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "a successor to ALGOL 60 made from a few ideas that may be combined in any way, which its authors called orthogonality. Anything that yields a value is an expression, an IF or a whole block included; new types, which it calls modes, are built out of old ones with STRUCT, UNION and REF; and a programmer may define operators. It was set down in a grammar of two levels, exact enough to fix the whole language and hard enough to read that few people did",
     "Solidity": "a language for writing contracts: programs that live at an address on a blockchain, hold money and keep their own state, and are run in exactly the same way by every computer in the network whenever someone sends them a transaction. Once a contract is deployed its code cannot be changed, and every step it takes is paid for, in gas, by whoever called it, so a program is kept short and a mistake can be very expensive",
     "Mercury": "Prolog made strict, so that a compiler can check a logic program and make it fast. A program is still facts and rules, but every predicate declares the types of its arguments, which of them go in and which come out, and how many answers it can give: exactly one, at most one, or any number. Nothing happens on the side, there is no cut, and input and output are done by handing the state of the world from one call to the next, each state used once and never again",
-    "Clean": "a lazy, purely functional language, close kin to Miranda and Haskell, that takes a road of its own to the outside world. A value whose type is marked unique is known to be held in one place only, so a function that is handed it may change it where it lies, or use it up; the world itself is such a value, passed to the program at Start and handed back at the end, and a file or an array can be updated in place without the language ceasing to be pure"
+    "Clean": "a lazy, purely functional language, close kin to Miranda and Haskell, that takes a road of its own to the outside world. A value whose type is marked unique is known to be held in one place only, so a function that is handed it may change it where it lies, or use it up; the world itself is such a value, passed to the program at Start and handed back at the end, and a file or an array can be updated in place without the language ceasing to be pure",
+    "dBASE": "a language with a database under it, for the first small computers. USE opens a file of records, and the commands that follow work on it: LIST shows the records, LOCATE finds one, REPLACE changes a field, APPEND adds a row, and any of them can be held to the records that meet a condition. Each can be typed on its own at a prompt that is nothing but a dot, or a run of them saved in a file and set going with DO, which is how people who kept the books found they had become programmers"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1617,7 +1622,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "the Royal Radar Establishment at Malvern in England, whose ALGOL 68-R of 1970 was the first compiler; ICL's mainframes, whose operating system VME was written in a dialect of it; universities in Britain, the Netherlands and the Soviet Union; and, more than in programs of its own, other languages: C took from it the way types are put together and the word void, and the Bourne shell its fi and esac",
     "Solidity": "Ethereum and the other chains that run its virtual machine; the tokens made to the ERC-20 and ERC-721 standards, stablecoins and NFTs among them; exchanges and lending markets such as Uniswap and Aave; and The DAO, a fund from which a flaw in a contract let 3.6 million ether be drained in 2016, after which Ethereum split in two over whether to take it back",
     "Mercury": "Prince, the program from YesLogic that turns HTML and CSS into PDF, and that sets a good many books in print; the business rule systems that Mission Critical IT builds in Brussels for insurers and public bodies; its own compiler, some hundreds of thousands of lines of it; and research on logic programming, at Melbourne and elsewhere",
-    "Clean": "iTasks, the Nijmegen group's system for building multi-user web applications out of tasks, tried out with the Dutch coastguard and navy; its own compiler and its development environment, both written in it; university courses in functional programming at Nijmegen and elsewhere; and in other languages: Mercury's unique modes and the uniqueness types of Idris came from it"
+    "Clean": "iTasks, the Nijmegen group's system for building multi-user web applications out of tasks, tried out with the Dutch coastguard and navy; its own compiler and its development environment, both written in it; university courses in functional programming at Nijmegen and elsewhere; and in other languages: Mercury's unique modes and the uniqueness types of Idris came from it",
+    "dBASE": "the small businesses of the 1980s, whose stock lists, invoices, payrolls and mailing lists were kept in it on CP/M machines and then the IBM PC, where for some years it outsold every other database; Clipper, FoxPro and Harbour, the family called xBase that grew up to run its programs faster; and its .dbf file, which other programs still read and write, and which every shapefile of map data carries inside it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1764,7 +1770,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "algorithmic language, and the year its report was accepted",
     "Solidity": "nothing its makers have put on record; its source files end in .sol",
     "Mercury": "Mercury, the swift messenger of the Roman gods, since it was made to be fast",
-    "Clean": "Clean Lean: it was first the cleaned-up core of Lean, the Language of East Anglia and Nijmegen, and for some years it was called Concurrent Clean"
+    "Clean": "Clean Lean: it was first the cleaned-up core of Lean, the Language of East Anglia and Nijmegen, and for some years it was called Concurrent Clean",
+    "dBASE": "database, with a II put after it so that the first version would look like an improved second one; there was never a dBASE I. Before that it was Vulcan, after the home planet of Mr Spock"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1911,7 +1918,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "statically and strongly typed, with rules for when a value of one mode is quietly turned into another; arrays carry their bounds and are numbered from one unless told otherwise; keywords are set apart by being written in bold or in capitals, so that a name may have spaces in it, as new line does; garbage collected, and compiled, though Algol 68 Genie, the implementation most used today, interprets",
     "Solidity": "statically typed, with contracts that inherit from one another much as classes do; compiled to bytecode for the Ethereum Virtual Machine, whose word is 256 bits wide, so that is the size of its ordinary integer; there are no floating-point numbers, since every machine must reach the same answer, and since version 0.8 a sum that overflows undoes the whole transaction instead of wrapping round",
     "Mercury": "statically and strongly typed, with the types of the ML family and type classes like Haskell's; each predicate also declares its modes and its determinism, det, semidet, multi or nondet, and the compiler checks them all; purely declarative, garbage collected, and compiled to C, and from there to machine code, or else to Java or C#",
-    "Clean": "statically and strongly typed, with the types inferred and with type classes; lazy, though any argument may be marked strict with an exclamation mark; uniqueness is part of the type, written with a star, and checked by the compiler; garbage collected, and compiled, by way of code for an abstract machine called ABC, to machine code that has long been among the quickest any lazy language produces"
+    "Clean": "statically and strongly typed, with the types inferred and with type classes; lazy, though any argument may be marked strict with an exclamation mark; uniqueness is part of the type, written with a star, and checked by the compiler; garbage collected, and compiled, by way of code for an abstract machine called ABC, to machine code that has long been among the quickest any lazy language produces",
+    "dBASE": "dynamically typed, with character, numeric, date and logical values, true and false being written .T. and .F.; capital letters and small ones are the same, and any command may be cut down to its first four letters; interpreted, a line at a time, with the variables that are not fields of a record called memory variables"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2152,7 +2160,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "# like this #",
     "Solidity": "// like this",
     "Mercury": "% like this",
-    "Clean": "// like this"
+    "Clean": "// like this",
+    "dBASE": "* like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2299,7 +2308,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "FOR i TO 3 DO print((whole(i, 0), new line)) OD",
     "Solidity": "event Count(uint i);\n\nfor (uint i = 1; i <= 3; i++) emit Count(i);",
     "Mercury": "list.foldl(io.write_line, 1 .. 3, !IO)",
-    "Clean": "# console = foldl (\\f i -> f <<< i <<< \"\\n\") console [1..3]"
+    "Clean": "# console = foldl (\\f i -> f <<< i <<< \"\\n\") console [1..3]",
+    "dBASE": "i = 1\nDO WHILE i <= 3\n   ? i\n   i = i + 1\nENDDO"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2446,7 +2456,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "PROC greet = (STRING name) VOID:\n  print((\"hello \", name, new line))",
     "Solidity": "function greet(string memory name) public pure returns (string memory) {\n    return string.concat(\"hello \", name);\n}",
     "Mercury": ":- pred greet(string::in, io::di, io::uo) is det.\n\ngreet(Name, !IO) :-\n    io.write_string(\"hello \" ++ Name ++ \"\\n\", !IO).",
-    "Clean": "greet :: String *File -> *File\ngreet name console = console <<< \"hello \" <<< name <<< \"\\n\""
+    "Clean": "greet :: String *File -> *File\ngreet name console = console <<< \"hello \" <<< name <<< \"\\n\"",
+    "dBASE": "FUNCTION greet\nPARAMETERS name\nRETURN \"hello \" + name"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2593,7 +2604,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "INT n := 10",
     "Solidity": "uint n = 10;",
     "Mercury": "N = 10",
-    "Clean": "n = 10"
+    "Clean": "n = 10",
+    "dBASE": "n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2740,7 +2752,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "[]INT xs = (1, 2, 3)",
     "Solidity": "uint[] xs = [1, 2, 3];",
     "Mercury": "Xs = [1, 2, 3]",
-    "Clean": "xs = [1, 2, 3]"
+    "Clean": "xs = [1, 2, 3]",
+    "dBASE": "DECLARE xs[3]\nxs[1] = 1\nxs[2] = 2\nxs[3] = 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2887,7 +2900,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "print((IF n > 9 THEN \"big\" ELSE \"small\" FI, new line))",
     "Solidity": "return n > 9 ? \"big\" : \"small\";",
     "Mercury": "io.write_string(( if N > 9 then \"big\" else \"small\" ), !IO)",
-    "Clean": "# console = console <<< if (n > 9) \"big\" \"small\""
+    "Clean": "# console = console <<< if (n > 9) \"big\" \"small\"",
+    "dBASE": "? IIF(n > 9, \"big\", \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3034,7 +3048,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "STRING s := \"hello world\";\nFOR i TO UPB s DO s[i] := to upper(s[i]) OD;\nprint((s, new line))",
     "Solidity": "bytes memory s = \"hello world\";\nfor (uint i = 0; i < s.length; i++)\n    if (s[i] >= 0x61 && s[i] <= 0x7a) s[i] = bytes1(uint8(s[i]) - 32);\nreturn string(s);",
     "Mercury": "io.write_string(string.to_upper(\"hello world\"), !IO)",
-    "Clean": "# console = fwrites {toUpper c \\\\ c <-: \"hello world\"} console"
+    "Clean": "# console = fwrites {toUpper c \\\\ c <-: \"hello world\"} console",
+    "dBASE": "? UPPER(\"hello world\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3181,7 +3196,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "print((whole(6 * 7, 0), new line))",
     "Solidity": "return 6 * 7;",
     "Mercury": "io.write_int(6 * 7, !IO)",
-    "Clean": "# console = console <<< 6 * 7"
+    "Clean": "# console = console <<< 6 * 7",
+    "dBASE": "? 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3328,7 +3344,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "STRING s = \"hello world\";\nprint((whole(UPB s, 0), new line))",
     "Solidity": "return bytes(\"hello world\").length;",
     "Mercury": "io.write_int(string.length(\"hello world\"), !IO)",
-    "Clean": "# console = console <<< size \"hello world\""
+    "Clean": "# console = console <<< size \"hello world\"",
+    "dBASE": "? LEN(\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3475,7 +3492,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "STRING name;\nread((name, new line));\nprint((\"hello \", name, new line))",
     "Solidity": "function hello(string calldata name) external pure returns (string memory) {\n    return string.concat(\"hello \", name);\n}",
     "Mercury": "io.read_line_as_string(Result, !IO),\n( if Result = ok(Name) then\n    io.write_string(\"hello \" ++ Name, !IO)\nelse\n    true\n)",
-    "Clean": "# (name, console) = freadline console\n# console = console <<< \"hello \" <<< name"
+    "Clean": "# (name, console) = freadline console\n# console = console <<< \"hello \" <<< name",
+    "dBASE": "ACCEPT TO name\n? \"hello \" + name"
   };
   var nones = {
     "Python": "None",
@@ -3622,7 +3640,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "NIL",
     "Solidity": "address(0)",
     "Mercury": "no",
-    "Clean": "?None"
+    "Clean": "?None",
+    "dBASE": "\"\""
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3769,7 +3788,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "print((\"hello \" + \"world\", new line))",
     "Solidity": "return string.concat(\"hello \", \"world\");",
     "Mercury": "io.write_string(\"hello \" ++ \"world\", !IO)",
-    "Clean": "# console = console <<< \"hello \" +++ \"world\""
+    "Clean": "# console = console <<< \"hello \" +++ \"world\"",
+    "dBASE": "? \"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3879,7 +3899,8 @@ c 'orld';</code></pre>
     "ALGOL 68": "ALGOL_68",
     "Solidity": "Solidity",
     "Mercury": "Mercury_(programming_language)",
-    "Clean": "Clean_(programming_language)"
+    "Clean": "Clean_(programming_language)",
+    "dBASE": "DBase"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -4310,7 +4331,8 @@ c 'orld';</code></pre>
     "Scratch": "a speech bubble appears beside the cat on the stage, saying hello world",
     "Elm": "index.html, a web page that says hello world",
     "SAS": "the SAS log, with hello world on a line of its own among the notes",
-    "Solidity": "a long row of hexadecimal, the contract as bytecode for the Ethereum Virtual Machine; once it is deployed, anyone who calls greeting() on it is handed hello world"
+    "Solidity": "a long row of hexadecimal, the contract as bytecode for the Ethereum Virtual Machine; once it is deployed, anyone who calls greeting() on it is handed hello world",
+    "dBASE": "the dBASE screen, with hello world on the line below the dot prompt"
   };
   function printed(name) {
     var samp = document.createElement("samp");
