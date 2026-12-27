@@ -785,7 +785,8 @@ c 'orld';</code></pre>
     ["VHDL", "write(output, \"hello world\" & LF);"],
     ["Zsh", "print \"hello world\""],
     ["Bash", "echo \"hello world\""],
-    ["Octave", "disp(\"hello world\")"]
+    ["Octave", "disp(\"hello world\")"],
+    ["S", "cat(\"hello world\\n\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -980,7 +981,8 @@ c 'orld';</code></pre>
     "VHDL": "ghdl -c --std=08 hello.vhd -r hello",
     "Zsh": "zsh hello.zsh",
     "Bash": "bash hello.sh",
-    "Octave": "octave hello.m"
+    "Octave": "octave hello.m",
+    "S": "Splus < hello.S"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1068,7 +1070,8 @@ c 'orld';</code></pre>
     "VHDL": 1985,
     "Zsh": 1990,
     "Bash": 1989,
-    "Octave": 1993
+    "Octave": 1993,
+    "S": 1976
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1084,6 +1087,7 @@ c 'orld';</code></pre>
     1973: "the first call was made from a handheld mobile phone",
     1974: "Intel released the 8080, the chip the first home computers were built around",
     1975: "Microsoft was founded, to sell BASIC for the Altair",
+    1976: "Apple was founded in a garage in California and the two Viking landers set down on Mars",
     1977: "the Apple II went on sale and the Voyager probes left for the outer planets",
     1978: "Space Invaders arrived in arcades",
     1979: "VisiCalc, the first spreadsheet, gave people a reason to buy a computer",
@@ -1255,7 +1259,8 @@ c 'orld';</code></pre>
     "VHDL": "a team from Intermetrics, IBM and Texas Instruments, under a contract the United States Department of Defense let in 1983 as part of its programme for very high speed integrated circuits; version 7.2 was made public in August 1985, and it became IEEE standard 1076 in 1987",
     "Zsh": "Paul Falstad, who wrote the first version in 1990 as a student at Princeton University; he moved on within a few years, and it has been kept since by volunteers gathered on its mailing list, with Peter Stephenson among the longest-serving of them",
     "Bash": "Brian Fox, who wrote it for the Free Software Foundation and released the first version in June 1989; Chet Ramey joined him soon after and has looked after it, in his spare time, ever since",
-    "Octave": "John W. Eaton, who began work on it in earnest in 1992, put out a first alpha release in January 1993 and version 1.0 in February 1994, and went on leading it for decades; it belongs to the GNU project, and volunteers do most of the work on it now"
+    "Octave": "John W. Eaton, who began work on it in earnest in 1992, put out a first alpha release in January 1993 and version 1.0 in February 1994, and went on leading it for decades; it belongs to the GNU project, and volunteers do most of the work on it now",
+    "S": "John Chambers, with Rick Becker and later Allan Wilks, at Bell Labs in New Jersey, where the first version was running in 1976, a few corridors from the people who had made C and Unix; it was rewritten for Unix within a few years and remade twice after that, as the New S of 1988 and as the version of 1998 that R still follows"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1388,7 +1393,8 @@ c 'orld';</code></pre>
     "VHDL": "a language for describing hardware, begun as a way to document what the chips the Pentagon bought were supposed to do, so that a part could be remade years later by a different supplier; simulators that could run the documents came soon after, and then tools that turned them into gates. A design is split into an entity, which says what wires go in and out, and an architecture, which says what happens between them",
     "Zsh": "a Bourne shell with nearly everything added: it took the scripting of the Korn shell and the comforts of the C shell's descendant tcsh, the command history and the correction of mistyped names among them, and went further than either. Pressing tab completes not only the names of files but the options of a command, the branches of a repository or the hosts to connect to, and ** in a pattern reaches down through every folder below",
     "Bash": "a free replacement for the Bourne shell, written so that the GNU system would have one: it runs the old shell's scripts as they stand and adds what the Korn and C shells had taught people to expect, a history of commands that can be recalled and edited, arrays, arithmetic in double brackets and a test, [[ ]], that does not trip over an empty variable",
-    "Octave": "a free language for numerical work, first meant as a companion to a textbook on the design of chemical reactors by James Rawlings and John Ekerdt, so that students could solve its problems without struggling with Fortran. It grew into something much more general, and runs most MATLAB programs as they stand; it also allows a few things MATLAB does not, among them # for a comment, printf, += and blocks that close with endfor, endif and endfunction"
+    "Octave": "a free language for numerical work, first meant as a companion to a textbook on the design of chemical reactors by James Rawlings and John Ekerdt, so that students could solve its problems without struggling with Fortran. It grew into something much more general, and runs most MATLAB programs as they stand; it also allows a few things MATLAB does not, among them # for a comment, printf, += and blocks that close with endfor, endif and endfunction",
+    "S": "a language for looking at data, made so that a statistician could try an idea at a terminal in a line or two instead of writing a Fortran program around a library of subroutines and waiting for it to run. Whole columns of numbers are added, compared and plotted at a stroke, with no loop to write, and a model is described by a formula, y ~ x; in 1998 it won the Software System Award of the ACM, whose citation says it forever altered the way people analyze, visualize and manipulate data"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1521,7 +1527,8 @@ c 'orld';</code></pre>
     "VHDL": "aerospace, defence and much of European chip and FPGA design, where it holds the ground Verilog holds in America and Asia; most tools take both, and a single design often mixes the two",
     "Zsh": "the terminal of every Mac, where it has been the shell a new account is given since macOS Catalina in 2019, and of Kali Linux since 2020; and the startup files of a great many programmers, most of whom dress it with Oh My Zsh, a collection of themes and plugins begun in 2009",
     "Bash": "nearly every Linux distribution, where it is the shell a new account is given, and every Mac until zsh took its place in 2019; the countless scripts that begin #!/bin/bash, and Git for Windows, which brings a copy along with it",
-    "Octave": "university courses in engineering and numerical methods, where it stands in for MATLAB at no cost; the exercises of Andrew Ng's first online course in machine learning, which a great many people worked through in it; and laptops everywhere that have a .m file to run and no licence to run it with"
+    "Octave": "university courses in engineering and numerical methods, where it stands in for MATLAB at no cost; the exercises of Andrew Ng's first online course in machine learning, which a great many people worked through in it; and laptops everywhere that have a .m file to run and no licence to run it with",
+    "S": "Bell Labs, and then the universities it was given to; S-PLUS, the commercial edition that a Seattle company began selling in 1988 and that banks and drug companies ran for the next twenty years; and R, which was written as a free version of it, runs most of its programs and has taken over nearly all of its work"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1654,7 +1661,8 @@ c 'orld';</code></pre>
     "VHDL": "VHSIC Hardware Description Language, an abbreviation with another inside it: VHSIC was the Department of Defense's Very High Speed Integrated Circuit programme; its source files end in .vhd",
     "Zsh": "the Z shell, after Zhong Shao, then a teaching assistant at Princeton and later a professor at Yale, whose login name was zsh; Falstad thought it a good name for a shell",
     "Bash": "Bourne-again shell, a pun on Stephen Bourne, whose shell it was written to replace, and on being born again",
-    "Octave": "Octave Levenspiel, a professor of chemical engineering who had taught Eaton and was known for working out answers quickly on the back of an envelope; it has nothing to do with music"
+    "Octave": "Octave Levenspiel, a professor of chemical engineering who had taught Eaton and was known for working out answers quickly on the back of an envelope; it has nothing to do with music",
+    "S": "statistics, in the one-letter style of C, which came from the same building; it was picked in 1976 because most of the names put forward had an S in them, and before that it had been called only the statistical computing system"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1787,7 +1795,8 @@ c 'orld';</code></pre>
     "VHDL": "strongly typed, in the manner of Ada, and wordy with it: a signal of one type cannot be assigned to another without a conversion, and widths must agree; not sensitive to case; processes run side by side and wake when the signals they watch change, and, as in Verilog, the part that can be made into a circuit is smaller than the part that can be simulated",
     "Zsh": "untyped for the most part, with strings, whole numbers, decimal fractions, arrays and tables looked up by name; arrays are numbered from one, and a variable is put into a command just as it is, not split again at its spaces as a Bourne shell would split it; letters in brackets before a variable's name change what comes out, so that (U) gives it in capitals; run a line at a time by an interpreter",
     "Bash": "untyped for the most part: everything is a string unless declared otherwise, with arrays numbered from zero and, since version 4 in 2009, tables looked up by name; its arithmetic is in whole numbers only, and a variable put into a command without quotes is split at its spaces, as in the Bourne shell; run a line at a time by an interpreter",
-    "Octave": "dynamically typed, and interpreted, with every value a matrix and indices that count from one, as in MATLAB; a string may be written in either kind of quote, and only the double kind understands \\n"
+    "Octave": "dynamically typed, and interpreted, with every value a matrix and indices that count from one, as in MATLAB; a string may be written in either kind of quote, and only the double kind understands \\n",
+    "S": "dynamically typed, and run by an interpreter at a prompt, with every value a vector, so that a single number is a vector of length one, and indices that count from one; for most of its life a value was assigned with an underscore, n\u00a0_\u00a010, as well as with the arrow"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1811,7 +1820,7 @@ c 'orld';</code></pre>
     "C#": ["C++", "Java", "Delphi", "Pascal", "Modula-3"],
     "Scala": ["Java", "Haskell", "OCaml", "ML", "Erlang", "Lisp"],
     "Julia": ["Fortran", "Lisp", "MATLAB", "Python", "R", "Ruby", "Dylan", "Mathematica"],
-    "R": ["Lisp", "Scheme"],
+    "R": ["S", "Lisp", "Scheme"],
     "Dart": ["Java", "JavaScript", "C#", "Smalltalk", "Erlang"],
     "BASIC": ["ALGOL", "Fortran"],
     "Clojure": ["Lisp", "Scheme", "Haskell", "Java", "Racket", "Mathematica"],
@@ -1907,7 +1916,8 @@ c 'orld';</code></pre>
     "VHDL": ["Ada","Pascal"],
     "Zsh": ["Shell"],
     "Bash": ["Shell"],
-    "Octave": ["MATLAB"]
+    "Octave": ["MATLAB"],
+    "S": ["Fortran", "APL", "C"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2000,7 +2010,8 @@ c 'orld';</code></pre>
     "VHDL": "-- like this",
     "Zsh": "# like this",
     "Bash": "# like this",
-    "Octave": "# like this"
+    "Octave": "# like this",
+    "S": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2133,7 +2144,8 @@ c 'orld';</code></pre>
     "VHDL": "for i in 1 to 3 loop write(output, to_string(i) & LF); end loop;",
     "Zsh": "for i in {1..3}; do print $i; done",
     "Bash": "for ((i = 1; i <= 3; i++)); do echo $i; done",
-    "Octave": "for i = 1:3, disp(i); endfor"
+    "Octave": "for i = 1:3, disp(i); endfor",
+    "S": "for (i in 1:3) cat(i, \"\\n\")"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2266,7 +2278,8 @@ c 'orld';</code></pre>
     "VHDL": "procedure greet(name : string) is\nbegin\n  write(output, \"hello \" & name & LF);\nend;",
     "Zsh": "greet() { print \"hello $1\" }",
     "Bash": "greet() { echo \"hello $1\"; }",
-    "Octave": "function greet(name) printf(\"hello %s\\n\", name); endfunction"
+    "Octave": "function greet(name) printf(\"hello %s\\n\", name); endfunction",
+    "S": "greet <- function(name) cat(\"hello\", name, \"\\n\")"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2399,7 +2412,8 @@ c 'orld';</code></pre>
     "VHDL": "constant n : integer := 10;",
     "Zsh": "n=10",
     "Bash": "n=10",
-    "Octave": "n = 10;"
+    "Octave": "n = 10;",
+    "S": "n <- 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2532,7 +2546,8 @@ c 'orld';</code></pre>
     "VHDL": "type ints is array (0 to 2) of integer;\nconstant xs : ints := (1, 2, 3);",
     "Zsh": "xs=(1 2 3)",
     "Bash": "xs=(1 2 3)",
-    "Octave": "xs = [1 2 3];"
+    "Octave": "xs = [1 2 3];",
+    "S": "xs <- c(1, 2, 3)"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2665,7 +2680,8 @@ c 'orld';</code></pre>
     "VHDL": "if n > 9 then write(output, \"big\" & LF); else write(output, \"small\" & LF); end if;",
     "Zsh": "if (( n > 9 )); then print big; else print small; fi",
     "Bash": "if (( n > 9 )); then echo big; else echo small; fi",
-    "Octave": "if n > 9, disp(\"big\"), else, disp(\"small\"), endif"
+    "Octave": "if n > 9, disp(\"big\"), else, disp(\"small\"), endif",
+    "S": "cat(if (n > 9) \"big\" else \"small\", \"\\n\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2798,7 +2814,8 @@ c 'orld';</code></pre>
     "VHDL": "variable s : string(1 to 11) := \"hello world\";\nfor i in s'range loop\n  if s(i) >= 'a' then s(i) := character'val(character'pos(s(i)) - 32); end if;\nend loop;\nwrite(output, s & LF);",
     "Zsh": "s=\"hello world\"; print ${(U)s}",
     "Bash": "s=\"hello world\"; echo \"${s^^}\"",
-    "Octave": "disp(toupper(\"hello world\"))"
+    "Octave": "disp(toupper(\"hello world\"))",
+    "S": "cat(casefold(\"hello world\", upper = T), \"\\n\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2931,7 +2948,8 @@ c 'orld';</code></pre>
     "VHDL": "write(output, to_string(6 * 7) & LF);",
     "Zsh": "print $(( 6 * 7 ))",
     "Bash": "echo $(( 6 * 7 ))",
-    "Octave": "disp(6 * 7)"
+    "Octave": "disp(6 * 7)",
+    "S": "cat(6 * 7, \"\\n\")"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3064,7 +3082,8 @@ c 'orld';</code></pre>
     "VHDL": "constant s : string := \"hello world\";\nwrite(output, to_string(s'length) & LF);",
     "Zsh": "s=\"hello world\"; print ${#s}",
     "Bash": "s=\"hello world\"; echo ${#s}",
-    "Octave": "disp(length(\"hello world\"))"
+    "Octave": "disp(length(\"hello world\"))",
+    "S": "cat(nchar(\"hello world\"), \"\\n\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3197,7 +3216,8 @@ c 'orld';</code></pre>
     "VHDL": "variable l : line;\nreadline(input, l);\nwrite(output, \"hello \" & l.all & LF);",
     "Zsh": "read name; print \"hello $name\"",
     "Bash": "read -r name; echo \"hello $name\"",
-    "Octave": "name = input(\"\", \"s\"); printf(\"hello %s\\n\", name)"
+    "Octave": "name = input(\"\", \"s\"); printf(\"hello %s\\n\", name)",
+    "S": "cat(\"hello\", scan(what = \"\", n = 1), \"\\n\")"
   };
   var nones = {
     "Python": "None",
@@ -3330,7 +3350,8 @@ c 'orld';</code></pre>
     "VHDL": "null",
     "Zsh": "\"\"",
     "Bash": "\"\"",
-    "Octave": "[]"
+    "Octave": "[]",
+    "S": "NULL"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3463,7 +3484,8 @@ c 'orld';</code></pre>
     "VHDL": "write(output, \"hello \" & \"world\" & LF);",
     "Zsh": "print \"hello \"\"world\"",
     "Bash": "s=\"hello \"; s+=\"world\"; echo \"$s\"",
-    "Octave": "disp([\"hello \" \"world\"])"
+    "Octave": "disp([\"hello \" \"world\"])",
+    "S": "cat(paste(\"hello \", \"world\", sep = \"\"), \"\\n\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3559,7 +3581,8 @@ c 'orld';</code></pre>
     "VHDL": "VHDL",
     "Zsh": "Z_shell",
     "Bash": "Bash_(Unix_shell)",
-    "Octave": "GNU_Octave"
+    "Octave": "GNU_Octave",
+    "S": "S_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
