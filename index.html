@@ -791,7 +791,8 @@ c 'orld';</code></pre>
     ["S", "cat(\"hello world\\n\")"],
     ["occam", "out.string (\"hello world*n\", 0, screen!)"],
     ["Limbo", "sys->print(\"hello world\\n\");"],
-    ["csh", "echo \"hello world\""]
+    ["csh", "echo \"hello world\""],
+    ["ksh", "print \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -992,7 +993,8 @@ c 'orld';</code></pre>
     "S": "Splus < hello.S",
     "occam": "kroc hello.occ -lcourse && ./hello",
     "Limbo": "limbo hello.b; hello",
-    "csh": "csh hello.csh"
+    "csh": "csh hello.csh",
+    "ksh": "ksh hello.ksh"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1084,7 +1086,8 @@ c 'orld';</code></pre>
     "S": 1976,
     "occam": 1983,
     "Limbo": 1995,
-    "csh": 1978
+    "csh": 1978,
+    "ksh": 1983
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1277,7 +1280,8 @@ c 'orld';</code></pre>
     "S": "John Chambers, with Rick Becker and later Allan Wilks, at Bell Labs in New Jersey, where the first version was running in 1976, a few corridors from the people who had made C and Unix; it was rewritten for Unix within a few years and remade twice after that, as the New S of 1988 and as the version of 1998 that R still follows",
     "occam": "David May, at Inmos in Bristol, with Tony Hoare of Oxford as its adviser; the first version came out in 1983, two years ahead of the chip it was meant for, and occam 2, which added types, floating point and functions, followed in 1987",
     "Limbo": "Sean Dorward, Phil Winterbottom and Rob Pike, at Bell Labs in New Jersey, in the group that had made Unix and then Plan 9; it was written in 1995 for Inferno, the operating system that Lucent announced the following spring, and it took its channels from Newsqueak and Alef, two earlier languages from the same corridor",
-    "csh": "Bill Joy, who wrote it in 1978 as a graduate student at the University of California, Berkeley, and sent it out the next year on the tapes of the second Berkeley Software Distribution, alongside his editor vi; he went on to be one of the founders of Sun Microsystems"
+    "csh": "Bill Joy, who wrote it in 1978 as a graduate student at the University of California, Berkeley, and sent it out the next year on the tapes of the second Berkeley Software Distribution, alongside his editor vi; he went on to be one of the founders of Sun Microsystems",
+    "ksh": "David Korn, at Bell Labs in Murray Hill, New Jersey, who had been writing it since the start of the 1980s and presented it to a USENIX conference in the summer of 1983; AT&T sold it for years and kept the source to itself, releasing it in 2000 and under a free licence in 2005, and Korn went on looking after it until he left for Google in 2013"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1414,7 +1418,8 @@ c 'orld';</code></pre>
     "S": "a language for looking at data, made so that a statistician could try an idea at a terminal in a line or two instead of writing a Fortran program around a library of subroutines and waiting for it to run. Whole columns of numbers are added, compared and plotted at a stroke, with no loop to write, and a model is described by a formula, y ~ x; in 1998 it won the Software System Award of the ACM, whose citation says it forever altered the way people analyze, visualize and manipulate data",
     "occam": "a very small language built on Tony Hoare's communicating sequential processes: a program is a set of processes, run one after another under SEQ or side by side under PAR, that share no variables and talk only over channels, where the sender and the receiver each wait for the other. Its layout is its syntax, with every level indented by exactly two spaces, and the compiler refuses a program in which two parallel processes could change the same variable",
     "Limbo": "the language in which everything that runs on Inferno is written, made for small machines joined by a network: set-top boxes, phones and the servers they talk to. A program is a set of modules that are loaded by name while it runs, and it does several things at once by starting processes with spawn and passing values between them over typed channels; it is compiled once, to instructions for a virtual machine, so the same file runs on whatever processor it is sent to",
-    "csh": "the C shell, the first shell made as much for the person typing as for the script: it keeps a history of the commands given, so that !! runs the last one again, lets a long command be given a short name with alias, writes ~ for the home directory and, soon after, could stop a job and carry it on in the background. Its scripts are written with expressions and brackets borrowed from C, and are less well thought of: it has no functions, and Tom Christiansen's essay of the 1990s, Csh Programming Considered Harmful, is still passed around"
+    "csh": "the C shell, the first shell made as much for the person typing as for the script: it keeps a history of the commands given, so that !! runs the last one again, lets a long command be given a short name with alias, writes ~ for the home directory and, soon after, could stop a job and carry it on in the background. Its scripts are written with expressions and brackets borrowed from C, and are less well thought of: it has no functions, and Tom Christiansen's essay of the 1990s, Csh Programming Considered Harmful, is still passed around",
+    "ksh": "the shell that put the two before it together: it runs the scripts of the Bourne shell as they stand and adds the comforts of the C shell, the history, the aliases and the control of jobs, with the command line edited in place using the keys of vi or of Emacs. Much of what is now taken for the ordinary shell began here, $( ) to capture what a command prints, (( )) for arithmetic, [[ ]] for a test that does not trip over an empty variable, arrays and functions with variables of their own; and it was fast, since it did inside itself what older shells had started other programs to do"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1551,7 +1556,8 @@ c 'orld';</code></pre>
     "S": "Bell Labs, and then the universities it was given to; S-PLUS, the commercial edition that a Seattle company began selling in 1988 and that banks and drug companies ran for the next twenty years; and R, which was written as a free version of it, runs most of its programs and has taken over nearly all of its work",
     "occam": "the transputer, the Inmos chip of 1985 whose instructions were designed to run it, with links on the chip to wire one transputer to the next, and the parallel computers that Meiko and Parsytec built from hundreds of them; the University of Kent, which taught concurrency in it for decades and extended it as occam-\u03c0; and XC, the language May designed at XMOS twenty years later",
     "Limbo": "Inferno, where the shell, the window manager, the editor and the web browser are all Limbo programs; a firewall and a screen phone that Lucent and Philips sold in the late 1990s; Vita Nuova, the company in York that took Inferno over in 2000 and later released it as free software; and Go, which Rob Pike helped design a dozen years later and which handles concurrency in much the same way",
-    "csh": "Berkeley Unix and the systems that grew from it, SunOS among them, where it was the shell most people typed at through the 1980s; tcsh, the version with completion of file names and editing of the line, which was the shell of the first Mac OS X until Bash took its place in 2003 and is still installed with FreeBSD; and every later shell, since history, aliases and the tilde were all copied into the Korn shell, Bash and zsh"
+    "csh": "Berkeley Unix and the systems that grew from it, SunOS among them, where it was the shell most people typed at through the 1980s; tcsh, the version with completion of file names and editing of the line, which was the shell of the first Mac OS X until Bash took its place in 2003 and is still installed with FreeBSD; and every later shell, since history, aliases and the tilde were all copied into the Korn shell, Bash and zsh",
+    "ksh": "the commercial Unix systems, AIX, HP-UX and Solaris, where it has long been the shell an administrator is given; the POSIX standard of 1992, whose shell was drawn largely from the 1988 version; OpenBSD, whose own shell is a descendant of a public-domain copy written while the original was closed; and Android, where the shell behind adb has been mksh, another descendant, since 2011"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1688,7 +1694,8 @@ c 'orld';</code></pre>
     "S": "statistics, in the one-letter style of C, which came from the same building; it was picked in 1976 because most of the names put forward had an S in them, and before that it had been called only the statistical computing system",
     "occam": "William of Ockham, the fourteenth-century English friar whose razor says that entities should not be multiplied beyond necessity; the language was kept as small as it could be made, and its name is written without a capital",
     "Limbo": "the first circle of hell in Dante's Inferno, where the virtuous pagans are kept; the operating system was named after the poem, and its parts followed, with Dis, the virtual machine, named for the city in the lower circles and Styx, the protocol, for the river around it",
-    "csh": "the C shell, for the C that its expressions and its if and while were modelled on, and for the seashell it sounds like when said aloud; csh is the name of the command"
+    "csh": "the C shell, for the C that its expressions and its if and while were modelled on, and for the seashell it sounds like when said aloud; csh is the name of the command",
+    "ksh": "its author: the Korn shell, written KornShell by the man himself, and ksh as a command. At a conference in 1998 a Microsoft manager, asked from the floor why the Korn shell his company sold did not behave like the real one, insisted that it did, until the audience told him that the man asking was David Korn"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1825,7 +1832,8 @@ c 'orld';</code></pre>
     "S": "dynamically typed, and run by an interpreter at a prompt, with every value a vector, so that a single number is a vector of length one, and indices that count from one; for most of its life a value was assigned with an underscore, n\u00a0_\u00a010, as well as with the arrow",
     "occam": "statically typed, and compiled to machine code, with no conversion between types unless it is written out; occam 2 has no recursion and no memory claimed while it runs, so the compiler knows before the program starts exactly how much room it will need",
     "Limbo": "statically and strictly typed, with the type left out of a declaration that has a value to take it from, n\u00a0:=\u00a010; compiled to bytecode for Dis, a virtual machine built around registers rather than a stack, which can turn it into machine code as it loads, and with memory freed by counting references, so that most of it is given back the moment it is finished with",
-    "csh": "untyped, since everything is a string, and every variable is a list of words, numbered from one; a line that begins with @ does arithmetic, in whole numbers only; there are no functions, only aliases, and a block closes with end or endif; run a line at a time by an interpreter"
+    "csh": "untyped, since everything is a string, and every variable is a list of words, numbered from one; a line that begins with @ does arithmetic, in whole numbers only; there are no functions, only aliases, and a block closes with end or endif; run a line at a time by an interpreter",
+    "ksh": "untyped for the most part: everything is a string unless declared otherwise, and typeset gives a variable a kind, a whole number with -i or capital letters with -u; arrays are numbered from zero, and the 1993 version added tables looked up by name and arithmetic in decimal fractions, which Bash still does not have; run a line at a time by an interpreter"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1943,12 +1951,13 @@ c 'orld';</code></pre>
     "Ballerina": ["Java","JavaScript","Go","Rust","C#"],
     "Verilog": ["C"],
     "VHDL": ["Ada","Pascal"],
-    "Zsh": ["Shell", "csh"],
-    "Bash": ["Shell", "csh"],
+    "Zsh": ["Shell", "csh", "ksh"],
+    "Bash": ["Shell", "csh", "ksh"],
     "Octave": ["MATLAB"],
     "S": ["Fortran", "APL", "C"],
     "Limbo": ["C", "Pascal"],
-    "csh": ["C"]
+    "csh": ["C"],
+    "ksh": ["Shell", "csh"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2045,7 +2054,8 @@ c 'orld';</code></pre>
     "S": "# like this",
     "occam": "-- like this",
     "Limbo": "# like this",
-    "csh": "# like this"
+    "csh": "# like this",
+    "ksh": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2182,7 +2192,8 @@ c 'orld';</code></pre>
     "S": "for (i in 1:3) cat(i, \"\\n\")",
     "occam": "SEQ i = 1 FOR 3\n  SEQ\n    out.int (i, 0, screen!)\n    out.string (\"*n\", 0, screen!)",
     "Limbo": "for(i := 1; i <= 3; i++)\n\tsys->print(\"%d\\n\", i);",
-    "csh": "foreach i (1 2 3)\n  echo $i\nend"
+    "csh": "foreach i (1 2 3)\n  echo $i\nend",
+    "ksh": "for ((i = 1; i <= 3; i++)); do print $i; done"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2319,7 +2330,8 @@ c 'orld';</code></pre>
     "S": "greet <- function(name) cat(\"hello\", name, \"\\n\")",
     "occam": "PROC greet (VAL []BYTE name, CHAN BYTE out!)\n  SEQ\n    out.string (\"hello \", 0, out!)\n    out.string (name, 0, out!)\n    out.string (\"*n\", 0, out!)\n:",
     "Limbo": "greet(name: string)\n{\n\tsys->print(\"hello %s\\n\", name);\n}",
-    "csh": "alias greet 'echo hello \\!*'"
+    "csh": "alias greet 'echo hello \\!*'",
+    "ksh": "function greet { print \"hello $1\"; }"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2456,7 +2468,8 @@ c 'orld';</code></pre>
     "S": "n <- 10",
     "occam": "INT n:\nn := 10",
     "Limbo": "n := 10;",
-    "csh": "set n = 10"
+    "csh": "set n = 10",
+    "ksh": "integer n=10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2593,7 +2606,8 @@ c 'orld';</code></pre>
     "S": "xs <- c(1, 2, 3)",
     "occam": "VAL []INT xs IS [1, 2, 3]:",
     "Limbo": "xs := array[] of {1, 2, 3};",
-    "csh": "set xs = (1 2 3)"
+    "csh": "set xs = (1 2 3)",
+    "ksh": "set -A xs 1 2 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2730,7 +2744,8 @@ c 'orld';</code></pre>
     "S": "cat(if (n > 9) \"big\" else \"small\", \"\\n\")",
     "occam": "IF\n  n > 9\n    out.string (\"big*n\", 0, screen!)\n  TRUE\n    out.string (\"small*n\", 0, screen!)",
     "Limbo": "if(n > 9)\n\tsys->print(\"big\\n\");\nelse\n\tsys->print(\"small\\n\");",
-    "csh": "if ($n > 9) then\n  echo big\nelse\n  echo small\nendif"
+    "csh": "if ($n > 9) then\n  echo big\nelse\n  echo small\nendif",
+    "ksh": "if (( n > 9 )); then print big; else print small; fi"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2867,7 +2882,8 @@ c 'orld';</code></pre>
     "S": "cat(casefold(\"hello world\", upper = T), \"\\n\")",
     "occam": "VAL []BYTE s IS \"hello world\":\nSEQ i = 0 FOR SIZE s\n  IF\n    (s[i] >= 'a') AND (s[i] <= 'z')\n      screen ! BYTE ((INT s[i]) - 32)\n    TRUE\n      screen ! s[i]",
     "Limbo": "str := load String String->PATH;\nsys->print(\"%s\\n\", str->toupper(\"hello world\"));",
-    "csh": "echo \"hello world\" | tr a-z A-Z"
+    "csh": "echo \"hello world\" | tr a-z A-Z",
+    "ksh": "typeset -u s=\"hello world\"; print $s"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3004,7 +3020,8 @@ c 'orld';</code></pre>
     "S": "cat(6 * 7, \"\\n\")",
     "occam": "out.int (6 * 7, 0, screen!)",
     "Limbo": "sys->print(\"%d\\n\", 6 * 7);",
-    "csh": "@ n = 6 * 7; echo $n"
+    "csh": "@ n = 6 * 7; echo $n",
+    "ksh": "print $(( 6 * 7 ))"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3141,7 +3158,8 @@ c 'orld';</code></pre>
     "S": "cat(nchar(\"hello world\"), \"\\n\")",
     "occam": "out.int (SIZE \"hello world\", 0, screen!)",
     "Limbo": "sys->print(\"%d\\n\", len \"hello world\");",
-    "csh": "echo -n \"hello world\" | wc -c"
+    "csh": "echo -n \"hello world\" | wc -c",
+    "ksh": "s=\"hello world\"; print ${#s}"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3278,7 +3296,8 @@ c 'orld';</code></pre>
     "S": "cat(\"hello\", scan(what = \"\", n = 1), \"\\n\")",
     "occam": "[80]BYTE name:\nINT length:\nSEQ\n  in.string (name, length, 80, keyboard?, screen!)\n  out.string (\"hello \", 0, screen!)\n  out.string ([name FOR length], 0, screen!)\n  out.string (\"*n\", 0, screen!)",
     "Limbo": "buf := array[80] of byte;\nn := sys->read(sys->fildes(0), buf, len buf);\nsys->print(\"hello %s\", string buf[0:n]);",
-    "csh": "set name = $<; echo \"hello $name\""
+    "csh": "set name = $<; echo \"hello $name\"",
+    "ksh": "read -r name; print \"hello $name\""
   };
   var nones = {
     "Python": "None",
@@ -3415,7 +3434,8 @@ c 'orld';</code></pre>
     "S": "NULL",
     "occam": "SKIP",
     "Limbo": "nil",
-    "csh": "\"\""
+    "csh": "\"\"",
+    "ksh": "\"\""
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3552,7 +3572,8 @@ c 'orld';</code></pre>
     "S": "cat(paste(\"hello \", \"world\", sep = \"\"), \"\\n\")",
     "occam": "[11]BYTE s:\nSEQ\n  [s FOR 6] := \"hello \"\n  [s FROM 6] := \"world\"\n  out.string (s, 0, screen!)",
     "Limbo": "sys->print(\"%s\\n\", \"hello \" + \"world\");",
-    "csh": "set a = \"hello \"; set b = \"world\"; echo \"$a$b\""
+    "csh": "set a = \"hello \"; set b = \"world\"; echo \"$a$b\"",
+    "ksh": "a=\"hello \"; b=\"world\"; print \"$a$b\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3652,7 +3673,8 @@ c 'orld';</code></pre>
     "S": "S_(programming_language)",
     "occam": "Occam_(programming_language)",
     "Limbo": "Limbo_(programming_language)",
-    "csh": "C_shell"
+    "csh": "C_shell",
+    "ksh": "KornShell"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
