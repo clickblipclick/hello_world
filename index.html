@@ -781,7 +781,8 @@ c 'orld';</code></pre>
     ["Luau", "print(\"hello world\")"],
     ["Starlark", "print(\"hello world\")"],
     ["Ballerina", "io:println(\"hello world\");"],
-    ["Verilog", "$display(\"hello world\");"]
+    ["Verilog", "$display(\"hello world\");"],
+    ["VHDL", "write(output, \"hello world\" & LF);"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -842,7 +843,8 @@ c 'orld';</code></pre>
     "Pike": "int main() {\n    write(\"hello world\\n\");\n    return 0;\n}",
     "Delphi": "program hello;\n{$APPTYPE CONSOLE}\nbegin\n  Writeln('hello world');\nend.",
     "Ballerina": "import ballerina/io;\n\npublic function main() {\n    io:println(\"hello world\");\n}",
-    "Verilog": "module hello;\n  initial $display(\"hello world\");\nendmodule"
+    "Verilog": "module hello;\n  initial $display(\"hello world\");\nendmodule",
+    "VHDL": "use std.textio.all;\n\nentity hello is\nend;\n\narchitecture sim of hello is\nbegin\n  process begin\n    write(output, \"hello world\" & LF);\n    wait;\n  end process;\nend;"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -971,7 +973,8 @@ c 'orld';</code></pre>
     "Luau": "luau hello.luau",
     "Starlark": "starlark hello.star",
     "Ballerina": "bal run hello.bal",
-    "Verilog": "iverilog -g2012 -o hello hello.v && vvp hello"
+    "Verilog": "iverilog -g2012 -o hello hello.v && vvp hello",
+    "VHDL": "ghdl -c --std=08 hello.vhd -r hello"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1055,7 +1058,8 @@ c 'orld';</code></pre>
     "Luau": 2019,
     "Starlark": 2015,
     "Ballerina": 2017,
-    "Verilog": 1984
+    "Verilog": 1984,
+    "VHDL": 1985
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1237,7 +1241,8 @@ c 'orld';</code></pre>
     "Luau": "Roblox, whose engineers, Arseny Kapoulkine first among them, spent the 2010s replacing piece by piece the Lua 5.1 that its games ran on, with a new compiler, a new interpreter and then a type checker; it was given a name of its own in 2019 and released as open source in November 2021",
     "Starlark": "Google's Bazel team, with Laurent Le Brun leading the design; the build files of Blaze, the tool Google used inside the company, had once been run by a real Python interpreter, and Starlark was made to keep that look while taking away whatever made a build unrepeatable; it came out with Bazel in 2015, and Alan Donovan later wrote a second implementation in Go",
     "Ballerina": "WSO2, the open-source middleware company Sanjiva Weerawarana founded in Colombo, where work on it began in 2016; it was first shown in 2017 and reached version 1.0 in September 2019. James Clark, who had led the design of XML, wrote much of its specification",
-    "Verilog": "Phil Moorby, with Prabhu Goel, at Gateway Design Automation in Massachusetts, where it was written over the winter of 1983 and 1984 to feed the company's simulator; Cadence bought Gateway in 1989 and gave the language away the next year, and it became IEEE standard 1364 in 1995"
+    "Verilog": "Phil Moorby, with Prabhu Goel, at Gateway Design Automation in Massachusetts, where it was written over the winter of 1983 and 1984 to feed the company's simulator; Cadence bought Gateway in 1989 and gave the language away the next year, and it became IEEE standard 1364 in 1995",
+    "VHDL": "a team from Intermetrics, IBM and Texas Instruments, under a contract the United States Department of Defense let in 1983 as part of its programme for very high speed integrated circuits; version 7.2 was made public in August 1985, and it became IEEE standard 1076 in 1987"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1366,7 +1371,8 @@ c 'orld';</code></pre>
     "Luau": "Lua 5.1 grown up inside Roblox: the same small language, with types that can be written beside a name or left for the checker to work out, a faster interpreter, and a sandbox tight enough to run code written by strangers on a child's phone; nearly every Lua 5.1 program is still a Luau program",
     "Starlark": "Python with most of it taken away, for writing down how software is built: no classes, no exceptions, no clock, no files and no random numbers, so that running the same build file twice always gives the same answer, and thousands of them can be read at once without getting in one another's way",
     "Ballerina": "a language for the programs that sit between other programs on a network: a service, the address it listens on and a client for somebody else's API are things the language itself knows about, JSON and XML are written straight into the code, and any function can be drawn as a sequence diagram, because the diagram and the text are two views of the same program",
-    "Verilog": "a language for describing hardware rather than instructing it: a program is a set of modules joined by wires, and everything in it happens at once, as it does in a circuit; the same text can be run in a simulator to see whether the design works and then handed to a tool that turns it into gates"
+    "Verilog": "a language for describing hardware rather than instructing it: a program is a set of modules joined by wires, and everything in it happens at once, as it does in a circuit; the same text can be run in a simulator to see whether the design works and then handed to a tool that turns it into gates",
+    "VHDL": "a language for describing hardware, begun as a way to document what the chips the Pentagon bought were supposed to do, so that a part could be remade years later by a different supplier; simulators that could run the documents came soon after, and then tools that turned them into gates. A design is split into an entity, which says what wires go in and out, and an architecture, which says what happens between them"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1495,7 +1501,8 @@ c 'orld';</code></pre>
     "Luau": "Roblox, where every game on the platform is scripted in it, most of them by players who started out as children writing their first lines of code; other studios have since embedded it in their own engines, as they once did Lua",
     "Starlark": "the BUILD and .bzl files of Bazel, which builds Google's open-source projects and a good many other companies' code; Buck2, Meta's build tool, which uses an implementation written in Rust; and tools such as Tilt that wanted a configuration language people already knew how to read",
     "Ballerina": "WSO2's own integration products and the companies that run them, gluing one web service to another; Choreo, the cloud platform WSO2 built on top of it; and not a great deal beyond, though the language is open source and has a library of connectors for most of the services a business is likely to call",
-    "Verilog": "the design of most of the chips made since the 1990s, processors and graphics chips among them, and the FPGAs that can be rewired by loading a new file; since 2009 the standard has been folded into its successor, SystemVerilog, which is what most new designs are written in"
+    "Verilog": "the design of most of the chips made since the 1990s, processors and graphics chips among them, and the FPGAs that can be rewired by loading a new file; since 2009 the standard has been folded into its successor, SystemVerilog, which is what most new designs are written in",
+    "VHDL": "aerospace, defence and much of European chip and FPGA design, where it holds the ground Verilog holds in America and Asia; most tools take both, and a single design often mixes the two"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1624,7 +1631,8 @@ c 'orld';</code></pre>
     "Luau": "Lua, with a letter added to mark where the dialect parts from it; a luau is also a Hawaiian feast; source files end in .luau",
     "Starlark": "Skylark, its first name, changed in 2018 when the language was given a specification and a home of its own apart from Bazel; Bazel's files end in .bzl, and elsewhere they usually end in .star",
     "Ballerina": "the dance, by way of the flexibility of a ballerina; the command that builds and runs it is bal, and source files end in .bal",
-    "Verilog": "verification and logic, run together, since it began as the language of a logic simulator called Verilog-XL; its source files end in .v"
+    "Verilog": "verification and logic, run together, since it began as the language of a logic simulator called Verilog-XL; its source files end in .v",
+    "VHDL": "VHSIC Hardware Description Language, an abbreviation with another inside it: VHSIC was the Department of Defense's Very High Speed Integrated Circuit programme; its source files end in .vhd"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1753,7 +1761,8 @@ c 'orld';</code></pre>
     "Luau": "gradually typed: a script with no annotations runs as Lua would, and types can be added a line at a time, checked before the program runs and inferred where they are left out; compiled to bytecode for its own virtual machine, garbage-collected, and sandboxed, with no access to files or the network unless the host program hands it over",
     "Starlark": "dynamically typed and run by an interpreter, of which there are three, in Java, Go and Rust; deliberately less than a full programming language: there is no while loop and a function may not call itself, so every program is sure to finish, and once a file has been loaded its values are frozen and can never be changed again",
     "Ballerina": "statically typed, but by structure rather than by name: a value belongs to a type if it has the right shape, wherever it was declared; errors are returned as ordinary values rather than thrown, and nil has to be allowed for in the type; compiled to bytecode for the Java virtual machine and garbage-collected",
-    "Verilog": "typed by the wire: a value is a row of bits of a declared width, and each bit may be 0, 1, unknown or unconnected; a string is only a row of bits wide enough to hold its letters; blocks run side by side and are set off by changes in the signals they watch, and the part of the language that can be made into a circuit is smaller than the part that can be simulated"
+    "Verilog": "typed by the wire: a value is a row of bits of a declared width, and each bit may be 0, 1, unknown or unconnected; a string is only a row of bits wide enough to hold its letters; blocks run side by side and are set off by changes in the signals they watch, and the part of the language that can be made into a circuit is smaller than the part that can be simulated",
+    "VHDL": "strongly typed, in the manner of Ada, and wordy with it: a signal of one type cannot be assigned to another without a conversion, and widths must agree; not sensitive to case; processes run side by side and wake when the signals they watch change, and, as in Verilog, the part that can be made into a circuit is smaller than the part that can be simulated"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1869,7 +1878,8 @@ c 'orld';</code></pre>
     "Luau": ["Lua","TypeScript"],
     "Starlark": ["Python"],
     "Ballerina": ["Java","JavaScript","Go","Rust","C#"],
-    "Verilog": ["C"]
+    "Verilog": ["C"],
+    "VHDL": ["Ada","Pascal"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1958,7 +1968,8 @@ c 'orld';</code></pre>
     "Luau": "-- like this",
     "Starlark": "# like this",
     "Ballerina": "// like this",
-    "Verilog": "// like this"
+    "Verilog": "// like this",
+    "VHDL": "-- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2087,7 +2098,8 @@ c 'orld';</code></pre>
     "Luau": "for i = 1, 3 do print(i) end",
     "Starlark": "[print(i) for i in range(1, 4)]",
     "Ballerina": "foreach int i in 1...3 { io:println(i); }",
-    "Verilog": "for (i = 1; i <= 3; i = i + 1) $display(\"%0d\", i);"
+    "Verilog": "for (i = 1; i <= 3; i = i + 1) $display(\"%0d\", i);",
+    "VHDL": "for i in 1 to 3 loop write(output, to_string(i) & LF); end loop;"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2216,7 +2228,8 @@ c 'orld';</code></pre>
     "Luau": "local function greet(name: string) print(\"hello \" .. name) end",
     "Starlark": "def greet(name): print(\"hello\", name)",
     "Ballerina": "function greet(string name) { io:println(\"hello \", name); }",
-    "Verilog": "task greet(input [39:0] name);\n  $display(\"hello %0s\", name);\nendtask"
+    "Verilog": "task greet(input [39:0] name);\n  $display(\"hello %0s\", name);\nendtask",
+    "VHDL": "procedure greet(name : string) is\nbegin\n  write(output, \"hello \" & name & LF);\nend;"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2345,7 +2358,8 @@ c 'orld';</code></pre>
     "Luau": "local n = 10",
     "Starlark": "n = 10",
     "Ballerina": "int n = 10;",
-    "Verilog": "integer n = 10;"
+    "Verilog": "integer n = 10;",
+    "VHDL": "constant n : integer := 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2474,7 +2488,8 @@ c 'orld';</code></pre>
     "Luau": "local xs = {1, 2, 3}",
     "Starlark": "xs = [1, 2, 3]",
     "Ballerina": "int[] xs = [1, 2, 3];",
-    "Verilog": "integer xs [0:2];\ninitial begin xs[0] = 1; xs[1] = 2; xs[2] = 3; end"
+    "Verilog": "integer xs [0:2];\ninitial begin xs[0] = 1; xs[1] = 2; xs[2] = 3; end",
+    "VHDL": "type ints is array (0 to 2) of integer;\nconstant xs : ints := (1, 2, 3);"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2603,7 +2618,8 @@ c 'orld';</code></pre>
     "Luau": "print(if n > 9 then \"big\" else \"small\")",
     "Starlark": "print(\"big\" if n > 9 else \"small\")",
     "Ballerina": "io:println(n > 9 ? \"big\" : \"small\");",
-    "Verilog": "if (n > 9) $display(\"big\"); else $display(\"small\");"
+    "Verilog": "if (n > 9) $display(\"big\"); else $display(\"small\");",
+    "VHDL": "if n > 9 then write(output, \"big\" & LF); else write(output, \"small\" & LF); end if;"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2732,7 +2748,8 @@ c 'orld';</code></pre>
     "Luau": "print(string.upper(\"hello world\"))",
     "Starlark": "print(\"hello world\".upper())",
     "Ballerina": "io:println(\"hello world\".toUpperAscii());",
-    "Verilog": "reg [87:0] s = \"hello world\";\ninteger i;\ninitial begin\n  for (i = 0; i < 88; i = i + 8)\n    if (s[i +: 8] >= \"a\") s[i +: 8] = s[i +: 8] - 32;\n  $display(\"%0s\", s);\nend"
+    "Verilog": "reg [87:0] s = \"hello world\";\ninteger i;\ninitial begin\n  for (i = 0; i < 88; i = i + 8)\n    if (s[i +: 8] >= \"a\") s[i +: 8] = s[i +: 8] - 32;\n  $display(\"%0s\", s);\nend",
+    "VHDL": "variable s : string(1 to 11) := \"hello world\";\nfor i in s'range loop\n  if s(i) >= 'a' then s(i) := character'val(character'pos(s(i)) - 32); end if;\nend loop;\nwrite(output, s & LF);"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2861,7 +2878,8 @@ c 'orld';</code></pre>
     "Luau": "print(6 * 7)",
     "Starlark": "print(6 * 7)",
     "Ballerina": "io:println(6 * 7);",
-    "Verilog": "$display(\"%0d\", 6 * 7);"
+    "Verilog": "$display(\"%0d\", 6 * 7);",
+    "VHDL": "write(output, to_string(6 * 7) & LF);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -2990,7 +3008,8 @@ c 'orld';</code></pre>
     "Luau": "print(#\"hello world\")",
     "Starlark": "print(len(\"hello world\"))",
     "Ballerina": "io:println(\"hello world\".length());",
-    "Verilog": "$display(\"%0d\", $bits(\"hello world\") / 8);"
+    "Verilog": "$display(\"%0d\", $bits(\"hello world\") / 8);",
+    "VHDL": "constant s : string := \"hello world\";\nwrite(output, to_string(s'length) & LF);"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3119,7 +3138,8 @@ c 'orld';</code></pre>
     "Luau": "print(\"hello \" .. require(\"@lune/stdio\").prompt(\"text\"))",
     "Starlark": "def greet(ctx): print(\"hello \" + ctx.attr.who)",
     "Ballerina": "io:println(\"hello \", io:readln(\"\"));",
-    "Verilog": "reg [159:0] name;\ninitial if ($value$plusargs(\"name=%s\", name)) $display(\"hello %0s\", name);"
+    "Verilog": "reg [159:0] name;\ninitial if ($value$plusargs(\"name=%s\", name)) $display(\"hello %0s\", name);",
+    "VHDL": "variable l : line;\nreadline(input, l);\nwrite(output, \"hello \" & l.all & LF);"
   };
   var nones = {
     "Python": "None",
@@ -3248,7 +3268,8 @@ c 'orld';</code></pre>
     "Luau": "nil",
     "Starlark": "None",
     "Ballerina": "()",
-    "Verilog": "1'bx"
+    "Verilog": "1'bx",
+    "VHDL": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3377,7 +3398,8 @@ c 'orld';</code></pre>
     "Luau": "print(\"hello \" .. \"world\")",
     "Starlark": "print(\"hello \" + \"world\")",
     "Ballerina": "io:println(\"hello \" + \"world\");",
-    "Verilog": "$display(\"%s\", {\"hello \", \"world\"});"
+    "Verilog": "$display(\"%s\", {\"hello \", \"world\"});",
+    "VHDL": "write(output, \"hello \" & \"world\" & LF);"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3469,7 +3491,8 @@ c 'orld';</code></pre>
     "Luau": "Luau_(programming_language)",
     "Starlark": "Bazel_(software)",
     "Ballerina": "Ballerina_(programming_language)",
-    "Verilog": "Verilog"
+    "Verilog": "Verilog",
+    "VHDL": "VHDL"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
