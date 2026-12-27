@@ -793,7 +793,8 @@ c 'orld';</code></pre>
     ["Limbo", "sys->print(\"hello world\\n\");"],
     ["csh", "echo \"hello world\""],
     ["ksh", "print \"hello world\""],
-    ["ABAP", "WRITE 'hello world'."]
+    ["ABAP", "WRITE 'hello world'."],
+    ["Turing", "put \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -997,7 +998,8 @@ c 'orld';</code></pre>
     "Limbo": "limbo hello.b; hello",
     "csh": "csh hello.csh",
     "ksh": "ksh hello.ksh",
-    "ABAP": "# paste zhello.abap into transaction SE38 on an SAP system, then press F8"
+    "ABAP": "# paste zhello.abap into transaction SE38 on an SAP system, then press F8",
+    "Turing": "# open hello.t in the Turing editor, then press Run"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1091,7 +1093,8 @@ c 'orld';</code></pre>
     "Limbo": 1995,
     "csh": 1978,
     "ksh": 1983,
-    "ABAP": 1983
+    "ABAP": 1983,
+    "Turing": 1982
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1286,7 +1289,8 @@ c 'orld';</code></pre>
     "Limbo": "Sean Dorward, Phil Winterbottom and Rob Pike, at Bell Labs in New Jersey, in the group that had made Unix and then Plan 9; it was written in 1995 for Inferno, the operating system that Lucent announced the following spring, and it took its channels from Newsqueak and Alef, two earlier languages from the same corridor",
     "csh": "Bill Joy, who wrote it in 1978 as a graduate student at the University of California, Berkeley, and sent it out the next year on the tapes of the second Berkeley Software Distribution, alongside his editor vi; he went on to be one of the founders of Sun Microsystems",
     "ksh": "David Korn, at Bell Labs in Murray Hill, New Jersey, who had been writing it since the start of the 1980s and presented it to a USENIX conference in the summer of 1983; AT&T sold it for years and kept the source to itself, releasing it in 2000 and under a free licence in 2005, and Korn went on looking after it until he left for Google in 2013",
-    "ABAP": "SAP, the software company that five former IBM engineers founded in Germany in 1972; it grew through the 1970s out of a set of assembler macros for drawing up reports on IBM mainframes, became a language of its own with R/2 in 1983, and was opened to customers, to write their own programs in, a few years later"
+    "ABAP": "SAP, the software company that five former IBM engineers founded in Germany in 1972; it grew through the 1970s out of a set of assembler macros for drawing up reports on IBM mainframes, became a language of its own with R/2 in 1983, and was opened to customers, to write their own programs in, a few years later",
+    "Turing": "Ric Holt and James Cordy, at the University of Toronto, who drew it up in 1982 out of Euclid, a language for programs that could be proved correct which Holt had worked on, so that the university's first-year students would have something cleaner to learn in than PL/I; a company Holt founded sold it to schools for twenty years, and when it closed in 2007 the language was given away"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1425,7 +1429,8 @@ c 'orld';</code></pre>
     "Limbo": "the language in which everything that runs on Inferno is written, made for small machines joined by a network: set-top boxes, phones and the servers they talk to. A program is a set of modules that are loaded by name while it runs, and it does several things at once by starting processes with spawn and passing values between them over typed channels; it is compiled once, to instructions for a virtual machine, so the same file runs on whatever processor it is sent to",
     "csh": "the C shell, the first shell made as much for the person typing as for the script: it keeps a history of the commands given, so that !! runs the last one again, lets a long command be given a short name with alias, writes ~ for the home directory and, soon after, could stop a job and carry it on in the background. Its scripts are written with expressions and brackets borrowed from C, and are less well thought of: it has no functions, and Tom Christiansen's essay of the 1990s, Csh Programming Considered Harmful, is still passed around",
     "ksh": "the shell that put the two before it together: it runs the scripts of the Bourne shell as they stand and adds the comforts of the C shell, the history, the aliases and the control of jobs, with the command line edited in place using the keys of vi or of Emacs. Much of what is now taken for the ordinary shell began here, $( ) to capture what a command prints, (( )) for arithmetic, [[ ]] for a test that does not trip over an empty variable, arrays and functions with variables of their own; and it was fast, since it did inside itself what older shells had started other programs to do",
-    "ABAP": "the language in which a company's SAP system is written and bent to fit: its invoices, its stock, its payroll. The database is part of the language, so that a SELECT is an ordinary statement checked by the compiler, and rows are read into internal tables, lists of records held in memory that are looped over and sorted where they stand. Every statement begins with a word and ends with a full stop, and a program is kept in the system's own database rather than in a file, and carried from the test system to the live one by a transport"
+    "ABAP": "the language in which a company's SAP system is written and bent to fit: its invoices, its stock, its payroll. The database is part of the language, so that a SELECT is an ordinary statement checked by the compiler, and rows are read into internal tables, lists of records held in memory that are looped over and sorted where they stand. Every statement begins with a word and ends with a full stop, and a program is kept in the system's own database rather than in a file, and carried from the test system to the live one by a transport",
+    "Turing": "a language for a first course, made so that the smallest program is one line and nothing has to be explained away: no semicolons, no begin, no main, just put and what to say. What it leaves out in ceremony it keeps in care: every construct is closed by name, end if, end for, end loop, a variable must be given a value before it is read, and a subscript off the end of an array or a number too big to hold stops the program with a message that says where, rather than letting it run on wrong"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1564,7 +1569,8 @@ c 'orld';</code></pre>
     "Limbo": "Inferno, where the shell, the window manager, the editor and the web browser are all Limbo programs; a firewall and a screen phone that Lucent and Philips sold in the late 1990s; Vita Nuova, the company in York that took Inferno over in 2000 and later released it as free software; and Go, which Rob Pike helped design a dozen years later and which handles concurrency in much the same way",
     "csh": "Berkeley Unix and the systems that grew from it, SunOS among them, where it was the shell most people typed at through the 1980s; tcsh, the version with completion of file names and editing of the line, which was the shell of the first Mac OS X until Bash took its place in 2003 and is still installed with FreeBSD; and every later shell, since history, aliases and the tilde were all copied into the Korn shell, Bash and zsh",
     "ksh": "the commercial Unix systems, AIX, HP-UX and Solaris, where it has long been the shell an administrator is given; the POSIX standard of 1992, whose shell was drawn largely from the 1988 version; OpenBSD, whose own shell is a descendant of a public-domain copy written while the original was closed; and Android, where the shell behind adb has been mksh, another descendant, since 2011",
-    "ABAP": "R/3, the system of 1992 that made SAP the largest software company in Europe, written almost wholly in ABAP, and S/4HANA, which followed it in 2015; the books of most of the world's largest companies, each of which keeps programmers to write the reports and changes its own business needs; and SAP's cloud, where a pared-down ABAP is still the language on offer"
+    "ABAP": "R/3, the system of 1992 that made SAP the largest software company in Europe, written almost wholly in ABAP, and S/4HANA, which followed it in 2015; the books of most of the world's largest companies, each of which keeps programmers to write the reports and changes its own business needs; and SAP's cloud, where a pared-down ABAP is still the language on offer",
+    "Turing": "the high schools of Ontario, where for some twenty years it was the language the province licensed for computer science and the first that most pupils there wrote a program in, and the opening courses at the University of Toronto; Turing Plus, a version for writing systems in, and Object-Oriented Turing of 1991, which added classes; and since 2007 the hands of those who learned on it, who keep the old editor running as Open Turing"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1703,7 +1709,8 @@ c 'orld';</code></pre>
     "Limbo": "the first circle of hell in Dante's Inferno, where the virtuous pagans are kept; the operating system was named after the poem, and its parts followed, with Dis, the virtual machine, named for the city in the lower circles and Styx, the protocol, for the river around it",
     "csh": "the C shell, for the C that its expressions and its if and while were modelled on, and for the seashell it sounds like when said aloud; csh is the name of the command",
     "ksh": "its author: the Korn shell, written KornShell by the man himself, and ksh as a command. At a conference in 1998 a Microsoft manager, asked from the floor why the Korn shell his company sold did not behave like the real one, insisted that it did, until the audience told him that the man asking was David Korn",
-    "ABAP": "Allgemeiner Berichts-Aufbereitungs-Prozessor, German for general report preparation processor, which is what it was; when it went abroad the letters were kept and given English words, Advanced Business Application Programming"
+    "ABAP": "Allgemeiner Berichts-Aufbereitungs-Prozessor, German for general report preparation processor, which is what it was; when it went abroad the letters were kept and given English words, Advanced Business Application Programming",
+    "Turing": "Alan Turing, the English mathematician who in 1936 described the machine that all computers are measured against, and who had been dead for twenty-eight years when the language was named"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1842,7 +1849,8 @@ c 'orld';</code></pre>
     "Limbo": "statically and strictly typed, with the type left out of a declaration that has a value to take it from, n\u00a0:=\u00a010; compiled to bytecode for Dis, a virtual machine built around registers rather than a stack, which can turn it into machine code as it loads, and with memory freed by counting references, so that most of it is given back the moment it is finished with",
     "csh": "untyped, since everything is a string, and every variable is a list of words, numbered from one; a line that begins with @ does arithmetic, in whole numbers only; there are no functions, only aliases, and a block closes with end or endif; run a line at a time by an interpreter",
     "ksh": "untyped for the most part: everything is a string unless declared otherwise, and typeset gives a variable a kind, a whole number with -i or capital letters with -u; arrays are numbered from zero, and the 1993 version added tables looked up by name and arithmetic in decimal fractions, which Bash still does not have; run a line at a time by an interpreter",
-    "ABAP": "statically typed, with types that can be taken straight from the columns of a database table, and with whole numbers, decimal numbers of fixed length for money, and strings; classes and interfaces were added in 1999 as ABAP Objects; capital letters and small ones are the same in its keywords; compiled to bytecode that a virtual machine inside the SAP application server runs"
+    "ABAP": "statically typed, with types that can be taken straight from the columns of a database table, and with whole numbers, decimal numbers of fixed length for money, and strings; classes and interfaces were added in 1999 as ABAP Objects; capital letters and small ones are the same in its keywords; compiled to bytecode that a virtual machine inside the SAP application server runs",
+    "Turing": "statically and strongly typed, with whole numbers, real numbers, strings and booleans, and subranges such as 1 .. 10 as types of their own; strings are numbered from one, and a variable's type may be left out where its first value shows it; checked as it runs for values out of range, and translated to a compact code that the classroom editor ran, with a compiler for the mainframes it began on"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1967,7 +1975,8 @@ c 'orld';</code></pre>
     "Limbo": ["C", "Pascal"],
     "csh": ["C"],
     "ksh": ["Shell", "csh"],
-    "ABAP": ["COBOL","SQL"]
+    "ABAP": ["COBOL","SQL"],
+    "Turing": ["Pascal"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2066,7 +2075,8 @@ c 'orld';</code></pre>
     "Limbo": "# like this",
     "csh": "# like this",
     "ksh": "# like this",
-    "ABAP": "\" like this"
+    "ABAP": "\" like this",
+    "Turing": "% like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2205,7 +2215,8 @@ c 'orld';</code></pre>
     "Limbo": "for(i := 1; i <= 3; i++)\n\tsys->print(\"%d\\n\", i);",
     "csh": "foreach i (1 2 3)\n  echo $i\nend",
     "ksh": "for ((i = 1; i <= 3; i++)); do print $i; done",
-    "ABAP": "DO 3 TIMES.\n  WRITE / sy-index.\nENDDO."
+    "ABAP": "DO 3 TIMES.\n  WRITE / sy-index.\nENDDO.",
+    "Turing": "for i : 1 .. 3\n  put i\nend for"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2344,7 +2355,8 @@ c 'orld';</code></pre>
     "Limbo": "greet(name: string)\n{\n\tsys->print(\"hello %s\\n\", name);\n}",
     "csh": "alias greet 'echo hello \\!*'",
     "ksh": "function greet { print \"hello $1\"; }",
-    "ABAP": "FORM greet USING name TYPE string.\n  WRITE / |hello { name }|.\nENDFORM."
+    "ABAP": "FORM greet USING name TYPE string.\n  WRITE / |hello { name }|.\nENDFORM.",
+    "Turing": "procedure greet (name : string)\n  put \"hello \", name\nend greet"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2483,7 +2495,8 @@ c 'orld';</code></pre>
     "Limbo": "n := 10;",
     "csh": "set n = 10",
     "ksh": "integer n=10",
-    "ABAP": "DATA n TYPE i VALUE 10."
+    "ABAP": "DATA n TYPE i VALUE 10.",
+    "Turing": "var n : int := 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2622,7 +2635,8 @@ c 'orld';</code></pre>
     "Limbo": "xs := array[] of {1, 2, 3};",
     "csh": "set xs = (1 2 3)",
     "ksh": "set -A xs 1 2 3",
-    "ABAP": "DATA(xs) = VALUE int4_table( ( 1 ) ( 2 ) ( 3 ) )."
+    "ABAP": "DATA(xs) = VALUE int4_table( ( 1 ) ( 2 ) ( 3 ) ).",
+    "Turing": "var xs : array 1 .. 3 of int := init (1, 2, 3)"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2761,7 +2775,8 @@ c 'orld';</code></pre>
     "Limbo": "if(n > 9)\n\tsys->print(\"big\\n\");\nelse\n\tsys->print(\"small\\n\");",
     "csh": "if ($n > 9) then\n  echo big\nelse\n  echo small\nendif",
     "ksh": "if (( n > 9 )); then print big; else print small; fi",
-    "ABAP": "IF n > 9.\n  WRITE 'big'.\nELSE.\n  WRITE 'small'.\nENDIF."
+    "ABAP": "IF n > 9.\n  WRITE 'big'.\nELSE.\n  WRITE 'small'.\nENDIF.",
+    "Turing": "if n > 9 then\n  put \"big\"\nelse\n  put \"small\"\nend if"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2900,7 +2915,8 @@ c 'orld';</code></pre>
     "Limbo": "str := load String String->PATH;\nsys->print(\"%s\\n\", str->toupper(\"hello world\"));",
     "csh": "echo \"hello world\" | tr a-z A-Z",
     "ksh": "typeset -u s=\"hello world\"; print $s",
-    "ABAP": "DATA(s) = to_upper( 'hello world' ).\nWRITE s."
+    "ABAP": "DATA(s) = to_upper( 'hello world' ).\nWRITE s.",
+    "Turing": "put Str.Upper (\"hello world\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3039,7 +3055,8 @@ c 'orld';</code></pre>
     "Limbo": "sys->print(\"%d\\n\", 6 * 7);",
     "csh": "@ n = 6 * 7; echo $n",
     "ksh": "print $(( 6 * 7 ))",
-    "ABAP": "DATA(n) = 6 * 7.\nWRITE n."
+    "ABAP": "DATA(n) = 6 * 7.\nWRITE n.",
+    "Turing": "put 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3178,7 +3195,8 @@ c 'orld';</code></pre>
     "Limbo": "sys->print(\"%d\\n\", len \"hello world\");",
     "csh": "echo -n \"hello world\" | wc -c",
     "ksh": "s=\"hello world\"; print ${#s}",
-    "ABAP": "DATA(n) = strlen( 'hello world' ).\nWRITE n."
+    "ABAP": "DATA(n) = strlen( 'hello world' ).\nWRITE n.",
+    "Turing": "put length (\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3317,7 +3335,8 @@ c 'orld';</code></pre>
     "Limbo": "buf := array[80] of byte;\nn := sys->read(sys->fildes(0), buf, len buf);\nsys->print(\"hello %s\", string buf[0:n]);",
     "csh": "set name = $<; echo \"hello $name\"",
     "ksh": "read -r name; print \"hello $name\"",
-    "ABAP": "PARAMETERS name TYPE string LOWER CASE.\nWRITE |hello { name }|."
+    "ABAP": "PARAMETERS name TYPE string LOWER CASE.\nWRITE |hello { name }|.",
+    "Turing": "var name : string\nget name\nput \"hello \", name"
   };
   var nones = {
     "Python": "None",
@@ -3456,7 +3475,8 @@ c 'orld';</code></pre>
     "Limbo": "nil",
     "csh": "\"\"",
     "ksh": "\"\"",
-    "ABAP": "INITIAL"
+    "ABAP": "INITIAL",
+    "Turing": "nil"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3595,7 +3615,8 @@ c 'orld';</code></pre>
     "Limbo": "sys->print(\"%s\\n\", \"hello \" + \"world\");",
     "csh": "set a = \"hello \"; set b = \"world\"; echo \"$a$b\"",
     "ksh": "a=\"hello \"; b=\"world\"; print \"$a$b\"",
-    "ABAP": "DATA(s) = `hello ` && `world`.\nWRITE s."
+    "ABAP": "DATA(s) = `hello ` && `world`.\nWRITE s.",
+    "Turing": "put \"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3697,7 +3718,8 @@ c 'orld';</code></pre>
     "Limbo": "Limbo_(programming_language)",
     "csh": "C_shell",
     "ksh": "KornShell",
-    "ABAP": "ABAP"
+    "ABAP": "ABAP",
+    "Turing": "Turing_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
