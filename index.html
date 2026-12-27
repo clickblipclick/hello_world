@@ -298,6 +298,8 @@
     #facts > .found, #facts > .named, #facts > .by, #facts > .kin > span { margin-top: 0.7em; }
     #facts > .found > b, #facts > .named:not(.fold) > b, #facts > .by > b, #facts > .kin > span > b { display: block; }
     #facts > .note code, #facts > .loop code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; text-wrap: wrap; }
+    /* code keeps its left edge, so indentation survives; the block as a whole is what sits in the middle */
+    #facts > .loop code { width: fit-content; max-width: 100%; margin: 0 auto; text-align: left; tab-size: 4; }
   }
   .copy {
     display: flex;
