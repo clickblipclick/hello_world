@@ -783,7 +783,8 @@ c 'orld';</code></pre>
     ["Ballerina", "io:println(\"hello world\");"],
     ["Verilog", "$display(\"hello world\");"],
     ["VHDL", "write(output, \"hello world\" & LF);"],
-    ["Zsh", "print \"hello world\""]
+    ["Zsh", "print \"hello world\""],
+    ["Bash", "echo \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -976,7 +977,8 @@ c 'orld';</code></pre>
     "Ballerina": "bal run hello.bal",
     "Verilog": "iverilog -g2012 -o hello hello.v && vvp hello",
     "VHDL": "ghdl -c --std=08 hello.vhd -r hello",
-    "Zsh": "zsh hello.zsh"
+    "Zsh": "zsh hello.zsh",
+    "Bash": "bash hello.sh"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1062,7 +1064,8 @@ c 'orld';</code></pre>
     "Ballerina": 2017,
     "Verilog": 1984,
     "VHDL": 1985,
-    "Zsh": 1990
+    "Zsh": 1990,
+    "Bash": 1989
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1088,6 +1091,7 @@ c 'orld';</code></pre>
     1986: "Brain, the first virus for the IBM PC, began to spread",
     1987: "the GIF was introduced",
     1988: "the Morris worm became the first to spread widely across the internet",
+    1989: "Tim Berners-Lee proposed the World Wide Web in a memo at CERN, and the Game Boy went on sale",
     1990: "Tim Berners-Lee wrote the first web browser and server, and Hubble was launched",
     1991: "the first website went online and Linus Torvalds announced Linux",
     1992: "the first text message was sent, and it read Merry Christmas",
@@ -1246,7 +1250,8 @@ c 'orld';</code></pre>
     "Ballerina": "WSO2, the open-source middleware company Sanjiva Weerawarana founded in Colombo, where work on it began in 2016; it was first shown in 2017 and reached version 1.0 in September 2019. James Clark, who had led the design of XML, wrote much of its specification",
     "Verilog": "Phil Moorby, with Prabhu Goel, at Gateway Design Automation in Massachusetts, where it was written over the winter of 1983 and 1984 to feed the company's simulator; Cadence bought Gateway in 1989 and gave the language away the next year, and it became IEEE standard 1364 in 1995",
     "VHDL": "a team from Intermetrics, IBM and Texas Instruments, under a contract the United States Department of Defense let in 1983 as part of its programme for very high speed integrated circuits; version 7.2 was made public in August 1985, and it became IEEE standard 1076 in 1987",
-    "Zsh": "Paul Falstad, who wrote the first version in 1990 as a student at Princeton University; he moved on within a few years, and it has been kept since by volunteers gathered on its mailing list, with Peter Stephenson among the longest-serving of them"
+    "Zsh": "Paul Falstad, who wrote the first version in 1990 as a student at Princeton University; he moved on within a few years, and it has been kept since by volunteers gathered on its mailing list, with Peter Stephenson among the longest-serving of them",
+    "Bash": "Brian Fox, who wrote it for the Free Software Foundation and released the first version in June 1989; Chet Ramey joined him soon after and has looked after it, in his spare time, ever since"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1377,7 +1382,8 @@ c 'orld';</code></pre>
     "Ballerina": "a language for the programs that sit between other programs on a network: a service, the address it listens on and a client for somebody else's API are things the language itself knows about, JSON and XML are written straight into the code, and any function can be drawn as a sequence diagram, because the diagram and the text are two views of the same program",
     "Verilog": "a language for describing hardware rather than instructing it: a program is a set of modules joined by wires, and everything in it happens at once, as it does in a circuit; the same text can be run in a simulator to see whether the design works and then handed to a tool that turns it into gates",
     "VHDL": "a language for describing hardware, begun as a way to document what the chips the Pentagon bought were supposed to do, so that a part could be remade years later by a different supplier; simulators that could run the documents came soon after, and then tools that turned them into gates. A design is split into an entity, which says what wires go in and out, and an architecture, which says what happens between them",
-    "Zsh": "a Bourne shell with nearly everything added: it took the scripting of the Korn shell and the comforts of the C shell's descendant tcsh, the command history and the correction of mistyped names among them, and went further than either. Pressing tab completes not only the names of files but the options of a command, the branches of a repository or the hosts to connect to, and ** in a pattern reaches down through every folder below"
+    "Zsh": "a Bourne shell with nearly everything added: it took the scripting of the Korn shell and the comforts of the C shell's descendant tcsh, the command history and the correction of mistyped names among them, and went further than either. Pressing tab completes not only the names of files but the options of a command, the branches of a repository or the hosts to connect to, and ** in a pattern reaches down through every folder below",
+    "Bash": "a free replacement for the Bourne shell, written so that the GNU system would have one: it runs the old shell's scripts as they stand and adds what the Korn and C shells had taught people to expect, a history of commands that can be recalled and edited, arrays, arithmetic in double brackets and a test, [[ ]], that does not trip over an empty variable"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1508,7 +1514,8 @@ c 'orld';</code></pre>
     "Ballerina": "WSO2's own integration products and the companies that run them, gluing one web service to another; Choreo, the cloud platform WSO2 built on top of it; and not a great deal beyond, though the language is open source and has a library of connectors for most of the services a business is likely to call",
     "Verilog": "the design of most of the chips made since the 1990s, processors and graphics chips among them, and the FPGAs that can be rewired by loading a new file; since 2009 the standard has been folded into its successor, SystemVerilog, which is what most new designs are written in",
     "VHDL": "aerospace, defence and much of European chip and FPGA design, where it holds the ground Verilog holds in America and Asia; most tools take both, and a single design often mixes the two",
-    "Zsh": "the terminal of every Mac, where it has been the shell a new account is given since macOS Catalina in 2019, and of Kali Linux since 2020; and the startup files of a great many programmers, most of whom dress it with Oh My Zsh, a collection of themes and plugins begun in 2009"
+    "Zsh": "the terminal of every Mac, where it has been the shell a new account is given since macOS Catalina in 2019, and of Kali Linux since 2020; and the startup files of a great many programmers, most of whom dress it with Oh My Zsh, a collection of themes and plugins begun in 2009",
+    "Bash": "nearly every Linux distribution, where it is the shell a new account is given, and every Mac until zsh took its place in 2019; the countless scripts that begin #!/bin/bash, and Git for Windows, which brings a copy along with it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1639,7 +1646,8 @@ c 'orld';</code></pre>
     "Ballerina": "the dance, by way of the flexibility of a ballerina; the command that builds and runs it is bal, and source files end in .bal",
     "Verilog": "verification and logic, run together, since it began as the language of a logic simulator called Verilog-XL; its source files end in .v",
     "VHDL": "VHSIC Hardware Description Language, an abbreviation with another inside it: VHSIC was the Department of Defense's Very High Speed Integrated Circuit programme; its source files end in .vhd",
-    "Zsh": "the Z shell, after Zhong Shao, then a teaching assistant at Princeton and later a professor at Yale, whose login name was zsh; Falstad thought it a good name for a shell"
+    "Zsh": "the Z shell, after Zhong Shao, then a teaching assistant at Princeton and later a professor at Yale, whose login name was zsh; Falstad thought it a good name for a shell",
+    "Bash": "Bourne-again shell, a pun on Stephen Bourne, whose shell it was written to replace, and on being born again"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1770,7 +1778,8 @@ c 'orld';</code></pre>
     "Ballerina": "statically typed, but by structure rather than by name: a value belongs to a type if it has the right shape, wherever it was declared; errors are returned as ordinary values rather than thrown, and nil has to be allowed for in the type; compiled to bytecode for the Java virtual machine and garbage-collected",
     "Verilog": "typed by the wire: a value is a row of bits of a declared width, and each bit may be 0, 1, unknown or unconnected; a string is only a row of bits wide enough to hold its letters; blocks run side by side and are set off by changes in the signals they watch, and the part of the language that can be made into a circuit is smaller than the part that can be simulated",
     "VHDL": "strongly typed, in the manner of Ada, and wordy with it: a signal of one type cannot be assigned to another without a conversion, and widths must agree; not sensitive to case; processes run side by side and wake when the signals they watch change, and, as in Verilog, the part that can be made into a circuit is smaller than the part that can be simulated",
-    "Zsh": "untyped for the most part, with strings, whole numbers, decimal fractions, arrays and tables looked up by name; arrays are numbered from one, and a variable is put into a command just as it is, not split again at its spaces as a Bourne shell would split it; letters in brackets before a variable's name change what comes out, so that (U) gives it in capitals; run a line at a time by an interpreter"
+    "Zsh": "untyped for the most part, with strings, whole numbers, decimal fractions, arrays and tables looked up by name; arrays are numbered from one, and a variable is put into a command just as it is, not split again at its spaces as a Bourne shell would split it; letters in brackets before a variable's name change what comes out, so that (U) gives it in capitals; run a line at a time by an interpreter",
+    "Bash": "untyped for the most part: everything is a string unless declared otherwise, with arrays numbered from zero and, since version 4 in 2009, tables looked up by name; its arithmetic is in whole numbers only, and a variable put into a command without quotes is split at its spaces, as in the Bourne shell; run a line at a time by an interpreter"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1888,7 +1897,8 @@ c 'orld';</code></pre>
     "Ballerina": ["Java","JavaScript","Go","Rust","C#"],
     "Verilog": ["C"],
     "VHDL": ["Ada","Pascal"],
-    "Zsh": ["Shell"]
+    "Zsh": ["Shell"],
+    "Bash": ["Shell"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -1979,7 +1989,8 @@ c 'orld';</code></pre>
     "Ballerina": "// like this",
     "Verilog": "// like this",
     "VHDL": "-- like this",
-    "Zsh": "# like this"
+    "Zsh": "# like this",
+    "Bash": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2110,7 +2121,8 @@ c 'orld';</code></pre>
     "Ballerina": "foreach int i in 1...3 { io:println(i); }",
     "Verilog": "for (i = 1; i <= 3; i = i + 1) $display(\"%0d\", i);",
     "VHDL": "for i in 1 to 3 loop write(output, to_string(i) & LF); end loop;",
-    "Zsh": "for i in {1..3}; do print $i; done"
+    "Zsh": "for i in {1..3}; do print $i; done",
+    "Bash": "for ((i = 1; i <= 3; i++)); do echo $i; done"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2241,7 +2253,8 @@ c 'orld';</code></pre>
     "Ballerina": "function greet(string name) { io:println(\"hello \", name); }",
     "Verilog": "task greet(input [39:0] name);\n  $display(\"hello %0s\", name);\nendtask",
     "VHDL": "procedure greet(name : string) is\nbegin\n  write(output, \"hello \" & name & LF);\nend;",
-    "Zsh": "greet() { print \"hello $1\" }"
+    "Zsh": "greet() { print \"hello $1\" }",
+    "Bash": "greet() { echo \"hello $1\"; }"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2372,7 +2385,8 @@ c 'orld';</code></pre>
     "Ballerina": "int n = 10;",
     "Verilog": "integer n = 10;",
     "VHDL": "constant n : integer := 10;",
-    "Zsh": "n=10"
+    "Zsh": "n=10",
+    "Bash": "n=10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2503,7 +2517,8 @@ c 'orld';</code></pre>
     "Ballerina": "int[] xs = [1, 2, 3];",
     "Verilog": "integer xs [0:2];\ninitial begin xs[0] = 1; xs[1] = 2; xs[2] = 3; end",
     "VHDL": "type ints is array (0 to 2) of integer;\nconstant xs : ints := (1, 2, 3);",
-    "Zsh": "xs=(1 2 3)"
+    "Zsh": "xs=(1 2 3)",
+    "Bash": "xs=(1 2 3)"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2634,7 +2649,8 @@ c 'orld';</code></pre>
     "Ballerina": "io:println(n > 9 ? \"big\" : \"small\");",
     "Verilog": "if (n > 9) $display(\"big\"); else $display(\"small\");",
     "VHDL": "if n > 9 then write(output, \"big\" & LF); else write(output, \"small\" & LF); end if;",
-    "Zsh": "if (( n > 9 )); then print big; else print small; fi"
+    "Zsh": "if (( n > 9 )); then print big; else print small; fi",
+    "Bash": "if (( n > 9 )); then echo big; else echo small; fi"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2765,7 +2781,8 @@ c 'orld';</code></pre>
     "Ballerina": "io:println(\"hello world\".toUpperAscii());",
     "Verilog": "reg [87:0] s = \"hello world\";\ninteger i;\ninitial begin\n  for (i = 0; i < 88; i = i + 8)\n    if (s[i +: 8] >= \"a\") s[i +: 8] = s[i +: 8] - 32;\n  $display(\"%0s\", s);\nend",
     "VHDL": "variable s : string(1 to 11) := \"hello world\";\nfor i in s'range loop\n  if s(i) >= 'a' then s(i) := character'val(character'pos(s(i)) - 32); end if;\nend loop;\nwrite(output, s & LF);",
-    "Zsh": "s=\"hello world\"; print ${(U)s}"
+    "Zsh": "s=\"hello world\"; print ${(U)s}",
+    "Bash": "s=\"hello world\"; echo \"${s^^}\""
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -2896,7 +2913,8 @@ c 'orld';</code></pre>
     "Ballerina": "io:println(6 * 7);",
     "Verilog": "$display(\"%0d\", 6 * 7);",
     "VHDL": "write(output, to_string(6 * 7) & LF);",
-    "Zsh": "print $(( 6 * 7 ))"
+    "Zsh": "print $(( 6 * 7 ))",
+    "Bash": "echo $(( 6 * 7 ))"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3027,7 +3045,8 @@ c 'orld';</code></pre>
     "Ballerina": "io:println(\"hello world\".length());",
     "Verilog": "$display(\"%0d\", $bits(\"hello world\") / 8);",
     "VHDL": "constant s : string := \"hello world\";\nwrite(output, to_string(s'length) & LF);",
-    "Zsh": "s=\"hello world\"; print ${#s}"
+    "Zsh": "s=\"hello world\"; print ${#s}",
+    "Bash": "s=\"hello world\"; echo ${#s}"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3158,7 +3177,8 @@ c 'orld';</code></pre>
     "Ballerina": "io:println(\"hello \", io:readln(\"\"));",
     "Verilog": "reg [159:0] name;\ninitial if ($value$plusargs(\"name=%s\", name)) $display(\"hello %0s\", name);",
     "VHDL": "variable l : line;\nreadline(input, l);\nwrite(output, \"hello \" & l.all & LF);",
-    "Zsh": "read name; print \"hello $name\""
+    "Zsh": "read name; print \"hello $name\"",
+    "Bash": "read -r name; echo \"hello $name\""
   };
   var nones = {
     "Python": "None",
@@ -3289,7 +3309,8 @@ c 'orld';</code></pre>
     "Ballerina": "()",
     "Verilog": "1'bx",
     "VHDL": "null",
-    "Zsh": "\"\""
+    "Zsh": "\"\"",
+    "Bash": "\"\""
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3420,7 +3441,8 @@ c 'orld';</code></pre>
     "Ballerina": "io:println(\"hello \" + \"world\");",
     "Verilog": "$display(\"%s\", {\"hello \", \"world\"});",
     "VHDL": "write(output, \"hello \" & \"world\" & LF);",
-    "Zsh": "print \"hello \"\"world\""
+    "Zsh": "print \"hello \"\"world\"",
+    "Bash": "s=\"hello \"; s+=\"world\"; echo \"$s\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3514,7 +3536,8 @@ c 'orld';</code></pre>
     "Ballerina": "Ballerina_(programming_language)",
     "Verilog": "Verilog",
     "VHDL": "VHDL",
-    "Zsh": "Z_shell"
+    "Zsh": "Z_shell",
+    "Bash": "Bash_(Unix_shell)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
