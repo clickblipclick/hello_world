@@ -798,7 +798,8 @@ c 'orld';</code></pre>
     ["Q", "-1 \"hello world\";"],
     ["PL/SQL", "DBMS_OUTPUT.PUT_LINE('hello world');", "plsql"],
     ["SAS", "data _null_; put 'hello world'; run;"],
-    ["ALGOL 68", "print((\"hello world\", new line))", "algol-68"]
+    ["ALGOL 68", "print((\"hello world\", new line))", "algol-68"],
+    ["Solidity", "string public greeting = \"hello world\";"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -864,7 +865,8 @@ c 'orld';</code></pre>
     "occam": "#INCLUDE \"course.module\"\n\nPROC hello (CHAN BYTE keyboard?, screen!, error!)\n  out.string (\"hello world*n\", 0, screen!)\n:",
     "ABAP": "REPORT zhello.\n\nWRITE 'hello world'.",
     "PL/SQL": "SET SERVEROUTPUT ON\nSET FEEDBACK OFF\n\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('hello world');\nEND;\n/",
-    "Limbo": "implement Hello;\n\ninclude \"sys.m\";\n\tsys: Sys;\ninclude \"draw.m\";\n\nHello: module\n{\n\tinit: fn(ctxt: ref Draw->Context, argv: list of string);\n};\n\ninit(ctxt: ref Draw->Context, argv: list of string)\n{\n\tsys = load Sys Sys->PATH;\n\tsys->print(\"hello world\\n\");\n}"
+    "Limbo": "implement Hello;\n\ninclude \"sys.m\";\n\tsys: Sys;\ninclude \"draw.m\";\n\nHello: module\n{\n\tinit: fn(ctxt: ref Draw->Context, argv: list of string);\n};\n\ninit(ctxt: ref Draw->Context, argv: list of string)\n{\n\tsys = load Sys Sys->PATH;\n\tsys->print(\"hello world\\n\");\n}",
+    "Solidity": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract Hello {\n    string public greeting = \"hello world\";\n}"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1008,7 +1010,8 @@ c 'orld';</code></pre>
     "Q": "q hello.q",
     "PL/SQL": "sqlplus -S scott/tiger < hello.sql",
     "SAS": "sas hello.sas -log /dev/stdout",
-    "ALGOL 68": "a68g hello.a68"
+    "ALGOL 68": "a68g hello.a68",
+    "Solidity": "solc --bin hello.sol"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1107,7 +1110,8 @@ c 'orld';</code></pre>
     "Q": 2003,
     "PL/SQL": 1988,
     "SAS": 1972,
-    "ALGOL 68": 1968
+    "ALGOL 68": 1968,
+    "Solidity": 2014
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1308,7 +1312,8 @@ c 'orld';</code></pre>
     "Q": "Arthur Whitney, at Kx Systems, the company he had founded ten years before to sell K; it came out in 2003 together with kdb+, a database that keeps its tables by column, and the two have been sold as one thing ever since",
     "PL/SQL": "Oracle, whose engineers wrote the first line of its compiler in January 1987 and shipped it the next year as the procedural option of version 6 of the database; they took the grammar straight from the Ada reference manual, and with version 7 in 1992 a program could be stored in the database itself",
     "SAS": "Anthony Barr and James Goodnight, at North Carolina State University, where Barr began it in 1966 to analyse the results of farming experiments for the agricultural stations of the American South; it first went out to other universities in 1972, John Sall joined them the year after, and in 1976 the three of them and Jane Helwig left to found SAS Institute",
-    "ALGOL 68": "Adriaan van Wijngaarden, with Barry Mailloux, John Peck and Cornelis Koster, for the working group of the International Federation for Information Processing that had been asked for a successor to ALGOL 60; their report was accepted in December 1968 over a minority, Edsger Dijkstra and Tony Hoare among them, who signed a dissent calling it a failure, and a revised report was agreed in 1973"
+    "ALGOL 68": "Adriaan van Wijngaarden, with Barry Mailloux, John Peck and Cornelis Koster, for the working group of the International Federation for Information Processing that had been asked for a successor to ALGOL 60; their report was accepted in December 1968 over a minority, Edsger Dijkstra and Tony Hoare among them, who signed a dissent calling it a failure, and a revised report was agreed in 1973",
+    "Solidity": "Gavin Wood, who proposed it in August 2014 while Ethereum was still being built, and Christian Reitwiessner, who led the team that made it, with Alex Beregszaszi among the others; its compiler was ready before the Ethereum network itself was switched on in July 2015"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1452,7 +1457,8 @@ c 'orld';</code></pre>
     "Q": "K with its symbols spelled out as words, count, first, each, where, so that people who are not its author can read it, and with a form of SQL built in, so that select, by and from are ordinary expressions and a table is an ordinary value, a dictionary of columns. It is read from right to left with no order of precedence among the operators, and most of what it does it does to a whole column at once, which is why a line of it can stand in for a page of something else, and can go through a day of prices in the time it takes to ask",
     "PL/SQL": "SQL with everything around it that SQL leaves out: variables, loops, IF, procedures and exceptions, wrapped in blocks that run inside the Oracle database, next to the rows they work on. A query is an ordinary statement, its result is walked a row at a time with a cursor, and a trigger is a block that the database runs by itself whenever a table is changed",
     "SAS": "a language for getting figures out of data, written as a run of steps. A DATA step reads a table a row at a time, running its statements once for every row, and writes another table; a PROC step hands a table to a ready-made procedure that sorts it, prints it, tabulates it or fits a model to it. A macro language laid on top writes the steps out as text before they run, and a number that is not known is a full stop",
-    "ALGOL 68": "a successor to ALGOL 60 made from a few ideas that may be combined in any way, which its authors called orthogonality. Anything that yields a value is an expression, an IF or a whole block included; new types, which it calls modes, are built out of old ones with STRUCT, UNION and REF; and a programmer may define operators. It was set down in a grammar of two levels, exact enough to fix the whole language and hard enough to read that few people did"
+    "ALGOL 68": "a successor to ALGOL 60 made from a few ideas that may be combined in any way, which its authors called orthogonality. Anything that yields a value is an expression, an IF or a whole block included; new types, which it calls modes, are built out of old ones with STRUCT, UNION and REF; and a programmer may define operators. It was set down in a grammar of two levels, exact enough to fix the whole language and hard enough to read that few people did",
+    "Solidity": "a language for writing contracts: programs that live at an address on a blockchain, hold money and keep their own state, and are run in exactly the same way by every computer in the network whenever someone sends them a transaction. Once a contract is deployed its code cannot be changed, and every step it takes is paid for, in gas, by whoever called it, so a program is kept short and a mistake can be very expensive"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1596,7 +1602,8 @@ c 'orld';</code></pre>
     "Q": "the investment banks, hedge funds and exchanges, where kdb+ holds every trade and quote of the day in memory and years of them on disk, and where a programmer who can write q is paid well for it; Q for Mortals, the book by Jeffry Borror from which most of them learned; and, further from the trading floor, the readings of sensors on Formula 1 cars and in factories, which arrive in the same shape as prices do",
     "PL/SQL": "Oracle's own E-Business Suite, whose accounts and payroll are written in it; the banks, telephone companies and government departments that keep their rules in stored procedures, so that every program that touches the data obeys them; and APEX, Oracle's tool for building web pages straight out of the database",
     "SAS": "the drug companies, whose clinical trials have been analysed in it and sent to the regulators as its tables for decades; the banks and insurers that score credit and hunt for fraud with it; the census offices and health departments of many governments; and the university statistics courses where a generation learned it",
-    "ALGOL 68": "the Royal Radar Establishment at Malvern in England, whose ALGOL 68-R of 1970 was the first compiler; ICL's mainframes, whose operating system VME was written in a dialect of it; universities in Britain, the Netherlands and the Soviet Union; and, more than in programs of its own, other languages: C took from it the way types are put together and the word void, and the Bourne shell its fi and esac"
+    "ALGOL 68": "the Royal Radar Establishment at Malvern in England, whose ALGOL 68-R of 1970 was the first compiler; ICL's mainframes, whose operating system VME was written in a dialect of it; universities in Britain, the Netherlands and the Soviet Union; and, more than in programs of its own, other languages: C took from it the way types are put together and the word void, and the Bourne shell its fi and esac",
+    "Solidity": "Ethereum and the other chains that run its virtual machine; the tokens made to the ERC-20 and ERC-721 standards, stablecoins and NFTs among them; exchanges and lending markets such as Uniswap and Aave; and The DAO, a fund from which a flaw in a contract let 3.6 million ether be drained in 2016, after which Ethereum split in two over whether to take it back"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1740,7 +1747,8 @@ c 'orld';</code></pre>
     "Q": "a single letter, in the way of K, the language underneath it; the name of the database it comes with, kdb+, is used almost as often for the pair",
     "PL/SQL": "Procedural Language for SQL, or as Oracle spells it out, Procedural Language extensions to SQL; the slash is said aloud by nobody",
     "SAS": "Statistical Analysis System, which is what it was; the company that sells it now says the three letters stand for nothing",
-    "ALGOL 68": "algorithmic language, and the year its report was accepted"
+    "ALGOL 68": "algorithmic language, and the year its report was accepted",
+    "Solidity": "nothing its makers have put on record; its source files end in .sol"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1884,7 +1892,8 @@ c 'orld';</code></pre>
     "Q": "dynamically typed, though every list of one kind of value is kept as a typed vector, of whole numbers, of decimal fractions, of characters or of symbols, with dates and times down to the nanosecond as types of their own, each with its own null; lists are numbered from zero; run by an interpreter of a few hundred kilobytes, and in good part written in K, in a file named q.k that is read as it starts",
     "PL/SQL": "statically and strongly typed, with types that can be borrowed from a column of a table with %TYPE, and from a whole row with %ROWTYPE; capital letters and small ones are the same; compiled to bytecode that the database keeps and runs",
     "SAS": "two types only: numbers, all of them floating point, and strings of a fixed length; a date is a number, the count of days since 1 January 1960; capital letters and small ones are the same; each step is compiled and then run before the next one is read",
-    "ALGOL 68": "statically and strongly typed, with rules for when a value of one mode is quietly turned into another; arrays carry their bounds and are numbered from one unless told otherwise; keywords are set apart by being written in bold or in capitals, so that a name may have spaces in it, as new line does; garbage collected, and compiled, though Algol 68 Genie, the implementation most used today, interprets"
+    "ALGOL 68": "statically and strongly typed, with rules for when a value of one mode is quietly turned into another; arrays carry their bounds and are numbered from one unless told otherwise; keywords are set apart by being written in bold or in capitals, so that a name may have spaces in it, as new line does; garbage collected, and compiled, though Algol 68 Genie, the implementation most used today, interprets",
+    "Solidity": "statically typed, with contracts that inherit from one another much as classes do; compiled to bytecode for the Ethereum Virtual Machine, whose word is 256 bits wide, so that is the size of its ordinary integer; there are no floating-point numbers, since every machine must reach the same answer, and since version 0.8 a sum that overflows undoes the whole transaction instead of wrapping round"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2015,7 +2024,8 @@ c 'orld';</code></pre>
     "PL/SQL": ["Ada", "SQL"],
     "SAS": ["PL/I"],
     "ALGOL 68": ["ALGOL"],
-    "Shell": ["ALGOL 68"]
+    "Shell": ["ALGOL 68"],
+    "Solidity": ["JavaScript", "C++", "Python"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2119,7 +2129,8 @@ c 'orld';</code></pre>
     "Q": "/ like this",
     "PL/SQL": "-- like this",
     "SAS": "* like this;",
-    "ALGOL 68": "# like this #"
+    "ALGOL 68": "# like this #",
+    "Solidity": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2263,7 +2274,8 @@ c 'orld';</code></pre>
     "Q": "-1 string 1 2 3;",
     "PL/SQL": "FOR i IN 1..3 LOOP\n  DBMS_OUTPUT.PUT_LINE(i);\nEND LOOP;",
     "SAS": "do i = 1 to 3;\n  put i;\nend;",
-    "ALGOL 68": "FOR i TO 3 DO print((whole(i, 0), new line)) OD"
+    "ALGOL 68": "FOR i TO 3 DO print((whole(i, 0), new line)) OD",
+    "Solidity": "event Count(uint i);\n\nfor (uint i = 1; i <= 3; i++) emit Count(i);"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2407,7 +2419,8 @@ c 'orld';</code></pre>
     "Q": "greet:{-1 \"hello \",x;}",
     "PL/SQL": "PROCEDURE greet(name VARCHAR2) IS\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('hello ' || name);\nEND;",
     "SAS": "%macro greet(name);\n  %put hello &name;\n%mend;",
-    "ALGOL 68": "PROC greet = (STRING name) VOID:\n  print((\"hello \", name, new line))"
+    "ALGOL 68": "PROC greet = (STRING name) VOID:\n  print((\"hello \", name, new line))",
+    "Solidity": "function greet(string memory name) public pure returns (string memory) {\n    return string.concat(\"hello \", name);\n}"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2551,7 +2564,8 @@ c 'orld';</code></pre>
     "Q": "n:10",
     "PL/SQL": "n PLS_INTEGER := 10;",
     "SAS": "n = 10;",
-    "ALGOL 68": "INT n := 10"
+    "ALGOL 68": "INT n := 10",
+    "Solidity": "uint n = 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2695,7 +2709,8 @@ c 'orld';</code></pre>
     "Q": "xs:1 2 3",
     "PL/SQL": "xs SYS.ODCINUMBERLIST := SYS.ODCINUMBERLIST(1, 2, 3);",
     "SAS": "array xs[3] (1 2 3);",
-    "ALGOL 68": "[]INT xs = (1, 2, 3)"
+    "ALGOL 68": "[]INT xs = (1, 2, 3)",
+    "Solidity": "uint[] xs = [1, 2, 3];"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2839,7 +2854,8 @@ c 'orld';</code></pre>
     "Q": "-1 $[n>9;\"big\";\"small\"];",
     "PL/SQL": "DBMS_OUTPUT.PUT_LINE(CASE WHEN n > 9 THEN 'big' ELSE 'small' END);",
     "SAS": "if n > 9 then put 'big';\nelse put 'small';",
-    "ALGOL 68": "print((IF n > 9 THEN \"big\" ELSE \"small\" FI, new line))"
+    "ALGOL 68": "print((IF n > 9 THEN \"big\" ELSE \"small\" FI, new line))",
+    "Solidity": "return n > 9 ? \"big\" : \"small\";"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2983,7 +2999,8 @@ c 'orld';</code></pre>
     "Q": "-1 upper \"hello world\";",
     "PL/SQL": "DBMS_OUTPUT.PUT_LINE(UPPER('hello world'));",
     "SAS": "s = upcase('hello world');\nput s;",
-    "ALGOL 68": "STRING s := \"hello world\";\nFOR i TO UPB s DO s[i] := to upper(s[i]) OD;\nprint((s, new line))"
+    "ALGOL 68": "STRING s := \"hello world\";\nFOR i TO UPB s DO s[i] := to upper(s[i]) OD;\nprint((s, new line))",
+    "Solidity": "bytes memory s = \"hello world\";\nfor (uint i = 0; i < s.length; i++)\n    if (s[i] >= 0x61 && s[i] <= 0x7a) s[i] = bytes1(uint8(s[i]) - 32);\nreturn string(s);"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3127,7 +3144,8 @@ c 'orld';</code></pre>
     "Q": "show 6*7",
     "PL/SQL": "DBMS_OUTPUT.PUT_LINE(6 * 7);",
     "SAS": "n = 6 * 7;\nput n;",
-    "ALGOL 68": "print((whole(6 * 7, 0), new line))"
+    "ALGOL 68": "print((whole(6 * 7, 0), new line))",
+    "Solidity": "return 6 * 7;"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3271,7 +3289,8 @@ c 'orld';</code></pre>
     "Q": "show count \"hello world\"",
     "PL/SQL": "DBMS_OUTPUT.PUT_LINE(LENGTH('hello world'));",
     "SAS": "n = length('hello world');\nput n;",
-    "ALGOL 68": "STRING s = \"hello world\";\nprint((whole(UPB s, 0), new line))"
+    "ALGOL 68": "STRING s = \"hello world\";\nprint((whole(UPB s, 0), new line))",
+    "Solidity": "return bytes(\"hello world\").length;"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3415,7 +3434,8 @@ c 'orld';</code></pre>
     "Q": "-1 \"hello \",read0 0;",
     "PL/SQL": "DBMS_OUTPUT.PUT_LINE('hello ' || '&name');",
     "SAS": "infile stdin;\ninput name $;\nput 'hello ' name;",
-    "ALGOL 68": "STRING name;\nread((name, new line));\nprint((\"hello \", name, new line))"
+    "ALGOL 68": "STRING name;\nread((name, new line));\nprint((\"hello \", name, new line))",
+    "Solidity": "function hello(string calldata name) external pure returns (string memory) {\n    return string.concat(\"hello \", name);\n}"
   };
   var nones = {
     "Python": "None",
@@ -3559,7 +3579,8 @@ c 'orld';</code></pre>
     "Q": "(::)",
     "PL/SQL": "NULL",
     "SAS": ".",
-    "ALGOL 68": "NIL"
+    "ALGOL 68": "NIL",
+    "Solidity": "address(0)"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3703,7 +3724,8 @@ c 'orld';</code></pre>
     "Q": "-1 \"hello \",\"world\";",
     "PL/SQL": "DBMS_OUTPUT.PUT_LINE('hello ' || 'world');",
     "SAS": "s = 'hello ' || 'world';\nput s;",
-    "ALGOL 68": "print((\"hello \" + \"world\", new line))"
+    "ALGOL 68": "print((\"hello \" + \"world\", new line))",
+    "Solidity": "return string.concat(\"hello \", \"world\");"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3810,7 +3832,8 @@ c 'orld';</code></pre>
     "Q": "Q_(programming_language_from_Kx_Systems)",
     "PL/SQL": "PL/SQL",
     "SAS": "SAS_language",
-    "ALGOL 68": "ALGOL_68"
+    "ALGOL 68": "ALGOL_68",
+    "Solidity": "Solidity"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -4240,7 +4263,8 @@ c 'orld';</code></pre>
     "ABAP": "a list opens on the screen of the SAP system, with hello world as its only line",
     "Scratch": "a speech bubble appears beside the cat on the stage, saying hello world",
     "Elm": "index.html, a web page that says hello world",
-    "SAS": "the SAS log, with hello world on a line of its own among the notes"
+    "SAS": "the SAS log, with hello world on a line of its own among the notes",
+    "Solidity": "a long row of hexadecimal, the contract as bytecode for the Ethereum Virtual Machine; once it is deployed, anyone who calls greeting() on it is handed hello world"
   };
   function printed(name) {
     var samp = document.createElement("samp");
