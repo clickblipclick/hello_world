@@ -795,7 +795,8 @@ c 'orld';</code></pre>
     ["ksh", "print \"hello world\""],
     ["ABAP", "WRITE 'hello world'."],
     ["Turing", "put \"hello world\""],
-    ["Q", "-1 \"hello world\";"]
+    ["Q", "-1 \"hello world\";"],
+    ["PL/SQL", "DBMS_OUTPUT.PUT_LINE('hello world');", "plsql"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -860,6 +861,7 @@ c 'orld';</code></pre>
     "VHDL": "use std.textio.all;\n\nentity hello is\nend;\n\narchitecture sim of hello is\nbegin\n  process begin\n    write(output, \"hello world\" & LF);\n    wait;\n  end process;\nend;",
     "occam": "#INCLUDE \"course.module\"\n\nPROC hello (CHAN BYTE keyboard?, screen!, error!)\n  out.string (\"hello world*n\", 0, screen!)\n:",
     "ABAP": "REPORT zhello.\n\nWRITE 'hello world'.",
+    "PL/SQL": "SET SERVEROUTPUT ON\nSET FEEDBACK OFF\n\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('hello world');\nEND;\n/",
     "Limbo": "implement Hello;\n\ninclude \"sys.m\";\n\tsys: Sys;\ninclude \"draw.m\";\n\nHello: module\n{\n\tinit: fn(ctxt: ref Draw->Context, argv: list of string);\n};\n\ninit(ctxt: ref Draw->Context, argv: list of string)\n{\n\tsys = load Sys Sys->PATH;\n\tsys->print(\"hello world\\n\");\n}"
   };
   var runs = {
@@ -1001,7 +1003,8 @@ c 'orld';</code></pre>
     "ksh": "ksh hello.ksh",
     "ABAP": "# paste zhello.abap into transaction SE38 on an SAP system, then press F8",
     "Turing": "# open hello.t in the Turing editor, then press Run",
-    "Q": "q hello.q"
+    "Q": "q hello.q",
+    "PL/SQL": "sqlplus -S scott/tiger < hello.sql"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1097,7 +1100,8 @@ c 'orld';</code></pre>
     "ksh": 1983,
     "ABAP": 1983,
     "Turing": 1982,
-    "Q": 2003
+    "Q": 2003,
+    "PL/SQL": 1988
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1294,7 +1298,8 @@ c 'orld';</code></pre>
     "ksh": "David Korn, at Bell Labs in Murray Hill, New Jersey, who had been writing it since the start of the 1980s and presented it to a USENIX conference in the summer of 1983; AT&T sold it for years and kept the source to itself, releasing it in 2000 and under a free licence in 2005, and Korn went on looking after it until he left for Google in 2013",
     "ABAP": "SAP, the software company that five former IBM engineers founded in Germany in 1972; it grew through the 1970s out of a set of assembler macros for drawing up reports on IBM mainframes, became a language of its own with R/2 in 1983, and was opened to customers, to write their own programs in, a few years later",
     "Turing": "Ric Holt and James Cordy, at the University of Toronto, who drew it up in 1982 out of Euclid, a language for programs that could be proved correct which Holt had worked on, so that the university's first-year students would have something cleaner to learn in than PL/I; a company Holt founded sold it to schools for twenty years, and when it closed in 2007 the language was given away",
-    "Q": "Arthur Whitney, at Kx Systems, the company he had founded ten years before to sell K; it came out in 2003 together with kdb+, a database that keeps its tables by column, and the two have been sold as one thing ever since"
+    "Q": "Arthur Whitney, at Kx Systems, the company he had founded ten years before to sell K; it came out in 2003 together with kdb+, a database that keeps its tables by column, and the two have been sold as one thing ever since",
+    "PL/SQL": "Oracle, whose engineers wrote the first line of its compiler in January 1987 and shipped it the next year as the procedural option of version 6 of the database; they took the grammar straight from the Ada reference manual, and with version 7 in 1992 a program could be stored in the database itself"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1435,7 +1440,8 @@ c 'orld';</code></pre>
     "ksh": "the shell that put the two before it together: it runs the scripts of the Bourne shell as they stand and adds the comforts of the C shell, the history, the aliases and the control of jobs, with the command line edited in place using the keys of vi or of Emacs. Much of what is now taken for the ordinary shell began here, $( ) to capture what a command prints, (( )) for arithmetic, [[ ]] for a test that does not trip over an empty variable, arrays and functions with variables of their own; and it was fast, since it did inside itself what older shells had started other programs to do",
     "ABAP": "the language in which a company's SAP system is written and bent to fit: its invoices, its stock, its payroll. The database is part of the language, so that a SELECT is an ordinary statement checked by the compiler, and rows are read into internal tables, lists of records held in memory that are looped over and sorted where they stand. Every statement begins with a word and ends with a full stop, and a program is kept in the system's own database rather than in a file, and carried from the test system to the live one by a transport",
     "Turing": "a language for a first course, made so that the smallest program is one line and nothing has to be explained away: no semicolons, no begin, no main, just put and what to say. What it leaves out in ceremony it keeps in care: every construct is closed by name, end if, end for, end loop, a variable must be given a value before it is read, and a subscript off the end of an array or a number too big to hold stops the program with a message that says where, rather than letting it run on wrong",
-    "Q": "K with its symbols spelled out as words, count, first, each, where, so that people who are not its author can read it, and with a form of SQL built in, so that select, by and from are ordinary expressions and a table is an ordinary value, a dictionary of columns. It is read from right to left with no order of precedence among the operators, and most of what it does it does to a whole column at once, which is why a line of it can stand in for a page of something else, and can go through a day of prices in the time it takes to ask"
+    "Q": "K with its symbols spelled out as words, count, first, each, where, so that people who are not its author can read it, and with a form of SQL built in, so that select, by and from are ordinary expressions and a table is an ordinary value, a dictionary of columns. It is read from right to left with no order of precedence among the operators, and most of what it does it does to a whole column at once, which is why a line of it can stand in for a page of something else, and can go through a day of prices in the time it takes to ask",
+    "PL/SQL": "SQL with everything around it that SQL leaves out: variables, loops, IF, procedures and exceptions, wrapped in blocks that run inside the Oracle database, next to the rows they work on. A query is an ordinary statement, its result is walked a row at a time with a cursor, and a trigger is a block that the database runs by itself whenever a table is changed"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1576,7 +1582,8 @@ c 'orld';</code></pre>
     "ksh": "the commercial Unix systems, AIX, HP-UX and Solaris, where it has long been the shell an administrator is given; the POSIX standard of 1992, whose shell was drawn largely from the 1988 version; OpenBSD, whose own shell is a descendant of a public-domain copy written while the original was closed; and Android, where the shell behind adb has been mksh, another descendant, since 2011",
     "ABAP": "R/3, the system of 1992 that made SAP the largest software company in Europe, written almost wholly in ABAP, and S/4HANA, which followed it in 2015; the books of most of the world's largest companies, each of which keeps programmers to write the reports and changes its own business needs; and SAP's cloud, where a pared-down ABAP is still the language on offer",
     "Turing": "the high schools of Ontario, where for some twenty years it was the language the province licensed for computer science and the first that most pupils there wrote a program in, and the opening courses at the University of Toronto; Turing Plus, a version for writing systems in, and Object-Oriented Turing of 1991, which added classes; and since 2007 the hands of those who learned on it, who keep the old editor running as Open Turing",
-    "Q": "the investment banks, hedge funds and exchanges, where kdb+ holds every trade and quote of the day in memory and years of them on disk, and where a programmer who can write q is paid well for it; Q for Mortals, the book by Jeffry Borror from which most of them learned; and, further from the trading floor, the readings of sensors on Formula 1 cars and in factories, which arrive in the same shape as prices do"
+    "Q": "the investment banks, hedge funds and exchanges, where kdb+ holds every trade and quote of the day in memory and years of them on disk, and where a programmer who can write q is paid well for it; Q for Mortals, the book by Jeffry Borror from which most of them learned; and, further from the trading floor, the readings of sensors on Formula 1 cars and in factories, which arrive in the same shape as prices do",
+    "PL/SQL": "Oracle's own E-Business Suite, whose accounts and payroll are written in it; the banks, telephone companies and government departments that keep their rules in stored procedures, so that every program that touches the data obeys them; and APEX, Oracle's tool for building web pages straight out of the database"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1717,7 +1724,8 @@ c 'orld';</code></pre>
     "ksh": "its author: the Korn shell, written KornShell by the man himself, and ksh as a command. At a conference in 1998 a Microsoft manager, asked from the floor why the Korn shell his company sold did not behave like the real one, insisted that it did, until the audience told him that the man asking was David Korn",
     "ABAP": "Allgemeiner Berichts-Aufbereitungs-Prozessor, German for general report preparation processor, which is what it was; when it went abroad the letters were kept and given English words, Advanced Business Application Programming",
     "Turing": "Alan Turing, the English mathematician who in 1936 described the machine that all computers are measured against, and who had been dead for twenty-eight years when the language was named",
-    "Q": "a single letter, in the way of K, the language underneath it; the name of the database it comes with, kdb+, is used almost as often for the pair"
+    "Q": "a single letter, in the way of K, the language underneath it; the name of the database it comes with, kdb+, is used almost as often for the pair",
+    "PL/SQL": "Procedural Language for SQL, or as Oracle spells it out, Procedural Language extensions to SQL; the slash is said aloud by nobody"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1858,7 +1866,8 @@ c 'orld';</code></pre>
     "ksh": "untyped for the most part: everything is a string unless declared otherwise, and typeset gives a variable a kind, a whole number with -i or capital letters with -u; arrays are numbered from zero, and the 1993 version added tables looked up by name and arithmetic in decimal fractions, which Bash still does not have; run a line at a time by an interpreter",
     "ABAP": "statically typed, with types that can be taken straight from the columns of a database table, and with whole numbers, decimal numbers of fixed length for money, and strings; classes and interfaces were added in 1999 as ABAP Objects; capital letters and small ones are the same in its keywords; compiled to bytecode that a virtual machine inside the SAP application server runs",
     "Turing": "statically and strongly typed, with whole numbers, real numbers, strings and booleans, and subranges such as 1 .. 10 as types of their own; strings are numbered from one, and a variable's type may be left out where its first value shows it; checked as it runs for values out of range, and translated to a compact code that the classroom editor ran, with a compiler for the mainframes it began on",
-    "Q": "dynamically typed, though every list of one kind of value is kept as a typed vector, of whole numbers, of decimal fractions, of characters or of symbols, with dates and times down to the nanosecond as types of their own, each with its own null; lists are numbered from zero; run by an interpreter of a few hundred kilobytes, and in good part written in K, in a file named q.k that is read as it starts"
+    "Q": "dynamically typed, though every list of one kind of value is kept as a typed vector, of whole numbers, of decimal fractions, of characters or of symbols, with dates and times down to the nanosecond as types of their own, each with its own null; lists are numbered from zero; run by an interpreter of a few hundred kilobytes, and in good part written in K, in a file named q.k that is read as it starts",
+    "PL/SQL": "statically and strongly typed, with types that can be borrowed from a column of a table with %TYPE, and from a whole row with %ROWTYPE; capital letters and small ones are the same; compiled to bytecode that the database keeps and runs"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC"],
@@ -1985,7 +1994,8 @@ c 'orld';</code></pre>
     "ksh": ["Shell", "csh"],
     "ABAP": ["COBOL","SQL"],
     "Turing": ["Pascal"],
-    "Q": ["K", "APL", "SQL", "Scheme"]
+    "Q": ["K", "APL", "SQL", "Scheme"],
+    "PL/SQL": ["Ada", "SQL"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2086,7 +2096,8 @@ c 'orld';</code></pre>
     "ksh": "# like this",
     "ABAP": "\" like this",
     "Turing": "% like this",
-    "Q": "/ like this"
+    "Q": "/ like this",
+    "PL/SQL": "-- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2227,7 +2238,8 @@ c 'orld';</code></pre>
     "ksh": "for ((i = 1; i <= 3; i++)); do print $i; done",
     "ABAP": "DO 3 TIMES.\n  WRITE / sy-index.\nENDDO.",
     "Turing": "for i : 1 .. 3\n  put i\nend for",
-    "Q": "-1 string 1 2 3;"
+    "Q": "-1 string 1 2 3;",
+    "PL/SQL": "FOR i IN 1..3 LOOP\n  DBMS_OUTPUT.PUT_LINE(i);\nEND LOOP;"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2368,7 +2380,8 @@ c 'orld';</code></pre>
     "ksh": "function greet { print \"hello $1\"; }",
     "ABAP": "FORM greet USING name TYPE string.\n  WRITE / |hello { name }|.\nENDFORM.",
     "Turing": "procedure greet (name : string)\n  put \"hello \", name\nend greet",
-    "Q": "greet:{-1 \"hello \",x;}"
+    "Q": "greet:{-1 \"hello \",x;}",
+    "PL/SQL": "PROCEDURE greet(name VARCHAR2) IS\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('hello ' || name);\nEND;"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2509,7 +2522,8 @@ c 'orld';</code></pre>
     "ksh": "integer n=10",
     "ABAP": "DATA n TYPE i VALUE 10.",
     "Turing": "var n : int := 10",
-    "Q": "n:10"
+    "Q": "n:10",
+    "PL/SQL": "n PLS_INTEGER := 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2650,7 +2664,8 @@ c 'orld';</code></pre>
     "ksh": "set -A xs 1 2 3",
     "ABAP": "DATA(xs) = VALUE int4_table( ( 1 ) ( 2 ) ( 3 ) ).",
     "Turing": "var xs : array 1 .. 3 of int := init (1, 2, 3)",
-    "Q": "xs:1 2 3"
+    "Q": "xs:1 2 3",
+    "PL/SQL": "xs SYS.ODCINUMBERLIST := SYS.ODCINUMBERLIST(1, 2, 3);"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2791,7 +2806,8 @@ c 'orld';</code></pre>
     "ksh": "if (( n > 9 )); then print big; else print small; fi",
     "ABAP": "IF n > 9.\n  WRITE 'big'.\nELSE.\n  WRITE 'small'.\nENDIF.",
     "Turing": "if n > 9 then\n  put \"big\"\nelse\n  put \"small\"\nend if",
-    "Q": "-1 $[n>9;\"big\";\"small\"];"
+    "Q": "-1 $[n>9;\"big\";\"small\"];",
+    "PL/SQL": "DBMS_OUTPUT.PUT_LINE(CASE WHEN n > 9 THEN 'big' ELSE 'small' END);"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -2932,7 +2948,8 @@ c 'orld';</code></pre>
     "ksh": "typeset -u s=\"hello world\"; print $s",
     "ABAP": "DATA(s) = to_upper( 'hello world' ).\nWRITE s.",
     "Turing": "put Str.Upper (\"hello world\")",
-    "Q": "-1 upper \"hello world\";"
+    "Q": "-1 upper \"hello world\";",
+    "PL/SQL": "DBMS_OUTPUT.PUT_LINE(UPPER('hello world'));"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3073,7 +3090,8 @@ c 'orld';</code></pre>
     "ksh": "print $(( 6 * 7 ))",
     "ABAP": "DATA(n) = 6 * 7.\nWRITE n.",
     "Turing": "put 6 * 7",
-    "Q": "show 6*7"
+    "Q": "show 6*7",
+    "PL/SQL": "DBMS_OUTPUT.PUT_LINE(6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3214,7 +3232,8 @@ c 'orld';</code></pre>
     "ksh": "s=\"hello world\"; print ${#s}",
     "ABAP": "DATA(n) = strlen( 'hello world' ).\nWRITE n.",
     "Turing": "put length (\"hello world\")",
-    "Q": "show count \"hello world\""
+    "Q": "show count \"hello world\"",
+    "PL/SQL": "DBMS_OUTPUT.PUT_LINE(LENGTH('hello world'));"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3355,7 +3374,8 @@ c 'orld';</code></pre>
     "ksh": "read -r name; print \"hello $name\"",
     "ABAP": "PARAMETERS name TYPE string LOWER CASE.\nWRITE |hello { name }|.",
     "Turing": "var name : string\nget name\nput \"hello \", name",
-    "Q": "-1 \"hello \",read0 0;"
+    "Q": "-1 \"hello \",read0 0;",
+    "PL/SQL": "DBMS_OUTPUT.PUT_LINE('hello ' || '&name');"
   };
   var nones = {
     "Python": "None",
@@ -3496,7 +3516,8 @@ c 'orld';</code></pre>
     "ksh": "\"\"",
     "ABAP": "INITIAL",
     "Turing": "nil",
-    "Q": "(::)"
+    "Q": "(::)",
+    "PL/SQL": "NULL"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3637,7 +3658,8 @@ c 'orld';</code></pre>
     "ksh": "a=\"hello \"; b=\"world\"; print \"$a$b\"",
     "ABAP": "DATA(s) = `hello ` && `world`.\nWRITE s.",
     "Turing": "put \"hello \" + \"world\"",
-    "Q": "-1 \"hello \",\"world\";"
+    "Q": "-1 \"hello \",\"world\";",
+    "PL/SQL": "DBMS_OUTPUT.PUT_LINE('hello ' || 'world');"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3741,7 +3763,8 @@ c 'orld';</code></pre>
     "ksh": "KornShell",
     "ABAP": "ABAP",
     "Turing": "Turing_(programming_language)",
-    "Q": "Q_(programming_language_from_Kx_Systems)"
+    "Q": "Q_(programming_language_from_Kx_Systems)",
+    "PL/SQL": "PL/SQL"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
