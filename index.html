@@ -825,7 +825,8 @@ c 'orld';</code></pre>
     ["Cypher", "RETURN \"hello world\" AS hello"],
     ["Gremlin", "g.inject(\"hello world\")"],
     ["Jinja", "{{ \"hello world\" }}"],
-    ["Liquid", "{{ \"hello world\" }}"]
+    ["Liquid", "{{ \"hello world\" }}"],
+    ["ERB", "<%= \"hello world\" %>"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1072,7 +1073,8 @@ c 'orld';</code></pre>
     "Cypher": "cypher-shell -f hello.cypher",
     "Gremlin": "# paste hello.groovy at the gremlin> prompt that bin/gremlin.sh gives",
     "Jinja": "jinja2 hello.j2",
-    "Liquid": "npx liquidjs --template @hello.liquid"
+    "Liquid": "npx liquidjs --template @hello.liquid",
+    "ERB": "erb hello.erb"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1198,7 +1200,8 @@ c 'orld';</code></pre>
     "Cypher": 2011,
     "Gremlin": 2009,
     "Jinja": 2008,
-    "Liquid": 2006
+    "Liquid": 2006,
+    "ERB": 1999
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1429,7 +1432,8 @@ c 'orld';</code></pre>
     "Cypher": "Andrés Taylor, an engineer at Neo Technology in Malmö, the Swedish company behind the graph database Neo4j, which Emil Eifrem, Johan Svensson and Peter Neubauer had begun in 2000. Until then the database was asked its questions through a Java interface, or in Gremlin, a language that spells out each step of the walk through the graph, and Taylor wanted one that said only what to find; it came out with Neo4j 1.4 in 2011. Version 2.0, in December 2013, gave nodes their labels and added MERGE. In October 2015 the company opened the language to others as openCypher, and it became the main ground of GQL, which ISO published in April 2024, the first database language it had standardised since SQL in 1987",
     "Gremlin": "Marko Rodriguez, who began it in 2009 as one part of TinkerPop, the open source project he had started for software that works on graphs; its other parts were called Blueprints, Pipes, Frames, Furnace and Rexster. The first versions had a syntax of their own, modelled on XPath, the language for finding one's way about an XML document, and it was then rebuilt on top of Groovy. Version 3, in 2015, folded all the parts into one and made Gremlin a small machine as well as a language: a traversal written in any host language comes down to the same instructions, which any database can carry out. The project went to the Apache Software Foundation that year and has been one of its top-level projects since May 2016",
     "Jinja": "Armin Ronacher, an Austrian programmer, then one of the Pocoo team with Georg Brandl. The first Jinja kept close to the templates of Django, the web framework; Jinja2, which he rewrote from nothing and brought out in July 2008, is the one in use, and compiles each template to Python instead of walking through it. In 2010 he wrote Flask, a small web framework that began as an April Fool's joke and took Jinja for its pages. Since 2016 both have been looked after by Pallets, a group of volunteers that David Lord leads, and version 3.0 came out in May 2021",
-    "Liquid": "Tobias Lütke, a German programmer who had moved to Ottawa, where in 2004 he and Scott Lake set up Snowdevil, a shop selling snowboards over the web. He wrote the shop's software himself in Ruby on Rails, then new, and it turned out to be worth more than the snowboards: in June 2006 it was opened to other shopkeepers as Shopify. They had to be able to redesign their own shops, which meant running templates written by strangers on the company's servers, and Liquid was made so that nothing written in it could do harm. He released it as open source that year, and Shopify, which he still runs, still looks after it; version 5 came out in 2021"
+    "Liquid": "Tobias Lütke, a German programmer who had moved to Ottawa, where in 2004 he and Scott Lake set up Snowdevil, a shop selling snowboards over the web. He wrote the shop's software himself in Ruby on Rails, then new, and it turned out to be worth more than the snowboards: in June 2006 it was opened to other shopkeepers as Shopify. They had to be able to redesign their own shops, which meant running templates written by strangers on the company's servers, and Liquid was made so that nothing written in it could do harm. He released it as open source that year, and Shopify, which he still runs, still looks after it; version 5 came out in 2021",
+    "ERB": "Masatoshi Seki, a Japanese programmer, who wrote it in 1999 in Ruby itself. The idea was already about: Shugo Maeda had written eruby, a program in C that ran the Ruby set into a web page, and Seki's version, first spelt ERb, needed nothing but Ruby to run. It has come with Ruby since version 1.8 in 2003, and the next year David Heinemeier Hansson's Rails took it for its views, which is how most people met it. Seki also wrote dRuby, which lets Ruby programs on different machines call one another. Faster versions followed, Makoto Kuwata's Erubis and Jeremy Evans's Erubi, which Rails has used since 2017, and the one that comes with Ruby is now looked after by Takashi Kokubun"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1600,7 +1604,8 @@ c 'orld';</code></pre>
     "Cypher": "a query language for graphs of the kind called property graphs, where data is nodes joined by relationships, and both can carry labels and named values. Its mark is that a pattern is drawn as it would be on a whiteboard, in ASCII art: round brackets make a node, and an arrow with square brackets in its shaft a relationship, so (a)-[:KNOWS]->(b) is one thing that knows another. MATCH finds every place the pattern fits the graph, WHERE narrows them down, and RETURN says what to give back, as a table; CREATE and MERGE draw new nodes and relationships in the same notation, and WITH hands the results of one part of a query on to the next",
     "Gremlin": "a language for walking through a graph, of the kind called a property graph, where nodes, here called vertices, are joined by edges, and both carry labels and named values. A query is a traversal: a chain of steps joined by dots, each of which takes the travellers the last one sent and moves them on, filters them, or turns them into something else. So g.V().has(\"name\", \"marko\").out(\"knows\").values(\"name\") starts at every vertex, keeps those named marko, follows the edges labelled knows that lead out of them, and gives the names of whoever is at the other end. Where Cypher draws the shape to be found, Gremlin says which way to go",
     "Jinja": "a template language for Python: a file of ordinary text, most often HTML, with gaps for a program to fill. Two braces mark a value to be written out, {{ like this }}, and a brace and a percent sign mark a statement, a for or an if or a set, that writes nothing itself. A value can be passed through filters, each after an upright bar, so that name | upper | truncate(20) capitalises a name and then cuts it short. One template can extend another, leaving the base to lay out the page and filling in only the blocks it names, and a macro is a piece of template that can be called like a function",
-    "Liquid": "a template language made to be safe in the hands of strangers: a file of ordinary text, most often HTML, with gaps for a program to fill. Two braces mark a value to be written out, {{ like this }}, and a brace and a percent sign mark a tag, an if or a for or an assign, that writes nothing itself. A value is changed by passing it through filters, each after an upright bar and taking its arguments after a colon, so that title | upcase | truncate: 20 capitalises a title and then cuts it short. A template can see only what the program chooses to hand it, and can call nothing, open nothing and run nothing, so a shop can let its customers write their own"
+    "Liquid": "a template language made to be safe in the hands of strangers: a file of ordinary text, most often HTML, with gaps for a program to fill. Two braces mark a value to be written out, {{ like this }}, and a brace and a percent sign mark a tag, an if or a for or an assign, that writes nothing itself. A value is changed by passing it through filters, each after an upright bar and taking its arguments after a colon, so that title | upcase | truncate: 20 capitalises a title and then cuts it short. A template can see only what the program chooses to hand it, and can call nothing, open nothing and run nothing, so a shop can let its customers write their own",
+    "ERB": "Ruby set into a page: a file of ordinary text, most often HTML, in which anything between <% and %> is Ruby to be run, and anything between <%= and %> is Ruby whose value is written out. The marks are those of Microsoft's Active Server Pages, from 1996. Where Jinja and Liquid each keep a small language of their own, ERB has none: the whole of Ruby is there, so a template can do anything a program can, and is to be trusted only as far as whoever wrote it"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1771,7 +1776,8 @@ c 'orld';</code></pre>
     "Cypher": "Neo4j, the best known of the graph databases, and others that took the language up after it was opened: Memgraph, Amazon Neptune, SAP HANA, Kùzu, and Apache AGE, which adds it to PostgreSQL; the Panama Papers, whose eleven million leaked documents the journalists of the ICIJ loaded into Neo4j in 2016 to trace who owned which shell company; banks looking for rings of fraud, and shops working out what else you might buy; and BloodHound, a tool that draws a company's network as a graph and asks for the shortest path to its administrator",
     "Gremlin": "the databases that speak it through Apache TinkerPop: JanusGraph, and Titan before it, Amazon Neptune, Azure Cosmos DB, DataStax Graph, OrientDB, HugeGraph and ArcadeDB; TinkerGraph, the small one kept in memory that comes with it for trying things out; and programs in Java, Python, JavaScript, C# and Go, which write their traversals in their own syntax and send them to a server",
     "Jinja": "Flask, the web framework it was made to go with; Ansible and Salt, which write the configuration of thousands of servers from it; dbt, where analysts mix it into their SQL; Home Assistant, Pelican, Cookiecutter and Apache Airflow; and the chat templates of large language models, the small files that say how a conversation is to be laid out before the model reads it",
-    "Liquid": "Shopify, where every one of several million shops is a theme written in it; Jekyll, which Tom Preston-Werner wrote in 2008 to turn a folder of text into a web site, and GitHub Pages, which runs Jekyll for anyone who asks; Zendesk, Braze, Klaviyo and other services that let their customers word their own emails and help pages; and Eleventy, through LiquidJS, a version written in JavaScript"
+    "Liquid": "Shopify, where every one of several million shops is a theme written in it; Jekyll, which Tom Preston-Werner wrote in 2008 to turn a folder of text into a web site, and GitHub Pages, which runs Jekyll for anyone who asks; Zendesk, Braze, Klaviyo and other services that let their customers word their own emails and help pages; and Eleventy, through LiquidJS, a version written in JavaScript",
+    "ERB": "Ruby on Rails, where a view is by default a file ending .html.erb, and so most of the web sites built with it; Sinatra and Middleman; Puppet and Chef, which write the configuration files of servers from it; and Rails itself behind the scenes, in its generators and in database.yml, which is passed through ERB before it is read"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1942,7 +1948,8 @@ c 'orld';</code></pre>
     "Cypher": "a cipher, in an older spelling, and it is said after Cypher, a character in The Matrix, the 1999 film whose hero's name, Neo, the database already bore; a later project that ran it on Apache Spark was called Morpheus",
     "Gremlin": "the gremlin, the imp that the airmen of Britain's Royal Air Force blamed, from the 1920s on, for whatever went wrong with their machines; the project's own is green, and is drawn afresh for each line of releases",
     "Jinja": "jinja, the Japanese word for a Shinto shrine, chosen because temple sounds like template; the logo is a shrine. It is not named after Jinja, the town in Uganda where the Nile leaves Lake Victoria",
-    "Liquid": "the ordinary word, perhaps for a page that takes the shape of whatever is poured into it, though the reason does not seem to have been written down; its logo is a drop of water"
+    "Liquid": "the ordinary word, perhaps for a page that takes the shape of whatever is poured into it, though the reason does not seem to have been written down; its logo is a drop of water",
+    "ERB": "Embedded Ruby, which is what it is. The idea in general is called eRuby, and Seki first wrote his as ERb, with a small b"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2113,7 +2120,8 @@ c 'orld';</code></pre>
     "Cypher": "declarative: a query draws the pattern to look for and the planner decides how to find it; dynamically typed, and the graph needs no schema, though labels sort the nodes and constraints can be laid on them; keywords are not sensitive to case, though labels, properties and variables are; a string can go in either kind of quote; lists count from zero, and + joins two lists as it joins two strings; = compares and <> is unequal; null stands for what is missing, and nearly anything worked out from a null is null. There is no way to write a function in the language itself, as those are added to the database in Java, so the example here greets by giving the name a variable with WITH; the one that counts turns a list into rows with UNWIND, and the one that asks your name takes it from a parameter, written with a dollar sign and sent along with the query",
     "Gremlin": "mostly imperative, since a traversal says which steps to take and in what order, though its match step takes patterns as Cypher does and leaves the order to the machine; lazy: a traversal does nothing until its results are asked for, which the console does for whatever is typed at it, putting ==> before each one; it is not a language on its own so much as one written inside another, and in the console that other is Groovy, so strings, lists, variables and closures are Groovy's. The examples here stay inside the traversal where they can: inject puts values into it in place of vertices, as and select name a value and fetch it back, choose takes one branch or the other, and math works out a sum, always as a decimal, so six sevens are 42.0. The steps that join, measure and capitalise strings came with version 3.7 in 2023. Counting is done by listing the numbers, as repeat is for going round a graph; is needs two underscores and a dot before it because Groovy has an is of its own; the function is a Groovy closure that hands back a traversal; and the one that asks your name takes it from a binding, a variable sent along with the script",
     "Jinja": "dynamically typed, with Python's own values underneath: its strings, numbers, lists and dictionaries, and whatever objects the program hands in; compiled to Python the first time a template is loaded; expressions are nearly Python's, with ~ added to join things as strings, and is to put a value to a test, as in n is odd; a variable that was never given prints as nothing, unless the program asks for that to be an error; a name set inside a for loop is gone when the loop ends; a minus sign inside a tag, as in {%- or -%}, eats the white space beside it; and it can be told to escape whatever it writes into HTML, which Flask does. It has no command of its own, since it is meant to be called from a Python program, so the examples here are run with jinja2-cli, and the one that asks your name is given it there, with -D name=world",
-    "Liquid": "dynamically typed, and interpreted by a library written in Ruby, with others since in JavaScript, Python, Go, C# and more; deliberately small: there are strings, numbers, true and false, nil, arrays and ranges, but no way to write an array down, so the list here is made by splitting a string at its commas; no arithmetic signs either, so sums are done with filters, plus, minus, times and divided_by, and strings joined with append; nothing but nil and false counts as false, not even an empty string or zero; a variable that was never given prints as nothing; and a minus sign inside a tag, as in {%- or -%}, eats the white space beside it. There are no functions, so the example here greets by giving the name a variable, and the nearest thing is a snippet kept in a file of its own and brought in with render. It has no command of its own, since it is meant to be called from a program, so the examples are run with the one that comes with LiquidJS, and the one that asks your name is given it there, with --context '{\"name\": \"world\"}'"
+    "Liquid": "dynamically typed, and interpreted by a library written in Ruby, with others since in JavaScript, Python, Go, C# and more; deliberately small: there are strings, numbers, true and false, nil, arrays and ranges, but no way to write an array down, so the list here is made by splitting a string at its commas; no arithmetic signs either, so sums are done with filters, plus, minus, times and divided_by, and strings joined with append; nothing but nil and false counts as false, not even an empty string or zero; a variable that was never given prints as nothing; and a minus sign inside a tag, as in {%- or -%}, eats the white space beside it. There are no functions, so the example here greets by giving the name a variable, and the nearest thing is a snippet kept in a file of its own and brought in with render. It has no command of its own, since it is meant to be called from a program, so the examples are run with the one that comes with LiquidJS, and the one that asks your name is given it there, with --context '{\"name\": \"world\"}'",
+    "ERB": "dynamically typed, being Ruby: a template is turned into a Ruby program that builds up one long string, and that program is then run; the values, strings, arrays, nil and the rest, are Ruby's, and nil writes out as nothing; a loop or an if is opened in one tag and closed with an end in another, and the text between them is inside it; <%# begins a comment, and <%% writes a plain <%; a tag on a line of its own leaves the end of that line behind as a blank one, unless a trim mode is asked for, with erb -T - or, in Rails, by closing the tag with -%>; and it escapes nothing unless told to, though Rails escapes whatever <%= writes into HTML. The function here gives back a string instead of writing one, because a method cannot see the string the page is being built in. The examples are run with the erb command that comes with Ruby"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2265,7 +2273,8 @@ c 'orld';</code></pre>
     "Cypher": ["SQL", "SPARQL"],
     "Gremlin": ["Groovy"],
     "Jinja": ["Python"],
-    "Liquid": ["Ruby"]
+    "Liquid": ["Ruby"],
+    "ERB": ["Ruby"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2396,7 +2405,8 @@ c 'orld';</code></pre>
     "Cypher": "// like this",
     "Gremlin": "// like this",
     "Jinja": "{# like this #}",
-    "Liquid": "{% comment %} like this {% endcomment %}"
+    "Liquid": "{% comment %} like this {% endcomment %}",
+    "ERB": "<%# like this %>"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2567,7 +2577,8 @@ c 'orld';</code></pre>
     "Cypher": "UNWIND range(1, 3) AS i RETURN i",
     "Gremlin": "g.inject(1, 2, 3)",
     "Jinja": "{% for i in range(1, 4) %}{{ i }}\n{% endfor %}",
-    "Liquid": "{% for i in (1..3) %}{{ i }}\n{% endfor %}"
+    "Liquid": "{% for i in (1..3) %}{{ i }}\n{% endfor %}",
+    "ERB": "<% 1.upto(3) do |i| %><%= i %>\n<% end %>"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2738,7 +2749,8 @@ c 'orld';</code></pre>
     "Cypher": "WITH \"world\" AS name\nRETURN \"hello \" + name AS greeting",
     "Gremlin": "greet = { name -> g.inject(\"hello \").concat(name) }\ngreet(\"world\")",
     "Jinja": "{% macro greet(name) %}hello {{ name }}{% endmacro %}\n{{ greet(\"world\") }}",
-    "Liquid": "{% assign name = \"world\" %}\nhello {{ name }}"
+    "Liquid": "{% assign name = \"world\" %}\nhello {{ name }}",
+    "ERB": "<% def greet(name); \"hello #{name}\"; end %>\n<%= greet(\"world\") %>"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2909,7 +2921,8 @@ c 'orld';</code></pre>
     "Cypher": "WITH 10 AS n RETURN n",
     "Gremlin": "g.inject(10).as(\"n\").select(\"n\")",
     "Jinja": "{% set n = 10 %}",
-    "Liquid": "{% assign n = 10 %}"
+    "Liquid": "{% assign n = 10 %}",
+    "ERB": "<% n = 10 %>"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3080,7 +3093,8 @@ c 'orld';</code></pre>
     "Cypher": "WITH [1, 2, 3] AS xs RETURN xs",
     "Gremlin": "g.inject([1, 2, 3])",
     "Jinja": "{% set xs = [1, 2, 3] %}",
-    "Liquid": "{% assign xs = \"1,2,3\" | split: \",\" %}"
+    "Liquid": "{% assign xs = \"1,2,3\" | split: \",\" %}",
+    "ERB": "<% xs = [1, 2, 3] %>"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3251,7 +3265,8 @@ c 'orld';</code></pre>
     "Cypher": "WITH 10 AS n\nRETURN CASE WHEN n > 9 THEN \"big\" ELSE \"small\" END AS size",
     "Gremlin": "g.inject(10).choose(__.is(gt(9)), constant(\"big\"), constant(\"small\"))",
     "Jinja": "{{ \"big\" if n > 9 else \"small\" }}",
-    "Liquid": "{% if n > 9 %}big{% else %}small{% endif %}"
+    "Liquid": "{% if n > 9 %}big{% else %}small{% endif %}",
+    "ERB": "<%= n > 9 ? \"big\" : \"small\" %>"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3422,7 +3437,8 @@ c 'orld';</code></pre>
     "Cypher": "RETURN toUpper(\"hello world\") AS shout",
     "Gremlin": "g.inject(\"hello world\").toUpper()",
     "Jinja": "{{ \"hello world\" | upper }}",
-    "Liquid": "{{ \"hello world\" | upcase }}"
+    "Liquid": "{{ \"hello world\" | upcase }}",
+    "ERB": "<%= \"hello world\".upcase %>"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3593,7 +3609,8 @@ c 'orld';</code></pre>
     "Cypher": "RETURN 6 * 7 AS answer",
     "Gremlin": "g.inject(6).math(\"_ * 7\")",
     "Jinja": "{{ 6 * 7 }}",
-    "Liquid": "{{ 6 | times: 7 }}"
+    "Liquid": "{{ 6 | times: 7 }}",
+    "ERB": "<%= 6 * 7 %>"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3764,7 +3781,8 @@ c 'orld';</code></pre>
     "Cypher": "RETURN size(\"hello world\") AS length",
     "Gremlin": "g.inject(\"hello world\").length()",
     "Jinja": "{{ \"hello world\" | length }}",
-    "Liquid": "{{ \"hello world\" | size }}"
+    "Liquid": "{{ \"hello world\" | size }}",
+    "ERB": "<%= \"hello world\".length %>"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3935,7 +3953,8 @@ c 'orld';</code></pre>
     "Cypher": "RETURN \"hello \" + $name AS greeting",
     "Gremlin": "g.inject(\"hello \").concat(name)",
     "Jinja": "hello {{ name }}",
-    "Liquid": "hello {{ name }}"
+    "Liquid": "hello {{ name }}",
+    "ERB": "hello <%= $stdin.gets.chomp %>"
   };
   var nones = {
     "Python": "None",
@@ -4106,7 +4125,8 @@ c 'orld';</code></pre>
     "Cypher": "null",
     "Gremlin": "null",
     "Jinja": "none",
-    "Liquid": "nil"
+    "Liquid": "nil",
+    "ERB": "nil"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4277,7 +4297,8 @@ c 'orld';</code></pre>
     "Cypher": "RETURN \"hello \" + \"world\" AS greeting",
     "Gremlin": "g.inject(\"hello \").concat(\"world\")",
     "Jinja": "{{ \"hello \" ~ \"world\" }}",
-    "Liquid": "{{ \"hello \" | append: \"world\" }}"
+    "Liquid": "{{ \"hello \" | append: \"world\" }}",
+    "ERB": "<%= \"hello \" + \"world\" %>"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4411,7 +4432,8 @@ c 'orld';</code></pre>
     "Cypher": "Cypher_(query_language)",
     "Gremlin": "Gremlin_(query_language)",
     "Jinja": "Jinja_(template_engine)",
-    "Liquid": "Liquid_(template_language)"
+    "Liquid": "Liquid_(template_language)",
+    "ERB": "ERuby"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
