@@ -814,7 +814,8 @@ c 'orld';</code></pre>
     ["Maple", "printf(\"hello world\\n\");"],
     ["GAP", "Print(\"hello world\\n\");"],
     ["Scilab", "mprintf(\"hello world\\n\")"],
-    ["Axiom", "output(\"hello world\")"]
+    ["Axiom", "output(\"hello world\")"],
+    ["Macaulay2", "print \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1048,7 +1049,8 @@ c 'orld';</code></pre>
     "Maple": "maple -q hello.mpl",
     "GAP": "gap -q < hello.g",
     "Scilab": "scilab-cli -f hello.sce -quit",
-    "Axiom": "axiom -nox < hello.input"
+    "Axiom": "axiom -nox < hello.input",
+    "Macaulay2": "M2 --script hello.m2"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1163,7 +1165,8 @@ c 'orld';</code></pre>
     "Maple": 1980,
     "GAP": 1986,
     "Scilab": 1990,
-    "Axiom": 1971
+    "Axiom": 1971,
+    "Macaulay2": 1993
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1382,7 +1385,8 @@ c 'orld';</code></pre>
     "Maple": "Keith Geddes and Gaston Gonnet, at the University of Waterloo in Ontario, who met in November 1980 to talk over a computer algebra system of their own and had the first of it running that December. Macsyma, the system of the day, wanted a large and costly machine to itself; theirs was to be small enough for a whole class of students to share one computer. It was written first in languages of the BCPL family and then in C, and was being used in Waterloo's courses within a year or two. In 1988 they founded Waterloo Maple Software to sell it, the company now called Maplesoft",
     "GAP": "Joachim Neubüser and his students at Lehrstuhl D für Mathematik of the RWTH Aachen, in Germany, Martin Schönert, Johannes Meier, Alice Niemeyer and Werner Nickel among them, who began it in 1986 and sent out the first public version in 1988. Neubüser had been computing with groups since the 1950s and wanted a system whose every algorithm could be read and checked by the people who used it. When he retired in 1997 the centre of the work moved to the University of St Andrews in Scotland, and it is now kept by mathematicians at universities in several countries, under the GNU General Public License",
     "Scilab": "the Scilab Group at INRIA, the French national institute for research in computer science, and at the École nationale des ponts et chaussées: Jean-Philippe Chancelier, François Delebecque, Claude Gomez, Maurice Goursat, Ramine Nikoukhah and Serge Steer. Delebecque and Steer had written a program called Blaise at the institute at the start of the 1980s, after the first MATLAB that Cleve Moler wrote in Fortran, for people designing control systems; it was sold for a time as Basile, and around 1990 the group took it back and made it over under a new name. On 2 January 1994 they put Scilab 1.1 where anyone could fetch it, with its source code and at no cost",
-    "Axiom": "Richard Jenks and his group at IBM's Thomas J. Watson Research Center in Yorktown Heights, New York, where it was called Scratchpad and was under way by 1971. From the later 1970s they rebuilt it as Scratchpad II around one idea: that every value should have a type, and that the types should be the ones mathematicians already use. Barry Trager, James Davenport, Stephen Watt, Robert Sutor and Scott Morrison were among those who worked on it. In 1991 IBM sold it to the Numerical Algorithms Group in Oxford, which sold it in turn as Axiom until 2001 and then gave the source to Tim Daly, who had worked on it at IBM and released it as free software in 2002. FriCAS and OpenAxiom both branched from his version in 2007"
+    "Axiom": "Richard Jenks and his group at IBM's Thomas J. Watson Research Center in Yorktown Heights, New York, where it was called Scratchpad and was under way by 1971. From the later 1970s they rebuilt it as Scratchpad II around one idea: that every value should have a type, and that the types should be the ones mathematicians already use. Barry Trager, James Davenport, Stephen Watt, Robert Sutor and Scott Morrison were among those who worked on it. In 1991 IBM sold it to the Numerical Algorithms Group in Oxford, which sold it in turn as Axiom until 2001 and then gave the source to Tim Daly, who had worked on it at IBM and released it as free software in 2002. FriCAS and OpenAxiom both branched from his version in 2007",
+    "Macaulay2": "Daniel Grayson, at the University of Illinois at Urbana-Champaign, and Michael Stillman, at Cornell, who began it in 1993 with money from the National Science Foundation. Stillman had written its predecessor, Macaulay, with Dave Bayer in the 1980s, a program that could compute with polynomial ideals and little else; the new one was to have a proper language, so that its users could write their own mathematics in it. Grayson wrote the interpreter and Stillman the engine beneath it, in C++, which does the arithmetic and the Gröbner bases. It is free software under the GNU General Public License"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1542,7 +1546,8 @@ c 'orld';</code></pre>
     "Maple": "a computer algebra system, built around a small kernel: a core written in C that knows arithmetic, simplification and the language itself, with nearly everything else, integrals and equation solvers included, written in Maple and read in when first asked for. A name with no value stands for itself, so diff(x^2, x) comes back as 2 x and a third stays the fraction 1/3. Each statement ends with a semicolon if its answer is to be shown, or with a colon if it is not",
     "GAP": "a system for computational discrete algebra, and for group theory above all: the study of symmetry, done by machine. A group can be made from a few permutations, and then asked its size, its subgroups and whether it is one already known; the manual's own example is the Rubik's cube, whose 43,252,003,274,489,856,000 positions it counts in a moment. A small kernel written in C runs the language, and nearly all the mathematics is a library written in GAP itself, open to be read",
     "Scilab": "a free language for numerical work, in the family of MATLAB: every value is a matrix, and one line multiplies two of them, solves a set of equations or draws a graph. It is close to MATLAB without trying to be the same, so a program must be translated rather than simply run; a comment begins with two slashes, a function is closed with endfunction, and true and false are written %t and %f. With it comes Xcos, in which a system is drawn as blocks joined by wires and then set running",
-    "Axiom": "a computer algebra system in which everything has a type. Where Maxima or Maple take an answer as an expression and leave it at that, Axiom works out that 10 is a PositiveInteger, a third a Fraction(Integer) and x^2 + 1 a Polynomial(Integer), and prints the type under every answer. The types are built out of one another, so that a matrix of polynomials over the fractions needs no new code. Its library is written in a compiled language of its own, called Spad, and the system beneath it in Lisp"
+    "Axiom": "a computer algebra system in which everything has a type. Where Maxima or Maple take an answer as an expression and leave it at that, Axiom works out that 10 is a PositiveInteger, a third a Fraction(Integer) and x^2 + 1 a Polynomial(Integer), and prints the type under every answer. The types are built out of one another, so that a matrix of polynomials over the fractions needs no new code. Its library is written in a compiled language of its own, called Spad, and the system beneath it in Lisp",
+    "Macaulay2": "a system for algebraic geometry and commutative algebra, the study of the shapes cut out by polynomial equations. A ring is made in a line, R = QQ[x,y,z] being the polynomials in three variables over the fractions, and from there ideals, modules and maps between them are values like any other, to be handed to functions. At the heart of it is the Gröbner basis, a way of rewriting a set of polynomials so that questions about them can be answered by machine"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1702,7 +1707,8 @@ c 'orld';</code></pre>
     "Maple": "calculus and engineering courses at universities around the world, where it has been taught beside Mathematica since the 1980s; MATLAB, whose Symbolic Math Toolbox was built on Maple's kernel until 2008; Mathcad, which did its algebra with it for years; and a great many research papers in physics and mathematics whose long calculations were checked in it",
     "GAP": "the desks of algebraists, who have tested their conjectures in it for forty years; its library of small groups, which lists every group of order up to 2000 but for those of order 1024, some 423 million of them; SageMath, which hands it its group theory; and a great many papers in algebra and combinatorics, whose computations can be run again by anyone because the system is free",
     "Scilab": "French schools and universities, where it is taught in mathematics and engineering classes and may be used in the oral examinations of the agrégation; CNES, the French space agency, whose CelestLab library works out the orbits of spacecraft in it; and India, where a project at IIT Bombay has had students recode the worked examples of hundreds of textbooks in it, so that colleges need not buy a licence",
-    "Axiom": "integration, where it long had the fullest implementation of the Risch algorithm, and so can often prove that an integral has no answer in elementary terms rather than merely fail to find one; a thick book, Jenks and Sutor's AXIOM: The Scientific Computation System, of 1992; Aldor, a language that began as a new compiler for its library; and FriCAS, the fork most often used today, which SageMath can call on"
+    "Axiom": "integration, where it long had the fullest implementation of the Risch algorithm, and so can often prove that an integral has no answer in elementary terms rather than merely fail to find one; a thick book, Jenks and Sutor's AXIOM: The Scientific Computation System, of 1992; Aldor, a language that began as a new compiler for its library; and FriCAS, the fork most often used today, which SageMath can call on",
+    "Macaulay2": "research in algebraic geometry and commutative algebra, where thousands of papers cite it for their computations; its packages, several hundred of them written by its users, the best of which are refereed and published in the Journal of Software for Algebra and Geometry; a book, Computations in Algebraic Geometry with Macaulay 2, of 2002; and week-long workshops held a few times a year, where mathematicians meet to write more of it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1862,7 +1868,8 @@ c 'orld';</code></pre>
     "Maple": "the maple leaf, for Canada, where it was made; it is not an abbreviation of anything, though people have tried to make it one",
     "GAP": "Groups, Algorithms, Programming; the middle word was at first only and, and was changed once the system had grown to do more than groups",
     "Scilab": "scientific laboratory, shortened as MATLAB shortens matrix laboratory; the first syllable is said as in science",
-    "Axiom": "an axiom, a statement taken as given, from which the rest is proved; the name came with the sale in 1991, and before that it was Scratchpad, after the paper a mathematician works things out on"
+    "Axiom": "an axiom, a statement taken as given, from which the rest is proved; the name came with the sale in 1991, and before that it was Scratchpad, after the paper a mathematician works things out on",
+    "Macaulay2": "Francis Sowerby Macaulay, an English mathematician who taught at St Paul's School in London and whose book of 1916 on polynomial ideals laid the ground for the subject; the 2 is because it came after Bayer and Stillman's Macaulay"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2022,7 +2029,8 @@ c 'orld';</code></pre>
     "Maple": "dynamically typed, and interpreted; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, and the equals sign is left free to write equations with; lists count from one; a loop is closed with end do and a condition with end if, which were at first written od and fi, after ALGOL 68; print shows a string with its quotation marks, so the examples here use printf where there is text to show",
     "GAP": "dynamically typed, and interpreted; whole numbers are as long as they need to be and fractions are exact; := gives a name a value and = tests whether two things are equal; lists count from one, and [1..3] is a range; a loop is closed with od and a condition with fi, and a function with end; a string is a list of characters, so Length and Concatenation work on it as on any list; every statement ends with a semicolon, or with two if its answer is not to be shown",
     "Scilab": "dynamically typed, and interpreted, with every value a matrix and indices that count from one, as in MATLAB; the constants are marked with a percent sign, so that pi is %pi and the square root of minus one is %i; strings are joined with +, and a string is one element of a matrix whatever its length; disp shows a string with its quotation marks, so the examples here use mprintf where there is text to show",
-    "Axiom": "statically and strongly typed, though at the prompt the interpreter works the types out and seldom has to be told them; the library is compiled and what is typed in is interpreted, with a function compiled the first time it is called; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, == defines a function and = makes an equation; lists count from one, and # in front of anything gives its length; a function that may have no answer returns a union of its answer with the string \"failed\"; $Lisp reaches the Lisp beneath, as in the example here that reads a line. The examples run in FriCAS as well"
+    "Axiom": "statically and strongly typed, though at the prompt the interpreter works the types out and seldom has to be told them; the library is compiled and what is typed in is interpreted, with a function compiled the first time it is called; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, == defines a function and = makes an equation; lists count from one, and # in front of anything gives its length; a function that may have no answer returns a union of its answer with the string \"failed\"; $Lisp reaches the Lisp beneath, as in the example here that reads a line. The examples run in FriCAS as well",
+    "Macaulay2": "dynamically typed, and interpreted; every value has a class, and the classes have parents, up to Thing at the top; whole numbers are as long as they need to be and fractions are exact; = gives a name a value, := makes it local as well, and == tests whether two things are equal; a function is written with an arrow, and is called by writing its argument after it, with no brackets needed; lists go in braces and count from zero; # in front of anything gives its length, and | joins two strings; a line that ends in a semicolon does not show its answer"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2284,7 +2292,8 @@ c 'orld';</code></pre>
     "Maple": "# like this",
     "GAP": "# like this",
     "Scilab": "// like this",
-    "Axiom": "-- like this"
+    "Axiom": "-- like this",
+    "Macaulay2": "-- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2444,7 +2453,8 @@ c 'orld';</code></pre>
     "Maple": "for i to 3 do print(i) end do;",
     "GAP": "for i in [1..3] do Print(i, \"\\n\"); od;",
     "Scilab": "for i = 1:3, disp(i), end",
-    "Axiom": "for i in 1..3 repeat output(i)"
+    "Axiom": "for i in 1..3 repeat output(i)",
+    "Macaulay2": "for i from 1 to 3 do print i"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2604,7 +2614,8 @@ c 'orld';</code></pre>
     "Maple": "greet := name -> printf(\"hello %s\\n\", name);",
     "GAP": "greet := function(name) Print(\"hello \", name, \"\\n\"); end;",
     "Scilab": "function greet(name)\n    mprintf(\"hello %s\\n\", name)\nendfunction",
-    "Axiom": "greet(name) == output(concat(\"hello \", name))"
+    "Axiom": "greet(name) == output(concat(\"hello \", name))",
+    "Macaulay2": "greet = name -> print(\"hello \" | name)"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2764,7 +2775,8 @@ c 'orld';</code></pre>
     "Maple": "n := 10;",
     "GAP": "n := 10;",
     "Scilab": "n = 10;",
-    "Axiom": "n := 10"
+    "Axiom": "n := 10",
+    "Macaulay2": "n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2924,7 +2936,8 @@ c 'orld';</code></pre>
     "Maple": "xs := [1, 2, 3];",
     "GAP": "xs := [1, 2, 3];",
     "Scilab": "xs = [1, 2, 3];",
-    "Axiom": "xs := [1, 2, 3]"
+    "Axiom": "xs := [1, 2, 3]",
+    "Macaulay2": "xs = {1, 2, 3}"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3084,7 +3097,8 @@ c 'orld';</code></pre>
     "Maple": "printf(\"%s\\n\", `if`(n > 9, \"big\", \"small\"));",
     "GAP": "if n > 9 then Print(\"big\\n\"); else Print(\"small\\n\"); fi;",
     "Scilab": "if n > 9 then mprintf(\"big\\n\"), else mprintf(\"small\\n\"), end",
-    "Axiom": "output(if n > 9 then \"big\" else \"small\")"
+    "Axiom": "output(if n > 9 then \"big\" else \"small\")",
+    "Macaulay2": "print(if n > 9 then \"big\" else \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3244,7 +3258,8 @@ c 'orld';</code></pre>
     "Maple": "printf(\"%s\\n\", StringTools:-UpperCase(\"hello world\"));",
     "GAP": "Print(UppercaseString(\"hello world\"), \"\\n\");",
     "Scilab": "mprintf(\"%s\\n\", convstr(\"hello world\", \"u\"))",
-    "Axiom": "output(upperCase(\"hello world\"))"
+    "Axiom": "output(upperCase(\"hello world\"))",
+    "Macaulay2": "print toUpper \"hello world\""
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3404,7 +3419,8 @@ c 'orld';</code></pre>
     "Maple": "print(6 * 7);",
     "GAP": "Print(6 * 7, \"\\n\");",
     "Scilab": "disp(6 * 7)",
-    "Axiom": "output(6 * 7)"
+    "Axiom": "output(6 * 7)",
+    "Macaulay2": "print(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3564,7 +3580,8 @@ c 'orld';</code></pre>
     "Maple": "print(length(\"hello world\"));",
     "GAP": "Print(Length(\"hello world\"), \"\\n\");",
     "Scilab": "disp(length(\"hello world\"))",
-    "Axiom": "output(#\"hello world\")"
+    "Axiom": "output(#\"hello world\")",
+    "Macaulay2": "print(#\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3724,7 +3741,8 @@ c 'orld';</code></pre>
     "Maple": "printf(\"hello %s\\n\", readline());",
     "GAP": "Print(\"hello \", ReadLine(InputTextUser()));",
     "Scilab": "name = input(\"\", \"string\");\nmprintf(\"hello %s\\n\", name)",
-    "Axiom": "name := string(READ_-LINE()$Lisp)\noutput(concat(\"hello \", name))"
+    "Axiom": "name := string(READ_-LINE()$Lisp)\noutput(concat(\"hello \", name))",
+    "Macaulay2": "print(\"hello \" | read \"\")"
   };
   var nones = {
     "Python": "None",
@@ -3884,7 +3902,8 @@ c 'orld';</code></pre>
     "Maple": "NULL",
     "GAP": "fail",
     "Scilab": "[]",
-    "Axiom": "\"failed\""
+    "Axiom": "\"failed\"",
+    "Macaulay2": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4044,7 +4063,8 @@ c 'orld';</code></pre>
     "Maple": "printf(\"%s\\n\", cat(\"hello \", \"world\"));",
     "GAP": "Print(Concatenation(\"hello \", \"world\"), \"\\n\");",
     "Scilab": "mprintf(\"%s\\n\", \"hello \" + \"world\")",
-    "Axiom": "output(concat(\"hello \", \"world\"))"
+    "Axiom": "output(concat(\"hello \", \"world\"))",
+    "Macaulay2": "print(\"hello \" | \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4167,7 +4187,8 @@ c 'orld';</code></pre>
     "Maple": "Maple_(software)",
     "GAP": "GAP_(computer_algebra_system)",
     "Scilab": "Scilab",
-    "Axiom": "Axiom_(computer_algebra_system)"
+    "Axiom": "Axiom_(computer_algebra_system)",
+    "Macaulay2": "Macaulay2"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
