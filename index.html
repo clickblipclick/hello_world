@@ -824,7 +824,8 @@ c 'orld';</code></pre>
     ["SPARQL", "SELECT (\"hello world\" AS ?hello) {}"],
     ["Cypher", "RETURN \"hello world\" AS hello"],
     ["Gremlin", "g.inject(\"hello world\")"],
-    ["Jinja", "{{ \"hello world\" }}"]
+    ["Jinja", "{{ \"hello world\" }}"],
+    ["Liquid", "{{ \"hello world\" }}"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1070,7 +1071,8 @@ c 'orld';</code></pre>
     "SPARQL": "sparql --query hello.rq",
     "Cypher": "cypher-shell -f hello.cypher",
     "Gremlin": "# paste hello.groovy at the gremlin> prompt that bin/gremlin.sh gives",
-    "Jinja": "jinja2 hello.j2"
+    "Jinja": "jinja2 hello.j2",
+    "Liquid": "npx liquidjs --template @hello.liquid"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1195,7 +1197,8 @@ c 'orld';</code></pre>
     "SPARQL": 2008,
     "Cypher": 2011,
     "Gremlin": 2009,
-    "Jinja": 2008
+    "Jinja": 2008,
+    "Liquid": 2006
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1425,7 +1428,8 @@ c 'orld';</code></pre>
     "SPARQL": "the RDF Data Access Working Group of the World Wide Web Consortium, set up in February 2004 to give the Semantic Web a query language. Eric Prud'hommeaux, of the W3C, and Andy Seaborne, of Hewlett-Packard's laboratories in Bristol, edited it. It drew most on RDQL, which Seaborne had written for the Jena toolkit, and which came down in turn from SquishQL and from the query language of R. V. Guha's rdfDB. It became a Recommendation on 15 January 2008. Version 1.1, of 21 March 2013, added sums and counts over groups, queries inside queries, paths of any length through the graph, and a second language, SPARQL Update, for changing the data as well as reading it",
     "Cypher": "Andrés Taylor, an engineer at Neo Technology in Malmö, the Swedish company behind the graph database Neo4j, which Emil Eifrem, Johan Svensson and Peter Neubauer had begun in 2000. Until then the database was asked its questions through a Java interface, or in Gremlin, a language that spells out each step of the walk through the graph, and Taylor wanted one that said only what to find; it came out with Neo4j 1.4 in 2011. Version 2.0, in December 2013, gave nodes their labels and added MERGE. In October 2015 the company opened the language to others as openCypher, and it became the main ground of GQL, which ISO published in April 2024, the first database language it had standardised since SQL in 1987",
     "Gremlin": "Marko Rodriguez, who began it in 2009 as one part of TinkerPop, the open source project he had started for software that works on graphs; its other parts were called Blueprints, Pipes, Frames, Furnace and Rexster. The first versions had a syntax of their own, modelled on XPath, the language for finding one's way about an XML document, and it was then rebuilt on top of Groovy. Version 3, in 2015, folded all the parts into one and made Gremlin a small machine as well as a language: a traversal written in any host language comes down to the same instructions, which any database can carry out. The project went to the Apache Software Foundation that year and has been one of its top-level projects since May 2016",
-    "Jinja": "Armin Ronacher, an Austrian programmer, then one of the Pocoo team with Georg Brandl. The first Jinja kept close to the templates of Django, the web framework; Jinja2, which he rewrote from nothing and brought out in July 2008, is the one in use, and compiles each template to Python instead of walking through it. In 2010 he wrote Flask, a small web framework that began as an April Fool's joke and took Jinja for its pages. Since 2016 both have been looked after by Pallets, a group of volunteers that David Lord leads, and version 3.0 came out in May 2021"
+    "Jinja": "Armin Ronacher, an Austrian programmer, then one of the Pocoo team with Georg Brandl. The first Jinja kept close to the templates of Django, the web framework; Jinja2, which he rewrote from nothing and brought out in July 2008, is the one in use, and compiles each template to Python instead of walking through it. In 2010 he wrote Flask, a small web framework that began as an April Fool's joke and took Jinja for its pages. Since 2016 both have been looked after by Pallets, a group of volunteers that David Lord leads, and version 3.0 came out in May 2021",
+    "Liquid": "Tobias Lütke, a German programmer who had moved to Ottawa, where in 2004 he and Scott Lake set up Snowdevil, a shop selling snowboards over the web. He wrote the shop's software himself in Ruby on Rails, then new, and it turned out to be worth more than the snowboards: in June 2006 it was opened to other shopkeepers as Shopify. They had to be able to redesign their own shops, which meant running templates written by strangers on the company's servers, and Liquid was made so that nothing written in it could do harm. He released it as open source that year, and Shopify, which he still runs, still looks after it; version 5 came out in 2021"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1595,7 +1599,8 @@ c 'orld';</code></pre>
     "SPARQL": "the query language of RDF, in which data is not a table but a graph: a heap of statements of three parts each, a subject, a predicate and an object, with the things named by web addresses. A query is a pattern drawn in the same three-part shape, with variables, marked by a question mark, standing where the unknowns are, and the answer is every way the pattern can be laid over the graph. SELECT gives the answers back as a table, ASK says only whether there are any, and CONSTRUCT builds a new graph out of them. It is a protocol as well as a language, so a query can be sent to an endpoint anywhere on the web",
     "Cypher": "a query language for graphs of the kind called property graphs, where data is nodes joined by relationships, and both can carry labels and named values. Its mark is that a pattern is drawn as it would be on a whiteboard, in ASCII art: round brackets make a node, and an arrow with square brackets in its shaft a relationship, so (a)-[:KNOWS]->(b) is one thing that knows another. MATCH finds every place the pattern fits the graph, WHERE narrows them down, and RETURN says what to give back, as a table; CREATE and MERGE draw new nodes and relationships in the same notation, and WITH hands the results of one part of a query on to the next",
     "Gremlin": "a language for walking through a graph, of the kind called a property graph, where nodes, here called vertices, are joined by edges, and both carry labels and named values. A query is a traversal: a chain of steps joined by dots, each of which takes the travellers the last one sent and moves them on, filters them, or turns them into something else. So g.V().has(\"name\", \"marko\").out(\"knows\").values(\"name\") starts at every vertex, keeps those named marko, follows the edges labelled knows that lead out of them, and gives the names of whoever is at the other end. Where Cypher draws the shape to be found, Gremlin says which way to go",
-    "Jinja": "a template language for Python: a file of ordinary text, most often HTML, with gaps for a program to fill. Two braces mark a value to be written out, {{ like this }}, and a brace and a percent sign mark a statement, a for or an if or a set, that writes nothing itself. A value can be passed through filters, each after an upright bar, so that name | upper | truncate(20) capitalises a name and then cuts it short. One template can extend another, leaving the base to lay out the page and filling in only the blocks it names, and a macro is a piece of template that can be called like a function"
+    "Jinja": "a template language for Python: a file of ordinary text, most often HTML, with gaps for a program to fill. Two braces mark a value to be written out, {{ like this }}, and a brace and a percent sign mark a statement, a for or an if or a set, that writes nothing itself. A value can be passed through filters, each after an upright bar, so that name | upper | truncate(20) capitalises a name and then cuts it short. One template can extend another, leaving the base to lay out the page and filling in only the blocks it names, and a macro is a piece of template that can be called like a function",
+    "Liquid": "a template language made to be safe in the hands of strangers: a file of ordinary text, most often HTML, with gaps for a program to fill. Two braces mark a value to be written out, {{ like this }}, and a brace and a percent sign mark a tag, an if or a for or an assign, that writes nothing itself. A value is changed by passing it through filters, each after an upright bar and taking its arguments after a colon, so that title | upcase | truncate: 20 capitalises a title and then cuts it short. A template can see only what the program chooses to hand it, and can call nothing, open nothing and run nothing, so a shop can let its customers write their own"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1765,7 +1770,8 @@ c 'orld';</code></pre>
     "SPARQL": "Wikidata, whose query service lets anyone ask it for, say, every painting of a cat or every mayor born in the town they govern; DBpedia, which has kept the facts in Wikipedia's boxes behind an endpoint since 2007; Apache Jena, Virtuoso, GraphDB, Blazegraph and Amazon Neptune, databases that answer it; the open data of governments, libraries and museums; and the life sciences, where UniProt publishes what is known of proteins as billions of statements",
     "Cypher": "Neo4j, the best known of the graph databases, and others that took the language up after it was opened: Memgraph, Amazon Neptune, SAP HANA, Kùzu, and Apache AGE, which adds it to PostgreSQL; the Panama Papers, whose eleven million leaked documents the journalists of the ICIJ loaded into Neo4j in 2016 to trace who owned which shell company; banks looking for rings of fraud, and shops working out what else you might buy; and BloodHound, a tool that draws a company's network as a graph and asks for the shortest path to its administrator",
     "Gremlin": "the databases that speak it through Apache TinkerPop: JanusGraph, and Titan before it, Amazon Neptune, Azure Cosmos DB, DataStax Graph, OrientDB, HugeGraph and ArcadeDB; TinkerGraph, the small one kept in memory that comes with it for trying things out; and programs in Java, Python, JavaScript, C# and Go, which write their traversals in their own syntax and send them to a server",
-    "Jinja": "Flask, the web framework it was made to go with; Ansible and Salt, which write the configuration of thousands of servers from it; dbt, where analysts mix it into their SQL; Home Assistant, Pelican, Cookiecutter and Apache Airflow; and the chat templates of large language models, the small files that say how a conversation is to be laid out before the model reads it"
+    "Jinja": "Flask, the web framework it was made to go with; Ansible and Salt, which write the configuration of thousands of servers from it; dbt, where analysts mix it into their SQL; Home Assistant, Pelican, Cookiecutter and Apache Airflow; and the chat templates of large language models, the small files that say how a conversation is to be laid out before the model reads it",
+    "Liquid": "Shopify, where every one of several million shops is a theme written in it; Jekyll, which Tom Preston-Werner wrote in 2008 to turn a folder of text into a web site, and GitHub Pages, which runs Jekyll for anyone who asks; Zendesk, Braze, Klaviyo and other services that let their customers word their own emails and help pages; and Eleventy, through LiquidJS, a version written in JavaScript"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1935,7 +1941,8 @@ c 'orld';</code></pre>
     "SPARQL": "SPARQL Protocol and RDF Query Language, an abbreviation whose first letter stands for the whole of itself; it is said sparkle",
     "Cypher": "a cipher, in an older spelling, and it is said after Cypher, a character in The Matrix, the 1999 film whose hero's name, Neo, the database already bore; a later project that ran it on Apache Spark was called Morpheus",
     "Gremlin": "the gremlin, the imp that the airmen of Britain's Royal Air Force blamed, from the 1920s on, for whatever went wrong with their machines; the project's own is green, and is drawn afresh for each line of releases",
-    "Jinja": "jinja, the Japanese word for a Shinto shrine, chosen because temple sounds like template; the logo is a shrine. It is not named after Jinja, the town in Uganda where the Nile leaves Lake Victoria"
+    "Jinja": "jinja, the Japanese word for a Shinto shrine, chosen because temple sounds like template; the logo is a shrine. It is not named after Jinja, the town in Uganda where the Nile leaves Lake Victoria",
+    "Liquid": "the ordinary word, perhaps for a page that takes the shape of whatever is poured into it, though the reason does not seem to have been written down; its logo is a drop of water"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2105,7 +2112,8 @@ c 'orld';</code></pre>
     "SPARQL": "declarative: a query says what pattern to look for and the engine plans how to find it; values carry the types of XML Schema, and a comparison between two that cannot be compared is an error that quietly drops the row; keywords are not sensitive to case, though variables and prefixes are; a variable can be written ?n or $n; a full stop ends each pattern, and a semicolon carries its subject on to the next. There is nothing to loop with and no way to define a function, so the examples here count by listing the numbers, and greet by leaving a variable for VALUES to fill; a variable with no value is simply unbound, and UNDEF marks the gap in a table of them. They use BIND, VALUES and expressions in SELECT, all of which came with version 1.1, and are run with the sparql command of Apache Jena, which will answer a query that asks nothing of any data. The one that asks your name looks for it in the graph",
     "Cypher": "declarative: a query draws the pattern to look for and the planner decides how to find it; dynamically typed, and the graph needs no schema, though labels sort the nodes and constraints can be laid on them; keywords are not sensitive to case, though labels, properties and variables are; a string can go in either kind of quote; lists count from zero, and + joins two lists as it joins two strings; = compares and <> is unequal; null stands for what is missing, and nearly anything worked out from a null is null. There is no way to write a function in the language itself, as those are added to the database in Java, so the example here greets by giving the name a variable with WITH; the one that counts turns a list into rows with UNWIND, and the one that asks your name takes it from a parameter, written with a dollar sign and sent along with the query",
     "Gremlin": "mostly imperative, since a traversal says which steps to take and in what order, though its match step takes patterns as Cypher does and leaves the order to the machine; lazy: a traversal does nothing until its results are asked for, which the console does for whatever is typed at it, putting ==> before each one; it is not a language on its own so much as one written inside another, and in the console that other is Groovy, so strings, lists, variables and closures are Groovy's. The examples here stay inside the traversal where they can: inject puts values into it in place of vertices, as and select name a value and fetch it back, choose takes one branch or the other, and math works out a sum, always as a decimal, so six sevens are 42.0. The steps that join, measure and capitalise strings came with version 3.7 in 2023. Counting is done by listing the numbers, as repeat is for going round a graph; is needs two underscores and a dot before it because Groovy has an is of its own; the function is a Groovy closure that hands back a traversal; and the one that asks your name takes it from a binding, a variable sent along with the script",
-    "Jinja": "dynamically typed, with Python's own values underneath: its strings, numbers, lists and dictionaries, and whatever objects the program hands in; compiled to Python the first time a template is loaded; expressions are nearly Python's, with ~ added to join things as strings, and is to put a value to a test, as in n is odd; a variable that was never given prints as nothing, unless the program asks for that to be an error; a name set inside a for loop is gone when the loop ends; a minus sign inside a tag, as in {%- or -%}, eats the white space beside it; and it can be told to escape whatever it writes into HTML, which Flask does. It has no command of its own, since it is meant to be called from a Python program, so the examples here are run with jinja2-cli, and the one that asks your name is given it there, with -D name=world"
+    "Jinja": "dynamically typed, with Python's own values underneath: its strings, numbers, lists and dictionaries, and whatever objects the program hands in; compiled to Python the first time a template is loaded; expressions are nearly Python's, with ~ added to join things as strings, and is to put a value to a test, as in n is odd; a variable that was never given prints as nothing, unless the program asks for that to be an error; a name set inside a for loop is gone when the loop ends; a minus sign inside a tag, as in {%- or -%}, eats the white space beside it; and it can be told to escape whatever it writes into HTML, which Flask does. It has no command of its own, since it is meant to be called from a Python program, so the examples here are run with jinja2-cli, and the one that asks your name is given it there, with -D name=world",
+    "Liquid": "dynamically typed, and interpreted by a library written in Ruby, with others since in JavaScript, Python, Go, C# and more; deliberately small: there are strings, numbers, true and false, nil, arrays and ranges, but no way to write an array down, so the list here is made by splitting a string at its commas; no arithmetic signs either, so sums are done with filters, plus, minus, times and divided_by, and strings joined with append; nothing but nil and false counts as false, not even an empty string or zero; a variable that was never given prints as nothing; and a minus sign inside a tag, as in {%- or -%}, eats the white space beside it. There are no functions, so the example here greets by giving the name a variable, and the nearest thing is a snippet kept in a file of its own and brought in with render. It has no command of its own, since it is meant to be called from a program, so the examples are run with the one that comes with LiquidJS, and the one that asks your name is given it there, with --context '{\"name\": \"world\"}'"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2256,7 +2264,8 @@ c 'orld';</code></pre>
     "SPARQL": ["SQL"],
     "Cypher": ["SQL", "SPARQL"],
     "Gremlin": ["Groovy"],
-    "Jinja": ["Python"]
+    "Jinja": ["Python"],
+    "Liquid": ["Ruby"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2386,7 +2395,8 @@ c 'orld';</code></pre>
     "SPARQL": "# like this",
     "Cypher": "// like this",
     "Gremlin": "// like this",
-    "Jinja": "{# like this #}"
+    "Jinja": "{# like this #}",
+    "Liquid": "{% comment %} like this {% endcomment %}"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2556,7 +2566,8 @@ c 'orld';</code></pre>
     "SPARQL": "SELECT ?i { VALUES ?i { 1 2 3 } }",
     "Cypher": "UNWIND range(1, 3) AS i RETURN i",
     "Gremlin": "g.inject(1, 2, 3)",
-    "Jinja": "{% for i in range(1, 4) %}{{ i }}\n{% endfor %}"
+    "Jinja": "{% for i in range(1, 4) %}{{ i }}\n{% endfor %}",
+    "Liquid": "{% for i in (1..3) %}{{ i }}\n{% endfor %}"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2726,7 +2737,8 @@ c 'orld';</code></pre>
     "SPARQL": "SELECT (CONCAT(\"hello \", ?name) AS ?greeting) {\n    VALUES ?name { \"world\" }\n}",
     "Cypher": "WITH \"world\" AS name\nRETURN \"hello \" + name AS greeting",
     "Gremlin": "greet = { name -> g.inject(\"hello \").concat(name) }\ngreet(\"world\")",
-    "Jinja": "{% macro greet(name) %}hello {{ name }}{% endmacro %}\n{{ greet(\"world\") }}"
+    "Jinja": "{% macro greet(name) %}hello {{ name }}{% endmacro %}\n{{ greet(\"world\") }}",
+    "Liquid": "{% assign name = \"world\" %}\nhello {{ name }}"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2896,7 +2908,8 @@ c 'orld';</code></pre>
     "SPARQL": "SELECT ?n { BIND(10 AS ?n) }",
     "Cypher": "WITH 10 AS n RETURN n",
     "Gremlin": "g.inject(10).as(\"n\").select(\"n\")",
-    "Jinja": "{% set n = 10 %}"
+    "Jinja": "{% set n = 10 %}",
+    "Liquid": "{% assign n = 10 %}"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3066,7 +3079,8 @@ c 'orld';</code></pre>
     "SPARQL": "SELECT ?xs { VALUES ?xs { 1 2 3 } }",
     "Cypher": "WITH [1, 2, 3] AS xs RETURN xs",
     "Gremlin": "g.inject([1, 2, 3])",
-    "Jinja": "{% set xs = [1, 2, 3] %}"
+    "Jinja": "{% set xs = [1, 2, 3] %}",
+    "Liquid": "{% assign xs = \"1,2,3\" | split: \",\" %}"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3236,7 +3250,8 @@ c 'orld';</code></pre>
     "SPARQL": "SELECT (IF(?n > 9, \"big\", \"small\") AS ?size) { BIND(10 AS ?n) }",
     "Cypher": "WITH 10 AS n\nRETURN CASE WHEN n > 9 THEN \"big\" ELSE \"small\" END AS size",
     "Gremlin": "g.inject(10).choose(__.is(gt(9)), constant(\"big\"), constant(\"small\"))",
-    "Jinja": "{{ \"big\" if n > 9 else \"small\" }}"
+    "Jinja": "{{ \"big\" if n > 9 else \"small\" }}",
+    "Liquid": "{% if n > 9 %}big{% else %}small{% endif %}"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3406,7 +3421,8 @@ c 'orld';</code></pre>
     "SPARQL": "SELECT (UCASE(\"hello world\") AS ?shout) {}",
     "Cypher": "RETURN toUpper(\"hello world\") AS shout",
     "Gremlin": "g.inject(\"hello world\").toUpper()",
-    "Jinja": "{{ \"hello world\" | upper }}"
+    "Jinja": "{{ \"hello world\" | upper }}",
+    "Liquid": "{{ \"hello world\" | upcase }}"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3576,7 +3592,8 @@ c 'orld';</code></pre>
     "SPARQL": "SELECT (6 * 7 AS ?answer) {}",
     "Cypher": "RETURN 6 * 7 AS answer",
     "Gremlin": "g.inject(6).math(\"_ * 7\")",
-    "Jinja": "{{ 6 * 7 }}"
+    "Jinja": "{{ 6 * 7 }}",
+    "Liquid": "{{ 6 | times: 7 }}"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3746,7 +3763,8 @@ c 'orld';</code></pre>
     "SPARQL": "SELECT (STRLEN(\"hello world\") AS ?length) {}",
     "Cypher": "RETURN size(\"hello world\") AS length",
     "Gremlin": "g.inject(\"hello world\").length()",
-    "Jinja": "{{ \"hello world\" | length }}"
+    "Jinja": "{{ \"hello world\" | length }}",
+    "Liquid": "{{ \"hello world\" | size }}"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3916,7 +3934,8 @@ c 'orld';</code></pre>
     "SPARQL": "PREFIX foaf: <http://xmlns.com/foaf/0.1/>\nSELECT (CONCAT(\"hello \", ?name) AS ?greeting) {\n    ?you foaf:name ?name\n}",
     "Cypher": "RETURN \"hello \" + $name AS greeting",
     "Gremlin": "g.inject(\"hello \").concat(name)",
-    "Jinja": "hello {{ name }}"
+    "Jinja": "hello {{ name }}",
+    "Liquid": "hello {{ name }}"
   };
   var nones = {
     "Python": "None",
@@ -4086,7 +4105,8 @@ c 'orld';</code></pre>
     "SPARQL": "UNDEF",
     "Cypher": "null",
     "Gremlin": "null",
-    "Jinja": "none"
+    "Jinja": "none",
+    "Liquid": "nil"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4256,7 +4276,8 @@ c 'orld';</code></pre>
     "SPARQL": "SELECT (CONCAT(\"hello \", \"world\") AS ?greeting) {}",
     "Cypher": "RETURN \"hello \" + \"world\" AS greeting",
     "Gremlin": "g.inject(\"hello \").concat(\"world\")",
-    "Jinja": "{{ \"hello \" ~ \"world\" }}"
+    "Jinja": "{{ \"hello \" ~ \"world\" }}",
+    "Liquid": "{{ \"hello \" | append: \"world\" }}"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4389,7 +4410,8 @@ c 'orld';</code></pre>
     "SPARQL": "SPARQL",
     "Cypher": "Cypher_(query_language)",
     "Gremlin": "Gremlin_(query_language)",
-    "Jinja": "Jinja_(template_engine)"
+    "Jinja": "Jinja_(template_engine)",
+    "Liquid": "Liquid_(template_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
