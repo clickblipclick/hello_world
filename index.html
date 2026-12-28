@@ -822,7 +822,8 @@ c 'orld';</code></pre>
     ["XQuery", "\"hello world\""],
     ["Jsonnet", "\"hello world\""],
     ["SPARQL", "SELECT (\"hello world\" AS ?hello) {}"],
-    ["Cypher", "RETURN \"hello world\" AS hello"]
+    ["Cypher", "RETURN \"hello world\" AS hello"],
+    ["Gremlin", "g.inject(\"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1066,7 +1067,8 @@ c 'orld';</code></pre>
     "XQuery": "basex hello.xq",
     "Jsonnet": "jsonnet -S hello.jsonnet",
     "SPARQL": "sparql --query hello.rq",
-    "Cypher": "cypher-shell -f hello.cypher"
+    "Cypher": "cypher-shell -f hello.cypher",
+    "Gremlin": "# paste hello.groovy at the gremlin> prompt that bin/gremlin.sh gives"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1189,7 +1191,8 @@ c 'orld';</code></pre>
     "XQuery": 2007,
     "Jsonnet": 2014,
     "SPARQL": 2008,
-    "Cypher": 2011
+    "Cypher": 2011,
+    "Gremlin": 2009
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1417,7 +1420,8 @@ c 'orld';</code></pre>
     "XQuery": "a working group of the World Wide Web Consortium, set up in 1999 after a workshop on query languages for XML in Boston the December before. It began from Quilt, a language that Don Chamberlin, Jonathan Robie and Daniela Florescu put forward in 2000, taking its paths from XPath and XQL and its clauses from SQL, which Chamberlin had designed with Raymond Boyce at IBM a quarter of a century earlier. The first draft came out in 2001 and the Recommendation on 23 January 2007, the same day as XSLT 2.0 and XPath 2.0, with which it shares its types and its library of functions; its editors were Scott Boag, Chamberlin, Mary Fernández, Florescu, Robie and Jérôme Siméon. Version 3.0 followed in 2014 and version 3.1, which added maps and arrays so that it could handle JSON, in 2017",
     "Jsonnet": "Dave Cunningham, at Google, which released it as open source in August 2014. It grew out of the configuration languages Google used inside the company, written to describe the thousands of jobs that run in its data centres, and kept what had worked in them while making the rules simple enough to write down exactly. The first interpreter was written in C++; a second, in Go, is now the one most people run, and Databricks wrote a third in Scala, called sjsonnet, when its own configuration grew too slow to build",
     "SPARQL": "the RDF Data Access Working Group of the World Wide Web Consortium, set up in February 2004 to give the Semantic Web a query language. Eric Prud'hommeaux, of the W3C, and Andy Seaborne, of Hewlett-Packard's laboratories in Bristol, edited it. It drew most on RDQL, which Seaborne had written for the Jena toolkit, and which came down in turn from SquishQL and from the query language of R. V. Guha's rdfDB. It became a Recommendation on 15 January 2008. Version 1.1, of 21 March 2013, added sums and counts over groups, queries inside queries, paths of any length through the graph, and a second language, SPARQL Update, for changing the data as well as reading it",
-    "Cypher": "Andrés Taylor, an engineer at Neo Technology in Malmö, the Swedish company behind the graph database Neo4j, which Emil Eifrem, Johan Svensson and Peter Neubauer had begun in 2000. Until then the database was asked its questions through a Java interface, or in Gremlin, a language that spells out each step of the walk through the graph, and Taylor wanted one that said only what to find; it came out with Neo4j 1.4 in 2011. Version 2.0, in December 2013, gave nodes their labels and added MERGE. In October 2015 the company opened the language to others as openCypher, and it became the main ground of GQL, which ISO published in April 2024, the first database language it had standardised since SQL in 1987"
+    "Cypher": "Andrés Taylor, an engineer at Neo Technology in Malmö, the Swedish company behind the graph database Neo4j, which Emil Eifrem, Johan Svensson and Peter Neubauer had begun in 2000. Until then the database was asked its questions through a Java interface, or in Gremlin, a language that spells out each step of the walk through the graph, and Taylor wanted one that said only what to find; it came out with Neo4j 1.4 in 2011. Version 2.0, in December 2013, gave nodes their labels and added MERGE. In October 2015 the company opened the language to others as openCypher, and it became the main ground of GQL, which ISO published in April 2024, the first database language it had standardised since SQL in 1987",
+    "Gremlin": "Marko Rodriguez, who began it in 2009 as one part of TinkerPop, the open source project he had started for software that works on graphs; its other parts were called Blueprints, Pipes, Frames, Furnace and Rexster. The first versions had a syntax of their own, modelled on XPath, the language for finding one's way about an XML document, and it was then rebuilt on top of Groovy. Version 3, in 2015, folded all the parts into one and made Gremlin a small machine as well as a language: a traversal written in any host language comes down to the same instructions, which any database can carry out. The project went to the Apache Software Foundation that year and has been one of its top-level projects since May 2016"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1585,7 +1589,8 @@ c 'orld';</code></pre>
     "XQuery": "a language for asking questions of XML, as SQL asks them of tables. Its centre is the FLWOR expression, said as flower and named for its clauses: for goes through a sequence, let gives a name to a value, where keeps some and drops the rest, order by sorts them, and return says what to make of each. Every XPath 2.0 expression is an XQuery already, so a path picks nodes out of a document, and new XML is made by writing it out, with braces around the parts to be worked out. There are no statements: a program is one expression, and its value is the answer",
     "Jsonnet": "a language for writing configuration, whose programs come to a JSON document and nothing else. Every JSON file is already a Jsonnet program that gives itself back, and the language adds what JSON lacks: comments, variables, functions, sums, conditions, and imports that let one file build on another. Objects can be added together, the one on the right overriding the fields of the one on the left, and a field can look at the rest of its object through self or at the object beneath it through super, so a large configuration is written as a small change to a shared one",
     "SPARQL": "the query language of RDF, in which data is not a table but a graph: a heap of statements of three parts each, a subject, a predicate and an object, with the things named by web addresses. A query is a pattern drawn in the same three-part shape, with variables, marked by a question mark, standing where the unknowns are, and the answer is every way the pattern can be laid over the graph. SELECT gives the answers back as a table, ASK says only whether there are any, and CONSTRUCT builds a new graph out of them. It is a protocol as well as a language, so a query can be sent to an endpoint anywhere on the web",
-    "Cypher": "a query language for graphs of the kind called property graphs, where data is nodes joined by relationships, and both can carry labels and named values. Its mark is that a pattern is drawn as it would be on a whiteboard, in ASCII art: round brackets make a node, and an arrow with square brackets in its shaft a relationship, so (a)-[:KNOWS]->(b) is one thing that knows another. MATCH finds every place the pattern fits the graph, WHERE narrows them down, and RETURN says what to give back, as a table; CREATE and MERGE draw new nodes and relationships in the same notation, and WITH hands the results of one part of a query on to the next"
+    "Cypher": "a query language for graphs of the kind called property graphs, where data is nodes joined by relationships, and both can carry labels and named values. Its mark is that a pattern is drawn as it would be on a whiteboard, in ASCII art: round brackets make a node, and an arrow with square brackets in its shaft a relationship, so (a)-[:KNOWS]->(b) is one thing that knows another. MATCH finds every place the pattern fits the graph, WHERE narrows them down, and RETURN says what to give back, as a table; CREATE and MERGE draw new nodes and relationships in the same notation, and WITH hands the results of one part of a query on to the next",
+    "Gremlin": "a language for walking through a graph, of the kind called a property graph, where nodes, here called vertices, are joined by edges, and both carry labels and named values. A query is a traversal: a chain of steps joined by dots, each of which takes the travellers the last one sent and moves them on, filters them, or turns them into something else. So g.V().has(\"name\", \"marko\").out(\"knows\").values(\"name\") starts at every vertex, keeps those named marko, follows the edges labelled knows that lead out of them, and gives the names of whoever is at the other end. Where Cypher draws the shape to be found, Gremlin says which way to go"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1753,7 +1758,8 @@ c 'orld';</code></pre>
     "XQuery": "databases made for XML, among them MarkLogic, BaseX and eXist-db, and the Saxon processor that also runs XSLT; the large relational databases, where Oracle, Db2 and SQL Server let a query written in it reach inside a column of XML from SQL; publishers and newsrooms that keep their articles as XML; and the digital humanities, where editions of letters, manuscripts and dictionaries marked up in TEI are stored and served by it",
     "Jsonnet": "Kubernetes, whose long YAML files it is most often used to generate: ksonnet, from Heptio, did so from 2017 until it was given up in 2019, and Tanka, from Grafana Labs, does so now; Grafonnet, a library for writing Grafana dashboards as code, and kube-prometheus, which sets up monitoring for a whole cluster; and Databricks, which builds the configuration of its cloud service with it",
     "SPARQL": "Wikidata, whose query service lets anyone ask it for, say, every painting of a cat or every mayor born in the town they govern; DBpedia, which has kept the facts in Wikipedia's boxes behind an endpoint since 2007; Apache Jena, Virtuoso, GraphDB, Blazegraph and Amazon Neptune, databases that answer it; the open data of governments, libraries and museums; and the life sciences, where UniProt publishes what is known of proteins as billions of statements",
-    "Cypher": "Neo4j, the best known of the graph databases, and others that took the language up after it was opened: Memgraph, Amazon Neptune, SAP HANA, Kùzu, and Apache AGE, which adds it to PostgreSQL; the Panama Papers, whose eleven million leaked documents the journalists of the ICIJ loaded into Neo4j in 2016 to trace who owned which shell company; banks looking for rings of fraud, and shops working out what else you might buy; and BloodHound, a tool that draws a company's network as a graph and asks for the shortest path to its administrator"
+    "Cypher": "Neo4j, the best known of the graph databases, and others that took the language up after it was opened: Memgraph, Amazon Neptune, SAP HANA, Kùzu, and Apache AGE, which adds it to PostgreSQL; the Panama Papers, whose eleven million leaked documents the journalists of the ICIJ loaded into Neo4j in 2016 to trace who owned which shell company; banks looking for rings of fraud, and shops working out what else you might buy; and BloodHound, a tool that draws a company's network as a graph and asks for the shortest path to its administrator",
+    "Gremlin": "the databases that speak it through Apache TinkerPop: JanusGraph, and Titan before it, Amazon Neptune, Azure Cosmos DB, DataStax Graph, OrientDB, HugeGraph and ArcadeDB; TinkerGraph, the small one kept in memory that comes with it for trying things out; and programs in Java, Python, JavaScript, C# and Go, which write their traversals in their own syntax and send them to a server"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1921,7 +1927,8 @@ c 'orld';</code></pre>
     "XQuery": "XML Query, the name of the working group that made it, cut down so as to sit beside SQL. Quilt, its forerunner, was so called because it was stitched together from pieces of other languages, and because it was meant to join up data from different sources",
     "Jsonnet": "JSON and sonnet run together, and said jay sonnet",
     "SPARQL": "SPARQL Protocol and RDF Query Language, an abbreviation whose first letter stands for the whole of itself; it is said sparkle",
-    "Cypher": "a cipher, in an older spelling, and it is said after Cypher, a character in The Matrix, the 1999 film whose hero's name, Neo, the database already bore; a later project that ran it on Apache Spark was called Morpheus"
+    "Cypher": "a cipher, in an older spelling, and it is said after Cypher, a character in The Matrix, the 1999 film whose hero's name, Neo, the database already bore; a later project that ran it on Apache Spark was called Morpheus",
+    "Gremlin": "the gremlin, the imp that the airmen of Britain's Royal Air Force blamed, from the 1920s on, for whatever went wrong with their machines; the project's own is green, and is drawn afresh for each line of releases"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2089,7 +2096,8 @@ c 'orld';</code></pre>
     "XQuery": "functional and declarative, with nothing that can be changed once made; typed with the types of XML Schema, and checked before it runs if the processor chooses to, which the standard leaves optional; every value is a sequence, one item is the same thing as a sequence of one, and sequences do not nest, so (1, (2, 3)) is (1, 2, 3); positions count from one; = asks whether any item on one side equals any on the other, so (1, 2) = (2, 3) is true, and eq is the comparison for single values; there is no null, and the empty sequence () stands in for it. The examples here use ||, which joins strings and came with version 3.0, and the one that asks your name declares a variable for whoever runs the query to fill in",
     "Jsonnet": "purely functional, dynamically typed and lazy, so that a field is worked out only if the answer needs it; hermetic, in that a program can read the files it imports and nothing else, and comes to the same result wherever it runs; object-oriented without classes, as objects inherit from one another by being added with +, and a field marked :: is hidden from the output; positions count from zero; strings can be formatted with %, as in Python. The command prints its answer as JSON, quotes and all, unless -S asks for a bare string, and the example that asks your name takes it from a variable given on the command line with --ext-str",
     "SPARQL": "declarative: a query says what pattern to look for and the engine plans how to find it; values carry the types of XML Schema, and a comparison between two that cannot be compared is an error that quietly drops the row; keywords are not sensitive to case, though variables and prefixes are; a variable can be written ?n or $n; a full stop ends each pattern, and a semicolon carries its subject on to the next. There is nothing to loop with and no way to define a function, so the examples here count by listing the numbers, and greet by leaving a variable for VALUES to fill; a variable with no value is simply unbound, and UNDEF marks the gap in a table of them. They use BIND, VALUES and expressions in SELECT, all of which came with version 1.1, and are run with the sparql command of Apache Jena, which will answer a query that asks nothing of any data. The one that asks your name looks for it in the graph",
-    "Cypher": "declarative: a query draws the pattern to look for and the planner decides how to find it; dynamically typed, and the graph needs no schema, though labels sort the nodes and constraints can be laid on them; keywords are not sensitive to case, though labels, properties and variables are; a string can go in either kind of quote; lists count from zero, and + joins two lists as it joins two strings; = compares and <> is unequal; null stands for what is missing, and nearly anything worked out from a null is null. There is no way to write a function in the language itself, as those are added to the database in Java, so the example here greets by giving the name a variable with WITH; the one that counts turns a list into rows with UNWIND, and the one that asks your name takes it from a parameter, written with a dollar sign and sent along with the query"
+    "Cypher": "declarative: a query draws the pattern to look for and the planner decides how to find it; dynamically typed, and the graph needs no schema, though labels sort the nodes and constraints can be laid on them; keywords are not sensitive to case, though labels, properties and variables are; a string can go in either kind of quote; lists count from zero, and + joins two lists as it joins two strings; = compares and <> is unequal; null stands for what is missing, and nearly anything worked out from a null is null. There is no way to write a function in the language itself, as those are added to the database in Java, so the example here greets by giving the name a variable with WITH; the one that counts turns a list into rows with UNWIND, and the one that asks your name takes it from a parameter, written with a dollar sign and sent along with the query",
+    "Gremlin": "mostly imperative, since a traversal says which steps to take and in what order, though its match step takes patterns as Cypher does and leaves the order to the machine; lazy: a traversal does nothing until its results are asked for, which the console does for whatever is typed at it, putting ==> before each one; it is not a language on its own so much as one written inside another, and in the console that other is Groovy, so strings, lists, variables and closures are Groovy's. The examples here stay inside the traversal where they can: inject puts values into it in place of vertices, as and select name a value and fetch it back, choose takes one branch or the other, and math works out a sum, always as a decimal, so six sevens are 42.0. The steps that join, measure and capitalise strings came with version 3.7 in 2023. Counting is done by listing the numbers, as repeat is for going round a graph; is needs two underscores and a dot before it because Groovy has an is of its own; the function is a Groovy closure that hands back a traversal; and the one that asks your name takes it from a binding, a variable sent along with the script"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2238,7 +2246,8 @@ c 'orld';</code></pre>
     "XQuery": ["SQL"],
     "Jsonnet": ["JavaScript", "Python"],
     "SPARQL": ["SQL"],
-    "Cypher": ["SQL", "SPARQL"]
+    "Cypher": ["SQL", "SPARQL"],
+    "Gremlin": ["Groovy"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2366,7 +2375,8 @@ c 'orld';</code></pre>
     "XQuery": "(: like this :)",
     "Jsonnet": "// like this",
     "SPARQL": "# like this",
-    "Cypher": "// like this"
+    "Cypher": "// like this",
+    "Gremlin": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2534,7 +2544,8 @@ c 'orld';</code></pre>
     "XQuery": "for $i in 1 to 3 return $i",
     "Jsonnet": "[i for i in std.range(1, 3)]",
     "SPARQL": "SELECT ?i { VALUES ?i { 1 2 3 } }",
-    "Cypher": "UNWIND range(1, 3) AS i RETURN i"
+    "Cypher": "UNWIND range(1, 3) AS i RETURN i",
+    "Gremlin": "g.inject(1, 2, 3)"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2702,7 +2713,8 @@ c 'orld';</code></pre>
     "XQuery": "declare function local:greet($name) {\n    \"hello \" || $name\n};",
     "Jsonnet": "local greet(name) = \"hello \" + name;\ngreet(\"world\")",
     "SPARQL": "SELECT (CONCAT(\"hello \", ?name) AS ?greeting) {\n    VALUES ?name { \"world\" }\n}",
-    "Cypher": "WITH \"world\" AS name\nRETURN \"hello \" + name AS greeting"
+    "Cypher": "WITH \"world\" AS name\nRETURN \"hello \" + name AS greeting",
+    "Gremlin": "greet = { name -> g.inject(\"hello \").concat(name) }\ngreet(\"world\")"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2870,7 +2882,8 @@ c 'orld';</code></pre>
     "XQuery": "let $n := 10 return $n",
     "Jsonnet": "local n = 10; n",
     "SPARQL": "SELECT ?n { BIND(10 AS ?n) }",
-    "Cypher": "WITH 10 AS n RETURN n"
+    "Cypher": "WITH 10 AS n RETURN n",
+    "Gremlin": "g.inject(10).as(\"n\").select(\"n\")"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3038,7 +3051,8 @@ c 'orld';</code></pre>
     "XQuery": "let $xs := (1, 2, 3) return $xs",
     "Jsonnet": "local xs = [1, 2, 3]; xs",
     "SPARQL": "SELECT ?xs { VALUES ?xs { 1 2 3 } }",
-    "Cypher": "WITH [1, 2, 3] AS xs RETURN xs"
+    "Cypher": "WITH [1, 2, 3] AS xs RETURN xs",
+    "Gremlin": "g.inject([1, 2, 3])"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3206,7 +3220,8 @@ c 'orld';</code></pre>
     "XQuery": "if ($n > 9) then \"big\" else \"small\"",
     "Jsonnet": "if n > 9 then \"big\" else \"small\"",
     "SPARQL": "SELECT (IF(?n > 9, \"big\", \"small\") AS ?size) { BIND(10 AS ?n) }",
-    "Cypher": "WITH 10 AS n\nRETURN CASE WHEN n > 9 THEN \"big\" ELSE \"small\" END AS size"
+    "Cypher": "WITH 10 AS n\nRETURN CASE WHEN n > 9 THEN \"big\" ELSE \"small\" END AS size",
+    "Gremlin": "g.inject(10).choose(__.is(gt(9)), constant(\"big\"), constant(\"small\"))"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3374,7 +3389,8 @@ c 'orld';</code></pre>
     "XQuery": "upper-case(\"hello world\")",
     "Jsonnet": "std.asciiUpper(\"hello world\")",
     "SPARQL": "SELECT (UCASE(\"hello world\") AS ?shout) {}",
-    "Cypher": "RETURN toUpper(\"hello world\") AS shout"
+    "Cypher": "RETURN toUpper(\"hello world\") AS shout",
+    "Gremlin": "g.inject(\"hello world\").toUpper()"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3542,7 +3558,8 @@ c 'orld';</code></pre>
     "XQuery": "6 * 7",
     "Jsonnet": "6 * 7",
     "SPARQL": "SELECT (6 * 7 AS ?answer) {}",
-    "Cypher": "RETURN 6 * 7 AS answer"
+    "Cypher": "RETURN 6 * 7 AS answer",
+    "Gremlin": "g.inject(6).math(\"_ * 7\")"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3710,7 +3727,8 @@ c 'orld';</code></pre>
     "XQuery": "string-length(\"hello world\")",
     "Jsonnet": "std.length(\"hello world\")",
     "SPARQL": "SELECT (STRLEN(\"hello world\") AS ?length) {}",
-    "Cypher": "RETURN size(\"hello world\") AS length"
+    "Cypher": "RETURN size(\"hello world\") AS length",
+    "Gremlin": "g.inject(\"hello world\").length()"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3878,7 +3896,8 @@ c 'orld';</code></pre>
     "XQuery": "declare variable $name external;\n\"hello \" || $name",
     "Jsonnet": "\"hello \" + std.extVar(\"name\")",
     "SPARQL": "PREFIX foaf: <http://xmlns.com/foaf/0.1/>\nSELECT (CONCAT(\"hello \", ?name) AS ?greeting) {\n    ?you foaf:name ?name\n}",
-    "Cypher": "RETURN \"hello \" + $name AS greeting"
+    "Cypher": "RETURN \"hello \" + $name AS greeting",
+    "Gremlin": "g.inject(\"hello \").concat(name)"
   };
   var nones = {
     "Python": "None",
@@ -4046,7 +4065,8 @@ c 'orld';</code></pre>
     "XQuery": "()",
     "Jsonnet": "null",
     "SPARQL": "UNDEF",
-    "Cypher": "null"
+    "Cypher": "null",
+    "Gremlin": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4214,7 +4234,8 @@ c 'orld';</code></pre>
     "XQuery": "\"hello \" || \"world\"",
     "Jsonnet": "\"hello \" + \"world\"",
     "SPARQL": "SELECT (CONCAT(\"hello \", \"world\") AS ?greeting) {}",
-    "Cypher": "RETURN \"hello \" + \"world\" AS greeting"
+    "Cypher": "RETURN \"hello \" + \"world\" AS greeting",
+    "Gremlin": "g.inject(\"hello \").concat(\"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4345,7 +4366,8 @@ c 'orld';</code></pre>
     "XQuery": "XQuery",
     "Jsonnet": "Jsonnet",
     "SPARQL": "SPARQL",
-    "Cypher": "Cypher_(query_language)"
+    "Cypher": "Cypher_(query_language)",
+    "Gremlin": "Gremlin_(query_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -4763,7 +4785,8 @@ c 'orld';</code></pre>
   var prints = {
     "Lisp": '"hello world"',
     "Fortran": " hello world",
-    "Nix": '"hello world"'
+    "Nix": '"hello world"',
+    "Gremlin": "==>hello world"
   };
   var saids = {
     "HTML": "a browser opens, with hello world as its heading",
