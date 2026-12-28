@@ -808,7 +808,8 @@ c 'orld';</code></pre>
     ["Koka", "println(\"hello world\")"],
     ["Batch", "echo hello world"],
     ["m4", "hello world"],
-    ["Make", "hello: ; @echo hello world"]
+    ["Make", "hello: ; @echo hello world"],
+    ["Maxima", "print(\"hello world\")$"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1036,7 +1037,8 @@ c 'orld';</code></pre>
     "Koka": "koka -e hello.kk",
     "Batch": "hello.bat  # on Windows, at the command prompt",
     "m4": "m4 hello.m4",
-    "Make": "make -f hello.mk"
+    "Make": "make -f hello.mk",
+    "Maxima": "maxima --very-quiet < hello.mac"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1145,7 +1147,8 @@ c 'orld';</code></pre>
     "Koka": 2012,
     "Batch": 1981,
     "m4": 1977,
-    "Make": 1976
+    "Make": 1976,
+    "Maxima": 1982
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1357,7 +1360,8 @@ c 'orld';</code></pre>
     "Koka": "Daan Leijen, at Microsoft Research in Redmond, who brought it out in 2012 as a language that compiled to JavaScript, made to see whether the effects of a function could be written into its type and still be inferred. Handlers for those effects followed in 2016, and in 2020 he rewrote the compiler to produce C, with Perceus, the reference counting he worked out with Alex Reinking, Ningning Xie and Leonardo de Moura",
     "Batch": "Microsoft and IBM, in PC DOS 1.0, which came with the first IBM PC in August 1981: its command interpreter, COMMAND.COM, would run any file of commands whose name ended in .BAT, and little more could be put in one than the commands themselves, rem and pause. Even echo had to wait for DOS 2.0 in 1983, which brought if, for, goto and shift with it, and pipes and redirection after the manner of Unix. cmd.exe, which Therese Stowell first wrote for Windows NT in 1993, added arithmetic, blocks in brackets and subroutines over the years that followed",
     "m4": "Brian Kernighan and Dennis Ritchie, at Bell Labs, who wrote it in 1977. Ritchie had written a macro processor called M3 for a minicomputer, the AP-3, and Kernighan and P. J. Plauger had put a small one in their book Software Tools the year before; both went back to GPM, the general purpose macroprocessor Christopher Strachey described in 1965. It went out to the world with Version 7 Unix in 1979, and René Seindal wrote the GNU version, now the one most often met, in 1990",
-    "Make": "Stuart Feldman, at Bell Labs, in April 1976. Steve Johnson had come into his office cursing a morning lost to a bug he had already fixed, in a file he had forgotten to compile again; Feldman had spent the evening before on the same mistake, and by the end of the weekend there was Make. It went out with PWB/UNIX and then with Version 7 Unix in 1979, and brought him the ACM Software System Award in 2003. Richard Stallman and Roland McGrath wrote GNU Make, now the one most often met, in the late 1980s, and Paul Smith has kept it since"
+    "Make": "Stuart Feldman, at Bell Labs, in April 1976. Steve Johnson had come into his office cursing a morning lost to a bug he had already fixed, in a file he had forgotten to compile again; Feldman had spent the evening before on the same mistake, and by the end of the weekend there was Make. It went out with PWB/UNIX and then with Version 7 Unix in 1979, and brought him the ACM Software System Award in 2003. Richard Stallman and Roland McGrath wrote GNU Make, now the one most often met, in the late 1980s, and Paul Smith has kept it since",
+    "Maxima": "William Schelter, at the University of Texas at Austin, who kept it from 1982 until he died in 2001. It is a descendant of Macsyma, the computer algebra system that Carl Engelman, William Martin and Joel Moses began at MIT's Project MAC in 1968, and which grew there through the 1970s, written in Lisp. In 1982 MIT gave one copy to the US Department of Energy and licensed another to Symbolics to sell; the Department of Energy's copy was the one Schelter took up, and in 1998 he got leave to release it under the GNU General Public License. A group of volunteers has kept it since"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1511,7 +1515,8 @@ c 'orld';</code></pre>
     "Koka": "a functional language in which the type of a function says what it may do as well as what it gives back: whether it can print, throw an exception, fail to finish, or do nothing but compute. A program may also declare effects of its own and say, with a handler, what each is to mean, and out of that one mechanism come exceptions, iterators, async and await and mutable state, none of them built into the language",
     "Batch": "the command language of DOS and Windows: a file of the commands one would otherwise type at the prompt, run from the top down. What more it has was added a piece at a time over twenty years, and shows it. A variable is written between percent signs and replaced by its text before the line is read, which accounts for most of its surprises; a subroutine is a label that is called and an exit that comes back; and there is still no command to put a string into capitals, or to say how long one is",
     "m4": "a macro processor: it copies its input to its output, and whenever it meets the name of a macro it puts the macro's text there instead, and then reads that text over again in case there are more names in it. So the shortest hello world is the two words alone, with no command at all. Since a macro may take arguments, test them and call itself, that one rule is enough to compute anything, and a loop is a macro that expands into its own name until told to stop",
-    "Make": "a language for saying what is made from what. Each rule names a target, the files it depends on and the shell commands that make it, and make runs only the commands whose target is older than something it depends on. So a makefile is not read from the top down: it is a set of facts, and the order things happen in is worked out from them. Hello world has to be dressed as a target, one that is never made and so is always out of date"
+    "Make": "a language for saying what is made from what. Each rule names a target, the files it depends on and the shell commands that make it, and make runs only the commands whose target is older than something it depends on. So a makefile is not read from the top down: it is a set of facts, and the order things happen in is worked out from them. Hello world has to be dressed as a target, one that is never made and so is always out of date",
+    "Maxima": "a computer algebra system: it does mathematics in symbols as well as in numbers. A name that has been given no value stands for itself, so x + x comes back as 2 x, diff(x^2, x) as 2 x again, and a third is kept as the fraction 1/3 and not rounded off. Each statement ends with a semicolon if its answer is to be shown, or with a dollar sign if it is not; a colon gives a name a value, and the equals sign is left free to write equations with"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1665,7 +1670,8 @@ c 'orld';</code></pre>
     "Koka": "research on effects and on memory, more than programs in daily use: the papers on effect handlers and on Perceus were worked out in it, and in-place updates of functional data, which its authors call functional but in-place, were first shown in it; and mimalloc, Microsoft's memory allocator, now used far more widely than the language, which was first written for the run-time systems of Koka and Lean",
     "Batch": "AUTOEXEC.BAT, which every DOS machine ran as it started and every owner learned to edit; the install, build and logon scripts of Windows ever since; and the .bat and .cmd files that still lie in most software projects built on Windows, beside the shell scripts that do the same job everywhere else",
     "m4": "Autoconf, where it turns a configure.ac into the configure script that most free software is built with; sendmail, whose configuration file is so hard to write that it is generated from a short file of m4 macros; Bison, which builds its parsers out of m4 skeletons; and every Unix since 1979, where it is still asked for by name in the POSIX standard",
-    "Make": "nearly every C and C++ project since, the Linux kernel among them, whose build is some of the most elaborate make ever written; the makefiles that Automake and CMake write so that nobody has to; and, of late, the top of projects in every other language, where a Makefile is kept as a list of the commands worth remembering"
+    "Make": "nearly every C and C++ project since, the Linux kernel among them, whose build is some of the most elaborate make ever written; the makefiles that Automake and CMake write so that nobody has to; and, of late, the top of projects in every other language, where a Makefile is kept as a list of the commands worth remembering",
+    "Maxima": "universities and schools, where it does the algebra and calculus that would otherwise want a licence for Mathematica or Maple; wxMaxima, the notebook most people use it through; SageMath, which hands it much of its symbolic calculus; and STACK, a system for setting and marking mathematics questions online, which uses it to tell whether a student's answer is equal to the right one"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1819,7 +1825,8 @@ c 'orld';</code></pre>
     "Koka": "kōka, 効果, the Japanese word for an effect",
     "Batch": "batch processing, the running of a set of jobs one after another with nobody at the keyboard; a batch file ends in .bat, or in .cmd since Windows NT",
     "m4": "macro, a word that is an m and four more letters, and the number after M3, the macro processor Dennis Ritchie had written before it; it is written without a capital, as the command is typed",
-    "Make": "what it does, and what is typed to do it: make, and then the thing to be made; a file of its rules is a makefile"
+    "Make": "what it does, and what is typed to do it: make, and then the thing to be made; a file of its rules is a makefile",
+    "Maxima": "Macsyma, with the letters moved about, since that name was a trademark and stayed with the version that was sold; Macsyma itself was Project MAC's SYmbolic MAnipulator"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1973,7 +1980,8 @@ c 'orld';</code></pre>
     "Koka": "statically and strongly typed, with the types inferred and the effects of each function, such as console, exn and div, carried in its type; strict; x.f is only another way of writing f(x), and a name may have dashes in it, as to-upper does; blocks are marked by indentation; compiled to C and from there to machine code, with memory kept by reference counts worked out at compile time instead of by a garbage collector",
     "Batch": "untyped, in that every variable holds a string of text, though set /a will do whole-number arithmetic on one that looks like a number; capital and small letters are the same in commands and in names; interpreted by cmd.exe, which goes back to the file for each line in turn, so that a script can be changed while it runs; on Windows only",
     "m4": "untyped, with nothing but text: a number is a string of digits that eval and incr will do whole-number arithmetic on; a string is quoted with a grave accent before it and an apostrophe after, and each quoting holds off one round of expansion, which is where most of its difficulty lies; there are no loops, only ifelse and recursion; interpreted, in a single pass over its input",
-    "Make": "declarative, with rules in place of statements; its variables are macros that hold text and nothing else, expanded each time they are used, or once and for all if set with :=; it has next to no arithmetic and little to do to a string, and hands such work to the shell, as several of the examples here do with $(shell); the commands of a rule must begin with a tab and not with spaces, a choice Feldman soon regretted and could not undo, having a dozen users by then; interpreted. The examples are written for GNU Make"
+    "Make": "declarative, with rules in place of statements; its variables are macros that hold text and nothing else, expanded each time they are used, or once and for all if set with :=; it has next to no arithmetic and little to do to a string, and hands such work to the shell, as several of the examples here do with $(shell); the commands of a rule must begin with a tab and not with spaces, a choice Feldman soon regretted and could not undo, having a dozen users by then; interpreted. The examples are written for GNU Make",
+    "Maxima": "dynamically typed, and interpreted, though a function can be translated into Lisp and compiled; whole numbers are as long as they need to be and fractions are exact; an expression is a tree that can be taken apart and put together like any other value; it is written in Common Lisp, which is never far below the surface: a name that begins with a question mark is a Lisp name, as in the example here that reads a line"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2111,7 +2119,8 @@ c 'orld';</code></pre>
     "Agda": ["Haskell"],
     "Oz": ["Prolog","Erlang","Lisp"],
     "Koka": ["Haskell","ML","JavaScript"],
-    "Batch": ["Shell"]
+    "Batch": ["Shell"],
+    "Maxima": ["Lisp", "ALGOL"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2225,7 +2234,8 @@ c 'orld';</code></pre>
     "Koka": "// like this",
     "Batch": "rem like this",
     "m4": "dnl like this",
-    "Make": "# like this"
+    "Make": "# like this",
+    "Maxima": "/* like this */"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2379,7 +2389,8 @@ c 'orld';</code></pre>
     "Koka": "for(1, 3) fn(i) println(i)",
     "Batch": "for /L %%i in (1,1,3) do echo %%i",
     "m4": "define(`loop', `$1\nifelse($1, $2, , `loop(incr($1), $2)')')dnl\nloop(1, 3)",
-    "Make": "$(foreach i,1 2 3,$(info $(i)))"
+    "Make": "$(foreach i,1 2 3,$(info $(i)))",
+    "Maxima": "for i thru 3 do print(i)$"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2533,7 +2544,8 @@ c 'orld';</code></pre>
     "Koka": "fun greet(name : string) : console ()\n  println(\"hello \" ++ name)",
     "Batch": ":greet\necho hello %~1\nexit /b",
     "m4": "define(`greet', `hello $1')",
-    "Make": "greet = $(info hello $(1))"
+    "Make": "greet = $(info hello $(1))",
+    "Maxima": "greet(name) := print(\"hello\", name)$"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2687,7 +2699,8 @@ c 'orld';</code></pre>
     "Koka": "val n = 10",
     "Batch": "set n=10",
     "m4": "define(`n', 10)",
-    "Make": "n := 10"
+    "Make": "n := 10",
+    "Maxima": "n: 10$"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2841,7 +2854,8 @@ c 'orld';</code></pre>
     "Koka": "val xs = [1, 2, 3]",
     "Batch": "set xs=1 2 3",
     "m4": "define(`xs', `1, 2, 3')",
-    "Make": "xs := 1 2 3"
+    "Make": "xs := 1 2 3",
+    "Maxima": "xs: [1, 2, 3]$"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2995,7 +3009,8 @@ c 'orld';</code></pre>
     "Koka": "println(if n > 9 then \"big\" else \"small\")",
     "Batch": "if %n% gtr 9 (echo big) else (echo small)",
     "m4": "ifelse(eval(n > 9), 1, big, small)",
-    "Make": "$(info $(shell [ $(n) -gt 9 ] && echo big || echo small))"
+    "Make": "$(info $(shell [ $(n) -gt 9 ] && echo big || echo small))",
+    "Maxima": "print(if n > 9 then \"big\" else \"small\")$"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3149,7 +3164,8 @@ c 'orld';</code></pre>
     "Koka": "println(\"hello world\".to-upper)",
     "Batch": "set s=hello world\nfor %%c in (D E H L O R W) do call set s=%%s:%%c=%%c%%\necho %s%",
     "m4": "translit(`hello world', `a-z', `A-Z')",
-    "Make": "$(info $(shell echo hello world | tr a-z A-Z))"
+    "Make": "$(info $(shell echo hello world | tr a-z A-Z))",
+    "Maxima": "print(supcase(\"hello world\"))$"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3303,7 +3319,8 @@ c 'orld';</code></pre>
     "Koka": "println(6 * 7)",
     "Batch": "set /a x=6*7\necho %x%",
     "m4": "eval(6 * 7)",
-    "Make": "$(info $(shell echo $$((6 * 7))))"
+    "Make": "$(info $(shell echo $$((6 * 7))))",
+    "Maxima": "print(6 * 7)$"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3457,7 +3474,8 @@ c 'orld';</code></pre>
     "Koka": "println(\"hello world\".count)",
     "Batch": "set s=hello world\nset n=0\n:count\nif defined s set s=%s:~1%& set /a n+=1 & goto count\necho %n%",
     "m4": "len(`hello world')",
-    "Make": "$(info $(shell s=\"hello world\"; echo $${#s}))"
+    "Make": "$(info $(shell s=\"hello world\"; echo $${#s}))",
+    "Maxima": "print(slength(\"hello world\"))$"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3611,7 +3629,8 @@ c 'orld';</code></pre>
     "Koka": "import std/os/readline\n\nfun main()\n  println(\"hello \" ++ readline())",
     "Batch": "set /p name=\necho hello %name%",
     "m4": "hello include(`/dev/stdin')",
-    "Make": "$(info hello $(shell head -n 1))"
+    "Make": "$(info hello $(shell head -n 1))",
+    "Maxima": "print(\"hello\", readline(?\\*standard\\-input\\*))$"
   };
   var nones = {
     "Python": "None",
@@ -3765,7 +3784,8 @@ c 'orld';</code></pre>
     "Koka": "Nothing",
     "Batch": "set x=",
     "m4": "`'",
-    "Make": "x :="
+    "Make": "x :=",
+    "Maxima": "false"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3919,7 +3939,8 @@ c 'orld';</code></pre>
     "Koka": "println(\"hello \" ++ \"world\")",
     "Batch": "set \"a=hello \"\nset \"b=world\"\necho %a%%b%",
     "m4": "define(`a', `hello ')define(`b', `world')dnl\na`'b",
-    "Make": "a := hello\nb := world\n$(info $(a) $(b))"
+    "Make": "a := hello\nb := world\n$(info $(a) $(b))",
+    "Maxima": "print(sconcat(\"hello \", \"world\"))$"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4036,7 +4057,8 @@ c 'orld';</code></pre>
     "Koka": "Koka_(programming_language)",
     "Batch": "Batch_file",
     "m4": "M4_(computer_language)",
-    "Make": "Make_(software)"
+    "Make": "Make_(software)",
+    "Maxima": "Maxima_(software)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
