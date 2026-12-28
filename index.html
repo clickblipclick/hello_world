@@ -820,7 +820,8 @@ c 'orld';</code></pre>
     ["ColdFusion", "<cfoutput>hello world</cfoutput>"],
     ["XSLT", "<xsl:template match=\"/\">hello world</xsl:template>"],
     ["XQuery", "\"hello world\""],
-    ["Jsonnet", "\"hello world\""]
+    ["Jsonnet", "\"hello world\""],
+    ["SPARQL", "SELECT (\"hello world\" AS ?hello) {}"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1062,7 +1063,8 @@ c 'orld';</code></pre>
     "ColdFusion": "box hello.cfm",
     "XSLT": "xsltproc hello.xsl hello.xsl",
     "XQuery": "basex hello.xq",
-    "Jsonnet": "jsonnet -S hello.jsonnet"
+    "Jsonnet": "jsonnet -S hello.jsonnet",
+    "SPARQL": "sparql --query hello.rq"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1183,7 +1185,8 @@ c 'orld';</code></pre>
     "ColdFusion": 1995,
     "XSLT": 1999,
     "XQuery": 2007,
-    "Jsonnet": 2014
+    "Jsonnet": 2014,
+    "SPARQL": 2008
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1409,7 +1412,8 @@ c 'orld';</code></pre>
     "ColdFusion": "J.J. Allaire, who wrote it in Minnesota and, with his brother Jeremy, founded the Allaire Corporation to sell it; version 1.0 came out in July 1995. He wanted people who could write a web page, but were not programmers, to be able to put a database behind one, so he made the language out of tags that sit among the HTML. Allaire moved to Massachusetts, and in 2001 was bought by Macromedia, which rebuilt the server on Java the next year; Adobe bought Macromedia in 2005 and has sold ColdFusion since. Lucee, a free engine for the same language, descends from Railo, which a Swiss company opened in 2008",
     "XSLT": "James Clark, who edited it for the World Wide Web Consortium, whose working group on XSL was set up in 1998, after Microsoft, Inso and ArborText had sent in a proposal the August before. Clark had written Jade, the best-known implementation of DSSSL, the stylesheet language of SGML, whose programs were written in a dialect of Scheme; XSL was to do the same work for XML, and in XML's own syntax. The part that rearranges a document was split from the part that lays out pages, and became a Recommendation on 16 November 1999, the same day as XPath, the small language it uses to point at the parts of a document. Michael Kay, who wrote the Saxon processor, edited version 2.0 of 2007 and version 3.0 of 2017",
     "XQuery": "a working group of the World Wide Web Consortium, set up in 1999 after a workshop on query languages for XML in Boston the December before. It began from Quilt, a language that Don Chamberlin, Jonathan Robie and Daniela Florescu put forward in 2000, taking its paths from XPath and XQL and its clauses from SQL, which Chamberlin had designed with Raymond Boyce at IBM a quarter of a century earlier. The first draft came out in 2001 and the Recommendation on 23 January 2007, the same day as XSLT 2.0 and XPath 2.0, with which it shares its types and its library of functions; its editors were Scott Boag, Chamberlin, Mary Fernández, Florescu, Robie and Jérôme Siméon. Version 3.0 followed in 2014 and version 3.1, which added maps and arrays so that it could handle JSON, in 2017",
-    "Jsonnet": "Dave Cunningham, at Google, which released it as open source in August 2014. It grew out of the configuration languages Google used inside the company, written to describe the thousands of jobs that run in its data centres, and kept what had worked in them while making the rules simple enough to write down exactly. The first interpreter was written in C++; a second, in Go, is now the one most people run, and Databricks wrote a third in Scala, called sjsonnet, when its own configuration grew too slow to build"
+    "Jsonnet": "Dave Cunningham, at Google, which released it as open source in August 2014. It grew out of the configuration languages Google used inside the company, written to describe the thousands of jobs that run in its data centres, and kept what had worked in them while making the rules simple enough to write down exactly. The first interpreter was written in C++; a second, in Go, is now the one most people run, and Databricks wrote a third in Scala, called sjsonnet, when its own configuration grew too slow to build",
+    "SPARQL": "the RDF Data Access Working Group of the World Wide Web Consortium, set up in February 2004 to give the Semantic Web a query language. Eric Prud'hommeaux, of the W3C, and Andy Seaborne, of Hewlett-Packard's laboratories in Bristol, edited it. It drew most on RDQL, which Seaborne had written for the Jena toolkit, and which came down in turn from SquishQL and from the query language of R. V. Guha's rdfDB. It became a Recommendation on 15 January 2008. Version 1.1, of 21 March 2013, added sums and counts over groups, queries inside queries, paths of any length through the graph, and a second language, SPARQL Update, for changing the data as well as reading it"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1575,7 +1579,8 @@ c 'orld';</code></pre>
     "ColdFusion": "one of the first languages made for building web pages out of a database. A page is HTML with tags of its own mixed in, each beginning with cf: cfquery sends SQL to a database, cfloop repeats what lies inside it, and cfoutput prints, filling in whatever is written between two pound signs. The server works through the tags and sends on the HTML that is left. A second syntax, CFScript, came in 1998 and looks like JavaScript, and whole programs are now written in that",
     "XSLT": "a language for turning one XML document into another, or into HTML or plain text. A program is called a stylesheet, and is itself XML: a set of template rules, each with a pattern that says which nodes of the document it is for and a body that says what to write in their place. The processor walks the tree of the document and, at each node, applies the rule that fits it best, so the order of the rules in the file does not matter. The patterns and the sums are written in XPath, a second language that lives inside the attributes",
     "XQuery": "a language for asking questions of XML, as SQL asks them of tables. Its centre is the FLWOR expression, said as flower and named for its clauses: for goes through a sequence, let gives a name to a value, where keeps some and drops the rest, order by sorts them, and return says what to make of each. Every XPath 2.0 expression is an XQuery already, so a path picks nodes out of a document, and new XML is made by writing it out, with braces around the parts to be worked out. There are no statements: a program is one expression, and its value is the answer",
-    "Jsonnet": "a language for writing configuration, whose programs come to a JSON document and nothing else. Every JSON file is already a Jsonnet program that gives itself back, and the language adds what JSON lacks: comments, variables, functions, sums, conditions, and imports that let one file build on another. Objects can be added together, the one on the right overriding the fields of the one on the left, and a field can look at the rest of its object through self or at the object beneath it through super, so a large configuration is written as a small change to a shared one"
+    "Jsonnet": "a language for writing configuration, whose programs come to a JSON document and nothing else. Every JSON file is already a Jsonnet program that gives itself back, and the language adds what JSON lacks: comments, variables, functions, sums, conditions, and imports that let one file build on another. Objects can be added together, the one on the right overriding the fields of the one on the left, and a field can look at the rest of its object through self or at the object beneath it through super, so a large configuration is written as a small change to a shared one",
+    "SPARQL": "the query language of RDF, in which data is not a table but a graph: a heap of statements of three parts each, a subject, a predicate and an object, with the things named by web addresses. A query is a pattern drawn in the same three-part shape, with variables, marked by a question mark, standing where the unknowns are, and the answer is every way the pattern can be laid over the graph. SELECT gives the answers back as a table, ASK says only whether there are any, and CONSTRUCT builds a new graph out of them. It is a protocol as well as a language, so a query can be sent to an endpoint anywhere on the web"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1741,7 +1746,8 @@ c 'orld';</code></pre>
     "ColdFusion": "the first years of MySpace, which was built in it; the websites and intranets of governments, universities and large companies, a good many of them still running; Lucee and CommandBox, free tools that run it without Adobe's licence; and the history of the web, as the thing that let a small shop have a catalogue online in 1996",
     "XSLT": "publishing, where the DocBook stylesheets that Norman Walsh began turn books and manuals into web pages and print, and where DITA, TEI and JATS, the format of scientific journals, are handled the same way; Internet Explorer 5, which shipped a processor in March 1999, before the standard was finished; libxslt, which Daniel Veillard wrote for GNOME, and Saxon and Xalan, written in Java; and Schematron, a way of checking documents whose rules are themselves turned into XSLT to be run",
     "XQuery": "databases made for XML, among them MarkLogic, BaseX and eXist-db, and the Saxon processor that also runs XSLT; the large relational databases, where Oracle, Db2 and SQL Server let a query written in it reach inside a column of XML from SQL; publishers and newsrooms that keep their articles as XML; and the digital humanities, where editions of letters, manuscripts and dictionaries marked up in TEI are stored and served by it",
-    "Jsonnet": "Kubernetes, whose long YAML files it is most often used to generate: ksonnet, from Heptio, did so from 2017 until it was given up in 2019, and Tanka, from Grafana Labs, does so now; Grafonnet, a library for writing Grafana dashboards as code, and kube-prometheus, which sets up monitoring for a whole cluster; and Databricks, which builds the configuration of its cloud service with it"
+    "Jsonnet": "Kubernetes, whose long YAML files it is most often used to generate: ksonnet, from Heptio, did so from 2017 until it was given up in 2019, and Tanka, from Grafana Labs, does so now; Grafonnet, a library for writing Grafana dashboards as code, and kube-prometheus, which sets up monitoring for a whole cluster; and Databricks, which builds the configuration of its cloud service with it",
+    "SPARQL": "Wikidata, whose query service lets anyone ask it for, say, every painting of a cat or every mayor born in the town they govern; DBpedia, which has kept the facts in Wikipedia's boxes behind an endpoint since 2007; Apache Jena, Virtuoso, GraphDB, Blazegraph and Amazon Neptune, databases that answer it; the open data of governments, libraries and museums; and the life sciences, where UniProt publishes what is known of proteins as billions of statements"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1907,7 +1913,8 @@ c 'orld';</code></pre>
     "ColdFusion": "cold fusion, nuclear fusion at room temperature, which two chemists in Utah had announced in 1989 and nobody else could repeat. The language itself is properly CFML, the ColdFusion Markup Language, and ColdFusion is Adobe's server that runs it; it was at first called DBML, the Database Markup Language",
     "XSLT": "Extensible Stylesheet Language Transformations. The stylesheet language XSL was split in three, into XSLT, XPath and XSL-FO, a vocabulary for laying out pages, and of the three this is the one most people came to mean by XSL",
     "XQuery": "XML Query, the name of the working group that made it, cut down so as to sit beside SQL. Quilt, its forerunner, was so called because it was stitched together from pieces of other languages, and because it was meant to join up data from different sources",
-    "Jsonnet": "JSON and sonnet run together, and said jay sonnet"
+    "Jsonnet": "JSON and sonnet run together, and said jay sonnet",
+    "SPARQL": "SPARQL Protocol and RDF Query Language, an abbreviation whose first letter stands for the whole of itself; it is said sparkle"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2073,7 +2080,8 @@ c 'orld';</code></pre>
     "ColdFusion": "dynamically typed, and since 2002 compiled to bytecode for the JVM, each page the first time it is asked for; names are not sensitive to case; arrays count from one; comparisons can be spelled as words, gt and lt and eq, since the angle brackets are busy being tags; & joins two strings; a comment has three dashes where HTML's has two, and is not sent to the browser. For years it had no null of its own, and an empty string or a missing key stood in for one. It is a language for web pages, so the example here that asks your name takes it from the address of the page",
     "XSLT": "declarative, and functional in that nothing has a side effect: a variable is given its value once and cannot be changed, so there is no counting loop, and the example here counts by having a template call itself; XPath 1.0 has four types, the node-set, the string, the number and the boolean, and every number is a floating-point one; positions count from one; a less-than sign in an expression has to be written &lt;, since the program is XML; version 1.0 has no function to change case, so translate swaps the letters one for one; there are no lists, only sets of nodes, and the empty set is commonly written /.., the parent of the root, which has none. The examples here are in version 1.0, which is what xsltproc runs, and the one that asks your name takes it from a name element in the document it is given",
     "XQuery": "functional and declarative, with nothing that can be changed once made; typed with the types of XML Schema, and checked before it runs if the processor chooses to, which the standard leaves optional; every value is a sequence, one item is the same thing as a sequence of one, and sequences do not nest, so (1, (2, 3)) is (1, 2, 3); positions count from one; = asks whether any item on one side equals any on the other, so (1, 2) = (2, 3) is true, and eq is the comparison for single values; there is no null, and the empty sequence () stands in for it. The examples here use ||, which joins strings and came with version 3.0, and the one that asks your name declares a variable for whoever runs the query to fill in",
-    "Jsonnet": "purely functional, dynamically typed and lazy, so that a field is worked out only if the answer needs it; hermetic, in that a program can read the files it imports and nothing else, and comes to the same result wherever it runs; object-oriented without classes, as objects inherit from one another by being added with +, and a field marked :: is hidden from the output; positions count from zero; strings can be formatted with %, as in Python. The command prints its answer as JSON, quotes and all, unless -S asks for a bare string, and the example that asks your name takes it from a variable given on the command line with --ext-str"
+    "Jsonnet": "purely functional, dynamically typed and lazy, so that a field is worked out only if the answer needs it; hermetic, in that a program can read the files it imports and nothing else, and comes to the same result wherever it runs; object-oriented without classes, as objects inherit from one another by being added with +, and a field marked :: is hidden from the output; positions count from zero; strings can be formatted with %, as in Python. The command prints its answer as JSON, quotes and all, unless -S asks for a bare string, and the example that asks your name takes it from a variable given on the command line with --ext-str",
+    "SPARQL": "declarative: a query says what pattern to look for and the engine plans how to find it; values carry the types of XML Schema, and a comparison between two that cannot be compared is an error that quietly drops the row; keywords are not sensitive to case, though variables and prefixes are; a variable can be written ?n or $n; a full stop ends each pattern, and a semicolon carries its subject on to the next. There is nothing to loop with and no way to define a function, so the examples here count by listing the numbers, and greet by leaving a variable for VALUES to fill; a variable with no value is simply unbound, and UNDEF marks the gap in a table of them. They use BIND, VALUES and expressions in SELECT, all of which came with version 1.1, and are run with the sparql command of Apache Jena, which will answer a query that asks nothing of any data. The one that asks your name looks for it in the graph"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2220,7 +2228,8 @@ c 'orld';</code></pre>
     "ColdFusion": ["HTML", "JavaScript"],
     "XSLT": ["Scheme"],
     "XQuery": ["SQL"],
-    "Jsonnet": ["JavaScript", "Python"]
+    "Jsonnet": ["JavaScript", "Python"],
+    "SPARQL": ["SQL"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2346,7 +2355,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<!--- like this --->",
     "XSLT": "<!-- like this -->",
     "XQuery": "(: like this :)",
-    "Jsonnet": "// like this"
+    "Jsonnet": "// like this",
+    "SPARQL": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2512,7 +2522,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<cfloop from=\"1\" to=\"3\" index=\"i\"><cfoutput>#i#</cfoutput></cfloop>",
     "XSLT": "<xsl:template name=\"count\">\n    <xsl:param name=\"i\" select=\"1\"/>\n    <xsl:if test=\"$i &lt;= 3\">\n        <xsl:value-of select=\"$i\"/>\n        <xsl:text>&#10;</xsl:text>\n        <xsl:call-template name=\"count\">\n            <xsl:with-param name=\"i\" select=\"$i + 1\"/>\n        </xsl:call-template>\n    </xsl:if>\n</xsl:template>",
     "XQuery": "for $i in 1 to 3 return $i",
-    "Jsonnet": "[i for i in std.range(1, 3)]"
+    "Jsonnet": "[i for i in std.range(1, 3)]",
+    "SPARQL": "SELECT ?i { VALUES ?i { 1 2 3 } }"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2678,7 +2689,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<cffunction name=\"greet\">\n    <cfargument name=\"name\">\n    <cfoutput>hello #name#</cfoutput>\n</cffunction>",
     "XSLT": "<xsl:template name=\"greet\">\n    <xsl:param name=\"name\"/>\n    <xsl:value-of select=\"concat('hello ', $name)\"/>\n</xsl:template>",
     "XQuery": "declare function local:greet($name) {\n    \"hello \" || $name\n};",
-    "Jsonnet": "local greet(name) = \"hello \" + name;\ngreet(\"world\")"
+    "Jsonnet": "local greet(name) = \"hello \" + name;\ngreet(\"world\")",
+    "SPARQL": "SELECT (CONCAT(\"hello \", ?name) AS ?greeting) {\n    VALUES ?name { \"world\" }\n}"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2844,7 +2856,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<cfset n = 10>",
     "XSLT": "<xsl:variable name=\"n\" select=\"10\"/>",
     "XQuery": "let $n := 10 return $n",
-    "Jsonnet": "local n = 10; n"
+    "Jsonnet": "local n = 10; n",
+    "SPARQL": "SELECT ?n { BIND(10 AS ?n) }"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3010,7 +3023,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<cfset xs = [1, 2, 3]>",
     "XSLT": "<xsl:variable name=\"xs\"><x>1</x><x>2</x><x>3</x></xsl:variable>",
     "XQuery": "let $xs := (1, 2, 3) return $xs",
-    "Jsonnet": "local xs = [1, 2, 3]; xs"
+    "Jsonnet": "local xs = [1, 2, 3]; xs",
+    "SPARQL": "SELECT ?xs { VALUES ?xs { 1 2 3 } }"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3176,7 +3190,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<cfoutput>#n gt 9 ? \"big\" : \"small\"#</cfoutput>",
     "XSLT": "<xsl:choose>\n    <xsl:when test=\"$n > 9\">big</xsl:when>\n    <xsl:otherwise>small</xsl:otherwise>\n</xsl:choose>",
     "XQuery": "if ($n > 9) then \"big\" else \"small\"",
-    "Jsonnet": "if n > 9 then \"big\" else \"small\""
+    "Jsonnet": "if n > 9 then \"big\" else \"small\"",
+    "SPARQL": "SELECT (IF(?n > 9, \"big\", \"small\") AS ?size) { BIND(10 AS ?n) }"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3342,7 +3357,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<cfoutput>#ucase(\"hello world\")#</cfoutput>",
     "XSLT": "<xsl:value-of select=\"translate('hello world', 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')\"/>",
     "XQuery": "upper-case(\"hello world\")",
-    "Jsonnet": "std.asciiUpper(\"hello world\")"
+    "Jsonnet": "std.asciiUpper(\"hello world\")",
+    "SPARQL": "SELECT (UCASE(\"hello world\") AS ?shout) {}"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3508,7 +3524,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<cfoutput>#6 * 7#</cfoutput>",
     "XSLT": "<xsl:value-of select=\"6 * 7\"/>",
     "XQuery": "6 * 7",
-    "Jsonnet": "6 * 7"
+    "Jsonnet": "6 * 7",
+    "SPARQL": "SELECT (6 * 7 AS ?answer) {}"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3674,7 +3691,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<cfoutput>#len(\"hello world\")#</cfoutput>",
     "XSLT": "<xsl:value-of select=\"string-length('hello world')\"/>",
     "XQuery": "string-length(\"hello world\")",
-    "Jsonnet": "std.length(\"hello world\")"
+    "Jsonnet": "std.length(\"hello world\")",
+    "SPARQL": "SELECT (STRLEN(\"hello world\") AS ?length) {}"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3840,7 +3858,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<cfoutput>hello #url.name#</cfoutput>",
     "XSLT": "<xsl:template match=\"name\">hello <xsl:value-of select=\".\"/></xsl:template>",
     "XQuery": "declare variable $name external;\n\"hello \" || $name",
-    "Jsonnet": "\"hello \" + std.extVar(\"name\")"
+    "Jsonnet": "\"hello \" + std.extVar(\"name\")",
+    "SPARQL": "PREFIX foaf: <http://xmlns.com/foaf/0.1/>\nSELECT (CONCAT(\"hello \", ?name) AS ?greeting) {\n    ?you foaf:name ?name\n}"
   };
   var nones = {
     "Python": "None",
@@ -4006,7 +4025,8 @@ c 'orld';</code></pre>
     "ColdFusion": "javaCast(\"null\", \"\")",
     "XSLT": "/..",
     "XQuery": "()",
-    "Jsonnet": "null"
+    "Jsonnet": "null",
+    "SPARQL": "UNDEF"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4172,7 +4192,8 @@ c 'orld';</code></pre>
     "ColdFusion": "<cfoutput>#\"hello \" & \"world\"#</cfoutput>",
     "XSLT": "<xsl:value-of select=\"concat('hello ', 'world')\"/>",
     "XQuery": "\"hello \" || \"world\"",
-    "Jsonnet": "\"hello \" + \"world\""
+    "Jsonnet": "\"hello \" + \"world\"",
+    "SPARQL": "SELECT (CONCAT(\"hello \", \"world\") AS ?greeting) {}"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4301,7 +4322,8 @@ c 'orld';</code></pre>
     "ColdFusion": "ColdFusion_Markup_Language",
     "XSLT": "XSLT",
     "XQuery": "XQuery",
-    "Jsonnet": "Jsonnet"
+    "Jsonnet": "Jsonnet",
+    "SPARQL": "SPARQL"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -4733,7 +4755,8 @@ c 'orld';</code></pre>
     "Elm": "index.html, a web page that says hello world",
     "SAS": "the SAS log, with hello world on a line of its own among the notes",
     "Solidity": "a long row of hexadecimal, the contract as bytecode for the Ethereum Virtual Machine; once it is deployed, anyone who calls greeting() on it is handed hello world",
-    "dBASE": "the dBASE screen, with hello world on the line below the dot prompt"
+    "dBASE": "the dBASE screen, with hello world on the line below the dot prompt",
+    "SPARQL": "a table of one row and one column, headed hello, with \"hello world\" in it"
   };
   function printed(name) {
     var samp = document.createElement("samp");
