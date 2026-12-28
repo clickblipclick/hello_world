@@ -804,7 +804,8 @@ c 'orld';</code></pre>
     ["Clean", "fwrites \"hello world\\n\" console"],
     ["dBASE", "? \"hello world\""],
     ["Agda", "main = run (putStrLn \"hello world\")"],
-    ["Oz", "{System.showInfo \"hello world\"}"]
+    ["Oz", "{System.showInfo \"hello world\"}"],
+    ["Koka", "println(\"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -875,7 +876,8 @@ c 'orld';</code></pre>
     "Mercury": ":- module hello.\n:- interface.\n:- import_module io.\n\n:- pred main(io::di, io::uo) is det.\n\n:- implementation.\n\nmain(!IO) :-\n    io.write_string(\"hello world\\n\", !IO).",
     "Clean": "module hello\n\nimport StdEnv\n\nStart :: *World -> *World\nStart world\n    # (console, world) = stdio world\n    # console = fwrites \"hello world\\n\" console\n    # (ok, world) = fclose console world\n    = world",
     "Agda": "module hello where\n\nopen import IO\n\nmain : Main\nmain = run (putStrLn \"hello world\")",
-    "Oz": "functor\nimport\n   System\n   Application\ndefine\n   {System.showInfo \"hello world\"}\n   {Application.exit 0}\nend"
+    "Oz": "functor\nimport\n   System\n   Application\ndefine\n   {System.showInfo \"hello world\"}\n   {Application.exit 0}\nend",
+    "Koka": "fun main()\n  println(\"hello world\")"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1025,7 +1027,8 @@ c 'orld';</code></pre>
     "Clean": "clm -nt hello -o hello && ./hello  # from hello.icl",
     "dBASE": "# save it as hello.prg, then type DO hello at the dot prompt",
     "Agda": "agda --compile hello.agda && ./hello",
-    "Oz": "ozc -c hello.oz && ozengine hello.ozf"
+    "Oz": "ozc -c hello.oz && ozengine hello.ozf",
+    "Koka": "koka -e hello.kk"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1130,7 +1133,8 @@ c 'orld';</code></pre>
     "Clean": 1987,
     "dBASE": 1979,
     "Agda": 2007,
-    "Oz": 1991
+    "Oz": 1991,
+    "Koka": 2012
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1337,7 +1341,8 @@ c 'orld';</code></pre>
     "Clean": "Rinus Plasmeijer and Marko van Eekelen, with their research group at the Catholic University of Nijmegen in the Netherlands, now Radboud University, where it began in 1987 as the bare core of Lean, an experimental language for rewriting graphs, meant for other compilers to translate into; it grew into a language to be written by hand, took on its uniqueness types in the 1990s, and since version 2.0 in 2001 its compiler has been written in Clean",
     "dBASE": "Wayne Ratliff, a programmer at the Jet Propulsion Laboratory in California, who wrote it at home in 1978, in assembly language on a kit computer, to work out the odds in the office football pool; he modelled it on JPLDIS, a database system the laboratory ran on its mainframe, called it Vulcan, and sold it by mail from 1979. George Tate and Hal Lashlee of Ashton-Tate took it on in 1980 and renamed it dBASE II, and Borland bought the company in 1991",
     "Agda": "Ulf Norell, at Chalmers University of Technology in Gothenburg, who designed and wrote it for the doctoral thesis he defended in 2007, Towards a Practical Programming Language Based on Dependent Type Theory. It is properly Agda 2: the first Agda was a proof editor that Catarina Coquand wrote at Chalmers in 1999, the latest of a line of them made there since the 1980s on the type theory of Per Martin-Löf. Andreas Abel, Nils Anders Danielsson and Jesper Cockx are among those who have kept it since",
-    "Oz": "Gert Smolka and his students at Saarland University and the German Research Centre for Artificial Intelligence in Saarbrücken, where it began in 1991. Seif Haridi's group at the Swedish Institute of Computer Science and Peter Van Roy's at the Université catholique de Louvain joined them in the Mozart Consortium, which brought out the Mozart system that runs it in 1999"
+    "Oz": "Gert Smolka and his students at Saarland University and the German Research Centre for Artificial Intelligence in Saarbrücken, where it began in 1991. Seif Haridi's group at the Swedish Institute of Computer Science and Peter Van Roy's at the Université catholique de Louvain joined them in the Mozart Consortium, which brought out the Mozart system that runs it in 1999",
+    "Koka": "Daan Leijen, at Microsoft Research in Redmond, who brought it out in 2012 as a language that compiled to JavaScript, made to see whether the effects of a function could be written into its type and still be inferred. Handlers for those effects followed in 2016, and in 2020 he rewrote the compiler to produce C, with Perceus, the reference counting he worked out with Alex Reinking, Ningning Xie and Leonardo de Moura"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1487,7 +1492,8 @@ c 'orld';</code></pre>
     "Clean": "a lazy, purely functional language, close kin to Miranda and Haskell, that takes a road of its own to the outside world. A value whose type is marked unique is known to be held in one place only, so a function that is handed it may change it where it lies, or use it up; the world itself is such a value, passed to the program at Start and handed back at the end, and a file or an array can be updated in place without the language ceasing to be pure",
     "dBASE": "a language with a database under it, for the first small computers. USE opens a file of records, and the commands that follow work on it: LIST shows the records, LOCATE finds one, REPLACE changes a field, APPEND adds a row, and any of them can be held to the records that meet a condition. Each can be typed on its own at a prompt that is nothing but a dot, or a run of them saved in a file and set going with DO, which is how people who kept the books found they had become programmers",
     "Agda": "a language with dependent types that is a proof assistant as well. A type may speak of values, so it can say that a list has three things in it, or that two numbers are equal; a statement of mathematics is written as a type, and a program of that type is its proof. Nothing is proved by tactics: the proof is written out as an ordinary function, with holes left where it is not yet known, and the editor shows what each hole must hold and what there is to hand to fill it",
-    "Oz": "a language made to hold many ways of programming at once: functional, object-oriented, logic and constraint programming, and concurrency, all built up from one small kernel. A variable is given its value once, and may be passed around before it has one; a thread that needs the value simply waits until some other thread supplies it, so threads, which are cheap enough to have by the thousand, work together without locks"
+    "Oz": "a language made to hold many ways of programming at once: functional, object-oriented, logic and constraint programming, and concurrency, all built up from one small kernel. A variable is given its value once, and may be passed around before it has one; a thread that needs the value simply waits until some other thread supplies it, so threads, which are cheap enough to have by the thousand, work together without locks",
+    "Koka": "a functional language in which the type of a function says what it may do as well as what it gives back: whether it can print, throw an exception, fail to finish, or do nothing but compute. A program may also declare effects of its own and say, with a handler, what each is to mean, and out of that one mechanism come exceptions, iterators, async and await and mutable state, none of them built into the language"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1637,7 +1643,8 @@ c 'orld';</code></pre>
     "Clean": "iTasks, the Nijmegen group's system for building multi-user web applications out of tasks, tried out with the Dutch coastguard and navy; its own compiler and its development environment, both written in it; university courses in functional programming at Nijmegen and elsewhere; and in other languages: Mercury's unique modes and the uniqueness types of Idris came from it",
     "dBASE": "the small businesses of the 1980s, whose stock lists, invoices, payrolls and mailing lists were kept in it on CP/M machines and then the IBM PC, where for some years it outsold every other database; Clipper, FoxPro and Harbour, the family called xBase that grew up to run its programs faster; and its .dbf file, which other programs still read and write, and which every shapefile of map data carries inside it",
     "Agda": "research on type theory and on programming languages, where the definitions and theorems of a paper are often checked in it; homotopy type theory, which has a mode of its own, Cubical Agda, and libraries of mathematics such as agda-unimath; Programming Language Foundations in Agda, the textbook by Philip Wadler, Wen Kokke and Jeremy Siek, every page of which is a program; and the ledger of the Cardano blockchain, whose rules are specified in it",
-    "Oz": "Concepts, Techniques, and Models of Computer Programming, the 2004 textbook by Peter Van Roy and Seif Haridi, which teaches each way of programming in turn by adding one idea at a time to the language, and the university courses taught from it, at Louvain and elsewhere; research on constraint programming, out of which came the Gecode solver; and distributed programming, since a Mozart program can be spread over several machines with its variables shared between them"
+    "Oz": "Concepts, Techniques, and Models of Computer Programming, the 2004 textbook by Peter Van Roy and Seif Haridi, which teaches each way of programming in turn by adding one idea at a time to the language, and the university courses taught from it, at Louvain and elsewhere; research on constraint programming, out of which came the Gecode solver; and distributed programming, since a Mozart program can be spread over several machines with its variables shared between them",
+    "Koka": "research on effects and on memory, more than programs in daily use: the papers on effect handlers and on Perceus were worked out in it, and in-place updates of functional data, which its authors call functional but in-place, were first shown in it; and mimalloc, Microsoft's memory allocator, now used far more widely than the language, which was first written for the run-time systems of Koka and Lean"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1787,7 +1794,8 @@ c 'orld';</code></pre>
     "Clean": "Clean Lean: it was first the cleaned-up core of Lean, the Language of East Anglia and Nijmegen, and for some years it was called Concurrent Clean",
     "dBASE": "database, with a II put after it so that the first version would look like an improved second one; there was never a dBASE I. Before that it was Vulcan, after the home planet of Mr Spock",
     "Agda": "a Swedish song, Hönan Agda, by Cornelis Vreeswijk, about a hen of that name; the older proof assistant Coq, now called Rocq, has a name that is French for a cockerel",
-    "Oz": "nothing its makers have put on record; the system that runs it is called Mozart"
+    "Oz": "nothing its makers have put on record; the system that runs it is called Mozart",
+    "Koka": "kōka, 効果, the Japanese word for an effect"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1937,7 +1945,8 @@ c 'orld';</code></pre>
     "Clean": "statically and strongly typed, with the types inferred and with type classes; lazy, though any argument may be marked strict with an exclamation mark; uniqueness is part of the type, written with a star, and checked by the compiler; garbage collected, and compiled, by way of code for an abstract machine called ABC, to machine code that has long been among the quickest any lazy language produces",
     "dBASE": "dynamically typed, with character, numeric, date and logical values, true and false being written .T. and .F.; capital letters and small ones are the same, and any command may be cut down to its first four letters; interpreted, a line at a time, with the variables that are not fields of a record called memory variables",
     "Agda": "statically typed, with dependent types and types inferred where they can be; total, in that every function must cover every case and be seen to finish, or the checker turns it away; names may be made of almost any Unicode characters, so ℕ and → are ordinary spelling, and an operator may have its arguments anywhere, as in if_then_else_; compiled by way of Haskell and GHC, or to JavaScript, though many programs in it are only ever checked and never run",
-    "Oz": "dynamically typed, with variables that are bound once and never changed, and cells for state that must change; a variable begins with a capital letter and an atom with a small one, a call is written in braces, and a procedure hands back its results through its arguments; compiled to bytecode for the Mozart virtual machine, and garbage collected"
+    "Oz": "dynamically typed, with variables that are bound once and never changed, and cells for state that must change; a variable begins with a capital letter and an atom with a small one, a call is written in braces, and a procedure hands back its results through its arguments; compiled to bytecode for the Mozart virtual machine, and garbage collected",
+    "Koka": "statically and strongly typed, with the types inferred and the effects of each function, such as console, exn and div, carried in its type; strict; x.f is only another way of writing f(x), and a name may have dashes in it, as to-upper does; blocks are marked by indentation; compiled to C and from there to machine code, with memory kept by reference counts worked out at compile time instead of by a garbage collector"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2073,7 +2082,8 @@ c 'orld';</code></pre>
     "Mercury": ["Prolog","Haskell"],
     "Clean": ["Miranda"],
     "Agda": ["Haskell"],
-    "Oz": ["Prolog","Erlang","Lisp"]
+    "Oz": ["Prolog","Erlang","Lisp"],
+    "Koka": ["Haskell","ML","JavaScript"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2183,7 +2193,8 @@ c 'orld';</code></pre>
     "Clean": "// like this",
     "dBASE": "* like this",
     "Agda": "-- like this",
-    "Oz": "% like this"
+    "Oz": "% like this",
+    "Koka": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2333,7 +2344,8 @@ c 'orld';</code></pre>
     "Clean": "# console = foldl (\\f i -> f <<< i <<< \"\\n\") console [1..3]",
     "dBASE": "i = 1\nDO WHILE i <= 3\n   ? i\n   i = i + 1\nENDDO",
     "Agda": "main = run (List.mapM′ (putStrLn ∘ show) (1 ∷ 2 ∷ 3 ∷ []))",
-    "Oz": "for I in 1..3 do {System.show I} end"
+    "Oz": "for I in 1..3 do {System.show I} end",
+    "Koka": "for(1, 3) fn(i) println(i)"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2483,7 +2495,8 @@ c 'orld';</code></pre>
     "Clean": "greet :: String *File -> *File\ngreet name console = console <<< \"hello \" <<< name <<< \"\\n\"",
     "dBASE": "FUNCTION greet\nPARAMETERS name\nRETURN \"hello \" + name",
     "Agda": "greet : String → IO ⊤\ngreet name = putStrLn (\"hello \" ++ name)",
-    "Oz": "proc {Greet Name}\n   {System.showInfo \"hello \"#Name}\nend"
+    "Oz": "proc {Greet Name}\n   {System.showInfo \"hello \"#Name}\nend",
+    "Koka": "fun greet(name : string) : console ()\n  println(\"hello \" ++ name)"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2633,7 +2646,8 @@ c 'orld';</code></pre>
     "Clean": "n = 10",
     "dBASE": "n = 10",
     "Agda": "n : ℕ\nn = 10",
-    "Oz": "N = 10"
+    "Oz": "N = 10",
+    "Koka": "val n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2783,7 +2797,8 @@ c 'orld';</code></pre>
     "Clean": "xs = [1, 2, 3]",
     "dBASE": "DECLARE xs[3]\nxs[1] = 1\nxs[2] = 2\nxs[3] = 3",
     "Agda": "xs : List ℕ\nxs = 1 ∷ 2 ∷ 3 ∷ []",
-    "Oz": "Xs = [1 2 3]"
+    "Oz": "Xs = [1 2 3]",
+    "Koka": "val xs = [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -2933,7 +2948,8 @@ c 'orld';</code></pre>
     "Clean": "# console = console <<< if (n > 9) \"big\" \"small\"",
     "dBASE": "? IIF(n > 9, \"big\", \"small\")",
     "Agda": "main = run (putStrLn (if 9 <ᵇ n then \"big\" else \"small\"))",
-    "Oz": "{System.showInfo if N > 9 then \"big\" else \"small\" end}"
+    "Oz": "{System.showInfo if N > 9 then \"big\" else \"small\" end}",
+    "Koka": "println(if n > 9 then \"big\" else \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3083,7 +3099,8 @@ c 'orld';</code></pre>
     "Clean": "# console = fwrites {toUpper c \\\\ c <-: \"hello world\"} console",
     "dBASE": "? UPPER(\"hello world\")",
     "Agda": "main = run (putStrLn (fromList (map toUpper (toList \"hello world\"))))",
-    "Oz": "{System.showInfo {Map \"hello world\" Char.toUpper}}"
+    "Oz": "{System.showInfo {Map \"hello world\" Char.toUpper}}",
+    "Koka": "println(\"hello world\".to-upper)"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3233,7 +3250,8 @@ c 'orld';</code></pre>
     "Clean": "# console = console <<< 6 * 7",
     "dBASE": "? 6 * 7",
     "Agda": "main = run (putStrLn (show (6 * 7)))",
-    "Oz": "{System.show 6 * 7}"
+    "Oz": "{System.show 6 * 7}",
+    "Koka": "println(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3383,7 +3401,8 @@ c 'orld';</code></pre>
     "Clean": "# console = console <<< size \"hello world\"",
     "dBASE": "? LEN(\"hello world\")",
     "Agda": "main = run (putStrLn (show (length \"hello world\")))",
-    "Oz": "{System.show {Length \"hello world\"}}"
+    "Oz": "{System.show {Length \"hello world\"}}",
+    "Koka": "println(\"hello world\".count)"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3533,7 +3552,8 @@ c 'orld';</code></pre>
     "Clean": "# (name, console) = freadline console\n# console = console <<< \"hello \" <<< name",
     "dBASE": "ACCEPT TO name\n? \"hello \" + name",
     "Agda": "main = run (getLine >>= λ name → putStrLn (\"hello \" ++ name))",
-    "Oz": "class TextFile from Open.file Open.text end\nStdIn = {New TextFile init(name:stdin)}\n{System.showInfo \"hello \"#{StdIn getS($)}}"
+    "Oz": "class TextFile from Open.file Open.text end\nStdIn = {New TextFile init(name:stdin)}\n{System.showInfo \"hello \"#{StdIn getS($)}}",
+    "Koka": "import std/os/readline\n\nfun main()\n  println(\"hello \" ++ readline())"
   };
   var nones = {
     "Python": "None",
@@ -3683,7 +3703,8 @@ c 'orld';</code></pre>
     "Clean": "?None",
     "dBASE": "\"\"",
     "Agda": "nothing",
-    "Oz": "unit"
+    "Oz": "unit",
+    "Koka": "Nothing"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3833,7 +3854,8 @@ c 'orld';</code></pre>
     "Clean": "# console = console <<< \"hello \" +++ \"world\"",
     "dBASE": "? \"hello \" + \"world\"",
     "Agda": "main = run (putStrLn (\"hello \" ++ \"world\"))",
-    "Oz": "{System.showInfo {Append \"hello \" \"world\"}}"
+    "Oz": "{System.showInfo {Append \"hello \" \"world\"}}",
+    "Koka": "println(\"hello \" ++ \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -3946,7 +3968,8 @@ c 'orld';</code></pre>
     "Clean": "Clean_(programming_language)",
     "dBASE": "DBase",
     "Agda": "Agda_(programming_language)",
-    "Oz": "Oz_(programming_language)"
+    "Oz": "Oz_(programming_language)",
+    "Koka": "Koka_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
