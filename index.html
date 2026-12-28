@@ -819,7 +819,8 @@ c 'orld';</code></pre>
     ["REDUCE", "write \"hello world\";"],
     ["ColdFusion", "<cfoutput>hello world</cfoutput>"],
     ["XSLT", "<xsl:template match=\"/\">hello world</xsl:template>"],
-    ["XQuery", "\"hello world\""]
+    ["XQuery", "\"hello world\""],
+    ["Jsonnet", "\"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1060,7 +1061,8 @@ c 'orld';</code></pre>
     "REDUCE": "redcsl -w < hello.red",
     "ColdFusion": "box hello.cfm",
     "XSLT": "xsltproc hello.xsl hello.xsl",
-    "XQuery": "basex hello.xq"
+    "XQuery": "basex hello.xq",
+    "Jsonnet": "jsonnet -S hello.jsonnet"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1180,7 +1182,8 @@ c 'orld';</code></pre>
     "REDUCE": 1968,
     "ColdFusion": 1995,
     "XSLT": 1999,
-    "XQuery": 2007
+    "XQuery": 2007,
+    "Jsonnet": 2014
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1405,7 +1408,8 @@ c 'orld';</code></pre>
     "REDUCE": "Anthony Hearn, a physicist from Australia who began it at Stanford in 1963, when John McCarthy suggested he try Lisp on the algebra of particle physics: the long, exact and tedious sums that come out of Feynman diagrams. The first version went out to other people in 1968. REDUCE 2 followed in 1970, written no longer in Lisp's brackets but in a notation of his own, RLISP, that reads like ALGOL. Hearn took it with him to the University of Utah and then, in 1980, to the RAND Corporation in California, and sold it for a fee that paid for its upkeep. At the end of 2008 he released it as free software under a BSD licence, and a group of volunteers has kept it since",
     "ColdFusion": "J.J. Allaire, who wrote it in Minnesota and, with his brother Jeremy, founded the Allaire Corporation to sell it; version 1.0 came out in July 1995. He wanted people who could write a web page, but were not programmers, to be able to put a database behind one, so he made the language out of tags that sit among the HTML. Allaire moved to Massachusetts, and in 2001 was bought by Macromedia, which rebuilt the server on Java the next year; Adobe bought Macromedia in 2005 and has sold ColdFusion since. Lucee, a free engine for the same language, descends from Railo, which a Swiss company opened in 2008",
     "XSLT": "James Clark, who edited it for the World Wide Web Consortium, whose working group on XSL was set up in 1998, after Microsoft, Inso and ArborText had sent in a proposal the August before. Clark had written Jade, the best-known implementation of DSSSL, the stylesheet language of SGML, whose programs were written in a dialect of Scheme; XSL was to do the same work for XML, and in XML's own syntax. The part that rearranges a document was split from the part that lays out pages, and became a Recommendation on 16 November 1999, the same day as XPath, the small language it uses to point at the parts of a document. Michael Kay, who wrote the Saxon processor, edited version 2.0 of 2007 and version 3.0 of 2017",
-    "XQuery": "a working group of the World Wide Web Consortium, set up in 1999 after a workshop on query languages for XML in Boston the December before. It began from Quilt, a language that Don Chamberlin, Jonathan Robie and Daniela Florescu put forward in 2000, taking its paths from XPath and XQL and its clauses from SQL, which Chamberlin had designed with Raymond Boyce at IBM a quarter of a century earlier. The first draft came out in 2001 and the Recommendation on 23 January 2007, the same day as XSLT 2.0 and XPath 2.0, with which it shares its types and its library of functions; its editors were Scott Boag, Chamberlin, Mary Fernández, Florescu, Robie and Jérôme Siméon. Version 3.0 followed in 2014 and version 3.1, which added maps and arrays so that it could handle JSON, in 2017"
+    "XQuery": "a working group of the World Wide Web Consortium, set up in 1999 after a workshop on query languages for XML in Boston the December before. It began from Quilt, a language that Don Chamberlin, Jonathan Robie and Daniela Florescu put forward in 2000, taking its paths from XPath and XQL and its clauses from SQL, which Chamberlin had designed with Raymond Boyce at IBM a quarter of a century earlier. The first draft came out in 2001 and the Recommendation on 23 January 2007, the same day as XSLT 2.0 and XPath 2.0, with which it shares its types and its library of functions; its editors were Scott Boag, Chamberlin, Mary Fernández, Florescu, Robie and Jérôme Siméon. Version 3.0 followed in 2014 and version 3.1, which added maps and arrays so that it could handle JSON, in 2017",
+    "Jsonnet": "Dave Cunningham, at Google, which released it as open source in August 2014. It grew out of the configuration languages Google used inside the company, written to describe the thousands of jobs that run in its data centres, and kept what had worked in them while making the rules simple enough to write down exactly. The first interpreter was written in C++; a second, in Go, is now the one most people run, and Databricks wrote a third in Scala, called sjsonnet, when its own configuration grew too slow to build"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1570,7 +1574,8 @@ c 'orld';</code></pre>
     "REDUCE": "one of the oldest computer algebra systems still in use: it does mathematics in symbols as well as in numbers. A name that has been given no value stands for itself, so x + x comes back as 2*x and df(x^2, x) as 2*x again, and a third is kept as the fraction 1/3. It has two modes. In the algebraic one, where it starts, everything typed is mathematics to be simplified; in the symbolic one the same notation is plain Lisp, and the system itself is written in that. Each statement ends with a semicolon if its answer is to be shown, or with a dollar sign if it is not",
     "ColdFusion": "one of the first languages made for building web pages out of a database. A page is HTML with tags of its own mixed in, each beginning with cf: cfquery sends SQL to a database, cfloop repeats what lies inside it, and cfoutput prints, filling in whatever is written between two pound signs. The server works through the tags and sends on the HTML that is left. A second syntax, CFScript, came in 1998 and looks like JavaScript, and whole programs are now written in that",
     "XSLT": "a language for turning one XML document into another, or into HTML or plain text. A program is called a stylesheet, and is itself XML: a set of template rules, each with a pattern that says which nodes of the document it is for and a body that says what to write in their place. The processor walks the tree of the document and, at each node, applies the rule that fits it best, so the order of the rules in the file does not matter. The patterns and the sums are written in XPath, a second language that lives inside the attributes",
-    "XQuery": "a language for asking questions of XML, as SQL asks them of tables. Its centre is the FLWOR expression, said as flower and named for its clauses: for goes through a sequence, let gives a name to a value, where keeps some and drops the rest, order by sorts them, and return says what to make of each. Every XPath 2.0 expression is an XQuery already, so a path picks nodes out of a document, and new XML is made by writing it out, with braces around the parts to be worked out. There are no statements: a program is one expression, and its value is the answer"
+    "XQuery": "a language for asking questions of XML, as SQL asks them of tables. Its centre is the FLWOR expression, said as flower and named for its clauses: for goes through a sequence, let gives a name to a value, where keeps some and drops the rest, order by sorts them, and return says what to make of each. Every XPath 2.0 expression is an XQuery already, so a path picks nodes out of a document, and new XML is made by writing it out, with braces around the parts to be worked out. There are no statements: a program is one expression, and its value is the answer",
+    "Jsonnet": "a language for writing configuration, whose programs come to a JSON document and nothing else. Every JSON file is already a Jsonnet program that gives itself back, and the language adds what JSON lacks: comments, variables, functions, sums, conditions, and imports that let one file build on another. Objects can be added together, the one on the right overriding the fields of the one on the left, and a field can look at the rest of its object through self or at the object beneath it through super, so a large configuration is written as a small change to a shared one"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1735,7 +1740,8 @@ c 'orld';</code></pre>
     "REDUCE": "theoretical physics, where it worked out the cross-sections of particle collisions from the 1960s on, and general relativity after that; Standard Lisp and Portable Standard Lisp, dialects drawn up at Utah so that it could be carried from one make of computer to the next, which it was, from mainframes down to home computers; Redlog, a package that decides whether statements about real numbers are true; and a library of packages sent in by its users over more than fifty years",
     "ColdFusion": "the first years of MySpace, which was built in it; the websites and intranets of governments, universities and large companies, a good many of them still running; Lucee and CommandBox, free tools that run it without Adobe's licence; and the history of the web, as the thing that let a small shop have a catalogue online in 1996",
     "XSLT": "publishing, where the DocBook stylesheets that Norman Walsh began turn books and manuals into web pages and print, and where DITA, TEI and JATS, the format of scientific journals, are handled the same way; Internet Explorer 5, which shipped a processor in March 1999, before the standard was finished; libxslt, which Daniel Veillard wrote for GNOME, and Saxon and Xalan, written in Java; and Schematron, a way of checking documents whose rules are themselves turned into XSLT to be run",
-    "XQuery": "databases made for XML, among them MarkLogic, BaseX and eXist-db, and the Saxon processor that also runs XSLT; the large relational databases, where Oracle, Db2 and SQL Server let a query written in it reach inside a column of XML from SQL; publishers and newsrooms that keep their articles as XML; and the digital humanities, where editions of letters, manuscripts and dictionaries marked up in TEI are stored and served by it"
+    "XQuery": "databases made for XML, among them MarkLogic, BaseX and eXist-db, and the Saxon processor that also runs XSLT; the large relational databases, where Oracle, Db2 and SQL Server let a query written in it reach inside a column of XML from SQL; publishers and newsrooms that keep their articles as XML; and the digital humanities, where editions of letters, manuscripts and dictionaries marked up in TEI are stored and served by it",
+    "Jsonnet": "Kubernetes, whose long YAML files it is most often used to generate: ksonnet, from Heptio, did so from 2017 until it was given up in 2019, and Tanka, from Grafana Labs, does so now; Grafonnet, a library for writing Grafana dashboards as code, and kube-prometheus, which sets up monitoring for a whole cluster; and Databricks, which builds the configuration of its cloud service with it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1900,7 +1906,8 @@ c 'orld';</code></pre>
     "REDUCE": "a joke, Hearn said: algebra systems are forever handing back expressions larger than the ones they were given, and seldom reduce anything. It is written in capitals, and is not an abbreviation",
     "ColdFusion": "cold fusion, nuclear fusion at room temperature, which two chemists in Utah had announced in 1989 and nobody else could repeat. The language itself is properly CFML, the ColdFusion Markup Language, and ColdFusion is Adobe's server that runs it; it was at first called DBML, the Database Markup Language",
     "XSLT": "Extensible Stylesheet Language Transformations. The stylesheet language XSL was split in three, into XSLT, XPath and XSL-FO, a vocabulary for laying out pages, and of the three this is the one most people came to mean by XSL",
-    "XQuery": "XML Query, the name of the working group that made it, cut down so as to sit beside SQL. Quilt, its forerunner, was so called because it was stitched together from pieces of other languages, and because it was meant to join up data from different sources"
+    "XQuery": "XML Query, the name of the working group that made it, cut down so as to sit beside SQL. Quilt, its forerunner, was so called because it was stitched together from pieces of other languages, and because it was meant to join up data from different sources",
+    "Jsonnet": "JSON and sonnet run together, and said jay sonnet"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2065,7 +2072,8 @@ c 'orld';</code></pre>
     "REDUCE": "dynamically typed; it can be run interpreted, though the system itself is compiled; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, and the equals sign is left free to write equations with; lists go in braces and count from one; an exclamation mark lets an odd character into a name; the word lisp, or symbolic, in front of an expression hands it to the Lisp beneath, as in the examples here that work on the letters of a string, which the algebraic mode does not take apart. It runs on either of two Lisps, CSL and PSL, and the examples here were written for the first",
     "ColdFusion": "dynamically typed, and since 2002 compiled to bytecode for the JVM, each page the first time it is asked for; names are not sensitive to case; arrays count from one; comparisons can be spelled as words, gt and lt and eq, since the angle brackets are busy being tags; & joins two strings; a comment has three dashes where HTML's has two, and is not sent to the browser. For years it had no null of its own, and an empty string or a missing key stood in for one. It is a language for web pages, so the example here that asks your name takes it from the address of the page",
     "XSLT": "declarative, and functional in that nothing has a side effect: a variable is given its value once and cannot be changed, so there is no counting loop, and the example here counts by having a template call itself; XPath 1.0 has four types, the node-set, the string, the number and the boolean, and every number is a floating-point one; positions count from one; a less-than sign in an expression has to be written &lt;, since the program is XML; version 1.0 has no function to change case, so translate swaps the letters one for one; there are no lists, only sets of nodes, and the empty set is commonly written /.., the parent of the root, which has none. The examples here are in version 1.0, which is what xsltproc runs, and the one that asks your name takes it from a name element in the document it is given",
-    "XQuery": "functional and declarative, with nothing that can be changed once made; typed with the types of XML Schema, and checked before it runs if the processor chooses to, which the standard leaves optional; every value is a sequence, one item is the same thing as a sequence of one, and sequences do not nest, so (1, (2, 3)) is (1, 2, 3); positions count from one; = asks whether any item on one side equals any on the other, so (1, 2) = (2, 3) is true, and eq is the comparison for single values; there is no null, and the empty sequence () stands in for it. The examples here use ||, which joins strings and came with version 3.0, and the one that asks your name declares a variable for whoever runs the query to fill in"
+    "XQuery": "functional and declarative, with nothing that can be changed once made; typed with the types of XML Schema, and checked before it runs if the processor chooses to, which the standard leaves optional; every value is a sequence, one item is the same thing as a sequence of one, and sequences do not nest, so (1, (2, 3)) is (1, 2, 3); positions count from one; = asks whether any item on one side equals any on the other, so (1, 2) = (2, 3) is true, and eq is the comparison for single values; there is no null, and the empty sequence () stands in for it. The examples here use ||, which joins strings and came with version 3.0, and the one that asks your name declares a variable for whoever runs the query to fill in",
+    "Jsonnet": "purely functional, dynamically typed and lazy, so that a field is worked out only if the answer needs it; hermetic, in that a program can read the files it imports and nothing else, and comes to the same result wherever it runs; object-oriented without classes, as objects inherit from one another by being added with +, and a field marked :: is hidden from the output; positions count from zero; strings can be formatted with %, as in Python. The command prints its answer as JSON, quotes and all, unless -S asks for a bare string, and the example that asks your name takes it from a variable given on the command line with --ext-str"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2211,7 +2219,8 @@ c 'orld';</code></pre>
     "REDUCE": ["Lisp", "ALGOL"],
     "ColdFusion": ["HTML", "JavaScript"],
     "XSLT": ["Scheme"],
-    "XQuery": ["SQL"]
+    "XQuery": ["SQL"],
+    "Jsonnet": ["JavaScript", "Python"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2336,7 +2345,8 @@ c 'orld';</code></pre>
     "REDUCE": "% like this",
     "ColdFusion": "<!--- like this --->",
     "XSLT": "<!-- like this -->",
-    "XQuery": "(: like this :)"
+    "XQuery": "(: like this :)",
+    "Jsonnet": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2501,7 +2511,8 @@ c 'orld';</code></pre>
     "REDUCE": "for i := 1:3 do write i;",
     "ColdFusion": "<cfloop from=\"1\" to=\"3\" index=\"i\"><cfoutput>#i#</cfoutput></cfloop>",
     "XSLT": "<xsl:template name=\"count\">\n    <xsl:param name=\"i\" select=\"1\"/>\n    <xsl:if test=\"$i &lt;= 3\">\n        <xsl:value-of select=\"$i\"/>\n        <xsl:text>&#10;</xsl:text>\n        <xsl:call-template name=\"count\">\n            <xsl:with-param name=\"i\" select=\"$i + 1\"/>\n        </xsl:call-template>\n    </xsl:if>\n</xsl:template>",
-    "XQuery": "for $i in 1 to 3 return $i"
+    "XQuery": "for $i in 1 to 3 return $i",
+    "Jsonnet": "[i for i in std.range(1, 3)]"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2666,7 +2677,8 @@ c 'orld';</code></pre>
     "REDUCE": "procedure greet(name); write \"hello \", name;",
     "ColdFusion": "<cffunction name=\"greet\">\n    <cfargument name=\"name\">\n    <cfoutput>hello #name#</cfoutput>\n</cffunction>",
     "XSLT": "<xsl:template name=\"greet\">\n    <xsl:param name=\"name\"/>\n    <xsl:value-of select=\"concat('hello ', $name)\"/>\n</xsl:template>",
-    "XQuery": "declare function local:greet($name) {\n    \"hello \" || $name\n};"
+    "XQuery": "declare function local:greet($name) {\n    \"hello \" || $name\n};",
+    "Jsonnet": "local greet(name) = \"hello \" + name;\ngreet(\"world\")"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2831,7 +2843,8 @@ c 'orld';</code></pre>
     "REDUCE": "n := 10;",
     "ColdFusion": "<cfset n = 10>",
     "XSLT": "<xsl:variable name=\"n\" select=\"10\"/>",
-    "XQuery": "let $n := 10 return $n"
+    "XQuery": "let $n := 10 return $n",
+    "Jsonnet": "local n = 10; n"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2996,7 +3009,8 @@ c 'orld';</code></pre>
     "REDUCE": "xs := {1, 2, 3};",
     "ColdFusion": "<cfset xs = [1, 2, 3]>",
     "XSLT": "<xsl:variable name=\"xs\"><x>1</x><x>2</x><x>3</x></xsl:variable>",
-    "XQuery": "let $xs := (1, 2, 3) return $xs"
+    "XQuery": "let $xs := (1, 2, 3) return $xs",
+    "Jsonnet": "local xs = [1, 2, 3]; xs"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3161,7 +3175,8 @@ c 'orld';</code></pre>
     "REDUCE": "write if n > 9 then \"big\" else \"small\";",
     "ColdFusion": "<cfoutput>#n gt 9 ? \"big\" : \"small\"#</cfoutput>",
     "XSLT": "<xsl:choose>\n    <xsl:when test=\"$n > 9\">big</xsl:when>\n    <xsl:otherwise>small</xsl:otherwise>\n</xsl:choose>",
-    "XQuery": "if ($n > 9) then \"big\" else \"small\""
+    "XQuery": "if ($n > 9) then \"big\" else \"small\"",
+    "Jsonnet": "if n > 9 then \"big\" else \"small\""
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3326,7 +3341,8 @@ c 'orld';</code></pre>
     "REDUCE": "write lisp list2string(explode2uc(\"hello world\"));",
     "ColdFusion": "<cfoutput>#ucase(\"hello world\")#</cfoutput>",
     "XSLT": "<xsl:value-of select=\"translate('hello world', 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')\"/>",
-    "XQuery": "upper-case(\"hello world\")"
+    "XQuery": "upper-case(\"hello world\")",
+    "Jsonnet": "std.asciiUpper(\"hello world\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3491,7 +3507,8 @@ c 'orld';</code></pre>
     "REDUCE": "write 6 * 7;",
     "ColdFusion": "<cfoutput>#6 * 7#</cfoutput>",
     "XSLT": "<xsl:value-of select=\"6 * 7\"/>",
-    "XQuery": "6 * 7"
+    "XQuery": "6 * 7",
+    "Jsonnet": "6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3656,7 +3673,8 @@ c 'orld';</code></pre>
     "REDUCE": "write lisp length(explode2(\"hello world\"));",
     "ColdFusion": "<cfoutput>#len(\"hello world\")#</cfoutput>",
     "XSLT": "<xsl:value-of select=\"string-length('hello world')\"/>",
-    "XQuery": "string-length(\"hello world\")"
+    "XQuery": "string-length(\"hello world\")",
+    "Jsonnet": "std.length(\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3821,7 +3839,8 @@ c 'orld';</code></pre>
     "REDUCE": "write \"hello \", lisp read();",
     "ColdFusion": "<cfoutput>hello #url.name#</cfoutput>",
     "XSLT": "<xsl:template match=\"name\">hello <xsl:value-of select=\".\"/></xsl:template>",
-    "XQuery": "declare variable $name external;\n\"hello \" || $name"
+    "XQuery": "declare variable $name external;\n\"hello \" || $name",
+    "Jsonnet": "\"hello \" + std.extVar(\"name\")"
   };
   var nones = {
     "Python": "None",
@@ -3986,7 +4005,8 @@ c 'orld';</code></pre>
     "REDUCE": "nil",
     "ColdFusion": "javaCast(\"null\", \"\")",
     "XSLT": "/..",
-    "XQuery": "()"
+    "XQuery": "()",
+    "Jsonnet": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4151,7 +4171,8 @@ c 'orld';</code></pre>
     "REDUCE": "write lisp concat(\"hello \", \"world\");",
     "ColdFusion": "<cfoutput>#\"hello \" & \"world\"#</cfoutput>",
     "XSLT": "<xsl:value-of select=\"concat('hello ', 'world')\"/>",
-    "XQuery": "\"hello \" || \"world\""
+    "XQuery": "\"hello \" || \"world\"",
+    "Jsonnet": "\"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4279,7 +4300,8 @@ c 'orld';</code></pre>
     "REDUCE": "Reduce_(computer_algebra_system)",
     "ColdFusion": "ColdFusion_Markup_Language",
     "XSLT": "XSLT",
-    "XQuery": "XQuery"
+    "XQuery": "XQuery",
+    "Jsonnet": "Jsonnet"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
