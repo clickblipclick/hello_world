@@ -816,7 +816,8 @@ c 'orld';</code></pre>
     ["Scilab", "mprintf(\"hello world\\n\")"],
     ["Axiom", "output(\"hello world\")"],
     ["Macaulay2", "print \"hello world\""],
-    ["REDUCE", "write \"hello world\";"]
+    ["REDUCE", "write \"hello world\";"],
+    ["ColdFusion", "<cfoutput>hello world</cfoutput>"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1052,7 +1053,8 @@ c 'orld';</code></pre>
     "Scilab": "scilab-cli -f hello.sce -quit",
     "Axiom": "axiom -nox < hello.input",
     "Macaulay2": "M2 --script hello.m2",
-    "REDUCE": "redcsl -w < hello.red"
+    "REDUCE": "redcsl -w < hello.red",
+    "ColdFusion": "box hello.cfm"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1169,7 +1171,8 @@ c 'orld';</code></pre>
     "Scilab": 1990,
     "Axiom": 1971,
     "Macaulay2": 1993,
-    "REDUCE": 1968
+    "REDUCE": 1968,
+    "ColdFusion": 1995
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1390,7 +1393,8 @@ c 'orld';</code></pre>
     "Scilab": "the Scilab Group at INRIA, the French national institute for research in computer science, and at the École nationale des ponts et chaussées: Jean-Philippe Chancelier, François Delebecque, Claude Gomez, Maurice Goursat, Ramine Nikoukhah and Serge Steer. Delebecque and Steer had written a program called Blaise at the institute at the start of the 1980s, after the first MATLAB that Cleve Moler wrote in Fortran, for people designing control systems; it was sold for a time as Basile, and around 1990 the group took it back and made it over under a new name. On 2 January 1994 they put Scilab 1.1 where anyone could fetch it, with its source code and at no cost",
     "Axiom": "Richard Jenks and his group at IBM's Thomas J. Watson Research Center in Yorktown Heights, New York, where it was called Scratchpad and was under way by 1971. From the later 1970s they rebuilt it as Scratchpad II around one idea: that every value should have a type, and that the types should be the ones mathematicians already use. Barry Trager, James Davenport, Stephen Watt, Robert Sutor and Scott Morrison were among those who worked on it. In 1991 IBM sold it to the Numerical Algorithms Group in Oxford, which sold it in turn as Axiom until 2001 and then gave the source to Tim Daly, who had worked on it at IBM and released it as free software in 2002. FriCAS and OpenAxiom both branched from his version in 2007",
     "Macaulay2": "Daniel Grayson, at the University of Illinois at Urbana-Champaign, and Michael Stillman, at Cornell, who began it in 1993 with money from the National Science Foundation. Stillman had written its predecessor, Macaulay, with Dave Bayer in the 1980s, a program that could compute with polynomial ideals and little else; the new one was to have a proper language, so that its users could write their own mathematics in it. Grayson wrote the interpreter and Stillman the engine beneath it, in C++, which does the arithmetic and the Gröbner bases. It is free software under the GNU General Public License",
-    "REDUCE": "Anthony Hearn, a physicist from Australia who began it at Stanford in 1963, when John McCarthy suggested he try Lisp on the algebra of particle physics: the long, exact and tedious sums that come out of Feynman diagrams. The first version went out to other people in 1968. REDUCE 2 followed in 1970, written no longer in Lisp's brackets but in a notation of his own, RLISP, that reads like ALGOL. Hearn took it with him to the University of Utah and then, in 1980, to the RAND Corporation in California, and sold it for a fee that paid for its upkeep. At the end of 2008 he released it as free software under a BSD licence, and a group of volunteers has kept it since"
+    "REDUCE": "Anthony Hearn, a physicist from Australia who began it at Stanford in 1963, when John McCarthy suggested he try Lisp on the algebra of particle physics: the long, exact and tedious sums that come out of Feynman diagrams. The first version went out to other people in 1968. REDUCE 2 followed in 1970, written no longer in Lisp's brackets but in a notation of his own, RLISP, that reads like ALGOL. Hearn took it with him to the University of Utah and then, in 1980, to the RAND Corporation in California, and sold it for a fee that paid for its upkeep. At the end of 2008 he released it as free software under a BSD licence, and a group of volunteers has kept it since",
+    "ColdFusion": "J.J. Allaire, who wrote it in Minnesota and, with his brother Jeremy, founded the Allaire Corporation to sell it; version 1.0 came out in July 1995. He wanted people who could write a web page, but were not programmers, to be able to put a database behind one, so he made the language out of tags that sit among the HTML. Allaire moved to Massachusetts, and in 2001 was bought by Macromedia, which rebuilt the server on Java the next year; Adobe bought Macromedia in 2005 and has sold ColdFusion since. Lucee, a free engine for the same language, descends from Railo, which a Swiss company opened in 2008"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1552,7 +1556,8 @@ c 'orld';</code></pre>
     "Scilab": "a free language for numerical work, in the family of MATLAB: every value is a matrix, and one line multiplies two of them, solves a set of equations or draws a graph. It is close to MATLAB without trying to be the same, so a program must be translated rather than simply run; a comment begins with two slashes, a function is closed with endfunction, and true and false are written %t and %f. With it comes Xcos, in which a system is drawn as blocks joined by wires and then set running",
     "Axiom": "a computer algebra system in which everything has a type. Where Maxima or Maple take an answer as an expression and leave it at that, Axiom works out that 10 is a PositiveInteger, a third a Fraction(Integer) and x^2 + 1 a Polynomial(Integer), and prints the type under every answer. The types are built out of one another, so that a matrix of polynomials over the fractions needs no new code. Its library is written in a compiled language of its own, called Spad, and the system beneath it in Lisp",
     "Macaulay2": "a system for algebraic geometry and commutative algebra, the study of the shapes cut out by polynomial equations. A ring is made in a line, R = QQ[x,y,z] being the polynomials in three variables over the fractions, and from there ideals, modules and maps between them are values like any other, to be handed to functions. At the heart of it is the Gröbner basis, a way of rewriting a set of polynomials so that questions about them can be answered by machine",
-    "REDUCE": "one of the oldest computer algebra systems still in use: it does mathematics in symbols as well as in numbers. A name that has been given no value stands for itself, so x + x comes back as 2*x and df(x^2, x) as 2*x again, and a third is kept as the fraction 1/3. It has two modes. In the algebraic one, where it starts, everything typed is mathematics to be simplified; in the symbolic one the same notation is plain Lisp, and the system itself is written in that. Each statement ends with a semicolon if its answer is to be shown, or with a dollar sign if it is not"
+    "REDUCE": "one of the oldest computer algebra systems still in use: it does mathematics in symbols as well as in numbers. A name that has been given no value stands for itself, so x + x comes back as 2*x and df(x^2, x) as 2*x again, and a third is kept as the fraction 1/3. It has two modes. In the algebraic one, where it starts, everything typed is mathematics to be simplified; in the symbolic one the same notation is plain Lisp, and the system itself is written in that. Each statement ends with a semicolon if its answer is to be shown, or with a dollar sign if it is not",
+    "ColdFusion": "one of the first languages made for building web pages out of a database. A page is HTML with tags of its own mixed in, each beginning with cf: cfquery sends SQL to a database, cfloop repeats what lies inside it, and cfoutput prints, filling in whatever is written between two pound signs. The server works through the tags and sends on the HTML that is left. A second syntax, CFScript, came in 1998 and looks like JavaScript, and whole programs are now written in that"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1714,7 +1719,8 @@ c 'orld';</code></pre>
     "Scilab": "French schools and universities, where it is taught in mathematics and engineering classes and may be used in the oral examinations of the agrégation; CNES, the French space agency, whose CelestLab library works out the orbits of spacecraft in it; and India, where a project at IIT Bombay has had students recode the worked examples of hundreds of textbooks in it, so that colleges need not buy a licence",
     "Axiom": "integration, where it long had the fullest implementation of the Risch algorithm, and so can often prove that an integral has no answer in elementary terms rather than merely fail to find one; a thick book, Jenks and Sutor's AXIOM: The Scientific Computation System, of 1992; Aldor, a language that began as a new compiler for its library; and FriCAS, the fork most often used today, which SageMath can call on",
     "Macaulay2": "research in algebraic geometry and commutative algebra, where thousands of papers cite it for their computations; its packages, several hundred of them written by its users, the best of which are refereed and published in the Journal of Software for Algebra and Geometry; a book, Computations in Algebraic Geometry with Macaulay 2, of 2002; and week-long workshops held a few times a year, where mathematicians meet to write more of it",
-    "REDUCE": "theoretical physics, where it worked out the cross-sections of particle collisions from the 1960s on, and general relativity after that; Standard Lisp and Portable Standard Lisp, dialects drawn up at Utah so that it could be carried from one make of computer to the next, which it was, from mainframes down to home computers; Redlog, a package that decides whether statements about real numbers are true; and a library of packages sent in by its users over more than fifty years"
+    "REDUCE": "theoretical physics, where it worked out the cross-sections of particle collisions from the 1960s on, and general relativity after that; Standard Lisp and Portable Standard Lisp, dialects drawn up at Utah so that it could be carried from one make of computer to the next, which it was, from mainframes down to home computers; Redlog, a package that decides whether statements about real numbers are true; and a library of packages sent in by its users over more than fifty years",
+    "ColdFusion": "the first years of MySpace, which was built in it; the websites and intranets of governments, universities and large companies, a good many of them still running; Lucee and CommandBox, free tools that run it without Adobe's licence; and the history of the web, as the thing that let a small shop have a catalogue online in 1996"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1876,7 +1882,8 @@ c 'orld';</code></pre>
     "Scilab": "scientific laboratory, shortened as MATLAB shortens matrix laboratory; the first syllable is said as in science",
     "Axiom": "an axiom, a statement taken as given, from which the rest is proved; the name came with the sale in 1991, and before that it was Scratchpad, after the paper a mathematician works things out on",
     "Macaulay2": "Francis Sowerby Macaulay, an English mathematician who taught at St Paul's School in London and whose book of 1916 on polynomial ideals laid the ground for the subject; the 2 is because it came after Bayer and Stillman's Macaulay",
-    "REDUCE": "a joke, Hearn said: algebra systems are forever handing back expressions larger than the ones they were given, and seldom reduce anything. It is written in capitals, and is not an abbreviation"
+    "REDUCE": "a joke, Hearn said: algebra systems are forever handing back expressions larger than the ones they were given, and seldom reduce anything. It is written in capitals, and is not an abbreviation",
+    "ColdFusion": "cold fusion, nuclear fusion at room temperature, which two chemists in Utah had announced in 1989 and nobody else could repeat. The language itself is properly CFML, the ColdFusion Markup Language, and ColdFusion is Adobe's server that runs it; it was at first called DBML, the Database Markup Language"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2038,7 +2045,8 @@ c 'orld';</code></pre>
     "Scilab": "dynamically typed, and interpreted, with every value a matrix and indices that count from one, as in MATLAB; the constants are marked with a percent sign, so that pi is %pi and the square root of minus one is %i; strings are joined with +, and a string is one element of a matrix whatever its length; disp shows a string with its quotation marks, so the examples here use mprintf where there is text to show",
     "Axiom": "statically and strongly typed, though at the prompt the interpreter works the types out and seldom has to be told them; the library is compiled and what is typed in is interpreted, with a function compiled the first time it is called; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, == defines a function and = makes an equation; lists count from one, and # in front of anything gives its length; a function that may have no answer returns a union of its answer with the string \"failed\"; $Lisp reaches the Lisp beneath, as in the example here that reads a line. The examples run in FriCAS as well",
     "Macaulay2": "dynamically typed, and interpreted; every value has a class, and the classes have parents, up to Thing at the top; whole numbers are as long as they need to be and fractions are exact; = gives a name a value, := makes it local as well, and == tests whether two things are equal; a function is written with an arrow, and is called by writing its argument after it, with no brackets needed; lists go in braces and count from zero; # in front of anything gives its length, and | joins two strings; a line that ends in a semicolon does not show its answer",
-    "REDUCE": "dynamically typed; it can be run interpreted, though the system itself is compiled; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, and the equals sign is left free to write equations with; lists go in braces and count from one; an exclamation mark lets an odd character into a name; the word lisp, or symbolic, in front of an expression hands it to the Lisp beneath, as in the examples here that work on the letters of a string, which the algebraic mode does not take apart. It runs on either of two Lisps, CSL and PSL, and the examples here were written for the first"
+    "REDUCE": "dynamically typed; it can be run interpreted, though the system itself is compiled; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, and the equals sign is left free to write equations with; lists go in braces and count from one; an exclamation mark lets an odd character into a name; the word lisp, or symbolic, in front of an expression hands it to the Lisp beneath, as in the examples here that work on the letters of a string, which the algebraic mode does not take apart. It runs on either of two Lisps, CSL and PSL, and the examples here were written for the first",
+    "ColdFusion": "dynamically typed, and since 2002 compiled to bytecode for the JVM, each page the first time it is asked for; names are not sensitive to case; arrays count from one; comparisons can be spelled as words, gt and lt and eq, since the angle brackets are busy being tags; & joins two strings; a comment has three dashes where HTML's has two, and is not sent to the browser. For years it had no null of its own, and an empty string or a missing key stood in for one. It is a language for web pages, so the example here that asks your name takes it from the address of the page"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2181,7 +2189,8 @@ c 'orld';</code></pre>
     "Maple": ["ALGOL 68"],
     "GAP": ["Pascal"],
     "Scilab": ["MATLAB"],
-    "REDUCE": ["Lisp", "ALGOL"]
+    "REDUCE": ["Lisp", "ALGOL"],
+    "ColdFusion": ["HTML", "JavaScript"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2303,7 +2312,8 @@ c 'orld';</code></pre>
     "Scilab": "// like this",
     "Axiom": "-- like this",
     "Macaulay2": "-- like this",
-    "REDUCE": "% like this"
+    "REDUCE": "% like this",
+    "ColdFusion": "<!--- like this --->"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2465,7 +2475,8 @@ c 'orld';</code></pre>
     "Scilab": "for i = 1:3, disp(i), end",
     "Axiom": "for i in 1..3 repeat output(i)",
     "Macaulay2": "for i from 1 to 3 do print i",
-    "REDUCE": "for i := 1:3 do write i;"
+    "REDUCE": "for i := 1:3 do write i;",
+    "ColdFusion": "<cfloop from=\"1\" to=\"3\" index=\"i\"><cfoutput>#i#</cfoutput></cfloop>"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2627,7 +2638,8 @@ c 'orld';</code></pre>
     "Scilab": "function greet(name)\n    mprintf(\"hello %s\\n\", name)\nendfunction",
     "Axiom": "greet(name) == output(concat(\"hello \", name))",
     "Macaulay2": "greet = name -> print(\"hello \" | name)",
-    "REDUCE": "procedure greet(name); write \"hello \", name;"
+    "REDUCE": "procedure greet(name); write \"hello \", name;",
+    "ColdFusion": "<cffunction name=\"greet\">\n    <cfargument name=\"name\">\n    <cfoutput>hello #name#</cfoutput>\n</cffunction>"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2789,7 +2801,8 @@ c 'orld';</code></pre>
     "Scilab": "n = 10;",
     "Axiom": "n := 10",
     "Macaulay2": "n = 10",
-    "REDUCE": "n := 10;"
+    "REDUCE": "n := 10;",
+    "ColdFusion": "<cfset n = 10>"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2951,7 +2964,8 @@ c 'orld';</code></pre>
     "Scilab": "xs = [1, 2, 3];",
     "Axiom": "xs := [1, 2, 3]",
     "Macaulay2": "xs = {1, 2, 3}",
-    "REDUCE": "xs := {1, 2, 3};"
+    "REDUCE": "xs := {1, 2, 3};",
+    "ColdFusion": "<cfset xs = [1, 2, 3]>"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3113,7 +3127,8 @@ c 'orld';</code></pre>
     "Scilab": "if n > 9 then mprintf(\"big\\n\"), else mprintf(\"small\\n\"), end",
     "Axiom": "output(if n > 9 then \"big\" else \"small\")",
     "Macaulay2": "print(if n > 9 then \"big\" else \"small\")",
-    "REDUCE": "write if n > 9 then \"big\" else \"small\";"
+    "REDUCE": "write if n > 9 then \"big\" else \"small\";",
+    "ColdFusion": "<cfoutput>#n gt 9 ? \"big\" : \"small\"#</cfoutput>"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3275,7 +3290,8 @@ c 'orld';</code></pre>
     "Scilab": "mprintf(\"%s\\n\", convstr(\"hello world\", \"u\"))",
     "Axiom": "output(upperCase(\"hello world\"))",
     "Macaulay2": "print toUpper \"hello world\"",
-    "REDUCE": "write lisp list2string(explode2uc(\"hello world\"));"
+    "REDUCE": "write lisp list2string(explode2uc(\"hello world\"));",
+    "ColdFusion": "<cfoutput>#ucase(\"hello world\")#</cfoutput>"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3437,7 +3453,8 @@ c 'orld';</code></pre>
     "Scilab": "disp(6 * 7)",
     "Axiom": "output(6 * 7)",
     "Macaulay2": "print(6 * 7)",
-    "REDUCE": "write 6 * 7;"
+    "REDUCE": "write 6 * 7;",
+    "ColdFusion": "<cfoutput>#6 * 7#</cfoutput>"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3599,7 +3616,8 @@ c 'orld';</code></pre>
     "Scilab": "disp(length(\"hello world\"))",
     "Axiom": "output(#\"hello world\")",
     "Macaulay2": "print(#\"hello world\")",
-    "REDUCE": "write lisp length(explode2(\"hello world\"));"
+    "REDUCE": "write lisp length(explode2(\"hello world\"));",
+    "ColdFusion": "<cfoutput>#len(\"hello world\")#</cfoutput>"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3761,7 +3779,8 @@ c 'orld';</code></pre>
     "Scilab": "name = input(\"\", \"string\");\nmprintf(\"hello %s\\n\", name)",
     "Axiom": "name := string(READ_-LINE()$Lisp)\noutput(concat(\"hello \", name))",
     "Macaulay2": "print(\"hello \" | read \"\")",
-    "REDUCE": "write \"hello \", lisp read();"
+    "REDUCE": "write \"hello \", lisp read();",
+    "ColdFusion": "<cfoutput>hello #url.name#</cfoutput>"
   };
   var nones = {
     "Python": "None",
@@ -3923,7 +3942,8 @@ c 'orld';</code></pre>
     "Scilab": "[]",
     "Axiom": "\"failed\"",
     "Macaulay2": "null",
-    "REDUCE": "nil"
+    "REDUCE": "nil",
+    "ColdFusion": "javaCast(\"null\", \"\")"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4085,7 +4105,8 @@ c 'orld';</code></pre>
     "Scilab": "mprintf(\"%s\\n\", \"hello \" + \"world\")",
     "Axiom": "output(concat(\"hello \", \"world\"))",
     "Macaulay2": "print(\"hello \" | \"world\")",
-    "REDUCE": "write lisp concat(\"hello \", \"world\");"
+    "REDUCE": "write lisp concat(\"hello \", \"world\");",
+    "ColdFusion": "<cfoutput>#\"hello \" & \"world\"#</cfoutput>"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4210,7 +4231,8 @@ c 'orld';</code></pre>
     "Scilab": "Scilab",
     "Axiom": "Axiom_(computer_algebra_system)",
     "Macaulay2": "Macaulay2",
-    "REDUCE": "Reduce_(computer_algebra_system)"
+    "REDUCE": "Reduce_(computer_algebra_system)",
+    "ColdFusion": "ColdFusion_Markup_Language"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
