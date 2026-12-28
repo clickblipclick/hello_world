@@ -811,7 +811,8 @@ c 'orld';</code></pre>
     ["Make", "hello: ; @echo hello world"],
     ["Maxima", "print(\"hello world\")$"],
     ["PARI/GP", "print(\"hello world\")", "parigp"],
-    ["Maple", "printf(\"hello world\\n\");"]
+    ["Maple", "printf(\"hello world\\n\");"],
+    ["GAP", "Print(\"hello world\\n\");"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1042,7 +1043,8 @@ c 'orld';</code></pre>
     "Make": "make -f hello.mk",
     "Maxima": "maxima --very-quiet < hello.mac",
     "PARI/GP": "gp -q < hello.gp",
-    "Maple": "maple -q hello.mpl"
+    "Maple": "maple -q hello.mpl",
+    "GAP": "gap -q < hello.g"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1154,7 +1156,8 @@ c 'orld';</code></pre>
     "Make": 1976,
     "Maxima": 1982,
     "PARI/GP": 1985,
-    "Maple": 1980
+    "Maple": 1980,
+    "GAP": 1986
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1369,7 +1372,8 @@ c 'orld';</code></pre>
     "Make": "Stuart Feldman, at Bell Labs, in April 1976. Steve Johnson had come into his office cursing a morning lost to a bug he had already fixed, in a file he had forgotten to compile again; Feldman had spent the evening before on the same mistake, and by the end of the weekend there was Make. It went out with PWB/UNIX and then with Version 7 Unix in 1979, and brought him the ACM Software System Award in 2003. Richard Stallman and Roland McGrath wrote GNU Make, now the one most often met, in the late 1980s, and Paul Smith has kept it since",
     "Maxima": "William Schelter, at the University of Texas at Austin, who kept it from 1982 until he died in 2001. It is a descendant of Macsyma, the computer algebra system that Carl Engelman, William Martin and Joel Moses began at MIT's Project MAC in 1968, and which grew there through the 1970s, written in Lisp. In 1982 MIT gave one copy to the US Department of Energy and licensed another to Symbolics to sell; the Department of Energy's copy was the one Schelter took up, and in 1998 he got leave to release it under the GNU General Public License. A group of volunteers has kept it since",
     "PARI/GP": "Henri Cohen and a small group at the University of Bordeaux, Christian Batut, Dominique Bernardi and Michel Olivier among them, who began it in 1985 because the computer algebra systems of the day were too slow for the number theory they wanted to do. Its first versions were written in C with the innermost arithmetic in assembly language for the Motorola 68020. Karim Belabas has led the work since 1995, with Bill Allombert beside him, and in 2000 it was released under the GNU General Public License",
-    "Maple": "Keith Geddes and Gaston Gonnet, at the University of Waterloo in Ontario, who met in November 1980 to talk over a computer algebra system of their own and had the first of it running that December. Macsyma, the system of the day, wanted a large and costly machine to itself; theirs was to be small enough for a whole class of students to share one computer. It was written first in languages of the BCPL family and then in C, and was being used in Waterloo's courses within a year or two. In 1988 they founded Waterloo Maple Software to sell it, the company now called Maplesoft"
+    "Maple": "Keith Geddes and Gaston Gonnet, at the University of Waterloo in Ontario, who met in November 1980 to talk over a computer algebra system of their own and had the first of it running that December. Macsyma, the system of the day, wanted a large and costly machine to itself; theirs was to be small enough for a whole class of students to share one computer. It was written first in languages of the BCPL family and then in C, and was being used in Waterloo's courses within a year or two. In 1988 they founded Waterloo Maple Software to sell it, the company now called Maplesoft",
+    "GAP": "Joachim Neubüser and his students at Lehrstuhl D für Mathematik of the RWTH Aachen, in Germany, Martin Schönert, Johannes Meier, Alice Niemeyer and Werner Nickel among them, who began it in 1986 and sent out the first public version in 1988. Neubüser had been computing with groups since the 1950s and wanted a system whose every algorithm could be read and checked by the people who used it. When he retired in 1997 the centre of the work moved to the University of St Andrews in Scotland, and it is now kept by mathematicians at universities in several countries, under the GNU General Public License"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1526,7 +1530,8 @@ c 'orld';</code></pre>
     "Make": "a language for saying what is made from what. Each rule names a target, the files it depends on and the shell commands that make it, and make runs only the commands whose target is older than something it depends on. So a makefile is not read from the top down: it is a set of facts, and the order things happen in is worked out from them. Hello world has to be dressed as a target, one that is never made and so is always out of date",
     "Maxima": "a computer algebra system: it does mathematics in symbols as well as in numbers. A name that has been given no value stands for itself, so x + x comes back as 2 x, diff(x^2, x) as 2 x again, and a third is kept as the fraction 1/3 and not rounded off. Each statement ends with a semicolon if its answer is to be shown, or with a dollar sign if it is not; a colon gives a name a value, and the equals sign is left free to write equations with",
     "PARI/GP": "a calculator for number theory, and a fast one. PARI is the library, written in C, and gp is the language for talking to it: type an expression and the answer comes back, with whole numbers as long as they need to be and fractions kept exact. What sets it apart is what is built in: factor takes a number apart into primes, isprime proves one prime, and beyond them come number fields, elliptic curves, modular forms and L-functions, each a single function call away",
-    "Maple": "a computer algebra system, built around a small kernel: a core written in C that knows arithmetic, simplification and the language itself, with nearly everything else, integrals and equation solvers included, written in Maple and read in when first asked for. A name with no value stands for itself, so diff(x^2, x) comes back as 2 x and a third stays the fraction 1/3. Each statement ends with a semicolon if its answer is to be shown, or with a colon if it is not"
+    "Maple": "a computer algebra system, built around a small kernel: a core written in C that knows arithmetic, simplification and the language itself, with nearly everything else, integrals and equation solvers included, written in Maple and read in when first asked for. A name with no value stands for itself, so diff(x^2, x) comes back as 2 x and a third stays the fraction 1/3. Each statement ends with a semicolon if its answer is to be shown, or with a colon if it is not",
+    "GAP": "a system for computational discrete algebra, and for group theory above all: the study of symmetry, done by machine. A group can be made from a few permutations, and then asked its size, its subgroups and whether it is one already known; the manual's own example is the Rubik's cube, whose 43,252,003,274,489,856,000 positions it counts in a moment. A small kernel written in C runs the language, and nearly all the mathematics is a library written in GAP itself, open to be read"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1683,7 +1688,8 @@ c 'orld';</code></pre>
     "Make": "nearly every C and C++ project since, the Linux kernel among them, whose build is some of the most elaborate make ever written; the makefiles that Automake and CMake write so that nobody has to; and, of late, the top of projects in every other language, where a Makefile is kept as a list of the commands worth remembering",
     "Maxima": "universities and schools, where it does the algebra and calculus that would otherwise want a licence for Mathematica or Maple; wxMaxima, the notebook most people use it through; SageMath, which hands it much of its symbolic calculus; and STACK, a system for setting and marking mathematics questions online, which uses it to tell whether a student's answer is equal to the right one",
     "PARI/GP": "the desks of number theorists, who have checked their conjectures in it for forty years; SageMath, which hands it much of its number theory; the L-functions and Modular Forms Database, a good deal of which was computed with it; and Henri Cohen's own textbook, A Course in Computational Algebraic Number Theory, whose algorithms it was written alongside",
-    "Maple": "calculus and engineering courses at universities around the world, where it has been taught beside Mathematica since the 1980s; MATLAB, whose Symbolic Math Toolbox was built on Maple's kernel until 2008; Mathcad, which did its algebra with it for years; and a great many research papers in physics and mathematics whose long calculations were checked in it"
+    "Maple": "calculus and engineering courses at universities around the world, where it has been taught beside Mathematica since the 1980s; MATLAB, whose Symbolic Math Toolbox was built on Maple's kernel until 2008; Mathcad, which did its algebra with it for years; and a great many research papers in physics and mathematics whose long calculations were checked in it",
+    "GAP": "the desks of algebraists, who have tested their conjectures in it for forty years; its library of small groups, which lists every group of order up to 2000 but for those of order 1024, some 423 million of them; SageMath, which hands it its group theory; and a great many papers in algebra and combinatorics, whose computations can be run again by anyone because the system is free"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1840,7 +1846,8 @@ c 'orld';</code></pre>
     "Make": "what it does, and what is typed to do it: make, and then the thing to be made; a file of its rules is a makefile",
     "Maxima": "Macsyma, with the letters moved about, since that name was a trademark and stayed with the version that was sold; Macsyma itself was Project MAC's SYmbolic MAnipulator",
     "PARI/GP": "Pascal arithmetic, since the first plan was to write it in Pascal, and the name outlived the plan; it is also a nod to le pari de Pascal, Pascal's wager. GP stood for Great Programmable Calculator, and at first had a C on the end",
-    "Maple": "the maple leaf, for Canada, where it was made; it is not an abbreviation of anything, though people have tried to make it one"
+    "Maple": "the maple leaf, for Canada, where it was made; it is not an abbreviation of anything, though people have tried to make it one",
+    "GAP": "Groups, Algorithms, Programming; the middle word was at first only and, and was changed once the system had grown to do more than groups"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1997,7 +2004,8 @@ c 'orld';</code></pre>
     "Make": "declarative, with rules in place of statements; its variables are macros that hold text and nothing else, expanded each time they are used, or once and for all if set with :=; it has next to no arithmetic and little to do to a string, and hands such work to the shell, as several of the examples here do with $(shell); the commands of a rule must begin with a tab and not with spaces, a choice Feldman soon regretted and could not undo, having a dozen users by then; interpreted. The examples are written for GNU Make",
     "Maxima": "dynamically typed, and interpreted, though a function can be translated into Lisp and compiled; whole numbers are as long as they need to be and fractions are exact; an expression is a tree that can be taken apart and put together like any other value; it is written in Common Lisp, which is never far below the surface: a name that begins with a question mark is a Lisp name, as in the example here that reads a line",
     "PARI/GP": "dynamically typed, and interpreted, though gp2c will translate a script into C to be compiled against the library; whole numbers and fractions are exact, and real numbers are kept to as many digits as are asked for; vectors count from one, and # in front of anything gives its length; spaces mean nothing outside a string; it has little to do to text and no function for capitals, so the example here shifts the letters itself",
-    "Maple": "dynamically typed, and interpreted; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, and the equals sign is left free to write equations with; lists count from one; a loop is closed with end do and a condition with end if, which were at first written od and fi, after ALGOL 68; print shows a string with its quotation marks, so the examples here use printf where there is text to show"
+    "Maple": "dynamically typed, and interpreted; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, and the equals sign is left free to write equations with; lists count from one; a loop is closed with end do and a condition with end if, which were at first written od and fi, after ALGOL 68; print shows a string with its quotation marks, so the examples here use printf where there is text to show",
+    "GAP": "dynamically typed, and interpreted; whole numbers are as long as they need to be and fractions are exact; := gives a name a value and = tests whether two things are equal; lists count from one, and [1..3] is a range; a loop is closed with od and a condition with fi, and a function with end; a string is a list of characters, so Length and Concatenation work on it as on any list; every statement ends with a semicolon, or with two if its answer is not to be shown"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2137,7 +2145,8 @@ c 'orld';</code></pre>
     "Koka": ["Haskell","ML","JavaScript"],
     "Batch": ["Shell"],
     "Maxima": ["Lisp", "ALGOL"],
-    "Maple": ["ALGOL 68"]
+    "Maple": ["ALGOL 68"],
+    "GAP": ["Pascal"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2254,7 +2263,8 @@ c 'orld';</code></pre>
     "Make": "# like this",
     "Maxima": "/* like this */",
     "PARI/GP": "\\\\ like this",
-    "Maple": "# like this"
+    "Maple": "# like this",
+    "GAP": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2411,7 +2421,8 @@ c 'orld';</code></pre>
     "Make": "$(foreach i,1 2 3,$(info $(i)))",
     "Maxima": "for i thru 3 do print(i)$",
     "PARI/GP": "for(i = 1, 3, print(i))",
-    "Maple": "for i to 3 do print(i) end do;"
+    "Maple": "for i to 3 do print(i) end do;",
+    "GAP": "for i in [1..3] do Print(i, \"\\n\"); od;"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2568,7 +2579,8 @@ c 'orld';</code></pre>
     "Make": "greet = $(info hello $(1))",
     "Maxima": "greet(name) := print(\"hello\", name)$",
     "PARI/GP": "greet(name) = print(\"hello \", name);",
-    "Maple": "greet := name -> printf(\"hello %s\\n\", name);"
+    "Maple": "greet := name -> printf(\"hello %s\\n\", name);",
+    "GAP": "greet := function(name) Print(\"hello \", name, \"\\n\"); end;"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2725,7 +2737,8 @@ c 'orld';</code></pre>
     "Make": "n := 10",
     "Maxima": "n: 10$",
     "PARI/GP": "n = 10;",
-    "Maple": "n := 10;"
+    "Maple": "n := 10;",
+    "GAP": "n := 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2882,7 +2895,8 @@ c 'orld';</code></pre>
     "Make": "xs := 1 2 3",
     "Maxima": "xs: [1, 2, 3]$",
     "PARI/GP": "xs = [1, 2, 3];",
-    "Maple": "xs := [1, 2, 3];"
+    "Maple": "xs := [1, 2, 3];",
+    "GAP": "xs := [1, 2, 3];"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3039,7 +3053,8 @@ c 'orld';</code></pre>
     "Make": "$(info $(shell [ $(n) -gt 9 ] && echo big || echo small))",
     "Maxima": "print(if n > 9 then \"big\" else \"small\")$",
     "PARI/GP": "print(if(n > 9, \"big\", \"small\"))",
-    "Maple": "printf(\"%s\\n\", `if`(n > 9, \"big\", \"small\"));"
+    "Maple": "printf(\"%s\\n\", `if`(n > 9, \"big\", \"small\"));",
+    "GAP": "if n > 9 then Print(\"big\\n\"); else Print(\"small\\n\"); fi;"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3196,7 +3211,8 @@ c 'orld';</code></pre>
     "Make": "$(info $(shell echo hello world | tr a-z A-Z))",
     "Maxima": "print(supcase(\"hello world\"))$",
     "PARI/GP": "print(Strchr([if(c > 96 && c < 123, c - 32, c) | c <- Vec(Vecsmall(\"hello world\"))]))",
-    "Maple": "printf(\"%s\\n\", StringTools:-UpperCase(\"hello world\"));"
+    "Maple": "printf(\"%s\\n\", StringTools:-UpperCase(\"hello world\"));",
+    "GAP": "Print(UppercaseString(\"hello world\"), \"\\n\");"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3353,7 +3369,8 @@ c 'orld';</code></pre>
     "Make": "$(info $(shell echo $$((6 * 7))))",
     "Maxima": "print(6 * 7)$",
     "PARI/GP": "print(6 * 7)",
-    "Maple": "print(6 * 7);"
+    "Maple": "print(6 * 7);",
+    "GAP": "Print(6 * 7, \"\\n\");"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3510,7 +3527,8 @@ c 'orld';</code></pre>
     "Make": "$(info $(shell s=\"hello world\"; echo $${#s}))",
     "Maxima": "print(slength(\"hello world\"))$",
     "PARI/GP": "print(#\"hello world\")",
-    "Maple": "print(length(\"hello world\"));"
+    "Maple": "print(length(\"hello world\"));",
+    "GAP": "Print(Length(\"hello world\"), \"\\n\");"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3667,7 +3685,8 @@ c 'orld';</code></pre>
     "Make": "$(info hello $(shell head -n 1))",
     "Maxima": "print(\"hello\", readline(?\\*standard\\-input\\*))$",
     "PARI/GP": "print(\"hello \", readstr(\"/dev/stdin\")[1])",
-    "Maple": "printf(\"hello %s\\n\", readline());"
+    "Maple": "printf(\"hello %s\\n\", readline());",
+    "GAP": "Print(\"hello \", ReadLine(InputTextUser()));"
   };
   var nones = {
     "Python": "None",
@@ -3824,7 +3843,8 @@ c 'orld';</code></pre>
     "Make": "x :=",
     "Maxima": "false",
     "PARI/GP": "[]",
-    "Maple": "NULL"
+    "Maple": "NULL",
+    "GAP": "fail"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3981,7 +4001,8 @@ c 'orld';</code></pre>
     "Make": "a := hello\nb := world\n$(info $(a) $(b))",
     "Maxima": "print(sconcat(\"hello \", \"world\"))$",
     "PARI/GP": "print(concat(\"hello \", \"world\"))",
-    "Maple": "printf(\"%s\\n\", cat(\"hello \", \"world\"));"
+    "Maple": "printf(\"%s\\n\", cat(\"hello \", \"world\"));",
+    "GAP": "Print(Concatenation(\"hello \", \"world\"), \"\\n\");"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4101,7 +4122,8 @@ c 'orld';</code></pre>
     "Make": "Make_(software)",
     "Maxima": "Maxima_(software)",
     "PARI/GP": "PARI/GP",
-    "Maple": "Maple_(software)"
+    "Maple": "Maple_(software)",
+    "GAP": "GAP_(computer_algebra_system)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
