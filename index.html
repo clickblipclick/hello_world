@@ -827,7 +827,8 @@ c 'orld';</code></pre>
     ["Jinja", "{{ \"hello world\" }}"],
     ["Liquid", "{{ \"hello world\" }}"],
     ["ERB", "<%= \"hello world\" %>"],
-    ["Haml", "%h1 hello world"]
+    ["Haml", "%h1 hello world"],
+    ["Pug", "h1 hello world"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1076,7 +1077,8 @@ c 'orld';</code></pre>
     "Jinja": "jinja2 hello.j2",
     "Liquid": "npx liquidjs --template @hello.liquid",
     "ERB": "erb hello.erb",
-    "Haml": "haml render hello.haml"
+    "Haml": "haml render hello.haml",
+    "Pug": "npx pug-cli < hello.pug"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1204,7 +1206,8 @@ c 'orld';</code></pre>
     "Jinja": 2008,
     "Liquid": 2006,
     "ERB": 1999,
-    "Haml": 2006
+    "Haml": 2006,
+    "Pug": 2010
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1256,6 +1259,7 @@ c 'orld';</code></pre>
     2007: "the first iPhone went on sale",
     2008: "GitHub and Stack Overflow both opened",
     2009: "the first bitcoin was mined and the first version of Minecraft was released",
+    2010: "the first iPad went on sale and Instagram opened",
     2011: "IBM's Watson won at Jeopardy! against two of its greatest champions",
     2012: "the Raspberry Pi went on sale and the Curiosity rover landed on Mars",
     2013: "Edward Snowden disclosed the surveillance programmes of the NSA, and Docker was first released",
@@ -1437,7 +1441,8 @@ c 'orld';</code></pre>
     "Jinja": "Armin Ronacher, an Austrian programmer, then one of the Pocoo team with Georg Brandl. The first Jinja kept close to the templates of Django, the web framework; Jinja2, which he rewrote from nothing and brought out in July 2008, is the one in use, and compiles each template to Python instead of walking through it. In 2010 he wrote Flask, a small web framework that began as an April Fool's joke and took Jinja for its pages. Since 2016 both have been looked after by Pallets, a group of volunteers that David Lord leads, and version 3.0 came out in May 2021",
     "Liquid": "Tobias Lütke, a German programmer who had moved to Ottawa, where in 2004 he and Scott Lake set up Snowdevil, a shop selling snowboards over the web. He wrote the shop's software himself in Ruby on Rails, then new, and it turned out to be worth more than the snowboards: in June 2006 it was opened to other shopkeepers as Shopify. They had to be able to redesign their own shops, which meant running templates written by strangers on the company's servers, and Liquid was made so that nothing written in it could do harm. He released it as open source that year, and Shopify, which he still runs, still looks after it; version 5 came out in 2021",
     "ERB": "Masatoshi Seki, a Japanese programmer, who wrote it in 1999 in Ruby itself. The idea was already about: Shugo Maeda had written eruby, a program in C that ran the Ruby set into a web page, and Seki's version, first spelt ERb, needed nothing but Ruby to run. It has come with Ruby since version 1.8 in 2003, and the next year David Heinemeier Hansson's Rails took it for its views, which is how most people met it. Seki also wrote dRuby, which lets Ruby programs on different machines call one another. Faster versions followed, Makoto Kuwata's Erubis and Jeremy Evans's Erubi, which Rails has used since 2017, and the one that comes with Ruby is now looked after by Takashi Kokubun",
-    "Haml": "Hampton Catlin, an American programmer, who thought it up in 2006 because he was tired of writing the views of Rails applications in ERB, where every tag has to be opened and then closed again by hand. Natalie Weizenbaum wrote much of the code that made it work, and looked after it for years; the two of them also made Sass, which does for CSS what Haml does for HTML, and which came in the same package until 2011. Norman Clarke took Haml over in 2012, and version 6, in 2022, replaced its insides with Hamlit, a faster version that Takashi Kokubun had written"
+    "Haml": "Hampton Catlin, an American programmer, who thought it up in 2006 because he was tired of writing the views of Rails applications in ERB, where every tag has to be opened and then closed again by hand. Natalie Weizenbaum wrote much of the code that made it work, and looked after it for years; the two of them also made Sass, which does for CSS what Haml does for HTML, and which came in the same package until 2011. Norman Clarke took Haml over in 2012, and version 6, in 2022, replaced its insides with Hamlit, a faster version that Takashi Kokubun had written",
+    "Pug": "TJ Holowaychuk, a Canadian programmer, who wrote it in 2010 for Node.js, then a year old, and called it Jade. He had used Haml and wanted the same thing where the language underneath was JavaScript; in the same year he wrote Express, the web framework that most Node programs came to be built on, and for years a new Express application was given Jade templates unless it asked for something else. Forbes Lindesay, an English programmer, took over its upkeep, and it was he who had to rename it in 2016, when it turned out that Jade was the registered trademark of another software company. Version 2 came out under the new name in 2017 and version 3 in 2020"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1610,7 +1615,8 @@ c 'orld';</code></pre>
     "Jinja": "a template language for Python: a file of ordinary text, most often HTML, with gaps for a program to fill. Two braces mark a value to be written out, {{ like this }}, and a brace and a percent sign mark a statement, a for or an if or a set, that writes nothing itself. A value can be passed through filters, each after an upright bar, so that name | upper | truncate(20) capitalises a name and then cuts it short. One template can extend another, leaving the base to lay out the page and filling in only the blocks it names, and a macro is a piece of template that can be called like a function",
     "Liquid": "a template language made to be safe in the hands of strangers: a file of ordinary text, most often HTML, with gaps for a program to fill. Two braces mark a value to be written out, {{ like this }}, and a brace and a percent sign mark a tag, an if or a for or an assign, that writes nothing itself. A value is changed by passing it through filters, each after an upright bar and taking its arguments after a colon, so that title | upcase | truncate: 20 capitalises a title and then cuts it short. A template can see only what the program chooses to hand it, and can call nothing, open nothing and run nothing, so a shop can let its customers write their own",
     "ERB": "Ruby set into a page: a file of ordinary text, most often HTML, in which anything between <% and %> is Ruby to be run, and anything between <%= and %> is Ruby whose value is written out. The marks are those of Microsoft's Active Server Pages, from 1996. Where Jinja and Liquid each keep a small language of their own, ERB has none: the whole of Ruby is there, so a template can do anything a program can, and is to be trusted only as far as whoever wrote it",
-    "Haml": "a shorter way of writing HTML, with Ruby set into it. The indentation says what is inside what, so no tag is ever closed: a percent sign begins a tag, a dot a class and a hash sign an id, and %p.note#first comes out as a paragraph with both; a dot or a hash sign with no tag before it makes a div. Attributes go in braces, as a Ruby hash. A line that begins with = is Ruby whose value is written out, one that begins with - is Ruby to be run, and anything else is text. Where ERB sets Ruby into a page that is otherwise left alone, Haml writes the page as well"
+    "Haml": "a shorter way of writing HTML, with Ruby set into it. The indentation says what is inside what, so no tag is ever closed: a percent sign begins a tag, a dot a class and a hash sign an id, and %p.note#first comes out as a paragraph with both; a dot or a hash sign with no tag before it makes a div. Attributes go in braces, as a Ruby hash. A line that begins with = is Ruby whose value is written out, one that begins with - is Ruby to be run, and anything else is text. Where ERB sets Ruby into a page that is otherwise left alone, Haml writes the page as well",
+    "Pug": "a shorter way of writing HTML, with JavaScript set into it. As in Haml the indentation says what is inside what and no tag is ever closed, but a tag needs no sign in front of it: a line begins with the name of a tag, and the rest of the line is its text. A dot adds a class and a hash sign an id, so p.note#first is a paragraph with both, and attributes go in round brackets, written much as they are in HTML. A line that begins with = is JavaScript whose value is written out, one that begins with - is JavaScript to be run, and one that begins with | is plain text. A template can extend another and fill in its named blocks, or include a file whole"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1783,7 +1789,8 @@ c 'orld';</code></pre>
     "Jinja": "Flask, the web framework it was made to go with; Ansible and Salt, which write the configuration of thousands of servers from it; dbt, where analysts mix it into their SQL; Home Assistant, Pelican, Cookiecutter and Apache Airflow; and the chat templates of large language models, the small files that say how a conversation is to be laid out before the model reads it",
     "Liquid": "Shopify, where every one of several million shops is a theme written in it; Jekyll, which Tom Preston-Werner wrote in 2008 to turn a folder of text into a web site, and GitHub Pages, which runs Jekyll for anyone who asks; Zendesk, Braze, Klaviyo and other services that let their customers word their own emails and help pages; and Eleventy, through LiquidJS, a version written in JavaScript",
     "ERB": "Ruby on Rails, where a view is by default a file ending .html.erb, and so most of the web sites built with it; Sinatra and Middleman; Puppet and Chef, which write the configuration files of servers from it; and Rails itself behind the scenes, in its generators and in database.yml, which is passed through ERB before it is read",
-    "Haml": "Rails applications whose authors would rather not type angle brackets, GitLab among them; Sinatra, Padrino and Middleman; and, more widely than Haml itself, the languages made after its pattern: Sass, whose first syntax was indented in the same way, Slim, which drops even the percent sign, and Pug, first called Jade, which TJ Holowaychuk wrote in 2010 to do the same for JavaScript"
+    "Haml": "Rails applications whose authors would rather not type angle brackets, GitLab among them; Sinatra, Padrino and Middleman; and, more widely than Haml itself, the languages made after its pattern: Sass, whose first syntax was indented in the same way, Slim, which drops even the percent sign, and Pug, first called Jade, which TJ Holowaychuk wrote in 2010 to do the same for JavaScript",
+    "Pug": "Express applications, which for years had it as the template language they started with; Vue components, whose template may be written in it by saying lang=\"pug\"; static site builders such as Eleventy, Gulp pipelines and Webpack loaders; and ports to other languages, pypugjs for Python and Pug-php among them"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1956,7 +1963,8 @@ c 'orld';</code></pre>
     "Jinja": "jinja, the Japanese word for a Shinto shrine, chosen because temple sounds like template; the logo is a shrine. It is not named after Jinja, the town in Uganda where the Nile leaves Lake Victoria",
     "Liquid": "the ordinary word, perhaps for a page that takes the shape of whatever is poured into it, though the reason does not seem to have been written down; its logo is a drop of water",
     "ERB": "Embedded Ruby, which is what it is. The idea in general is called eRuby, and Seki first wrote his as ERb, with a small b",
-    "Haml": "HTML Abstraction Markup Language, though it is always written Haml. Its motto was markup haiku, and the first of its principles that markup should be beautiful"
+    "Haml": "HTML Abstraction Markup Language, though it is always written Haml. Its motto was markup haiku, and the first of its principles that markup should be beautiful",
+    "Pug": "the breed of dog, chosen in 2016 when the name Jade had to be given up, and a pug's face has been its logo since. Jade had been named for the stone"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2129,7 +2137,8 @@ c 'orld';</code></pre>
     "Jinja": "dynamically typed, with Python's own values underneath: its strings, numbers, lists and dictionaries, and whatever objects the program hands in; compiled to Python the first time a template is loaded; expressions are nearly Python's, with ~ added to join things as strings, and is to put a value to a test, as in n is odd; a variable that was never given prints as nothing, unless the program asks for that to be an error; a name set inside a for loop is gone when the loop ends; a minus sign inside a tag, as in {%- or -%}, eats the white space beside it; and it can be told to escape whatever it writes into HTML, which Flask does. It has no command of its own, since it is meant to be called from a Python program, so the examples here are run with jinja2-cli, and the one that asks your name is given it there, with -D name=world",
     "Liquid": "dynamically typed, and interpreted by a library written in Ruby, with others since in JavaScript, Python, Go, C# and more; deliberately small: there are strings, numbers, true and false, nil, arrays and ranges, but no way to write an array down, so the list here is made by splitting a string at its commas; no arithmetic signs either, so sums are done with filters, plus, minus, times and divided_by, and strings joined with append; nothing but nil and false counts as false, not even an empty string or zero; a variable that was never given prints as nothing; and a minus sign inside a tag, as in {%- or -%}, eats the white space beside it. There are no functions, so the example here greets by giving the name a variable, and the nearest thing is a snippet kept in a file of its own and brought in with render. It has no command of its own, since it is meant to be called from a program, so the examples are run with the one that comes with LiquidJS, and the one that asks your name is given it there, with --context '{\"name\": \"world\"}'",
     "ERB": "dynamically typed, being Ruby: a template is turned into a Ruby program that builds up one long string, and that program is then run; the values, strings, arrays, nil and the rest, are Ruby's, and nil writes out as nothing; a loop or an if is opened in one tag and closed with an end in another, and the text between them is inside it; <%# begins a comment, and <%% writes a plain <%; a tag on a line of its own leaves the end of that line behind as a blank one, unless a trim mode is asked for, with erb -T - or, in Rails, by closing the tag with -%>; and it escapes nothing unless told to, though Rails escapes whatever <%= writes into HTML. The function here gives back a string instead of writing one, because a method cannot see the string the page is being built in. The examples are run with the erb command that comes with Ruby",
-    "Haml": "dynamically typed, being Ruby: a template is turned into a Ruby program that builds up one long string, and that program is then run. Indentation is part of the language, two spaces by custom, and whatever is indented under a line of Ruby is inside its loop or its if, so no end is ever written; -# begins a comment, and a / makes one that is kept in the HTML; #{} sets a value into a line of text, which is how the example here that asks your name does it; since version 6 whatever = writes is escaped for HTML, and != writes it as it is; and a filter, a colon and a name such as :javascript or :markdown, hands the lines under it to something else. Only the first example here writes a tag: the rest give bare values, as they do in ERB. The function is a lambda kept in a variable, since a method defined in a template would land on whatever object happens to be rendering it, and it gives back a string instead of writing one. The examples are run with the haml command, which comes with the gem"
+    "Haml": "dynamically typed, being Ruby: a template is turned into a Ruby program that builds up one long string, and that program is then run. Indentation is part of the language, two spaces by custom, and whatever is indented under a line of Ruby is inside its loop or its if, so no end is ever written; -# begins a comment, and a / makes one that is kept in the HTML; #{} sets a value into a line of text, which is how the example here that asks your name does it; since version 6 whatever = writes is escaped for HTML, and != writes it as it is; and a filter, a colon and a name such as :javascript or :markdown, hands the lines under it to something else. Only the first example here writes a tag: the rest give bare values, as they do in ERB. The function is a lambda kept in a variable, since a method defined in a template would land on whatever object happens to be rendering it, and it gives back a string instead of writing one. The examples are run with the haml command, which comes with the gem",
+    "Pug": "dynamically typed, being JavaScript: a template is compiled into a JavaScript function that builds up one long string, and the function is then called with whatever values the page needs, which the template sees as variables. Indentation is part of the language, and whatever is indented under an if or an each is inside it; //- begins a comment, and // makes one that is kept in the HTML; #{} sets a value into a line of text, escaped for HTML, and !{} sets it in as it is, as = and != do for a whole line; a dot at the end of a tag makes everything under it plain text, which is how a script is written; and a filter, a colon and a name such as :markdown-it, hands the lines under it to something else. Only the first example here writes a tag: the rest give bare values, as they do in Haml. The function is a mixin, Pug's own kind, which writes into the page instead of giving anything back and is called with a plus sign. The loop adds a new line to each number, since Pug puts none between one piece of text and the next. The examples are run with the pug command from the package pug-cli, and the one that asks your name is given it there, with -O '{\"name\": \"world\"}'"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2283,7 +2292,8 @@ c 'orld';</code></pre>
     "Jinja": ["Python"],
     "Liquid": ["Ruby"],
     "ERB": ["Ruby"],
-    "Haml": ["Ruby"]
+    "Haml": ["Ruby"],
+    "Pug": ["Haml", "JavaScript"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2416,7 +2426,8 @@ c 'orld';</code></pre>
     "Jinja": "{# like this #}",
     "Liquid": "{% comment %} like this {% endcomment %}",
     "ERB": "<%# like this %>",
-    "Haml": "-# like this"
+    "Haml": "-# like this",
+    "Pug": "//- like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2589,7 +2600,8 @@ c 'orld';</code></pre>
     "Jinja": "{% for i in range(1, 4) %}{{ i }}\n{% endfor %}",
     "Liquid": "{% for i in (1..3) %}{{ i }}\n{% endfor %}",
     "ERB": "<% 1.upto(3) do |i| %><%= i %>\n<% end %>",
-    "Haml": "- 1.upto(3) do |i|\n  = i"
+    "Haml": "- 1.upto(3) do |i|\n  = i",
+    "Pug": "each i in [1, 2, 3]\n  = i + \"\\n\""
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2762,7 +2774,8 @@ c 'orld';</code></pre>
     "Jinja": "{% macro greet(name) %}hello {{ name }}{% endmacro %}\n{{ greet(\"world\") }}",
     "Liquid": "{% assign name = \"world\" %}\nhello {{ name }}",
     "ERB": "<% def greet(name); \"hello #{name}\"; end %>\n<%= greet(\"world\") %>",
-    "Haml": "- greet = ->(name) { \"hello #{name}\" }\n= greet.(\"world\")"
+    "Haml": "- greet = ->(name) { \"hello #{name}\" }\n= greet.(\"world\")",
+    "Pug": "mixin greet(name)\n  | hello #{name}\n+greet(\"world\")"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2935,7 +2948,8 @@ c 'orld';</code></pre>
     "Jinja": "{% set n = 10 %}",
     "Liquid": "{% assign n = 10 %}",
     "ERB": "<% n = 10 %>",
-    "Haml": "- n = 10"
+    "Haml": "- n = 10",
+    "Pug": "- var n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3108,7 +3122,8 @@ c 'orld';</code></pre>
     "Jinja": "{% set xs = [1, 2, 3] %}",
     "Liquid": "{% assign xs = \"1,2,3\" | split: \",\" %}",
     "ERB": "<% xs = [1, 2, 3] %>",
-    "Haml": "- xs = [1, 2, 3]"
+    "Haml": "- xs = [1, 2, 3]",
+    "Pug": "- var xs = [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3281,7 +3296,8 @@ c 'orld';</code></pre>
     "Jinja": "{{ \"big\" if n > 9 else \"small\" }}",
     "Liquid": "{% if n > 9 %}big{% else %}small{% endif %}",
     "ERB": "<%= n > 9 ? \"big\" : \"small\" %>",
-    "Haml": "= n > 9 ? \"big\" : \"small\""
+    "Haml": "= n > 9 ? \"big\" : \"small\"",
+    "Pug": "= n > 9 ? \"big\" : \"small\""
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3454,7 +3470,8 @@ c 'orld';</code></pre>
     "Jinja": "{{ \"hello world\" | upper }}",
     "Liquid": "{{ \"hello world\" | upcase }}",
     "ERB": "<%= \"hello world\".upcase %>",
-    "Haml": "= \"hello world\".upcase"
+    "Haml": "= \"hello world\".upcase",
+    "Pug": "= \"hello world\".toUpperCase()"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3627,7 +3644,8 @@ c 'orld';</code></pre>
     "Jinja": "{{ 6 * 7 }}",
     "Liquid": "{{ 6 | times: 7 }}",
     "ERB": "<%= 6 * 7 %>",
-    "Haml": "= 6 * 7"
+    "Haml": "= 6 * 7",
+    "Pug": "= 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3800,7 +3818,8 @@ c 'orld';</code></pre>
     "Jinja": "{{ \"hello world\" | length }}",
     "Liquid": "{{ \"hello world\" | size }}",
     "ERB": "<%= \"hello world\".length %>",
-    "Haml": "= \"hello world\".length"
+    "Haml": "= \"hello world\".length",
+    "Pug": "= \"hello world\".length"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3973,7 +3992,8 @@ c 'orld';</code></pre>
     "Jinja": "hello {{ name }}",
     "Liquid": "hello {{ name }}",
     "ERB": "hello <%= $stdin.gets.chomp %>",
-    "Haml": "hello #{$stdin.gets.chomp}"
+    "Haml": "hello #{$stdin.gets.chomp}",
+    "Pug": "| hello #{name}"
   };
   var nones = {
     "Python": "None",
@@ -4146,7 +4166,8 @@ c 'orld';</code></pre>
     "Jinja": "none",
     "Liquid": "nil",
     "ERB": "nil",
-    "Haml": "nil"
+    "Haml": "nil",
+    "Pug": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4319,7 +4340,8 @@ c 'orld';</code></pre>
     "Jinja": "{{ \"hello \" ~ \"world\" }}",
     "Liquid": "{{ \"hello \" | append: \"world\" }}",
     "ERB": "<%= \"hello \" + \"world\" %>",
-    "Haml": "= \"hello \" + \"world\""
+    "Haml": "= \"hello \" + \"world\"",
+    "Pug": "= \"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4455,7 +4477,8 @@ c 'orld';</code></pre>
     "Jinja": "Jinja_(template_engine)",
     "Liquid": "Liquid_(template_language)",
     "ERB": "ERuby",
-    "Haml": "Haml"
+    "Haml": "Haml",
+    "Pug": "Pug_(template_engine)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
