@@ -809,7 +809,8 @@ c 'orld';</code></pre>
     ["Batch", "echo hello world"],
     ["m4", "hello world"],
     ["Make", "hello: ; @echo hello world"],
-    ["Maxima", "print(\"hello world\")$"]
+    ["Maxima", "print(\"hello world\")$"],
+    ["PARI/GP", "print(\"hello world\")", "parigp"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1038,7 +1039,8 @@ c 'orld';</code></pre>
     "Batch": "hello.bat  # on Windows, at the command prompt",
     "m4": "m4 hello.m4",
     "Make": "make -f hello.mk",
-    "Maxima": "maxima --very-quiet < hello.mac"
+    "Maxima": "maxima --very-quiet < hello.mac",
+    "PARI/GP": "gp -q < hello.gp"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1148,7 +1150,8 @@ c 'orld';</code></pre>
     "Batch": 1981,
     "m4": 1977,
     "Make": 1976,
-    "Maxima": 1982
+    "Maxima": 1982,
+    "PARI/GP": 1985
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1361,7 +1364,8 @@ c 'orld';</code></pre>
     "Batch": "Microsoft and IBM, in PC DOS 1.0, which came with the first IBM PC in August 1981: its command interpreter, COMMAND.COM, would run any file of commands whose name ended in .BAT, and little more could be put in one than the commands themselves, rem and pause. Even echo had to wait for DOS 2.0 in 1983, which brought if, for, goto and shift with it, and pipes and redirection after the manner of Unix. cmd.exe, which Therese Stowell first wrote for Windows NT in 1993, added arithmetic, blocks in brackets and subroutines over the years that followed",
     "m4": "Brian Kernighan and Dennis Ritchie, at Bell Labs, who wrote it in 1977. Ritchie had written a macro processor called M3 for a minicomputer, the AP-3, and Kernighan and P. J. Plauger had put a small one in their book Software Tools the year before; both went back to GPM, the general purpose macroprocessor Christopher Strachey described in 1965. It went out to the world with Version 7 Unix in 1979, and René Seindal wrote the GNU version, now the one most often met, in 1990",
     "Make": "Stuart Feldman, at Bell Labs, in April 1976. Steve Johnson had come into his office cursing a morning lost to a bug he had already fixed, in a file he had forgotten to compile again; Feldman had spent the evening before on the same mistake, and by the end of the weekend there was Make. It went out with PWB/UNIX and then with Version 7 Unix in 1979, and brought him the ACM Software System Award in 2003. Richard Stallman and Roland McGrath wrote GNU Make, now the one most often met, in the late 1980s, and Paul Smith has kept it since",
-    "Maxima": "William Schelter, at the University of Texas at Austin, who kept it from 1982 until he died in 2001. It is a descendant of Macsyma, the computer algebra system that Carl Engelman, William Martin and Joel Moses began at MIT's Project MAC in 1968, and which grew there through the 1970s, written in Lisp. In 1982 MIT gave one copy to the US Department of Energy and licensed another to Symbolics to sell; the Department of Energy's copy was the one Schelter took up, and in 1998 he got leave to release it under the GNU General Public License. A group of volunteers has kept it since"
+    "Maxima": "William Schelter, at the University of Texas at Austin, who kept it from 1982 until he died in 2001. It is a descendant of Macsyma, the computer algebra system that Carl Engelman, William Martin and Joel Moses began at MIT's Project MAC in 1968, and which grew there through the 1970s, written in Lisp. In 1982 MIT gave one copy to the US Department of Energy and licensed another to Symbolics to sell; the Department of Energy's copy was the one Schelter took up, and in 1998 he got leave to release it under the GNU General Public License. A group of volunteers has kept it since",
+    "PARI/GP": "Henri Cohen and a small group at the University of Bordeaux, Christian Batut, Dominique Bernardi and Michel Olivier among them, who began it in 1985 because the computer algebra systems of the day were too slow for the number theory they wanted to do. Its first versions were written in C with the innermost arithmetic in assembly language for the Motorola 68020. Karim Belabas has led the work since 1995, with Bill Allombert beside him, and in 2000 it was released under the GNU General Public License"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1516,7 +1520,8 @@ c 'orld';</code></pre>
     "Batch": "the command language of DOS and Windows: a file of the commands one would otherwise type at the prompt, run from the top down. What more it has was added a piece at a time over twenty years, and shows it. A variable is written between percent signs and replaced by its text before the line is read, which accounts for most of its surprises; a subroutine is a label that is called and an exit that comes back; and there is still no command to put a string into capitals, or to say how long one is",
     "m4": "a macro processor: it copies its input to its output, and whenever it meets the name of a macro it puts the macro's text there instead, and then reads that text over again in case there are more names in it. So the shortest hello world is the two words alone, with no command at all. Since a macro may take arguments, test them and call itself, that one rule is enough to compute anything, and a loop is a macro that expands into its own name until told to stop",
     "Make": "a language for saying what is made from what. Each rule names a target, the files it depends on and the shell commands that make it, and make runs only the commands whose target is older than something it depends on. So a makefile is not read from the top down: it is a set of facts, and the order things happen in is worked out from them. Hello world has to be dressed as a target, one that is never made and so is always out of date",
-    "Maxima": "a computer algebra system: it does mathematics in symbols as well as in numbers. A name that has been given no value stands for itself, so x + x comes back as 2 x, diff(x^2, x) as 2 x again, and a third is kept as the fraction 1/3 and not rounded off. Each statement ends with a semicolon if its answer is to be shown, or with a dollar sign if it is not; a colon gives a name a value, and the equals sign is left free to write equations with"
+    "Maxima": "a computer algebra system: it does mathematics in symbols as well as in numbers. A name that has been given no value stands for itself, so x + x comes back as 2 x, diff(x^2, x) as 2 x again, and a third is kept as the fraction 1/3 and not rounded off. Each statement ends with a semicolon if its answer is to be shown, or with a dollar sign if it is not; a colon gives a name a value, and the equals sign is left free to write equations with",
+    "PARI/GP": "a calculator for number theory, and a fast one. PARI is the library, written in C, and gp is the language for talking to it: type an expression and the answer comes back, with whole numbers as long as they need to be and fractions kept exact. What sets it apart is what is built in: factor takes a number apart into primes, isprime proves one prime, and beyond them come number fields, elliptic curves, modular forms and L-functions, each a single function call away"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1671,7 +1676,8 @@ c 'orld';</code></pre>
     "Batch": "AUTOEXEC.BAT, which every DOS machine ran as it started and every owner learned to edit; the install, build and logon scripts of Windows ever since; and the .bat and .cmd files that still lie in most software projects built on Windows, beside the shell scripts that do the same job everywhere else",
     "m4": "Autoconf, where it turns a configure.ac into the configure script that most free software is built with; sendmail, whose configuration file is so hard to write that it is generated from a short file of m4 macros; Bison, which builds its parsers out of m4 skeletons; and every Unix since 1979, where it is still asked for by name in the POSIX standard",
     "Make": "nearly every C and C++ project since, the Linux kernel among them, whose build is some of the most elaborate make ever written; the makefiles that Automake and CMake write so that nobody has to; and, of late, the top of projects in every other language, where a Makefile is kept as a list of the commands worth remembering",
-    "Maxima": "universities and schools, where it does the algebra and calculus that would otherwise want a licence for Mathematica or Maple; wxMaxima, the notebook most people use it through; SageMath, which hands it much of its symbolic calculus; and STACK, a system for setting and marking mathematics questions online, which uses it to tell whether a student's answer is equal to the right one"
+    "Maxima": "universities and schools, where it does the algebra and calculus that would otherwise want a licence for Mathematica or Maple; wxMaxima, the notebook most people use it through; SageMath, which hands it much of its symbolic calculus; and STACK, a system for setting and marking mathematics questions online, which uses it to tell whether a student's answer is equal to the right one",
+    "PARI/GP": "the desks of number theorists, who have checked their conjectures in it for forty years; SageMath, which hands it much of its number theory; the L-functions and Modular Forms Database, a good deal of which was computed with it; and Henri Cohen's own textbook, A Course in Computational Algebraic Number Theory, whose algorithms it was written alongside"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1826,7 +1832,8 @@ c 'orld';</code></pre>
     "Batch": "batch processing, the running of a set of jobs one after another with nobody at the keyboard; a batch file ends in .bat, or in .cmd since Windows NT",
     "m4": "macro, a word that is an m and four more letters, and the number after M3, the macro processor Dennis Ritchie had written before it; it is written without a capital, as the command is typed",
     "Make": "what it does, and what is typed to do it: make, and then the thing to be made; a file of its rules is a makefile",
-    "Maxima": "Macsyma, with the letters moved about, since that name was a trademark and stayed with the version that was sold; Macsyma itself was Project MAC's SYmbolic MAnipulator"
+    "Maxima": "Macsyma, with the letters moved about, since that name was a trademark and stayed with the version that was sold; Macsyma itself was Project MAC's SYmbolic MAnipulator",
+    "PARI/GP": "Pascal arithmetic, since the first plan was to write it in Pascal, and the name outlived the plan; it is also a nod to le pari de Pascal, Pascal's wager. GP stood for Great Programmable Calculator, and at first had a C on the end"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -1981,7 +1988,8 @@ c 'orld';</code></pre>
     "Batch": "untyped, in that every variable holds a string of text, though set /a will do whole-number arithmetic on one that looks like a number; capital and small letters are the same in commands and in names; interpreted by cmd.exe, which goes back to the file for each line in turn, so that a script can be changed while it runs; on Windows only",
     "m4": "untyped, with nothing but text: a number is a string of digits that eval and incr will do whole-number arithmetic on; a string is quoted with a grave accent before it and an apostrophe after, and each quoting holds off one round of expansion, which is where most of its difficulty lies; there are no loops, only ifelse and recursion; interpreted, in a single pass over its input",
     "Make": "declarative, with rules in place of statements; its variables are macros that hold text and nothing else, expanded each time they are used, or once and for all if set with :=; it has next to no arithmetic and little to do to a string, and hands such work to the shell, as several of the examples here do with $(shell); the commands of a rule must begin with a tab and not with spaces, a choice Feldman soon regretted and could not undo, having a dozen users by then; interpreted. The examples are written for GNU Make",
-    "Maxima": "dynamically typed, and interpreted, though a function can be translated into Lisp and compiled; whole numbers are as long as they need to be and fractions are exact; an expression is a tree that can be taken apart and put together like any other value; it is written in Common Lisp, which is never far below the surface: a name that begins with a question mark is a Lisp name, as in the example here that reads a line"
+    "Maxima": "dynamically typed, and interpreted, though a function can be translated into Lisp and compiled; whole numbers are as long as they need to be and fractions are exact; an expression is a tree that can be taken apart and put together like any other value; it is written in Common Lisp, which is never far below the surface: a name that begins with a question mark is a Lisp name, as in the example here that reads a line",
+    "PARI/GP": "dynamically typed, and interpreted, though gp2c will translate a script into C to be compiled against the library; whole numbers and fractions are exact, and real numbers are kept to as many digits as are asked for; vectors count from one, and # in front of anything gives its length; spaces mean nothing outside a string; it has little to do to text and no function for capitals, so the example here shifts the letters itself"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2235,7 +2243,8 @@ c 'orld';</code></pre>
     "Batch": "rem like this",
     "m4": "dnl like this",
     "Make": "# like this",
-    "Maxima": "/* like this */"
+    "Maxima": "/* like this */",
+    "PARI/GP": "\\\\ like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2390,7 +2399,8 @@ c 'orld';</code></pre>
     "Batch": "for /L %%i in (1,1,3) do echo %%i",
     "m4": "define(`loop', `$1\nifelse($1, $2, , `loop(incr($1), $2)')')dnl\nloop(1, 3)",
     "Make": "$(foreach i,1 2 3,$(info $(i)))",
-    "Maxima": "for i thru 3 do print(i)$"
+    "Maxima": "for i thru 3 do print(i)$",
+    "PARI/GP": "for(i = 1, 3, print(i))"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2545,7 +2555,8 @@ c 'orld';</code></pre>
     "Batch": ":greet\necho hello %~1\nexit /b",
     "m4": "define(`greet', `hello $1')",
     "Make": "greet = $(info hello $(1))",
-    "Maxima": "greet(name) := print(\"hello\", name)$"
+    "Maxima": "greet(name) := print(\"hello\", name)$",
+    "PARI/GP": "greet(name) = print(\"hello \", name);"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2700,7 +2711,8 @@ c 'orld';</code></pre>
     "Batch": "set n=10",
     "m4": "define(`n', 10)",
     "Make": "n := 10",
-    "Maxima": "n: 10$"
+    "Maxima": "n: 10$",
+    "PARI/GP": "n = 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2855,7 +2867,8 @@ c 'orld';</code></pre>
     "Batch": "set xs=1 2 3",
     "m4": "define(`xs', `1, 2, 3')",
     "Make": "xs := 1 2 3",
-    "Maxima": "xs: [1, 2, 3]$"
+    "Maxima": "xs: [1, 2, 3]$",
+    "PARI/GP": "xs = [1, 2, 3];"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3010,7 +3023,8 @@ c 'orld';</code></pre>
     "Batch": "if %n% gtr 9 (echo big) else (echo small)",
     "m4": "ifelse(eval(n > 9), 1, big, small)",
     "Make": "$(info $(shell [ $(n) -gt 9 ] && echo big || echo small))",
-    "Maxima": "print(if n > 9 then \"big\" else \"small\")$"
+    "Maxima": "print(if n > 9 then \"big\" else \"small\")$",
+    "PARI/GP": "print(if(n > 9, \"big\", \"small\"))"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3165,7 +3179,8 @@ c 'orld';</code></pre>
     "Batch": "set s=hello world\nfor %%c in (D E H L O R W) do call set s=%%s:%%c=%%c%%\necho %s%",
     "m4": "translit(`hello world', `a-z', `A-Z')",
     "Make": "$(info $(shell echo hello world | tr a-z A-Z))",
-    "Maxima": "print(supcase(\"hello world\"))$"
+    "Maxima": "print(supcase(\"hello world\"))$",
+    "PARI/GP": "print(Strchr([if(c > 96 && c < 123, c - 32, c) | c <- Vec(Vecsmall(\"hello world\"))]))"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3320,7 +3335,8 @@ c 'orld';</code></pre>
     "Batch": "set /a x=6*7\necho %x%",
     "m4": "eval(6 * 7)",
     "Make": "$(info $(shell echo $$((6 * 7))))",
-    "Maxima": "print(6 * 7)$"
+    "Maxima": "print(6 * 7)$",
+    "PARI/GP": "print(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3475,7 +3491,8 @@ c 'orld';</code></pre>
     "Batch": "set s=hello world\nset n=0\n:count\nif defined s set s=%s:~1%& set /a n+=1 & goto count\necho %n%",
     "m4": "len(`hello world')",
     "Make": "$(info $(shell s=\"hello world\"; echo $${#s}))",
-    "Maxima": "print(slength(\"hello world\"))$"
+    "Maxima": "print(slength(\"hello world\"))$",
+    "PARI/GP": "print(#\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3630,7 +3647,8 @@ c 'orld';</code></pre>
     "Batch": "set /p name=\necho hello %name%",
     "m4": "hello include(`/dev/stdin')",
     "Make": "$(info hello $(shell head -n 1))",
-    "Maxima": "print(\"hello\", readline(?\\*standard\\-input\\*))$"
+    "Maxima": "print(\"hello\", readline(?\\*standard\\-input\\*))$",
+    "PARI/GP": "print(\"hello \", readstr(\"/dev/stdin\")[1])"
   };
   var nones = {
     "Python": "None",
@@ -3785,7 +3803,8 @@ c 'orld';</code></pre>
     "Batch": "set x=",
     "m4": "`'",
     "Make": "x :=",
-    "Maxima": "false"
+    "Maxima": "false",
+    "PARI/GP": "[]"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -3940,7 +3959,8 @@ c 'orld';</code></pre>
     "Batch": "set \"a=hello \"\nset \"b=world\"\necho %a%%b%",
     "m4": "define(`a', `hello ')define(`b', `world')dnl\na`'b",
     "Make": "a := hello\nb := world\n$(info $(a) $(b))",
-    "Maxima": "print(sconcat(\"hello \", \"world\"))$"
+    "Maxima": "print(sconcat(\"hello \", \"world\"))$",
+    "PARI/GP": "print(concat(\"hello \", \"world\"))"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4058,7 +4078,8 @@ c 'orld';</code></pre>
     "Batch": "Batch_file",
     "m4": "M4_(computer_language)",
     "Make": "Make_(software)",
-    "Maxima": "Maxima_(software)"
+    "Maxima": "Maxima_(software)",
+    "PARI/GP": "PARI/GP"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
