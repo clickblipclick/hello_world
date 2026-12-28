@@ -817,7 +817,8 @@ c 'orld';</code></pre>
     ["Axiom", "output(\"hello world\")"],
     ["Macaulay2", "print \"hello world\""],
     ["REDUCE", "write \"hello world\";"],
-    ["ColdFusion", "<cfoutput>hello world</cfoutput>"]
+    ["ColdFusion", "<cfoutput>hello world</cfoutput>"],
+    ["XSLT", "<xsl:template match=\"/\">hello world</xsl:template>"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -891,7 +892,8 @@ c 'orld';</code></pre>
     "Oz": "functor\nimport\n   System\n   Application\ndefine\n   {System.showInfo \"hello world\"}\n   {Application.exit 0}\nend",
     "Koka": "fun main()\n  println(\"hello world\")",
     "Batch": "@echo off\necho hello world",
-    "Make": ".PHONY: hello\nhello:\n\t@echo hello world"
+    "Make": ".PHONY: hello\nhello:\n\t@echo hello world",
+    "XSLT": "<xsl:stylesheet version=\"1.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n    <xsl:output method=\"text\"/>\n    <xsl:template match=\"/\">hello world</xsl:template>\n</xsl:stylesheet>"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1054,7 +1056,8 @@ c 'orld';</code></pre>
     "Axiom": "axiom -nox < hello.input",
     "Macaulay2": "M2 --script hello.m2",
     "REDUCE": "redcsl -w < hello.red",
-    "ColdFusion": "box hello.cfm"
+    "ColdFusion": "box hello.cfm",
+    "XSLT": "xsltproc hello.xsl hello.xsl"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1172,7 +1175,8 @@ c 'orld';</code></pre>
     "Axiom": 1971,
     "Macaulay2": 1993,
     "REDUCE": 1968,
-    "ColdFusion": 1995
+    "ColdFusion": 1995,
+    "XSLT": 1999
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1213,6 +1217,7 @@ c 'orld';</code></pre>
     1996: "Deep Blue won its first game against the world chess champion",
     1997: "Pathfinder set the first rover rolling on Mars and Google registered its domain name",
     1998: "Google was founded and the first piece of the International Space Station was launched",
+    1999: "the euro became a currency, at first only on paper, and the world got ready for the year 2000 bug",
     2000: "the year 2000 bug came and went, and the dot-com bubble burst",
     2001: "Wikipedia was started and the first iPod went on sale",
     2002: "the first Roomba set off across a living-room floor and Mozilla 1.0 was released",
@@ -1394,7 +1399,8 @@ c 'orld';</code></pre>
     "Axiom": "Richard Jenks and his group at IBM's Thomas J. Watson Research Center in Yorktown Heights, New York, where it was called Scratchpad and was under way by 1971. From the later 1970s they rebuilt it as Scratchpad II around one idea: that every value should have a type, and that the types should be the ones mathematicians already use. Barry Trager, James Davenport, Stephen Watt, Robert Sutor and Scott Morrison were among those who worked on it. In 1991 IBM sold it to the Numerical Algorithms Group in Oxford, which sold it in turn as Axiom until 2001 and then gave the source to Tim Daly, who had worked on it at IBM and released it as free software in 2002. FriCAS and OpenAxiom both branched from his version in 2007",
     "Macaulay2": "Daniel Grayson, at the University of Illinois at Urbana-Champaign, and Michael Stillman, at Cornell, who began it in 1993 with money from the National Science Foundation. Stillman had written its predecessor, Macaulay, with Dave Bayer in the 1980s, a program that could compute with polynomial ideals and little else; the new one was to have a proper language, so that its users could write their own mathematics in it. Grayson wrote the interpreter and Stillman the engine beneath it, in C++, which does the arithmetic and the Gröbner bases. It is free software under the GNU General Public License",
     "REDUCE": "Anthony Hearn, a physicist from Australia who began it at Stanford in 1963, when John McCarthy suggested he try Lisp on the algebra of particle physics: the long, exact and tedious sums that come out of Feynman diagrams. The first version went out to other people in 1968. REDUCE 2 followed in 1970, written no longer in Lisp's brackets but in a notation of his own, RLISP, that reads like ALGOL. Hearn took it with him to the University of Utah and then, in 1980, to the RAND Corporation in California, and sold it for a fee that paid for its upkeep. At the end of 2008 he released it as free software under a BSD licence, and a group of volunteers has kept it since",
-    "ColdFusion": "J.J. Allaire, who wrote it in Minnesota and, with his brother Jeremy, founded the Allaire Corporation to sell it; version 1.0 came out in July 1995. He wanted people who could write a web page, but were not programmers, to be able to put a database behind one, so he made the language out of tags that sit among the HTML. Allaire moved to Massachusetts, and in 2001 was bought by Macromedia, which rebuilt the server on Java the next year; Adobe bought Macromedia in 2005 and has sold ColdFusion since. Lucee, a free engine for the same language, descends from Railo, which a Swiss company opened in 2008"
+    "ColdFusion": "J.J. Allaire, who wrote it in Minnesota and, with his brother Jeremy, founded the Allaire Corporation to sell it; version 1.0 came out in July 1995. He wanted people who could write a web page, but were not programmers, to be able to put a database behind one, so he made the language out of tags that sit among the HTML. Allaire moved to Massachusetts, and in 2001 was bought by Macromedia, which rebuilt the server on Java the next year; Adobe bought Macromedia in 2005 and has sold ColdFusion since. Lucee, a free engine for the same language, descends from Railo, which a Swiss company opened in 2008",
+    "XSLT": "James Clark, who edited it for the World Wide Web Consortium, whose working group on XSL was set up in 1998, after Microsoft, Inso and ArborText had sent in a proposal the August before. Clark had written Jade, the best-known implementation of DSSSL, the stylesheet language of SGML, whose programs were written in a dialect of Scheme; XSL was to do the same work for XML, and in XML's own syntax. The part that rearranges a document was split from the part that lays out pages, and became a Recommendation on 16 November 1999, the same day as XPath, the small language it uses to point at the parts of a document. Michael Kay, who wrote the Saxon processor, edited version 2.0 of 2007 and version 3.0 of 2017"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1557,7 +1563,8 @@ c 'orld';</code></pre>
     "Axiom": "a computer algebra system in which everything has a type. Where Maxima or Maple take an answer as an expression and leave it at that, Axiom works out that 10 is a PositiveInteger, a third a Fraction(Integer) and x^2 + 1 a Polynomial(Integer), and prints the type under every answer. The types are built out of one another, so that a matrix of polynomials over the fractions needs no new code. Its library is written in a compiled language of its own, called Spad, and the system beneath it in Lisp",
     "Macaulay2": "a system for algebraic geometry and commutative algebra, the study of the shapes cut out by polynomial equations. A ring is made in a line, R = QQ[x,y,z] being the polynomials in three variables over the fractions, and from there ideals, modules and maps between them are values like any other, to be handed to functions. At the heart of it is the Gröbner basis, a way of rewriting a set of polynomials so that questions about them can be answered by machine",
     "REDUCE": "one of the oldest computer algebra systems still in use: it does mathematics in symbols as well as in numbers. A name that has been given no value stands for itself, so x + x comes back as 2*x and df(x^2, x) as 2*x again, and a third is kept as the fraction 1/3. It has two modes. In the algebraic one, where it starts, everything typed is mathematics to be simplified; in the symbolic one the same notation is plain Lisp, and the system itself is written in that. Each statement ends with a semicolon if its answer is to be shown, or with a dollar sign if it is not",
-    "ColdFusion": "one of the first languages made for building web pages out of a database. A page is HTML with tags of its own mixed in, each beginning with cf: cfquery sends SQL to a database, cfloop repeats what lies inside it, and cfoutput prints, filling in whatever is written between two pound signs. The server works through the tags and sends on the HTML that is left. A second syntax, CFScript, came in 1998 and looks like JavaScript, and whole programs are now written in that"
+    "ColdFusion": "one of the first languages made for building web pages out of a database. A page is HTML with tags of its own mixed in, each beginning with cf: cfquery sends SQL to a database, cfloop repeats what lies inside it, and cfoutput prints, filling in whatever is written between two pound signs. The server works through the tags and sends on the HTML that is left. A second syntax, CFScript, came in 1998 and looks like JavaScript, and whole programs are now written in that",
+    "XSLT": "a language for turning one XML document into another, or into HTML or plain text. A program is called a stylesheet, and is itself XML: a set of template rules, each with a pattern that says which nodes of the document it is for and a body that says what to write in their place. The processor walks the tree of the document and, at each node, applies the rule that fits it best, so the order of the rules in the file does not matter. The patterns and the sums are written in XPath, a second language that lives inside the attributes"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1720,7 +1727,8 @@ c 'orld';</code></pre>
     "Axiom": "integration, where it long had the fullest implementation of the Risch algorithm, and so can often prove that an integral has no answer in elementary terms rather than merely fail to find one; a thick book, Jenks and Sutor's AXIOM: The Scientific Computation System, of 1992; Aldor, a language that began as a new compiler for its library; and FriCAS, the fork most often used today, which SageMath can call on",
     "Macaulay2": "research in algebraic geometry and commutative algebra, where thousands of papers cite it for their computations; its packages, several hundred of them written by its users, the best of which are refereed and published in the Journal of Software for Algebra and Geometry; a book, Computations in Algebraic Geometry with Macaulay 2, of 2002; and week-long workshops held a few times a year, where mathematicians meet to write more of it",
     "REDUCE": "theoretical physics, where it worked out the cross-sections of particle collisions from the 1960s on, and general relativity after that; Standard Lisp and Portable Standard Lisp, dialects drawn up at Utah so that it could be carried from one make of computer to the next, which it was, from mainframes down to home computers; Redlog, a package that decides whether statements about real numbers are true; and a library of packages sent in by its users over more than fifty years",
-    "ColdFusion": "the first years of MySpace, which was built in it; the websites and intranets of governments, universities and large companies, a good many of them still running; Lucee and CommandBox, free tools that run it without Adobe's licence; and the history of the web, as the thing that let a small shop have a catalogue online in 1996"
+    "ColdFusion": "the first years of MySpace, which was built in it; the websites and intranets of governments, universities and large companies, a good many of them still running; Lucee and CommandBox, free tools that run it without Adobe's licence; and the history of the web, as the thing that let a small shop have a catalogue online in 1996",
+    "XSLT": "publishing, where the DocBook stylesheets that Norman Walsh began turn books and manuals into web pages and print, and where DITA, TEI and JATS, the format of scientific journals, are handled the same way; Internet Explorer 5, which shipped a processor in March 1999, before the standard was finished; libxslt, which Daniel Veillard wrote for GNOME, and Saxon and Xalan, written in Java; and Schematron, a way of checking documents whose rules are themselves turned into XSLT to be run"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -1883,7 +1891,8 @@ c 'orld';</code></pre>
     "Axiom": "an axiom, a statement taken as given, from which the rest is proved; the name came with the sale in 1991, and before that it was Scratchpad, after the paper a mathematician works things out on",
     "Macaulay2": "Francis Sowerby Macaulay, an English mathematician who taught at St Paul's School in London and whose book of 1916 on polynomial ideals laid the ground for the subject; the 2 is because it came after Bayer and Stillman's Macaulay",
     "REDUCE": "a joke, Hearn said: algebra systems are forever handing back expressions larger than the ones they were given, and seldom reduce anything. It is written in capitals, and is not an abbreviation",
-    "ColdFusion": "cold fusion, nuclear fusion at room temperature, which two chemists in Utah had announced in 1989 and nobody else could repeat. The language itself is properly CFML, the ColdFusion Markup Language, and ColdFusion is Adobe's server that runs it; it was at first called DBML, the Database Markup Language"
+    "ColdFusion": "cold fusion, nuclear fusion at room temperature, which two chemists in Utah had announced in 1989 and nobody else could repeat. The language itself is properly CFML, the ColdFusion Markup Language, and ColdFusion is Adobe's server that runs it; it was at first called DBML, the Database Markup Language",
+    "XSLT": "Extensible Stylesheet Language Transformations. The stylesheet language XSL was split in three, into XSLT, XPath and XSL-FO, a vocabulary for laying out pages, and of the three this is the one most people came to mean by XSL"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2046,7 +2055,8 @@ c 'orld';</code></pre>
     "Axiom": "statically and strongly typed, though at the prompt the interpreter works the types out and seldom has to be told them; the library is compiled and what is typed in is interpreted, with a function compiled the first time it is called; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, == defines a function and = makes an equation; lists count from one, and # in front of anything gives its length; a function that may have no answer returns a union of its answer with the string \"failed\"; $Lisp reaches the Lisp beneath, as in the example here that reads a line. The examples run in FriCAS as well",
     "Macaulay2": "dynamically typed, and interpreted; every value has a class, and the classes have parents, up to Thing at the top; whole numbers are as long as they need to be and fractions are exact; = gives a name a value, := makes it local as well, and == tests whether two things are equal; a function is written with an arrow, and is called by writing its argument after it, with no brackets needed; lists go in braces and count from zero; # in front of anything gives its length, and | joins two strings; a line that ends in a semicolon does not show its answer",
     "REDUCE": "dynamically typed; it can be run interpreted, though the system itself is compiled; whole numbers are as long as they need to be and fractions are exact; := gives a name a value, and the equals sign is left free to write equations with; lists go in braces and count from one; an exclamation mark lets an odd character into a name; the word lisp, or symbolic, in front of an expression hands it to the Lisp beneath, as in the examples here that work on the letters of a string, which the algebraic mode does not take apart. It runs on either of two Lisps, CSL and PSL, and the examples here were written for the first",
-    "ColdFusion": "dynamically typed, and since 2002 compiled to bytecode for the JVM, each page the first time it is asked for; names are not sensitive to case; arrays count from one; comparisons can be spelled as words, gt and lt and eq, since the angle brackets are busy being tags; & joins two strings; a comment has three dashes where HTML's has two, and is not sent to the browser. For years it had no null of its own, and an empty string or a missing key stood in for one. It is a language for web pages, so the example here that asks your name takes it from the address of the page"
+    "ColdFusion": "dynamically typed, and since 2002 compiled to bytecode for the JVM, each page the first time it is asked for; names are not sensitive to case; arrays count from one; comparisons can be spelled as words, gt and lt and eq, since the angle brackets are busy being tags; & joins two strings; a comment has three dashes where HTML's has two, and is not sent to the browser. For years it had no null of its own, and an empty string or a missing key stood in for one. It is a language for web pages, so the example here that asks your name takes it from the address of the page",
+    "XSLT": "declarative, and functional in that nothing has a side effect: a variable is given its value once and cannot be changed, so there is no counting loop, and the example here counts by having a template call itself; XPath 1.0 has four types, the node-set, the string, the number and the boolean, and every number is a floating-point one; positions count from one; a less-than sign in an expression has to be written &lt;, since the program is XML; version 1.0 has no function to change case, so translate swaps the letters one for one; there are no lists, only sets of nodes, and the empty set is commonly written /.., the parent of the root, which has none. The examples here are in version 1.0, which is what xsltproc runs, and the one that asks your name takes it from a name element in the document it is given"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2190,7 +2200,8 @@ c 'orld';</code></pre>
     "GAP": ["Pascal"],
     "Scilab": ["MATLAB"],
     "REDUCE": ["Lisp", "ALGOL"],
-    "ColdFusion": ["HTML", "JavaScript"]
+    "ColdFusion": ["HTML", "JavaScript"],
+    "XSLT": ["Scheme"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2313,7 +2324,8 @@ c 'orld';</code></pre>
     "Axiom": "-- like this",
     "Macaulay2": "-- like this",
     "REDUCE": "% like this",
-    "ColdFusion": "<!--- like this --->"
+    "ColdFusion": "<!--- like this --->",
+    "XSLT": "<!-- like this -->"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2476,7 +2488,8 @@ c 'orld';</code></pre>
     "Axiom": "for i in 1..3 repeat output(i)",
     "Macaulay2": "for i from 1 to 3 do print i",
     "REDUCE": "for i := 1:3 do write i;",
-    "ColdFusion": "<cfloop from=\"1\" to=\"3\" index=\"i\"><cfoutput>#i#</cfoutput></cfloop>"
+    "ColdFusion": "<cfloop from=\"1\" to=\"3\" index=\"i\"><cfoutput>#i#</cfoutput></cfloop>",
+    "XSLT": "<xsl:template name=\"count\">\n    <xsl:param name=\"i\" select=\"1\"/>\n    <xsl:if test=\"$i &lt;= 3\">\n        <xsl:value-of select=\"$i\"/>\n        <xsl:text>&#10;</xsl:text>\n        <xsl:call-template name=\"count\">\n            <xsl:with-param name=\"i\" select=\"$i + 1\"/>\n        </xsl:call-template>\n    </xsl:if>\n</xsl:template>"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2639,7 +2652,8 @@ c 'orld';</code></pre>
     "Axiom": "greet(name) == output(concat(\"hello \", name))",
     "Macaulay2": "greet = name -> print(\"hello \" | name)",
     "REDUCE": "procedure greet(name); write \"hello \", name;",
-    "ColdFusion": "<cffunction name=\"greet\">\n    <cfargument name=\"name\">\n    <cfoutput>hello #name#</cfoutput>\n</cffunction>"
+    "ColdFusion": "<cffunction name=\"greet\">\n    <cfargument name=\"name\">\n    <cfoutput>hello #name#</cfoutput>\n</cffunction>",
+    "XSLT": "<xsl:template name=\"greet\">\n    <xsl:param name=\"name\"/>\n    <xsl:value-of select=\"concat('hello ', $name)\"/>\n</xsl:template>"
   };
   var keeps = {
     "Python": "n = 10",
@@ -2802,7 +2816,8 @@ c 'orld';</code></pre>
     "Axiom": "n := 10",
     "Macaulay2": "n = 10",
     "REDUCE": "n := 10;",
-    "ColdFusion": "<cfset n = 10>"
+    "ColdFusion": "<cfset n = 10>",
+    "XSLT": "<xsl:variable name=\"n\" select=\"10\"/>"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -2965,7 +2980,8 @@ c 'orld';</code></pre>
     "Axiom": "xs := [1, 2, 3]",
     "Macaulay2": "xs = {1, 2, 3}",
     "REDUCE": "xs := {1, 2, 3};",
-    "ColdFusion": "<cfset xs = [1, 2, 3]>"
+    "ColdFusion": "<cfset xs = [1, 2, 3]>",
+    "XSLT": "<xsl:variable name=\"xs\"><x>1</x><x>2</x><x>3</x></xsl:variable>"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3128,7 +3144,8 @@ c 'orld';</code></pre>
     "Axiom": "output(if n > 9 then \"big\" else \"small\")",
     "Macaulay2": "print(if n > 9 then \"big\" else \"small\")",
     "REDUCE": "write if n > 9 then \"big\" else \"small\";",
-    "ColdFusion": "<cfoutput>#n gt 9 ? \"big\" : \"small\"#</cfoutput>"
+    "ColdFusion": "<cfoutput>#n gt 9 ? \"big\" : \"small\"#</cfoutput>",
+    "XSLT": "<xsl:choose>\n    <xsl:when test=\"$n > 9\">big</xsl:when>\n    <xsl:otherwise>small</xsl:otherwise>\n</xsl:choose>"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3291,7 +3308,8 @@ c 'orld';</code></pre>
     "Axiom": "output(upperCase(\"hello world\"))",
     "Macaulay2": "print toUpper \"hello world\"",
     "REDUCE": "write lisp list2string(explode2uc(\"hello world\"));",
-    "ColdFusion": "<cfoutput>#ucase(\"hello world\")#</cfoutput>"
+    "ColdFusion": "<cfoutput>#ucase(\"hello world\")#</cfoutput>",
+    "XSLT": "<xsl:value-of select=\"translate('hello world', 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')\"/>"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3454,7 +3472,8 @@ c 'orld';</code></pre>
     "Axiom": "output(6 * 7)",
     "Macaulay2": "print(6 * 7)",
     "REDUCE": "write 6 * 7;",
-    "ColdFusion": "<cfoutput>#6 * 7#</cfoutput>"
+    "ColdFusion": "<cfoutput>#6 * 7#</cfoutput>",
+    "XSLT": "<xsl:value-of select=\"6 * 7\"/>"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3617,7 +3636,8 @@ c 'orld';</code></pre>
     "Axiom": "output(#\"hello world\")",
     "Macaulay2": "print(#\"hello world\")",
     "REDUCE": "write lisp length(explode2(\"hello world\"));",
-    "ColdFusion": "<cfoutput>#len(\"hello world\")#</cfoutput>"
+    "ColdFusion": "<cfoutput>#len(\"hello world\")#</cfoutput>",
+    "XSLT": "<xsl:value-of select=\"string-length('hello world')\"/>"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -3780,7 +3800,8 @@ c 'orld';</code></pre>
     "Axiom": "name := string(READ_-LINE()$Lisp)\noutput(concat(\"hello \", name))",
     "Macaulay2": "print(\"hello \" | read \"\")",
     "REDUCE": "write \"hello \", lisp read();",
-    "ColdFusion": "<cfoutput>hello #url.name#</cfoutput>"
+    "ColdFusion": "<cfoutput>hello #url.name#</cfoutput>",
+    "XSLT": "<xsl:template match=\"name\">hello <xsl:value-of select=\".\"/></xsl:template>"
   };
   var nones = {
     "Python": "None",
@@ -3943,7 +3964,8 @@ c 'orld';</code></pre>
     "Axiom": "\"failed\"",
     "Macaulay2": "null",
     "REDUCE": "nil",
-    "ColdFusion": "javaCast(\"null\", \"\")"
+    "ColdFusion": "javaCast(\"null\", \"\")",
+    "XSLT": "/.."
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4106,7 +4128,8 @@ c 'orld';</code></pre>
     "Axiom": "output(concat(\"hello \", \"world\"))",
     "Macaulay2": "print(\"hello \" | \"world\")",
     "REDUCE": "write lisp concat(\"hello \", \"world\");",
-    "ColdFusion": "<cfoutput>#\"hello \" & \"world\"#</cfoutput>"
+    "ColdFusion": "<cfoutput>#\"hello \" & \"world\"#</cfoutput>",
+    "XSLT": "<xsl:value-of select=\"concat('hello ', 'world')\"/>"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4232,7 +4255,8 @@ c 'orld';</code></pre>
     "Axiom": "Axiom_(computer_algebra_system)",
     "Macaulay2": "Macaulay2",
     "REDUCE": "Reduce_(computer_algebra_system)",
-    "ColdFusion": "ColdFusion_Markup_Language"
+    "ColdFusion": "ColdFusion_Markup_Language",
+    "XSLT": "XSLT"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -4685,6 +4709,7 @@ c 'orld';</code></pre>
     samp.title = name === "Lisp" ? "what it prints \u00b7 print writes a string the way it would be read back, quotes and all"
       : name === "Nix" ? "what it prints \u00b7 nix-instantiate shows the value the file comes to, and shows a string in its quotes"
       : name === "sed" ? "what it prints \u00b7 sed does nothing until it is handed a line, so echo gives it an empty one to write over"
+      : name === "XSLT" ? "what it prints \u00b7 a stylesheet needs a document to work on, and since it is XML itself, it can be handed itself"
       : name === "Fortran" ? "what it prints \u00b7 list-directed output starts with a space"
       : name === "Objective-C" ? "what it prints \u00b7 NSLog stamps each line with the time and the process"
       : "what it prints";
