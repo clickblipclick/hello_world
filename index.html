@@ -5889,10 +5889,11 @@ c 'orld';</code></pre>
       talls.push(box.offsetHeight);
       deep = Math.max(deep, copy.offsetHeight);
     });
-    // room for four languages in five, not for the longest: the few with the most to say
-    // push the timeline down, rather than every other one leaving a gap as tall as they are
+    // room for the shortest quarter of the languages, and no more: they differ too much in how much
+    // they have to say, and room for the longer ones left most of a screen empty under the shorter ones.
+    // the rest push the timeline down
     talls.sort(function (a, b) { return a - b; });
-    var tall = talls[Math.floor((talls.length - 1) * 0.8)] || 0;
+    var tall = talls[Math.floor((talls.length - 1) * 0.25)] || 0;
     box.style.minHeight = tall + "px";
     copy.style.minHeight = deep + "px";
     if (shown < 0) return;
