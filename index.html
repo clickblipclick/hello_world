@@ -849,7 +849,8 @@ c 'orld';</code></pre>
     ["Less", "@say: \"hello world\"; body::before { content: @say; }"],
     ["Stylus", "p(\"hello world\")"],
     ["Typst", "hello world"],
-    ["LaTeX", "\\documentclass{article}\\begin{document}hello world\\end{document}"]
+    ["LaTeX", "\\documentclass{article}\\begin{document}hello world\\end{document}"],
+    ["troff", "hello world"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1123,7 +1124,8 @@ c 'orld';</code></pre>
     "Less": "lessc hello.less",
     "Stylus": "stylus --print hello.styl",
     "Typst": "typst compile hello.typ",
-    "LaTeX": "pdflatex hello.tex"
+    "LaTeX": "pdflatex hello.tex",
+    "troff": "groff -Tascii hello.tr"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1272,7 +1274,8 @@ c 'orld';</code></pre>
     "Less": 2009,
     "Stylus": 2010,
     "Typst": 2023,
-    "LaTeX": 1984
+    "LaTeX": 1984,
+    "troff": 1973
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1528,7 +1531,8 @@ c 'orld';</code></pre>
     "Less": "Alexis Sellier, a programmer who goes by cloudhead, and who brought it out in 2009 as a Ruby gem. Sass was three years old and still had only its indented syntax, which looked nothing like a style sheet; Sellier wanted the same conveniences in something that did, so that a CSS file would already be a Less one and a person could start from the sheets they had. Sass answered the next year with SCSS, which is built on the same idea. Also in 2010 Sellier wrote Less again in JavaScript, as less.js, which let it run under Node.js or in the browser itself, compiling the sheet as the page loaded. Twitter wrote Bootstrap in it in 2011, and for some years that made it the most used language of its kind. Sellier handed it on after a few years; Luke Page looked after it for a long while, and Matthew Dean leads it now. It is free software under the Apache licence",
     "Stylus": "TJ Holowaychuk, a Canadian programmer who was then at LearnBoost, a small company making software for schools, and who had already written Express, the web framework most Node.js programs were built on, and Jade, a template language after Haml that is now called Pug. Sass at the time was a Ruby program and Less had only just been moved to JavaScript; Holowaychuk wanted a style language that was at home in Node.js and that asked for as little typing as Jade did, and he put Stylus out at the end of 2010. He followed it with Nib, a library of ready-made mixins for it. In 2014 he left Node.js for Go and gave his projects away; Stylus has been kept up by volunteers since, more quietly than Sass or Less. It is free software under the MIT licence",
     "Typst": "Laurenz M\u00e4dje and Martin Haug, two students at the Technical University of Berlin, who began it in 2019. They were writing their coursework in LaTeX and were tired of what that took: a long wait for each compile, error messages that pointed nowhere near the mistake, and a macro language that few of the people who use it ever learn to write. They set out to make something that could set a page as well and be learned in an afternoon, and each wrote a master's thesis on it in 2022, M\u00e4dje on the language and Haug on compiling it quickly. In March 2023 they opened it to everyone, as a compiler that is free software under the Apache licence and as a web app where several people can write one document together, and they founded a company in Berlin to carry it on. Packages and templates written by its users are gathered in a collection called Typst Universe",
-    "LaTeX": "Leslie Lamport, an American computer scientist who was then at SRI International in California. He had begun a book and wanted a set of TeX macros to write it with, and thought that with some more work the macros could be made fit for other people to use. He took the main idea from Scribe, a system Brian Reid had made at Carnegie Mellon a few years before: the writer says what each part of a document is, a title, a section, a list, and leaves how it should look to someone else. The first versions went round in 1984, version 2.09 followed in 1985, and his manual for it came out from Addison-Wesley in 1986. He handed it on at the end of the 1980s to a group led by Frank Mittelbach, who brought out LaTeX2e in 1994, which is still the version in use and is still looked after by that project. Lamport's Turing Award, in 2013, was for something else altogether: his work on how separate computers can be made to agree"
+    "LaTeX": "Leslie Lamport, an American computer scientist who was then at SRI International in California. He had begun a book and wanted a set of TeX macros to write it with, and thought that with some more work the macros could be made fit for other people to use. He took the main idea from Scribe, a system Brian Reid had made at Carnegie Mellon a few years before: the writer says what each part of a document is, a title, a section, a list, and leaves how it should look to someone else. The first versions went round in 1984, version 2.09 followed in 1985, and his manual for it came out from Addison-Wesley in 1986. He handed it on at the end of the 1980s to a group led by Frank Mittelbach, who brought out LaTeX2e in 1994, which is still the version in use and is still looked after by that project. Lamport's Turing Award, in 2013, was for something else altogether: his work on how separate computers can be made to agree",
+    "troff": "Joe Ossanna, at Bell Labs in New Jersey, who wrote it in 1973 in assembly language for the PDP-11. It came at the end of a line of programs. Jerome Saltzer wrote RUNOFF at MIT in 1964, to print his thesis proposal on the time-sharing system CTSS; Doug McIlroy carried the idea to Multics, and a cut-down roff was among the first programs on Unix. In 1971 the Unix group got the money for a PDP-11 by promising a system that would prepare patent applications for Bell Labs, and so the first people to use Unix for their work were the typists of its patent department. Ossanna wrote nroff, a newer roff, for them, and when the lab bought a phototypesetter, the Graphic Systems CAT, he wrote troff to drive it. He wrote it again in C in 1975 and died in 1977. Brian Kernighan took it over, and by 1979 had cut it loose from the CAT so that it could drive any typesetter. James Clark wrote it afresh for the GNU project as groff, which came out in 1990 and is the one most people run now"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1722,7 +1726,8 @@ c 'orld';</code></pre>
     "Less": "CSS with a little more in it, and as little more as would do. A variable starts with an at sign, as the at-rules of CSS do; rules can be written one inside another; and any rule can be used as a mixin, by writing its selector inside another rule, as though it were a declaration, with arguments if it takes them. There are sums, and functions that lighten or mix a colour. What there is not is much of a programming language: no loop and no if statement, only a guard, the word when and a condition after a mixin, which says when it applies. A mixin that calls itself under a guard is how Less counts. Like Sass, it is turned into plain CSS before the browser sees it, though it is the one of the two that can also be compiled in the browser, by a script on the page",
     "Stylus": "a language that is compiled to CSS, like Sass and Less, and the one of the three that lets the most be left out. Braces, colons and semicolons are all optional: a rule may be written as a selector with its declarations indented under it, each a property, a space and a value, or it may be written exactly as CSS, and the two can be mixed in one file. A variable is a bare name, set with an equals sign, with no dollar or at sign in front. A function and a mixin are defined the same way, and which it is depends on where it is called. A mixin can be transparent: one named border-radius is called by writing border-radius 5px, which looks like the plain property, so a sheet need not show which of its lines are CSS and which are being worked out. Under the brevity there is a fuller programming language than Less has, with loops, conditions, functions that give back values, and hashes",
     "Typst": "a language for typesetting documents, made to do what LaTeX does and be easier to live with. Plain text is the document: a line of words is a paragraph, an equals sign at the start of a line makes a heading, a dash makes a list item, asterisks around a word make it bold, and whatever is put between dollar signs is mathematics. Where TeX has macros, which rewrite text as they are read, Typst has an ordinary programming language set into the page: a hash sign turns from writing to code, where there are variables, functions, loops and conditions, and square brackets turn back again. The look of a document is settled by rules, a set rule to say how a kind of thing should be made from here on and a show rule to say what should become of it once it is. It compiles quickly enough that the page can be drawn again at each keystroke, beside the text",
-    "LaTeX": "a large set of macros written in TeX, which is how nearly everyone who uses TeX uses it. A file opens by naming a class of document, article or book or letter, and the writing goes between \\begin{document} and \\end{document}. After that the writer marks what things are, with \\section for a heading and \\begin{itemize} for a list, and the class decides the type, the spacing and the numbering. Sections, figures and equations number themselves, and a \\label on one lets a \\ref anywhere else print its number, which is why a file is often run twice: the first run writes the numbers down in a side file and the second reads them back. A companion program, BibTeX, builds the list of works cited. Anything it lacks is added with \\usepackage, and the archive called CTAN holds several thousand packages, for drawing, for slides, for music, for chess"
+    "LaTeX": "a large set of macros written in TeX, which is how nearly everyone who uses TeX uses it. A file opens by naming a class of document, article or book or letter, and the writing goes between \\begin{document} and \\end{document}. After that the writer marks what things are, with \\section for a heading and \\begin{itemize} for a list, and the class decides the type, the spacing and the numbering. Sections, figures and equations number themselves, and a \\label on one lets a \\ref anywhere else print its number, which is why a file is often run twice: the first run writes the numbers down in a side file and the second reads them back. A companion program, BibTeX, builds the list of works cited. Anything it lacks is added with \\usepackage, and the archive called CTAN holds several thousand packages, for drawing, for slides, for music, for chess",
+    "troff": "the typesetting language of Unix. The text is typed as it is to be read, and lines that begin with a dot are requests to the typesetter: .sp to leave a space, .ce to centre the next line, .ps to change the size of the type, .ft the font. Inside a line a backslash does the same work, so \\fI turns to italic and \\fP turns back. The requests are small and low, so nobody writes in them bare for long: a macro package gives them names for the parts of a document, .PP for a paragraph and .SH for a heading, and ms, me, mm and man are the well-known ones. What troff cannot set itself it leaves to little languages that run ahead of it and are turned into its requests: eqn for mathematics, tbl for tables, pic for drawings. Its twin nroff reads the same file and does what it can on a terminal or a printer with one size of type"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1916,7 +1921,8 @@ c 'orld';</code></pre>
     "Less": "the first three versions of Bootstrap, from 2011 until the fourth moved to Sass, and so, for a while, a large share of all the websites being made; Semantic UI, another set of ready-made styles; Ant Design, Alibaba's kit for building business software, through its fourth version; and a great many themes and older sites that began from one of those and have not been rewritten. Sass has since passed it in the surveys of people who write CSS, and CSS itself has taken in variables and nesting, but Less is still looked after, and its compiler is still downloaded some millions of times a week",
     "Stylus": "the Node.js projects of the early 2010s, where Express would set up a project with it and it was paired with Jade as Sass was with Haml; Hexo, the blog generator, whose usual themes are written in it; and the first years of Vue, where a style block marked lang=\"stylus\" was a common sight, Vuetify was written in it until its second version moved to Sass, and VuePress used it for its themes. It is the least used of the three now and is seldom chosen for something new, but the compiler is still looked after and still downloaded some millions of times a week, mostly by projects that began with it",
     "Typst": "the coursework, lecture notes, theses, letters and CVs of people who would once have written them in LaTeX, students of mathematics, physics and computing most of all, and a growing number of papers. Typst Universe holds templates for a good many journals and conferences, though most of those still ask for LaTeX in the end. Pandoc can write it, and Quarto, the publishing system from the makers of RStudio, can use it in place of LaTeX to make its PDFs. Editors show the finished page beside the text as it is typed, by way of a language server called Tinymist",
-    "LaTeX": "nearly every paper in mathematics and physics and a great many in computing, statistics and economics: it is what arXiv is sent, and what the journals of the mathematical and physical societies take. Theses and textbooks are written in it, and universities hand out a class file for the purpose. Overleaf, a website where several people can write one LaTeX file together, has millions of users. Its way of writing mathematics has spread well beyond it: the same \\frac and \\sqrt between dollar signs are understood by Wikipedia, by MathJax and KaTeX on web pages, and by Jupyter notebooks and a good many flavours of Markdown"
+    "LaTeX": "nearly every paper in mathematics and physics and a great many in computing, statistics and economics: it is what arXiv is sent, and what the journals of the mathematical and physical societies take. Theses and textbooks are written in it, and universities hand out a class file for the purpose. Overleaf, a website where several people can write one LaTeX file together, has millions of users. Its way of writing mathematics has spread well beyond it: the same \\frac and \\sqrt between dollar signs are understood by Wikipedia, by MathJax and KaTeX on web pages, and by Jupyter notebooks and a good many flavours of Markdown",
+    "troff": "the manual pages of every Unix and Linux: the man command hands the page to nroff, or to mandoc, a newer program that reads the same language, each time it is asked. Bell Labs set its papers and its patent applications with it, and the books that came out of the lab were written in it: The C Programming Language, The Unix Programming Environment, The AWK Programming Language. W. Richard Stevens set his books on Unix and on networks with it, and O'Reilly its early ones. The mathematics that eqn reads, with its sub and sup and over, was one of the things Donald Knuth looked at when he came to design TeX"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2110,7 +2116,8 @@ c 'orld';</code></pre>
     "Less": "Leaner Style Sheets, by its own account, though the name is plainly also the word: less to type. It was written LESS, in capitals, for its first years and is Less now. Its files end in .less, and the compiler is called lessc",
     "Stylus": "the stylus, the pointed tool the Romans wrote with on wax, which is also where the word style comes from: stilus in Latin, a way of writing before it was a way of doing anything else. Its files end in .styl, and the compiler is called stylus",
     "Typst": "the word typeset, cut short, and said as one syllable, tipst. Its files end in .typ, and both the compiler and the command that runs it are called typst",
-    "LaTeX": "Lamport's TeX, with the La from his name. He has declined to say how it should be pronounced, and both lah-tek and lay-tek are heard; the ending is TeX's, so it is not said like the rubber. The name is properly set with a small raised A and a lowered E, which the command \\LaTeX draws. Its files end in .tex, as TeX's do"
+    "LaTeX": "Lamport's TeX, with the La from his name. He has declined to say how it should be pronounced, and both lah-tek and lay-tek are heard; the ending is TeX's, so it is not said like the rubber. The name is properly set with a small raised A and a lowered E, which the command \\LaTeX draws. Its files end in .tex, as TeX's do",
+    "troff": "typesetter roff, the roff that drove a typesetter, and roff is RUNOFF cut short: to run off a copy of something is to print it. It is said tee-roff. nroff is the newer roff, said en-roff, and groff is GNU's. It is written without a capital, as the command is typed"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2304,7 +2311,8 @@ c 'orld';</code></pre>
     "Less": "dynamically typed, and compiled, though to CSS and not to anything a machine runs. The compiler is written in JavaScript. Variables are lazy: one may be used above the line that sets it, and if it is set twice the last setting holds for the whole of its scope, so a Less variable is more a constant with a late answer than something that changes. A number carries its unit with it, so 10px * 2 is 20px. A list is numbered from one. There is no null; the nearest thing is ~\"\", a string with nothing in it and its quotes taken off. A sheet says nothing aloud, and Less has nothing like Sass's @debug, so the examples here write their answers into the CSS, which lessc prints. It has no way to put a string in capitals or to measure one, and the examples that do so hand the job to JavaScript, between backticks: an old escape hatch that has been off since version 3 unless lessc is given --js, and is due to be taken out in version 5. Nothing can ask a question, so the name is a variable that the command line may set",
     "Stylus": "dynamically typed, and compiled, though to CSS and not to anything a machine runs. The compiler is written in JavaScript. A number carries its unit with it, so 10px * 2 is 20px. A list is values with spaces between them, and unlike Sass and Less it is numbered from zero. There is a null, and a function gives back the value of its last line, with no word for returning. A sheet says nothing aloud, so the examples here speak with p, a built-in that prints a value for the person compiling, with inspect: in front of it, and puts nothing in the CSS. There is a function to measure a string but none to put it in capitals, so that example is left to CSS, as a declaration. Nothing can ask a question, so the name is set with ?=, which assigns only if nothing has been assigned already, and the command line may load a second file first that sets it",
     "Typst": "dynamically typed, and interpreted by a compiler written in Rust, which the code takes some of its look from: let, closures, and blocks that give back a value. A file is read in three modes: markup, which is where it starts; code, after a hash sign or inside braces; and mathematics, between dollar signs. A piece of the document is a value like any other, called content, written in square brackets, and it can be kept in a variable, handed to a function and joined to more. Functions are pure: one cannot change anything outside itself, so the same file always gives the same pages, and the compiler can keep what it has already worked out and redo only what a change has touched. An array is numbered from zero. len counts a string in bytes and not letters, which is the same thing for hello world. A document cannot stop to ask a question, so the name is read from the command line, where --input sets it. What comes out is not a line on a screen but a page",
-    "LaTeX": "a macro language, because it is TeX: untyped, and expanded piece by piece as it is read. It is not a separate program but a format, a large file of macros read ahead of time, and the command pdflatex is the pdfTeX program started with that format already loaded. A number is kept in a counter, which has a name and is set, stepped and printed with commands of its own; there are lengths as well, and no strings as such, only macros that stand for some text. Every name shares one space, and \\newcommand refuses to define one that is taken, which is the kindest thing about it, since \\a and \\b already mean something. Since 2020 a programming layer called expl3 has been built in, with names like \\str_count:n, and it is how new packages are mostly written. A document can stop and ask a question: \\typein prints one on the terminal and waits. What comes out is not a line on a screen but a page, with its number at the foot"
+    "LaTeX": "a macro language, because it is TeX: untyped, and expanded piece by piece as it is read. It is not a separate program but a format, a large file of macros read ahead of time, and the command pdflatex is the pdfTeX program started with that format already loaded. A number is kept in a counter, which has a name and is set, stepped and printed with commands of its own; there are lengths as well, and no strings as such, only macros that stand for some text. Every name shares one space, and \\newcommand refuses to define one that is taken, which is the kindest thing about it, since \\a and \\b already mean something. Since 2020 a programming layer called expl3 has been built in, with names like \\str_count:n, and it is how new packages are mostly written. A document can stop and ask a question: \\typein prints one on the terminal and waits. What comes out is not a line on a screen but a page, with its number at the foot",
+    "troff": "a macro language: untyped, and read a line at a time, with requests carried out as they are met. A number is kept in a number register, set with .nr and read back with \\n; a piece of text is kept in a string, set with .ds and read with \\*; a macro is defined with .de and ended by a line of two dots, and reaches its arguments as \\$1 to \\$9. In Ossanna's troff every name was one or two characters long, which is why the requests look as they do. Sums are worked strictly from left to right, with no rule that multiplying comes first, so 1+2*3 is 9. A number may carry a unit, 1i for an inch and 2m for two ems. There is an if and an else. The .while and .length used here are groff's; the first troff had no loop, and counted with a macro that called itself. Nothing puts a string in capitals, so that example uses .tr, which says what character to print in place of another. The nearest thing to nothing is \\&, a character with no width and no ink. .rd stops and reads from the keyboard, until an empty line"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2477,7 +2485,8 @@ c 'orld';</code></pre>
     "Less": ["CSS", "Sass"],
     "Stylus": ["CSS", "Sass", "Less"],
     "Typst": ["TeX", "LaTeX", "Rust"],
-    "LaTeX": ["TeX"]
+    "LaTeX": ["TeX"],
+    "TeX": ["troff"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2631,7 +2640,8 @@ c 'orld';</code></pre>
     "Less": "// like this",
     "Stylus": "// like this",
     "Typst": "// like this",
-    "LaTeX": "% like this"
+    "LaTeX": "% like this",
+    "troff": ".\\\" like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2825,7 +2835,8 @@ c 'orld';</code></pre>
     "Less": ".count(@i) when (@i <= 3) {\n  .n-@{i} { order: @i; }\n  .count(@i + 1);\n}\n.count(1);",
     "Stylus": "for i in 1..3\n  p(i)",
     "Typst": "#for i in range(1, 4) [\n  #i\n]",
-    "LaTeX": "\\newcounter{i}\n\\loop\n  \\stepcounter{i}\\thei\\ %\n\\ifnum\\value{i}<3 \\repeat"
+    "LaTeX": "\\newcounter{i}\n\\loop\n  \\stepcounter{i}\\thei\\ %\n\\ifnum\\value{i}<3 \\repeat",
+    "troff": ".nr i 0 1\n.while (\\n+i <= 3) \\ni"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3019,7 +3030,8 @@ c 'orld';</code></pre>
     "Less": ".greet(@who) {\n  content: \"hello @{who}\";\n}\np::before { .greet(\"world\"); }",
     "Stylus": "greet(who)\n  p(\"hello \" + who)\n\ngreet(\"world\")",
     "Typst": "#let greet(who) = [hello #who]\n\n#greet(\"world\")",
-    "LaTeX": "\\newcommand{\\greet}[1]{hello #1}\n\n\\greet{world}"
+    "LaTeX": "\\newcommand{\\greet}[1]{hello #1}\n\n\\greet{world}",
+    "troff": ".de greet\nhello \\\\$1\n..\n.greet world"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3213,7 +3225,8 @@ c 'orld';</code></pre>
     "Less": "@n: 10;",
     "Stylus": "n = 10",
     "Typst": "#let n = 10",
-    "LaTeX": "\\newcounter{n}\n\\setcounter{n}{10}"
+    "LaTeX": "\\newcounter{n}\n\\setcounter{n}{10}",
+    "troff": ".nr n 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3407,7 +3420,8 @@ c 'orld';</code></pre>
     "Less": "@xs: 1, 2, 3;",
     "Stylus": "xs = 1 2 3",
     "Typst": "#let xs = (1, 2, 3)",
-    "LaTeX": "\\newcommand{\\xs}{1,2,3}"
+    "LaTeX": "\\newcommand{\\xs}{1,2,3}",
+    "troff": ".ds xs 1 2 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3601,7 +3615,8 @@ c 'orld';</code></pre>
     "Less": "p::before { content: if((@n > 9), \"big\", \"small\"); }",
     "Stylus": "p(n > 9 ? \"big\" : \"small\")",
     "Typst": "#if n > 9 [big] else [small]",
-    "LaTeX": "\\ifnum\\value{n}>9 big\\else small\\fi"
+    "LaTeX": "\\ifnum\\value{n}>9 big\\else small\\fi",
+    "troff": ".ie \\nn>9 big\n.el small"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3795,7 +3810,8 @@ c 'orld';</code></pre>
     "Less": "// lessc --js hello.less\n@loud: `\"hello world\".toUpperCase()`;\nh1::before { content: @loud; }",
     "Stylus": "h1\n  text-transform uppercase",
     "Typst": "#upper(\"hello world\")",
-    "LaTeX": "\\MakeUppercase{hello world}"
+    "LaTeX": "\\MakeUppercase{hello world}",
+    "troff": ".tr hHeElLoOwWrRdD\nhello world"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3989,7 +4005,8 @@ c 'orld';</code></pre>
     "Less": "p { order: 6 * 7; }",
     "Stylus": "p(6 * 7)",
     "Typst": "#(6 * 7)",
-    "LaTeX": "\\the\\numexpr 6 * 7 \\relax"
+    "LaTeX": "\\the\\numexpr 6 * 7 \\relax",
+    "troff": ".nr x 6*7\n\\nx"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4183,7 +4200,8 @@ c 'orld';</code></pre>
     "Less": "// lessc --js hello.less\n@long: `\"hello world\".length`;\np { order: @long; }",
     "Stylus": "p(length(\"hello world\"))",
     "Typst": "#\"hello world\".len()",
-    "LaTeX": "\\ExplSyntaxOn\n\\str_count:n { hello~world }\n\\ExplSyntaxOff"
+    "LaTeX": "\\ExplSyntaxOn\n\\str_count:n { hello~world }\n\\ExplSyntaxOff",
+    "troff": ".length n hello world\n\\nn"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4377,7 +4395,8 @@ c 'orld';</code></pre>
     "Less": "// lessc --modify-var=\"name=Ada\" hello.less\n@name: \"world\";\np::before { content: \"hello @{name}\"; }",
     "Stylus": "// stylus --import ada.styl --print hello.styl\n// where ada.styl says: name = \"Ada\"\nname ?= \"world\"\np(\"hello \" + name)",
     "Typst": "// typst compile --input name=Ada hello.typ\n#let name = sys.inputs.at(\"name\", default: \"world\")\nhello #name",
-    "LaTeX": "\\typein[\\who]{what is your name?}\nhello \\who"
+    "LaTeX": "\\typein[\\who]{what is your name?}\nhello \\who",
+    "troff": "hello\n.rd name?"
   };
   var nones = {
     "Python": "None",
@@ -4571,7 +4590,8 @@ c 'orld';</code></pre>
     "Less": "~\"\"",
     "Stylus": "null",
     "Typst": "none",
-    "LaTeX": "\\empty"
+    "LaTeX": "\\empty",
+    "troff": "\\&"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4765,7 +4785,8 @@ c 'orld';</code></pre>
     "Less": "@a: \"hello\";\n@b: \"world\";\nbody::before { content: \"@{a} @{b}\"; }",
     "Stylus": "p(\"hello \" + \"world\")",
     "Typst": "#(\"hello \" + \"world\")",
-    "LaTeX": "\\newcommand{\\first}{hello }\n\\newcommand{\\second}{world}\n\\first\\second"
+    "LaTeX": "\\newcommand{\\first}{hello }\n\\newcommand{\\second}{world}\n\\first\\second",
+    "troff": ".ds s hello\n.as s \" world\n\\*s"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4922,7 +4943,8 @@ c 'orld';</code></pre>
     "Less": "Less_(style_sheet_language)",
     "Stylus": "Stylus_(style_sheet_language)",
     "Typst": "Typst",
-    "LaTeX": "LaTeX"
+    "LaTeX": "LaTeX",
+    "troff": "Troff"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -5365,7 +5387,8 @@ c 'orld';</code></pre>
     "Meson": "the log of the configure step, with Message: hello world on a line of its own among the notes about the machine",
     "CSS": "a browser opens the page that names the sheet, with hello world written at its top",
     "Typst": "hello.pdf, a single page that says hello world",
-    "LaTeX": "hello.pdf, a single page that says hello world, with a 1 at its foot"
+    "LaTeX": "hello.pdf, a single page that says hello world, with a 1 at its foot",
+    "troff": "hello world, and under it sixty-five empty lines, to fill out a page of sixty-six"
   };
   function printed(name) {
     var samp = document.createElement("samp");
