@@ -843,7 +843,8 @@ c 'orld';</code></pre>
     ["RPG", "dsply 'hello world';"],
     ["CMake", "message(\"hello world\")"],
     ["Meson", "message('hello world')"],
-    ["CSS", "body::before { content: \"hello world\"; }"]
+    ["CSS", "body::before { content: \"hello world\"; }"],
+    ["Sass", "@debug \"hello world\";"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1111,7 +1112,8 @@ c 'orld';</code></pre>
     "RPG": "# on IBM i: CRTBNDRPG PGM(HELLO) SRCSTMF('hello.rpgle'), then CALL HELLO",
     "CMake": "cmake -P hello.cmake",
     "Meson": "meson setup build  # in the folder that holds meson.build",
-    "CSS": "# name hello.css in the link tag of a page, then open the page"
+    "CSS": "# name hello.css in the link tag of a page, then open the page",
+    "Sass": "sass hello.scss"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1255,7 +1257,8 @@ c 'orld';</code></pre>
     "RPG": 1959,
     "CMake": 2000,
     "Meson": 2013,
-    "CSS": 1996
+    "CSS": 1996,
+    "Sass": 2006
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1505,7 +1508,8 @@ c 'orld';</code></pre>
     "RPG": "IBM, which brought it out in 1959 for the 1401, the small computer that offices were buying to replace rooms of punched-card machines. Those machines were programmed by pushing wires into a plugboard, and the people who wired them were not programmers; RPG, like FARGO, the report writer for the 1401 that came just before it, was laid out so that filling in its forms felt much like wiring a board. RPG II came with the System/3 in 1969, RPG III with the System/38 in 1978 and RPG/400 with the AS/400 in 1988. RPG IV, in 1994, let names be longer than six letters and sums be written as expressions; in 2001 the calculations could be written free of the columns, and since 2013 a whole program can be. IBM still adds to it every year or so",
     "CMake": "Bill Hoffman and Ken Martin at Kitware, a small company in upstate New York that had grown out of VTK, a free library for drawing scientific data. In 1999 the United States National Library of Medicine paid for a new library, ITK, to pick structures out of medical scans; it was to be written by six groups at once, in companies and universities, on Unix and on Windows, and nothing then could build one body of C++ in all those places. Kitware had a tool of its own for VTK, pcmaker, which turned Unix makefiles into ones for Windows, and CMake was written to do the job properly. It was first released in 2000, with Brad King soon its chief maintainer, and has always been free software under a BSD licence. KDE took it up in 2006 for the fourth version of its desktop, the first large project outside Kitware to do so, and others followed. Version 3.0, in 2014, turned it towards what is called modern CMake, where a build is described as targets, each with properties of its own, and not as variables shared by everything",
     "Meson": "Jussi Pakkanen, a Finnish programmer, who began it over the Christmas holidays of 2012 and put it out early in 2013. He had built software with Autotools, with CMake and with others, found each of them slow or baffling in its own way, and set out to write the build system he would have liked to be handed: quick, the same on every platform, and with a language small enough to hold in the head. It is written in Python and is free software under the Apache licence. GNOME began moving to it in 2016, and systemd, Mesa and the X.Org server followed within a couple of years, each of them giving up Autotools to do so. Version 1.0 came at the end of 2022, ten years after the first line",
-    "CSS": "H\u00e5kon Wium Lie, a Norwegian who was working at CERN beside Tim Berners-Lee when, in October 1994, he put out a proposal called Cascading HTML Style Sheets. The web was three years old and its pages looked however the browser chose; authors wanted a say, and the browser makers were starting to give it to them with new tags for fonts and colours, which Lie thought the wrong place for it. Bert Bos, a Dutch programmer who was building a browser called Argo with a style language of its own, joined him, and the two wrote it together at the new World Wide Web Consortium, which made CSS level 1 a recommendation in December 1996. Level 2 followed in 1998, and its tidied form, 2.1, took until 2011 to finish. Since then there has been no single CSS: it is written as dozens of modules, each moving at its own pace, by a working group of the browser makers and others. Flexbox and grid, which at last made layout a thing the language was meant to do, reached browsers in the 2010s"
+    "CSS": "H\u00e5kon Wium Lie, a Norwegian who was working at CERN beside Tim Berners-Lee when, in October 1994, he put out a proposal called Cascading HTML Style Sheets. The web was three years old and its pages looked however the browser chose; authors wanted a say, and the browser makers were starting to give it to them with new tags for fonts and colours, which Lie thought the wrong place for it. Bert Bos, a Dutch programmer who was building a browser called Argo with a style language of its own, joined him, and the two wrote it together at the new World Wide Web Consortium, which made CSS level 1 a recommendation in December 1996. Level 2 followed in 1998, and its tidied form, 2.1, took until 2011 to finish. Since then there has been no single CSS: it is written as dozens of modules, each moving at its own pace, by a working group of the browser makers and others. Flexbox and grid, which at last made layout a thing the language was meant to do, reached browsers in the 2010s",
+    "Sass": "Hampton Catlin, who thought it up in 2006 alongside Haml, and Natalie Weizenbaum, who wrote most of it and has led it ever since. Style sheets then were written out in full, every colour typed again wherever it was used and every selector spelled from the top, and Sass was made so that a sheet could be worked out and not just written down. It first came in the same Ruby package as Haml, with a syntax indented like Haml's. Chris Eppstein joined in 2008 and built Compass on it, a library of ready-made pieces. Sass 3, in 2010, brought SCSS, a second syntax with the braces and semicolons of CSS, in which any CSS file is already a Sass one, and that is the one nearly everybody writes now. Catlin and Aaron Leung began LibSass in 2012, the same language in C++, so that it could be used without Ruby. In 2016 Weizenbaum, by then at Google, started over in Dart; the Ruby version was retired in 2019 and LibSass was set aside the year after, with a notice that nothing new would be added to it. It is free software under the MIT licence"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1694,7 +1698,8 @@ c 'orld';</code></pre>
     "RPG": "a language made for one job, turning files of records into printed reports, that grew into the everyday language of IBM's midrange computers. A program was first a stack of ruled forms: one kind of sheet to describe the files, one for the fields of the records going in, one for the calculations and one for the lines to be printed, each line with a letter in its sixth column to say which kind it was and every other thing in a fixed column of its own. The loop did not have to be written: the cycle read a record, did the calculations, printed the lines and went back for the next, and numbered switches called indicators, 01 to 99, said which lines applied to which records. All of that still compiles, but RPG written now is free of the columns and looks like any other language with semicolons, as the examples here do",
     "CMake": "a language for describing how a program is built, which does not build it. A project keeps a file called CMakeLists.txt in each folder, saying what is to be made and from which sources: add_executable(hello hello.c) is a whole one, very nearly. CMake reads these and writes out the files of some other build tool, makefiles for Make, build.ninja for Ninja, a solution for Visual Studio or a project for Xcode, and that tool does the compiling; so one description serves on every system, each with the tools it already has. On the way it looks over the machine it is on, to find the compiler and the libraries and to learn what they can do. Everything is a command, written as a name and then its arguments in brackets, with spaces between them and no commas, and that goes for if and for function as well. With -P it runs a file as a plain script and builds nothing, which is how the examples here are run",
     "Meson": "a language for describing how a program is built, made small on purpose. A project keeps a file called meson.build at its top, and executable('hello', 'hello.c') under a project line is a whole one. Like CMake it compiles nothing itself: it looks over the machine, then writes the files of another tool, nearly always Ninja, and that tool does the work, always in a folder apart from the sources. What sets it apart is what was left out. There is no way to define a function, no while loop and no recursion, so the language cannot compute everything and a build file is certain to finish; whatever needs real programming is meant to be done in a script the build calls. So a description stays a description, which a person or an editor can read without running it",
-    "CSS": "not a programming language, but the one that says how every web page looks. HTML says what a thing is, a heading, a paragraph, a list; CSS says what it looks like, in a sheet of rules kept apart from the page. A rule is a selector, which picks out the things it applies to, and a block of declarations, each a property and a value: h1 { color: red; } is a whole one. The same page can be given another sheet and look wholly different, and the same sheet can dress a thousand pages. Nothing in it is carried out in order; the browser takes all the rules at once, finds which apply to each thing on the page, and settles the arguments between them"
+    "CSS": "not a programming language, but the one that says how every web page looks. HTML says what a thing is, a heading, a paragraph, a list; CSS says what it looks like, in a sheet of rules kept apart from the page. A rule is a selector, which picks out the things it applies to, and a block of declarations, each a property and a value: h1 { color: red; } is a whole one. The same page can be given another sheet and look wholly different, and the same sheet can dress a thousand pages. Nothing in it is carried out in order; the browser takes all the rules at once, finds which apply to each thing on the page, and settles the arguments between them",
+    "Sass": "CSS with the things a programmer misses in it: variables, sums, loops, functions and a way of splitting a sheet into files. It is not sent to the browser. A program reads the Sass and writes out plain CSS, once, before the page is ever asked for, and the browser never knows. Rules can be written one inside another, so a selector need not be spelled from the top each time; a mixin is a handful of declarations under a name, dropped in wherever it is wanted; and a variable, which starts with a dollar sign, holds a colour or a width to be used all over. CSS has since taken variables and nesting for itself, each in its own way, and Sass is much of the reason"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1883,7 +1888,8 @@ c 'orld';</code></pre>
     "RPG": "the business software of the companies that run on IBM i, the system that began in 1988 as the AS/400: wholesalers, manufacturers, hauliers, insurers, banks and casinos, many of them on programs first written in the 1980s and added to ever since. Whole packages were written in it and still are, among them JD Edwards World, Infor's XA and System21, the ledgers Jack Henry sells to American banks, and the earlier versions of what is now Infor M3. Much of it has never been rewritten because it has never stopped working",
     "CMake": "most of the C and C++ written in the open: LLVM and Clang, KDE, Qt since version 6, which gave up its own qmake for it, OpenCV, MySQL, Blender, the robot software ROS, and Kitware's own VTK, ITK and ParaView. Visual Studio, CLion and Qt Creator open a folder with a CMakeLists.txt in it as a project, and the package managers vcpkg and Conan are built around it. Surveys of C++ programmers have found for some years that more of them build with CMake than with anything else",
     "Meson": "much of the free desktop on Linux: GLib, GTK and the rest of GNOME, systemd, Mesa, Wayland, the X.Org server, GStreamer and PipeWire. QEMU builds with it, PostgreSQL has since version 16, and so does the video decoder dav1d. NumPy and SciPy moved to it when Python 3.12 took distutils out of the standard library, so a good deal of scientific Python is now built by it as well",
-    "CSS": "every web page that is not plain black on white, this one included. It is also in e-books, since an EPUB is web pages in a wrapper; in emails, where only an old and awkward part of it can be trusted; and in programs for the desktop that are web pages underneath, Visual Studio Code, Slack and Discord among them. Firefox draws its own windows with it, and GTK, the toolkit under GNOME, takes its themes as CSS"
+    "CSS": "every web page that is not plain black on white, this one included. It is also in e-books, since an EPUB is web pages in a wrapper; in emails, where only an old and awkward part of it can be trusted; and in programs for the desktop that are web pages underneath, Visual Studio Code, Slack and Discord among them. Firefox draws its own windows with it, and GTK, the toolkit under GNOME, takes its themes as CSS",
+    "Sass": "Bootstrap, the most used set of ready-made styles there is, which was written in Less until its fourth version moved to Sass; Foundation and Bulma, two more of the kind; Primer, the styles behind GitHub; the themes of Angular Material; and the block editor of WordPress. Rails has known what to do with a .scss file since version 3.1 in 2011, which is how a great many programmers first met it. In the surveys of people who write CSS it has been the most used language of its kind for as long as they have been asked"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2072,7 +2078,8 @@ c 'orld';</code></pre>
     "RPG": "Report Program Generator, which is what it was: a description of a report went in, and a program to print it came out. The letters outlasted the meaning, and IBM now treats RPG as a name and not as an abbreviation. A program is kept in a file ending .rpgle, the le for the Integrated Language Environment that RPG IV joined in 1994",
     "CMake": "cross-platform make, shortened; the C stood for that from the start, though it is often taken to stand for the language. The companions that test, package and report on a build are named after it: CTest, CPack and CDash. A project's file is always called CMakeLists.txt, with those capitals, and a script or a module ends in .cmake",
     "Meson": "the meson of particle physics, a short-lived particle made of a quark and an antiquark. The file it reads is always called meson.build, and a dependency it fetches and builds for you is called a wrap",
-    "CSS": "Cascading Style Sheets. The cascade is the rule that settles which declaration wins when several say different things about the same property: the browser has a sheet of its own, the reader may have one and the author has one, and they fall through one another in a fixed order, the more exact selector beating the vaguer and the later rule beating the earlier. A sheet is kept in a file ending .css"
+    "CSS": "Cascading Style Sheets. The cascade is the rule that settles which declaration wins when several say different things about the same property: the browser has a sheet of its own, the reader may have one and the author has one, and they fall through one another in a fixed order, the more exact selector beating the vaguer and the later rule beating the earlier. A sheet is kept in a file ending .css",
+    "Sass": "Syntactically Awesome Style Sheets, though it is written Sass, as a word, and not in capitals. SCSS is Sassy CSS. There are two endings to match the two syntaxes: .sass for the older, indented one and .scss for the one with braces, and a file whose name starts with an underscore is a partial, meant to be loaded by another and not turned into a sheet by itself"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2261,7 +2268,8 @@ c 'orld';</code></pre>
     "RPG": "statically typed, with the length of every field declared, as in COBOL: char(20) is twenty characters and always twenty, filled out with blanks, and packed(7: 2) is a number of seven decimal digits, two of them after the point, which is how money is kept. Compiled to machine code. Capital letters and small ones are the same to it. Words that begin with a percent sign are the built-in functions, and words that begin with an asterisk are special values, *on, *off, *blanks and *null among them; *null is for pointers only, and a field in a database that has no value is asked about with %nullind. Values in a list are divided by colons, not commas. dsply shows a message of at most fifty-two characters at the screen of whoever is running the program, with DSPLY in front of it, and takes text only, which is why a number is passed through %char first; given a third thing, it waits for an answer and puts it there. *inlr is the last-record indicator, left over from the cycle: setting it on before returning tells the system that the program is finished with and can be cleared away. A first line of **free says that nothing in the file keeps to the old columns. The loop here needs i declared before it, with dcl-s i int(10); and %list and %upper are recent, of 2020 and 2021",
     "CMake": "stringly typed: every value is a string, and a list is a string with semicolons in it, so set(xs 1 2 3) and set(xs \"1;2;3\") are the same thing; a number is a string that math or if agrees to read as one. Interpreted, by a program written in C++. A variable is written bare when it is set and inside ${ } when it is used; one that was never set is simply empty, with no complaint, and if takes names without the braces. Nothing gives back a value: a command that works something out is handed the name of a variable to leave the answer in, which is why the examples here end in s, x and n, and a function hands its result to its caller with set(... PARENT_SCOPE) or, since 3.25, with return(PROPAGATE). The names of commands may be in capitals or small letters, and were capitals in the early years; the names of variables may not. message writes to standard error, and with STATUS before the text it writes to standard output behind two dashes. A script cannot stop to ask a question, so the name here is handed in when it is started, with -D",
     "Meson": "dynamically but strongly typed: there are strings, whole numbers, booleans, arrays and dictionaries, and nothing is turned into anything else without being asked, so 'hello ' + 1 is an error. Interpreted, by a program written in Python, which the syntax takes after, with endif and endforeach where Python has indentation. A string goes in single quotes and never double ones. Values cannot be changed once made: xs += 4 makes a new array and leaves the old one as it was. Not Turing complete, by design, with no functions of one's own, which is why the greeting here is a string with a hole in it and not a function. A string has methods to split, join, strip and shout it but none to measure it, so the example counts the places where something is still left. There is no null either; a disabler is the nearest thing, a value that quietly removes any statement it is used in. A build file cannot stop to ask a question, so the name is an option, declared in a file called meson.options beside it and given with -D. message writes into the log of the configure step, with Message: before it",
-    "CSS": "declarative, and not a program: a sheet of rules with no order of events, which the browser matches against the page. A property or a value the browser does not know is passed over without complaint, which is how new things can be added without breaking old browsers, and why a mistyped name fails silently. Values do have kinds, lengths, colours, numbers and strings among them, and calc does sums with them. It cannot write anything by itself, but ::before sets a piece of text in front of whatever the selector picks out, and that is how the examples here speak. A name that begins with two dashes is one of the author's own, a custom property, read back with var( ). There is no loop: a counter goes up by one for each list item the page holds, and the page does the repeating. @function is new, first shipped in Chrome in 2025 and not yet in every browser. Nothing can measure a piece of text in letters, so the example asks for a box exactly as wide as the words, and nothing can ask a question, so the name is read from an attribute the page was written with, data-name=\"Ada\". The choice here is made on the width of the window, the thing a style sheet most often has to choose by"
+    "CSS": "declarative, and not a program: a sheet of rules with no order of events, which the browser matches against the page. A property or a value the browser does not know is passed over without complaint, which is how new things can be added without breaking old browsers, and why a mistyped name fails silently. Values do have kinds, lengths, colours, numbers and strings among them, and calc does sums with them. It cannot write anything by itself, but ::before sets a piece of text in front of whatever the selector picks out, and that is how the examples here speak. A name that begins with two dashes is one of the author's own, a custom property, read back with var( ). There is no loop: a counter goes up by one for each list item the page holds, and the page does the repeating. @function is new, first shipped in Chrome in 2025 and not yet in every browser. Nothing can measure a piece of text in letters, so the example asks for a box exactly as wide as the words, and nothing can ask a question, so the name is read from an attribute the page was written with, data-name=\"Ada\". The choice here is made on the width of the window, the thing a style sheet most often has to choose by",
+    "Sass": "dynamically typed, and compiled, though to CSS and not to anything a machine runs. The compiler is written in Dart and mostly used as JavaScript. Its values are the ones a style sheet deals in: a number carries its unit with it, so 10px * 2 is 20px and adding seconds to pixels is an error; a colour is a value that can be lightened or mixed; and there are strings, lists, maps, true, false and null besides. A list is numbered from one. A declaration whose value comes to null is left out of the sheet, which is what null is for. Since a sheet says nothing aloud, the examples here speak with @debug, which writes a line for the person compiling, with the file and line number in front of it, and puts nothing in the CSS. The built-in functions live in modules that are loaded with @use, which is why two of the examples begin that way. Nothing can ask a question, so the name is a variable with a default, which another sheet may set as it loads this one"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2429,7 +2437,8 @@ c 'orld';</code></pre>
     "EJS": ["ERB", "JavaScript"],
     "Thymeleaf": ["HTML", "Java"],
     "CMake": ["Make"],
-    "Meson": ["Python"]
+    "Meson": ["Python"],
+    "Sass": ["CSS", "Haml", "Ruby"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2578,7 +2587,8 @@ c 'orld';</code></pre>
     "RPG": "// like this",
     "CMake": "# like this",
     "Meson": "# like this",
-    "CSS": "/* like this */"
+    "CSS": "/* like this */",
+    "Sass": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2767,7 +2777,8 @@ c 'orld';</code></pre>
     "RPG": "for i = 1 to 3;\n  dsply %char(i);\nendfor;",
     "CMake": "foreach(i RANGE 1 3)\n  message(\"${i}\")\nendforeach()",
     "Meson": "foreach i : range(1, 4)\n  message(i)\nendforeach",
-    "CSS": "li { counter-increment: n; }\nli::before { content: counter(n); }"
+    "CSS": "li { counter-increment: n; }\nli::before { content: counter(n); }",
+    "Sass": "@for $i from 1 through 3 {\n  @debug $i;\n}"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2956,7 +2967,8 @@ c 'orld';</code></pre>
     "RPG": "dcl-proc greet;\n  dcl-pi *n;\n    who varchar(40) const;\n  end-pi;\n  dsply ('hello ' + who);\nend-proc;",
     "CMake": "function(greet who)\n  message(\"hello ${who}\")\nendfunction()",
     "Meson": "greet = 'hello @0@'\nmessage(greet.format('world'))",
-    "CSS": "@function --greet(--who) {\n  result: \"hello \" var(--who);\n}\np::before { content: --greet(\"world\"); }"
+    "CSS": "@function --greet(--who) {\n  result: \"hello \" var(--who);\n}\np::before { content: --greet(\"world\"); }",
+    "Sass": "@function greet($who) {\n  @return \"hello #{$who}\";\n}\n@debug greet(\"world\");"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3145,7 +3157,8 @@ c 'orld';</code></pre>
     "RPG": "dcl-c n 10;",
     "CMake": "set(n 10)",
     "Meson": "n = 10",
-    "CSS": ":root { --n: 10; }"
+    "CSS": ":root { --n: 10; }",
+    "Sass": "$n: 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3334,7 +3347,8 @@ c 'orld';</code></pre>
     "RPG": "dcl-s xs int(10) dim(3);\nxs = %list(1: 2: 3);",
     "CMake": "set(xs 1 2 3)",
     "Meson": "xs = [1, 2, 3]",
-    "CSS": ":root { --xs: 1, 2, 3; }"
+    "CSS": ":root { --xs: 1, 2, 3; }",
+    "Sass": "$xs: 1, 2, 3;"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3523,7 +3537,8 @@ c 'orld';</code></pre>
     "RPG": "if n > 9;\n  dsply 'big';\nelse;\n  dsply 'small';\nendif;",
     "CMake": "if(n GREATER 9)\n  message(\"big\")\nelse()\n  message(\"small\")\nendif()",
     "Meson": "message(n > 9 ? 'big' : 'small')",
-    "CSS": "p::before { content: \"small\"; }\n@media (width > 900px) {\n  p::before { content: \"big\"; }\n}"
+    "CSS": "p::before { content: \"small\"; }\n@media (width > 900px) {\n  p::before { content: \"big\"; }\n}",
+    "Sass": "@if $n > 9 {\n  @debug \"big\";\n} @else {\n  @debug \"small\";\n}"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3712,7 +3727,8 @@ c 'orld';</code></pre>
     "RPG": "dsply %upper('hello world');",
     "CMake": "string(TOUPPER \"hello world\" s)\nmessage(\"${s}\")",
     "Meson": "message('hello world'.to_upper())",
-    "CSS": "h1 { text-transform: uppercase; }"
+    "CSS": "h1 { text-transform: uppercase; }",
+    "Sass": "@use \"sass:string\";\n@debug string.to-upper-case(\"hello world\");"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3901,7 +3917,8 @@ c 'orld';</code></pre>
     "RPG": "dsply %char(6 * 7);",
     "CMake": "math(EXPR x \"6 * 7\")\nmessage(\"${x}\")",
     "Meson": "message(6 * 7)",
-    "CSS": "body { counter-reset: n calc(6 * 7); }\nbody::before { content: counter(n); }"
+    "CSS": "body { counter-reset: n calc(6 * 7); }\nbody::before { content: counter(n); }",
+    "Sass": "@debug 6 * 7;"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4090,7 +4107,8 @@ c 'orld';</code></pre>
     "RPG": "dsply %char(%len('hello world'));",
     "CMake": "string(LENGTH \"hello world\" n)\nmessage(\"${n}\")",
     "Meson": "s = 'hello world'\nn = 0\nforeach i : range(99)\n  if s.substring(i) != ''\n    n += 1\n  endif\nendforeach\nmessage(n)",
-    "CSS": "h1 { width: max-content; }"
+    "CSS": "h1 { width: max-content; }",
+    "Sass": "@use \"sass:string\";\n@debug string.length(\"hello world\");"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4279,7 +4297,8 @@ c 'orld';</code></pre>
     "RPG": "dcl-s name char(20);\ndsply 'your name?' '' name;\ndsply ('hello ' + name);",
     "CMake": "# cmake -Dname=Ada -P hello.cmake\nmessage(\"hello ${name}\")",
     "Meson": "# meson setup build -Dname=Ada\nmessage('hello ' + get_option('name'))",
-    "CSS": "p::before { content: \"hello \" attr(data-name); }"
+    "CSS": "p::before { content: \"hello \" attr(data-name); }",
+    "Sass": "// from another sheet: @use \"hello\" with ($name: \"Ada\");\n$name: \"world\" !default;\n@debug \"hello #{$name}\";"
   };
   var nones = {
     "Python": "None",
@@ -4468,7 +4487,8 @@ c 'orld';</code></pre>
     "RPG": "*null",
     "CMake": "unset(x)",
     "Meson": "disabler()",
-    "CSS": "none"
+    "CSS": "none",
+    "Sass": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4657,7 +4677,8 @@ c 'orld';</code></pre>
     "RPG": "dsply ('hello ' + 'world');",
     "CMake": "string(CONCAT s \"hello \" \"world\")\nmessage(\"${s}\")",
     "Meson": "message('hello ' + 'world')",
-    "CSS": "body::before { content: \"hello \" \"world\"; }"
+    "CSS": "body::before { content: \"hello \" \"world\"; }",
+    "Sass": "@debug \"hello \" + \"world\";"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4809,7 +4830,8 @@ c 'orld';</code></pre>
     "RPG": "IBM_RPG",
     "CMake": "CMake",
     "Meson": "Meson_(software)",
-    "CSS": "CSS"
+    "CSS": "CSS",
+    "Sass": "Sass_(style_sheet_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -5228,7 +5250,8 @@ c 'orld';</code></pre>
     "Lisp": '"hello world"',
     "Fortran": " hello world",
     "Nix": '"hello world"',
-    "Gremlin": "==>hello world"
+    "Gremlin": "==>hello world",
+    "Sass": "hello.scss:1 DEBUG: hello world"
   };
   var saids = {
     "HTML": "a browser opens, with hello world as its heading",
