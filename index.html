@@ -835,7 +835,8 @@ c 'orld';</code></pre>
     ["Velocity", "#set($s = \"hello world\")$s"],
     ["FreeMarker", "${\"hello world\"}"],
     ["Mako", "${\"hello world\"}"],
-    ["Mason", "<% \"hello world\" %>"]
+    ["Mason", "<% \"hello world\" %>"],
+    ["Razor", "@(\"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1092,7 +1093,8 @@ c 'orld';</code></pre>
     "Velocity": "# hello.vm is rendered from Java: Velocity.mergeTemplate(\"hello.vm\", \"UTF-8\", context, writer);",
     "FreeMarker": "# hello.ftl is rendered from Java: cfg.getTemplate(\"hello.ftl\").process(model, out);",
     "Mako": "mako-render hello.mako",
-    "Mason": "# hello.mas is rendered from Perl: HTML::Mason::Interp->new(comp_root => $dir)->exec(\"/hello.mas\", name => \"world\");"
+    "Mason": "# hello.mas is rendered from Perl: HTML::Mason::Interp->new(comp_root => $dir)->exec(\"/hello.mas\", name => \"world\");",
+    "Razor": "# Pages/Hello.cshtml in a Razor Pages project, started with: dotnet run"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1228,7 +1230,8 @@ c 'orld';</code></pre>
     "Velocity": 2001,
     "FreeMarker": 2000,
     "Mako": 2006,
-    "Mason": 1998
+    "Mason": 1998,
+    "Razor": 2010
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1470,7 +1473,8 @@ c 'orld';</code></pre>
     "Velocity": "Jon Stevens, Jason van Zyl and Geir Magnusson Jr., at the Apache Software Foundation's Jakarta project, where it was begun in 2000. Stevens wanted a template engine for Turbine, the Java web framework he worked on, and liked WebMacro, which Justin Wells had written a couple of years before; but WebMacro's licence did not suit Apache, so Velocity was written afresh to do much the same thing in much the same syntax. Version 1.0 came out in 2001. It left Jakarta to become an Apache project in its own right in 2006, and Will Glass-Husain, Henning Schmiedehausen, Nathan Bubna and Claude Brisson have looked after it since; version 1.7 came out in 2010 and stood for seven years, until version 2.0 in 2017",
     "FreeMarker": "Benjamin Geer and Mike Bayer, who wrote the first version and gave it away in 2000, when a Java web page was usually a servlet printing HTML one string at a time. Jonathan Revusky took it over and wrote it again from the parser up; that was FreeMarker 2, in 2002, and nearly everything shown here dates from it. Attila Szegedi wrote much of the machinery that lets a template reach into Java objects, and Dániel Dékány, a Hungarian programmer, became its chief developer and has been so for most of its life. Version 2.3 came out in 2004 and has never been replaced, only added to, for twenty years and more. The project was given to the Apache Software Foundation in 2015, and became an Apache project in its own right in 2018",
     "Mako": "Mike Bayer, an American programmer, who six years earlier had written the first FreeMarker with Benjamin Geer, and who in the same year as Mako brought out SQLAlchemy, the library through which a great many Python programs talk to their databases. In between he had written Myghty, a version for Python of Mason, the template system that Jonathan Swartz wrote for Perl; Myghty did everything Mason did and was slow to learn and slow to run, and Mako was the second attempt, written from nothing in 2006 to keep Mason's ideas and be fast. It took the Pylons web framework's pages over from Myghty, and Bayer has looked after it ever since, alongside SQLAlchemy and Alembic; version 1.0 did not come until 2014",
-    "Mason": "Jonathan Swartz, who wrote it at CMP Media, a publisher of computer magazines whose websites needed building, and gave it away in 1998. It ran inside the Apache web server by way of mod_perl, which was then the fast way to run Perl on the web. Dave Rolsky and Ken Williams joined him, and the two of them wrote the book on it, Embedding Perl in HTML with Mason, in 2002. In 2011 Swartz wrote it again from nothing as Mason 2, on top of Moose, Perl's object system; the first Mason, which is the one shown here, is still kept up under its old name, HTML::Mason. Mike Bayer carried its ideas into Python twice, as Myghty and then as Mako"
+    "Mason": "Jonathan Swartz, who wrote it at CMP Media, a publisher of computer magazines whose websites needed building, and gave it away in 1998. It ran inside the Apache web server by way of mod_perl, which was then the fast way to run Perl on the web. Dave Rolsky and Ken Williams joined him, and the two of them wrote the book on it, Embedding Perl in HTML with Mason, in 2002. In 2011 Swartz wrote it again from nothing as Mason 2, on top of Moose, Perl's object system; the first Mason, which is the one shown here, is still kept up under its old name, HTML::Mason. Mike Bayer carried its ideas into Python twice, as Myghty and then as Mako",
+    "Razor": "Microsoft's ASP.NET team. Scott Guthrie, who led it, announced Razor in July 2010, and it shipped the following January in two things at once: ASP.NET MVC 3, and WebMatrix, a small free tool meant for beginners. David Ebbo made the first prototype and Andrew Nurse wrote the parser, which is the hard part, since it has to tell without being told where the C# stops and the HTML begins. Microsoft gave the source away in 2012. When ASP.NET was rewritten as ASP.NET Core, Razor went with it, and gained Razor Pages in 2017. Steve Sanderson then put it in the browser as Blazor, shown first in 2017 and released in 2019"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1651,7 +1655,8 @@ c 'orld';</code></pre>
     "Velocity": "a template language for Java: a file of ordinary text, most often HTML, with gaps for a program to fill. It has two marks where Jinja and Smarty have braces. A dollar sign begins a reference, so that $name writes out a value the program handed in, and $person.name asks an object for one of its properties; a hash sign begins a directive, of which there are only a dozen or so, #set, #if, #foreach, #macro and #include among them, each closed by #end. Everything else is left exactly as it is. Its purpose, like Smarty's the same year, was to keep the look of a page apart from the Java behind it, and to be so small that a designer could learn it in an afternoon; it was the plain alternative to JSP, in which a page could hold any Java at all",
     "FreeMarker": "a template language for Java: a file of ordinary text, most often HTML, with gaps for a program to fill. A value is written out between ${ and }; an instruction is a tag made to look like HTML with a hash sign in it, so that <#if> is closed by </#if> and <#list> by </#list>; and a value is altered by a built-in, which follows it after a question mark, so that name?upper_case capitalises a name. A template can define macros, and calls them as tags of its own with an at sign where the hash would be. It is stricter than Velocity, which came out a year after it: a value that is missing stops the page with an error instead of slipping through onto it, on the reasoning that a wrong page is worse than no page. It was never tied to the web, and writes emails, configuration files and program source as readily as HTML",
     "Mako": "a template language for Python: a file of ordinary text, most often HTML, with gaps for a program to fill. Where Jinja makes up a small language of its own for the gaps, Mako simply uses Python. Whatever stands between ${ and } is a Python expression, and its value is written out; a line that begins with a percent sign is a line of Python, a for or an if, closed by % endfor or % endif because a template cannot be trusted to keep its indentation; and <% and %> hold as much Python as anyone cares to put there. A tag with a percent sign in it does the rest: <%def> makes a piece of template that can be called like a function, <%include> brings in another file, and <%inherit> lets one template wrap itself in another. It trusts whoever writes the template entirely, which is the opposite of what Liquid set out to do",
-    "Mason": "a template system for Perl: a file of ordinary text, most often HTML, with Perl set into it. Whatever stands between <% and %> is a Perl expression, and its value is written out; a line that begins with a percent sign is a line of Perl; and <%perl> and </%perl> hold as much Perl as anyone cares to put there. What set it apart was the component. Every file is one, a piece of page that takes arguments, declared in a block called <%args>, and can be called from any other between <& and &>, so that a site is built up from small parts as a program is from subroutines. A file called autohandler wraps itself round every page in its directory and the directories below, which is how a whole site gets one header and one footer, and a file called dhandler answers for the pages that are not there"
+    "Mason": "a template system for Perl: a file of ordinary text, most often HTML, with Perl set into it. Whatever stands between <% and %> is a Perl expression, and its value is written out; a line that begins with a percent sign is a line of Perl; and <%perl> and </%perl> hold as much Perl as anyone cares to put there. What set it apart was the component. Every file is one, a piece of page that takes arguments, declared in a block called <%args>, and can be called from any other between <& and &>, so that a site is built up from small parts as a program is from subroutines. A file called autohandler wraps itself round every page in its directory and the directories below, which is how a whole site gets one header and one footer, and a file called dhandler answers for the pages that are not there",
+    "Razor": "C# set into a page: a file of HTML in which an @ sign begins a piece of C#. There is no mark for where the C# ends. The older ASP.NET pages, like ERB and Mason, closed every piece of code with a %>, and Razor's one idea was that the closing mark could be left out, because a parser that knows both languages can see for itself where an expression stops and the page takes up again. So @name writes out a variable, @if and @foreach open blocks whose braces are C#'s own, an HTML tag inside a block turns the page back on, and @( ) is there for an expression too tangled to be found unaided. The same files can hold Visual Basic instead, and those end .vbhtml"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1832,7 +1837,8 @@ c 'orld';</code></pre>
     "Velocity": "Atlassian's Confluence and Jira, whose pages, emails and plugins have long been written in it; IntelliJ IDEA, whose file and code templates are Velocity; Maven, which uses it to build project sites and to fill in archetypes; Amazon's API Gateway and AppSync, where mapping templates and resolvers written in it reshape requests on their way through; XWiki, whose pages can be scripted in it; Turbine, for which it was made; Liferay, before it moved to FreeMarker; and the Spring framework, which supported it until version 5",
     "FreeMarker": "Liferay, the portal, whose themes and page templates are written in it; Alfresco and Magnolia, the content management systems; Apache OFBiz, the business suite, whose screens are made of it; Struts 2, whose own tags are drawn by FreeMarker templates; Keycloak, whose login pages and emails are themed in it; NetBeans, whose new-file templates are FreeMarker; Spring Boot, which sets it up if it finds it; and a great many Java programs that send email or write out source code and wanted something stricter than Velocity to do it with",
     "Mako": "Reddit, whose pages were Mako templates for years; Pylons, the web framework, and Pyramid after it; Alembic, which writes each new database migration from a file called script.py.mako; Open edX, the software for online courses; Mesa, the graphics library, which cannot be built without it, because a good deal of its C is written out by Mako templates; Firefox, whose style engine keeps its list of CSS properties in Mako templates that come out as Rust; pdoc, which makes documentation; and the documentation of SQLAlchemy itself",
-    "Mason": "Amazon, whose shop pages were Mason for years; Request Tracker, the ticket system from Best Practical, which is written in it from top to bottom; Bricolage, the content management system; Delicious, the bookmarking site, in its first years; Salon, the magazine; and the websites of CMP Media, for which it was made. Its ideas travelled further than it did: Myghty and Mako in Python are Mason translated and then Mason rethought"
+    "Mason": "Amazon, whose shop pages were Mason for years; Request Tracker, the ticket system from Best Practical, which is written in it from top to bottom; Bricolage, the content management system; Delicious, the bookmarking site, in its first years; Salon, the magazine; and the websites of CMP Media, for which it was made. Its ideas travelled further than it did: Myghty and Mako in Python are Mason translated and then Mason rethought",
+    "Razor": "most web sites built on ASP.NET since 2011: Stack Overflow, whose pages are Razor views; Umbraco, Orchard and nopCommerce, the content and shop systems; Razor Pages, where a file in a folder is a page of the site; and Blazor, where a .razor file is a component that can run on the server or, compiled to WebAssembly, in the browser itself, in place of JavaScript"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2013,7 +2019,8 @@ c 'orld';</code></pre>
     "Velocity": "the ordinary word for speed in some direction. The language proper is called the Velocity Template Language, VTL for short, a macro written in it is a Velocimacro, and a template is by custom kept in a file ending .vm",
     "FreeMarker": "two plain words run together, free and marker, and free is at least true: it has been free software since the first version. The language proper is called FTL, the FreeMarker Template Language, and a template is by custom kept in a file ending .ftl, or .ftlh when what it writes is HTML and .ftlx when it is XML",
     "Mako": "the mako, presumably: the fastest of the sharks, whose name is a Maori word. Speed was the point of it, after Myghty. A template is by custom kept in a file ending .mako, and one that writes out program source often keeps both endings, as in properties.mako.rs",
-    "Mason": "a mason, presumably: one who builds in blocks, as Mason builds a page out of components. On CPAN, where Perl's libraries are kept, the first one is HTML::Mason and the second plain Mason. A component may be kept in a file ending in anything; .mas and .mhtml are common, and Mason 2 settled on .mc for a page and .mi for a part that only other components call"
+    "Mason": "a mason, presumably: one who builds in blocks, as Mason builds a page out of components. On CPAN, where Perl's libraries are kept, the first one is HTML::Mason and the second plain Mason. A component may be kept in a file ending in anything; .mas and .mhtml are common, and Mason 2 settled on .mc for a page and .mi for a part that only other components call",
+    "Razor": "a razor, presumably: something that cuts close, as it cuts the marks around a piece of code down to one @. Blazor is browser and Razor run together. A page is kept in a file ending .cshtml, C# and HTML, and a Blazor component in one ending .razor"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2194,7 +2201,8 @@ c 'orld';</code></pre>
     "Velocity": "dynamically typed, with Java's own objects underneath: a reference is whatever the program put into the context under that name, and a dot after it calls that object's Java methods, so that $s.length() and $s.toUpperCase() here are the methods of java.lang.String and nothing Velocity had to supply. $person.name is shorthand: it looks for a getName method, and failing that for get(\"name\"). A template is parsed once into a tree and kept, and the tree is walked each time the page is shown; it is not turned into Java. A reference that was never given is not an error and does not print as nothing: it prints as itself, dollar sign and all, so that a forgotten $name shows up on the page as $name, and writing $!name asks for silence instead. Sums can only be done inside a directive, which is why 6 * 7 is set to a variable first; a plus sign between two strings joins them; a string in double quotes has its references filled in and one in single quotes is left alone; [1..3] is a range and [1, 2, 3] a list, both of them Java lists underneath. #else is written #{else} when a letter follows straight after it, as a reference can be written ${name}. There is no word for nothing: a reference that has not been set stands for it, and $null is the one used by custom. Nothing is escaped for HTML unless a tool is asked to do it. Velocity has no command of its own, since it is meant to be called from a Java program, so the examples here are run from one of a few lines, and the one that asks your name is given it there, with context.put(\"name\", \"world\")",
     "FreeMarker": "dynamically typed, but with a small set of types of its own, strings, numbers, booleans, dates, sequences and hashes, into which whatever Java objects the program hands over are wrapped before a template sees them; a template cannot call any Java it likes, as one in Velocity can, only what the wrapper lets through. A template is parsed once into a tree and kept, and the tree is walked each time the page is shown; it is not turned into Java. Sums are done in decimal and not in floating point, so that 0.1 + 0.2 is 0.3. A number is written out as the reader's country writes it, so that a million comes out in English with two commas in it, and ?c asks for it as a computer would want it; true and false will not be written out at all until the template says what words to use for them. A greater-than sign would end the tag it stood in, which is why the comparison here is spelt gt; putting it in brackets, as (n > 9), does as well. There is no word for nothing and no way to write it: a value is either there or missing, a missing one is an error, and the two things a template can do about it are to ask, with name??, and to supply something in its place, with name!\"world\", or with a bare name! for an empty value. Nothing was escaped for HTML until version 2.3.24, in 2016; since then a template whose name ends .ftlh has everything it writes out escaped. The angle brackets can be exchanged for square ones throughout, for the sake of editors that take <#if> for bad HTML. FreeMarker has no command of its own, since it is meant to be called from a Java program, so the examples here are run from one of a few lines, and the one that asks your name is given it there, with model.put(\"name\", \"world\")",
     "Mako": "dynamically typed, with Python itself underneath: not just its values but the whole language, so that len and upper here are Python's own and nothing Mako had to supply. A template is compiled to a Python module the first time it is loaded, and the module can be kept on disk so that the work is done once; a <%def> becomes a function in it, and the body of the template a function called render_body. Python between <% and %> is run each time the page is shown, and between <%! and %> only once, when the module is loaded, which is the place for an import. A line beginning with two hash signs is a comment, a backslash at the end of a line swallows the line break, as it does after the def here, and a percent sign is doubled where a line of text really must begin with one. A value can be passed through filters, each after an upright bar, so that ${name | h} escapes it for HTML and ${name | u} for a web address; nothing is escaped unless that is asked for, there or by the program for every value at once. A name that was never given is an error when the page comes to write it out. None is Python's, and written out it says None. Mako comes with a small command of its own, mako-render, which is what runs the examples here, and the one that asks your name is given it there, with --var name=world",
-    "Mason": "dynamically typed, with Perl itself underneath: not just its values but the whole language, so that uc and length here are Perl's own and nothing Mason had to supply. A component is compiled to a Perl subroutine the first time it is asked for, and the result is kept on disk so that the work is done once. It is compiled under use strict, so a variable has to be declared, with my or in <%args>, before it is used. An argument declared there with no default is required, and calling the component without it is an error; one written $name => \"world\" has a default. Perl in an <%init> block is run before the rest of the component whatever its place in the file, which lets the HTML come first and the code last, and Perl in <%once> is run a single time, when the component is loaded. A component is always handed $m, the request, through which it can call another component, pass control to the one it wraps, or keep a value in a cache. <%def> makes a small component inside a file, as it does in the greeting here, and <%doc> holds a comment of any length. A value can be followed by an upright bar and a letter, so that <% $name |h %> escapes it for HTML and <% $name |u %> for a web address; nothing is escaped unless that is asked for, there or by the site for every value at once. undef is Perl's, and written out it leaves nothing at all. Mason is meant to be called from a web server or a Perl program, so the examples here are run from one of a line or two, and the one that asks your name is given it there, as name => \"world\""
+    "Mason": "dynamically typed, with Perl itself underneath: not just its values but the whole language, so that uc and length here are Perl's own and nothing Mason had to supply. A component is compiled to a Perl subroutine the first time it is asked for, and the result is kept on disk so that the work is done once. It is compiled under use strict, so a variable has to be declared, with my or in <%args>, before it is used. An argument declared there with no default is required, and calling the component without it is an error; one written $name => \"world\" has a default. Perl in an <%init> block is run before the rest of the component whatever its place in the file, which lets the HTML come first and the code last, and Perl in <%once> is run a single time, when the component is loaded. A component is always handed $m, the request, through which it can call another component, pass control to the one it wraps, or keep a value in a cache. <%def> makes a small component inside a file, as it does in the greeting here, and <%doc> holds a comment of any length. A value can be followed by an upright bar and a letter, so that <% $name |h %> escapes it for HTML and <% $name |u %> for a web address; nothing is escaped unless that is asked for, there or by the site for every value at once. undef is Perl's, and written out it leaves nothing at all. Mason is meant to be called from a web server or a Perl program, so the examples here are run from one of a line or two, and the one that asks your name is given it there, as name => \"world\"",
+    "Razor": "statically typed, with C# itself underneath: a page is translated to a C# class and compiled, in its early years on the first visit and nowadays when the project is built, so a misspelt name is found before anyone sees the page. An @ and a name is an expression to be written out, and it runs on through dots, brackets and calls until it meets something that could not be C#; an expression with spaces or operators in it goes in @( ), as the sums here do; @{ } holds statements that write nothing; and @functions holds methods for the page to call. Inside a block, a line that begins with a tag is page again, and a line of bare words is marked as text with @: at its start. An at sign is doubled where the page really wants one, though an email address is recognised and left alone. @* begins a comment that never reaches the browser. Unlike ERB, Mako and Mason, it escapes for HTML everything it writes out, and Html.Raw is how to ask it not to. null is C#'s, and written out it leaves nothing. It is a language for web pages, so the example here that asks your name takes it from the address of the page"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2356,7 +2364,8 @@ c 'orld';</code></pre>
     "Velocity": ["Java"],
     "FreeMarker": ["Java"],
     "Mako": ["Python"],
-    "Mason": ["Perl"]
+    "Mason": ["Perl"],
+    "Razor": ["C#"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2497,7 +2506,8 @@ c 'orld';</code></pre>
     "Velocity": "## like this",
     "FreeMarker": "<#-- like this -->",
     "Mako": "## like this",
-    "Mason": "%# like this"
+    "Mason": "%# like this",
+    "Razor": "@* like this *@"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2678,7 +2688,8 @@ c 'orld';</code></pre>
     "Velocity": "#foreach($i in [1..3])\n$i\n#end",
     "FreeMarker": "<#list 1..3 as i>\n${i}\n</#list>",
     "Mako": "% for i in range(1, 4):\n${i}\n% endfor",
-    "Mason": "% for my $i (1..3) {\n<% $i %>\n% }"
+    "Mason": "% for my $i (1..3) {\n<% $i %>\n% }",
+    "Razor": "@for (var i = 1; i <= 3; i++)\n{\n    @:@i\n}"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2859,7 +2870,8 @@ c 'orld';</code></pre>
     "Velocity": "#macro(greet $who)hello $who#end\n#greet(\"world\")",
     "FreeMarker": "<#function greet who><#return \"hello \" + who></#function>\n${greet(\"world\")}",
     "Mako": "<%def name=\"greet(who)\">hello ${who}</%def>\\\n${greet(\"world\")}",
-    "Mason": "<%def .greet>hello <% $ARGS{who} %></%def>\n<& .greet, who => \"world\" &>"
+    "Mason": "<%def .greet>hello <% $ARGS{who} %></%def>\n<& .greet, who => \"world\" &>",
+    "Razor": "@functions {\n    string Greet(string who) => \"hello \" + who;\n}\n@Greet(\"world\")"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3040,7 +3052,8 @@ c 'orld';</code></pre>
     "Velocity": "#set($n = 10)",
     "FreeMarker": "<#assign n = 10>",
     "Mako": "<% n = 10 %>",
-    "Mason": "% my $n = 10;"
+    "Mason": "% my $n = 10;",
+    "Razor": "@{ var n = 10; }"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3221,7 +3234,8 @@ c 'orld';</code></pre>
     "Velocity": "#set($xs = [1, 2, 3])",
     "FreeMarker": "<#assign xs = [1, 2, 3]>",
     "Mako": "<% xs = [1, 2, 3] %>",
-    "Mason": "% my @xs = (1, 2, 3);"
+    "Mason": "% my @xs = (1, 2, 3);",
+    "Razor": "@{ var xs = new[] { 1, 2, 3 }; }"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3402,7 +3416,8 @@ c 'orld';</code></pre>
     "Velocity": "#if($n > 9)big#{else}small#end",
     "FreeMarker": "<#if n gt 9>big<#else>small</#if>",
     "Mako": "% if n > 9:\nbig\n% else:\nsmall\n% endif",
-    "Mason": "% if ($n > 9) {\nbig\n% } else {\nsmall\n% }"
+    "Mason": "% if ($n > 9) {\nbig\n% } else {\nsmall\n% }",
+    "Razor": "@if (n > 9)\n{\n    @:big\n}\nelse\n{\n    @:small\n}"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3583,7 +3598,8 @@ c 'orld';</code></pre>
     "Velocity": "#set($s = \"hello world\")$s.toUpperCase()",
     "FreeMarker": "${\"hello world\"?upper_case}",
     "Mako": "${\"hello world\".upper()}",
-    "Mason": "<% uc \"hello world\" %>"
+    "Mason": "<% uc \"hello world\" %>",
+    "Razor": "@(\"hello world\".ToUpper())"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3764,7 +3780,8 @@ c 'orld';</code></pre>
     "Velocity": "#set($x = 6 * 7)$x",
     "FreeMarker": "${6 * 7}",
     "Mako": "${6 * 7}",
-    "Mason": "<% 6 * 7 %>"
+    "Mason": "<% 6 * 7 %>",
+    "Razor": "@(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -3945,7 +3962,8 @@ c 'orld';</code></pre>
     "Velocity": "#set($s = \"hello world\")$s.length()",
     "FreeMarker": "${\"hello world\"?length}",
     "Mako": "${len(\"hello world\")}",
-    "Mason": "<% length \"hello world\" %>"
+    "Mason": "<% length \"hello world\" %>",
+    "Razor": "@(\"hello world\".Length)"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4126,7 +4144,8 @@ c 'orld';</code></pre>
     "Velocity": "hello $name",
     "FreeMarker": "hello ${name}",
     "Mako": "hello ${name}",
-    "Mason": "<%args>\n$name\n</%args>\nhello <% $name %>"
+    "Mason": "<%args>\n$name\n</%args>\nhello <% $name %>",
+    "Razor": "hello @Context.Request.Query[\"name\"]"
   };
   var nones = {
     "Python": "None",
@@ -4307,7 +4326,8 @@ c 'orld';</code></pre>
     "Velocity": "$null",
     "FreeMarker": "name!",
     "Mako": "None",
-    "Mason": "undef"
+    "Mason": "undef",
+    "Razor": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4488,7 +4508,8 @@ c 'orld';</code></pre>
     "Velocity": "#set($s = \"hello \" + \"world\")$s",
     "FreeMarker": "${\"hello \" + \"world\"}",
     "Mako": "${\"hello \" + \"world\"}",
-    "Mason": "<% \"hello \" . \"world\" %>"
+    "Mason": "<% \"hello \" . \"world\" %>",
+    "Razor": "@(\"hello \" + \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4632,7 +4653,8 @@ c 'orld';</code></pre>
     "Velocity": "Apache_Velocity",
     "FreeMarker": "Apache_FreeMarker",
     "Mako": "Mako_(template_engine)",
-    "Mason": "Mason_(Perl)"
+    "Mason": "Mason_(Perl)",
+    "Razor": "ASP.NET_Razor"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
