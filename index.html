@@ -840,7 +840,8 @@ c 'orld';</code></pre>
     ["JSP", "<%= \"hello world\" %>"],
     ["EJS", "<%= \"hello world\" %>"],
     ["Thymeleaf", "<p th:text=\"'hello world'\"></p>"],
-    ["RPG", "dsply 'hello world';"]
+    ["RPG", "dsply 'hello world';"],
+    ["CMake", "message(\"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1104,7 +1105,8 @@ c 'orld';</code></pre>
     "JSP": "# hello.jsp is put in a web application under Tomcat and asked for at http://localhost:8080/hello.jsp",
     "EJS": "npx ejs hello.ejs",
     "Thymeleaf": "# hello.html is rendered from Java: engine.process(\"hello\", context);",
-    "RPG": "# on IBM i: CRTBNDRPG PGM(HELLO) SRCSTMF('hello.rpgle'), then CALL HELLO"
+    "RPG": "# on IBM i: CRTBNDRPG PGM(HELLO) SRCSTMF('hello.rpgle'), then CALL HELLO",
+    "CMake": "cmake -P hello.cmake"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1245,7 +1247,8 @@ c 'orld';</code></pre>
     "JSP": 1999,
     "EJS": 2010,
     "Thymeleaf": 2011,
-    "RPG": 1959
+    "RPG": 1959,
+    "CMake": 2000
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1492,7 +1495,8 @@ c 'orld';</code></pre>
     "JSP": "Sun Microsystems, which had brought out the servlet, a Java class that answers web requests, in 1997, and found that nobody liked writing a page as a string of print statements. Microsoft's Active Server Pages had turned the thing inside out the year before, putting the code in the page instead of the page in the code, and JSP did the same for Java. Larry Cable and Eduardo Pelegrí-Llopart led the specification, and version 1.0 came out in June 1999. That year Sun gave its own implementation to the Apache Software Foundation, where it became Tomcat, whose JSP engine is called Jasper. Custom tags came with version 1.1, a standard library of them, JSTL, in 2002, and the expression language, under Mark Roth, with version 2.0 in 2003. Oracle bought Sun in 2010 and handed Java's enterprise side to the Eclipse Foundation in 2017",
     "EJS": "TJ Holowaychuk, the Canadian programmer who wrote Express and Jade, now Pug, in the same year, 2010, and wanted beside them a plainer kind of template for Node.js, one that anybody who had seen ERB or PHP could read at once. The marks and the name were already about in JavaScript: a library called Embedded JavaScript had been running ERB-like templates in the browser for some years, John Resig had shown in 2008 how little code the trick needs, and Underscore's templates use the same marks. Matthew Eernisse, an American programmer and the author of the build tool Jake, rewrote it from nothing as version 2, which took over the name on npm in 2015, and he has looked after it since. Version 3 came out in 2019",
     "Thymeleaf": "Daniel Fernández, a Spanish software engineer, who had already written Jasypt, a library for encryption in Java, and began Thymeleaf on his own because he was tired of JSP. Version 1.0 came out in July 2011 and version 2.0 the following February, and it has been free software under the Apache licence from the start. In its first years it read a template as XML, so that a page had to be well formed before it could be shown at all; version 3.0, in May 2016, was written again around a parser of its own, AttoParser, which takes HTML as it comes, and that version also learned to write plain text, CSS and JavaScript. Version 3.1, in December 2022, moved it to the Jakarta names that Java's enterprise side had taken. A small team looks after it, Fernández still at its head",
-    "RPG": "IBM, which brought it out in 1959 for the 1401, the small computer that offices were buying to replace rooms of punched-card machines. Those machines were programmed by pushing wires into a plugboard, and the people who wired them were not programmers; RPG, like FARGO, the report writer for the 1401 that came just before it, was laid out so that filling in its forms felt much like wiring a board. RPG II came with the System/3 in 1969, RPG III with the System/38 in 1978 and RPG/400 with the AS/400 in 1988. RPG IV, in 1994, let names be longer than six letters and sums be written as expressions; in 2001 the calculations could be written free of the columns, and since 2013 a whole program can be. IBM still adds to it every year or so"
+    "RPG": "IBM, which brought it out in 1959 for the 1401, the small computer that offices were buying to replace rooms of punched-card machines. Those machines were programmed by pushing wires into a plugboard, and the people who wired them were not programmers; RPG, like FARGO, the report writer for the 1401 that came just before it, was laid out so that filling in its forms felt much like wiring a board. RPG II came with the System/3 in 1969, RPG III with the System/38 in 1978 and RPG/400 with the AS/400 in 1988. RPG IV, in 1994, let names be longer than six letters and sums be written as expressions; in 2001 the calculations could be written free of the columns, and since 2013 a whole program can be. IBM still adds to it every year or so",
+    "CMake": "Bill Hoffman and Ken Martin at Kitware, a small company in upstate New York that had grown out of VTK, a free library for drawing scientific data. In 1999 the United States National Library of Medicine paid for a new library, ITK, to pick structures out of medical scans; it was to be written by six groups at once, in companies and universities, on Unix and on Windows, and nothing then could build one body of C++ in all those places. Kitware had a tool of its own for VTK, pcmaker, which turned Unix makefiles into ones for Windows, and CMake was written to do the job properly. It was first released in 2000, with Brad King soon its chief maintainer, and has always been free software under a BSD licence. KDE took it up in 2006 for the fourth version of its desktop, the first large project outside Kitware to do so, and others followed. Version 3.0, in 2014, turned it towards what is called modern CMake, where a build is described as targets, each with properties of its own, and not as variables shared by everything"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1678,7 +1682,8 @@ c 'orld';</code></pre>
     "JSP": "Java set into a page: a file of HTML in which whatever stands between <% and %> is Java. With an equals sign, <%= and %>, it is an expression whose value is written out; without one it is a scriptlet, any statements at all; with an exclamation mark it is a declaration, a method or a field for the page to keep; and with an at sign it is a directive, which imports a class or brings in another file. That was the whole of it in 1999, and it let a page hold so much Java that pages became programs nobody could read, which is what Velocity and FreeMarker were written against. JSP's own answer was to grow a second, gentler language on top: tags that look like HTML, <c:if> and <c:forEach> among them, and since 2003 an expression language in which ${name} writes out a value with no Java in sight",
     "EJS": "JavaScript set into a page: a file of ordinary text, most often HTML, in which anything between <% and %> is JavaScript to be run, and anything between <%= and %> is JavaScript whose value is written out. The marks are ERB's, which had them from Microsoft's Active Server Pages, and the idea is ERB's entire. Where Pug, written by the same hand in the same year, is a new way of writing HTML, EJS adds nothing to learn: the page is the page, and the language is the one already there. One mark is its own, <%- and %>, which writes a value out as it stands, and that is how one template takes in another, with <%- include(\"header\") %>",
     "Thymeleaf": "a template language for Java whose templates are themselves web pages. Where JSP, Velocity and FreeMarker put marks of their own between the tags, Thymeleaf puts its instructions inside the tags, as attributes that begin th: and that a browser, not knowing them, ignores. So a template can be opened straight from the disk and looked at: <p th:text=\"${name}\">Ada</p> shows Ada in the browser, as a designer left it, and whatever name the program hands in once the engine has been over it, with the attribute gone. Thymeleaf calls these natural templates. th:text fills a tag, th:each repeats one, th:if keeps or drops one, and th:href, th:src and the like work out an ordinary attribute of the same name",
-    "RPG": "a language made for one job, turning files of records into printed reports, that grew into the everyday language of IBM's midrange computers. A program was first a stack of ruled forms: one kind of sheet to describe the files, one for the fields of the records going in, one for the calculations and one for the lines to be printed, each line with a letter in its sixth column to say which kind it was and every other thing in a fixed column of its own. The loop did not have to be written: the cycle read a record, did the calculations, printed the lines and went back for the next, and numbered switches called indicators, 01 to 99, said which lines applied to which records. All of that still compiles, but RPG written now is free of the columns and looks like any other language with semicolons, as the examples here do"
+    "RPG": "a language made for one job, turning files of records into printed reports, that grew into the everyday language of IBM's midrange computers. A program was first a stack of ruled forms: one kind of sheet to describe the files, one for the fields of the records going in, one for the calculations and one for the lines to be printed, each line with a letter in its sixth column to say which kind it was and every other thing in a fixed column of its own. The loop did not have to be written: the cycle read a record, did the calculations, printed the lines and went back for the next, and numbered switches called indicators, 01 to 99, said which lines applied to which records. All of that still compiles, but RPG written now is free of the columns and looks like any other language with semicolons, as the examples here do",
+    "CMake": "a language for describing how a program is built, which does not build it. A project keeps a file called CMakeLists.txt in each folder, saying what is to be made and from which sources: add_executable(hello hello.c) is a whole one, very nearly. CMake reads these and writes out the files of some other build tool, makefiles for Make, build.ninja for Ninja, a solution for Visual Studio or a project for Xcode, and that tool does the compiling; so one description serves on every system, each with the tools it already has. On the way it looks over the machine it is on, to find the compiler and the libraries and to learn what they can do. Everything is a command, written as a name and then its arguments in brackets, with spaces between them and no commas, and that goes for if and for function as well. With -P it runs a file as a plain script and builds nothing, which is how the examples here are run"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1864,7 +1869,8 @@ c 'orld';</code></pre>
     "JSP": "the web sites of banks, airlines, governments and universities built in the 2000s, a good many of which still show .jsp in their addresses; Struts, the framework that most of those were written with, and Spring MVC after it; Tomcat, Jetty, WebLogic and WebSphere, the servers that run it; Tomcat's own manager pages; and a great deal of software sold to companies, among it parts of Jira and Confluence. Little that is new is written in it: JavaServer Faces was meant to replace it from 2004, Spring Boot advises against it, and Thymeleaf or a page drawn in the browser by JavaScript has mostly taken its place",
     "EJS": "Express applications, which can be started with it in place of Pug by asking the generator for --view=ejs, and which many tutorials for Node.js begin with; Sails, whose views are EJS unless something else is chosen; Hexo, the blog builder, whose themes are very often written in it; Eleventy and other builders of static sites; and tools that write files other than web pages, among them generators that turn out source code and configuration from a template. It is among the most downloaded packages on npm",
     "Thymeleaf": "Spring applications above all: Spring Boot sets it up when it finds it, the Spring guides that teach how to build a web page in Java are written with it, and it is the usual choice now where JSP once was. JHipster writes its emails with it, the login pages of Apereo CAS, the single sign-on server that many universities run, are Thymeleaf templates, and Broadleaf Commerce builds its shops on it. Pages that are sent whole from the server and then patched in place with htmx are often written in it as well",
-    "RPG": "the business software of the companies that run on IBM i, the system that began in 1988 as the AS/400: wholesalers, manufacturers, hauliers, insurers, banks and casinos, many of them on programs first written in the 1980s and added to ever since. Whole packages were written in it and still are, among them JD Edwards World, Infor's XA and System21, the ledgers Jack Henry sells to American banks, and the earlier versions of what is now Infor M3. Much of it has never been rewritten because it has never stopped working"
+    "RPG": "the business software of the companies that run on IBM i, the system that began in 1988 as the AS/400: wholesalers, manufacturers, hauliers, insurers, banks and casinos, many of them on programs first written in the 1980s and added to ever since. Whole packages were written in it and still are, among them JD Edwards World, Infor's XA and System21, the ledgers Jack Henry sells to American banks, and the earlier versions of what is now Infor M3. Much of it has never been rewritten because it has never stopped working",
+    "CMake": "most of the C and C++ written in the open: LLVM and Clang, KDE, Qt since version 6, which gave up its own qmake for it, OpenCV, MySQL, Blender, the robot software ROS, and Kitware's own VTK, ITK and ParaView. Visual Studio, CLion and Qt Creator open a folder with a CMakeLists.txt in it as a project, and the package managers vcpkg and Conan are built around it. Surveys of C++ programmers have found for some years that more of them build with CMake than with anything else"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2050,7 +2056,8 @@ c 'orld';</code></pre>
     "JSP": "JavaServer Pages, after Microsoft's Active Server Pages, which it was written to answer, and always shortened to JSP. Since 2019 the letters have stood for Jakarta Server Pages, because Oracle kept the name Java when it gave the rest away, and the Eclipse Foundation named its version after the Apache project where Tomcat began. A page is kept in a file ending .jsp, a piece meant to be included in others in one ending .jspf, and a page written as strict XML in one ending .jspx",
     "EJS": "Embedded JavaScript, as ERB is Embedded Ruby, which is what it is. A page is kept in a file ending .ejs",
     "Thymeleaf": "thyme leaf, the leaf of the herb, run together into one word; its mark is a green leaf. The th: at the front of every attribute is short for it. A template needs no ending of its own, and is kept in a file ending .html, since that is what it is",
-    "RPG": "Report Program Generator, which is what it was: a description of a report went in, and a program to print it came out. The letters outlasted the meaning, and IBM now treats RPG as a name and not as an abbreviation. A program is kept in a file ending .rpgle, the le for the Integrated Language Environment that RPG IV joined in 1994"
+    "RPG": "Report Program Generator, which is what it was: a description of a report went in, and a program to print it came out. The letters outlasted the meaning, and IBM now treats RPG as a name and not as an abbreviation. A program is kept in a file ending .rpgle, the le for the Integrated Language Environment that RPG IV joined in 1994",
+    "CMake": "cross-platform make, shortened; the C stood for that from the start, though it is often taken to stand for the language. The companions that test, package and report on a build are named after it: CTest, CPack and CDash. A project's file is always called CMakeLists.txt, with those capitals, and a script or a module ends in .cmake"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2236,7 +2243,8 @@ c 'orld';</code></pre>
     "JSP": "statically typed, with Java itself underneath: the first time a page is asked for it is translated to a servlet, a Java class, and compiled, and the class is kept and used from then on, so that the first visitor waits and a mistake in the Java is found only when someone visits. The HTML becomes calls to out.write, a scriptlet is copied into the middle of the method as it stands, which is why the loop here can open a brace in one scriptlet and close it in another, and a declaration, as the greeting here is, goes outside the method as a member of the class. A page is handed a few objects without asking: request, response, session, application and out. The expression language is another matter, dynamically typed and forgiving: ${param.name} looks up a parameter of the request, ${person.name} calls getName, and a value that is missing is not an error. Neither <%= nor ${ } escapes anything for HTML; <c:out> does, and forgetting it is the classic JSP mistake. null is Java's, and <%= writes it out as the word null, where ${ } writes nothing. <%-- begins a comment that never reaches the browser",
     "EJS": "dynamically typed, being JavaScript: a template is turned into a JavaScript function that builds up one long string, and the function is then called with whatever values the page needs. Its body is wrapped in a with statement, an old and frowned-on corner of JavaScript, so that those values can be named in the template as if they were variables; a name that was never handed in is therefore an error, not an empty space, and locals.name is how to ask for one that may not be there. A loop or an if is opened in one tag and closed with a brace in another, and the text between them is inside it. Unlike ERB, <%= escapes what it writes for HTML, and <%- is how to ask it not to. <%# begins a comment, and <%% writes a plain <%; a tag on a line of its own leaves the end of that line behind as a blank one unless it is closed with -%>, and <%_ and _%> take away the spaces around a tag as well. null and undefined are JavaScript's, and either one written out leaves nothing. The examples are run with the ejs command that comes with the package, and the one that asks your name is given it there, as name=world after the name of the file",
     "Thymeleaf": "dynamically typed, with Java's own objects underneath: a template is parsed into a run of events, an opening tag, some text, a closing tag, and the engine goes along them carrying out whatever th: attributes it meets and taking each one away as it does. What stands inside ${ } is not Thymeleaf's own language but a borrowed one, OGNL when it runs alone and the Spring Expression Language when it runs under Spring, and either can call the methods of the object it is looking at; the helpers that begin with a hash sign, #strings, #numbers, #lists and #dates among them, are Thymeleaf's. Outside the braces a few things can be written directly: text in single quotes, numbers, sums, comparisons and the choice made with ? and :, which is why 6 * 7 here needs no dollar sign. A variable lasts as long as the tag that th:with was written on, and no longer. There is no function; the nearest thing is a fragment, a named piece of page that takes parameters and is brought in with th:insert or th:replace, and the one here is also drawn once where it stands, greeting nobody, which is why fragments are by custom kept in a file of their own. th:text escapes what it writes for HTML, and th:utext does not; [[ ]] sets a value into the middle of a line of text. A space is needed between the two braces of a list, because ${{ means something else. A name that was never handed in is null, and null written out leaves nothing. <!--/* begins a comment that never reaches the browser. The example that asks your name takes it from the context that the program fills",
-    "RPG": "statically typed, with the length of every field declared, as in COBOL: char(20) is twenty characters and always twenty, filled out with blanks, and packed(7: 2) is a number of seven decimal digits, two of them after the point, which is how money is kept. Compiled to machine code. Capital letters and small ones are the same to it. Words that begin with a percent sign are the built-in functions, and words that begin with an asterisk are special values, *on, *off, *blanks and *null among them; *null is for pointers only, and a field in a database that has no value is asked about with %nullind. Values in a list are divided by colons, not commas. dsply shows a message of at most fifty-two characters at the screen of whoever is running the program, with DSPLY in front of it, and takes text only, which is why a number is passed through %char first; given a third thing, it waits for an answer and puts it there. *inlr is the last-record indicator, left over from the cycle: setting it on before returning tells the system that the program is finished with and can be cleared away. A first line of **free says that nothing in the file keeps to the old columns. The loop here needs i declared before it, with dcl-s i int(10); and %list and %upper are recent, of 2020 and 2021"
+    "RPG": "statically typed, with the length of every field declared, as in COBOL: char(20) is twenty characters and always twenty, filled out with blanks, and packed(7: 2) is a number of seven decimal digits, two of them after the point, which is how money is kept. Compiled to machine code. Capital letters and small ones are the same to it. Words that begin with a percent sign are the built-in functions, and words that begin with an asterisk are special values, *on, *off, *blanks and *null among them; *null is for pointers only, and a field in a database that has no value is asked about with %nullind. Values in a list are divided by colons, not commas. dsply shows a message of at most fifty-two characters at the screen of whoever is running the program, with DSPLY in front of it, and takes text only, which is why a number is passed through %char first; given a third thing, it waits for an answer and puts it there. *inlr is the last-record indicator, left over from the cycle: setting it on before returning tells the system that the program is finished with and can be cleared away. A first line of **free says that nothing in the file keeps to the old columns. The loop here needs i declared before it, with dcl-s i int(10); and %list and %upper are recent, of 2020 and 2021",
+    "CMake": "stringly typed: every value is a string, and a list is a string with semicolons in it, so set(xs 1 2 3) and set(xs \"1;2;3\") are the same thing; a number is a string that math or if agrees to read as one. Interpreted, by a program written in C++. A variable is written bare when it is set and inside ${ } when it is used; one that was never set is simply empty, with no complaint, and if takes names without the braces. Nothing gives back a value: a command that works something out is handed the name of a variable to leave the answer in, which is why the examples here end in s, x and n, and a function hands its result to its caller with set(... PARENT_SCOPE) or, since 3.25, with return(PROPAGATE). The names of commands may be in capitals or small letters, and were capitals in the early years; the names of variables may not. message writes to standard error, and with STATUS before the text it writes to standard output behind two dashes. A script cannot stop to ask a question, so the name here is handed in when it is started, with -D"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2402,7 +2410,8 @@ c 'orld';</code></pre>
     "Razor": ["C#"],
     "JSP": ["Java"],
     "EJS": ["ERB", "JavaScript"],
-    "Thymeleaf": ["HTML", "Java"]
+    "Thymeleaf": ["HTML", "Java"],
+    "CMake": ["Make"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2548,7 +2557,8 @@ c 'orld';</code></pre>
     "JSP": "<%-- like this --%>",
     "EJS": "<%# like this %>",
     "Thymeleaf": "<!--/* like this */-->",
-    "RPG": "// like this"
+    "RPG": "// like this",
+    "CMake": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2734,7 +2744,8 @@ c 'orld';</code></pre>
     "JSP": "<% for (int i = 1; i <= 3; i++) { %>\n<%= i %>\n<% } %>",
     "EJS": "<% for (let i = 1; i <= 3; i++) { %><%= i %>\n<% } %>",
     "Thymeleaf": "<p th:each=\"i : ${#numbers.sequence(1, 3)}\" th:text=\"${i}\"></p>",
-    "RPG": "for i = 1 to 3;\n  dsply %char(i);\nendfor;"
+    "RPG": "for i = 1 to 3;\n  dsply %char(i);\nendfor;",
+    "CMake": "foreach(i RANGE 1 3)\n  message(\"${i}\")\nendforeach()"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2920,7 +2931,8 @@ c 'orld';</code></pre>
     "JSP": "<%! String greet(String who) { return \"hello \" + who; } %>\n<%= greet(\"world\") %>",
     "EJS": "<% function greet(who) { return \"hello \" + who; } %>\n<%= greet(\"world\") %>",
     "Thymeleaf": "<th:block th:fragment=\"greet(who)\">hello [[${who}]]</th:block>\n<p th:insert=\"~{::greet('world')}\"></p>",
-    "RPG": "dcl-proc greet;\n  dcl-pi *n;\n    who varchar(40) const;\n  end-pi;\n  dsply ('hello ' + who);\nend-proc;"
+    "RPG": "dcl-proc greet;\n  dcl-pi *n;\n    who varchar(40) const;\n  end-pi;\n  dsply ('hello ' + who);\nend-proc;",
+    "CMake": "function(greet who)\n  message(\"hello ${who}\")\nendfunction()"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3106,7 +3118,8 @@ c 'orld';</code></pre>
     "JSP": "<% int n = 10; %>",
     "EJS": "<% const n = 10 %>",
     "Thymeleaf": "<div th:with=\"n=10\"></div>",
-    "RPG": "dcl-c n 10;"
+    "RPG": "dcl-c n 10;",
+    "CMake": "set(n 10)"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3292,7 +3305,8 @@ c 'orld';</code></pre>
     "JSP": "<% int[] xs = {1, 2, 3}; %>",
     "EJS": "<% const xs = [1, 2, 3] %>",
     "Thymeleaf": "<div th:with=\"xs=${ {1, 2, 3} }\"></div>",
-    "RPG": "dcl-s xs int(10) dim(3);\nxs = %list(1: 2: 3);"
+    "RPG": "dcl-s xs int(10) dim(3);\nxs = %list(1: 2: 3);",
+    "CMake": "set(xs 1 2 3)"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3478,7 +3492,8 @@ c 'orld';</code></pre>
     "JSP": "<%= n > 9 ? \"big\" : \"small\" %>",
     "EJS": "<%= n > 9 ? \"big\" : \"small\" %>",
     "Thymeleaf": "<p th:text=\"${n > 9} ? 'big' : 'small'\"></p>",
-    "RPG": "if n > 9;\n  dsply 'big';\nelse;\n  dsply 'small';\nendif;"
+    "RPG": "if n > 9;\n  dsply 'big';\nelse;\n  dsply 'small';\nendif;",
+    "CMake": "if(n GREATER 9)\n  message(\"big\")\nelse()\n  message(\"small\")\nendif()"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3664,7 +3679,8 @@ c 'orld';</code></pre>
     "JSP": "<%= \"hello world\".toUpperCase() %>",
     "EJS": "<%= \"hello world\".toUpperCase() %>",
     "Thymeleaf": "<p th:text=\"${#strings.toUpperCase('hello world')}\"></p>",
-    "RPG": "dsply %upper('hello world');"
+    "RPG": "dsply %upper('hello world');",
+    "CMake": "string(TOUPPER \"hello world\" s)\nmessage(\"${s}\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3850,7 +3866,8 @@ c 'orld';</code></pre>
     "JSP": "<%= 6 * 7 %>",
     "EJS": "<%= 6 * 7 %>",
     "Thymeleaf": "<p th:text=\"6 * 7\"></p>",
-    "RPG": "dsply %char(6 * 7);"
+    "RPG": "dsply %char(6 * 7);",
+    "CMake": "math(EXPR x \"6 * 7\")\nmessage(\"${x}\")"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4036,7 +4053,8 @@ c 'orld';</code></pre>
     "JSP": "<%= \"hello world\".length() %>",
     "EJS": "<%= \"hello world\".length %>",
     "Thymeleaf": "<p th:text=\"${#strings.length('hello world')}\"></p>",
-    "RPG": "dsply %char(%len('hello world'));"
+    "RPG": "dsply %char(%len('hello world'));",
+    "CMake": "string(LENGTH \"hello world\" n)\nmessage(\"${n}\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4222,7 +4240,8 @@ c 'orld';</code></pre>
     "JSP": "hello ${param.name}",
     "EJS": "hello <%= name %>",
     "Thymeleaf": "<p>hello [[${name}]]</p>",
-    "RPG": "dcl-s name char(20);\ndsply 'your name?' '' name;\ndsply ('hello ' + name);"
+    "RPG": "dcl-s name char(20);\ndsply 'your name?' '' name;\ndsply ('hello ' + name);",
+    "CMake": "# cmake -Dname=Ada -P hello.cmake\nmessage(\"hello ${name}\")"
   };
   var nones = {
     "Python": "None",
@@ -4408,7 +4427,8 @@ c 'orld';</code></pre>
     "JSP": "null",
     "EJS": "null",
     "Thymeleaf": "null",
-    "RPG": "*null"
+    "RPG": "*null",
+    "CMake": "unset(x)"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4594,7 +4614,8 @@ c 'orld';</code></pre>
     "JSP": "<%= \"hello \" + \"world\" %>",
     "EJS": "<%= \"hello \" + \"world\" %>",
     "Thymeleaf": "<p th:text=\"'hello ' + 'world'\"></p>",
-    "RPG": "dsply ('hello ' + 'world');"
+    "RPG": "dsply ('hello ' + 'world');",
+    "CMake": "string(CONCAT s \"hello \" \"world\")\nmessage(\"${s}\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4743,7 +4764,8 @@ c 'orld';</code></pre>
     "JSP": "Jakarta_Server_Pages",
     "EJS": "https://github.com/mde/ejs",
     "Thymeleaf": "Thymeleaf",
-    "RPG": "IBM_RPG"
+    "RPG": "IBM_RPG",
+    "CMake": "CMake"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
