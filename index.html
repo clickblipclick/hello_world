@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hello world</title>
-<meta name="description" content="Hello world in one programming language after another, from Fortran in 1957 to ReScript in 2020: who made each one, what it grew out of, and how it counts, greets and shouts.">
+<meta name="description" content="Hello world in one programming language after another, from Fortran in 1957 to Typst in 2023: who made each one, what it grew out of, and how it counts, greets and shouts.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14151a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://helloworldandthen.com/">
 <meta property="og:title" content="hello world">
-<meta property="og:description" content="Hello world in one programming language after another, from Fortran in 1957 to ReScript in 2020: who made each one, what it grew out of, and how it counts, greets and shouts.">
+<meta property="og:description" content="Hello world in one programming language after another, from Fortran in 1957 to Typst in 2023: who made each one, what it grew out of, and how it counts, greets and shouts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://helloworldandthen.com/">
 <meta property="og:image" content="https://helloworldandthen.com/og.png">
@@ -598,6 +598,7 @@
       <dt>Zig &middot; 2016</dt><dd><code>std.debug.print(&quot;hello world\n&quot;, .{});</code></dd>
       <dt>V &middot; 2019</dt><dd><code>println('hello world')</code></dd>
       <dt>ReScript &middot; 2020</dt><dd><code>Console.log(&quot;hello world&quot;)</code></dd>
+      <dt>Typst &middot; 2023</dt><dd><code>hello world</code></dd>
       </dl>
       <p>With JavaScript on, this page steps through many more languages, with who made each one, what it grew out of, and how it counts, greets and shouts.</p>
     </div>
@@ -846,7 +847,8 @@ c 'orld';</code></pre>
     ["CSS", "body::before { content: \"hello world\"; }"],
     ["Sass", "@debug \"hello world\";"],
     ["Less", "@say: \"hello world\"; body::before { content: @say; }"],
-    ["Stylus", "p(\"hello world\")"]
+    ["Stylus", "p(\"hello world\")"],
+    ["Typst", "hello world"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1117,7 +1119,8 @@ c 'orld';</code></pre>
     "CSS": "# name hello.css in the link tag of a page, then open the page",
     "Sass": "sass hello.scss",
     "Less": "lessc hello.less",
-    "Stylus": "stylus --print hello.styl"
+    "Stylus": "stylus --print hello.styl",
+    "Typst": "typst compile hello.typ"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1264,7 +1267,8 @@ c 'orld';</code></pre>
     "CSS": 1996,
     "Sass": 2006,
     "Less": 2009,
-    "Stylus": 2010
+    "Stylus": 2010,
+    "Typst": 2023
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1325,7 +1329,8 @@ c 'orld';</code></pre>
     2016: "AlphaGo beat Lee Sedol, one of the world's best players, at Go",
     2017: "a total eclipse of the Sun crossed the United States from coast to coast, and two neutron stars were caught colliding by their gravitational waves",
     2019: "the first picture of a black hole was published",
-    2020: "a SpaceX capsule first carried astronauts to the International Space Station, and AlphaFold showed that the shapes of proteins could be predicted from their sequences"
+    2020: "a SpaceX capsule first carried astronauts to the International Space Station, and AlphaFold showed that the shapes of proteins could be predicted from their sequences",
+    2023: "GPT-4 was released, and India's Chandrayaan-3 became the first craft to land near the south pole of the Moon"
   };
   var makers = {
     "Python": "Guido van Rossum",
@@ -1517,7 +1522,8 @@ c 'orld';</code></pre>
     "CSS": "H\u00e5kon Wium Lie, a Norwegian who was working at CERN beside Tim Berners-Lee when, in October 1994, he put out a proposal called Cascading HTML Style Sheets. The web was three years old and its pages looked however the browser chose; authors wanted a say, and the browser makers were starting to give it to them with new tags for fonts and colours, which Lie thought the wrong place for it. Bert Bos, a Dutch programmer who was building a browser called Argo with a style language of its own, joined him, and the two wrote it together at the new World Wide Web Consortium, which made CSS level 1 a recommendation in December 1996. Level 2 followed in 1998, and its tidied form, 2.1, took until 2011 to finish. Since then there has been no single CSS: it is written as dozens of modules, each moving at its own pace, by a working group of the browser makers and others. Flexbox and grid, which at last made layout a thing the language was meant to do, reached browsers in the 2010s",
     "Sass": "Hampton Catlin, who thought it up in 2006 alongside Haml, and Natalie Weizenbaum, who wrote most of it and has led it ever since. Style sheets then were written out in full, every colour typed again wherever it was used and every selector spelled from the top, and Sass was made so that a sheet could be worked out and not just written down. It first came in the same Ruby package as Haml, with a syntax indented like Haml's. Chris Eppstein joined in 2008 and built Compass on it, a library of ready-made pieces. Sass 3, in 2010, brought SCSS, a second syntax with the braces and semicolons of CSS, in which any CSS file is already a Sass one, and that is the one nearly everybody writes now. Catlin and Aaron Leung began LibSass in 2012, the same language in C++, so that it could be used without Ruby. In 2016 Weizenbaum, by then at Google, started over in Dart; the Ruby version was retired in 2019 and LibSass was set aside the year after, with a notice that nothing new would be added to it. It is free software under the MIT licence",
     "Less": "Alexis Sellier, a programmer who goes by cloudhead, and who brought it out in 2009 as a Ruby gem. Sass was three years old and still had only its indented syntax, which looked nothing like a style sheet; Sellier wanted the same conveniences in something that did, so that a CSS file would already be a Less one and a person could start from the sheets they had. Sass answered the next year with SCSS, which is built on the same idea. Also in 2010 Sellier wrote Less again in JavaScript, as less.js, which let it run under Node.js or in the browser itself, compiling the sheet as the page loaded. Twitter wrote Bootstrap in it in 2011, and for some years that made it the most used language of its kind. Sellier handed it on after a few years; Luke Page looked after it for a long while, and Matthew Dean leads it now. It is free software under the Apache licence",
-    "Stylus": "TJ Holowaychuk, a Canadian programmer who was then at LearnBoost, a small company making software for schools, and who had already written Express, the web framework most Node.js programs were built on, and Jade, a template language after Haml that is now called Pug. Sass at the time was a Ruby program and Less had only just been moved to JavaScript; Holowaychuk wanted a style language that was at home in Node.js and that asked for as little typing as Jade did, and he put Stylus out at the end of 2010. He followed it with Nib, a library of ready-made mixins for it. In 2014 he left Node.js for Go and gave his projects away; Stylus has been kept up by volunteers since, more quietly than Sass or Less. It is free software under the MIT licence"
+    "Stylus": "TJ Holowaychuk, a Canadian programmer who was then at LearnBoost, a small company making software for schools, and who had already written Express, the web framework most Node.js programs were built on, and Jade, a template language after Haml that is now called Pug. Sass at the time was a Ruby program and Less had only just been moved to JavaScript; Holowaychuk wanted a style language that was at home in Node.js and that asked for as little typing as Jade did, and he put Stylus out at the end of 2010. He followed it with Nib, a library of ready-made mixins for it. In 2014 he left Node.js for Go and gave his projects away; Stylus has been kept up by volunteers since, more quietly than Sass or Less. It is free software under the MIT licence",
+    "Typst": "Laurenz M\u00e4dje and Martin Haug, two students at the Technical University of Berlin, who began it in 2019. They were writing their coursework in LaTeX and were tired of what that took: a long wait for each compile, error messages that pointed nowhere near the mistake, and a macro language that few of the people who use it ever learn to write. They set out to make something that could set a page as well and be learned in an afternoon, and each wrote a master's thesis on it in 2022, M\u00e4dje on the language and Haug on compiling it quickly. In March 2023 they opened it to everyone, as a compiler that is free software under the Apache licence and as a web app where several people can write one document together, and they founded a company in Berlin to carry it on. Packages and templates written by its users are gathered in a collection called Typst Universe"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1709,7 +1715,8 @@ c 'orld';</code></pre>
     "CSS": "not a programming language, but the one that says how every web page looks. HTML says what a thing is, a heading, a paragraph, a list; CSS says what it looks like, in a sheet of rules kept apart from the page. A rule is a selector, which picks out the things it applies to, and a block of declarations, each a property and a value: h1 { color: red; } is a whole one. The same page can be given another sheet and look wholly different, and the same sheet can dress a thousand pages. Nothing in it is carried out in order; the browser takes all the rules at once, finds which apply to each thing on the page, and settles the arguments between them",
     "Sass": "CSS with the things a programmer misses in it: variables, sums, loops, functions and a way of splitting a sheet into files. It is not sent to the browser. A program reads the Sass and writes out plain CSS, once, before the page is ever asked for, and the browser never knows. Rules can be written one inside another, so a selector need not be spelled from the top each time; a mixin is a handful of declarations under a name, dropped in wherever it is wanted; and a variable, which starts with a dollar sign, holds a colour or a width to be used all over. CSS has since taken variables and nesting for itself, each in its own way, and Sass is much of the reason",
     "Less": "CSS with a little more in it, and as little more as would do. A variable starts with an at sign, as the at-rules of CSS do; rules can be written one inside another; and any rule can be used as a mixin, by writing its selector inside another rule, as though it were a declaration, with arguments if it takes them. There are sums, and functions that lighten or mix a colour. What there is not is much of a programming language: no loop and no if statement, only a guard, the word when and a condition after a mixin, which says when it applies. A mixin that calls itself under a guard is how Less counts. Like Sass, it is turned into plain CSS before the browser sees it, though it is the one of the two that can also be compiled in the browser, by a script on the page",
-    "Stylus": "a language that is compiled to CSS, like Sass and Less, and the one of the three that lets the most be left out. Braces, colons and semicolons are all optional: a rule may be written as a selector with its declarations indented under it, each a property, a space and a value, or it may be written exactly as CSS, and the two can be mixed in one file. A variable is a bare name, set with an equals sign, with no dollar or at sign in front. A function and a mixin are defined the same way, and which it is depends on where it is called. A mixin can be transparent: one named border-radius is called by writing border-radius 5px, which looks like the plain property, so a sheet need not show which of its lines are CSS and which are being worked out. Under the brevity there is a fuller programming language than Less has, with loops, conditions, functions that give back values, and hashes"
+    "Stylus": "a language that is compiled to CSS, like Sass and Less, and the one of the three that lets the most be left out. Braces, colons and semicolons are all optional: a rule may be written as a selector with its declarations indented under it, each a property, a space and a value, or it may be written exactly as CSS, and the two can be mixed in one file. A variable is a bare name, set with an equals sign, with no dollar or at sign in front. A function and a mixin are defined the same way, and which it is depends on where it is called. A mixin can be transparent: one named border-radius is called by writing border-radius 5px, which looks like the plain property, so a sheet need not show which of its lines are CSS and which are being worked out. Under the brevity there is a fuller programming language than Less has, with loops, conditions, functions that give back values, and hashes",
+    "Typst": "a language for typesetting documents, made to do what LaTeX does and be easier to live with. Plain text is the document: a line of words is a paragraph, an equals sign at the start of a line makes a heading, a dash makes a list item, asterisks around a word make it bold, and whatever is put between dollar signs is mathematics. Where TeX has macros, which rewrite text as they are read, Typst has an ordinary programming language set into the page: a hash sign turns from writing to code, where there are variables, functions, loops and conditions, and square brackets turn back again. The look of a document is settled by rules, a set rule to say how a kind of thing should be made from here on and a show rule to say what should become of it once it is. It compiles quickly enough that the page can be drawn again at each keystroke, beside the text"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1901,7 +1908,8 @@ c 'orld';</code></pre>
     "CSS": "every web page that is not plain black on white, this one included. It is also in e-books, since an EPUB is web pages in a wrapper; in emails, where only an old and awkward part of it can be trusted; and in programs for the desktop that are web pages underneath, Visual Studio Code, Slack and Discord among them. Firefox draws its own windows with it, and GTK, the toolkit under GNOME, takes its themes as CSS",
     "Sass": "Bootstrap, the most used set of ready-made styles there is, which was written in Less until its fourth version moved to Sass; Foundation and Bulma, two more of the kind; Primer, the styles behind GitHub; the themes of Angular Material; and the block editor of WordPress. Rails has known what to do with a .scss file since version 3.1 in 2011, which is how a great many programmers first met it. In the surveys of people who write CSS it has been the most used language of its kind for as long as they have been asked",
     "Less": "the first three versions of Bootstrap, from 2011 until the fourth moved to Sass, and so, for a while, a large share of all the websites being made; Semantic UI, another set of ready-made styles; Ant Design, Alibaba's kit for building business software, through its fourth version; and a great many themes and older sites that began from one of those and have not been rewritten. Sass has since passed it in the surveys of people who write CSS, and CSS itself has taken in variables and nesting, but Less is still looked after, and its compiler is still downloaded some millions of times a week",
-    "Stylus": "the Node.js projects of the early 2010s, where Express would set up a project with it and it was paired with Jade as Sass was with Haml; Hexo, the blog generator, whose usual themes are written in it; and the first years of Vue, where a style block marked lang=\"stylus\" was a common sight, Vuetify was written in it until its second version moved to Sass, and VuePress used it for its themes. It is the least used of the three now and is seldom chosen for something new, but the compiler is still looked after and still downloaded some millions of times a week, mostly by projects that began with it"
+    "Stylus": "the Node.js projects of the early 2010s, where Express would set up a project with it and it was paired with Jade as Sass was with Haml; Hexo, the blog generator, whose usual themes are written in it; and the first years of Vue, where a style block marked lang=\"stylus\" was a common sight, Vuetify was written in it until its second version moved to Sass, and VuePress used it for its themes. It is the least used of the three now and is seldom chosen for something new, but the compiler is still looked after and still downloaded some millions of times a week, mostly by projects that began with it",
+    "Typst": "the coursework, lecture notes, theses, letters and CVs of people who would once have written them in LaTeX, students of mathematics, physics and computing most of all, and a growing number of papers. Typst Universe holds templates for a good many journals and conferences, though most of those still ask for LaTeX in the end. Pandoc can write it, and Quarto, the publishing system from the makers of RStudio, can use it in place of LaTeX to make its PDFs. Editors show the finished page beside the text as it is typed, by way of a language server called Tinymist"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2093,7 +2101,8 @@ c 'orld';</code></pre>
     "CSS": "Cascading Style Sheets. The cascade is the rule that settles which declaration wins when several say different things about the same property: the browser has a sheet of its own, the reader may have one and the author has one, and they fall through one another in a fixed order, the more exact selector beating the vaguer and the later rule beating the earlier. A sheet is kept in a file ending .css",
     "Sass": "Syntactically Awesome Style Sheets, though it is written Sass, as a word, and not in capitals. SCSS is Sassy CSS. There are two endings to match the two syntaxes: .sass for the older, indented one and .scss for the one with braces, and a file whose name starts with an underscore is a partial, meant to be loaded by another and not turned into a sheet by itself",
     "Less": "Leaner Style Sheets, by its own account, though the name is plainly also the word: less to type. It was written LESS, in capitals, for its first years and is Less now. Its files end in .less, and the compiler is called lessc",
-    "Stylus": "the stylus, the pointed tool the Romans wrote with on wax, which is also where the word style comes from: stilus in Latin, a way of writing before it was a way of doing anything else. Its files end in .styl, and the compiler is called stylus"
+    "Stylus": "the stylus, the pointed tool the Romans wrote with on wax, which is also where the word style comes from: stilus in Latin, a way of writing before it was a way of doing anything else. Its files end in .styl, and the compiler is called stylus",
+    "Typst": "the word typeset, cut short, and said as one syllable, tipst. Its files end in .typ, and both the compiler and the command that runs it are called typst"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2285,7 +2294,8 @@ c 'orld';</code></pre>
     "CSS": "declarative, and not a program: a sheet of rules with no order of events, which the browser matches against the page. A property or a value the browser does not know is passed over without complaint, which is how new things can be added without breaking old browsers, and why a mistyped name fails silently. Values do have kinds, lengths, colours, numbers and strings among them, and calc does sums with them. It cannot write anything by itself, but ::before sets a piece of text in front of whatever the selector picks out, and that is how the examples here speak. A name that begins with two dashes is one of the author's own, a custom property, read back with var( ). There is no loop: a counter goes up by one for each list item the page holds, and the page does the repeating. @function is new, first shipped in Chrome in 2025 and not yet in every browser. Nothing can measure a piece of text in letters, so the example asks for a box exactly as wide as the words, and nothing can ask a question, so the name is read from an attribute the page was written with, data-name=\"Ada\". The choice here is made on the width of the window, the thing a style sheet most often has to choose by",
     "Sass": "dynamically typed, and compiled, though to CSS and not to anything a machine runs. The compiler is written in Dart and mostly used as JavaScript. Its values are the ones a style sheet deals in: a number carries its unit with it, so 10px * 2 is 20px and adding seconds to pixels is an error; a colour is a value that can be lightened or mixed; and there are strings, lists, maps, true, false and null besides. A list is numbered from one. A declaration whose value comes to null is left out of the sheet, which is what null is for. Since a sheet says nothing aloud, the examples here speak with @debug, which writes a line for the person compiling, with the file and line number in front of it, and puts nothing in the CSS. The built-in functions live in modules that are loaded with @use, which is why two of the examples begin that way. Nothing can ask a question, so the name is a variable with a default, which another sheet may set as it loads this one",
     "Less": "dynamically typed, and compiled, though to CSS and not to anything a machine runs. The compiler is written in JavaScript. Variables are lazy: one may be used above the line that sets it, and if it is set twice the last setting holds for the whole of its scope, so a Less variable is more a constant with a late answer than something that changes. A number carries its unit with it, so 10px * 2 is 20px. A list is numbered from one. There is no null; the nearest thing is ~\"\", a string with nothing in it and its quotes taken off. A sheet says nothing aloud, and Less has nothing like Sass's @debug, so the examples here write their answers into the CSS, which lessc prints. It has no way to put a string in capitals or to measure one, and the examples that do so hand the job to JavaScript, between backticks: an old escape hatch that has been off since version 3 unless lessc is given --js, and is due to be taken out in version 5. Nothing can ask a question, so the name is a variable that the command line may set",
-    "Stylus": "dynamically typed, and compiled, though to CSS and not to anything a machine runs. The compiler is written in JavaScript. A number carries its unit with it, so 10px * 2 is 20px. A list is values with spaces between them, and unlike Sass and Less it is numbered from zero. There is a null, and a function gives back the value of its last line, with no word for returning. A sheet says nothing aloud, so the examples here speak with p, a built-in that prints a value for the person compiling, with inspect: in front of it, and puts nothing in the CSS. There is a function to measure a string but none to put it in capitals, so that example is left to CSS, as a declaration. Nothing can ask a question, so the name is set with ?=, which assigns only if nothing has been assigned already, and the command line may load a second file first that sets it"
+    "Stylus": "dynamically typed, and compiled, though to CSS and not to anything a machine runs. The compiler is written in JavaScript. A number carries its unit with it, so 10px * 2 is 20px. A list is values with spaces between them, and unlike Sass and Less it is numbered from zero. There is a null, and a function gives back the value of its last line, with no word for returning. A sheet says nothing aloud, so the examples here speak with p, a built-in that prints a value for the person compiling, with inspect: in front of it, and puts nothing in the CSS. There is a function to measure a string but none to put it in capitals, so that example is left to CSS, as a declaration. Nothing can ask a question, so the name is set with ?=, which assigns only if nothing has been assigned already, and the command line may load a second file first that sets it",
+    "Typst": "dynamically typed, and interpreted by a compiler written in Rust, which the code takes some of its look from: let, closures, and blocks that give back a value. A file is read in three modes: markup, which is where it starts; code, after a hash sign or inside braces; and mathematics, between dollar signs. A piece of the document is a value like any other, called content, written in square brackets, and it can be kept in a variable, handed to a function and joined to more. Functions are pure: one cannot change anything outside itself, so the same file always gives the same pages, and the compiler can keep what it has already worked out and redo only what a change has touched. An array is numbered from zero. len counts a string in bytes and not letters, which is the same thing for hello world. A document cannot stop to ask a question, so the name is read from the command line, where --input sets it. What comes out is not a line on a screen but a page"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2456,7 +2466,8 @@ c 'orld';</code></pre>
     "Meson": ["Python"],
     "Sass": ["CSS", "Haml", "Ruby"],
     "Less": ["CSS", "Sass"],
-    "Stylus": ["CSS", "Sass", "Less"]
+    "Stylus": ["CSS", "Sass", "Less"],
+    "Typst": ["TeX", "Rust"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2608,7 +2619,8 @@ c 'orld';</code></pre>
     "CSS": "/* like this */",
     "Sass": "// like this",
     "Less": "// like this",
-    "Stylus": "// like this"
+    "Stylus": "// like this",
+    "Typst": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2800,7 +2812,8 @@ c 'orld';</code></pre>
     "CSS": "li { counter-increment: n; }\nli::before { content: counter(n); }",
     "Sass": "@for $i from 1 through 3 {\n  @debug $i;\n}",
     "Less": ".count(@i) when (@i <= 3) {\n  .n-@{i} { order: @i; }\n  .count(@i + 1);\n}\n.count(1);",
-    "Stylus": "for i in 1..3\n  p(i)"
+    "Stylus": "for i in 1..3\n  p(i)",
+    "Typst": "#for i in range(1, 4) [\n  #i\n]"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -2992,7 +3005,8 @@ c 'orld';</code></pre>
     "CSS": "@function --greet(--who) {\n  result: \"hello \" var(--who);\n}\np::before { content: --greet(\"world\"); }",
     "Sass": "@function greet($who) {\n  @return \"hello #{$who}\";\n}\n@debug greet(\"world\");",
     "Less": ".greet(@who) {\n  content: \"hello @{who}\";\n}\np::before { .greet(\"world\"); }",
-    "Stylus": "greet(who)\n  p(\"hello \" + who)\n\ngreet(\"world\")"
+    "Stylus": "greet(who)\n  p(\"hello \" + who)\n\ngreet(\"world\")",
+    "Typst": "#let greet(who) = [hello #who]\n\n#greet(\"world\")"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3184,7 +3198,8 @@ c 'orld';</code></pre>
     "CSS": ":root { --n: 10; }",
     "Sass": "$n: 10;",
     "Less": "@n: 10;",
-    "Stylus": "n = 10"
+    "Stylus": "n = 10",
+    "Typst": "#let n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3376,7 +3391,8 @@ c 'orld';</code></pre>
     "CSS": ":root { --xs: 1, 2, 3; }",
     "Sass": "$xs: 1, 2, 3;",
     "Less": "@xs: 1, 2, 3;",
-    "Stylus": "xs = 1 2 3"
+    "Stylus": "xs = 1 2 3",
+    "Typst": "#let xs = (1, 2, 3)"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3568,7 +3584,8 @@ c 'orld';</code></pre>
     "CSS": "p::before { content: \"small\"; }\n@media (width > 900px) {\n  p::before { content: \"big\"; }\n}",
     "Sass": "@if $n > 9 {\n  @debug \"big\";\n} @else {\n  @debug \"small\";\n}",
     "Less": "p::before { content: if((@n > 9), \"big\", \"small\"); }",
-    "Stylus": "p(n > 9 ? \"big\" : \"small\")"
+    "Stylus": "p(n > 9 ? \"big\" : \"small\")",
+    "Typst": "#if n > 9 [big] else [small]"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3760,7 +3777,8 @@ c 'orld';</code></pre>
     "CSS": "h1 { text-transform: uppercase; }",
     "Sass": "@use \"sass:string\";\n@debug string.to-upper-case(\"hello world\");",
     "Less": "// lessc --js hello.less\n@loud: `\"hello world\".toUpperCase()`;\nh1::before { content: @loud; }",
-    "Stylus": "h1\n  text-transform uppercase"
+    "Stylus": "h1\n  text-transform uppercase",
+    "Typst": "#upper(\"hello world\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -3952,7 +3970,8 @@ c 'orld';</code></pre>
     "CSS": "body { counter-reset: n calc(6 * 7); }\nbody::before { content: counter(n); }",
     "Sass": "@debug 6 * 7;",
     "Less": "p { order: 6 * 7; }",
-    "Stylus": "p(6 * 7)"
+    "Stylus": "p(6 * 7)",
+    "Typst": "#(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4144,7 +4163,8 @@ c 'orld';</code></pre>
     "CSS": "h1 { width: max-content; }",
     "Sass": "@use \"sass:string\";\n@debug string.length(\"hello world\");",
     "Less": "// lessc --js hello.less\n@long: `\"hello world\".length`;\np { order: @long; }",
-    "Stylus": "p(length(\"hello world\"))"
+    "Stylus": "p(length(\"hello world\"))",
+    "Typst": "#\"hello world\".len()"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4336,7 +4356,8 @@ c 'orld';</code></pre>
     "CSS": "p::before { content: \"hello \" attr(data-name); }",
     "Sass": "// from another sheet: @use \"hello\" with ($name: \"Ada\");\n$name: \"world\" !default;\n@debug \"hello #{$name}\";",
     "Less": "// lessc --modify-var=\"name=Ada\" hello.less\n@name: \"world\";\np::before { content: \"hello @{name}\"; }",
-    "Stylus": "// stylus --import ada.styl --print hello.styl\n// where ada.styl says: name = \"Ada\"\nname ?= \"world\"\np(\"hello \" + name)"
+    "Stylus": "// stylus --import ada.styl --print hello.styl\n// where ada.styl says: name = \"Ada\"\nname ?= \"world\"\np(\"hello \" + name)",
+    "Typst": "// typst compile --input name=Ada hello.typ\n#let name = sys.inputs.at(\"name\", default: \"world\")\nhello #name"
   };
   var nones = {
     "Python": "None",
@@ -4528,7 +4549,8 @@ c 'orld';</code></pre>
     "CSS": "none",
     "Sass": "null",
     "Less": "~\"\"",
-    "Stylus": "null"
+    "Stylus": "null",
+    "Typst": "none"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4720,7 +4742,8 @@ c 'orld';</code></pre>
     "CSS": "body::before { content: \"hello \" \"world\"; }",
     "Sass": "@debug \"hello \" + \"world\";",
     "Less": "@a: \"hello\";\n@b: \"world\";\nbody::before { content: \"@{a} @{b}\"; }",
-    "Stylus": "p(\"hello \" + \"world\")"
+    "Stylus": "p(\"hello \" + \"world\")",
+    "Typst": "#(\"hello \" + \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -4875,7 +4898,8 @@ c 'orld';</code></pre>
     "CSS": "CSS",
     "Sass": "Sass_(style_sheet_language)",
     "Less": "Less_(style_sheet_language)",
-    "Stylus": "Stylus_(style_sheet_language)"
+    "Stylus": "Stylus_(style_sheet_language)",
+    "Typst": "Typst"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -5316,7 +5340,8 @@ c 'orld';</code></pre>
     "Cypher": "a table of one row and one column, headed hello, with \"hello world\" in it",
     "RPG": "the screen of the IBM i session the program was called from, with DSPLY hello world on it",
     "Meson": "the log of the configure step, with Message: hello world on a line of its own among the notes about the machine",
-    "CSS": "a browser opens the page that names the sheet, with hello world written at its top"
+    "CSS": "a browser opens the page that names the sheet, with hello world written at its top",
+    "Typst": "hello.pdf, a single page that says hello world"
   };
   function printed(name) {
     var samp = document.createElement("samp");
