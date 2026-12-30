@@ -862,7 +862,8 @@ c 'orld';</code></pre>
     ["METAFONT", "message \"hello world\";"],
     ["MetaPost", "label(btex hello world etex, origin);"],
     ["Asymptote", "label(\"hello world\", (0, 0));"],
-    ["TikZ", "\\tikz \\node {hello world};"]
+    ["TikZ", "\\tikz \\node {hello world};"],
+    ["PSTricks", "\\rput(0,0){hello world}"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -953,7 +954,8 @@ c 'orld';</code></pre>
     "gnuplot": "print \"hello world\"",
     "METAFONT": "message \"hello world\";\nend",
     "MetaPost": "beginfig(1);\n  label(btex hello world etex, origin);\nendfig;\nend",
-    "TikZ": "\\documentclass[tikz]{standalone}\n\\begin{document}\n\\tikz \\node {hello world};\n\\end{document}"
+    "TikZ": "\\documentclass[tikz]{standalone}\n\\begin{document}\n\\tikz \\node {hello world};\n\\end{document}",
+    "PSTricks": "\\documentclass{article}\n\\usepackage{pstricks}\n\\begin{document}\n\\begin{pspicture}(-2,-1)(2,1)\n  \\rput(0,0){hello world}\n\\end{pspicture}\n\\end{document}"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1160,7 +1162,8 @@ c 'orld';</code></pre>
     "METAFONT": "mf hello.mf",
     "MetaPost": "mpost hello.mp",
     "Asymptote": "asy -f pdf hello.asy",
-    "TikZ": "pdflatex hello.tex"
+    "TikZ": "pdflatex hello.tex",
+    "PSTricks": "latex hello.tex && dvips hello.dvi"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1322,7 +1325,8 @@ c 'orld';</code></pre>
     "METAFONT": 1979,
     "MetaPost": 1994,
     "Asymptote": 2004,
-    "TikZ": 2005
+    "TikZ": 2005,
+    "PSTricks": 1993
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1591,7 +1595,8 @@ c 'orld';</code></pre>
     "METAFONT": "Donald Knuth, at Stanford University in California, in 1979. He had stopped work on The Art of Computer Programming in 1977 because the proofs of a new edition, set by an early phototypesetter, looked so much worse than the hot metal of the first that he could not bear to have his name on them. He meant to spend a year putting that right and spent ten. TeX would set the page, but a page needs letters, and no one would sell him the shapes of any in a form a computer could use, so he wrote a second language to draw them. He described it in a lecture to the American Mathematical Society in 1978, and the first version, written in SAIL, ran the next year. He then wrote it again from the beginning in WEB, his own language for programs meant to be read, and that one, of 1984, is the METAFONT still in use. The METAFONTbook came in 1986. Like TeX it is frozen but for the mending of errors, and its version number draws nearer to e with each mending: it now stands at 2.71828182",
     "MetaPost": "John Hobby, at AT&T Bell Laboratories in Murray Hill, New Jersey. He had been Donald Knuth's student at Stanford, and the rule by which METAFONT runs a smooth curve through a row of points is largely his. At Bell Labs he wanted the same language for the figures of papers, and a figure, unlike a letter, should not be made of dots fitted to one printer. So he took the source of METAFONT, with Knuth's leave, and from about 1989 made it over to write PostScript in place of dots. He described it in a Bell Labs report of 1992, and AT&T let it out to everyone some two years later. Hobby has long since handed it on: Taco Hoekwater rewrote it in the 2000s as a library, MPlib, that other programs can hold inside them, and it is kept now by the people who keep LuaTeX",
     "Asymptote": "Andy Hammerlindl, John Bowman and Tom Prince, at the University of Alberta in Edmonton, where Bowman is a professor of mathematics. Hammerlindl began it, wanting MetaPost's way of drawing in a language that read like the ones he programmed in, and the first version was let out in 2004. It has been free software from the start, and Bowman has kept it going ever since, with many other hands: the drawing in three dimensions, the graphs and the pictures that turn under a mouse all came later",
-    "TikZ": "Till Tantau, a German computer scientist, now professor of theoretical computer science at the University of L\u00fcbeck. In February 2003 he had to defend his doctoral thesis at the Technical University of Berlin, and wrote a set of LaTeX macros to make the slides with, which became Beamer. The drawing those slides wanted he wrote as a package beneath it, PGF, which gives the same picture whichever program makes the page, and it was soon let out on its own. PGF was exact and tiresome to type, so he wrote a kinder way of putting things on top of it, TikZ, which came with version 1.0 in 2005. The way a path is written he took, by his own account, from METAFONT and from PSTricks, with some ideas of his own. The manual, which he wrote and illustrated with the thing it describes, has grown to well over a thousand pages. It is kept now by Henri Menke and others"
+    "TikZ": "Till Tantau, a German computer scientist, now professor of theoretical computer science at the University of L\u00fcbeck. In February 2003 he had to defend his doctoral thesis at the Technical University of Berlin, and wrote a set of LaTeX macros to make the slides with, which became Beamer. The drawing those slides wanted he wrote as a package beneath it, PGF, which gives the same picture whichever program makes the page, and it was soon let out on its own. PGF was exact and tiresome to type, so he wrote a kinder way of putting things on top of it, TikZ, which came with version 1.0 in 2005. The way a path is written he took, by his own account, from METAFONT and from PSTricks, with some ideas of his own. The manual, which he wrote and illustrated with the thing it describes, has grown to well over a thousand pages. It is kept now by Henri Menke and others",
+    "PSTricks": "Timothy Van Zandt, an American economist, then at Princeton University and later at INSEAD in France. He wrote it at the start of the 1990s for his own papers and lectures, and beside it the seminar class for slides and fancyvrb for setting programs word for word, both of which outlived his interest in TeX. The version most people came to know, 0.93a, is dated March 1993 and came with a User's Guide that is still the place to start. He then went back to economics and left it to others: Denis Girou brought out PSTricks 97, and Herbert Vo\u00df in Berlin has kept it since the early 2000s, written the book about it, and added a good many of the packages that now go with it"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1798,7 +1803,8 @@ c 'orld';</code></pre>
     "METAFONT": "a language for drawing the letters of a typeface. A letter is not traced but described: its points are given names, z1, z2 and so on, and equations say where they lie, some outright and some only by their relation to others, as in z3 = .5[z1,z2], which puts the third halfway between the first two. METAFONT solves the equations for itself. draw z1..z2..z3 then runs a curve through the points, as smooth as it can be made, as if a pen had been drawn along it, and the pen has a shape of its own that can be chosen; fill inks in a closed outline. The measurements a typeface is built on, the height of an x, the thickness of a stem, the size of a serif, are kept as parameters, so one program can draw a whole family, light and bold, upright and slanted, by being run with different numbers. What comes out is a file of dots made for one printer at one size, and a second file of the widths and heights TeX needs to set the letters in a line. message, used here, only writes on the terminal",
     "MetaPost": "a language for drawing figures, which is METAFONT turned from letters to pictures. Points are still placed by equations that the language solves for itself, and draw z1..z2..z3 still runs a smooth curve through them, but what comes out is PostScript, lines and curves that stay sharp at any size, and not a file of dots. Added to METAFONT are the things a figure wants and a letter does not: colour, dashed lines, arrows with drawarrow, and words. Whatever stands between btex and etex is sent out to TeX to be set, and comes back as a picture that can be moved, turned and scaled like any other, so the lettering of a figure matches the page it will sit in, mathematics and all. label, used here, puts such a picture at a point. Each figure lies between beginfig and endfig and is written to a file of its own",
     "Asymptote": "a language for drawing figures, made after the pattern of MetaPost and written like C++. What it kept is the best of MetaPost: two dots run a smooth curve through a row of points by John Hobby's rule, two dashes run straight lines, and the words of a figure are sent out to be set, by LaTeX here, so the lettering matches the page. label, used here, sets its words at a point, and (0, 0) is the middle of the picture. What it gave up is the solving of equations, so a point must be reckoned and not merely described. What it added is ordinary arithmetic, in floating point, and a third dimension, for which Bowman and Hammerlindl worked out Hobby's rule again for curves in space. A figure can be drawn in units of its own and told only how large to come out, and the scale is settled at the end",
-    "TikZ": "a language for drawing figures, written as macros in TeX and typed into the document the figure belongs to. A picture is made of paths: \\draw (0,0) -- (2,1); runs a line between two points, .. controls .. bends it, and circle, rectangle, arc and grid add their shapes. One path can be drawn, filled, shaded or used to clip what follows, as the options in square brackets after the command say. A node is a piece of text set at a point with a shape round it, and it can be given a name, so that a later line runs from the edge of one node to the edge of another; \\node, used here, makes one at the origin. A point may be given across and up, by angle and distance as in (30:1cm), or by how far it lies from the last. Because TeX sets the words, the lettering of a figure is the document's own, mathematics and all. Libraries add arrowheads, trees, graphs, plots and much else. Beneath TikZ lies PGF, with plainer commands of its own, and beneath that a driver for each program that makes pages, so the same picture comes out of pdfTeX, XeTeX, LuaTeX and dvips alike"
+    "TikZ": "a language for drawing figures, written as macros in TeX and typed into the document the figure belongs to. A picture is made of paths: \\draw (0,0) -- (2,1); runs a line between two points, .. controls .. bends it, and circle, rectangle, arc and grid add their shapes. One path can be drawn, filled, shaded or used to clip what follows, as the options in square brackets after the command say. A node is a piece of text set at a point with a shape round it, and it can be given a name, so that a later line runs from the edge of one node to the edge of another; \\node, used here, makes one at the origin. A point may be given across and up, by angle and distance as in (30:1cm), or by how far it lies from the last. Because TeX sets the words, the lettering of a figure is the document's own, mathematics and all. Libraries add arrowheads, trees, graphs, plots and much else. Beneath TikZ lies PGF, with plainer commands of its own, and beneath that a driver for each program that makes pages, so the same picture comes out of pdfTeX, XeTeX, LuaTeX and dvips alike",
+    "PSTricks": "a set of TeX macros for drawing, which does none of the drawing itself. Each command writes a piece of PostScript into the page, through a \\special that TeX passes on unread, and the printer, or the program standing in for one, draws the figure when the page is made. So it can do whatever PostScript can, and that is a great deal: curves, shading, clipping, text set along a path, and arithmetic done at the last moment. \\psline, \\pscircle, \\psframe and \\pscurve draw what their names say, and \\rput, used here, puts a thing at a point and can turn it on the way. How a thing is drawn is said in square brackets, as in [linecolor=red], or set for everything after with \\psset. A picture lies between \\begin{pspicture} and \\end{pspicture}, with two corners given so that TeX knows how much room to leave, since it cannot see what is drawn. The cost is the road out: pdfTeX writes PDF and has no PostScript in it, so the file goes by latex to dvips, and on to ps2pdf if a PDF is wanted"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2005,7 +2011,8 @@ c 'orld';</code></pre>
     "METAFONT": "Computer Modern, the typefaces Knuth drew with it for TeX, which are why a paper set in LaTeX looks as it does: sixty-two parameters, and seventy-five fonts made by changing them. Hermann Zapf's Euler, cut for the American Mathematical Society, was made ready with it at Stanford, and so were the Society's symbols and many faces for scripts that printers had passed over, Devanagari, Cyrillic and Greek among them. Type designers did not take it up: nearly all of them draw outlines by eye and do not write equations. A TeX system will still run it unasked, when a document calls for a font that is kept only as a METAFONT program. Its way of running a curve through points, worked out with John Hobby, went on into MetaPost, into Asymptote and into TikZ",
     "MetaPost": "the figures of papers, theses and books set with TeX, in mathematics and physics above all, where the diagram and its lettering should look of a piece with the text. Knuth draws the illustrations of The Art of Computer Programming with it. ConTeXt has it built in, and Hans Hagen's MetaFun, written on top of it, draws that system's backgrounds, frames and charts. LuaTeX carries it inside as MPlib, so a figure can be drawn in the same run that sets the page. The Latin Modern and TeX Gyre typefaces were made with MetaType1, which is built on it, so it has drawn letters after all. Asymptote was made after its pattern, and many who once used it for their figures now use TikZ",
     "Asymptote": "the Art of Problem Solving, whose forums and books set their diagrams in it: a problem posted there can carry a figure between [asy] and [/asy], so a great many students of contest mathematics have learnt it without meaning to learn a language. Olympiad problems and their solutions are drawn in it the world over, geometry above all. Beyond that it draws the figures of papers and lecture notes in mathematics and physics, where it shares the work with TikZ, and its surfaces in three dimensions can be put into a PDF or a web page to be turned about by the reader",
-    "TikZ": "the figures of papers, theses, textbooks and lecture slides written in LaTeX, where it has largely taken the place of PSTricks, of MetaPost and of pictures brought in from other programs, since it needs no second program and no second file. Beamer is built on PGF. pgfplots draws graphs of data and of functions with it, circuitikz electric circuits, tikz-cd the commutative diagrams of category theory, forest the trees of linguists, and tcolorbox the coloured boxes round the theorems of many a set of lecture notes. Other programs write it for those who would sooner not: matplotlib can save a figure as PGF, R has tikzDevice, and GeoGebra will export a construction. The questions asked about it on TeX Stack Exchange run to tens of thousands"
+    "TikZ": "the figures of papers, theses, textbooks and lecture slides written in LaTeX, where it has largely taken the place of PSTricks, of MetaPost and of pictures brought in from other programs, since it needs no second program and no second file. Beamer is built on PGF. pgfplots draws graphs of data and of functions with it, circuitikz electric circuits, tikz-cd the commutative diagrams of category theory, forest the trees of linguists, and tcolorbox the coloured boxes round the theorems of many a set of lecture notes. Other programs write it for those who would sooner not: matplotlib can save a figure as PGF, R has tikzDevice, and GeoGebra will export a construction. The questions asked about it on TeX Stack Exchange run to tens of thousands",
+    "PSTricks": "the figures of papers, theses, books and slides written with TeX through the 1990s and well into the 2000s, when it was the strongest way to draw from inside a document. Packages built on it reach a long way: pst-node for diagrams of boxes and arrows, pst-plot for graphs, pst-tree for the trees of linguists, pst-circ for circuits, pst-optic for lenses and rays, pst-eucl for geometry, pst-3dplot and pst-solides3d for solids. GeoGebra will export a construction as PSTricks. TikZ, which took some of its way of writing from it, has largely taken its place, because TikZ works with pdfLaTeX and PSTricks does not. It is still used where the reckoning should be left to PostScript, as when a function is plotted from its formula"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2212,7 +2219,8 @@ c 'orld';</code></pre>
     "METAFONT": "meta and font: a font of fonts, since one program stands for a whole family of them and not for a single face. Knuth writes it in capitals, in a typeface of its own that was drawn with it and has only the letters the name needs, and a few more. Its programs end in .mf, and the command is mf",
     "MetaPost": "METAFONT and PostScript: the meta of the one and the start of the other, for a METAFONT that writes PostScript. Its programs end in .mp, and the command is mpost. A figure opened with beginfig(1) in hello.mp is written to hello.1, a name that says nothing of what is in it, and outputtemplate is there to give it a better one",
     "Asymptote": "the line a curve comes ever nearer to and never touches. Its makers say it is not the perfect graphics package, but that they think it is getting there asymptotically. Its programs end in .asy, the command is asy, and among those who use it the language is mostly called asy too",
-    "TikZ": "TikZ ist kein Zeichenprogramm, which is German for TikZ is not a drawing program: a name that holds itself, in the manner of GNU, and a warning that nothing in it is drawn with a mouse. PGF is portable graphics format, and the two are often written together, as PGF/TikZ. It is spelt with a small i and k and a capital Z. It has no files of its own: a picture is typed into a .tex file, between \\begin{tikzpicture} and \\end{tikzpicture}, or after \\tikz when it is short"
+    "TikZ": "TikZ ist kein Zeichenprogramm, which is German for TikZ is not a drawing program: a name that holds itself, in the manner of GNU, and a warning that nothing in it is drawn with a mouse. PGF is portable graphics format, and the two are often written together, as PGF/TikZ. It is spelt with a small i and k and a capital Z. It has no files of its own: a picture is typed into a .tex file, between \\begin{tikzpicture} and \\end{tikzpicture}, or after \\tikz when it is short",
+    "PSTricks": "PostScript tricks, since each command is a trick for getting PostScript through TeX. Its commands mostly begin with \\ps, and the packages built on it with pst-. It has no files of its own: a picture is typed into a .tex file, between \\begin{pspicture} and \\end{pspicture} in LaTeX, or between \\pspicture and \\endpspicture in plain TeX, where it works as well. The User's Guide calls it PostScript macros for Generic TeX"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2419,7 +2427,8 @@ c 'orld';</code></pre>
     "METAFONT": "a macro language, like TeX, with an algebra of its own beneath. There are eight types: boolean, string, numeric, pair, path, pen, picture and transform, and a variable never declared is numeric. An equals sign states an equation and does not assign: after 2a + b = 7 and a - b = -1, both a and b are known, and := is kept for changing a value already given. A number is held in fixed point, to the nearest 65536th, and may not reach 4096, so that the same program draws the same letter on every machine; seven divided by two is 3.5. for, if and def are expanded before anything is reckoned, which is why an if can sit in the middle of a statement, as it does here, and why it ends in fi. An ampersand joins two strings and decimal turns a number into one. A name with a number after it is a variable with a subscript, so xs1, xs2 and xs3 are as near as it comes to a list. Nothing puts a string in capitals, so the shout goes letter by letter, taking 32 from the code of each small one. The nearest thing to nothing is whatever, an unknown number that no equation will ever pin down. Without end, it waits at a star for more to be typed",
     "MetaPost": "METAFONT's language, kept nearly whole, with the dots taken out. It is a macro language with an algebra beneath: an equals sign states an equation and := changes a value already given, and a variable never declared is numeric. There are ten types, METAFONT's eight and two kinds of colour, one of red, green and blue and one of the four inks of a printer. A number is by default held as METAFONT holds it, in fixed point and under 4096, but a newer version can be asked to reckon in floating point or in decimal; seven divided by two is 3.5. for, if and def are expanded before anything is reckoned, so an if can sit in the middle of a statement and ends in fi. An ampersand joins two strings and decimal turns a number into one. btex and etex are not macros: the words between them are copied to a file, set by TeX in a run of its own, and read back as pictures. A name with a number after it is a variable with a subscript, so xs1, xs2 and xs3 are as near as it comes to a list. Nothing puts a string in capitals, so the shout goes letter by letter. The nearest thing to nothing is whatever, an unknown number that no equation will ever pin down. Without end, it waits at a star for more to be typed",
     "Asymptote": "statically typed, and compiled, each time it is run, to code for a virtual machine of its own. The look is C++'s: braces, semicolons, a type before each name, and operators that can be given new meanings. A real is a double, so nothing stops at 4096 as it does in MetaPost. Dividing one whole number by another gives a real, so seven divided by two is 3.5, and quotient is there for the other answer. A pair is a point in the plane and also a complex number, so two of them can be multiplied to turn one by the other. A function is a value that can be handed about like any other, and a struct gathers values under one name. An array is written in braces and knows its length. write prints to the terminal, which is how everything here but the hello is said. getstring asks its question at a prompt and remembers the answer for next time. Run with no file, asy waits at a prompt for commands",
-    "TikZ": "a macro language, because it is TeX, with a small language of its own for paths, which TikZ reads piece by piece as TeX hands it over. A semicolon ends every path, and leaving it out is the commonest mistake there is. Options are keys and values in square brackets, kept by a system called pgfkeys, and a style is a name given to a set of them. Reckoning is done by pgfmath, which is built on TeX's own arithmetic of lengths, so it is good to about five places and cannot hold a number of 16384 or more; 6 * 7 comes out as 42.0, and int is there to take the point off. \\foreach goes through a list, in which three dots stand for the terms left out. A number or a list is kept in a macro, as anywhere in TeX. Nothing in it puts a string in capitals or counts its letters, so the shout and the count are handed to LaTeX, and the asking too. The nearest thing to nothing is a \\path with no options, which is worked out and then neither drawn nor filled. What comes out is not a line on a screen but a picture, here on a page that the standalone class cuts to fit it"
+    "TikZ": "a macro language, because it is TeX, with a small language of its own for paths, which TikZ reads piece by piece as TeX hands it over. A semicolon ends every path, and leaving it out is the commonest mistake there is. Options are keys and values in square brackets, kept by a system called pgfkeys, and a style is a name given to a set of them. Reckoning is done by pgfmath, which is built on TeX's own arithmetic of lengths, so it is good to about five places and cannot hold a number of 16384 or more; 6 * 7 comes out as 42.0, and int is there to take the point off. \\foreach goes through a list, in which three dots stand for the terms left out. A number or a list is kept in a macro, as anywhere in TeX. Nothing in it puts a string in capitals or counts its letters, so the shout and the count are handed to LaTeX, and the asking too. The nearest thing to nothing is a \\path with no options, which is worked out and then neither drawn nor filled. What comes out is not a line on a screen but a picture, here on a page that the standalone class cuts to fit it",
+    "PSTricks": "a macro language, because it is TeX, laid over a second language that it writes and never runs. TeX expands the macros and can do sums in whole numbers; anything with a decimal point in it is left for PostScript, which reckons it when the page is drawn, so TeX never learns the answer. A coordinate that begins with an exclamation mark is a piece of PostScript, written backwards as PostScript is: (! 6 7 mul 0) is the point 42 along. Lengths with no unit are counted in a unit that begins as a centimetre and can be changed, so a whole picture is scaled by one setting. A star after a command, as in \\pscircle*, fills the shape in. A number or a list is kept in a macro, as anywhere in TeX. Loops are done by multido, a package Van Zandt wrote to go with it. Nothing in it puts a string in capitals or counts its letters, so the shout and the count are handed to LaTeX, and the asking too. The nearest thing to nothing is linestyle=none, with which a line is worked out and not drawn. What comes out is not a line on a screen but a page"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2604,7 +2613,8 @@ c 'orld';</code></pre>
     "METAFONT": ["TeX", "ALGOL"],
     "MetaPost": ["METAFONT", "PostScript"],
     "Asymptote": ["MetaPost", "C++"],
-    "TikZ": ["TeX", "LaTeX", "METAFONT"]
+    "TikZ": ["TeX", "LaTeX", "METAFONT", "PSTricks"],
+    "PSTricks": ["TeX", "PostScript"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2771,7 +2781,8 @@ c 'orld';</code></pre>
     "METAFONT": "% like this",
     "MetaPost": "% like this",
     "Asymptote": "// like this",
-    "TikZ": "% like this"
+    "TikZ": "% like this",
+    "PSTricks": "% like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2978,7 +2989,8 @@ c 'orld';</code></pre>
     "METAFONT": "for i = 1 upto 3: message decimal i; endfor",
     "MetaPost": "for i = 1 upto 3: message decimal i; endfor",
     "Asymptote": "for (int i = 1; i <= 3; ++i) write(i);",
-    "TikZ": "\\tikz \\foreach \\i in {1,...,3} \\node at (\\i, 0) {\\i};"
+    "TikZ": "\\tikz \\foreach \\i in {1,...,3} \\node at (\\i, 0) {\\i};",
+    "PSTricks": "\\multido{\\i=1+1}{3}{\\rput(\\i,0){\\i}}"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3185,7 +3197,8 @@ c 'orld';</code></pre>
     "METAFONT": "def greet(expr name) = message \"hello \" & name enddef;\ngreet(\"world\");",
     "MetaPost": "def greet(expr name) = message \"hello \" & name enddef;\ngreet(\"world\");",
     "Asymptote": "void greet(string name) { write(\"hello \" + name); }\ngreet(\"world\");",
-    "TikZ": "\\newcommand{\\greet}[1]{\\tikz \\node {hello #1};}\n\n\\greet{world}"
+    "TikZ": "\\newcommand{\\greet}[1]{\\tikz \\node {hello #1};}\n\n\\greet{world}",
+    "PSTricks": "\\newcommand{\\greet}[1]{\\rput(0,0){hello #1}}\n\n\\greet{world}"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3392,7 +3405,8 @@ c 'orld';</code></pre>
     "METAFONT": "n = 10;",
     "MetaPost": "n = 10;",
     "Asymptote": "int n = 10;",
-    "TikZ": "\\def\\n{10}"
+    "TikZ": "\\def\\n{10}",
+    "PSTricks": "\\def\\n{10}"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3599,7 +3613,8 @@ c 'orld';</code></pre>
     "METAFONT": "xs1 = 1; xs2 = 2; xs3 = 3;",
     "MetaPost": "xs1 = 1; xs2 = 2; xs3 = 3;",
     "Asymptote": "int[] xs = {1, 2, 3};",
-    "TikZ": "\\def\\xs{1,2,3}"
+    "TikZ": "\\def\\xs{1,2,3}",
+    "PSTricks": "\\def\\xs{1,2,3}"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3806,7 +3821,8 @@ c 'orld';</code></pre>
     "METAFONT": "message if n > 9: \"big\" else: \"small\" fi;",
     "MetaPost": "message if n > 9: \"big\" else: \"small\" fi;",
     "Asymptote": "write(n > 9 ? \"big\" : \"small\");",
-    "TikZ": "\\pgfmathparse{ifthenelse(\\n > 9, \"big\", \"small\")}\n\\tikz \\node {\\pgfmathresult};"
+    "TikZ": "\\pgfmathparse{ifthenelse(\\n > 9, \"big\", \"small\")}\n\\tikz \\node {\\pgfmathresult};",
+    "PSTricks": "\\rput(0,0){\\ifnum\\n>9 big\\else small\\fi}"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4013,7 +4029,8 @@ c 'orld';</code></pre>
     "METAFONT": "string s, t; s = \"hello world\"; t = \"\";\nfor i = 1 upto length s:\n  c := ASCII substring (i - 1, i) of s;\n  t := t & char if (c > 96) and (c < 123): (c - 32) else: c fi;\nendfor\nmessage t;",
     "MetaPost": "string s, t; s = \"hello world\"; t = \"\";\nfor i = 1 upto length s:\n  c := ASCII substring (i - 1, i) of s;\n  t := t & char if (c > 96) and (c < 123): (c - 32) else: c fi;\nendfor\nmessage t;",
     "Asymptote": "write(upcase(\"hello world\"));",
-    "TikZ": "\\tikz \\node {\\MakeUppercase{hello world}};"
+    "TikZ": "\\tikz \\node {\\MakeUppercase{hello world}};",
+    "PSTricks": "\\rput(0,0){\\MakeUppercase{hello world}}"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4220,7 +4237,8 @@ c 'orld';</code></pre>
     "METAFONT": "message decimal (6 * 7);",
     "MetaPost": "message decimal (6 * 7);",
     "Asymptote": "write(6 * 7);",
-    "TikZ": "\\pgfmathparse{int(6 * 7)}\n\\tikz \\node {\\pgfmathresult};"
+    "TikZ": "\\pgfmathparse{int(6 * 7)}\n\\tikz \\node {\\pgfmathresult};",
+    "PSTricks": "\\rput(0,0){\\the\\numexpr 6 * 7\\relax}"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4427,7 +4445,8 @@ c 'orld';</code></pre>
     "METAFONT": "message decimal length \"hello world\";",
     "MetaPost": "message decimal length \"hello world\";",
     "Asymptote": "write(length(\"hello world\"));",
-    "TikZ": "\\ExplSyntaxOn\n\\str_count:n { hello~world }\n\\ExplSyntaxOff"
+    "TikZ": "\\ExplSyntaxOn\n\\str_count:n { hello~world }\n\\ExplSyntaxOff",
+    "PSTricks": "\\ExplSyntaxOn\n\\str_count:n { hello~world }\n\\ExplSyntaxOff"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4634,7 +4653,8 @@ c 'orld';</code></pre>
     "METAFONT": "string name; name = readstring;\nmessage \"hello \" & name;",
     "MetaPost": "string name; name = readstring;\nmessage \"hello \" & name;",
     "Asymptote": "string name = getstring(\"name\");\nwrite(\"hello \" + name);",
-    "TikZ": "\\typein[\\who]{what is your name?}\n\\tikz \\node {hello \\who};"
+    "TikZ": "\\typein[\\who]{what is your name?}\n\\tikz \\node {hello \\who};",
+    "PSTricks": "\\typein[\\who]{what is your name?}\n\\rput(0,0){hello \\who}"
   };
   var nones = {
     "Python": "None",
@@ -4841,7 +4861,8 @@ c 'orld';</code></pre>
     "METAFONT": "whatever",
     "MetaPost": "whatever",
     "Asymptote": "null",
-    "TikZ": "\\path;"
+    "TikZ": "\\path;",
+    "PSTricks": "\\psset{linestyle=none}"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -5048,7 +5069,8 @@ c 'orld';</code></pre>
     "METAFONT": "message \"hello \" & \"world\";",
     "MetaPost": "message \"hello \" & \"world\";",
     "Asymptote": "write(\"hello \" + \"world\");",
-    "TikZ": "\\newcommand{\\first}{hello }\n\\newcommand{\\second}{world}\n\\tikz \\node {\\first\\second};"
+    "TikZ": "\\newcommand{\\first}{hello }\n\\newcommand{\\second}{world}\n\\tikz \\node {\\first\\second};",
+    "PSTricks": "\\newcommand{\\first}{hello }\n\\newcommand{\\second}{world}\n\\rput(0,0){\\first\\second}"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -5218,7 +5240,8 @@ c 'orld';</code></pre>
     "METAFONT": "Metafont",
     "MetaPost": "MetaPost",
     "Asymptote": "Asymptote_(vector_graphics_language)",
-    "TikZ": "PGF/TikZ"
+    "TikZ": "PGF/TikZ",
+    "PSTricks": "PSTricks"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -5671,7 +5694,8 @@ c 'orld';</code></pre>
     "METAFONT": "the terminal, where METAFONT names itself and its version, opens a bracket and the name of the file, writes hello world on a line of its own, closes the bracket, and says a transcript has been written on hello.log. No font is made, since nothing was drawn",
     "MetaPost": "hello.1, a PostScript picture of the words hello world and nothing else, set by TeX in Computer Modern and trimmed close around the letters",
     "Asymptote": "hello.pdf, a picture of the words hello world and nothing else, set by LaTeX in Computer Modern and trimmed close around the letters",
-    "TikZ": "hello.pdf, a picture of the words hello world and nothing else, set by LaTeX in Computer Modern, with a narrow margin left round the letters"
+    "TikZ": "hello.pdf, a picture of the words hello world and nothing else, set by LaTeX in Computer Modern, with a narrow margin left round the letters",
+    "PSTricks": "hello.ps, a page with the words hello world on it, set by LaTeX in Computer Modern, and the number 1 at its foot"
   };
   function printed(name) {
     var samp = document.createElement("samp");
