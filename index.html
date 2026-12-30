@@ -866,7 +866,8 @@ c 'orld';</code></pre>
     ["PSTricks", "\\rput(0,0){hello world}"],
     ["POV-Ray", "text { ttf \"timrom.ttf\" \"hello world\" 1, 0 }"],
     ["OpenSCAD", "text(\"hello world\");"],
-    ["SVG", "<text y=\"20\">hello world</text>"]
+    ["SVG", "<text y=\"20\">hello world</text>"],
+    ["Mermaid", "hello[hello world]"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -961,7 +962,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\documentclass{article}\n\\usepackage{pstricks}\n\\begin{document}\n\\begin{pspicture}(-2,-1)(2,1)\n  \\rput(0,0){hello world}\n\\end{pspicture}\n\\end{document}",
     "POV-Ray": "camera { location <2.3, 0.3, -6> look_at <2.3, 0.3, 0> }\nlight_source { <0, 10, -20> color rgb 1 }\ntext {\n  ttf \"timrom.ttf\" \"hello world\" 1, 0\n  pigment { color rgb 1 }\n}",
     "OpenSCAD": "linear_extrude(height = 2)\n  text(\"hello world\");",
-    "SVG": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 30\">\n  <text x=\"10\" y=\"20\">hello world</text>\n</svg>"
+    "SVG": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 30\">\n  <text x=\"10\" y=\"20\">hello world</text>\n</svg>",
+    "Mermaid": "flowchart LR\n    hello[hello world]"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1172,7 +1174,8 @@ c 'orld';</code></pre>
     "PSTricks": "latex hello.tex && dvips hello.dvi",
     "POV-Ray": "povray hello.pov",
     "OpenSCAD": "openscad -o hello.stl hello.scad",
-    "SVG": "open hello.svg"
+    "SVG": "open hello.svg",
+    "Mermaid": "mmdc -i hello.mmd -o hello.svg"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1338,7 +1341,8 @@ c 'orld';</code></pre>
     "PSTricks": 1993,
     "POV-Ray": 1991,
     "OpenSCAD": 2010,
-    "SVG": 2001
+    "SVG": 2001,
+    "Mermaid": 2014
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1611,7 +1615,8 @@ c 'orld';</code></pre>
     "PSTricks": "Timothy Van Zandt, an American economist, then at Princeton University and later at INSEAD in France. He wrote it at the start of the 1990s for his own papers and lectures, and beside it the seminar class for slides and fancyvrb for setting programs word for word, both of which outlived his interest in TeX. The version most people came to know, 0.93a, is dated March 1993 and came with a User's Guide that is still the place to start. He then went back to economics and left it to others: Denis Girou brought out PSTricks 97, and Herbert Vo\u00df in Berlin has kept it since the early 2000s, written the book about it, and added a good many of the packages that now go with it",
     "POV-Ray": "David Kirk Buck, a Canadian programmer, and after him a company of volunteers. In the later 1980s Buck was given the source of a small ray tracer, carried it to his Amiga, and then wrote a better one of his own, which he called DKBTrace after his initials and gave away. Aaron Collins in the United States carried it to the PC and added to it. Around 1989 Drew Wells and others who met on CompuServe's graphics forum wanted to write a new ray tracer together, and Buck offered them his to start from, on the understanding that what came of it would be free, would come with its source, and would run on any computer. The first release under the new name was in 1991. The POV-Team has kept it since, led for many years by Chris Cason in Australia, and version 3.7, in 2013, was the first to use every processor a machine has and the first under a free software licence, the AGPL",
     "OpenSCAD": "Claire Wolf and Marius Kintel, at Metalab, the hackerspace in Vienna. Wolf, who wrote under the name Clifford then and went on to write Yosys, the free tool for turning Verilog into circuits, began it in 2009. Home 3D printers had just become a thing people could build, the RepRap first among them, and there was no free program for designing a part that a programmer would care to use. So the part was to be written down as a program, kept in a file of plain text, and worked out afresh each time. The hard geometry was left to two libraries already written, CGAL for the exact solid and OpenCSG for a quick look at it. The first release was in 2010. Kintel has kept it ever since, with many other hands; the last numbered release is 2021.01, and the builds made since can use a newer library, Manifold, which does in seconds what used to take minutes",
-    "SVG": "the SVG Working Group of the World Wide Web Consortium, set up in 1998 with Chris Lilley in the chair. The web then had pictures made only of dots, and anything drawn in lines needed a plug-in, Flash most often. In the spring of 1998 two rival proposals reached the consortium within weeks of each other: PGML, from Adobe, IBM, Netscape and Sun, which was PostScript's way of drawing written out as XML, and VML, from Microsoft, Macromedia and others, which Internet Explorer 5 went on to ship. The group took neither and wrote a new language with something of each. Jon Ferraiolo of Adobe edited it, the first draft came out in February 1999, and SVG 1.0 was made a recommendation in September 2001. For years most people could see it only through a plug-in from Adobe. Opera and Firefox drew it for themselves from 2005, Safari followed in 2007, and Internet Explorer held out until version 9 in 2011. SVG 2 has been a candidate recommendation since 2016 and is not finished yet"
+    "SVG": "the SVG Working Group of the World Wide Web Consortium, set up in 1998 with Chris Lilley in the chair. The web then had pictures made only of dots, and anything drawn in lines needed a plug-in, Flash most often. In the spring of 1998 two rival proposals reached the consortium within weeks of each other: PGML, from Adobe, IBM, Netscape and Sun, which was PostScript's way of drawing written out as XML, and VML, from Microsoft, Macromedia and others, which Internet Explorer 5 went on to ship. The group took neither and wrote a new language with something of each. Jon Ferraiolo of Adobe edited it, the first draft came out in February 1999, and SVG 1.0 was made a recommendation in September 2001. For years most people could see it only through a plug-in from Adobe. Opera and Firefox drew it for themselves from 2005, Safari followed in 2007, and Internet Explorer held out until version 9 in 2011. SVG 2 has been a candidate recommendation since 2016 and is not finished yet",
+    "Mermaid": "Knut Sveidqvist, a Swedish programmer, in 2014. He has said that what set him off was a Visio file that was lost, so that a diagram had to be drawn again from nothing before it could be changed, and that documents with pictures in them were always out of date because the pictures were so much trouble to alter. Markdown had shown that a document could be plain text, pleasant to read as it was typed, and he wanted diagrams written the same way and kept beside the code they described. He wrote it in JavaScript, to run in the page that shows the diagram, and began with two kinds, flowcharts and sequence diagrams. The grammar for the second came from the js-sequence-diagrams project, and the placing of the boxes was left to dagre, a JavaScript library that lays a graph out by the method the makers of dot had published. Tyler Long joined him in keeping it up in 2017, and many others since. In 2019 it won the JS Open Source Award for the most exciting use of technology, and in 2022 Sveidqvist founded a company, Mermaid Chart, to carry it on"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1822,7 +1827,8 @@ c 'orld';</code></pre>
     "PSTricks": "a set of TeX macros for drawing, which does none of the drawing itself. Each command writes a piece of PostScript into the page, through a \\special that TeX passes on unread, and the printer, or the program standing in for one, draws the figure when the page is made. So it can do whatever PostScript can, and that is a great deal: curves, shading, clipping, text set along a path, and arithmetic done at the last moment. \\psline, \\pscircle, \\psframe and \\pscurve draw what their names say, and \\rput, used here, puts a thing at a point and can turn it on the way. How a thing is drawn is said in square brackets, as in [linecolor=red], or set for everything after with \\psset. A picture lies between \\begin{pspicture} and \\end{pspicture}, with two corners given so that TeX knows how much room to leave, since it cannot see what is drawn. The cost is the road out: pdfTeX writes PDF and has no PostScript in it, so the file goes by latex to dvips, and on to ps2pdf if a PDF is wanted",
     "POV-Ray": "a ray tracer, and the language a scene is described to it in. Nothing is drawn: a file says what is there, and the program follows rays of light backwards from the eye through each dot of the picture to find what they strike. A scene needs three things, a camera to look from, a light_source to see by, and something to look at. The simplest things are solids, sphere, box, cylinder, cone and torus, each given by a few numbers, and union, difference and intersection make new solids by adding them together and cutting one from another. A pigment says what colour a thing is, a finish how it shines, and an interior how light bends inside it, so glass, water and mirrors come out right without being told how. translate, rotate and scale move a thing about. text, used here, cuts the letters of a TrueType font out as a solid, and the 1 after the words is how thick they are. Space is measured from left to right in x, upwards in y, and away from the eye in z",
     "OpenSCAD": "a language for describing solid things, mostly things to be printed. Nothing is drawn with a mouse: the file says what the thing is made of, and the program works out its shape. cube, sphere and cylinder are the solids to start from, and union, difference and intersection add them together and cut one from another, so a box with a hole in it is a cube less a cylinder. translate, rotate and scale are written before the thing they move, and work on whatever follows, up to the semicolon or the closing brace. Flat shapes, circle, square and polygon, are made solid by linear_extrude, which pulls them upward, or rotate_extrude, which spins them round an axis. hull stretches a skin over several shapes at once. text, used here, makes flat letters, and the full program pulls them up two units so that there is something to print. Lengths have no unit, and printers take them for millimetres. A quick preview shows the thing at once, a full render works it out exactly, and the result is written to an STL file, a skin of triangles, to be sliced for the printer",
-    "SVG": "not a programming language, but the one in which a picture made of lines is written down for the web. A photograph is kept as a grid of dots; an SVG file says what was drawn, a circle here with this radius, a path from this point to that, and whatever shows it draws it afresh at the size wanted, so it is as sharp on a billboard as on a phone. It is XML, tags in angle brackets like those of HTML. rect, circle, ellipse, line, polygon and text are the simple things, and path is the one that can draw anything: its d attribute is a small language of its own, M to move the pen, L for a straight line, C for a curve, Z to close the shape. fill says what colour a shape is inside and stroke what its outline is. g gathers things into a group, transform moves, turns and scales them, and viewBox says which part of the plane the picture shows. text, used here, sets its words with their baseline at y, so one left at y nought sits just above the top edge, out of sight, and that is why the hello here is moved down"
+    "SVG": "not a programming language, but the one in which a picture made of lines is written down for the web. A photograph is kept as a grid of dots; an SVG file says what was drawn, a circle here with this radius, a path from this point to that, and whatever shows it draws it afresh at the size wanted, so it is as sharp on a billboard as on a phone. It is XML, tags in angle brackets like those of HTML. rect, circle, ellipse, line, polygon and text are the simple things, and path is the one that can draw anything: its d attribute is a small language of its own, M to move the pen, L for a straight line, C for a curve, Z to close the shape. fill says what colour a shape is inside and stroke what its outline is. g gathers things into a group, transform moves, turns and scales them, and viewBox says which part of the plane the picture shows. text, used here, sets its words with their baseline at y, so one left at y nought sits just above the top edge, out of sight, and that is why the hello here is moved down",
+    "Mermaid": "a language for describing diagrams in a few lines of plain text, which leaves the drawing of them to a program in the browser. The first line says which kind of diagram follows, and each kind is a small language of its own. flowchart LR is a flowchart running from left to right, and TD one running from the top down. In it a node is a name, with its words after it in brackets whose shape is the shape drawn: square brackets for a box, round for rounded corners, braces for a diamond. An arrow is typed as it looks, a --> b, and words between upright bars sit on it. sequenceDiagram draws who sends what to whom down a page, classDiagram the classes of a program, stateDiagram the states of a machine, erDiagram the tables of a database, gantt a plan against the calendar, pie a pie chart, and gitGraph the branches of a repository. Nothing says where anything goes, and that is the point of it: a diagram can be changed by changing a line, and compared with the one before it as text is"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2033,7 +2039,8 @@ c 'orld';</code></pre>
     "PSTricks": "the figures of papers, theses, books and slides written with TeX through the 1990s and well into the 2000s, when it was the strongest way to draw from inside a document. Packages built on it reach a long way: pst-node for diagrams of boxes and arrows, pst-plot for graphs, pst-tree for the trees of linguists, pst-circ for circuits, pst-optic for lenses and rays, pst-eucl for geometry, pst-3dplot and pst-solides3d for solids. GeoGebra will export a construction as PSTricks. TikZ, which took some of its way of writing from it, has largely taken its place, because TikZ works with pdfLaTeX and PSTricks does not. It is still used where the reckoning should be left to PostScript, as when a function is plotted from its formula",
     "POV-Ray": "the pictures of glass balls on chequered floors that filled bulletin boards in the 1990s, and a great deal after them. The Internet Ray Tracing Competition, which ran from 1996 to 2006, was entered mostly with it. In 2002 Mark Shuttleworth took a copy to the International Space Station and rendered a scene there, the first picture ray traced in orbit. Scientists use it more than artists now: VMD, PyMOL, Jmol and Avogadro will all write out a molecule as a POV-Ray scene to be rendered for the journal, and many of the pictures of solids and surfaces in mathematics articles on Wikipedia were made with it. The benchmark scene that comes with it has long been used to try the speed of a new processor",
     "OpenSCAD": "the parts of home 3D printers, and what is printed on them. The RepRap machines were soon designed in it, Josef Pr\u016f\u0161a's Mendel and i3 among them, so that a printer's own brackets and gears were programs anyone could change and print again. Thingiverse built its Customizer on it in 2013: a design written in OpenSCAD is shown with a box to fill in for each of its numbers, and people who have never seen the code make a case for their own phone or a nameplate with their own name. Libraries have grown up round it, MCAD first, then BOSL2 with its screws, gears and rounded corners, and NopSCADlib, in which whole machines are written. FreeCAD reads its files. OpenJSCAD does the same thing in JavaScript, SolidPython writes OpenSCAD from Python, and ImplicitCAD reads much the same language in Haskell",
-    "SVG": "the icons, logos and charts of the web, which have to be sharp on every screen. Wikipedia keeps its flags, maps and diagrams in it. Inkscape, the free drawing program begun in 2003, uses it as its own format, and Illustrator and Figma write it out. D3, Mike Bostock's library of 2011, draws its charts by building SVG in the page, and Graphviz, gnuplot and Matplotlib will all write a figure as one; the DOT example here makes one. The coloured badges at the top of a project's page on GitHub are SVG, and so is the icon in this page's tab. It has gone beyond screens: laser cutters, pen plotters and the craft machines that cut vinyl and card follow its paths with a beam, a pen or a blade"
+    "SVG": "the icons, logos and charts of the web, which have to be sharp on every screen. Wikipedia keeps its flags, maps and diagrams in it. Inkscape, the free drawing program begun in 2003, uses it as its own format, and Illustrator and Figma write it out. D3, Mike Bostock's library of 2011, draws its charts by building SVG in the page, and Graphviz, gnuplot and Matplotlib will all write a figure as one; the DOT example here makes one. The coloured badges at the top of a project's page on GitHub are SVG, and so is the icon in this page's tab. It has gone beyond screens: laser cutters, pen plotters and the craft machines that cut vinyl and card follow its paths with a beam, a pen or a blade",
+    "Mermaid": "the READMEs, issues and pull requests of GitHub, which since February 2022 has drawn any block of Markdown marked mermaid as a diagram. GitLab had done so since 2017, and Azure DevOps, Notion and Obsidian do the same. Docusaurus, MkDocs and most of the other tools that turn Markdown into a site of documentation will draw it, and so will Jupyter. It is what diagrams as code most often means now, where PlantUML, which is older and hands its work to dot, was before it. It is also the language the chat assistants reach for when they are asked to draw how something works, since they can write text and cannot hold a pen"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2244,7 +2251,8 @@ c 'orld';</code></pre>
     "PSTricks": "PostScript tricks, since each command is a trick for getting PostScript through TeX. Its commands mostly begin with \\ps, and the packages built on it with pst-. It has no files of its own: a picture is typed into a .tex file, between \\begin{pspicture} and \\end{pspicture} in LaTeX, or between \\pspicture and \\endpspicture in plain TeX, where it works as well. The User's Guide calls it PostScript macros for Generic TeX",
     "POV-Ray": "Persistence of Vision Raytracer. Persistence of vision is the eye's keeping of a picture for a moment after it has gone, which is why film seems to move. The team first meant to call the program STAR, for Software Taskforce on Animation and Rendering, then PV-Ray, and settled on POV-Ray, which reads as point of view as well. The program it grew from, DKBTrace, had its maker's initials. A scene is kept in a file ending in .pov, and the pieces brought in by #include end in .inc",
     "OpenSCAD": "open, because it is free software under the GPL, and SCAD, which is commonly read as solid CAD; the program's own description of itself is The Programmers Solid 3D CAD Modeller. CAD is computer-aided design. The S is said as a letter by some and run into the rest by others. A design is kept in a file ending in .scad, and the command is openscad",
-    "SVG": "Scalable Vector Graphics. A vector graphic is one kept as shapes and not as dots, and it is scalable because the shapes can be drawn again at any size without blurring. It is said as its three letters. A picture is kept in a file ending in .svg, or .svgz when it has been squeezed with gzip, and it can also be written straight into an HTML page, between svg tags"
+    "SVG": "Scalable Vector Graphics. A vector graphic is one kept as shapes and not as dots, and it is scalable because the shapes can be drawn again at any size without blurring. It is said as its three letters. A picture is kept in a file ending in .svg, or .svgz when it has been squeezed with gzip, and it can also be written straight into an HTML page, between svg tags",
+    "Mermaid": "by the story usually told, The Little Mermaid, which Knut Sveidqvist's children were watching when he began on it. The library is called Mermaid.js as often as Mermaid. A diagram is kept in a file ending in .mmd or .mermaid, but far more are typed straight into Markdown, in a fenced block marked mermaid. mmdc, the command here, is the Mermaid CLI, and since Mermaid has to ask a browser how wide its words are, it starts a copy of Chromium with no window to do the drawing"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2455,7 +2463,8 @@ c 'orld';</code></pre>
     "PSTricks": "a macro language, because it is TeX, laid over a second language that it writes and never runs. TeX expands the macros and can do sums in whole numbers; anything with a decimal point in it is left for PostScript, which reckons it when the page is drawn, so TeX never learns the answer. A coordinate that begins with an exclamation mark is a piece of PostScript, written backwards as PostScript is: (! 6 7 mul 0) is the point 42 along. Lengths with no unit are counted in a unit that begins as a centimetre and can be changed, so a whole picture is scaled by one setting. A star after a command, as in \\pscircle*, fills the shape in. A number or a list is kept in a macro, as anywhere in TeX. Loops are done by multido, a package Van Zandt wrote to go with it. Nothing in it puts a string in capitals or counts its letters, so the shout and the count are handed to LaTeX, and the asking too. The nearest thing to nothing is linestyle=none, with which a line is worked out and not drawn. What comes out is not a line on a screen but a page",
     "POV-Ray": "declarative where it describes a scene, with a second language laid over it to do the reckoning, whose words all begin with a hash sign as those of C's preprocessor do. The second language came by degrees: #declare was there from the first, #if and #while came with version 3.0 in the 1990s, macros and arrays soon after with 3.1, and #for only with 3.7. Every number is a floating point number, so 6 * 7 is 42.0 until str is told to leave the decimals off. A vector is written in angle brackets, as <1, 2, 3>, and a colour is a vector too. #declare makes a name the whole scene can see and #local one that ends with its file or macro, and a number so declared needs a semicolon after it, though little else does. A macro is called by its name alone, with no hash sign. #debug writes to the terminal and adds no end of line of its own, which is how everything here but the hello is said. It cannot ask a question: #read takes values from a file, with strings in their quotes, so the name is put in one first. Nothing is called nothing, and the nearest thing is #undef, which makes a name forgotten, and #ifdef, which asks whether it is known",
     "OpenSCAD": "declarative and functional, in the look of C: braces, semicolons, and // before a comment. A name is given its value once. If it is given two in the same pair of braces, the last one holds everywhere in them, even on the lines above it, because the values are settled before any shape is made; so nothing can be counted up, and a loop cannot keep a running total. A module makes shapes and a function gives back a value, and the body of a function is a single expression, so choosing is done with ? and : and repeating by a function calling itself. Every number is a floating point number: seven divided by two is 3.5, and 6 * 7 is written 42. A list is called a vector and written in square brackets, [1:3] is the range from one to three, and for makes one shape for each value and joins them. A list can be built by a for inside the brackets. A name beginning with a dollar sign is special: $fn says how many flat sides a circle is to have, since nothing here is truly round, and $t runs from 0 to 1 to make a thing move. echo writes to the console, with ECHO: before it and a string in its quotes, which is how everything here but the hello is said. Nothing puts a string in capitals, so the shout goes letter by letter through ord and chr. It cannot ask a question: -D on the command line gives a name its value before the file is read. Nothing is undef, which is also what comes of most mistakes",
-    "SVG": "declarative, and not a program: XML, which says what is in the picture and nothing about what to do. It has no variables, no sums, no test and no loop of its own, and what is shown here is the nearest thing to each. An attribute is as near as it comes to a variable, so the number is kept as a circle's radius, and the list is a real one, the lengths of the dashes and gaps a line is drawn in. Something drawn once inside defs can be drawn again anywhere by use, which is as near as it comes to a function, though use can hand it nothing but a place to stand. switch draws the first of its children whose test passes, and the tests are few: the commonest is the reader's language, so the choice here is made on that. Animation is the one part that repeats by number, and the circle here swells three times and stops. There is no arithmetic, but scale multiplies: a line seven long, scaled by six, is 42 long. Nothing counts letters, but textLength says how long they must be made, here ten units for each of the eleven. Capitals are borrowed from CSS, which can style anything in the picture. To ask a question it has to hand over to JavaScript, which a file may carry in a script element and a browser will run, though not when the picture is shown by an img tag. none is a paint: what a shape is filled with when it is not filled. Later things are drawn over earlier ones, and that is all the order there is"
+    "SVG": "declarative, and not a program: XML, which says what is in the picture and nothing about what to do. It has no variables, no sums, no test and no loop of its own, and what is shown here is the nearest thing to each. An attribute is as near as it comes to a variable, so the number is kept as a circle's radius, and the list is a real one, the lengths of the dashes and gaps a line is drawn in. Something drawn once inside defs can be drawn again anywhere by use, which is as near as it comes to a function, though use can hand it nothing but a place to stand. switch draws the first of its children whose test passes, and the tests are few: the commonest is the reader's language, so the choice here is made on that. Animation is the one part that repeats by number, and the circle here swells three times and stops. There is no arithmetic, but scale multiplies: a line seven long, scaled by six, is 42 long. Nothing counts letters, but textLength says how long they must be made, here ten units for each of the eleven. Capitals are borrowed from CSS, which can style anything in the picture. To ask a question it has to hand over to JavaScript, which a file may carry in a script element and a browser will run, though not when the picture is shown by an img tag. none is a paint: what a shape is filled with when it is not filled. Later things are drawn over earlier ones, and that is all the order there is",
+    "Mermaid": "declarative, and not a program: a description of a diagram, with no order of events. It has no variables, no sums, no test and no loop, and what is shown here is the nearest thing to each. A node's name is as near as it comes to a variable: the name is typed wherever the node is meant, and the words drawn in it are given once. A chain of arrows counts to three, and a diamond with two arrows leaving it sets a choice down, as a flowchart does, and does not make it. A sequence diagram is a picture of one thing calling another and being answered, so the greeting is drawn as a call and its return, the solid arrow going and the dotted one coming back. The list is a real one, in square brackets with commas, the heights of the bars of a chart; that kind of chart is newer than the rest and still has beta in its name. Nothing puts a string in capitals, multiplies or counts, so the shout is typed in capitals by hand, and the 42 and the 11 by whoever knows them. Words that hold anything but letters and digits are safest in double quotes. It cannot ask a question, but mmdc given a hyphen for its input reads the diagram from another program, and sed can write the name into it on the way. A line beginning %% is a comment. Joining is what it is for: three hyphens draw a line between two nodes. The nearest thing to nothing is a box with a space in it. One word has to be watched: end closes a subgraph, and a node called end, in small letters, breaks the flowchart it is in"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2644,7 +2653,8 @@ c 'orld';</code></pre>
     "PSTricks": ["TeX", "PostScript"],
     "POV-Ray": ["C"],
     "OpenSCAD": ["C"],
-    "SVG": ["PostScript", "CSS"]
+    "SVG": ["PostScript", "CSS"],
+    "Mermaid": ["DOT"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2815,7 +2825,8 @@ c 'orld';</code></pre>
     "PSTricks": "% like this",
     "POV-Ray": "// like this",
     "OpenSCAD": "// like this",
-    "SVG": "<!-- like this -->"
+    "SVG": "<!-- like this -->",
+    "Mermaid": "%% like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3026,7 +3037,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\multido{\\i=1+1}{3}{\\rput(\\i,0){\\i}}",
     "POV-Ray": "#for (i, 1, 3) #debug concat(str(i, 0, 0), \"\\n\") #end",
     "OpenSCAD": "for (i = [1:3]) echo(i);",
-    "SVG": "<circle r=\"5\">\n  <animate attributeName=\"r\" values=\"5;9;5\" dur=\"1s\" repeatCount=\"3\"/>\n</circle>"
+    "SVG": "<circle r=\"5\">\n  <animate attributeName=\"r\" values=\"5;9;5\" dur=\"1s\" repeatCount=\"3\"/>\n</circle>",
+    "Mermaid": "flowchart LR\n    1 --> 2 --> 3"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3237,7 +3249,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\newcommand{\\greet}[1]{\\rput(0,0){hello #1}}\n\n\\greet{world}",
     "POV-Ray": "#macro greet(name) #debug concat(\"hello \", name, \"\\n\") #end\n\ngreet(\"world\")",
     "OpenSCAD": "module greet(name) { echo(str(\"hello \", name)); }\n\ngreet(\"world\");",
-    "SVG": "<defs>\n  <text id=\"greet\">hello world</text>\n</defs>\n\n<use href=\"#greet\" y=\"20\"/>"
+    "SVG": "<defs>\n  <text id=\"greet\">hello world</text>\n</defs>\n\n<use href=\"#greet\" y=\"20\"/>",
+    "Mermaid": "sequenceDiagram\n    you->>greet: world\n    greet-->>you: hello world"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3448,7 +3461,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\def\\n{10}",
     "POV-Ray": "#declare n = 10;",
     "OpenSCAD": "n = 10;",
-    "SVG": "<circle id=\"n\" r=\"10\"/>"
+    "SVG": "<circle id=\"n\" r=\"10\"/>",
+    "Mermaid": "flowchart LR\n    n[10]"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3659,7 +3673,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\def\\xs{1,2,3}",
     "POV-Ray": "#declare xs = array[3] {1, 2, 3};",
     "OpenSCAD": "xs = [1, 2, 3];",
-    "SVG": "<line id=\"xs\" x2=\"60\" stroke=\"black\" stroke-dasharray=\"1 2 3\"/>"
+    "SVG": "<line id=\"xs\" x2=\"60\" stroke=\"black\" stroke-dasharray=\"1 2 3\"/>",
+    "Mermaid": "xychart-beta\n    bar [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3870,7 +3885,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\rput(0,0){\\ifnum\\n>9 big\\else small\\fi}",
     "POV-Ray": "#if (n > 9) #debug \"big\\n\" #else #debug \"small\\n\" #end",
     "OpenSCAD": "echo(n > 9 ? \"big\" : \"small\");",
-    "SVG": "<switch>\n  <text y=\"20\" systemLanguage=\"fr\">grand</text>\n  <text y=\"20\">big</text>\n</switch>"
+    "SVG": "<switch>\n  <text y=\"20\" systemLanguage=\"fr\">grand</text>\n  <text y=\"20\">big</text>\n</switch>",
+    "Mermaid": "flowchart TD\n    n{\"n > 9?\"}\n    n -->|yes| big\n    n -->|no| small"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4081,7 +4097,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\rput(0,0){\\MakeUppercase{hello world}}",
     "POV-Ray": "#debug concat(strupr(\"hello world\"), \"\\n\")",
     "OpenSCAD": "echo(chr([for (c = \"hello world\") ord(c) > 96 ? ord(c) - 32 : ord(c)]));",
-    "SVG": "<text y=\"20\" style=\"text-transform: uppercase\">hello world</text>"
+    "SVG": "<text y=\"20\" style=\"text-transform: uppercase\">hello world</text>",
+    "Mermaid": "flowchart LR\n    hello[HELLO WORLD]"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4292,7 +4309,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\rput(0,0){\\the\\numexpr 6 * 7\\relax}",
     "POV-Ray": "#debug concat(str(6 * 7, 0, 0), \"\\n\")",
     "OpenSCAD": "echo(6 * 7);",
-    "SVG": "<line x2=\"7\" stroke=\"black\" transform=\"scale(6)\"/>"
+    "SVG": "<line x2=\"7\" stroke=\"black\" transform=\"scale(6)\"/>",
+    "Mermaid": "flowchart LR\n    a[\"6 * 7\"] --> 42"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4503,7 +4521,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\ExplSyntaxOn\n\\str_count:n { hello~world }\n\\ExplSyntaxOff",
     "POV-Ray": "#debug concat(str(strlen(\"hello world\"), 0, 0), \"\\n\")",
     "OpenSCAD": "echo(len(\"hello world\"));",
-    "SVG": "<text y=\"20\" textLength=\"110\">hello world</text>"
+    "SVG": "<text y=\"20\" textLength=\"110\">hello world</text>",
+    "Mermaid": "flowchart LR\n    a[hello world] -->|letters| 11"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4714,7 +4733,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\typein[\\who]{what is your name?}\n\\rput(0,0){hello \\who}",
     "POV-Ray": "// echo '\"world\"' > name.txt\n#fopen f \"name.txt\" read\n#read (f, name)\n#debug concat(\"hello \", name, \"\\n\")",
     "OpenSCAD": "// openscad -D 'name=\"world\"' -o hello.stl hello.scad\necho(str(\"hello \", name));",
-    "SVG": "<text id=\"hello\" y=\"20\"/>\n<script>\n  document.getElementById(\"hello\").textContent = \"hello \" + prompt(\"name?\");\n<\/script>"
+    "SVG": "<text id=\"hello\" y=\"20\"/>\n<script>\n  document.getElementById(\"hello\").textContent = \"hello \" + prompt(\"name?\");\n<\/script>",
+    "Mermaid": "%% read name; sed \"s/who/$name/\" ask.mmd | mmdc -i - -o ask.svg\nflowchart LR\n    hello[hello who]"
   };
   var nones = {
     "Python": "None",
@@ -4925,7 +4945,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\psset{linestyle=none}",
     "POV-Ray": "#undef n",
     "OpenSCAD": "undef",
-    "SVG": "fill=\"none\""
+    "SVG": "fill=\"none\"",
+    "Mermaid": "flowchart LR\n    a[\" \"]"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -5136,7 +5157,8 @@ c 'orld';</code></pre>
     "PSTricks": "\\newcommand{\\first}{hello }\n\\newcommand{\\second}{world}\n\\rput(0,0){\\first\\second}",
     "POV-Ray": "#debug concat(\"hello \", \"world\", \"\\n\")",
     "OpenSCAD": "echo(str(\"hello \", \"world\"));",
-    "SVG": "<text y=\"20\">hello <tspan>world</tspan></text>"
+    "SVG": "<text y=\"20\">hello <tspan>world</tspan></text>",
+    "Mermaid": "flowchart LR\n    hello --- world"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -5310,7 +5332,8 @@ c 'orld';</code></pre>
     "PSTricks": "PSTricks",
     "POV-Ray": "POV-Ray",
     "OpenSCAD": "OpenSCAD",
-    "SVG": "SVG"
+    "SVG": "SVG",
+    "Mermaid": "Mermaid_(software)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -5767,7 +5790,8 @@ c 'orld';</code></pre>
     "PSTricks": "hello.ps, a page with the words hello world on it, set by LaTeX in Computer Modern, and the number 1 at its foot",
     "POV-Ray": "hello.png, a picture of the words hello world in white on black, in Times Roman, the letters solid and a little deeper than they are tall, lit from above and seen from straight in front",
     "OpenSCAD": "hello.stl, the words hello world as a solid thing, the letters ten units tall and two thick, in Liberation Sans, lying flat with their left end at the origin, ready to be sliced and printed",
-    "SVG": "a browser opens, with hello world in black letters, drawn as large as the window will hold"
+    "SVG": "a browser opens, with hello world in black letters, drawn as large as the window will hold",
+    "Mermaid": "hello.svg, a picture of a single box, pale lilac with a purple edge, with hello world set in the middle of it"
   };
   function printed(name) {
     var samp = document.createElement("samp");
