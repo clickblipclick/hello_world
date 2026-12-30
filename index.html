@@ -854,7 +854,8 @@ c 'orld';</code></pre>
     ["bc", "print \"hello world\\n\""],
     ["dc", "[hello world]p"],
     ["pic", "box \"hello world\""],
-    ["eqn", "\"hello world\""]
+    ["eqn", "\"hello world\""],
+    ["tbl", "hello world"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -938,7 +939,8 @@ c 'orld';</code></pre>
     "bc": "print \"hello world\\n\"\nquit",
     "dc": "[hello world]p",
     "pic": ".PS\nbox \"hello world\"\n.PE",
-    "eqn": ".EQ\n\"hello world\"\n.EN"
+    "eqn": ".EQ\n\"hello world\"\n.EN",
+    "tbl": ".TS\nl.\nhello world\n.TE"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1137,7 +1139,8 @@ c 'orld';</code></pre>
     "bc": "bc -q hello.bc",
     "dc": "dc hello.dc",
     "pic": "groff -p hello.pic > hello.ps",
-    "eqn": "groff -e -Tascii hello.eqn"
+    "eqn": "groff -e -Tascii hello.eqn",
+    "tbl": "groff -t -Tascii hello.tbl"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1291,7 +1294,8 @@ c 'orld';</code></pre>
     "bc": 1975,
     "dc": 1970,
     "pic": 1982,
-    "eqn": 1974
+    "eqn": 1974,
+    "tbl": 1975
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1552,7 +1556,8 @@ c 'orld';</code></pre>
     "bc": "Lorinda Cherry and Robert Morris, at Bell Labs in New Jersey. The lab already had dc, a desk calculator that works on numbers of any length and takes its sums in reverse Polish, the two numbers first and the sign after; it is among the oldest programs on Unix, older than C. Few people liked typing sums that way, and bc was written to stand in front of it: Cherry and Morris described the language to Yacc, Steve Johnson's new compiler-compiler, and the program that came out turned ordinary sums into dc's commands and passed them down a pipe to dc, which did the work. It went out with Version 6 Unix in 1975. Cherry went on to write eqn with Brian Kernighan, the language troff's mathematics is typed in, and Morris to design the way Unix keeps its passwords. Philip Nelson wrote GNU bc in 1991, which does without dc, and Gavin Howard wrote another in 2018, which is the one on FreeBSD, macOS and Android now",
     "dc": "Robert Morris and Lorinda Cherry, at Bell Labs in New Jersey. It is the oldest language on Unix that is still in use. Doug McIlroy, who led the department, called it the senior language of the system, and Ken Thompson remembered it as the first program to run on the lab's PDP-11 when the machine came in 1970, written in B and carried across before there was an assembler for it; the first edition of the manual, in November 1971, has a page for it. It was rewritten in C once there was a C. In 1975 the same two people wrote bc to stand in front of it, for those who would sooner type 2+3 than 2 3+, and for years bc was a compiler that turned its sums into dc and passed them down a pipe. Ken Pizzini wrote GNU dc in the 1990s, and Gavin Howard's bc of 2018 brings a dc with it, which is the one on FreeBSD, macOS and Android now",
     "pic": "Brian Kernighan, at Bell Labs in New Jersey. By the end of the 1970s troff could set words, and with eqn and tbl running ahead of it, mathematics and tables, but a drawing still had to be made by hand and pasted onto the page. Kernighan wrote pic to fill the gap, in C, with its grammar described to Yacc, and published it in the journal Software: Practice and Experience in 1982. A revised manual followed in 1984, and by then the language could reckon as well as draw, with loops, conditions and macros. Others at the lab soon stood further languages on top of it, each turning its own input into pic: grap, by Jon Bentley and Kernighan, for graphs, and chem for the diagrams of chemists. Bentley made it the chief example of his 1986 column Little Languages, which gave such things their name. James Clark wrote it afresh for the GNU project as part of groff, which came out in 1990 and is the one most people run now, and Richard Hipp, the author of SQLite, wrote a descendant called Pikchr in 2020",
-    "eqn": "Brian Kernighan and Lorinda Cherry, at Bell Labs in New Jersey, in 1974. Mathematics was the dearest thing a printer could be asked to set: it was done by hand, by the few compositors who knew how, and publishers called it penalty copy and charged for it accordingly. troff had just given the lab a typesetter that anyone could drive, and the two of them set out to let the typists who already typed the lab's papers type the mathematics in them as well, without having to know either mathematics or typesetting. So the language was made to be written the way a formula is read aloud over the telephone. They wrote it in C, with its grammar handed to Steve Johnson's new Yacc, of which it was among the first uses outside a compiler, and described it in Communications of the ACM in March 1975 as A System for Typesetting Mathematics. It was the first of the little languages that run ahead of troff, and tbl and pic took their shape from it. A twin, neqn, did what it could for nroff and a terminal. Cherry wrote bc and dc with Robert Morris in the same years. James Clark wrote it afresh for the GNU project as part of groff, which came out in 1990 and is the one most people run now"
+    "eqn": "Brian Kernighan and Lorinda Cherry, at Bell Labs in New Jersey, in 1974. Mathematics was the dearest thing a printer could be asked to set: it was done by hand, by the few compositors who knew how, and publishers called it penalty copy and charged for it accordingly. troff had just given the lab a typesetter that anyone could drive, and the two of them set out to let the typists who already typed the lab's papers type the mathematics in them as well, without having to know either mathematics or typesetting. So the language was made to be written the way a formula is read aloud over the telephone. They wrote it in C, with its grammar handed to Steve Johnson's new Yacc, of which it was among the first uses outside a compiler, and described it in Communications of the ACM in March 1975 as A System for Typesetting Mathematics. It was the first of the little languages that run ahead of troff, and tbl and pic took their shape from it. A twin, neqn, did what it could for nroff and a terminal. Cherry wrote bc and dc with Robert Morris in the same years. James Clark wrote it afresh for the GNU project as part of groff, which came out in 1990 and is the one most people run now",
+    "tbl": "Mike Lesk, at Bell Labs in New Jersey, in 1975. A table was the other thing a printer charged extra to set, after mathematics, and troff alone made hard work of one: the width of every column had to be worked out by hand and set as tab stops. eqn had shown the year before that a small language could run ahead of troff and write its requests for it, and Lesk did the same for tables: whoever types the table says only how each column is to be set, and tbl has troff measure every entry and make each column as wide as its widest. He described it in a Bell Labs report of 1976, Tbl: A Program to Format Tables, and revised it for Version 7 Unix in 1979. Lesk wrote a good deal else of early Unix: the ms macros that most of the lab's papers were typed with, lex, which he wrote with Eric Schmidt, and uucp, which carried files and mail between machines over the telephone. James Clark wrote it afresh for the GNU project as part of groff, which came out in 1990 and is the one most people run now"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1751,7 +1756,8 @@ c 'orld';</code></pre>
     "bc": "a calculator with a programming language round it, for numbers of any size. A sum typed on a line is worked out and printed, so 2^100 gives all thirty-one digits of its answer and not a rounded one. A variable called scale says how many digits to keep after the decimal point, and it starts at nought, so 1/3 is 0 until scale is set. Two more, ibase and obase, set the base numbers are read in and written in, which makes it a quick way to turn decimal into hexadecimal or binary. Around the sums there is a small language that looks like C: if, while and for, braces, ++ and +=, arrays, and functions made with define. Started with -l it loads a library of mathematics with one-letter names, s for sine, c for cosine, a for arctangent, l for the logarithm and e for the exponential, and sets scale to 20, so that 4*a(1) prints pi",
     "dc": "a desk calculator that works in reverse Polish on numbers of any length. A number typed is pushed onto a stack, and a sign takes the top two off and puts the answer back, so 2 3+ leaves 5, and brackets are never needed since the order of the keys is the order of the work. Nothing is shown until it is asked for: p prints the top of the stack and f the whole of it. Nearly every command is a single character, and spaces matter only between two numbers. k sets how many digits are kept after the decimal point, which is none to begin with, and i and o set the base numbers are read in and written in. Anything between square brackets is a string, and x runs a string as commands, which is all the programming there is: a string kept in a register is a macro, and a macro that calls itself is a loop",
     "pic": "a language for drawing pictures to be set by troff, written much as the drawing would be described aloud. A line names a shape, box, circle, ellipse, line, arrow or arc, and each is placed where the last one ended, moving to the right until up, down or left is said; so box; arrow; box draws two boxes with an arrow from one to the other. A string in quotes after a shape is set at its middle, and a string alone is set where it falls. A shape can be given a label, which must begin with a capital, and later ones placed by it and by its compass points, as in arrow from A.e to B.w. Sizes are in inches, and a box is three quarters of one wide and half of one high unless it is told otherwise. The picture goes between a line of .PS and a line of .PE, and pic turns what is between them into troff's drawing requests and passes every other line through untouched",
-    "eqn": "a language for setting mathematics with troff, written much as a formula would be read aloud. x sup 2 raises the 2 and a sub i lowers the i; a over b sets one above the other with a line between, sqrt x draws the root sign, and sum from i=1 to n puts the limits under and over the sign. Greek letters are spelled out, alpha and pi, and so are inf for infinity and times for the cross. Spaces only keep the words apart and none reach the page, so a tilde asks for one; braces hold together what is to be taken as one thing. Letters come out in italic and digits upright, as mathematics is printed, and whatever is put between double quotes is set as it was typed, spaces and all. The equation goes between a line of .EQ and a line of .EN, and eqn turns what is between them into troff's requests and passes every other line through untouched"
+    "eqn": "a language for setting mathematics with troff, written much as a formula would be read aloud. x sup 2 raises the 2 and a sub i lowers the i; a over b sets one above the other with a line between, sqrt x draws the root sign, and sum from i=1 to n puts the limits under and over the sign. Greek letters are spelled out, alpha and pi, and so are inf for infinity and times for the cross. Spaces only keep the words apart and none reach the page, so a tilde asks for one; braces hold together what is to be taken as one thing. Letters come out in italic and digits upright, as mathematics is printed, and whatever is put between double quotes is set as it was typed, spaces and all. The equation goes between a line of .EQ and a line of .EN, and eqn turns what is between them into troff's requests and passes every other line through untouched",
+    "tbl": "a language for setting tables with troff. The table goes between a line of .TS and a line of .TE. First come the options, if there are any, ended by a semicolon: box draws a frame round the table, allbox rules off every entry, center sets it in the middle of the page, and tab says what character parts the entries where a tab would. Then the format, ended by a full stop, with a letter for each column: l sets an entry to the left, r to the right and c in the centre, n lines numbers up on their decimal points, and s lets the entry before it spread across. The last line of the format serves for every row that is left. Then the rows, one to a line, with the entries parted by tabs. A line holding only an underscore draws a rule across, an entry too long for one line goes between T{ and T}, and tbl turns the whole into troff's requests and passes every other line through untouched"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1950,7 +1956,8 @@ c 'orld';</code></pre>
     "bc": "shell scripts, wherever a sum is needed that the shell cannot do, since the shell knows only whole numbers: echo \"scale=2; 10/3\" | bc is the usual shape of it. It is in every Unix and is one of the commands the POSIX standard requires. The Linux kernel cannot be built without it, since a short bc script works out the constants for converting between ticks of the clock and seconds. People also use it as the calculator in the terminal, and time it working out some thousands of digits of pi as a rough test of how fast a machine is",
     "dc": "every Unix since the first, though POSIX left it out and kept bc, so a few Linux systems now come without it. Shell scripts use it for sums and for turning numbers from one base to another, as in echo 16o 255p | dc, which prints FF. Its other life is as a puzzle: because a macro is a string and a string can be run, very short and very unreadable programs can be written in it, and the best known is a few lines of Perl from the 1990s that did RSA encryption by handing the arithmetic to dc, which people printed on T-shirts and in their email signatures in protest when American law counted such programs as munitions",
     "pic": "the figures in the papers and books that came out of Bell Labs in the 1980s, The AWK Programming Language among them, and in W. Richard Stevens's books on Unix and on networks, whose diagrams of packets and protocols were drawn with it. It is in groff, and so on nearly every Linux system and Mac, where a manual page now and then carries a small diagram. Dwight Aplevich's dpic turns the same language into TikZ, SVG and PostScript, and is used with the Circuit_macros package to draw electrical circuits for LaTeX. The syntax diagrams in SQLite's documentation are drawn with Pikchr, which is also built into the Fossil version control system so that a picture can be typed straight into a wiki page",
-    "eqn": "the papers and books that came out of Bell Labs from the middle of the 1970s, and for a few years most of the mathematics that was typeset by a computer anywhere. It went out with Unix, and then in the Documenter's Workbench that AT&T sold. It is in groff, and so on nearly every Linux system and Mac, where a manual page now and then carries a formula. Donald Knuth looked at it when he came to design TeX, and the over that TeX uses for a fraction is eqn's word; nearly all mathematics is typed in TeX's way now, and eqn is met mostly in manual pages and in documents kept from its own time. GNU's eqn can also write an equation out as MathML, for a web page"
+    "eqn": "the papers and books that came out of Bell Labs from the middle of the 1970s, and for a few years most of the mathematics that was typeset by a computer anywhere. It went out with Unix, and then in the Documenter's Workbench that AT&T sold. It is in groff, and so on nearly every Linux system and Mac, where a manual page now and then carries a formula. Donald Knuth looked at it when he came to design TeX, and the over that TeX uses for a fraction is eqn's word; nearly all mathematics is typed in TeX's way now, and eqn is met mostly in manual pages and in documents kept from its own time. GNU's eqn can also write an equation out as MathML, for a web page",
+    "tbl": "the manual pages of Unix and Linux, wherever one has a table in it: a page that needs tbl says so with a first line of '\\\" t, and the man command runs tbl before the formatter. mandoc, the newer program that reads manual pages on the BSDs, has a tbl of its own built in. Before that it set the tables in the papers and books that came out of Bell Labs, and it went out with Unix and then in the Documenter's Workbench that AT&T sold. It is in groff, and so on nearly every Linux system and Mac. Its way of saying a column, with one letter for left, right or centre, is the way LaTeX's tabular says it too"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2149,7 +2156,8 @@ c 'orld';</code></pre>
     "bc": "basic calculator, as it is usually told, though its manual has never said so and calls it an arbitrary-precision arithmetic language; the dc underneath it is the desk calculator. It is written without capitals, as the command is typed, and said as its two letters",
     "dc": "desk calculator, after the mechanical and then electronic machines that sat on desks and did sums, some of which, Hewlett-Packard's among them, were worked in reverse Polish too. The notation is named for Jan Łukasiewicz, the Polish logician who in the 1920s wrote the sign before its two numbers so as to do without brackets; putting it after them is his idea reversed. It is written without capitals, as the command is typed, and said as its two letters",
     "pic": "picture, cut short, and said pick. Kernighan's paper wrote it in capitals, PIC; it is now mostly written small, as the command is typed. The two lines that fence a picture off, .PS and .PE, stand for picture start and picture end, and are made to look like troff macros so that troff can skip over them if pic has not been run. Its files often end in .pic",
-    "eqn": "equation, cut short. The two lines that fence an equation off, .EQ and .EN, are made to look like troff macros so that a macro package can say what is to be done about them, centring the equation or numbering it, and so that troff passes over them if there is no such package. It is written without capitals, as the command is typed"
+    "eqn": "equation, cut short. The two lines that fence an equation off, .EQ and .EN, are made to look like troff macros so that a macro package can say what is to be done about them, centring the equation or numbering it, and so that troff passes over them if there is no such package. It is written without capitals, as the command is typed",
+    "tbl": "table, with the vowels left out, as Unix liked its names. The two lines that fence a table off, .TS and .TE, stand for table start and table end, and are made to look like troff macros so that a macro package can say what is to be done about them, keeping the table on one page or setting its heading again at the top of the next. It is written without capitals, as the command is typed, though Lesk's paper gave it one"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2348,7 +2356,8 @@ c 'orld';</code></pre>
     "bc": "a language with one type, the number, kept in decimal to as many digits as it needs, and interpreted. An expression on a line of its own is printed, and an assignment is not. A variable that was never set is 0, and an array needs no declaring and holds whatever numbers are put in it. In the first bc every name was a single lower-case letter, as in dc beneath it; longer names are among the things GNU added. A function takes numbers and gives one back. A string can be printed and nothing else: it cannot be kept in a variable, joined, measured or handed to a function, so the greeting here greets a number, the shout is typed in capitals by hand, and length counts the digits of a number as long as hello world. A string on a line of its own is printed just as it stands, with no new line after it; print, which knows \\n, is GNU's, as are else and read(), which stops and waits for a number to be typed. Howard's bc has all of them too",
     "dc": "a stack language with two types, the number and the string, and interpreted a character at a time. A number is kept in decimal to as many digits as it needs; a negative one is typed with an underscore, _5, since the minus sign is the command to subtract. Besides the stack there are registers, each named by one character: sn takes the top of the stack and keeps it in n, and ln puts a copy back. Every register is a stack of its own as well, and an array, filled with : and read with ;. A test takes the top two numbers off and runs the macro in a register if it holds: 9<b runs b when 9 is less than the number under it, and !< turns the test round, which is as near as it comes to else. A string can be printed, run, kept and measured, and nothing more, so the shout here is typed in capitals by hand and the two halves of the greeting are printed one after the other and not joined. ? reads a line and runs it as dc, so a number can be typed as it is and a name has to be typed in square brackets. The # comment is newer than the rest, and is in GNU's dc and the BSDs'",
     "pic": "a little language, turned by a preprocessor into requests for troff. It has one kind of variable, the number, kept in floating point, and one that was never set is a mistake and not a nought. A string cannot be kept in a variable, though sprintf will set a number into one. define makes a macro, whose body is pasted in wherever its name appears, with $1 and $2 standing for what it was handed; that is as near as it comes to a function, and a macro holding three numbers is as near as it comes to a list. print writes a line to the standard error while the picture is being worked out, and puts nothing on the page; it is used here so that there is something to read. for and if came with the revised pic, and the first had neither. Nothing puts a string in capitals or measures one, since pic never learns how wide its words will be: troff sets them afterwards. So the shout is typed in capitals by hand, and the measuring and the asking are handed to the shell with sh, whose output goes into the page; groff will not run sh unless it is started with -U, for unsafe. The nearest thing to nothing is an empty string, which is set where it falls and leaves no mark",
-    "eqn": "a little language, turned by a preprocessor into requests for troff, and one that draws and never reckons: it has no numbers, only marks to be set, so 6 times 7 puts a 6, a cross and a 7 on the page and the 42 must be typed by whoever knows it. define gives a name to a piece of text, between any two marks that match, and the text is pasted in wherever the name appears; that is all the remembering there is. In GNU's eqn a name followed by brackets hands things in as $1 and $2, which Kernighan and Cherry's did not do. There is no loop and no test. The nearest things are those of mathematics itself, and they are what is shown here: the sum sign, which states a count from 1 to 3 and leaves the adding to the reader, and a brace with two cases piled beside it, which sets a choice down and does not make it. Nothing puts a string in capitals, so the shout is typed in them by hand. Nothing measures one either, since eqn never learns what its marks will look like, but a line outside the equation goes straight to troff, which can, and a backslash inside the equation is left for troff as well; so groff's .length does the counting and the equation sets the answer. It cannot ask a question: include, which is GNU's, reads the name from a file instead. A comment is troff's too, and has to stand outside the equation. Two things written side by side are set side by side, which is all joining is, and an empty pair of quotes sets nothing at all"
+    "eqn": "a little language, turned by a preprocessor into requests for troff, and one that draws and never reckons: it has no numbers, only marks to be set, so 6 times 7 puts a 6, a cross and a 7 on the page and the 42 must be typed by whoever knows it. define gives a name to a piece of text, between any two marks that match, and the text is pasted in wherever the name appears; that is all the remembering there is. In GNU's eqn a name followed by brackets hands things in as $1 and $2, which Kernighan and Cherry's did not do. There is no loop and no test. The nearest things are those of mathematics itself, and they are what is shown here: the sum sign, which states a count from 1 to 3 and leaves the adding to the reader, and a brace with two cases piled beside it, which sets a choice down and does not make it. Nothing puts a string in capitals, so the shout is typed in them by hand. Nothing measures one either, since eqn never learns what its marks will look like, but a line outside the equation goes straight to troff, which can, and a backslash inside the equation is left for troff as well; so groff's .length does the counting and the equation sets the answer. It cannot ask a question: include, which is GNU's, reads the name from a file instead. A comment is troff's too, and has to stand outside the equation. Two things written side by side are set side by side, which is all joining is, and an empty pair of quotes sets nothing at all",
+    "tbl": "a little language, turned by a preprocessor into requests for troff, and one that lays out and never reckons. It has no variables, no test and no function: there is a format and there are rows. The nearest thing to a loop is the last line of the format, which is used again for every row that is left, and the nearest to a list is a row itself. But a line that begins with a dot is passed to troff untouched, and a backslash inside an entry is left for troff as well, so whatever troff can do can be done in the middle of a table, and that is what is shown here: troff keeps the number, makes the choice, does the sum and counts the letters, and the table sets the answer. The greeting is a troff string, which in groff can be handed things as $1 and $2. Nothing puts a string in capitals, so the shout is typed in them by hand. It cannot ask a question: groff started with -dname=world sets the string before the table is read. A comment is troff's too. An entry with nothing between its tabs is set as nothing, and a column takes a number after its letter to say how many ens to leave before the next, three unless told, so r1 sets two entries a single space apart, which is all joining is"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2525,7 +2534,8 @@ c 'orld';</code></pre>
     "TeX": ["troff", "eqn"],
     "bc": ["C", "dc"],
     "pic": ["troff"],
-    "eqn": ["troff"]
+    "eqn": ["troff"],
+    "tbl": ["troff"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2684,7 +2694,8 @@ c 'orld';</code></pre>
     "bc": "/* like this */",
     "dc": "# like this",
     "pic": "# like this",
-    "eqn": ".\\\" like this"
+    "eqn": ".\\\" like this",
+    "tbl": ".\\\" like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2883,7 +2894,8 @@ c 'orld';</code></pre>
     "bc": "for (i = 1; i <= 3; i++) i",
     "dc": "1[p1+d4>a]dsax",
     "pic": "for i = 1 to 3 do { print i }",
-    "eqn": "sum from i=1 to 3 i"
+    "eqn": "sum from i=1 to 3 i",
+    "tbl": "l.\n1\n2\n3"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3082,7 +3094,8 @@ c 'orld';</code></pre>
     "bc": "define greet(n) {\n  \"hello number \"\n  return (n)\n}\ngreet(1)",
     "dc": "[[hello ]Pp]sg\n[world]lgx",
     "pic": "define greet { print \"hello $1\" }\ngreet(world)",
-    "eqn": "define greet % \"hello \" $1 %\ngreet(world)"
+    "eqn": "define greet % \"hello \" $1 %\ngreet(world)",
+    "tbl": ".ds greet hello \\\\$1\n\\*[greet world]"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3281,7 +3294,8 @@ c 'orld';</code></pre>
     "bc": "n = 10",
     "dc": "10sn",
     "pic": "n = 10",
-    "eqn": "define n % 10 %"
+    "eqn": "define n % 10 %",
+    "tbl": ".nr n 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3480,7 +3494,8 @@ c 'orld';</code></pre>
     "bc": "xs[0] = 1; xs[1] = 2; xs[2] = 3",
     "dc": "1 0:x 2 1:x 3 2:x",
     "pic": "define xs { 1, 2, 3 }",
-    "eqn": "define xs % 1 , 2 , 3 %"
+    "eqn": "define xs % 1 , 2 , 3 %",
+    "tbl": "tab(,);\nl l l.\n1,2,3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3679,7 +3694,8 @@ c 'orld';</code></pre>
     "bc": "if (n > 9) print \"big\\n\" else print \"small\\n\"",
     "dc": "[[big]p]sb [[small]p]ss\nln 9<b ln 9!<s",
     "pic": "if n > 9 then { print \"big\" } else { print \"small\" }",
-    "eqn": "left { lpile { \"big\" ~~ n > 9 above \"small\" ~~ n <= 9 }"
+    "eqn": "left { lpile { \"big\" ~~ n > 9 above \"small\" ~~ n <= 9 }",
+    "tbl": ".ie \\nn>9 .ds s big\n.el .ds s small\n\\*s"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3878,7 +3894,8 @@ c 'orld';</code></pre>
     "bc": "print \"HELLO WORLD\\n\"",
     "dc": "[HELLO WORLD]p",
     "pic": "print \"HELLO WORLD\"",
-    "eqn": "\"HELLO WORLD\""
+    "eqn": "\"HELLO WORLD\"",
+    "tbl": "HELLO WORLD"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4077,7 +4094,8 @@ c 'orld';</code></pre>
     "bc": "6 * 7",
     "dc": "6 7*p",
     "pic": "print 6 * 7",
-    "eqn": "6 times 7 = 42"
+    "eqn": "6 times 7 = 42",
+    "tbl": ".nr x 6*7\n\\nx"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4276,7 +4294,8 @@ c 'orld';</code></pre>
     "bc": "length(12345678901)",
     "dc": "[hello world]Zp",
     "pic": "sh { printf \"hello world\" | wc -c }",
-    "eqn": ".length n hello world\n.EQ\n\\nn\n.EN"
+    "eqn": ".length n hello world\n.EQ\n\\nn\n.EN",
+    "tbl": ".length n hello world\n\\nn"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4475,7 +4494,8 @@ c 'orld';</code></pre>
     "bc": "print \"hello \"\nread()",
     "dc": "[hello ]P?p",
     "pic": "sh { read name; echo hello $name }",
-    "eqn": "\"hello \" include \"name.eqn\""
+    "eqn": "\"hello \" include \"name.eqn\"",
+    "tbl": "hello \\*[name]"
   };
   var nones = {
     "Python": "None",
@@ -4674,7 +4694,8 @@ c 'orld';</code></pre>
     "bc": "0",
     "dc": "[]",
     "pic": "\"\"",
-    "eqn": "\"\""
+    "eqn": "\"\"",
+    "tbl": "1,,3"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4873,7 +4894,8 @@ c 'orld';</code></pre>
     "bc": "print \"hello \", \"world\\n\"",
     "dc": "[hello ]P[world]p",
     "pic": "print \"hello \" \"world\"",
-    "eqn": "\"hello \" \"world\""
+    "eqn": "\"hello \" \"world\"",
+    "tbl": "tab(,);\nr1 l.\nhello,world"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -5035,7 +5057,8 @@ c 'orld';</code></pre>
     "bc": "Bc_(programming_language)",
     "dc": "Dc_(computer_program)",
     "pic": "PIC_(markup_language)",
-    "eqn": "Eqn_(software)"
+    "eqn": "Eqn_(software)",
+    "tbl": "Tbl"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -5481,7 +5504,8 @@ c 'orld';</code></pre>
     "LaTeX": "hello.pdf, a single page that says hello world, with a 1 at its foot",
     "troff": "hello world, and under it sixty-five empty lines, to fill out a page of sixty-six",
     "pic": "hello.ps, a single page with a box drawn at its top and hello world set in the middle of it",
-    "eqn": "hello world, underlined, which is what a terminal does where a typesetter would use italic, and under it sixty-five empty lines, to fill out a page of sixty-six"
+    "eqn": "hello world, underlined, which is what a terminal does where a typesetter would use italic, and under it sixty-five empty lines, to fill out a page of sixty-six",
+    "tbl": "hello world, and under it sixty-five empty lines, to fill out a page of sixty-six"
   };
   function printed(name) {
     var samp = document.createElement("samp");
