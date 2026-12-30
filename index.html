@@ -868,7 +868,8 @@ c 'orld';</code></pre>
     ["OpenSCAD", "text(\"hello world\");"],
     ["SVG", "<text y=\"20\">hello world</text>"],
     ["Mermaid", "hello[hello world]"],
-    ["PlantUML", "Bob -> Alice : hello world"]
+    ["PlantUML", "Bob -> Alice : hello world"],
+    ["Markdown", "# hello world"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1178,7 +1179,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "openscad -o hello.stl hello.scad",
     "SVG": "open hello.svg",
     "Mermaid": "mmdc -i hello.mmd -o hello.svg",
-    "PlantUML": "java -jar plantuml.jar hello.puml"
+    "PlantUML": "java -jar plantuml.jar hello.puml",
+    "Markdown": "perl Markdown.pl hello.md"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1346,7 +1348,8 @@ c 'orld';</code></pre>
     "OpenSCAD": 2010,
     "SVG": 2001,
     "Mermaid": 2014,
-    "PlantUML": 2009
+    "PlantUML": 2009,
+    "Markdown": 2004
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1621,7 +1624,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "Claire Wolf and Marius Kintel, at Metalab, the hackerspace in Vienna. Wolf, who wrote under the name Clifford then and went on to write Yosys, the free tool for turning Verilog into circuits, began it in 2009. Home 3D printers had just become a thing people could build, the RepRap first among them, and there was no free program for designing a part that a programmer would care to use. So the part was to be written down as a program, kept in a file of plain text, and worked out afresh each time. The hard geometry was left to two libraries already written, CGAL for the exact solid and OpenCSG for a quick look at it. The first release was in 2010. Kintel has kept it ever since, with many other hands; the last numbered release is 2021.01, and the builds made since can use a newer library, Manifold, which does in seconds what used to take minutes",
     "SVG": "the SVG Working Group of the World Wide Web Consortium, set up in 1998 with Chris Lilley in the chair. The web then had pictures made only of dots, and anything drawn in lines needed a plug-in, Flash most often. In the spring of 1998 two rival proposals reached the consortium within weeks of each other: PGML, from Adobe, IBM, Netscape and Sun, which was PostScript's way of drawing written out as XML, and VML, from Microsoft, Macromedia and others, which Internet Explorer 5 went on to ship. The group took neither and wrote a new language with something of each. Jon Ferraiolo of Adobe edited it, the first draft came out in February 1999, and SVG 1.0 was made a recommendation in September 2001. For years most people could see it only through a plug-in from Adobe. Opera and Firefox drew it for themselves from 2005, Safari followed in 2007, and Internet Explorer held out until version 9 in 2011. SVG 2 has been a candidate recommendation since 2016 and is not finished yet",
     "Mermaid": "Knut Sveidqvist, a Swedish programmer, in 2014. He has said that what set him off was a Visio file that was lost, so that a diagram had to be drawn again from nothing before it could be changed, and that documents with pictures in them were always out of date because the pictures were so much trouble to alter. Markdown had shown that a document could be plain text, pleasant to read as it was typed, and he wanted diagrams written the same way and kept beside the code they described. He wrote it in JavaScript, to run in the page that shows the diagram, and began with two kinds, flowcharts and sequence diagrams. The grammar for the second came from the js-sequence-diagrams project, and the placing of the boxes was left to dagre, a JavaScript library that lays a graph out by the method the makers of dot had published. Tyler Long joined him in keeping it up in 2017, and many others since. In 2019 it won the JS Open Source Award for the most exciting use of technology, and in 2022 Sveidqvist founded a company, Mermaid Chart, to carry it on",
-    "PlantUML": "Arnaud Roques, a French programmer, who put out the first version in April 2009. UML diagrams were then mostly drawn with a mouse, in heavy tools that kept them in files of their own, and he wanted to type one as quickly as a sentence and keep it with the code. He wrote it in Java and began with sequence diagrams, the kind where a line such as Bob -> Alice : hello is nearly the whole of it, and those PlantUML lays out for itself. For class diagrams and the others, where boxes have to be placed and arrows found a way between them, it writes DOT and hands the work to Graphviz, which had to be installed beside it. Roques later translated dot from C into Java, called the result Smetana, and put it inside, so that the one jar file can now do without. He has gone on writing it ever since, with a new release every few weeks, and it is free under the GPL, with builds under gentler licences for those who need them"
+    "PlantUML": "Arnaud Roques, a French programmer, who put out the first version in April 2009. UML diagrams were then mostly drawn with a mouse, in heavy tools that kept them in files of their own, and he wanted to type one as quickly as a sentence and keep it with the code. He wrote it in Java and began with sequence diagrams, the kind where a line such as Bob -> Alice : hello is nearly the whole of it, and those PlantUML lays out for itself. For class diagrams and the others, where boxes have to be placed and arrows found a way between them, it writes DOT and hands the work to Graphviz, which had to be installed beside it. Roques later translated dot from C into Java, called the result Smetana, and put it inside, so that the one jar file can now do without. He has gone on writing it ever since, with a new release every few weeks, and it is free under the GPL, with builds under gentler licences for those who need them",
+    "Markdown": "John Gruber, who writes Daring Fireball, a site about Apple, from Philadelphia, with the help of Aaron Swartz, who was seventeen. Gruber wanted to write for the web without typing HTML, whose tags got between him and his sentences, and he wanted what he typed to be fit to read as it stood. People writing plain text email had long had ways of marking things, asterisks round a word to stress it, a row of hyphens under a title, a greater-than sign before a line quoted from someone else, and he took those as he found them. Setext, Textile and reStructuredText had been there before him, and the number signs before a heading came from atx, a format of Swartz's own. He put it out in 2004 as a description of the syntax and a program in Perl, Markdown.pl, that turned it into HTML, and version 1.0.1, in December of that year, is the last he released. The description left a good deal unsaid and the programs that followed each filled the gaps differently, so in 2014 John MacFarlane, a professor of philosophy at Berkeley and the author of pandoc, with Jeff Atwood and people from GitHub, Reddit and Stack Exchange, wrote an exact one. They announced it as Standard Markdown, Gruber objected to the name, and it has been CommonMark since"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1834,7 +1838,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "a language for describing solid things, mostly things to be printed. Nothing is drawn with a mouse: the file says what the thing is made of, and the program works out its shape. cube, sphere and cylinder are the solids to start from, and union, difference and intersection add them together and cut one from another, so a box with a hole in it is a cube less a cylinder. translate, rotate and scale are written before the thing they move, and work on whatever follows, up to the semicolon or the closing brace. Flat shapes, circle, square and polygon, are made solid by linear_extrude, which pulls them upward, or rotate_extrude, which spins them round an axis. hull stretches a skin over several shapes at once. text, used here, makes flat letters, and the full program pulls them up two units so that there is something to print. Lengths have no unit, and printers take them for millimetres. A quick preview shows the thing at once, a full render works it out exactly, and the result is written to an STL file, a skin of triangles, to be sliced for the printer",
     "SVG": "not a programming language, but the one in which a picture made of lines is written down for the web. A photograph is kept as a grid of dots; an SVG file says what was drawn, a circle here with this radius, a path from this point to that, and whatever shows it draws it afresh at the size wanted, so it is as sharp on a billboard as on a phone. It is XML, tags in angle brackets like those of HTML. rect, circle, ellipse, line, polygon and text are the simple things, and path is the one that can draw anything: its d attribute is a small language of its own, M to move the pen, L for a straight line, C for a curve, Z to close the shape. fill says what colour a shape is inside and stroke what its outline is. g gathers things into a group, transform moves, turns and scales them, and viewBox says which part of the plane the picture shows. text, used here, sets its words with their baseline at y, so one left at y nought sits just above the top edge, out of sight, and that is why the hello here is moved down",
     "Mermaid": "a language for describing diagrams in a few lines of plain text, which leaves the drawing of them to a program in the browser. The first line says which kind of diagram follows, and each kind is a small language of its own. flowchart LR is a flowchart running from left to right, and TD one running from the top down. In it a node is a name, with its words after it in brackets whose shape is the shape drawn: square brackets for a box, round for rounded corners, braces for a diamond. An arrow is typed as it looks, a --> b, and words between upright bars sit on it. sequenceDiagram draws who sends what to whom down a page, classDiagram the classes of a program, stateDiagram the states of a machine, erDiagram the tables of a database, gantt a plan against the calendar, pie a pie chart, and gitGraph the branches of a repository. Nothing says where anything goes, and that is the point of it: a diagram can be changed by changing a line, and compared with the one before it as text is",
-    "PlantUML": "a language for describing diagrams in plain text, most of them the diagrams of UML, which leaves the drawing to a program written in Java. A diagram sits between @startuml and @enduml, and what kind it is is told from what is written there. Bob -> Alice : hello is a sequence diagram: the two are drawn as boxes with a line running down from each, and the message as an arrow between the lines, with --> for the dotted arrow of an answer. class Car makes a class, and Vehicle <|-- Car says a car is a kind of vehicle, the arrow being typed as its hollow head looks. (*) --> or :step; begins an activity, the flowchart of UML, [*] --> Idle a machine of states, and actor, usecase, component and node draw the stick men, ovals and boxes of the rest. It has grown well beyond UML: @startgantt is a plan against the calendar, @startmindmap a mind map, @startjson a picture of a piece of JSON, and @startsalt a sketch of a window with its buttons. skinparam and !theme change the look, and lines beginning with ! are spoken to a preprocessor, which is a small programming language in itself"
+    "PlantUML": "a language for describing diagrams in plain text, most of them the diagrams of UML, which leaves the drawing to a program written in Java. A diagram sits between @startuml and @enduml, and what kind it is is told from what is written there. Bob -> Alice : hello is a sequence diagram: the two are drawn as boxes with a line running down from each, and the message as an arrow between the lines, with --> for the dotted arrow of an answer. class Car makes a class, and Vehicle <|-- Car says a car is a kind of vehicle, the arrow being typed as its hollow head looks. (*) --> or :step; begins an activity, the flowchart of UML, [*] --> Idle a machine of states, and actor, usecase, component and node draw the stick men, ovals and boxes of the rest. It has grown well beyond UML: @startgantt is a plan against the calendar, @startmindmap a mind map, @startjson a picture of a piece of JSON, and @startsalt a sketch of a window with its buttons. skinparam and !theme change the look, and lines beginning with ! are spoken to a preprocessor, which is a small programming language in itself",
+    "Markdown": "not a programming language, but a way of typing a document as plain text so that it reads well as it is and can be turned into HTML. A line beginning with a number sign is a heading, and two number signs a smaller one. A blank line parts one paragraph from the next. One asterisk each side of a word makes it emphasised, which is drawn as italic, and two make it strong, which is drawn as bold. A line beginning with a hyphen or an asterisk is an item in a list, and one beginning with a number and a full stop an item in a numbered one. A greater-than sign begins a quotation, as it does in email. A link is its words in square brackets and its address in round ones after them, and an exclamation mark in front makes it a picture. Words between backticks are code, set as they are typed, and so is a block of lines set in by four spaces. Whatever it has no mark for is written as HTML, which passes through untouched. Tables, footnotes, crossed-out words, boxes to tick and blocks of code fenced off by three backticks are not Gruber's: they were added by the programs that came after, and not all of them agree"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2047,7 +2052,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "the parts of home 3D printers, and what is printed on them. The RepRap machines were soon designed in it, Josef Pr\u016f\u0161a's Mendel and i3 among them, so that a printer's own brackets and gears were programs anyone could change and print again. Thingiverse built its Customizer on it in 2013: a design written in OpenSCAD is shown with a box to fill in for each of its numbers, and people who have never seen the code make a case for their own phone or a nameplate with their own name. Libraries have grown up round it, MCAD first, then BOSL2 with its screws, gears and rounded corners, and NopSCADlib, in which whole machines are written. FreeCAD reads its files. OpenJSCAD does the same thing in JavaScript, SolidPython writes OpenSCAD from Python, and ImplicitCAD reads much the same language in Haskell",
     "SVG": "the icons, logos and charts of the web, which have to be sharp on every screen. Wikipedia keeps its flags, maps and diagrams in it. Inkscape, the free drawing program begun in 2003, uses it as its own format, and Illustrator and Figma write it out. D3, Mike Bostock's library of 2011, draws its charts by building SVG in the page, and Graphviz, gnuplot and Matplotlib will all write a figure as one; the DOT example here makes one. The coloured badges at the top of a project's page on GitHub are SVG, and so is the icon in this page's tab. It has gone beyond screens: laser cutters, pen plotters and the craft machines that cut vinyl and card follow its paths with a beam, a pen or a blade",
     "Mermaid": "the READMEs, issues and pull requests of GitHub, which since February 2022 has drawn any block of Markdown marked mermaid as a diagram. GitLab had done so since 2017, and Azure DevOps, Notion and Obsidian do the same. Docusaurus, MkDocs and most of the other tools that turn Markdown into a site of documentation will draw it, and so will Jupyter. It is what diagrams as code most often means now, where PlantUML, which is older and hands its work to dot, was before it. It is also the language the chat assistants reach for when they are asked to draw how something works, since they can write text and cannot hold a pen",
-    "PlantUML": "the documents of people who write software, wherever UML is still drawn. There are plug-ins that draw it inside Confluence, Word, Eclipse, IntelliJ and Visual Studio Code, and Doxygen, Sphinx and Asciidoctor will draw one found in what they are given. GitLab draws a block of Markdown marked plantuml if whoever runs it has set up a server, and Kroki draws it for anyone. C4-PlantUML, a library of its macros, is the usual way of drawing Simon Brown's C4 pictures of how a system is put together. The server at plantuml.com keeps nothing: a diagram's whole text is squeezed and written into the address of its picture, so a link is the diagram. It was what diagrams as code meant for ten years, until Mermaid, which needs no Java and no server, took most of the Markdown"
+    "PlantUML": "the documents of people who write software, wherever UML is still drawn. There are plug-ins that draw it inside Confluence, Word, Eclipse, IntelliJ and Visual Studio Code, and Doxygen, Sphinx and Asciidoctor will draw one found in what they are given. GitLab draws a block of Markdown marked plantuml if whoever runs it has set up a server, and Kroki draws it for anyone. C4-PlantUML, a library of its macros, is the usual way of drawing Simon Brown's C4 pictures of how a system is put together. The server at plantuml.com keeps nothing: a diagram's whole text is squeezed and written into the address of its picture, so a link is the diagram. It was what diagrams as code meant for ten years, until Mermaid, which needs no Java and no server, took most of the Markdown",
+    "Markdown": "nearly everything written about software, and a good deal that is not. GitHub has drawn a file called README.md on the front of a project since it opened in 2008, and its issues, pull requests and comments are written in it, in a dialect of its own with tables and boxes to tick. Stack Overflow took it for questions and answers the same year, and Reddit and Discord each take a cut of it. Jekyll, Hugo and the other programs that build a site from a folder of text files read it, and so do the tools that build documentation, MkDocs and Docusaurus among them. The words between the code in a Jupyter notebook are Markdown, R Markdown and Quarto weave it with the results of programs, and pandoc turns it into Word, LaTeX, EPUB and some forty other things. Obsidian, Bear and many other note-taking programs keep their notes in it. It is also what the chat assistants write their answers in, which is why an answer pasted somewhere else is so often full of asterisks"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2260,7 +2266,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "open, because it is free software under the GPL, and SCAD, which is commonly read as solid CAD; the program's own description of itself is The Programmers Solid 3D CAD Modeller. CAD is computer-aided design. The S is said as a letter by some and run into the rest by others. A design is kept in a file ending in .scad, and the command is openscad",
     "SVG": "Scalable Vector Graphics. A vector graphic is one kept as shapes and not as dots, and it is scalable because the shapes can be drawn again at any size without blurring. It is said as its three letters. A picture is kept in a file ending in .svg, or .svgz when it has been squeezed with gzip, and it can also be written straight into an HTML page, between svg tags",
     "Mermaid": "by the story usually told, The Little Mermaid, which Knut Sveidqvist's children were watching when he began on it. The library is called Mermaid.js as often as Mermaid. A diagram is kept in a file ending in .mmd or .mermaid, but far more are typed straight into Markdown, in a fenced block marked mermaid. mmdc, the command here, is the Mermaid CLI, and since Mermaid has to ask a browser how wide its words are, it starts a copy of Chromium with no window to do the drawing",
-    "PlantUML": "UML with Plant set in front of it, for which no reason is usually given. UML is the Unified Modeling Language, the set of diagrams for describing software that Grady Booch, James Rumbaugh and Ivar Jacobson put together at Rational from their three rival methods, and that the Object Management Group made a standard in 1997. A diagram is kept in a file ending in .puml, .plantuml or .pu, with .iuml for one meant to be included in others. plantuml.jar is the whole program, and it writes a PNG beside the file unless told otherwise: -tsvg asks for SVG, and -ttxt for a diagram drawn in the characters of a typewriter"
+    "PlantUML": "UML with Plant set in front of it, for which no reason is usually given. UML is the Unified Modeling Language, the set of diagrams for describing software that Grady Booch, James Rumbaugh and Ivar Jacobson put together at Rational from their three rival methods, and that the Object Management Group made a standard in 1997. A diagram is kept in a file ending in .puml, .plantuml or .pu, with .iuml for one meant to be included in others. plantuml.jar is the whole program, and it writes a PNG beside the file unless told otherwise: -tsvg asks for SVG, and -ttxt for a diagram drawn in the characters of a typewriter",
+    "Markdown": "a play on markup. To mark a text up is to write on it the instructions for setting it, as an editor once did in pencil and as the tags of HTML do, and this was to be markup so light that it was hardly there. The name is used both for the syntax and for Gruber's program, Markdown.pl, which is the command here: it reads a file, or whatever is piped to it, and writes HTML to the terminal. A document is kept in a file ending in .md or .markdown. CommonMark is the exact description of 2014, and GFM is GitHub Flavored Markdown, which is CommonMark with GitHub's additions"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2473,7 +2480,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "declarative and functional, in the look of C: braces, semicolons, and // before a comment. A name is given its value once. If it is given two in the same pair of braces, the last one holds everywhere in them, even on the lines above it, because the values are settled before any shape is made; so nothing can be counted up, and a loop cannot keep a running total. A module makes shapes and a function gives back a value, and the body of a function is a single expression, so choosing is done with ? and : and repeating by a function calling itself. Every number is a floating point number: seven divided by two is 3.5, and 6 * 7 is written 42. A list is called a vector and written in square brackets, [1:3] is the range from one to three, and for makes one shape for each value and joins them. A list can be built by a for inside the brackets. A name beginning with a dollar sign is special: $fn says how many flat sides a circle is to have, since nothing here is truly round, and $t runs from 0 to 1 to make a thing move. echo writes to the console, with ECHO: before it and a string in its quotes, which is how everything here but the hello is said. Nothing puts a string in capitals, so the shout goes letter by letter through ord and chr. It cannot ask a question: -D on the command line gives a name its value before the file is read. Nothing is undef, which is also what comes of most mistakes",
     "SVG": "declarative, and not a program: XML, which says what is in the picture and nothing about what to do. It has no variables, no sums, no test and no loop of its own, and what is shown here is the nearest thing to each. An attribute is as near as it comes to a variable, so the number is kept as a circle's radius, and the list is a real one, the lengths of the dashes and gaps a line is drawn in. Something drawn once inside defs can be drawn again anywhere by use, which is as near as it comes to a function, though use can hand it nothing but a place to stand. switch draws the first of its children whose test passes, and the tests are few: the commonest is the reader's language, so the choice here is made on that. Animation is the one part that repeats by number, and the circle here swells three times and stops. There is no arithmetic, but scale multiplies: a line seven long, scaled by six, is 42 long. Nothing counts letters, but textLength says how long they must be made, here ten units for each of the eleven. Capitals are borrowed from CSS, which can style anything in the picture. To ask a question it has to hand over to JavaScript, which a file may carry in a script element and a browser will run, though not when the picture is shown by an img tag. none is a paint: what a shape is filled with when it is not filled. Later things are drawn over earlier ones, and that is all the order there is",
     "Mermaid": "declarative, and not a program: a description of a diagram, with no order of events. It has no variables, no sums, no test and no loop, and what is shown here is the nearest thing to each. A node's name is as near as it comes to a variable: the name is typed wherever the node is meant, and the words drawn in it are given once. A chain of arrows counts to three, and a diamond with two arrows leaving it sets a choice down, as a flowchart does, and does not make it. A sequence diagram is a picture of one thing calling another and being answered, so the greeting is drawn as a call and its return, the solid arrow going and the dotted one coming back. The list is a real one, in square brackets with commas, the heights of the bars of a chart; that kind of chart is newer than the rest and still has beta in its name. Nothing puts a string in capitals, multiplies or counts, so the shout is typed in capitals by hand, and the 42 and the 11 by whoever knows them. Words that hold anything but letters and digits are safest in double quotes. It cannot ask a question, but mmdc given a hyphen for its input reads the diagram from another program, and sed can write the name into it on the way. A line beginning %% is a comment. Joining is what it is for: three hyphens draw a line between two nodes. The nearest thing to nothing is a box with a space in it. One word has to be watched: end closes a subgraph, and a node called end, in small letters, breaks the flowchart it is in",
-    "PlantUML": "declarative, with a small imperative language laid over it. The diagram itself is a description and does nothing, but lines that begin with ! go to a preprocessor, rewritten in 2019, which runs before anything is drawn and writes the diagram out. It has variables, whose names begin with a dollar, integers and strings, !if, !while and !foreach, functions that return a value and procedures that write lines, and built-in functions whose names begin with a percent sign. So the loop here is a real one, and what it leaves behind is three arrows, as if they had been typed. A list is a piece of JSON, and null is found only inside one. Sums and joining are done only on a line with ! or inside the brackets of a function: typed into a message, \"hello \" + \"world\" is drawn as it stands, quotes and all. It cannot ask a question while it runs, and %getenv hands back nothing unless it has been allowed to, but -D on the command line gives a word a meaning, after which every who in the file is that. An apostrophe begins a comment, and /' and '/ go round a longer one. Each example here belongs between @startuml and @enduml"
+    "PlantUML": "declarative, with a small imperative language laid over it. The diagram itself is a description and does nothing, but lines that begin with ! go to a preprocessor, rewritten in 2019, which runs before anything is drawn and writes the diagram out. It has variables, whose names begin with a dollar, integers and strings, !if, !while and !foreach, functions that return a value and procedures that write lines, and built-in functions whose names begin with a percent sign. So the loop here is a real one, and what it leaves behind is three arrows, as if they had been typed. A list is a piece of JSON, and null is found only inside one. Sums and joining are done only on a line with ! or inside the brackets of a function: typed into a message, \"hello \" + \"world\" is drawn as it stands, quotes and all. It cannot ask a question while it runs, and %getenv hands back nothing unless it has been allowed to, but -D on the command line gives a word a meaning, after which every who in the file is that. An apostrophe begins a comment, and /' and '/ go round a longer one. Each example here belongs between @startuml and @enduml",
+    "Markdown": "declarative, and not a program: marks in a text, which say what each part of it is and nothing about what to do. It has no variables, no sums, no test, no loop and no functions, and what is shown here is the nearest thing to each. A numbered list is numbered by whatever draws it, so three items each typed as 1. come out as one, two and three, and that is the counting. A link can be given a name and its address written once, anywhere on the page, and the name then stands for it wherever it is typed in square brackets; nothing can be handed to it. A number can be kept at the head of the file between two lines of three hyphens. That part is YAML and no part of Markdown, but Jekyll, Hugo and pandoc all read it, and it is where a page's title and date are usually kept. A box to tick, which is GitHub's addition, sets a choice down and leaves the making of it to whoever holds the pen. Nothing puts words in capitals, and the way to raise the voice is two asterisks each side. Nothing multiplies, so the 42 is typed by whoever knows it, and the asterisk has a backslash before it so that it is not taken for the start of something. Nothing counts either, but a heading can be made by underlining it with equals signs, and it is the custom to type one for each letter, though one would do. A line break inside a paragraph is only a space, so words typed on two lines are joined into one, and two spaces at the end of the first would keep them apart. The nearest thing to nothing is a link with no words that goes nowhere. A comment is HTML's. It cannot ask a question, but Markdown.pl reads what is piped to it, and sed can write the name in on the way"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2645,7 +2653,7 @@ c 'orld';</code></pre>
     "Sass": ["CSS", "Haml", "Ruby"],
     "Less": ["CSS", "Sass"],
     "Stylus": ["CSS", "Sass", "Less"],
-    "Typst": ["TeX", "LaTeX", "Rust"],
+    "Typst": ["TeX", "LaTeX", "Markdown", "Rust"],
     "LaTeX": ["TeX"],
     "TeX": ["troff", "eqn"],
     "bc": ["C", "dc"],
@@ -2663,8 +2671,9 @@ c 'orld';</code></pre>
     "POV-Ray": ["C"],
     "OpenSCAD": ["C"],
     "SVG": ["PostScript", "CSS"],
-    "Mermaid": ["DOT"],
-    "PlantUML": ["DOT"]
+    "Mermaid": ["DOT", "Markdown"],
+    "PlantUML": ["DOT"],
+    "Markdown": ["HTML"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2837,7 +2846,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "// like this",
     "SVG": "<!-- like this -->",
     "Mermaid": "%% like this",
-    "PlantUML": "' like this"
+    "PlantUML": "' like this",
+    "Markdown": "<!-- like this -->"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3050,7 +3060,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "for (i = [1:3]) echo(i);",
     "SVG": "<circle r=\"5\">\n  <animate attributeName=\"r\" values=\"5;9;5\" dur=\"1s\" repeatCount=\"3\"/>\n</circle>",
     "Mermaid": "flowchart LR\n    1 --> 2 --> 3",
-    "PlantUML": "!$i = 1\n!while $i <= 3\nBob -> Alice : $i\n!$i = $i + 1\n!endwhile"
+    "PlantUML": "!$i = 1\n!while $i <= 3\nBob -> Alice : $i\n!$i = $i + 1\n!endwhile",
+    "Markdown": "1. hello\n1. hello\n1. hello"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3263,7 +3274,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "module greet(name) { echo(str(\"hello \", name)); }\n\ngreet(\"world\");",
     "SVG": "<defs>\n  <text id=\"greet\">hello world</text>\n</defs>\n\n<use href=\"#greet\" y=\"20\"/>",
     "Mermaid": "sequenceDiagram\n    you->>greet: world\n    greet-->>you: hello world",
-    "PlantUML": "!function $greet($name)\n!return \"hello \" + $name\n!endfunction\n\nBob -> Alice : $greet(\"world\")"
+    "PlantUML": "!function $greet($name)\n!return \"hello \" + $name\n!endfunction\n\nBob -> Alice : $greet(\"world\")",
+    "Markdown": "hello [world][greet]\n\n[greet]: https://example.com/"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3476,7 +3488,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "n = 10;",
     "SVG": "<circle id=\"n\" r=\"10\"/>",
     "Mermaid": "flowchart LR\n    n[10]",
-    "PlantUML": "!$n = 10"
+    "PlantUML": "!$n = 10",
+    "Markdown": "---\nn: 10\n---"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3689,7 +3702,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "xs = [1, 2, 3];",
     "SVG": "<line id=\"xs\" x2=\"60\" stroke=\"black\" stroke-dasharray=\"1 2 3\"/>",
     "Mermaid": "xychart-beta\n    bar [1, 2, 3]",
-    "PlantUML": "!$xs = [1, 2, 3]"
+    "PlantUML": "!$xs = [1, 2, 3]",
+    "Markdown": "- 1\n- 2\n- 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3902,7 +3916,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "echo(n > 9 ? \"big\" : \"small\");",
     "SVG": "<switch>\n  <text y=\"20\" systemLanguage=\"fr\">grand</text>\n  <text y=\"20\">big</text>\n</switch>",
     "Mermaid": "flowchart TD\n    n{\"n > 9?\"}\n    n -->|yes| big\n    n -->|no| small",
-    "PlantUML": "!if ($n > 9)\nBob -> Alice : big\n!else\nBob -> Alice : small\n!endif"
+    "PlantUML": "!if ($n > 9)\nBob -> Alice : big\n!else\nBob -> Alice : small\n!endif",
+    "Markdown": "- [x] big\n- [ ] small"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4115,7 +4130,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "echo(chr([for (c = \"hello world\") ord(c) > 96 ? ord(c) - 32 : ord(c)]));",
     "SVG": "<text y=\"20\" style=\"text-transform: uppercase\">hello world</text>",
     "Mermaid": "flowchart LR\n    hello[HELLO WORLD]",
-    "PlantUML": "Bob -> Alice : %upper(\"hello world\")"
+    "PlantUML": "Bob -> Alice : %upper(\"hello world\")",
+    "Markdown": "**hello world**"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4328,7 +4344,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "echo(6 * 7);",
     "SVG": "<line x2=\"7\" stroke=\"black\" transform=\"scale(6)\"/>",
     "Mermaid": "flowchart LR\n    a[\"6 * 7\"] --> 42",
-    "PlantUML": "Bob -> Alice : %eval(6 * 7)"
+    "PlantUML": "Bob -> Alice : %eval(6 * 7)",
+    "Markdown": "6 \\* 7 = 42"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4541,7 +4558,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "echo(len(\"hello world\"));",
     "SVG": "<text y=\"20\" textLength=\"110\">hello world</text>",
     "Mermaid": "flowchart LR\n    a[hello world] -->|letters| 11",
-    "PlantUML": "Bob -> Alice : %strlen(\"hello world\")"
+    "PlantUML": "Bob -> Alice : %strlen(\"hello world\")",
+    "Markdown": "hello world\n==========="
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4754,7 +4772,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "// openscad -D 'name=\"world\"' -o hello.stl hello.scad\necho(str(\"hello \", name));",
     "SVG": "<text id=\"hello\" y=\"20\"/>\n<script>\n  document.getElementById(\"hello\").textContent = \"hello \" + prompt(\"name?\");\n<\/script>",
     "Mermaid": "%% read name; sed \"s/who/$name/\" ask.mmd | mmdc -i - -o ask.svg\nflowchart LR\n    hello[hello who]",
-    "PlantUML": "' read name; java -jar plantuml.jar -Dwho=\"$name\" ask.puml\nBob -> Alice : hello who"
+    "PlantUML": "' read name; java -jar plantuml.jar -Dwho=\"$name\" ask.puml\nBob -> Alice : hello who",
+    "Markdown": "<!-- read name; sed \"s/who/$name/\" ask.md | perl Markdown.pl -->\nhello who"
   };
   var nones = {
     "Python": "None",
@@ -4967,7 +4986,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "undef",
     "SVG": "fill=\"none\"",
     "Mermaid": "flowchart LR\n    a[\" \"]",
-    "PlantUML": "!$x = { \"name\": null }"
+    "PlantUML": "!$x = { \"name\": null }",
+    "Markdown": "[]()"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -5180,7 +5200,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "echo(str(\"hello \", \"world\"));",
     "SVG": "<text y=\"20\">hello <tspan>world</tspan></text>",
     "Mermaid": "flowchart LR\n    hello --- world",
-    "PlantUML": "!$s = \"hello \" + \"world\""
+    "PlantUML": "!$s = \"hello \" + \"world\"",
+    "Markdown": "hello\nworld"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -5356,7 +5377,8 @@ c 'orld';</code></pre>
     "OpenSCAD": "OpenSCAD",
     "SVG": "SVG",
     "Mermaid": "Mermaid_(software)",
-    "PlantUML": "PlantUML"
+    "PlantUML": "PlantUML",
+    "Markdown": "Markdown"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -5778,7 +5800,8 @@ c 'orld';</code></pre>
     "Gremlin": "==>hello world",
     "Sass": "hello.scss:1 DEBUG: hello world",
     "Less": "body::before {\n  content: \"hello world\";\n}",
-    "Stylus": "inspect: \"hello world\""
+    "Stylus": "inspect: \"hello world\"",
+    "Markdown": "<h1>hello world</h1>"
   };
   var saids = {
     "HTML": "a browser opens, with hello world as its heading",
@@ -5932,7 +5955,7 @@ c 'orld';</code></pre>
     drawTyping();
     typeButton.blur();
   });
-  function fileName(name) { return runs[name].match(/\w+\.\w+/)[0]; }
+  function fileName(name) { return (runs[name].match(/\bhello\.\w+/) || runs[name].match(/\w+\.\w+/))[0]; }
   saveButton.addEventListener("click", function () {
     var name = lines[shown][0];
     var url = URL.createObjectURL(new Blob([(programs[name] || lines[shown][1]) + "\n"], { type: "text/plain" }));
