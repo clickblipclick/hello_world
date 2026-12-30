@@ -859,7 +859,8 @@ c 'orld';</code></pre>
     ["grap", "\"hello world\" at 0,0"],
     ["DOT", "graph { \"hello world\" }"],
     ["gnuplot", "print \"hello world\""],
-    ["METAFONT", "message \"hello world\";"]
+    ["METAFONT", "message \"hello world\";"],
+    ["MetaPost", "label(btex hello world etex, origin);"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -948,7 +949,8 @@ c 'orld';</code></pre>
     "grap": ".G1\n\"hello world\" at 0,0\n.G2",
     "DOT": "graph {\n    \"hello world\"\n}",
     "gnuplot": "print \"hello world\"",
-    "METAFONT": "message \"hello world\";\nend"
+    "METAFONT": "message \"hello world\";\nend",
+    "MetaPost": "beginfig(1);\n  label(btex hello world etex, origin);\nendfig;\nend"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1152,7 +1154,8 @@ c 'orld';</code></pre>
     "grap": "groff -G hello.grap > hello.ps",
     "DOT": "dot -Tsvg hello.gv > hello.svg",
     "gnuplot": "gnuplot hello.gp",
-    "METAFONT": "mf hello.mf"
+    "METAFONT": "mf hello.mf",
+    "MetaPost": "mpost hello.mp"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1311,7 +1314,8 @@ c 'orld';</code></pre>
     "grap": 1984,
     "DOT": 1991,
     "gnuplot": 1986,
-    "METAFONT": 1979
+    "METAFONT": 1979,
+    "MetaPost": 1994
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1577,7 +1581,8 @@ c 'orld';</code></pre>
     "grap": "Jon Bentley and Brian Kernighan, at Bell Labs in New Jersey, in 1984. pic had made it possible to typeset a drawing, but a graph drawn with it was slow work: every point had to be placed by hand, and the axes and their ticks reckoned first. Bentley and Kernighan wrote a language in which the numbers are simply typed and the graph is made around them, and had it turn its input into pic, as pic turned its own into troff, so that it is a preprocessor for a preprocessor. They wrote it in C, with its grammar described to Yacc, set it out in a Bell Labs report of 1984, and published it in Communications of the ACM in August 1986, in the same issue as Bentley's column Little Languages. It went out in the Documenter's Workbench that AT&T sold, and was never part of groff: Ted Faber wrote a free one from the published description, in C++, in 1998, and that is the one most people run now",
     "DOT": "Eleftherios Koutsofios and Stephen North, at AT&T Bell Labs in New Jersey, in 1991. A graph, in the sense of nodes joined by edges, could be drawn with pic, but whoever drew it had to decide where every node should go, and that is the hard part. In 1988 Emden Gansner, North and Kiem-Phong Vo had written dag, which read a list of nodes and edges, worked out the layout for itself and wrote the picture out as pic or PostScript. dot came after it, with a fuller language and better layouts, and the four of them set out how it places things in A Technique for Drawing Directed Graphs, in IEEE Transactions on Software Engineering in 1993. North then wrote neato, which reads the same language and lays a graph out as if its edges were springs, and the programs together came to be called Graphviz. AT&T released it as open source in 2000, and it is still kept up",
     "gnuplot": "Thomas Williams and Colin Kelley, two students at Villanova University in Pennsylvania, in 1986. Williams was taking a course in differential equations and Kelley one in electromagnetism, and each wanted a program that would draw the graph of whatever function was typed at it. They wrote it in C and gave the source away over Usenet soon after, and it was carried to nearly every kind of computer there then was. Neither of them has kept it for a long time: it has been looked after since by a changing company of volunteers, and version 6 came out in 2023. It is not part of the GNU project and never was, and its licence is its own: the source may be passed on freely, but a changed version is to be given out as the original with patches beside it",
-    "METAFONT": "Donald Knuth, at Stanford University in California, in 1979. He had stopped work on The Art of Computer Programming in 1977 because the proofs of a new edition, set by an early phototypesetter, looked so much worse than the hot metal of the first that he could not bear to have his name on them. He meant to spend a year putting that right and spent ten. TeX would set the page, but a page needs letters, and no one would sell him the shapes of any in a form a computer could use, so he wrote a second language to draw them. He described it in a lecture to the American Mathematical Society in 1978, and the first version, written in SAIL, ran the next year. He then wrote it again from the beginning in WEB, his own language for programs meant to be read, and that one, of 1984, is the METAFONT still in use. The METAFONTbook came in 1986. Like TeX it is frozen but for the mending of errors, and its version number draws nearer to e with each mending: it now stands at 2.71828182"
+    "METAFONT": "Donald Knuth, at Stanford University in California, in 1979. He had stopped work on The Art of Computer Programming in 1977 because the proofs of a new edition, set by an early phototypesetter, looked so much worse than the hot metal of the first that he could not bear to have his name on them. He meant to spend a year putting that right and spent ten. TeX would set the page, but a page needs letters, and no one would sell him the shapes of any in a form a computer could use, so he wrote a second language to draw them. He described it in a lecture to the American Mathematical Society in 1978, and the first version, written in SAIL, ran the next year. He then wrote it again from the beginning in WEB, his own language for programs meant to be read, and that one, of 1984, is the METAFONT still in use. The METAFONTbook came in 1986. Like TeX it is frozen but for the mending of errors, and its version number draws nearer to e with each mending: it now stands at 2.71828182",
+    "MetaPost": "John Hobby, at AT&T Bell Laboratories in Murray Hill, New Jersey. He had been Donald Knuth's student at Stanford, and the rule by which METAFONT runs a smooth curve through a row of points is largely his. At Bell Labs he wanted the same language for the figures of papers, and a figure, unlike a letter, should not be made of dots fitted to one printer. So he took the source of METAFONT, with Knuth's leave, and from about 1989 made it over to write PostScript in place of dots. He described it in a Bell Labs report of 1992, and AT&T let it out to everyone some two years later. Hobby has long since handed it on: Taco Hoekwater rewrote it in the 2000s as a library, MPlib, that other programs can hold inside them, and it is kept now by the people who keep LuaTeX"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1781,7 +1786,8 @@ c 'orld';</code></pre>
     "grap": "a language for drawing graphs to be set by troff. The graph goes between a line of .G1 and a line of .G2, and the plainest one is nothing but numbers: a line holding two is a point, across and then up, and grap finds the range of them all, draws a frame three inches by two, marks ticks at round numbers along the bottom and the left, and sets a bullet at every point. draw solid joins the points with a line, label left and label bot name the axes, coord sets the range or asks for a logarithmic scale, ticks and grid say where the marks go, and a string followed by at and a place is set there, measured in the units of the graph and not in inches. copy reads the numbers from a file, and copy thru hands each line of them to a macro. grap turns the whole into a picture for pic, which turns it into troff's drawing requests, and passes every other line through untouched",
     "DOT": "a language for describing graphs, in the sense of nodes joined by edges, which leaves the drawing of them to a program. A file says graph or digraph, and between braces says what is in it: a -- b is an edge between two nodes, and a -> b, in a digraph, an edge with an arrowhead. A node exists as soon as it is named, and is drawn as an ellipse with its name inside unless it is told otherwise. Square brackets after a node or an edge hold its attributes, as in a [shape=box, color=red], and a line beginning node or edge sets them for all that follow. Nothing says where anything goes: dot puts the nodes in ranks so that the arrows run down the page, and crosses as few edges as it can. The other programs of Graphviz, neato, fdp, circo and twopi among them, read the same file and lay it out in their own ways",
     "gnuplot": "a language for drawing graphs of functions and of data, typed a command at a time or kept in a script. plot sin(x) draws a sine curve, plot 'data.txt' using 1:2 with lines draws the second column of a file against the first, and splot draws a surface in three dimensions. set changes how the next plot will look: set xrange for how far the axis runs, set title for the words above it, set logscale for a logarithmic axis. set terminal says what kind of picture to make, and there are dozens, PNG, SVG and PDF among them, and one called dumb that draws the graph in letters on a plain terminal. fit finds the values that bring a function nearest to the data. There are variables, functions, loops and strings besides, enough to work the numbers over before they are drawn, and print, used here, writes a line without drawing anything",
-    "METAFONT": "a language for drawing the letters of a typeface. A letter is not traced but described: its points are given names, z1, z2 and so on, and equations say where they lie, some outright and some only by their relation to others, as in z3 = .5[z1,z2], which puts the third halfway between the first two. METAFONT solves the equations for itself. draw z1..z2..z3 then runs a curve through the points, as smooth as it can be made, as if a pen had been drawn along it, and the pen has a shape of its own that can be chosen; fill inks in a closed outline. The measurements a typeface is built on, the height of an x, the thickness of a stem, the size of a serif, are kept as parameters, so one program can draw a whole family, light and bold, upright and slanted, by being run with different numbers. What comes out is a file of dots made for one printer at one size, and a second file of the widths and heights TeX needs to set the letters in a line. message, used here, only writes on the terminal"
+    "METAFONT": "a language for drawing the letters of a typeface. A letter is not traced but described: its points are given names, z1, z2 and so on, and equations say where they lie, some outright and some only by their relation to others, as in z3 = .5[z1,z2], which puts the third halfway between the first two. METAFONT solves the equations for itself. draw z1..z2..z3 then runs a curve through the points, as smooth as it can be made, as if a pen had been drawn along it, and the pen has a shape of its own that can be chosen; fill inks in a closed outline. The measurements a typeface is built on, the height of an x, the thickness of a stem, the size of a serif, are kept as parameters, so one program can draw a whole family, light and bold, upright and slanted, by being run with different numbers. What comes out is a file of dots made for one printer at one size, and a second file of the widths and heights TeX needs to set the letters in a line. message, used here, only writes on the terminal",
+    "MetaPost": "a language for drawing figures, which is METAFONT turned from letters to pictures. Points are still placed by equations that the language solves for itself, and draw z1..z2..z3 still runs a smooth curve through them, but what comes out is PostScript, lines and curves that stay sharp at any size, and not a file of dots. Added to METAFONT are the things a figure wants and a letter does not: colour, dashed lines, arrows with drawarrow, and words. Whatever stands between btex and etex is sent out to TeX to be set, and comes back as a picture that can be moved, turned and scaled like any other, so the lettering of a figure matches the page it will sit in, mathematics and all. label, used here, puts such a picture at a point. Each figure lies between beginfig and endfig and is written to a file of its own"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -1985,7 +1991,8 @@ c 'orld';</code></pre>
     "grap": "Jon Bentley's Programming Pearls columns and the books made from them, whose graphs of running times were drawn with it, and the papers and books that came out of Bell Labs from the middle of the 1980s. It was sold as part of the Documenter's Workbench, and Plan 9 carried it too. groff does not hold it but knows of it: started with -G, groff runs grap first and pic after it, if a grap has been installed, and Ted Faber's is packaged for most Linux systems and the BSDs. People who still write papers and theses with troff use it for their graphs, though most graphs are now drawn by gnuplot, R or Python and brought in as pictures",
     "DOT": "the diagrams that other programs draw of themselves, more than those people type. Doxygen draws its class and call graphs by writing DOT and running dot; go tool pprof does it to show where a program's time went, terraform graph for the order things will be built in, systemd-analyze dot for what waits on what when a machine starts, and Bison for the automaton it makes of a grammar. LLVM and GCC will both write out the flow of control through a function as DOT. PlantUML hands most of its diagrams to dot to be laid out, Sphinx and Asciidoctor let a graph be typed straight into documentation, and Graphviz built as WebAssembly draws them in a web page",
     "gnuplot": "the figures of scientific papers, theses and lab reports, for close on forty years, and scripts that draw a fresh graph each time a measurement or a benchmark is run. Other programs lean on it: Octave drew all its plots with gnuplot for years and still can, and Maxima hands its plots to it. It reads from a pipe as readily as from a file, so a program in any language can draw a graph by writing commands to it, and there are libraries for doing that in Python, Ruby, Perl, C++ and others. Many who now draw their graphs with matplotlib, R or Julia began with it",
-    "METAFONT": "Computer Modern, the typefaces Knuth drew with it for TeX, which are why a paper set in LaTeX looks as it does: sixty-two parameters, and seventy-five fonts made by changing them. Hermann Zapf's Euler, cut for the American Mathematical Society, was made ready with it at Stanford, and so were the Society's symbols and many faces for scripts that printers had passed over, Devanagari, Cyrillic and Greek among them. Type designers did not take it up: nearly all of them draw outlines by eye and do not write equations. A TeX system will still run it unasked, when a document calls for a font that is kept only as a METAFONT program. Its way of running a curve through points, worked out with John Hobby, went on into MetaPost, into Asymptote and into TikZ"
+    "METAFONT": "Computer Modern, the typefaces Knuth drew with it for TeX, which are why a paper set in LaTeX looks as it does: sixty-two parameters, and seventy-five fonts made by changing them. Hermann Zapf's Euler, cut for the American Mathematical Society, was made ready with it at Stanford, and so were the Society's symbols and many faces for scripts that printers had passed over, Devanagari, Cyrillic and Greek among them. Type designers did not take it up: nearly all of them draw outlines by eye and do not write equations. A TeX system will still run it unasked, when a document calls for a font that is kept only as a METAFONT program. Its way of running a curve through points, worked out with John Hobby, went on into MetaPost, into Asymptote and into TikZ",
+    "MetaPost": "the figures of papers, theses and books set with TeX, in mathematics and physics above all, where the diagram and its lettering should look of a piece with the text. Knuth draws the illustrations of The Art of Computer Programming with it. ConTeXt has it built in, and Hans Hagen's MetaFun, written on top of it, draws that system's backgrounds, frames and charts. LuaTeX carries it inside as MPlib, so a figure can be drawn in the same run that sets the page. The Latin Modern and TeX Gyre typefaces were made with MetaType1, which is built on it, so it has drawn letters after all. Asymptote was made after its pattern, and many who once used it for their figures now use TikZ"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2189,7 +2196,8 @@ c 'orld';</code></pre>
     "grap": "graph, cut short. Bentley and Kernighan's paper wrote it in capitals, GRAP; it is now mostly written small, as the command is typed. The two lines that fence a graph off, .G1 and .G2, are made to look like troff macros so that troff can skip over them if grap has not been run, and grap puts pic's .PS and .PE in their place. Its files often end in .grap",
     "DOT": "the program that first read it, dot, which came after one called dag, for directed acyclic graph. The language is mostly written in capitals, DOT, and the program small, as the command is typed. Graphviz is graph visualization, run together and cut short. Its files ended in .dot until that clashed with Microsoft Word, which uses the same ending for its templates, and .gv is the one now preferred",
     "gnuplot": "a compromise. Williams wanted to call it llamaplot and Kelley nplot; they thought of newplot, found that another program already had that name, and settled on gnuplot as a pun on it that both could live with. It has nothing to do with GNU. The name is written small, even at the start of a sentence. Its scripts end in .gp, .plt or .gnuplot, as their writers please",
-    "METAFONT": "meta and font: a font of fonts, since one program stands for a whole family of them and not for a single face. Knuth writes it in capitals, in a typeface of its own that was drawn with it and has only the letters the name needs, and a few more. Its programs end in .mf, and the command is mf"
+    "METAFONT": "meta and font: a font of fonts, since one program stands for a whole family of them and not for a single face. Knuth writes it in capitals, in a typeface of its own that was drawn with it and has only the letters the name needs, and a few more. Its programs end in .mf, and the command is mf",
+    "MetaPost": "METAFONT and PostScript: the meta of the one and the start of the other, for a METAFONT that writes PostScript. Its programs end in .mp, and the command is mpost. A figure opened with beginfig(1) in hello.mp is written to hello.1, a name that says nothing of what is in it, and outputtemplate is there to give it a better one"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2393,7 +2401,8 @@ c 'orld';</code></pre>
     "grap": "a little language, turned by a preprocessor into a picture for pic, which another preprocessor turns into requests for troff. It has one kind of variable, the number, kept in floating point, and one that was never set is taken as nought, with a grumble. A string cannot be kept in a variable. define makes a macro, whose body is pasted in wherever its name appears, with $1 and $2 standing for what it was handed, even inside a string; that is as near as it comes to a function, and it is how two strings are joined here. The nearest thing to a list is the data itself, a number to a line, each plotted against its place in the run. print writes a line to the standard error while the graph is being worked out, and puts nothing on the page; it is used here so that there is something to read. for and if are borrowed from pic, though for says from where pic has an equals sign. Nothing puts a string in capitals or measures one, since grap never learns how wide its words will be: troff sets them afterwards. So the shout is typed in capitals by hand, and the measuring and the asking are handed to the shell with sh. The nearest thing to nothing is an empty string",
     "DOT": "declarative, and not a program: a description of what is joined to what, with no order of events. It has no variables, no sums, no test and no loop, and what is shown here is the nearest thing to each. An attribute is as near as it comes to a variable, so the number is kept as a node's label. A chain of edges counts to three, and a diamond with two edges leaving it sets a choice down, as a flowchart does, and does not make it. In a label \\N stands for the name of the node it is on, so a default label of hello \\N greets every node by name, which is as near as it comes to a function; a node of shape record has its label cut into cells at every upright bar, which is as near as it comes to a list. Two strings in double quotes are joined by a plus sign, and that is all the reckoning there is. Nothing puts a string in capitals, so the shout is typed in them by hand, and the 42 by whoever knows it. It cannot ask a question, but dot started with -N sets an attribute for every node that has not set its own. The counting is handed to gvpr, a language in the manner of AWK that comes with Graphviz and goes through a graph node by node. A name needs quotes only if it holds something other than letters, digits and underscores, a comment is written as in C++, and a semicolon may end a statement but need not. The word loop means something else here: an edge from a node to itself. The nearest thing to nothing is a graph with nothing in it",
     "gnuplot": "dynamically typed, and interpreted a command at a time. A value is a whole number, a floating point number, a complex number written {1,2}, a string or an array. Expressions are written as in C, question mark and colon included, with ** for powers taken from Fortran, and as in C seven divided by two is three. A function is a single expression given a name, as greet is here, and a dot joins two strings. do for, while and an if with braces came in version 4.6, in 2012; before that a loop was a script that read itself again. Arrays came in version 5.2. print writes to the standard error and not the standard output, unless set print sends it elsewhere. Nothing puts a string in capitals, so the shout is handed to the shell with system, and so is the asking, since gnuplot reads its commands and not its answers from the keyboard. A name that was never given a value is an error, and the nearest thing to nothing is NaN, not a number, which a plot passes over",
-    "METAFONT": "a macro language, like TeX, with an algebra of its own beneath. There are eight types: boolean, string, numeric, pair, path, pen, picture and transform, and a variable never declared is numeric. An equals sign states an equation and does not assign: after 2a + b = 7 and a - b = -1, both a and b are known, and := is kept for changing a value already given. A number is held in fixed point, to the nearest 65536th, and may not reach 4096, so that the same program draws the same letter on every machine; seven divided by two is 3.5. for, if and def are expanded before anything is reckoned, which is why an if can sit in the middle of a statement, as it does here, and why it ends in fi. An ampersand joins two strings and decimal turns a number into one. A name with a number after it is a variable with a subscript, so xs1, xs2 and xs3 are as near as it comes to a list. Nothing puts a string in capitals, so the shout goes letter by letter, taking 32 from the code of each small one. The nearest thing to nothing is whatever, an unknown number that no equation will ever pin down. Without end, it waits at a star for more to be typed"
+    "METAFONT": "a macro language, like TeX, with an algebra of its own beneath. There are eight types: boolean, string, numeric, pair, path, pen, picture and transform, and a variable never declared is numeric. An equals sign states an equation and does not assign: after 2a + b = 7 and a - b = -1, both a and b are known, and := is kept for changing a value already given. A number is held in fixed point, to the nearest 65536th, and may not reach 4096, so that the same program draws the same letter on every machine; seven divided by two is 3.5. for, if and def are expanded before anything is reckoned, which is why an if can sit in the middle of a statement, as it does here, and why it ends in fi. An ampersand joins two strings and decimal turns a number into one. A name with a number after it is a variable with a subscript, so xs1, xs2 and xs3 are as near as it comes to a list. Nothing puts a string in capitals, so the shout goes letter by letter, taking 32 from the code of each small one. The nearest thing to nothing is whatever, an unknown number that no equation will ever pin down. Without end, it waits at a star for more to be typed",
+    "MetaPost": "METAFONT's language, kept nearly whole, with the dots taken out. It is a macro language with an algebra beneath: an equals sign states an equation and := changes a value already given, and a variable never declared is numeric. There are ten types, METAFONT's eight and two kinds of colour, one of red, green and blue and one of the four inks of a printer. A number is by default held as METAFONT holds it, in fixed point and under 4096, but a newer version can be asked to reckon in floating point or in decimal; seven divided by two is 3.5. for, if and def are expanded before anything is reckoned, so an if can sit in the middle of a statement and ends in fi. An ampersand joins two strings and decimal turns a number into one. btex and etex are not macros: the words between them are copied to a file, set by TeX in a run of its own, and read back as pictures. A name with a number after it is a variable with a subscript, so xs1, xs2 and xs3 are as near as it comes to a list. Nothing puts a string in capitals, so the shout goes letter by letter. The nearest thing to nothing is whatever, an unknown number that no equation will ever pin down. Without end, it waits at a star for more to be typed"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2575,7 +2584,8 @@ c 'orld';</code></pre>
     "grap": ["pic"],
     "DOT": ["pic"],
     "gnuplot": ["C", "Fortran"],
-    "METAFONT": ["TeX", "ALGOL"]
+    "METAFONT": ["TeX", "ALGOL"],
+    "MetaPost": ["METAFONT", "PostScript"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2739,7 +2749,8 @@ c 'orld';</code></pre>
     "grap": "# like this",
     "DOT": "// like this",
     "gnuplot": "# like this",
-    "METAFONT": "% like this"
+    "METAFONT": "% like this",
+    "MetaPost": "% like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -2943,7 +2954,8 @@ c 'orld';</code></pre>
     "grap": "for i from 1 to 3 do { print i }",
     "DOT": "digraph { 1 -> 2 -> 3 }",
     "gnuplot": "do for [i=1:3] { print i }",
-    "METAFONT": "for i = 1 upto 3: message decimal i; endfor"
+    "METAFONT": "for i = 1 upto 3: message decimal i; endfor",
+    "MetaPost": "for i = 1 upto 3: message decimal i; endfor"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3147,7 +3159,8 @@ c 'orld';</code></pre>
     "grap": "define greet { print \"hello $1\" }\ngreet(world)",
     "DOT": "graph {\n    node [label=\"hello \\N\"]\n    world\n}",
     "gnuplot": "greet(name) = \"hello \".name\nprint greet(\"world\")",
-    "METAFONT": "def greet(expr name) = message \"hello \" & name enddef;\ngreet(\"world\");"
+    "METAFONT": "def greet(expr name) = message \"hello \" & name enddef;\ngreet(\"world\");",
+    "MetaPost": "def greet(expr name) = message \"hello \" & name enddef;\ngreet(\"world\");"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3351,7 +3364,8 @@ c 'orld';</code></pre>
     "grap": "n = 10",
     "DOT": "graph { n [label=10] }",
     "gnuplot": "n = 10",
-    "METAFONT": "n = 10;"
+    "METAFONT": "n = 10;",
+    "MetaPost": "n = 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3555,7 +3569,8 @@ c 'orld';</code></pre>
     "grap": "1\n2\n3",
     "DOT": "graph { xs [shape=record, label=\"1|2|3\"] }",
     "gnuplot": "array xs[3] = [1, 2, 3]",
-    "METAFONT": "xs1 = 1; xs2 = 2; xs3 = 3;"
+    "METAFONT": "xs1 = 1; xs2 = 2; xs3 = 3;",
+    "MetaPost": "xs1 = 1; xs2 = 2; xs3 = 3;"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3759,7 +3774,8 @@ c 'orld';</code></pre>
     "grap": "if n > 9 then { print \"big\" } else { print \"small\" }",
     "DOT": "digraph {\n    n [shape=diamond, label=\"n > 9?\"]\n    n -> big [label=yes]\n    n -> small [label=no]\n}",
     "gnuplot": "print n > 9 ? \"big\" : \"small\"",
-    "METAFONT": "message if n > 9: \"big\" else: \"small\" fi;"
+    "METAFONT": "message if n > 9: \"big\" else: \"small\" fi;",
+    "MetaPost": "message if n > 9: \"big\" else: \"small\" fi;"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -3963,7 +3979,8 @@ c 'orld';</code></pre>
     "grap": "print \"HELLO WORLD\"",
     "DOT": "graph { \"HELLO WORLD\" }",
     "gnuplot": "print system(\"echo hello world | tr a-z A-Z\")",
-    "METAFONT": "string s, t; s = \"hello world\"; t = \"\";\nfor i = 1 upto length s:\n  c := ASCII substring (i - 1, i) of s;\n  t := t & char if (c > 96) and (c < 123): (c - 32) else: c fi;\nendfor\nmessage t;"
+    "METAFONT": "string s, t; s = \"hello world\"; t = \"\";\nfor i = 1 upto length s:\n  c := ASCII substring (i - 1, i) of s;\n  t := t & char if (c > 96) and (c < 123): (c - 32) else: c fi;\nendfor\nmessage t;",
+    "MetaPost": "string s, t; s = \"hello world\"; t = \"\";\nfor i = 1 upto length s:\n  c := ASCII substring (i - 1, i) of s;\n  t := t & char if (c > 96) and (c < 123): (c - 32) else: c fi;\nendfor\nmessage t;"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4167,7 +4184,8 @@ c 'orld';</code></pre>
     "grap": "print 6 * 7",
     "DOT": "digraph { \"6 * 7\" -> 42 }",
     "gnuplot": "print 6 * 7",
-    "METAFONT": "message decimal (6 * 7);"
+    "METAFONT": "message decimal (6 * 7);",
+    "MetaPost": "message decimal (6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4371,7 +4389,8 @@ c 'orld';</code></pre>
     "grap": "sh { printf \"hello world\" | wc -c }",
     "DOT": "gvpr 'N { print(length($.name)) }' hello.gv",
     "gnuplot": "print strlen(\"hello world\")",
-    "METAFONT": "message decimal length \"hello world\";"
+    "METAFONT": "message decimal length \"hello world\";",
+    "MetaPost": "message decimal length \"hello world\";"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4575,7 +4594,8 @@ c 'orld';</code></pre>
     "grap": "sh { read name; echo hello $name }",
     "DOT": "// read name; dot -Nlabel=\"hello $name\" -Tsvg ask.gv\ngraph { who }",
     "gnuplot": "name = system(\"read name; echo $name\")\nprint \"hello \".name",
-    "METAFONT": "string name; name = readstring;\nmessage \"hello \" & name;"
+    "METAFONT": "string name; name = readstring;\nmessage \"hello \" & name;",
+    "MetaPost": "string name; name = readstring;\nmessage \"hello \" & name;"
   };
   var nones = {
     "Python": "None",
@@ -4779,7 +4799,8 @@ c 'orld';</code></pre>
     "grap": "\"\"",
     "DOT": "graph {}",
     "gnuplot": "NaN",
-    "METAFONT": "whatever"
+    "METAFONT": "whatever",
+    "MetaPost": "whatever"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -4983,7 +5004,8 @@ c 'orld';</code></pre>
     "grap": "define join { \"$1$2\" }\nprint join(hello ,world)",
     "DOT": "graph { \"hello \" + \"world\" }",
     "gnuplot": "print \"hello \" . \"world\"",
-    "METAFONT": "message \"hello \" & \"world\";"
+    "METAFONT": "message \"hello \" & \"world\";",
+    "MetaPost": "message \"hello \" & \"world\";"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -5150,7 +5172,8 @@ c 'orld';</code></pre>
     "grap": "https://www.lunabase.org/~faber/Vault/software/grap/",
     "DOT": "DOT_(graph_description_language)",
     "gnuplot": "Gnuplot",
-    "METAFONT": "Metafont"
+    "METAFONT": "Metafont",
+    "MetaPost": "MetaPost"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -5600,7 +5623,8 @@ c 'orld';</code></pre>
     "tbl": "hello world, and under it sixty-five empty lines, to fill out a page of sixty-six",
     "grap": "hello.ps, a single page with a frame drawn at its top, three inches by two, with ticks from 0 to 1 along the bottom and the left, and hello world set on its bottom left corner",
     "DOT": "hello.svg, a picture of a single ellipse with hello world set in the middle of it",
-    "METAFONT": "the terminal, where METAFONT names itself and its version, opens a bracket and the name of the file, writes hello world on a line of its own, closes the bracket, and says a transcript has been written on hello.log. No font is made, since nothing was drawn"
+    "METAFONT": "the terminal, where METAFONT names itself and its version, opens a bracket and the name of the file, writes hello world on a line of its own, closes the bracket, and says a transcript has been written on hello.log. No font is made, since nothing was drawn",
+    "MetaPost": "hello.1, a PostScript picture of the words hello world and nothing else, set by TeX in Computer Modern and trimmed close around the letters"
   };
   function printed(name) {
     var samp = document.createElement("samp");
