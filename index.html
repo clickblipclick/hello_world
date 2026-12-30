@@ -871,7 +871,8 @@ c 'orld';</code></pre>
     ["PlantUML", "Bob -> Alice : hello world"],
     ["Markdown", "# hello world"],
     ["reStructuredText", "hello world"],
-    ["AsciiDoc", "= hello world"]
+    ["AsciiDoc", "= hello world"],
+    ["Org mode", "* hello world", "org-mode"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1184,7 +1185,8 @@ c 'orld';</code></pre>
     "PlantUML": "java -jar plantuml.jar hello.puml",
     "Markdown": "perl Markdown.pl hello.md",
     "reStructuredText": "rst2html hello.rst",
-    "AsciiDoc": "asciidoctor hello.adoc"
+    "AsciiDoc": "asciidoctor hello.adoc",
+    "Org mode": "emacs hello.org --batch -f org-html-export-to-html"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1355,7 +1357,8 @@ c 'orld';</code></pre>
     "PlantUML": 2009,
     "Markdown": 2004,
     "reStructuredText": 2001,
-    "AsciiDoc": 2002
+    "AsciiDoc": 2002,
+    "Org mode": 2003
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1633,7 +1636,8 @@ c 'orld';</code></pre>
     "PlantUML": "Arnaud Roques, a French programmer, who put out the first version in April 2009. UML diagrams were then mostly drawn with a mouse, in heavy tools that kept them in files of their own, and he wanted to type one as quickly as a sentence and keep it with the code. He wrote it in Java and began with sequence diagrams, the kind where a line such as Bob -> Alice : hello is nearly the whole of it, and those PlantUML lays out for itself. For class diagrams and the others, where boxes have to be placed and arrows found a way between them, it writes DOT and hands the work to Graphviz, which had to be installed beside it. Roques later translated dot from C into Java, called the result Smetana, and put it inside, so that the one jar file can now do without. He has gone on writing it ever since, with a new release every few weeks, and it is free under the GPL, with builds under gentler licences for those who need them",
     "Markdown": "John Gruber, who writes Daring Fireball, a site about Apple, from Philadelphia, with the help of Aaron Swartz, who was seventeen. Gruber wanted to write for the web without typing HTML, whose tags got between him and his sentences, and he wanted what he typed to be fit to read as it stood. People writing plain text email had long had ways of marking things, asterisks round a word to stress it, a row of hyphens under a title, a greater-than sign before a line quoted from someone else, and he took those as he found them. Setext, Textile and reStructuredText had been there before him, and the number signs before a heading came from atx, a format of Swartz's own. He put it out in 2004 as a description of the syntax and a program in Perl, Markdown.pl, that turned it into HTML, and version 1.0.1, in December of that year, is the last he released. The description left a good deal unsaid and the programs that followed each filled the gaps differently, so in 2014 John MacFarlane, a professor of philosophy at Berkeley and the author of pandoc, with Jeff Atwood and people from GitHub, Reddit and Stack Exchange, wrote an exact one. They announced it as Standard Markdown, Gruber objected to the name, and it has been CommonMark since",
     "reStructuredText": "David Goodger, a Canadian programmer, on Doc-SIG, the mailing list where people who wrote Python had argued for years about how the documentation inside a program ought to be typed. The nearest thing to an answer was StructuredText, which Jim Fulton had written at Digital Creations for Zope, and in which a heading was a heading only because the lines under it were set further in. Goodger found that it guessed too much and said too little about what it was guessing, and in November 2000 he posted a list of its troubles and what he would do about them. Setext, a format of the early 1990s for newsletters sent by email, gave him the row of equals signs under a title. What he had by 2001 was a new language with an exact description, which StructuredText had never had, and he called it reStructuredText. The program that reads it was joined in 2002 with a project for getting documentation out of Python code, and the two have been Docutils since: version 0.1 came out that April, and the same year PEP 287 put it forward as the way to write a docstring. Goodger placed nearly all of it in the public domain",
-    "AsciiDoc": "Stuart Rackham, a programmer in New Zealand, who put out the first version in 2002. The serious way to write a manual or a book on a computer was then DocBook, a set of XML tags that publishers' tools turned into print, web pages and manual pages, and nobody liked typing it. Rackham wanted to write a plain text file that could be read as it stood and have a program put the tags in, so that everything DocBook could say could be said without them. He wrote that program in Python and called it asciidoc, and he kept nearly every mark the language has in configuration files, which anyone could change. It wrote web pages of its own as well, and a second command, a2x, drove the DocBook tools to make a PDF or a manual page. Rackham handed it on in 2013. By then Ryan Waldron had begun Asciidoctor, a rewrite in Ruby meant to let GitHub draw the files, and Dan Allen, who has led it since, made it the program most people mean by the name. The Python original is still kept up, and since 2020 a working group at the Eclipse Foundation has been writing the exact description the language never had"
+    "AsciiDoc": "Stuart Rackham, a programmer in New Zealand, who put out the first version in 2002. The serious way to write a manual or a book on a computer was then DocBook, a set of XML tags that publishers' tools turned into print, web pages and manual pages, and nobody liked typing it. Rackham wanted to write a plain text file that could be read as it stood and have a program put the tags in, so that everything DocBook could say could be said without them. He wrote that program in Python and called it asciidoc, and he kept nearly every mark the language has in configuration files, which anyone could change. It wrote web pages of its own as well, and a second command, a2x, drove the DocBook tools to make a PDF or a manual page. Rackham handed it on in 2013. By then Ryan Waldron had begun Asciidoctor, a rewrite in Ruby meant to let GitHub draw the files, and Dan Allen, who has led it since, made it the program most people mean by the name. The Python original is still kept up, and since 2020 a working group at the Eclipse Foundation has been writing the exact description the language never had",
+    "Org mode": "Carsten Dominik, a German astronomer at the University of Amsterdam, where he studies the dust around young stars that planets are made from. He kept his notes and the lists of what he had to do in plain text files in Emacs, under headings that outline-mode, which had come with the editor for years, could fold away and open again, and he found its commands too many and too awkward to use without thinking. In 2003 he wrote a mode of his own in which one key, Tab, did all the folding and unfolding, and then he kept adding what he wanted for himself: a word at the front of a heading to say it was still to be done, dates and deadlines, a page gathering what was due from every file, tables that kept their own columns straight. He had already written RefTeX and CDLaTeX, which help people type LaTeX in Emacs. Org went into Emacs itself in 2006 and has come with it since version 22. Eric Schulte and Dan Davison added Babel in 2009, which runs the blocks of code in a file, and Nicolas Goaziou rewrote the parser and the exporters. Dominik handed it on to Bastien Guerry in 2011, and Ihor Radchenko has looked after it in the years since"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1849,7 +1853,8 @@ c 'orld';</code></pre>
     "PlantUML": "a language for describing diagrams in plain text, most of them the diagrams of UML, which leaves the drawing to a program written in Java. A diagram sits between @startuml and @enduml, and what kind it is is told from what is written there. Bob -> Alice : hello is a sequence diagram: the two are drawn as boxes with a line running down from each, and the message as an arrow between the lines, with --> for the dotted arrow of an answer. class Car makes a class, and Vehicle <|-- Car says a car is a kind of vehicle, the arrow being typed as its hollow head looks. (*) --> or :step; begins an activity, the flowchart of UML, [*] --> Idle a machine of states, and actor, usecase, component and node draw the stick men, ovals and boxes of the rest. It has grown well beyond UML: @startgantt is a plan against the calendar, @startmindmap a mind map, @startjson a picture of a piece of JSON, and @startsalt a sketch of a window with its buttons. skinparam and !theme change the look, and lines beginning with ! are spoken to a preprocessor, which is a small programming language in itself",
     "Markdown": "not a programming language, but a way of typing a document as plain text so that it reads well as it is and can be turned into HTML. A line beginning with a number sign is a heading, and two number signs a smaller one. A blank line parts one paragraph from the next. One asterisk each side of a word makes it emphasised, which is drawn as italic, and two make it strong, which is drawn as bold. A line beginning with a hyphen or an asterisk is an item in a list, and one beginning with a number and a full stop an item in a numbered one. A greater-than sign begins a quotation, as it does in email. A link is its words in square brackets and its address in round ones after them, and an exclamation mark in front makes it a picture. Words between backticks are code, set as they are typed, and so is a block of lines set in by four spaces. Whatever it has no mark for is written as HTML, which passes through untouched. Tables, footnotes, crossed-out words, boxes to tick and blocks of code fenced off by three backticks are not Gruber's: they were added by the programs that came after, and not all of them agree",
     "reStructuredText": "not a programming language, but a way of typing a document as plain text that reads well as it is and can be turned into HTML, LaTeX, a manual page or a book. A title is a line with a row of punctuation under it, equals signs or hyphens or whatever is liked: the first kind of row met is the top level of heading and the next kind the one below, so the document decides for itself what its marks mean. One asterisk each side of a word makes it emphasised and two make it strong, and code goes between pairs of backticks. A line beginning with a hyphen is an item in a list, and one beginning with a number and a full stop, or with #. where the number is to be worked out, an item in a numbered one. A paragraph that ends in two colons is followed by lines set in, which are shown as they were typed. A link is its words between backticks with an underscore after them, and its address is given on a line of its own elsewhere. What sets it apart from Markdown is the line beginning with two full stops. That is a directive, a named instruction with a block of text under it, such as .. image:: or .. note:: or .. math::, and anyone can write more of them in Python, as they can write roles, the same thing for a few words inside a line. So it can be made to say things its author never thought of, where Markdown has to fall back on HTML",
-    "AsciiDoc": "not a programming language, but a way of typing a document as plain text that reads well as it is and can be turned into a web page, a PDF, a manual page or a book. A line beginning with an equals sign is the title of the document, one beginning with two a section, and one with three a section inside that. A blank line parts one paragraph from the next. An asterisk each side of a word makes it bold, an underscore each side italic, and a backtick each side sets it as code. A line beginning with an asterisk is an item in a list, and one beginning with a full stop an item in a numbered one. A link is its address with its words in square brackets after it, and image:: with a file name is a picture. A line of four hyphens above and below keeps a block of code as it was typed, and other rows of four fence off an example, a sidebar or a quotation. NOTE: or WARNING: at the head of a paragraph sets it apart in a box, and a table is rows of cells begun with upright bars between two lines of |===. What sets it apart from Markdown is that it was made for whole books: it has footnotes, an index, cross-references, callouts numbered down the side of a listing and include::, which brings in another file, and none of them were added afterwards"
+    "AsciiDoc": "not a programming language, but a way of typing a document as plain text that reads well as it is and can be turned into a web page, a PDF, a manual page or a book. A line beginning with an equals sign is the title of the document, one beginning with two a section, and one with three a section inside that. A blank line parts one paragraph from the next. An asterisk each side of a word makes it bold, an underscore each side italic, and a backtick each side sets it as code. A line beginning with an asterisk is an item in a list, and one beginning with a full stop an item in a numbered one. A link is its address with its words in square brackets after it, and image:: with a file name is a picture. A line of four hyphens above and below keeps a block of code as it was typed, and other rows of four fence off an example, a sidebar or a quotation. NOTE: or WARNING: at the head of a paragraph sets it apart in a box, and a table is rows of cells begun with upright bars between two lines of |===. What sets it apart from Markdown is that it was made for whole books: it has footnotes, an index, cross-references, callouts numbered down the side of a listing and include::, which brings in another file, and none of them were added afterwards",
+    "Org mode": "not a programming language, but a way of typing notes as plain text, and the part of Emacs that reads them. A line beginning with a star is a heading, one with two stars a heading under it, and Tab on a heading folds away everything beneath it, so that a long file can be looked at as an outline. TODO after the stars makes the heading a thing to be done, and DONE one that has been. A date in angle brackets is a date, and SCHEDULED: or DEADLINE: before it puts the heading on the agenda, a page drawn from all of a person's files that shows what is due today and this week. A word between asterisks is bold, between slashes italic, and between equals signs code. A line beginning with a hyphen is an item in a list, and a link is two pairs of square brackets, the address in the first and the words in the second. A table is rows of cells between upright bars, which Tab pulls back into line, and it can do sums like a spreadsheet. A block between #+begin_src and #+end_src holds code in any language, which can be run where it stands and its answer written underneath. The whole file can be exported as a web page, a LaTeX document, an OpenDocument file or Markdown"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2065,7 +2070,8 @@ c 'orld';</code></pre>
     "PlantUML": "the documents of people who write software, wherever UML is still drawn. There are plug-ins that draw it inside Confluence, Word, Eclipse, IntelliJ and Visual Studio Code, and Doxygen, Sphinx and Asciidoctor will draw one found in what they are given. GitLab draws a block of Markdown marked plantuml if whoever runs it has set up a server, and Kroki draws it for anyone. C4-PlantUML, a library of its macros, is the usual way of drawing Simon Brown's C4 pictures of how a system is put together. The server at plantuml.com keeps nothing: a diagram's whole text is squeezed and written into the address of its picture, so a link is the diagram. It was what diagrams as code meant for ten years, until Mermaid, which needs no Java and no server, took most of the Markdown",
     "Markdown": "nearly everything written about software, and a good deal that is not. GitHub has drawn a file called README.md on the front of a project since it opened in 2008, and its issues, pull requests and comments are written in it, in a dialect of its own with tables and boxes to tick. Stack Overflow took it for questions and answers the same year, and Reddit and Discord each take a cut of it. Jekyll, Hugo and the other programs that build a site from a folder of text files read it, and so do the tools that build documentation, MkDocs and Docusaurus among them. The words between the code in a Jupyter notebook are Markdown, R Markdown and Quarto weave it with the results of programs, and pandoc turns it into Word, LaTeX, EPUB and some forty other things. Obsidian, Bear and many other note-taking programs keep their notes in it. It is also what the chat assistants write their answers in, which is why an answer pasted somewhere else is so often full of asterisks",
     "reStructuredText": "the documentation of Python, and of nearly everything written in Python. Georg Brandl wrote Sphinx in 2008 to build the manual of Python itself out of a folder of reStructuredText files, with an index, a search box and links from every mention of a function to the place where it is explained, and NumPy, Django, Flask and thousands of other projects took it up. Read the Docs, which builds and serves such manuals for nothing, opened in 2010. The Python Enhancement Proposals, by which changes to the language are argued over, are written in it, and so are the docstrings that the manuals are built from. The Linux kernel moved its documentation to it in 2016, and CMake's manual is written in it too. GitHub draws a README.rst as it draws a README.md, and the Python Package Index does the same for the description of a package. Outside the manuals of software it lost to Markdown, which says less and is easier to remember, and MyST now lets Sphinx be fed Markdown with reStructuredText's directives added",
-    "AsciiDoc": "the manuals of software, and books about it. Git's manual pages have been written in it since 2005, the year Git began, and so is Pro Git, the book about Git, since its second edition. O'Reilly took it up for its authors, and many of its books are written in it. The reference documentation of Spring is AsciiDoc, as is much of what Red Hat and Fedora publish, and Antora, a site builder from the people behind Asciidoctor, gathers the files of many repositories and versions into one manual. GitHub and GitLab draw a file ending in .adoc as they draw one ending in .md. Asciidoctor has been translated from Ruby into JavaScript as Asciidoctor.js, and it runs on the Java machine as AsciidoctorJ, so it is found inside editors, browsers and build tools alike. It never came near Markdown in numbers, but where a document is long and has to be printed as well as read on a screen, it is usually the one chosen"
+    "AsciiDoc": "the manuals of software, and books about it. Git's manual pages have been written in it since 2005, the year Git began, and so is Pro Git, the book about Git, since its second edition. O'Reilly took it up for its authors, and many of its books are written in it. The reference documentation of Spring is AsciiDoc, as is much of what Red Hat and Fedora publish, and Antora, a site builder from the people behind Asciidoctor, gathers the files of many repositories and versions into one manual. GitHub and GitLab draw a file ending in .adoc as they draw one ending in .md. Asciidoctor has been translated from Ruby into JavaScript as Asciidoctor.js, and it runs on the Java machine as AsciidoctorJ, so it is found inside editors, browsers and build tools alike. It never came near Markdown in numbers, but where a document is long and has to be printed as well as read on a screen, it is usually the one chosen",
+    "Org mode": "the notes, diaries and to-do lists of people who use Emacs, many of whom say it is the reason they do. A whole life can be kept in it: appointments, the hours spent on each job, clocked in and out, references for a thesis, recipes, accounts. Scientists write papers in it with the code that made the figures inside the same file, so that the paper can be built again from nothing, and Schulte, Davison, Dominik and Thomas Dye described that way of working in the Journal of Statistical Software in 2012. Many people write their Emacs configuration as an Org file, a few lines of Lisp under each heading that says what they are for. GitHub and GitLab draw a file ending in .org as they draw one ending in .md, Pandoc reads and writes it, and Hugo will build a site from it. Orgzly on Android and beorg on the iPhone show the same files on a telephone, and Org-roam, which Jethro Kuan began in 2020, links notes to one another in the manner of a card index. Outside Emacs it has never been written down exactly, and no other program reads all of it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2281,7 +2287,8 @@ c 'orld';</code></pre>
     "PlantUML": "UML with Plant set in front of it, for which no reason is usually given. UML is the Unified Modeling Language, the set of diagrams for describing software that Grady Booch, James Rumbaugh and Ivar Jacobson put together at Rational from their three rival methods, and that the Object Management Group made a standard in 1997. A diagram is kept in a file ending in .puml, .plantuml or .pu, with .iuml for one meant to be included in others. plantuml.jar is the whole program, and it writes a PNG beside the file unless told otherwise: -tsvg asks for SVG, and -ttxt for a diagram drawn in the characters of a typewriter",
     "Markdown": "a play on markup. To mark a text up is to write on it the instructions for setting it, as an editor once did in pencil and as the tags of HTML do, and this was to be markup so light that it was hardly there. The name is used both for the syntax and for Gruber's program, Markdown.pl, which is the command here: it reads a file, or whatever is piped to it, and writes HTML to the terminal. A document is kept in a file ending in .md or .markdown. CommonMark is the exact description of 2014, and GFM is GitHub Flavored Markdown, which is CommonMark with GitHub's additions",
     "reStructuredText": "StructuredText with re in front of it, for revised, reworked and reinterpreted. It is written as one word with a small r, a capital S and a capital T, and it is shortened to reST or RST; the people who wrote it ask that the first letter never be made a capital, and it has nothing to do with the REST of web services. A document is kept in a file ending in .rst, and in the early days in one ending in .txt, since it was meant to pass for plain text. rst2html, the command here, is one of the front ends of Docutils, the Python program that reads the language: there are others for LaTeX, manual pages and XML, and until 2024 each had .py on the end of its name",
-    "AsciiDoc": "ASCII, the American code of 1963 that gives a number to each letter, digit and mark of a typewriter and has stood ever since for plain text, with Doc for document after it. It is written as one word with a capital A and a capital D. A document is kept in a file ending in .adoc, or in .asciidoc or .asc, and in the early days in one ending in .txt. asciidoctor, the command here, is the Ruby program, named for the language with the last letters of doctor run into it; it writes hello.html beside the file unless told otherwise, and -b docbook or -b manpage asks for something else. The Python original is the command asciidoc"
+    "AsciiDoc": "ASCII, the American code of 1963 that gives a number to each letter, digit and mark of a typewriter and has stood ever since for plain text, with Doc for document after it. It is written as one word with a capital A and a capital D. A document is kept in a file ending in .adoc, or in .asciidoc or .asc, and in the early days in one ending in .txt. asciidoctor, the command here, is the Ruby program, named for the language with the last letters of doctor run into it; it writes hello.html beside the file unless told otherwise, and -b docbook or -b manpage asks for something else. The Python original is the command asciidoc",
+    "Org mode": "organise, cut short: it was made to keep notes and plans in order. In Emacs a mode is the set of keys, colours and commands that goes with one kind of file, and this is the one for files ending in .org, so the language and the program that reads it go by the same name. Dominik wrote it Org-mode, the project now writes Org Mode, and to Emacs Lisp it is org-mode. Its emblem is the head of a unicorn. The command here is Emacs itself, started without a window by --batch, which opens the file, calls the function that exports it and leaves hello.html beside it; inside the editor the same thing is done with C-c C-e h h"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2497,7 +2504,8 @@ c 'orld';</code></pre>
     "PlantUML": "declarative, with a small imperative language laid over it. The diagram itself is a description and does nothing, but lines that begin with ! go to a preprocessor, rewritten in 2019, which runs before anything is drawn and writes the diagram out. It has variables, whose names begin with a dollar, integers and strings, !if, !while and !foreach, functions that return a value and procedures that write lines, and built-in functions whose names begin with a percent sign. So the loop here is a real one, and what it leaves behind is three arrows, as if they had been typed. A list is a piece of JSON, and null is found only inside one. Sums and joining are done only on a line with ! or inside the brackets of a function: typed into a message, \"hello \" + \"world\" is drawn as it stands, quotes and all. It cannot ask a question while it runs, and %getenv hands back nothing unless it has been allowed to, but -D on the command line gives a word a meaning, after which every who in the file is that. An apostrophe begins a comment, and /' and '/ go round a longer one. Each example here belongs between @startuml and @enduml",
     "Markdown": "declarative, and not a program: marks in a text, which say what each part of it is and nothing about what to do. It has no variables, no sums, no test, no loop and no functions, and what is shown here is the nearest thing to each. A numbered list is numbered by whatever draws it, so three items each typed as 1. come out as one, two and three, and that is the counting. A link can be given a name and its address written once, anywhere on the page, and the name then stands for it wherever it is typed in square brackets; nothing can be handed to it. A number can be kept at the head of the file between two lines of three hyphens. That part is YAML and no part of Markdown, but Jekyll, Hugo and pandoc all read it, and it is where a page's title and date are usually kept. A box to tick, which is GitHub's addition, sets a choice down and leaves the making of it to whoever holds the pen. Nothing puts words in capitals, and the way to raise the voice is two asterisks each side. Nothing multiplies, so the 42 is typed by whoever knows it, and the asterisk has a backslash before it so that it is not taken for the start of something. Nothing counts either, but a heading can be made by underlining it with equals signs, and it is the custom to type one for each letter, though one would do. A line break inside a paragraph is only a space, so words typed on two lines are joined into one, and two spaces at the end of the first would keep them apart. The nearest thing to nothing is a link with no words that goes nowhere. A comment is HTML's. It cannot ask a question, but Markdown.pl reads what is piped to it, and sed can write the name in on the way",
     "reStructuredText": "declarative, and not a program: marks in a text, which say what each part of it is and nothing about what to do. It has no sums, no test, no loop and no functions, and what is shown here is the nearest thing to each. A list whose items begin with #. is numbered by Docutils, and that is the counting. A substitution is the nearest thing to a variable, and to a function too: a name between upright bars is given its text once, on a line beginning with two full stops, and stands for it wherever it is typed, though nothing can be handed to it. The choice is not Docutils's but Sphinx's, whose ifconfig directive keeps the block under it only if a line of Python about the project's settings comes out true, so that one is a real test, made when the manual is built. Nothing puts words in capitals, and the way to raise the voice is two asterisks each side. Nothing multiplies either, but the math directive takes a sum written as LaTeX and sets it properly, with a real multiplication sign, the 42 being typed by whoever knows it. It does count in one place: the row under a title has to be at least as long as the title, and Docutils complains of one that falls short, so eleven equals signs go under eleven letters. A backslash before a space takes the space away, which joins two words into one. Two full stops with nothing after them are an empty comment, the nearest thing to nothing, and it has a use, which is to end a list or a block set in before another begins. It cannot ask a question, but rst2html given no file reads what is piped to it, and sed can write the name in on the way",
-    "AsciiDoc": "declarative, with a little more than marks. Most of it says what each part of a text is and nothing about what to do, but lines of its own are read by a preprocessor before the rest. An attribute is a name between colons with its value after it, and the name in curly brackets stands for the value wherever it is typed, which is the nearest thing to a variable and, since nothing can be handed to it, to a function. ifeval:: keeps the lines down to endif::[] only if the comparison in its square brackets holds, so the choice is a real test, made as the page is built, and ifdef:: does the same according to whether an attribute has been set at all. There is no loop: a list whose items begin with a full stop is numbered by whatever draws it, and that is the counting. Nothing puts words in capitals, and the way to raise the voice is an asterisk each side. Nothing multiplies either, but stem: takes a sum written in AsciiMath, where xx is the multiplication sign, and sets it properly, the 42 being typed by whoever knows it. It does count in one place: a title may be written in the old way, with a row of equals signs under it, and the row has to be as long as the title, give or take a character, or it is not a title. Lines that follow one another are run together into one paragraph, which is the joining. {empty} is an attribute that comes with it and stands for nothing at all, and it has a use, which is to hold open a place where something has to be written. It cannot ask a question while it runs, but -a on the command line sets an attribute from outside, and the shell can do the asking"
+    "AsciiDoc": "declarative, with a little more than marks. Most of it says what each part of a text is and nothing about what to do, but lines of its own are read by a preprocessor before the rest. An attribute is a name between colons with its value after it, and the name in curly brackets stands for the value wherever it is typed, which is the nearest thing to a variable and, since nothing can be handed to it, to a function. ifeval:: keeps the lines down to endif::[] only if the comparison in its square brackets holds, so the choice is a real test, made as the page is built, and ifdef:: does the same according to whether an attribute has been set at all. There is no loop: a list whose items begin with a full stop is numbered by whatever draws it, and that is the counting. Nothing puts words in capitals, and the way to raise the voice is an asterisk each side. Nothing multiplies either, but stem: takes a sum written in AsciiMath, where xx is the multiplication sign, and sets it properly, the 42 being typed by whoever knows it. It does count in one place: a title may be written in the old way, with a row of equals signs under it, and the row has to be as long as the title, give or take a character, or it is not a title. Lines that follow one another are run together into one paragraph, which is the joining. {empty} is an attribute that comes with it and stands for nothing at all, and it has a use, which is to hold open a place where something has to be written. It cannot ask a question while it runs, but -a on the command line sets an attribute from outside, and the shell can do the asking",
+    "Org mode": "declarative for the most part, with a spreadsheet and a Lisp inside it. Most of the marks say what each part of a text is, but a table may have a line beginning #+TBLFM: under it, and C-c C-c on that line works the formulas out and fills the cells in. A formula is handed to Calc, the calculator that comes with Emacs, so $3=$1*$2 multiplies the first two columns into the third and if() chooses between two answers; one that begins with an apostrophe is Emacs Lisp instead, with each cell put in as a string, which is how a table measures hello world and joins two words. #+CONSTANTS: gives a name to a number that every formula in the file can use with a dollar sign before it. A macro is a name given its text once on a line beginning #+MACRO: and called between three pairs of curly brackets, and it is a real function, since what is in its round brackets takes the place of $1. If its text is written (eval ...) it is Lisp run as the page is exported, which is how it shouts and how it stops to ask a name. {{{n}}} is a macro that comes with it, a counter that gives one more every time it is called, and there is no other loop. A line with nothing on it but a number sign is a comment with nothing in it. Beyond all this a source block will run Python, R, the shell or some forty other languages, and hand the result of one to the next"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2689,7 +2697,8 @@ c 'orld';</code></pre>
     "SVG": ["PostScript", "CSS"],
     "Mermaid": ["DOT", "Markdown"],
     "PlantUML": ["DOT"],
-    "Markdown": ["HTML", "reStructuredText"]
+    "Markdown": ["HTML", "reStructuredText"],
+    "Org mode": ["Emacs Lisp"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2865,7 +2874,8 @@ c 'orld';</code></pre>
     "PlantUML": "' like this",
     "Markdown": "<!-- like this -->",
     "reStructuredText": ".. like this",
-    "AsciiDoc": "// like this"
+    "AsciiDoc": "// like this",
+    "Org mode": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3081,7 +3091,8 @@ c 'orld';</code></pre>
     "PlantUML": "!$i = 1\n!while $i <= 3\nBob -> Alice : $i\n!$i = $i + 1\n!endwhile",
     "Markdown": "1. hello\n1. hello\n1. hello",
     "reStructuredText": "#. hello\n#. hello\n#. hello",
-    "AsciiDoc": ". hello\n. hello\n. hello"
+    "AsciiDoc": ". hello\n. hello\n. hello",
+    "Org mode": "{{{n}}} {{{n}}} {{{n}}}"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3297,7 +3308,8 @@ c 'orld';</code></pre>
     "PlantUML": "!function $greet($name)\n!return \"hello \" + $name\n!endfunction\n\nBob -> Alice : $greet(\"world\")",
     "Markdown": "hello [world][greet]\n\n[greet]: https://example.com/",
     "reStructuredText": ".. |greet| replace:: hello\n\n|greet| world",
-    "AsciiDoc": ":greet: hello\n\n{greet} world"
+    "AsciiDoc": ":greet: hello\n\n{greet} world",
+    "Org mode": "#+MACRO: greet hello $1\n\n{{{greet(world)}}}"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3513,7 +3525,8 @@ c 'orld';</code></pre>
     "PlantUML": "!$n = 10",
     "Markdown": "---\nn: 10\n---",
     "reStructuredText": ".. |n| replace:: 10",
-    "AsciiDoc": ":n: 10"
+    "AsciiDoc": ":n: 10",
+    "Org mode": "#+CONSTANTS: n=10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3729,7 +3742,8 @@ c 'orld';</code></pre>
     "PlantUML": "!$xs = [1, 2, 3]",
     "Markdown": "- 1\n- 2\n- 3",
     "reStructuredText": "- 1\n- 2\n- 3",
-    "AsciiDoc": "* 1\n* 2\n* 3"
+    "AsciiDoc": "* 1\n* 2\n* 3",
+    "Org mode": "- 1\n- 2\n- 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -3945,7 +3959,8 @@ c 'orld';</code></pre>
     "PlantUML": "!if ($n > 9)\nBob -> Alice : big\n!else\nBob -> Alice : small\n!endif",
     "Markdown": "- [x] big\n- [ ] small",
     "reStructuredText": ".. ifconfig:: n > 9\n\n   big\n\n.. ifconfig:: n <= 9\n\n   small",
-    "AsciiDoc": "ifeval::[{n} > 9]\nbig\nendif::[]\n\nifeval::[{n} <= 9]\nsmall\nendif::[]"
+    "AsciiDoc": "ifeval::[{n} > 9]\nbig\nendif::[]\n\nifeval::[{n} <= 9]\nsmall\nendif::[]",
+    "Org mode": "|   |\n#+TBLFM: $1=if($n > 9, big, small)"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4161,7 +4176,8 @@ c 'orld';</code></pre>
     "PlantUML": "Bob -> Alice : %upper(\"hello world\")",
     "Markdown": "**hello world**",
     "reStructuredText": "**hello world**",
-    "AsciiDoc": "*hello world*"
+    "AsciiDoc": "*hello world*",
+    "Org mode": "#+MACRO: shout (eval (upcase $1))\n\n{{{shout(hello world)}}}"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4377,7 +4393,8 @@ c 'orld';</code></pre>
     "PlantUML": "Bob -> Alice : %eval(6 * 7)",
     "Markdown": "6 \\* 7 = 42",
     "reStructuredText": ".. math:: 6 \\times 7 = 42",
-    "AsciiDoc": "stem:[6 xx 7 = 42]"
+    "AsciiDoc": "stem:[6 xx 7 = 42]",
+    "Org mode": "| 6 | 7 |   |\n#+TBLFM: $3=$1*$2"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4593,7 +4610,8 @@ c 'orld';</code></pre>
     "PlantUML": "Bob -> Alice : %strlen(\"hello world\")",
     "Markdown": "hello world\n===========",
     "reStructuredText": "hello world\n===========",
-    "AsciiDoc": "hello world\n==========="
+    "AsciiDoc": "hello world\n===========",
+    "Org mode": "| hello world |   |\n#+TBLFM: $2='(length $1)"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4809,7 +4827,8 @@ c 'orld';</code></pre>
     "PlantUML": "' read name; java -jar plantuml.jar -Dwho=\"$name\" ask.puml\nBob -> Alice : hello who",
     "Markdown": "<!-- read name; sed \"s/who/$name/\" ask.md | perl Markdown.pl -->\nhello who",
     "reStructuredText": ".. read name; sed \"s/who/$name/\" ask.rst | rst2html\n\nhello who",
-    "AsciiDoc": "// read name; asciidoctor -a who=\"$name\" ask.adoc\nhello {who}"
+    "AsciiDoc": "// read name; asciidoctor -a who=\"$name\" ask.adoc\nhello {who}",
+    "Org mode": "#+MACRO: ask (eval (read-string \"name? \"))\n\nhello {{{ask}}}"
   };
   var nones = {
     "Python": "None",
@@ -5025,7 +5044,8 @@ c 'orld';</code></pre>
     "PlantUML": "!$x = { \"name\": null }",
     "Markdown": "[]()",
     "reStructuredText": "..",
-    "AsciiDoc": "{empty}"
+    "AsciiDoc": "{empty}",
+    "Org mode": "#"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -5241,7 +5261,8 @@ c 'orld';</code></pre>
     "PlantUML": "!$s = \"hello \" + \"world\"",
     "Markdown": "hello\nworld",
     "reStructuredText": "hello\\ world",
-    "AsciiDoc": "hello\nworld"
+    "AsciiDoc": "hello\nworld",
+    "Org mode": "| hello | world |   |\n#+TBLFM: $3='(concat $1 \" \" $2)"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -5420,7 +5441,8 @@ c 'orld';</code></pre>
     "PlantUML": "PlantUML",
     "Markdown": "Markdown",
     "reStructuredText": "ReStructuredText",
-    "AsciiDoc": "AsciiDoc"
+    "AsciiDoc": "AsciiDoc",
+    "Org mode": "Org-mode"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -5882,7 +5904,8 @@ c 'orld';</code></pre>
     "Mermaid": "hello.svg, a picture of a single box, pale lilac with a purple edge, with hello world set in the middle of it",
     "PlantUML": "hello.png, a picture of two boxes, Bob and Alice, each with a dashed line running down to a second box of the same name, and an arrow from Bob's line to Alice's with hello world written above it",
     "reStructuredText": "a whole web page written to the terminal, with the Docutils style sheet in its head and hello world as the one paragraph of its body",
-    "AsciiDoc": "hello.html, a web page with hello world as its title and as the heading across the top, in Asciidoctor's own style, and the time the file was last changed at the foot"
+    "AsciiDoc": "hello.html, a web page with hello world as its title and as the heading across the top, in Asciidoctor's own style, and the time the file was last changed at the foot",
+    "Org mode": "hello.html, a web page with hello world as a heading numbered 1, under a table of contents that lists it once more"
   };
   function printed(name) {
     var samp = document.createElement("samp");
