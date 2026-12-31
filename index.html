@@ -877,7 +877,8 @@ c 'orld';</code></pre>
     ["POD", "=head1 hello world"],
     ["Scribe", "@Heading(hello world)"],
     ["RUNOFF", ".CENTER;hello world"],
-    ["DocBook", "<para>hello world</para>"]
+    ["DocBook", "<para>hello world</para>"],
+    ["XML", "<greeting>hello world</greeting>"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -976,7 +977,8 @@ c 'orld';</code></pre>
     "Mermaid": "flowchart LR\n    hello[hello world]",
     "PlantUML": "@startuml\nBob -> Alice : hello world\n@enduml",
     "Texinfo": "\\input texinfo\n@settitle hello world\n\n@node Top\n@top hello world\n\n@bye",
-    "DocBook": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<article xmlns=\"http://docbook.org/ns/docbook\" version=\"5.0\">\n  <para>hello world</para>\n</article>"
+    "DocBook": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<article xmlns=\"http://docbook.org/ns/docbook\" version=\"5.0\">\n  <para>hello world</para>\n</article>",
+    "XML": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<greeting>hello world</greeting>"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1198,7 +1200,8 @@ c 'orld';</code></pre>
     "POD": "pod2text hello.pod",
     "Scribe": "scribe hello.mss",
     "RUNOFF": "RUNOFF HELLO.RNO",
-    "DocBook": "pandoc -f docbook -t plain hello.xml"
+    "DocBook": "pandoc -f docbook -t plain hello.xml",
+    "XML": "xmllint --xpath \"string(/greeting)\" hello.xml"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1375,7 +1378,8 @@ c 'orld';</code></pre>
     "POD": 1994,
     "Scribe": 1978,
     "RUNOFF": 1964,
-    "DocBook": 1991
+    "DocBook": 1991,
+    "XML": 1998
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1659,7 +1663,8 @@ c 'orld';</code></pre>
     "POD": "Larry Wall, for Perl 5, which came out in October 1994. Up to then the manual of Perl was one very long page written in troff for the man command, and the programs and libraries that came with it were documented the same way, if at all. Perl 5 brought modules, which anyone could write and pass on, and Wall wanted each to carry its own manual inside the same file as the code, typed in something a programmer could learn in a few minutes and would not mind writing. He made it up with little ceremony, a handful of commands that begin with an equals sign, and said of it that the intent was simplicity of use, not power of expression. The manual was cut into several dozen pages and written out again in it, with much of the work done by Tom Christiansen, who with Wall wrote pod2man, the program that turns it into troff. For years the language was whatever those programs took it to be. Brad Appleton wrote Pod::Parser so that the translators need not each read it their own way, Russ Allbery rewrote pod2man and pod2text and keeps them still, and Sean Burke wrote an exact description, perlpodspec, which came with Perl 5.8 in 2002, and Pod::Simple, the parser that most things use now",
     "Scribe": "Brian Reid, a graduate student at Carnegie Mellon University in Pittsburgh, who began it in 1976, had it in use around the department within a couple of years, and made it his doctoral thesis, Scribe: A Document Specification Language and its Compiler, in 1980. The formatters of the day were given orders: leave a line, move in five spaces, change to italic. Reid's was told what a thing was, a chapter heading or a quotation or a list, and looked up how such a thing ought to appear in a database kept apart from the manuscript, with an entry for each kind of document and each kind of printer, so that one file could go to a line printer, a daisy wheel or a laser printer and come out right on each. He wrote it in BLISS for the PDP-10, and Janet Walker wrote the manual with him. It was given away at first and spread quickly among universities with DEC machines. Around 1980 it was sold to Unilogic, a company in Pittsburgh, and so that people would pay for it Reid agreed to put in code that stopped a copy from working after a set date unless it was licensed. Richard Stallman, then at MIT, counted that a betrayal, and has named it among the things that set him on the road to GNU. Reid was given the Grace Murray Hopper Award of the ACM for it in 1982",
     "RUNOFF": "Jerome Saltzer, a graduate student at MIT, in 1964, on CTSS, the Compatible Time-Sharing System that ran on the university's IBM 7094. He had the proposal for his doctoral thesis to write and did not mean to type it twice, so he wrote two programs in MAD, the Michigan Algorithm Decoder: TYPSET, an editor to type the text in with, and RUNOFF, to print it out with even margins and numbered pages on the typewriter terminal he sat at. He described both in a memorandum of November 1964, and they were soon what the people of Project MAC wrote their own memoranda with. Bob Morris and Doug McIlroy of Bell Labs wrote it again in BCPL, and it went to Multics; McIlroy's cut-down version, roff, was carried to the first Unix, and from it came nroff and troff. At IBM's Cambridge Scientific Center Stuart Madnick wrote SCRIPT after its pattern in 1968, and GML, the first of the line of languages that leads to HTML, was built on SCRIPT. Digital Equipment wrote a RUNOFF for each of its machines, the PDP-10, the PDP-11 and the VAX, and the last of them, Digital Standard Runoff, is still to be had with OpenVMS",
-    "DocBook": "HaL Computer Systems and O'Reilly & Associates, in 1991. Both had Unix manuals to publish, every seller of Unix kept its own in its own set of troff macros, and the two firms wanted one form in which documentation could be passed from house to house and be printed, or put on a screen, by whoever received it. They wrote it as a DTD for SGML, the standard of 1986 for defining markup languages, and the first version came out in 1992. In 1994 its upkeep went to the Davenport Group, made up of the publishers and computer makers that used it, Digital, Novell and Sun among them. In 1998 it passed to a technical committee of OASIS, the standards consortium, and it has been there since. Norman Walsh, who chaired that committee for many years, wrote the book on it with Leonard Muellner, DocBook: The Definitive Guide, of 1999, and wrote the stylesheets that nearly everyone turns it into pages with. From version 4.1, made an OASIS standard in 2001, it could be written as XML as well as SGML. Version 5.0, a standard in 2009, is XML only, set down afresh as a RELAX NG schema with a namespace of its own, and 5.1 followed in 2016 and 5.2 in 2024"
+    "DocBook": "HaL Computer Systems and O'Reilly & Associates, in 1991. Both had Unix manuals to publish, every seller of Unix kept its own in its own set of troff macros, and the two firms wanted one form in which documentation could be passed from house to house and be printed, or put on a screen, by whoever received it. They wrote it as a DTD for SGML, the standard of 1986 for defining markup languages, and the first version came out in 1992. In 1994 its upkeep went to the Davenport Group, made up of the publishers and computer makers that used it, Digital, Novell and Sun among them. In 1998 it passed to a technical committee of OASIS, the standards consortium, and it has been there since. Norman Walsh, who chaired that committee for many years, wrote the book on it with Leonard Muellner, DocBook: The Definitive Guide, of 1999, and wrote the stylesheets that nearly everyone turns it into pages with. From version 4.1, made an OASIS standard in 2001, it could be written as XML as well as SGML. Version 5.0, a standard in 2009, is XML only, set down afresh as a RELAX NG schema with a namespace of its own, and 5.1 followed in 2016 and 5.2 in 2024",
+    "XML": "a working group of the World Wide Web Consortium, eleven people with Jon Bosak of Sun Microsystems in the chair, set up in the summer of 1996. The web was written in HTML, which had a fixed set of tags and no way to add to them, and the standard that did let anyone define tags, SGML, of 1986, was too large and too hard to parse for any browser to take on. Bosak's group, nearly all of them people who had worked with SGML for years, set out to cut it down to something a student could write a parser for in a fortnight. They worked by electronic mail and a telephone call each week, and most of the design was settled in twenty weeks: the first draft was shown at the SGML 96 conference in Boston that November. Tim Bray and Michael Sperberg-McQueen edited the specification, and Jean Paoli of Microsoft joined them as the third editor. James Clark led the technical work, and both the name and the way an empty element is written, with a slash before the closing bracket, are his. XML 1.0 was made a recommendation on 10 February 1998, in some thirty pages where SGML had taken several hundred. It has hardly changed since: the fifth edition of 1.0, of 2008, is what is used, and XML 1.1, of 2004, found few takers"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1881,7 +1886,8 @@ c 'orld';</code></pre>
     "POD": "not a programming language, but the way Perl is documented: plain text with a few marks, written in the same file as the program it describes. It is made of paragraphs with blank lines between them, of three kinds. One that begins with an equals sign and a word is a command: =head1 is a heading and =head2 one below it, =over begins a list, =item is a thing in it and =back ends it. One that begins with a space is kept exactly as typed, which is how code is shown. Any other is ordinary writing, to be filled out into lines. Inside it a capital letter and a pair of angle brackets mark a few words: B for bold, I for italic, C for code, F for the name of a file, L for a link to another page or a place in it, E for a character that cannot be typed. When perl reads a program and meets a line that begins with an equals sign where a statement might have started, it skips everything down to a line that says =cut, so the manual can be laid between the subroutines, each piece beside what it explains. =begin and =end fence off lines meant for one kind of output only. There are no tables, no pictures and no footnotes, and it is the custom to open with a heading that says NAME and go on to SYNOPSIS and DESCRIPTION, as a manual page does",
     "Scribe": "not a programming language, but the first formatter to ask the writer what each part of a text is and to keep how it should look somewhere else. A command is an at sign and a word, in capitals or small letters as you please, with what it applies to in brackets after it, and the brackets may be round, square, curly or angled, or a pair of quotes, so that a kind can always be found that the words inside do not use. @Begin(Quotation) and @End(Quotation) go round a long stretch, and @Quotation(...) does for a short one. @Make(Article) or @Make(Thesis) at the top says what sort of document this is, and @Device says what it is to be printed on. @Chapter and @Section make headings and Scribe numbers them, and gathers them into a table of contents; @Heading, used here, is one with no number, set in the middle of the line. @Label names a place and @Ref writes its number wherever it is wanted. @Foot is a footnote and @Index puts a word in the index. @Cite refers to a book, which Scribe finds in a separate file of entries, @Book or @Article with fields for the author, the title and the year, and it writes the list of references at the end in whatever form the document type calls for. @i and @b are italic and bold. Paragraphs are parted by a blank line, and everything else is ordinary writing",
     "RUNOFF": "not a programming language, but one of the first programs to set text in pages, and the pattern for nearly every one that came after. The text is typed as it is to be read, and a line that begins with a full stop is not printed but obeyed: a control word, telling the program how to set what follows. Saltzer's had some twenty, written out in full, each with a short form of two letters: .line length 60 or .ll 60, .center or .ce, .space or .sp, .indent or .in, .break or .br, .begin page or .bp. Left to itself it fills each line with as many words as will go and pads the spaces between them until the right-hand edge is straight, and .nofill and .nojust stop it. .header puts a line at the top of every page, and the pages are numbered. That was all, and it was enough for a memorandum. The short forms are the ones troff still answers to. What is shown here is the dialect that lasted longest, Digital's, which takes capitals or small letters, lets a semicolon put the text on the same line as its command, and added lists, chapters that number themselves, an index and a table of contents",
-    "DocBook": "not a programming language, but some four hundred tags for writing a manual or a technical book, kept as XML. A tag says what a thing is and never how it should look. book, chapter, section and article are the large parts, each with a title, and para, used here, is a paragraph. itemizedlist is a list with bullets, orderedlist one with numbers and variablelist one of terms and what they mean, and each thing in them is a listitem. Many of the tags are for the words a computer manual is full of: command, filename, option, userinput for what the reader is to type and replaceable for the part of it to change. programlisting and screen keep their lines as they were typed. note, tip, warning and caution set a paragraph apart. An xml:id names a place, and xref points to it and is given the right words and number when the pages are made. footnote, indexterm and bibliography do what their names say, the tables are the CALS tables of the American military's manuals, and refentry is a manual page, with the parts a Unix one has. None of it says anything about type or paper. That is left to a stylesheet, and the same file is made into web pages, a PDF, an EPUB or a page for man"
+    "DocBook": "not a programming language, but some four hundred tags for writing a manual or a technical book, kept as XML. A tag says what a thing is and never how it should look. book, chapter, section and article are the large parts, each with a title, and para, used here, is a paragraph. itemizedlist is a list with bullets, orderedlist one with numbers and variablelist one of terms and what they mean, and each thing in them is a listitem. Many of the tags are for the words a computer manual is full of: command, filename, option, userinput for what the reader is to type and replaceable for the part of it to change. programlisting and screen keep their lines as they were typed. note, tip, warning and caution set a paragraph apart. An xml:id names a place, and xref points to it and is given the right words and number when the pages are made. footnote, indexterm and bibliography do what their names say, the tables are the CALS tables of the American military's manuals, and refentry is a manual page, with the parts a Unix one has. None of it says anything about type or paper. That is left to a stylesheet, and the same file is made into web pages, a PDF, an EPUB or a page for man",
+    "XML": "not a programming language, and not quite a markup language either, but the rules for making one: it has no tags of its own, and whoever writes a document chooses them. An element is a start tag, an end tag of the same name and whatever lies between, which may be text, more elements or both, and a start tag may carry attributes, each a name and a value in quotes. The greeting here is the specification's own first example, which says Hello, world! in just these tags. A document is well-formed if it has one element that holds all the others, every tag that is opened is closed, the elements nest without overlapping and every attribute value is quoted. Names are told apart by their capitals, so greeting and Greeting are two things. A parser must stop at the first mistake and say so, which is the opposite of what browsers do with HTML and was argued over at the time. The less-than sign and the ampersand begin markup, so in text they are written as &lt; and &amp;. A DTD, a document type definition, declares which elements there may be and what each may hold, and a document that keeps to one is called valid. The text is Unicode. The first line, which says so, is the XML declaration, and may be left out"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2103,7 +2109,8 @@ c 'orld';</code></pre>
     "POD": "the documentation of Perl and of everything on CPAN, the archive of its modules, where some two hundred thousand of them each carry their manual in their own file. perldoc shows a page at the terminal, and MetaCPAN shows the same pages on the web. When a module is installed its pod is turned into a manual page, so that man will find it too. It has been used well away from Perl, wherever somebody wanted a manual page and did not want to type troff: the manual pages of OpenSSL are written in it, and GCC makes its own by turning Texinfo into POD and the POD into troff. Whole books have been written in it, the third edition of Programming Perl among them. Programmers also use it for what it was never meant for, to put a stretch of code out of action, since Perl has no comment that runs over many lines. Ruby took its =begin and =end from it. Raku has a larger version of its own, which was called Pod6 and is now RakuDoc",
     "Scribe": "the theses, technical reports and manuals of the universities and laboratories that had DEC machines in the late 1970s and the 1980s, Carnegie Mellon first among them. Unilogic, which later took the name Scribe Systems, carried it on to the VAX, to Unix and to other machines and sold it into the 1980s. It faded as TeX and LaTeX, which cost nothing, took the universities, and as the word processor took the office. Very little is written in it now, though a few old manuals are still kept in its form and made into web pages by programs that read just enough of it. What it began is everywhere. LaTeX took from it the idea that a writer names the parts and a style decides their look, and its \\begin and \\end. Texinfo took the at sign. BibTeX took the file of references nearly whole, which is why every entry in a .bib file still opens with an at sign and the kind of thing it is. And the split between what a page says and how it is dressed, which the web came to by way of HTML and CSS, was argued for in Reid's thesis first",
     "RUNOFF": "little that is new. In the 1960s and 1970s it was how memoranda, manuals and theses were printed on time-sharing systems, first at MIT and then wherever Digital's machines went, and manuals for the PDP-10, the PDP-11 and the VAX were written in it, as were many of the help files of VMS, which it makes from files ending in .RNH. Digital moved its own books to another system, VAX DOCUMENT, in the 1980s, but Digital Standard Runoff stayed in VMS and is in OpenVMS still. Its descendants are less out of the way: every manual page on Unix and Linux is written for nroff, in requests Saltzer would know at sight",
-    "DocBook": "the manuals of free software, above all in the years around 2000, when it was the serious way to write one. The Linux Documentation Project moved its HOWTOs to it. The handbooks of KDE are written in it, in files ending in .docbook, and those of GNOME were. PostgreSQL's manual is DocBook, in SGML until version 10 and XML since, and the PHP manual is DocBook 5. FreeBSD's handbook was until 2021, when it went over to AsciiDoc, and the Linux kernel's documentation was until 2016, when it went over to reStructuredText. O'Reilly, which helped to begin it, took books from its authors in it for years, and Version Control with Subversion is one written that way in the open. Fewer people type it now than did, because lighter things were made to spare them the tags, but it is often still there underneath: AsciiDoc was designed to say what DocBook says, and Git's manual pages are written in AsciiDoc, turned into DocBook and made into pages for man from that"
+    "DocBook": "the manuals of free software, above all in the years around 2000, when it was the serious way to write one. The Linux Documentation Project moved its HOWTOs to it. The handbooks of KDE are written in it, in files ending in .docbook, and those of GNOME were. PostgreSQL's manual is DocBook, in SGML until version 10 and XML since, and the PHP manual is DocBook 5. FreeBSD's handbook was until 2021, when it went over to AsciiDoc, and the Linux kernel's documentation was until 2016, when it went over to reStructuredText. O'Reilly, which helped to begin it, took books from its authors in it for years, and Version Control with Subversion is one written that way in the open. Fewer people type it now than did, because lighter things were made to spare them the tags, but it is often still there underneath: AsciiDoc was designed to say what DocBook says, and Git's manual pages are written in AsciiDoc, turned into DocBook and made into pages for man from that",
+    "XML": "nearly everything, for a while, and a great deal still. A Word document, an Excel workbook and an OpenDocument text are each a zip file of XML. RSS and Atom, the feeds that podcasts and news readers run on, are XML, and so are SVG, MathML, EPUB books, the sitemap a website gives to a search engine and the property lists of the Mac and the iPhone. An Android app describes its screens and declares itself in it, Maven builds Java from a pom.xml and Visual Studio builds C# from a .csproj. SOAP, the way programs called each other across the web around 2000, was built on it, and SAML, which is behind many a single sign-on, still is. Companies file their accounts with the American Securities and Exchange Commission in XBRL, and the electronic invoices that European governments require are XML. For passing data between a web page and a server it gave way after 2005 or so to JSON, which is smaller and fits what a program keeps in memory; the X in Ajax and the XML in XMLHttpRequest are what is left of the days when it was the only choice"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2325,7 +2332,8 @@ c 'orld';</code></pre>
     "POD": "Plain Old Documentation, which is about what it claims to be. The manual pages that describe it now ask for Pod, written as a word, though POD in capitals is as often seen, and a piece of it inside a program is called pod, all small. A file that is nothing but documentation ends in .pod; otherwise it lives in the .pl or .pm file with the code. pod2text, the command here, writes the page to the terminal as plain text, pod2man writes troff and pod2html a web page, perldoc finds the page for a module by its name and shows it, and podchecker says what is wrong with one",
     "Scribe": "a scribe, the person who was paid to write out a fair copy of what somebody else had composed, which is the work it took over. A file for it ends in .mss, short for manuscript. scribe, the command here, reads hello.mss and writes a file named for the kind of printer it is meant for, hello.lpt if that is a line printer. It is not the SCRIBE that Datapoint sold for its own machines in the same years, an unrelated formatter",
     "RUNOFF": "what it does: to run off a copy of something is to print it, and the program ran a memorandum off on the terminal. It is written in capitals, as the names of commands were on CTSS. On Digital's systems the file handed to it ends in .RNO, and what comes back is HELLO.MEM, a memorandum ready for the printer; the first one kept to the same word, and on CTSS the text was a file whose second name was (MEMO). Its companion TYPSET was no typesetter, only an editor, and is a letter short because a name on CTSS could have six",
-    "DocBook": "a book of documentation, which is what it was made to hold: Doc and Book as one word, each with its capital. A document is kept in a file ending in .xml, or in .dbk or .docbook, and before XML in one ending in .sgml. The tags are spelled out in small letters and are hardly shortened, so that a paragraph is para and a list with bullets itemizedlist. The Davenport Group, which kept it in the 1990s, has left its name on old copies of the DTD. pandoc, the command here, is John MacFarlane's converter, which reads DocBook among some forty other forms, and -t plain has it write plain text to the terminal. The usual road is longer: xsltproc and Norman Walsh's DocBook XSL stylesheets make web pages or a manual page, and for a PDF they write XSL formatting objects that a second program, Apache FOP most often, sets on paper"
+    "DocBook": "a book of documentation, which is what it was made to hold: Doc and Book as one word, each with its capital. A document is kept in a file ending in .xml, or in .dbk or .docbook, and before XML in one ending in .sgml. The tags are spelled out in small letters and are hardly shortened, so that a paragraph is para and a list with bullets itemizedlist. The Davenport Group, which kept it in the 1990s, has left its name on old copies of the DTD. pandoc, the command here, is John MacFarlane's converter, which reads DocBook among some forty other forms, and -t plain has it write plain text to the terminal. The usual road is longer: xsltproc and Norman Walsh's DocBook XSL stylesheets make web pages or a manual page, and for a PDF they write XSL formatting objects that a second program, Apache FOP most often, sets on paper",
+    "XML": "Extensible Markup Language: extensible because anyone may add tags to it, which nobody could do to HTML. The X is the second letter of the word and not the first, taken because it looked and sounded better than an E. James Clark thought of the name, and the group voted for it over MAGMA, the Minimal Architecture for Generalized Markup Applications, SLIM, the Structured Language for Internet Markup, and MGML, Minimal Generalized Markup Language. It is said as its three letters. A document is kept in a file ending in .xml, though most of the XML in the world is in files that end in something else. xmllint, the command here, comes with libxml2, the parser Daniel Veillard wrote in C for the GNOME desktop, and --xpath has it print what an XPath expression picks out, here the text inside greeting"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2547,7 +2555,8 @@ c 'orld';</code></pre>
     "POD": "declarative, and not a program: marks in a text, which say what each part of it is and nothing about what to do. It has no variables, no sums, no test, no loop and no functions, and what is shown here is the nearest thing to each. A list is numbered by whoever types it, =item 1. and then =item 2., but Pod::Simple, which reads it, knows what ought to come next and complains of a 3 where it expected a 2, so something is counting. The function is Perl's: the pod sits above the subroutine it describes and is closed by =cut, which is the whole of what it was made for. A list whose items are words, and not stars or numbers, is a list of names with what each one means, the nearest it comes to giving a name a value, and nothing can read it back. A paragraph that begins =for and the name of a format is kept only by the translator for that format, so pod2man prints one line and pod2text the other: a real choice, though it is made by who is reading and never by how large a thing is. Nothing puts words in capitals, and B, for bold, is the way to raise the voice. Nothing multiplies, so the 42 is typed by whoever knows it. The number after =over is how far the list is to be set in, and it is the writer who counts eleven letters to make room for the item. The lines of a paragraph are run together and filled out again, so words typed on two lines are joined into one. Z with an empty pair of angle brackets is a mark that stands for nothing at all, and it has a use, which is to part two characters that would otherwise be read together as something else. A comment is a paragraph for a format called comment, which no translator claims. It cannot ask a question, but pod2text given no file reads what is piped to it, and sed can write the name in on the way",
     "Scribe": "declarative, and not a program: the manuscript says what each thing is, and a database beside it says what to do about that. Still there is more here than in most markup. @String gives a name some text and @Value reads it back, which is the variable, and two of them set side by side are the joining. @TextForm makes a command of one's own, with @Parm(Text) standing in its body for whatever is handed to it, which is the function, though it takes one argument only. @Case looks at a name and keeps one of several pieces of text according to what the name holds, with Else for when nothing fits and Null for when the name was never given anything; it asks whether two things are the same and never which is the larger, so the choice here turns on n being exactly 10. The counting is done by the Enumerate environment, which numbers the paragraphs inside it, as Scribe numbers chapters, footnotes and pages without being asked. Nothing multiplies, so the 42 is typed by whoever knows it. @c is small capitals, and plain capitals on a printer that has none, so that is the shout. Nothing will say how long a piece of text is, but to set hello world in the middle of a line Scribe has to measure it, and does. A string with nothing between its quotes is the nearest thing to nothing. A blank line parts the paragraphs, and in a list the items. It cannot ask a question while it runs, and on Unix the shell can do the asking",
     "RUNOFF": "declarative, and not a program: commands to a formatter, obeyed one at a time as the lines go by. Saltzer's had no names to keep things in, no test and no way to make a command of one's own, and Digital's, which is shown here, has only the beginnings of them. .REPEAT prints a string a number of times, which is a loop, and the only one. .IF keeps the lines down to .ENDIF when a name has been given on the command line, as RUNOFF/VARIANT=BIG, and .ELSE keeps the others; a name is there or not there, and holds nothing. The numbers it keeps are its own, of pages, chapters and the elements of lists, and .NUMBER sets one of them. There are no macros: .REQUIRE reads another file in at that place, so a file with a word in it is the nearest thing to a function, and the way a name asked for by DCL, the command language of VMS, can be got in. .LIST numbers its elements unless it is handed a mark to put before each instead. A circumflex puts the next letter in capitals and two of them all the letters after, marks that go back to terminals which had capitals only. Nothing multiplies, so the 42 is typed by whoever knows it. Nothing says how long a piece of text is, and it is the writer who counts eleven letters and sets the margin there. Lines are filled, so words typed on two lines are joined into one. A number sign is a space that is not a gap between words, the nearest thing here to nothing",
-    "DocBook": "declarative, and not a program: XML, which says what each part of a document is and nothing about what to do. It has no variables, no sums, no test and no loop of its own, and what is shown here is the nearest thing to each. An entity, which XML gives every language written in it, is a name declared at the top of the file that stands for some text wherever it is written between an ampersand and a semicolon, so that is the variable, the joining and, since nothing can be handed to it, all there is of a function. An entity may also stand for a whole file, and that is how a name asked for by the shell is got in: xmllint --noent puts the file in its place before pandoc sees it. orderedlist numbers its items when the pages are made, which is the counting, and simplelist is a list of bare things with no paragraphs in them. The choice is made by profiling. Any element may carry a condition, or an os, an arch or an audience, and profile.xsl, one of the DocBook stylesheets, drops every element whose condition is not the one asked for before the pages are made, which is how one file comes to hold the manual for Linux and the manual for Windows. Nothing puts words in capitals, since how words look is not its business, and the way to raise the voice is emphasis with the role of strong, which the stylesheets set in bold. Nothing multiplies, but inlineequation holds a sum to be set as mathematics, the 42 being typed by whoever knows it. Nothing says how long a piece of text is, but screen can be told how many characters wide its widest line is, and it is the writer who counts eleven. A phrase with nothing in it is the nearest thing to nothing"
+    "DocBook": "declarative, and not a program: XML, which says what each part of a document is and nothing about what to do. It has no variables, no sums, no test and no loop of its own, and what is shown here is the nearest thing to each. An entity, which XML gives every language written in it, is a name declared at the top of the file that stands for some text wherever it is written between an ampersand and a semicolon, so that is the variable, the joining and, since nothing can be handed to it, all there is of a function. An entity may also stand for a whole file, and that is how a name asked for by the shell is got in: xmllint --noent puts the file in its place before pandoc sees it. orderedlist numbers its items when the pages are made, which is the counting, and simplelist is a list of bare things with no paragraphs in them. The choice is made by profiling. Any element may carry a condition, or an os, an arch or an audience, and profile.xsl, one of the DocBook stylesheets, drops every element whose condition is not the one asked for before the pages are made, which is how one file comes to hold the manual for Linux and the manual for Windows. Nothing puts words in capitals, since how words look is not its business, and the way to raise the voice is emphasis with the role of strong, which the stylesheets set in bold. Nothing multiplies, but inlineequation holds a sum to be set as mathematics, the 42 being typed by whoever knows it. Nothing says how long a piece of text is, but screen can be told how many characters wide its widest line is, and it is the writer who counts eleven. A phrase with nothing in it is the nearest thing to nothing",
+    "XML": "declarative, and not a program: a tree of named elements, written out as text, that says what something is made of and nothing about what to do with it. It has no variables, no sums, no test and no loop of its own, and what is shown here is the nearest thing to each. An attribute, a name with a value, is as near as it comes to a variable, and a list is an element with others of one kind inside it, in the order they were written. A DTD says what an element may hold, and its content model is the only place a number of times can be stated: a name once for once, a question mark after it for once or not at all, a star for any number and a plus for at least one, so three hellos are asked for by writing the name three times. An entity is a name that stands for some text wherever it is written between an ampersand and a semicolon, which is all there is of a function, since nothing can be handed to it. An entity may also stand for a whole file, and that is how a name asked for by the shell is got in; the same door has let in enough mischief, under the name of XXE, that most parsers now keep it shut unless told otherwise, as xmllint is here by --noent. The choice is made in a DTD kept in a file of its own, where a section headed INCLUDE is read and one headed IGNORE is passed over, and where the first declaration of an entity is the one that counts. Nothing puts words in capitals, so they are typed that way. Nothing multiplies, and the only numbers XML does anything with are those of characters: &#42; is character 42, the asterisk. Nothing says how long a piece of text is, and it is XPath, a separate small language for pointing into a document, that counts the eleven. A CDATA section holds text in which nothing is taken for markup, and it joins on to the text beside it without a seam. An element with nothing in it may be written as one tag with a slash at the end, the one piece of punctuation XML has that SGML did not"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2692,8 +2701,8 @@ c 'orld';</code></pre>
     "Scilab": ["MATLAB"],
     "REDUCE": ["Lisp", "ALGOL"],
     "ColdFusion": ["HTML", "JavaScript"],
-    "XSLT": ["Scheme"],
-    "XQuery": ["SQL"],
+    "XSLT": ["Scheme", "XML"],
+    "XQuery": ["SQL", "XML"],
     "Jsonnet": ["JavaScript", "Python"],
     "SPARQL": ["SQL"],
     "Cypher": ["SQL", "SPARQL"],
@@ -2736,7 +2745,7 @@ c 'orld';</code></pre>
     "PSTricks": ["TeX", "PostScript"],
     "POV-Ray": ["C"],
     "OpenSCAD": ["C"],
-    "SVG": ["PostScript", "CSS"],
+    "SVG": ["PostScript", "CSS", "XML"],
     "Mermaid": ["DOT", "Markdown"],
     "PlantUML": ["DOT"],
     "Markdown": ["HTML", "reStructuredText"],
@@ -2745,7 +2754,8 @@ c 'orld';</code></pre>
     "POD": ["Perl", "troff"],
     "troff": ["RUNOFF"],
     "DocBook": ["troff"],
-    "AsciiDoc": ["DocBook"]
+    "AsciiDoc": ["DocBook"],
+    "XML": ["HTML"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2927,7 +2937,8 @@ c 'orld';</code></pre>
     "POD": "=for comment like this",
     "Scribe": "@Comment(like this)",
     "RUNOFF": ".COMMENT like this",
-    "DocBook": "<!-- like this -->"
+    "DocBook": "<!-- like this -->",
+    "XML": "<!-- like this -->"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3149,7 +3160,8 @@ c 'orld';</code></pre>
     "POD": "=over\n\n=item 1.\n\nhello\n\n=item 2.\n\nhello\n\n=item 3.\n\nhello\n\n=back",
     "Scribe": "@Begin(Enumerate)\nhello\n\nhello\n\nhello\n@End(Enumerate)",
     "RUNOFF": ".REPEAT 3,\"hello \"",
-    "DocBook": "<orderedlist>\n  <listitem><para>hello</para></listitem>\n  <listitem><para>hello</para></listitem>\n  <listitem><para>hello</para></listitem>\n</orderedlist>"
+    "DocBook": "<orderedlist>\n  <listitem><para>hello</para></listitem>\n  <listitem><para>hello</para></listitem>\n  <listitem><para>hello</para></listitem>\n</orderedlist>",
+    "XML": "<!ELEMENT greetings (hello, hello, hello)>"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3371,7 +3383,8 @@ c 'orld';</code></pre>
     "POD": "=head2 greet\n\nSays hello to whoever is named.\n\n=cut\n\nsub greet { print \"hello $_[0]\\n\" }\n\ngreet(\"world\");",
     "Scribe": "@TextForm(Greet=\"hello @Parm(Text)\")\n\n@Greet(world)",
     "RUNOFF": ".COMMENT GREET.RNO holds the one word hello\n.REQUIRE \"GREET.RNO\"\nworld",
-    "DocBook": "<!DOCTYPE article [\n  <!ENTITY greet \"hello\">\n]>\n\n<para>&greet; world</para>"
+    "DocBook": "<!DOCTYPE article [\n  <!ENTITY greet \"hello\">\n]>\n\n<para>&greet; world</para>",
+    "XML": "<!DOCTYPE greeting [\n  <!ENTITY greet \"hello\">\n]>\n\n<greeting>&greet; world</greeting>"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3593,7 +3606,8 @@ c 'orld';</code></pre>
     "POD": "=over\n\n=item n\n\n10\n\n=back",
     "Scribe": "@String(n=\"10\")",
     "RUNOFF": ".NUMBER PAGE 10",
-    "DocBook": "<!ENTITY n \"10\">"
+    "DocBook": "<!ENTITY n \"10\">",
+    "XML": "<count n=\"10\"/>"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3815,7 +3829,8 @@ c 'orld';</code></pre>
     "POD": "=over\n\n=item *\n\n1\n\n=item *\n\n2\n\n=item *\n\n3\n\n=back",
     "Scribe": "@Begin(Itemize)\n1\n\n2\n\n3\n@End(Itemize)",
     "RUNOFF": ".LIST 0,\"o\"\n.LE;1\n.LE;2\n.LE;3\n.END LIST",
-    "DocBook": "<simplelist>\n  <member>1</member>\n  <member>2</member>\n  <member>3</member>\n</simplelist>"
+    "DocBook": "<simplelist>\n  <member>1</member>\n  <member>2</member>\n  <member>3</member>\n</simplelist>",
+    "XML": "<list>\n  <item>1</item>\n  <item>2</item>\n  <item>3</item>\n</list>"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4037,7 +4052,8 @@ c 'orld';</code></pre>
     "POD": "=for man big\n\n=for text small",
     "Scribe": "@String(n=\"10\")\n\n@Case(n, 10 \"big\", Else \"small\")",
     "RUNOFF": ".IF BIG\nbig\n.ELSE BIG\nsmall\n.ENDIF BIG",
-    "DocBook": "<!-- xsltproc --stringparam profile.condition big profile.xsl hello.xml -->\n<para condition=\"big\">big</para>\n<para condition=\"small\">small</para>"
+    "DocBook": "<!-- xsltproc --stringparam profile.condition big profile.xsl hello.xml -->\n<para condition=\"big\">big</para>\n<para condition=\"small\">small</para>",
+    "XML": "<!-- in size.dtd; whoever reads it has first set big to INCLUDE or IGNORE -->\n<![%big;[\n  <!ENTITY size \"big\">\n]]>\n<!ENTITY size \"small\">"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4259,7 +4275,8 @@ c 'orld';</code></pre>
     "POD": "B<hello world>",
     "Scribe": "@c(hello world)",
     "RUNOFF": "^^hello world",
-    "DocBook": "<emphasis role=\"strong\">hello world</emphasis>"
+    "DocBook": "<emphasis role=\"strong\">hello world</emphasis>",
+    "XML": "<greeting>HELLO WORLD</greeting>"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4481,7 +4498,8 @@ c 'orld';</code></pre>
     "POD": "C<6 * 7> is 42",
     "Scribe": "6 * 7 = 42",
     "RUNOFF": "6 * 7 = 42",
-    "DocBook": "<inlineequation>\n  <mathphrase>6 × 7 = 42</mathphrase>\n</inlineequation>"
+    "DocBook": "<inlineequation>\n  <mathphrase>6 × 7 = 42</mathphrase>\n</inlineequation>",
+    "XML": "<sum>6 &#42; 7 = 42</sum>"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4703,7 +4721,8 @@ c 'orld';</code></pre>
     "POD": "=over 11\n\n=item hello world\n\n=back",
     "Scribe": "@Center(hello world)",
     "RUNOFF": ".RIGHT MARGIN 11\nhello world",
-    "DocBook": "<screen width=\"11\">hello world</screen>"
+    "DocBook": "<screen width=\"11\">hello world</screen>",
+    "XML": "<!-- xmllint --xpath \"string-length(/greeting)\" hello.xml -->\n<greeting>hello world</greeting>"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4925,7 +4944,8 @@ c 'orld';</code></pre>
     "POD": "=for comment read name; sed \"s/who/$name/\" ask.pod | pod2text\n\nhello who",
     "Scribe": "@Comment(read name; sed \"s/who/$name/\" ask.mss > hello.mss; scribe hello.mss)\nhello who",
     "RUNOFF": ".COMMENT $ INQUIRE NAME, write it to NAME.RNO, then $ RUNOFF ASK\nhello\n.REQUIRE \"NAME.RNO\"",
-    "DocBook": "<!-- read name; echo \"$name\" > who.txt; xmllint --noent ask.xml | pandoc -f docbook -t plain -->\n<!DOCTYPE article [\n  <!ENTITY who SYSTEM \"who.txt\">\n]>\n\n<para>hello &who;</para>"
+    "DocBook": "<!-- read name; echo \"$name\" > who.txt; xmllint --noent ask.xml | pandoc -f docbook -t plain -->\n<!DOCTYPE article [\n  <!ENTITY who SYSTEM \"who.txt\">\n]>\n\n<para>hello &who;</para>",
+    "XML": "<!-- read name; echo \"$name\" > who.txt; xmllint --noent ask.xml -->\n<!DOCTYPE greeting [\n  <!ENTITY who SYSTEM \"who.txt\">\n]>\n\n<greeting>hello &who;</greeting>"
   };
   var nones = {
     "Python": "None",
@@ -5147,7 +5167,8 @@ c 'orld';</code></pre>
     "POD": "Z<>",
     "Scribe": "@String(none=\"\")\n\n@Value(none)",
     "RUNOFF": "#",
-    "DocBook": "<phrase/>"
+    "DocBook": "<phrase/>",
+    "XML": "<nothing/>"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -5369,7 +5390,8 @@ c 'orld';</code></pre>
     "POD": "hello\nworld",
     "Scribe": "@String(a=\"hello\")\n@String(b=\"world\")\n\n@Value(a) @Value(b)",
     "RUNOFF": "hello\nworld",
-    "DocBook": "<!DOCTYPE article [\n  <!ENTITY a \"hello\">\n  <!ENTITY b \"world\">\n]>\n\n<para>&a; &b;</para>"
+    "DocBook": "<!DOCTYPE article [\n  <!ENTITY a \"hello\">\n  <!ENTITY b \"world\">\n]>\n\n<para>&a; &b;</para>",
+    "XML": "<greeting>hello <![CDATA[world]]></greeting>"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -5554,7 +5576,8 @@ c 'orld';</code></pre>
     "POD": "Plain_Old_Documentation",
     "Scribe": "Scribe_(markup_language)",
     "RUNOFF": "TYPSET_and_RUNOFF",
-    "DocBook": "DocBook"
+    "DocBook": "DocBook",
+    "XML": "XML"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
