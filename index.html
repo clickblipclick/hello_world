@@ -884,7 +884,8 @@ c 'orld';</code></pre>
     ["Befunge", "\"dlrow olleh\">:#,_@"],
     ["FALSE", "\"hello world\"10,"],
     ["Brainfuck", "++++++++++[>++++++++++>+++>+<<<-]>++++.---.+++++++..+++.>++.<++++++++.--------.+++.------.--------.>>."],
-    ["><>", "\"hello world\"rl?!;od0.", "fish-language"]
+    ["><>", "\"hello world\"rl?!;od0.", "fish-language"],
+    ["INTERCAL", "PLEASE READ OUT ,1"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -986,7 +987,8 @@ c 'orld';</code></pre>
     "DocBook": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<article xmlns=\"http://docbook.org/ns/docbook\" version=\"5.0\">\n  <para>hello world</para>\n</article>",
     "XML": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<greeting>hello world</greeting>",
     "SGML": "<!DOCTYPE greeting [\n  <!ELEMENT greeting - O (#PCDATA)>\n]>\n<greeting>hello world",
-    "GML": ":gdoc.\n:body.\n:p.hello world\n:egdoc."
+    "GML": ":gdoc.\n:body.\n:p.hello world\n:egdoc.",
+    "INTERCAL": "DO ,1 <- #12\nDO ,1 SUB #1 <- #234\nDO ,1 SUB #2 <- #112\nPLEASE DO ,1 SUB #3 <- #112\nDO ,1 SUB #4 <- #0\nDO ,1 SUB #5 <- #64\nDO ,1 SUB #6 <- #242\nPLEASE DO ,1 SUB #7 <- #22\nDO ,1 SUB #8 <- #248\nDO ,1 SUB #9 <- #168\nDO ,1 SUB #10 <- #24\nPLEASE DO ,1 SUB #11 <- #16\nDO ,1 SUB #12 <- #214\nPLEASE READ OUT ,1\nPLEASE GIVE UP"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1215,7 +1217,8 @@ c 'orld';</code></pre>
     "Befunge": "bef hello.bf",
     "FALSE": "false hello.f",
     "Brainfuck": "bf hello.b",
-    "><>": "python3 fish.py hello.fish"
+    "><>": "python3 fish.py hello.fish",
+    "INTERCAL": "ick hello.i && ./hello"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1399,7 +1402,8 @@ c 'orld';</code></pre>
     "Befunge": 1993,
     "FALSE": 1993,
     "Brainfuck": 1993,
-    "><>": 2009
+    "><>": 2009,
+    "INTERCAL": 1972
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1690,7 +1694,8 @@ c 'orld';</code></pre>
     "Befunge": "Chris Pressey, in Canada, in 1993. He wrote the first interpreter on an Amiga, and set out, he has said, to make a language that was as hard to compile as he could manage: the program lies on a grid and may be read in any of four directions, and it may write over itself while it runs, so that nothing can be known beforehand about what the next instruction will be. He has kept at such languages since, some dozens of them, under the name Cat's Eye Technologies. What he wrote in 1993 is now called Befunge-93, and its grid is 80 cells wide and 25 high, the size of a screen of the day, so that it cannot compute everything a computer can. Funge-98, a specification he drew up with others five years on, takes the walls away, and gives the same language in one dimension as Unefunge and in three as Trefunge",
     "FALSE": "Wouter van Oortmerssen, in the Netherlands, in 1993. He set himself two aims: a language with as small a compiler as could be made, and one whose programs looked like nothing anyone could read. The compiler he wrote for the Amiga, in the assembly language of its 68000 processor, came to 1024 bytes, one kilobyte exactly, and it turned out programs in machine code. He was writing Amiga E in the same years, a large and friendly language that a good many of the Amiga's programmers took up, and FALSE was the small unfriendly one beside it. He went on to write the Cube game engines, to make FlatBuffers at Google, and to keep adding languages of his own to a list that has passed a dozen",
     "Brainfuck": "Urban Müller, in Switzerland, in 1993. He was a student, and looked after Aminet, the archive where the Amiga's free software was kept. He had seen FALSE and its compiler of 1024 bytes, and set out to make a language that could be compiled by something smaller still. The compiler he wrote, in the assembly language of the Amiga's 68000 processor, came to 296 bytes, and a second version to 240. He put it on Aminet with two programs to show it working and a note listing the eight instructions, which ended: Who can program anything useful with it? :)",
-    "><>": "someone who goes by Harpyon, in 2009. It was set down as a page on the Esolang wiki, where the esoteric languages are kept, with an interpreter in Python, fish.py, beside it, and that page is still the nearest thing it has to a standard. The page says it draws on Befunge among others, and the debt is plain: a program on a grid, a pointer that can go four ways, a stack of numbers. What it changed is most of what made Befunge awkward to write in. The grid has no fixed size, numbers need not be whole, there are mirrors as well as arrows, the pointer can be sent straight to any cell, and the stack can be turned over or asked how deep it is"
+    "><>": "someone who goes by Harpyon, in 2009. It was set down as a page on the Esolang wiki, where the esoteric languages are kept, with an interpreter in Python, fish.py, beside it, and that page is still the nearest thing it has to a standard. The page says it draws on Befunge among others, and the debt is plain: a program on a grid, a pointer that can go four ways, a stack of numbers. What it changed is most of what made Befunge awkward to write in. The grid has no fixed size, numbers need not be whole, there are mirrors as well as arrows, the pointer can be sent straight to any cell, and the stack can be turned over or asked how deep it is",
+    "INTERCAL": "Don Woods and James Lyon, students at Princeton University, who by their own account thought it up in the small hours of 26 May 1972. They wrote the compiler in SPITBOL, a kind of SNOBOL, for an IBM System/360 that took its programs on punched cards, and a manual to go with it that is funnier than most things written to be funny. Woods went on to Stanford, where a few years later he took Will Crowther's Adventure and made of it the game that was passed from one computer to the next. The compiler stayed where it was, and for eighteen years the language got about as photocopies of its manual, until in 1990 Eric Raymond wrote a new compiler from the manual, in C. That one is C-INTERCAL, and it is what is run here"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1919,7 +1924,8 @@ c 'orld';</code></pre>
     "Befunge": "a language written on a grid and not down a page. A program is a rectangle of characters, each one an instruction, and a pointer sets off from the top left corner going right and does whatever it lands on. The four arrows > < ^ v turn it, and if it runs off one edge it comes back in at the other. Everything is done on a stack of numbers: a digit pushes itself, + - * / and % take the top two and put back the answer, a full stop prints the top as a number and a comma prints it as a character. A double quote starts pushing every character passed over until the next one, which is why the greeting here is written backwards, since the last thing pushed is the first to come off. An underscore takes a number off and goes right if it is nought and left if it is not, and | does the same up and down, and these are all the tests there are. # jumps over the next cell, ? goes off in a direction picked at random, and @ ends the program. The six characters after the string are a loop that runs both ways: going right the comma is jumped, and coming back left it prints",
     "FALSE": "a Forth pressed down until every word is a single character. Everything goes by way of a stack: a number pushes itself, + - * and / take the top two and put back the answer, a full stop prints the top as a number and a comma prints it as a character. A string between double quotes is printed where it stands, which is why the greeting here needs nothing but itself, and the 10 and the comma after it are the new line. $ copies the top of the stack, % throws it away, \\ swaps the top two and @ turns the top three. There are two tests, = and >, and they give -1 for true and 0 for false, with & | and ~ for and, or and not, and _ to make a number negative. Square brackets wrap a piece of program and put it on the stack unrun, to be run by ! later; ? runs it only if the number beneath is true, and # takes two of them, a test and a body, and goes round while the test holds. The twenty-six small letters are the variables, and there are no more. Colon stores and semicolon fetches",
     "Brainfuck": "eight instructions and nothing else. There is a row of cells, 30,000 of them in the first compiler, each holding a number from 0 to 255 and all starting at nought, and a pointer that rests on one of them. > and < move the pointer a cell right or left, + and - add one to the cell under it or take one away, a full stop prints that cell as a character and a comma reads a character into it. [ jumps forward past its matching ] if the cell is nought, and ] jumps back to its [ if it is not, so that what lies between them goes round until the cell runs out. There are no numbers to write, no names and no strings, so the letters have to be counted up to. The loop at the start here goes round ten times to leave 100, 30 and 10 in three cells, which is near enough to the small letters, the space and the new line, and the rest nudges a cell up or down to each letter in turn and prints it",
-    "><>": "a language written on a grid, as Befunge is, with more to hand. A pointer sets off from the top left corner going right and does whatever it lands on; > < ^ and v turn it, / \\ | _ and # are mirrors it bounces off, and if it runs off one edge it comes back in at the other. Everything is done on a stack of numbers: a digit pushes itself, and so do a to f, as ten to fifteen; + - * and % take the top two and put back the answer, and so does the comma, which divides. o prints the top of the stack as a character and n prints it as a number. A quote mark, single or double, starts pushing every character passed over until the next one. That leaves the greeting here wrong way round for printing, since the last thing pushed is the first to come off, so r turns the whole stack over. Then l pushes how many things are on the stack, ? takes that off and skips the next instruction if it was nought, ! skips the next whatever happens, and a semicolon ends the program: while anything is left the ! jumps the semicolon and o prints a letter. The d0. at the end sends the pointer back to the r, which is at column 13 counting from nought, to carry on from the l after it, so that it does not go round the edge and push the string again"
+    "><>": "a language written on a grid, as Befunge is, with more to hand. A pointer sets off from the top left corner going right and does whatever it lands on; > < ^ and v turn it, / \\ | _ and # are mirrors it bounces off, and if it runs off one edge it comes back in at the other. Everything is done on a stack of numbers: a digit pushes itself, and so do a to f, as ten to fifteen; + - * and % take the top two and put back the answer, and so does the comma, which divides. o prints the top of the stack as a character and n prints it as a number. A quote mark, single or double, starts pushing every character passed over until the next one. That leaves the greeting here wrong way round for printing, since the last thing pushed is the first to come off, so r turns the whole stack over. Then l pushes how many things are on the stack, ? takes that off and skips the next instruction if it was nought, ! skips the next whatever happens, and a semicolon ends the program: while anything is left the ! jumps the semicolon and o prints a letter. The d0. at the end sends the pointer back to the r, which is at column 13 counting from nought, to carry on from the l after it, so that it does not go round the edge and push the string again",
+    "INTERCAL": "a joke, and the first language made to be one. Its makers wanted a language with nothing at all in common with any other, and where the others had a sensible way of doing a thing they looked for another. A statement begins with DO, PLEASE or PLEASE DO. A program that says PLEASE in fewer than a fifth of its statements is turned away as insufficiently polite, and one that says it in more than a third as overly polite. .1 is a variable and ,1 an array, #12 is the number twelve, <- is said as gets and stores what is on its right, and SUB picks a place in an array. READ OUT is what writes and WRITE IN is what reads. There are no strings. The language of 1972 could print nothing but numbers, and the way round that came with C-INTERCAL: an array is read out as characters, each number in it saying how far to wind an imagined tape back from the last character printed to reach the next, and what is found there is printed with its eight bits turned end for end. So the full program here stores twelve numbers that spell nothing to the eye, and the line that prints them has no greeting in it. GIVE UP ends a program, and one that runs out of statements without it has, as the message says, gotten lost"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2148,7 +2154,8 @@ c 'orld';</code></pre>
     "Befunge": "nothing anyone needs, and it was not meant to be. It is one of the best known of the esoteric languages, those made as jokes, puzzles or proofs of a point, and with Brainfuck and FALSE, which appeared the same year, it began the fashion for them that followed the web. Writing an interpreter for it is an evening's work and a common first exercise in a new language, so there are interpreters for it in nearly everything. It is a regular of code golf, where the shape of a program counts as well as its length. Compilers have been written in spite of the intention, by carrying an interpreter along for the cases that cannot be settled beforehand. Its two-dimensional kind are called fungeoids, and there are dozens of them, on grids of hexagons, on tracks and on tori",
     "FALSE": "nothing anyone needs, and it was not meant to be. But it is where the esoteric languages of the 1990s start from. Urban Müller saw the one-kilobyte compiler and set out to beat it, and the language he made to do so that same year, with eight instructions and a compiler of under 300 bytes, is the best known of them all. Befunge, which came out the same year, is counted among its descendants too, and shares its full stop and comma, its backslash and its way with a stack. Interpreters for it have been written in C, in JavaScript to run in a web page, and in a good many other languages as an exercise, and compilers in the spirit of the first one still turn up, each trying to be smaller than the last. It showed that square brackets holding code that is run later, which is to say the lambda, could be fitted into a language of this size",
     "Brainfuck": "nothing anyone needs, and it was not meant to be. It is the best known of the esoteric languages, those made as jokes, puzzles or proofs of a point, and the one most people mean by the word. Given cells enough it can compute whatever any other language can, and it is all but the same as P′′, a language Corrado Böhm described in 1964 to show how little is needed for that. Writing an interpreter for it is an hour's work and a common first exercise in a new language, and writing a compiler that tidies its runs of pluses into single additions is a common second one. Few write much of it by hand; there are compilers that turn C into it. It has hundreds of offspring that keep the eight instructions and change their spelling, of which Ook!, written in the three words of an orang-utan, is the best known",
-    "><>": "code golf more than anywhere. It is short without being unreadable, and the questions on the Code Golf Stack Exchange have had a steady run of answers in it for years, which is more use than most esoteric languages ever see. There are interpreters for it in Python, the first, and in JavaScript, Go and a good many others, and several that run in a web page and show the pointer swimming about the grid as the program goes. It has descendants of its own: *><>, called Starfish, which adds the time of day and files to read, and Gol><>, called Golfish, cut down further for golfing. Of the languages that came after Befunge and are written on a grid it is likely the one most written in"
+    "><>": "code golf more than anywhere. It is short without being unreadable, and the questions on the Code Golf Stack Exchange have had a steady run of answers in it for years, which is more use than most esoteric languages ever see. There are interpreters for it in Python, the first, and in JavaScript, Go and a good many others, and several that run in a web page and show the pointer swimming about the grid as the program goes. It has descendants of its own: *><>, called Starfish, which adds the time of day and files to read, and Gol><>, called Golfish, cut down further for golfing. Of the languages that came after Befunge and are written on a grid it is likely the one most written in",
+    "INTERCAL": "nothing anyone needs, and it was never meant to be. It is where the esoteric languages begin, twenty years before the rest, and its manual is still the best thing written in the line. C-INTERCAL is kept up yet, by Eric Raymond and Alex Smith, and Claudio Calvelli wrote another compiler, CLC-INTERCAL, in Perl. Both add to the language in the spirit of the first. COME FROM, the opposite of GO TO, was put forward as a joke in a magazine in 1973 by R. Lawrence Clark, and C-INTERCAL is where it was made to work. The compiler also puts a bug of its own, numbered 774 and called a random compiler bug, into a small share of the programs it compiles, and has a switch for those who would rather it did not. A newsgroup, alt.lang.intercal, was the meeting place of the few who wrote in it, and people have written sorting routines, a Game of Life and the compiler's own library of arithmetic in it, mostly to show that it could be done"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2377,7 +2384,8 @@ c 'orld';</code></pre>
     "Befunge": "a slip of the fingers: Curtis Coleman typed befunge for before at four in the morning on a bulletin board chat, and Pressey kept the word. Funge, cut out of it, has become the name for the whole family, and the standard of 1998 is Funge-98. A program is kept in a file ending in .bf or .befunge. bef, the command here, is the interpreter Pressey wrote in C, which is still given out as the reference for Befunge-93",
     "FALSE": "its maker's favourite truth value, as he put it, and written in capitals. It is said as the word. A program is kept in a file ending in .f, and false is the name the compiler went by on the Amiga. On a Unix machine that name was taken long before, by a command that does nothing and reports that it failed, so the interpreters there go by other names",
     "Brainfuck": "what it does to the brain of whoever writes in it, put rudely. Its maker wrote it all in small letters. Where the word will not do it is printed as brainf*** or cut down to BF. A program is kept in a file ending in .b, or in .bf, which it shares with Befunge. bf, the command here, is one of the many interpreters, and there are more of them than there are programs worth running",
-    "><>": "nothing: it is a drawing of a fish, three characters long and swimming to the right, and it is said as fish. Search engines cannot be asked for a row of punctuation, so it is written out as Fish as often as not, and that is the name of its page on the Esolang wiki. A program is usually kept in a file ending in .fish, which it shares with the scripts of fish, the shell, a thing it has nothing else to do with. The first interpreter has one message for every mistake, whatever it was: something smells fishy..."
+    "><>": "nothing: it is a drawing of a fish, three characters long and swimming to the right, and it is said as fish. Search engines cannot be asked for a row of punctuation, so it is written out as Fish as often as not, and that is the name of its page on the Esolang wiki. A program is usually kept in a file ending in .fish, which it shares with the scripts of fish, the shell, a thing it has nothing else to do with. The first interpreter has one message for every mistake, whatever it was: something smells fishy...",
+    "INTERCAL": "Compiler Language With No Pronounceable Acronym, which its manual says is shortened to INTERCAL for obvious reasons. It is written in capitals and said as a word. A program is kept in a file ending in .i, and ick is the command for C-INTERCAL, which turns it into C and then into a program of the same name. The manual gives names to the characters as well: a full stop is a spot, a comma a tail, # a mesh, the single quote a spark and the double quote rabbit ears"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2606,7 +2614,8 @@ c 'orld';</code></pre>
     "Befunge": "untyped and interpreted, a stack language with one type, the whole number, and a character is only a number printed another way. Popping an empty stack gives nought and no error, which is the nearest thing to nothing and is how the printing loop knows the string is over. There are no variables, but g reads the cell at a given column and row and p writes one, so the grid is the memory as well as the program, and a number is kept here by putting it at the start of the second row; what is put where the pointer will pass is run as an instruction, and so a program can rewrite itself. A cell the pointer never crosses does nothing, so a comment is anything out of its way, here whatever follows the @. There are no functions either: the nearest is a stretch of the grid the pointer is sent through, and the greeting here goes down and comes back along the second row leftwards, where the hello can for once be typed forwards. A loop is a track that joins up with itself, a list is some numbers left on the stack, and two strings are joined by pushing one after the other. Nothing gives the length of a string or its capitals, so the one is counted off a character at a time, and the other made by taking 32 from every character above the grave accent, which is number 96 and sits just under the small letters. ~ reads one character from the keyboard and & a number",
     "FALSE": "untyped, and compiled to machine code by the first compiler and interpreted by most since. There is one type, the whole number, of 32 bits, and a character is a number written with a quote mark in front, so that 'a is 97. A function is a number too, the address of the code between its brackets, and it may be kept in a variable, handed to another function or left on the stack like anything else. That is how the greeting here is done: the name is itself a piece of code that prints it, and greet prints hello and then runs whatever it was given. A string cannot be kept, only printed, so two are joined by printing one after the other, and to count the letters of one or put it in capitals its characters are pushed as numbers, last one first, on top of a nought that marks the end. There are no lists but what is left on the stack, and a number picked out of the middle of it by ø, a letter that few keyboards have. ? has no else, so the test is copied, used once, turned over and used again. A comment goes between curly brackets, ^ reads one character from the keyboard and gives -1 when there are no more, and the grave accent takes a number and drops it into the program as machine code, which was the only way to reach the rest of the Amiga",
     "Brainfuck": "untyped, and compiled to machine code by the first compiler and interpreted by most since. There is one type, the byte, and adding one to 255 gives nought again. A character is only a number printed another way. There are no variables but the cells, so a number is remembered by leaving it in one, and a list is some numbers left in cells side by side. Anything that is not one of the eight instructions is passed over, so a comment is any words at all, so long as they are kept clear of commas and full stops. There are no functions: the greeting here lays the name out in five cells with a nought after it, says hello, and then walks along printing until it meets the nought, which is as near as it comes to being handed something. There is no multiplying, so six sevens are made by adding seven six times, and no printing of numbers, so 42 has to be divided by ten and each digit raised by 48 to make a character of it. The only test is whether a cell is nought. To tell whether a number is above nine, one is taken from it nine times over, in nine brackets one inside the next, and the tenth is entered only if something is left; a second cell is set to one beforehand and cleared there, to stand for the else. Capitals are made by taking 32 from each letter, and the two words are laid out with an empty cell between them, so that the space is left alone and each loop knows where to stop. A string is measured by rubbing its letters out from the far end, carrying the count back along with it. What a comma gives when there is nothing left to read differs from one interpreter to the next",
-    "><>": "untyped and interpreted, a stack language with one type, the number, which need not be whole, since the comma gives 2.5 for five over two. A character is only a number printed another way. Taking a thing off an empty stack is an error, and stops the program; reading past the end of what was typed gives -1. Each stack has beside it a register that holds one number: & puts the top of the stack there, and the next & brings it back, which is how a number is kept here. g reads the cell at a given column and row and p writes one, so the grid is memory as well as program and a program can rewrite itself. [ sets some of the stack aside as a new stack of its own and ] puts it back. A cell the pointer never crosses does nothing, so a comment is anything out of its way, here whatever follows the semicolon. There are no functions: the nearest is a stretch of grid the pointer is sent through, and the greeting here goes down and back along the second row leftwards, so that the hello comes off first. A row that is not turned out of goes round and round, and that is the usual loop; : copies the top of the stack, ~ throws it away, $ swaps the top two, = ( and ) are the tests, giving 1 or 0. A list is some numbers left on the stack and two strings are joined by pushing one after the other. Nothing gives a string in capitals, so 32 is taken from every character above the grave accent, which is number 96 and sits just under the small letters"
+    "><>": "untyped and interpreted, a stack language with one type, the number, which need not be whole, since the comma gives 2.5 for five over two. A character is only a number printed another way. Taking a thing off an empty stack is an error, and stops the program; reading past the end of what was typed gives -1. Each stack has beside it a register that holds one number: & puts the top of the stack there, and the next & brings it back, which is how a number is kept here. g reads the cell at a given column and row and p writes one, so the grid is memory as well as program and a program can rewrite itself. [ sets some of the stack aside as a new stack of its own and ] puts it back. A cell the pointer never crosses does nothing, so a comment is anything out of its way, here whatever follows the semicolon. There are no functions: the nearest is a stretch of grid the pointer is sent through, and the greeting here goes down and back along the second row leftwards, so that the hello comes off first. A row that is not turned out of goes round and round, and that is the usual loop; : copies the top of the stack, ~ throws it away, $ swaps the top two, = ( and ) are the tests, giving 1 or 0. A list is some numbers left on the stack and two strings are joined by pushing one after the other. Nothing gives a string in capitals, so 32 is taken from every character above the grave accent, which is number 96 and sits just under the small letters",
+    "INTERCAL": "untyped but for the width of a number, and compiled, by C-INTERCAL by way of C. There are numbers of 16 bits, .1 and its fellows, and of 32, written :1, and arrays of each, ,1 and ;1. A stored number is not typed in or printed as digits: it goes in as English words, ONE ZERO for ten, and comes out in Roman numerals, so that the count to three prints I, II and III and six sevens are XLII. There are five operators and none of them does arithmetic. $ mingles two numbers by taking a bit from each in turn, ~ picks out of one number the bits where another has ones and packs them together, and & V and ? are and, or and exclusive or, worked between each bit of a single number and the bit beside it. Sums are done by a library written in INTERCAL itself and called by number: (1009) adds .1 to .2 and leaves the answer in .3, (1020) adds one to .1, and (1030) multiplies. There is no if and no loop. DO (1) NEXT goes to the statement labelled (1) and remembers where it left; RESUME #1 goes back to the last place remembered and RESUME #2 to the one before, so a choice is made by working out a 1 or a 2 and resuming that far. To ask whether a number is over nine, 65526 is added to it, and (1009) leaves a 2 in .4 if the sum was too big for 16 bits and a 1 if not. COME FROM (9) takes over the moment statement (9) is done, and the loops here are made of it. A statement that cannot be made sense of is an error only when it is reached, and DO NOT marks one to be passed over, so a comment is a line beginning PLEASE NOTE. A string cannot be kept, only the windings of the tape that print it. A second word joined on has to be written knowing that the first ended in a space, and a greeting in capitals wants numbers of its own, though only four of the twelve come out different. To count its letters they are stored as plain character codes with a nought after them, and a loop walks along until it finds a code without the bit that letters and spaces share. A name typed in arrives as the distance from each character to the next, and each has to be turned about, four bits at a time, before it can be printed; it is read until the typing ends. There is nothing for nothing but a nought"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -3001,7 +3010,8 @@ c 'orld';</code></pre>
     "Befunge": "@ like this",
     "FALSE": "{ like this }",
     "Brainfuck": "like this",
-    "><>": "; like this"
+    "><>": "; like this",
+    "INTERCAL": "PLEASE NOTE like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3230,7 +3240,8 @@ c 'orld';</code></pre>
     "Befunge": "1>:.1+:4-v\n ^       _@",
     "FALSE": "1[$3>~][$.10,1+]#%",
     "Brainfuck": "++++++++[>++++++>+<<-]>>++<<+++[>+.>.<<-]",
-    "><>": "1:nao1+:4=?;!"
+    "><>": "1:nao1+:4=?;!",
+    "INTERCAL": "DO .1 <- #1\nDO COME FROM (9)\nDO READ OUT .1\nPLEASE DO (1020) NEXT\nDO (1) NEXT\nPLEASE GIVE UP\n(1) DO (2) NEXT\n(9) DO FORGET #1\n(2) PLEASE RESUME '.1 ~ #6'"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3459,7 +3470,8 @@ c 'orld';</code></pre>
     "Befunge": "\"dlrow\"  v\nv\"hello \"<\n>:#,_@",
     "FALSE": "[\"hello \"!10,]g:\n[\"world\"]g;!",
     "Brainfuck": "++++++++++++++++[>+++++++>+++++++>+++++++>+++++++>++++++<<<<<-]\n>+++++++>->++>---->++++>>\n++++++++++[>++++++++++>+++<<-]>++++.---.+++++++..+++.>++.\n<<<<<<<<[.>]",
-    "><>": "\"world\"r v\nv\"hello \"<\n>l?!;o"
+    "><>": "\"world\"r v\nv\"hello \"<\n>l?!;o",
+    "INTERCAL": "DO ,1 <- #6\nDO ,1 SUB #1 <- #234 DO ,1 SUB #2 <- #112\nDO ,1 SUB #3 <- #112\nPLEASE DO ,1 SUB #4 <- #0\nDO ,1 SUB #5 <- #64 DO ,1 SUB #6 <- #242\nDO ,2 <- #6\nDO ,2 SUB #1 <- #22 DO ,2 SUB #2 <- #248\nDO ,2 SUB #3 <- #168\nPLEASE DO ,2 SUB #4 <- #24\nDO ,2 SUB #5 <- #16 DO ,2 SUB #6 <- #214\nDO (1) NEXT\nPLEASE GIVE UP\n(1) DO READ OUT ,1\nDO READ OUT ,2\nPLEASE RESUME #1"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3688,7 +3700,8 @@ c 'orld';</code></pre>
     "Befunge": "55+01p",
     "FALSE": "10n:",
     "Brainfuck": "++++++++++",
-    "><>": "a&"
+    "><>": "a&",
+    "INTERCAL": "DO .1 <- #10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3917,7 +3930,8 @@ c 'orld';</code></pre>
     "Befunge": "123",
     "FALSE": "1 2 3",
     "Brainfuck": "+>++>+++",
-    "><>": "123"
+    "><>": "123",
+    "INTERCAL": "DO ,1 <- #3\nDO ,1 SUB #1 <- #1\nPLEASE DO ,1 SUB #2 <- #2\nDO ,1 SUB #3 <- #3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4146,7 +4160,8 @@ c 'orld';</code></pre>
     "Befunge": "55+9`#v_\"llams\">:#,_@\n      >\"gib\"   ^",
     "FALSE": "n;9>$[\"big\"]?~[\"small\"]?",
     "Brainfuck": "++++++++++>+<\n[-[-[-[-[-[-[-[-[-[[-]>->++++++++++[>++++++++++<-]>--.+++++++.--.[-]<<<]]]]]]]]]]\n>[->++++++++++[>+++++++++++<-]>+++++.------.------------.+++++++++++..[-]<<]",
-    "><>": "a9)?v\"small\"r v\n    >\"big\"r   v\nl?!;o         >"
+    "><>": "a9)?v\"small\"r v\n    >\"big\"r   v\nl?!;o         >",
+    "INTERCAL": "DO .1 <- #10\nDO .2 <- #65526\nPLEASE DO (1009) NEXT\nDO (1) NEXT\nDO ,1 <- #4\nDO ,1 SUB #1 <- #186 DO ,1 SUB #2 <- #176\nDO ,1 SUB #3 <- #176 DO ,1 SUB #4 <- #150\nPLEASE READ OUT ,1\nPLEASE GIVE UP\n(1) DO (2) NEXT\nDO ,1 <- #6\nDO ,1 SUB #1 <- #50 DO ,1 SUB #2 <- #24\nDO ,1 SUB #3 <- #48\nDO ,1 SUB #4 <- #80 DO ,1 SUB #5 <- #0\nDO ,1 SUB #6 <- #230\nPLEASE READ OUT ,1\nPLEASE GIVE UP\n(2) DO RESUME .4"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4375,7 +4390,8 @@ c 'orld';</code></pre>
     "Befunge": "\"dlrow olleh\">         :#v_@\n             ^,-**84`\"`\":<",
     "FALSE": "0'd'l'r'o'w' 'o'l'l'e'h[$][$96>[32-]?,]#%",
     "Brainfuck": "++++++++++++++++[>+++++++>++++++>+++++++>+++++++>+++++++>>+++++++>+++++++>+++++++>+++++++>++++++<<<<<<<<<<<-]\n>-------->+++++>---->---->->>+++++++>->++>---->++++<<<<<<<<<<\n[--------------------------------.>]\n++++++++++++++++++++++++++++++++.>\n[--------------------------------.>]",
-    "><>": "\"hello world\"rl?!;:\"`\")84**-od0."
+    "><>": "\"hello world\"rl?!;:\"`\")84**-od0.",
+    "INTERCAL": "DO ,1 <- #12\nDO ,1 SUB #1 <- #238 DO ,1 SUB #2 <- #112\nDO ,1 SUB #3 <- #112\nPLEASE DO ,1 SUB #4 <- #0\nDO ,1 SUB #5 <- #64 DO ,1 SUB #6 <- #238\nDO ,1 SUB #7 <- #26 DO ,1 SUB #8 <- #248\nDO ,1 SUB #9 <- #168\nPLEASE DO ,1 SUB #10 <- #24\nDO ,1 SUB #11 <- #16 DO ,1 SUB #12 <- #210\nPLEASE READ OUT ,1\nPLEASE GIVE UP"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4604,7 +4620,8 @@ c 'orld';</code></pre>
     "Befunge": "67*.@",
     "FALSE": "6 7*.",
     "Brainfuck": "++++++[>+++++++<-]>\n>++++++++++<[->-[>+>>]>[+[-<+>]>+>>]<<<<<]>[-]>>>++++++++[<++++++<++++++>>-]<.<.",
-    "><>": "67*n;"
+    "><>": "67*n;",
+    "INTERCAL": "DO .1 <- #6\nDO .2 <- #7\nDO (1030) NEXT\nDO READ OUT .3\nPLEASE GIVE UP"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4833,7 +4850,8 @@ c 'orld';</code></pre>
     "Befunge": "0\"dlrow olleh\"0>\\#v_.@\n               ^+1<",
     "FALSE": "0'd'l'r'o'w' 'o'l'l'e'h 0n:[$][%n;1+n:]#%n;.",
     "Brainfuck": "++++++++++++++++[>+++++++>++++++>+++++++>+++++++>+++++++>++>+++++++>+++++++>+++++++>+++++++>++++++<<<<<<<<<<<-]\n>-------->+++++>---->---->->>+++++++>->++>---->++++\n[[-]>[-<+>]<+<]>\n>++++++++++<[->-[>+>>]>[+[-<+>]>+>>]<<<<<]>[-]>>>++++++++[<++++++<++++++>>-]<.<.",
-    "><>": "\"hello world\"ln;"
+    "><>": "\"hello world\"ln;",
+    "INTERCAL": "DO ,1 <- #12\nDO ,1 SUB #1 <- #104 DO ,1 SUB #2 <- #101\nDO ,1 SUB #3 <- #108\nPLEASE DO ,1 SUB #4 <- #108\nDO ,1 SUB #5 <- #111 DO ,1 SUB #6 <- #32\nDO ,1 SUB #7 <- #119 DO ,1 SUB #8 <- #111\nDO ,1 SUB #9 <- #114\nPLEASE DO ,1 SUB #10 <- #108\nDO ,1 SUB #11 <- #100\nDO COME FROM (9)\nPLEASE DO (1020) NEXT\nDO (1) NEXT\n(9) DO .2 <- .1\n(1) DO (2) NEXT\nDO READ OUT .2\nPLEASE GIVE UP\n(2) DO RESUME '?\"',1 SUB .1' ~ #32\"$#1' ~ #3"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5062,7 +5080,8 @@ c 'orld';</code></pre>
     "Befunge": "\" olleh\">:#,_>~:55+-#v_@\n             ^      ,<",
     "FALSE": "\"hello \"[^$10=~][,]#%10,",
     "Brainfuck": "++++++++++[>++++++++++>+++<<-]>++++.---.+++++++..+++.>++.\n>,----------[++++++++++.,----------]++++++++++.",
-    "><>": "\"hello \"roooooov\ni:0(?;:a=?;o   >"
+    "><>": "\"hello \"roooooov\ni:0(?;:a=?;o   >",
+    "INTERCAL": "DO ,1 <- #6\nDO ,1 SUB #1 <- #234 DO ,1 SUB #2 <- #112\nDO ,1 SUB #3 <- #112\nPLEASE DO ,1 SUB #4 <- #0\nDO ,1 SUB #5 <- #64 DO ,1 SUB #6 <- #242\nPLEASE READ OUT ,1\nDO ,1 <- #1\nDO .5 <- #4\nDO COME FROM (9)\nDO WRITE IN ,1\nDO .1 <- ,1 SUB #1\nDO (1) NEXT\nPLEASE GIVE UP\n(2) DO RESUME '?.1$#256'~'#256$#256'\n(1) DO (2) NEXT\nDO FORGET #1\nDO .2 <- .4\nPLEASE DO (1000) NEXT\nDO .4 <- .3~#255\nDO .3 <- !3~#15'$!3~#240'\nDO .3 <- !3~#15'$!3~#240'\nPLEASE DO .2 <- !3~#15'$!3~#240'\nDO .1 <- .5\nDO (1010) NEXT\nDO .5 <- .2\nPLEASE DO ,1 SUB #1 <- .3\n(9) DO READ OUT ,1"
   };
   var nones = {
     "Python": "None",
@@ -5291,7 +5310,8 @@ c 'orld';</code></pre>
     "Befunge": "0",
     "FALSE": "0",
     "Brainfuck": "[-]",
-    "><>": "0"
+    "><>": "0",
+    "INTERCAL": "#0"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -5520,7 +5540,8 @@ c 'orld';</code></pre>
     "Befunge": "\"dlrow\"\" olleh\">:#,_@",
     "FALSE": "\"hello \"\"world\"",
     "Brainfuck": "++++++++++[>++++++++++>+++<<-]>++++.---.+++++++..+++.>++.\n<++++++++.--------.+++.------.--------.",
-    "><>": "\"hello \"\"world\"rl?!;of0."
+    "><>": "\"hello \"\"world\"rl?!;of0.",
+    "INTERCAL": "DO ,1 <- #6\nDO ,1 SUB #1 <- #234 DO ,1 SUB #2 <- #112\nDO ,1 SUB #3 <- #112\nPLEASE DO ,1 SUB #4 <- #0\nDO ,1 SUB #5 <- #64 DO ,1 SUB #6 <- #242\nDO ,2 <- #6\nDO ,2 SUB #1 <- #22 DO ,2 SUB #2 <- #248\nDO ,2 SUB #3 <- #168\nPLEASE DO ,2 SUB #4 <- #24\nDO ,2 SUB #5 <- #16 DO ,2 SUB #6 <- #214\nPLEASE READ OUT ,1 + ,2\nPLEASE GIVE UP"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -5712,7 +5733,8 @@ c 'orld';</code></pre>
     "Befunge": "Befunge",
     "FALSE": "FALSE",
     "Brainfuck": "Brainfuck",
-    "><>": "https://esolangs.org/wiki/Fish"
+    "><>": "https://esolangs.org/wiki/Fish",
+    "INTERCAL": "INTERCAL"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
