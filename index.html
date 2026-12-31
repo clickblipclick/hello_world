@@ -279,6 +279,26 @@
   #facts .tie { display: block; }
   #facts .tie:empty { display: none; }
   #facts code.vs::before { content: attr(data-vs) " "; color: var(--muted); font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; }
+  /* a long example shows its first lines and fades out, so a play or a recipe does not bury the rest of the page */
+  #facts code.long { display: block; max-height: 13.5em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 3em), transparent); mask-image: linear-gradient(#000 calc(100% - 3em), transparent); }
+  #facts code.long.open, #facts.seeking code.long { max-height: none; -webkit-mask-image: none; mask-image: none; }
+  #facts .more {
+    font: inherit;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.2em 0;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  #facts .more:hover { color: var(--accent); }
+  #facts .more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #facts.seeking .more { display: none; }
+  @media print {
+    #facts code.long { max-height: none; -webkit-mask-image: none; mask-image: none; }
+    #facts .more { display: none; }
+  }
   #facts mark { color: inherit; background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 2px; }
   @media (min-width: 48em) {
     @supports (grid-template-columns: subgrid) {
@@ -5938,6 +5958,29 @@ c 'orld';</code></pre>
     });
   })();
   var sames = 0;
+  // an example of more than a dozen lines is cut to its first nine, with a button to show the rest;
+  // one that has been opened stays open for as long as the page does
+  var unrolled = {};
+  function clip(value, code, text, key) {
+    var many = text.split("\n").length;
+    if (many <= 12) return;
+    var more = document.createElement("button");
+    more.type = "button";
+    more.className = "more";
+    code.classList.add("long");
+    function set(on) {
+      code.classList.toggle("open", on);
+      more.textContent = on ? "\u25be " + many + " lines \u00b7 show fewer" : "\u25b8 show all " + many + " lines";
+      more.setAttribute("aria-expanded", on ? "true" : "false");
+    }
+    set(!!unrolled[key]);
+    more.addEventListener("click", function () {
+      unrolled[key] = !unrolled[key];
+      set(unrolled[key]);
+      if (!unrolled[key] && code.getBoundingClientRect().top < 0) code.scrollIntoView();
+    });
+    value.appendChild(more);
+  }
   function example(el, text, table, name) {
     var value = row(el, text);
     // the label lists the same example in every language, further down the page
@@ -5954,6 +5997,7 @@ c 'orld';</code></pre>
     var code = document.createElement("code");
     code.textContent = table[name];
     value.appendChild(code);
+    clip(value, code, table[name], name + "\n" + text);
     if (versus && versus !== name) {
       var other = document.createElement("code");
       other.className = "vs";
@@ -5965,6 +6009,7 @@ c 'orld';</code></pre>
       else differ(other, table[name], table[versus], versus);
       if (same) sames++;
       value.appendChild(other);
+      if (!same) clip(value, other, table[versus], versus + "\n" + text);
     }
     return value;
   }
