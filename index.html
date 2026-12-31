@@ -880,7 +880,8 @@ c 'orld';</code></pre>
     ["DocBook", "<para>hello world</para>"],
     ["XML", "<greeting>hello world</greeting>"],
     ["SGML", "<greeting>hello world"],
-    ["GML", ":p.hello world"]
+    ["GML", ":p.hello world"],
+    ["Befunge", "\"dlrow olleh\">:#,_@"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1207,7 +1208,8 @@ c 'orld';</code></pre>
     "DocBook": "pandoc -f docbook -t plain hello.xml",
     "XML": "xmllint --xpath \"string(/greeting)\" hello.xml",
     "SGML": "onsgmls hello.sgml",
-    "GML": "SCRIPT HELLO.TEXT PROFILE(DSMPROF3)"
+    "GML": "SCRIPT HELLO.TEXT PROFILE(DSMPROF3)",
+    "Befunge": "bef hello.bf"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1387,7 +1389,8 @@ c 'orld';</code></pre>
     "DocBook": 1991,
     "XML": 1998,
     "SGML": 1986,
-    "GML": 1969
+    "GML": 1969,
+    "Befunge": 1993
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1674,7 +1677,8 @@ c 'orld';</code></pre>
     "DocBook": "HaL Computer Systems and O'Reilly & Associates, in 1991. Both had Unix manuals to publish, every seller of Unix kept its own in its own set of troff macros, and the two firms wanted one form in which documentation could be passed from house to house and be printed, or put on a screen, by whoever received it. They wrote it as a DTD for SGML, the standard of 1986 for defining markup languages, and the first version came out in 1992. In 1994 its upkeep went to the Davenport Group, made up of the publishers and computer makers that used it, Digital, Novell and Sun among them. In 1998 it passed to a technical committee of OASIS, the standards consortium, and it has been there since. Norman Walsh, who chaired that committee for many years, wrote the book on it with Leonard Muellner, DocBook: The Definitive Guide, of 1999, and wrote the stylesheets that nearly everyone turns it into pages with. From version 4.1, made an OASIS standard in 2001, it could be written as XML as well as SGML. Version 5.0, a standard in 2009, is XML only, set down afresh as a RELAX NG schema with a namespace of its own, and 5.1 followed in 2016 and 5.2 in 2024",
     "XML": "a working group of the World Wide Web Consortium, eleven people with Jon Bosak of Sun Microsystems in the chair, set up in the summer of 1996. The web was written in HTML, which had a fixed set of tags and no way to add to them, and the standard that did let anyone define tags, SGML, of 1986, was too large and too hard to parse for any browser to take on. Bosak's group, nearly all of them people who had worked with SGML for years, set out to cut it down to something a student could write a parser for in a fortnight. They worked by electronic mail and a telephone call each week, and most of the design was settled in twenty weeks: the first draft was shown at the SGML 96 conference in Boston that November. Tim Bray and Michael Sperberg-McQueen edited the specification, and Jean Paoli of Microsoft joined them as the third editor. James Clark led the technical work, and both the name and the way an empty element is written, with a slash before the closing bracket, are his. XML 1.0 was made a recommendation on 10 February 1998, in some thirty pages where SGML had taken several hundred. It has hardly changed since: the fifth edition of 1.0, of 2008, is what is used, and XML 1.1, of 2004, found few takers",
     "SGML": "Charles Goldfarb, a lawyer turned programmer at IBM, and the committees he worked with for eight years. In 1969 he, Edward Mosher and Raymond Lorie had made GML at IBM's Cambridge Scientific Center in Massachusetts, so that the documents of a law office could be edited, printed and searched from one copy, and IBM came to write most of its manuals in it. In 1978 the American National Standards Institute set up a committee on languages for the processing of text, and Goldfarb joined it to turn GML into something no one company owned. It took in the generic coding that William Tunnicliffe of the Graphic Communications Association had been urging on printers since 1967, tags that say what a thing is and not how to set it, and the first working draft came out in 1980. The work was taken up by the International Organization for Standardization in 1984, and SGML was published as ISO 8879 in October 1986, its final text set from its own markup at CERN by Anders Berglund. Goldfarb's The SGML Handbook, of 1990, prints the whole standard with his notes on it, and runs to more than six hundred pages. An amendment of 1988 and two corrigenda in the 1990s followed, the second of them changing just enough for XML to be a lawful subset",
-    "GML": "Charles Goldfarb, Edward Mosher and Raymond Lorie, at IBM's Cambridge Scientific Center in Massachusetts, in 1969. Goldfarb had practised law in Boston before he joined IBM in 1967, and he was set to work on a system for law offices, in which one copy of a document was to be edited by one program, printed by a second and searched by a third. Each program wanted its own codes in the text. The three of them settled on marks that gave no orders to any program and only said what a piece of text was, a heading or a paragraph or a quotation, and left each program to do with that what it would; and so that a document could be checked, the kinds of document were to be described too, each with the elements it might hold. Mosher built it out of the macros of SCRIPT, the formatter Stuart Madnick had written at the same laboratory the year before after the pattern of RUNOFF. IBM used it within the company through the 1970s and first sold it in 1978, in the Document Composition Facility, whose formatter was SCRIPT/VS and which came with a starter set of tags that customers were meant to add to, and that most used as it was. Goldfarb went on to spend eight years on the committees that turned it into SGML"
+    "GML": "Charles Goldfarb, Edward Mosher and Raymond Lorie, at IBM's Cambridge Scientific Center in Massachusetts, in 1969. Goldfarb had practised law in Boston before he joined IBM in 1967, and he was set to work on a system for law offices, in which one copy of a document was to be edited by one program, printed by a second and searched by a third. Each program wanted its own codes in the text. The three of them settled on marks that gave no orders to any program and only said what a piece of text was, a heading or a paragraph or a quotation, and left each program to do with that what it would; and so that a document could be checked, the kinds of document were to be described too, each with the elements it might hold. Mosher built it out of the macros of SCRIPT, the formatter Stuart Madnick had written at the same laboratory the year before after the pattern of RUNOFF. IBM used it within the company through the 1970s and first sold it in 1978, in the Document Composition Facility, whose formatter was SCRIPT/VS and which came with a starter set of tags that customers were meant to add to, and that most used as it was. Goldfarb went on to spend eight years on the committees that turned it into SGML",
+    "Befunge": "Chris Pressey, in Canada, in 1993. He wrote the first interpreter on an Amiga, and set out, he has said, to make a language that was as hard to compile as he could manage: the program lies on a grid and may be read in any of four directions, and it may write over itself while it runs, so that nothing can be known beforehand about what the next instruction will be. He has kept at such languages since, some dozens of them, under the name Cat's Eye Technologies. What he wrote in 1993 is now called Befunge-93, and its grid is 80 cells wide and 25 high, the size of a screen of the day, so that it cannot compute everything a computer can. Funge-98, a specification he drew up with others five years on, takes the walls away, and gives the same language in one dimension as Unefunge and in three as Trefunge"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -1899,7 +1903,8 @@ c 'orld';</code></pre>
     "DocBook": "not a programming language, but some four hundred tags for writing a manual or a technical book, kept as XML. A tag says what a thing is and never how it should look. book, chapter, section and article are the large parts, each with a title, and para, used here, is a paragraph. itemizedlist is a list with bullets, orderedlist one with numbers and variablelist one of terms and what they mean, and each thing in them is a listitem. Many of the tags are for the words a computer manual is full of: command, filename, option, userinput for what the reader is to type and replaceable for the part of it to change. programlisting and screen keep their lines as they were typed. note, tip, warning and caution set a paragraph apart. An xml:id names a place, and xref points to it and is given the right words and number when the pages are made. footnote, indexterm and bibliography do what their names say, the tables are the CALS tables of the American military's manuals, and refentry is a manual page, with the parts a Unix one has. None of it says anything about type or paper. That is left to a stylesheet, and the same file is made into web pages, a PDF, an EPUB or a page for man",
     "XML": "not a programming language, and not quite a markup language either, but the rules for making one: it has no tags of its own, and whoever writes a document chooses them. An element is a start tag, an end tag of the same name and whatever lies between, which may be text, more elements or both, and a start tag may carry attributes, each a name and a value in quotes. The greeting here is the specification's own first example, which says Hello, world! in just these tags. A document is well-formed if it has one element that holds all the others, every tag that is opened is closed, the elements nest without overlapping and every attribute value is quoted. Names are told apart by their capitals, so greeting and Greeting are two things. A parser must stop at the first mistake and say so, which is the opposite of what browsers do with HTML and was argued over at the time. The less-than sign and the ampersand begin markup, so in text they are written as &lt; and &amp;. A DTD, a document type definition, declares which elements there may be and what each may hold, and a document that keeps to one is called valid. The text is Unicode. The first line, which says so, is the XML declaration, and may be left out",
     "SGML": "not a programming language, and not a markup language either, but the standard way of defining one: it has no tags of its own. A document begins with a document type definition, or names one kept elsewhere, which declares every element there may be, what each may hold and in what order, and a parser checks the document against it; here greeting is declared to hold text. Much of the standard is given to sparing the typist. The two marks after an element's name say whether its start tag and its end tag may be left out, a hyphen for no and an O for yes, so the greeting here is never closed and the parser closes it at the end of the file, which is why a paragraph in HTML needs no </p>. An end tag may be written as </> and nothing more, <greeting/hello world/ is a whole element, and the value of an attribute needs no quotes if it is a plain word or number. Names may be typed in either case and are folded to capitals. In the reference syntax a name may be no more than eight characters long, which greeting just is. Even the angle brackets are not fixed: an SGML declaration at the head of a document may change the delimiters, the lengths and the character set, and it is all of this freedom that made a full parser so hard to write and that XML was made by taking away",
-    "GML": "not a programming language, but the first language of tags that say what a thing is and not how to set it. A tag is a colon, a name and a full stop, at the start of a line or in the middle of one, and the text comes straight after: :p. begins a paragraph and :h1. a chapter heading, with :h2. and the rest below it. What ends when the next thing begins has no end tag, and what does not is ended by the same name with an e before it, so that :ol. opens a numbered list, :li. begins each item and :eol. closes it, and :ul. and :sl. do as much for lists with bullets and with nothing. :hp1. to :ehp1. is a highlighted phrase, in whatever way the printer in use can manage, and :xmp. an example, kept as it was typed. :fn. is a footnote and :fig. a figure with its :figcap. beneath. An attribute goes before the full stop, as in :h1 id=intro., and :hdref refid=intro. writes the number of that heading and its page wherever it is wanted. A document is wrapped in :gdoc. and :egdoc., with :frontm., :body. and :backm. for its parts, and :toc. asks for a table of contents. Put angle brackets where the colon and the full stop are and most of this is the HTML of 1993, down to h1, p, ol, ul and li"
+    "GML": "not a programming language, but the first language of tags that say what a thing is and not how to set it. A tag is a colon, a name and a full stop, at the start of a line or in the middle of one, and the text comes straight after: :p. begins a paragraph and :h1. a chapter heading, with :h2. and the rest below it. What ends when the next thing begins has no end tag, and what does not is ended by the same name with an e before it, so that :ol. opens a numbered list, :li. begins each item and :eol. closes it, and :ul. and :sl. do as much for lists with bullets and with nothing. :hp1. to :ehp1. is a highlighted phrase, in whatever way the printer in use can manage, and :xmp. an example, kept as it was typed. :fn. is a footnote and :fig. a figure with its :figcap. beneath. An attribute goes before the full stop, as in :h1 id=intro., and :hdref refid=intro. writes the number of that heading and its page wherever it is wanted. A document is wrapped in :gdoc. and :egdoc., with :frontm., :body. and :backm. for its parts, and :toc. asks for a table of contents. Put angle brackets where the colon and the full stop are and most of this is the HTML of 1993, down to h1, p, ol, ul and li",
+    "Befunge": "a language written on a grid and not down a page. A program is a rectangle of characters, each one an instruction, and a pointer sets off from the top left corner going right and does whatever it lands on. The four arrows > < ^ v turn it, and if it runs off one edge it comes back in at the other. Everything is done on a stack of numbers: a digit pushes itself, + - * / and % take the top two and put back the answer, a full stop prints the top as a number and a comma prints it as a character. A double quote starts pushing every character passed over until the next one, which is why the greeting here is written backwards, since the last thing pushed is the first to come off. An underscore takes a number off and goes right if it is nought and left if it is not, and | does the same up and down, and these are all the tests there are. # jumps over the next cell, ? goes off in a direction picked at random, and @ ends the program. The six characters after the string are a loop that runs both ways: going right the comma is jumped, and coming back left it prints"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2124,7 +2129,8 @@ c 'orld';</code></pre>
     "DocBook": "the manuals of free software, above all in the years around 2000, when it was the serious way to write one. The Linux Documentation Project moved its HOWTOs to it. The handbooks of KDE are written in it, in files ending in .docbook, and those of GNOME were. PostgreSQL's manual is DocBook, in SGML until version 10 and XML since, and the PHP manual is DocBook 5. FreeBSD's handbook was until 2021, when it went over to AsciiDoc, and the Linux kernel's documentation was until 2016, when it went over to reStructuredText. O'Reilly, which helped to begin it, took books from its authors in it for years, and Version Control with Subversion is one written that way in the open. Fewer people type it now than did, because lighter things were made to spare them the tags, but it is often still there underneath: AsciiDoc was designed to say what DocBook says, and Git's manual pages are written in AsciiDoc, turned into DocBook and made into pages for man from that",
     "XML": "nearly everything, for a while, and a great deal still. A Word document, an Excel workbook and an OpenDocument text are each a zip file of XML. RSS and Atom, the feeds that podcasts and news readers run on, are XML, and so are SVG, MathML, EPUB books, the sitemap a website gives to a search engine and the property lists of the Mac and the iPhone. An Android app describes its screens and declares itself in it, Maven builds Java from a pom.xml and Visual Studio builds C# from a .csproj. SOAP, the way programs called each other across the web around 2000, was built on it, and SAML, which is behind many a single sign-on, still is. Companies file their accounts with the American Securities and Exchange Commission in XBRL, and the electronic invoices that European governments require are XML. For passing data between a web page and a server it gave way after 2005 or so to JSON, which is smaller and fits what a program keeps in memory; the X in Ajax and the XML in XMLHttpRequest are what is left of the days when it was the only choice",
     "SGML": "the manuals of things too big to get wrong, and under the early web. The American Department of Defense required it from the late 1980s under CALS, its programme for taking delivery of weapons manuals on tape and not paper, and the airlines and aircraft makers followed with their own DTDs for maintenance manuals. The Association of American Publishers wrote one for books and articles in the middle of the 1980s, the second edition of the Oxford English Dictionary was put together from text marked up in a scheme modelled on it, the Office for Official Publications of the European Communities set the Official Journal from it, and the Text Encoding Initiative, begun in 1987, gave scholars one for editions of literary texts. DocBook was an SGML DTD, and so was LinuxDoc, in which the first Linux HOWTOs were written. Above all there is HTML: Tim Berners-Lee borrowed his tags from an SGML application in use at CERN, and from version 2.0 to 4.01 HTML was formally defined by an SGML DTD, though no browser ever read it with an SGML parser. Since 1998 new work has gone to XML, and SGML itself is met mostly in old archives and in the aircraft hangars and defence contracts that have not finished with it",
-    "GML": "IBM's own manuals, for some twenty years: by the 1980s the company was said to produce nine tenths of its documents with it, and the shelves of binders that came with a mainframe were written in it. BookMaster, which followed the starter set in the 1980s, had hundreds of tags, and BookManager made books for reading on a screen from the same files. The help files of OS/2 are written in a close relation, the tag language of its Information Presentation Facility, in which :h1. and :p. mean what they mean here. Outside IBM, the University of Waterloo's SCRIPT took up GML, Watcom, which came out of that university, made its own WGML, and the documentation of the Open Watcom compilers is still built from it. CERN's formatter for its IBM machines read GML too, and it was from the tags in use there that Tim Berners-Lee took the first ones of HTML. IBM moved its own books to SGML and then to XML, in the form of DITA, and DCF is now kept up only for the customers who never left it"
+    "GML": "IBM's own manuals, for some twenty years: by the 1980s the company was said to produce nine tenths of its documents with it, and the shelves of binders that came with a mainframe were written in it. BookMaster, which followed the starter set in the 1980s, had hundreds of tags, and BookManager made books for reading on a screen from the same files. The help files of OS/2 are written in a close relation, the tag language of its Information Presentation Facility, in which :h1. and :p. mean what they mean here. Outside IBM, the University of Waterloo's SCRIPT took up GML, Watcom, which came out of that university, made its own WGML, and the documentation of the Open Watcom compilers is still built from it. CERN's formatter for its IBM machines read GML too, and it was from the tags in use there that Tim Berners-Lee took the first ones of HTML. IBM moved its own books to SGML and then to XML, in the form of DITA, and DCF is now kept up only for the customers who never left it",
+    "Befunge": "nothing anyone needs, and it was not meant to be. It is one of the best known of the esoteric languages, those made as jokes, puzzles or proofs of a point, and with Brainfuck and FALSE, which appeared the same year, it began the fashion for them that followed the web. Writing an interpreter for it is an evening's work and a common first exercise in a new language, so there are interpreters for it in nearly everything. It is a regular of code golf, where the shape of a program counts as well as its length. Compilers have been written in spite of the intention, by carrying an interpreter along for the cases that cannot be settled beforehand. Its two-dimensional kind are called fungeoids, and there are dozens of them, on grids of hexagons, on tracks and on tori"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2349,7 +2355,8 @@ c 'orld';</code></pre>
     "DocBook": "a book of documentation, which is what it was made to hold: Doc and Book as one word, each with its capital. A document is kept in a file ending in .xml, or in .dbk or .docbook, and before XML in one ending in .sgml. The tags are spelled out in small letters and are hardly shortened, so that a paragraph is para and a list with bullets itemizedlist. The Davenport Group, which kept it in the 1990s, has left its name on old copies of the DTD. pandoc, the command here, is John MacFarlane's converter, which reads DocBook among some forty other forms, and -t plain has it write plain text to the terminal. The usual road is longer: xsltproc and Norman Walsh's DocBook XSL stylesheets make web pages or a manual page, and for a PDF they write XSL formatting objects that a second program, Apache FOP most often, sets on paper",
     "XML": "Extensible Markup Language: extensible because anyone may add tags to it, which nobody could do to HTML. The X is the second letter of the word and not the first, taken because it looked and sounded better than an E. James Clark thought of the name, and the group voted for it over MAGMA, the Minimal Architecture for Generalized Markup Applications, SLIM, the Structured Language for Internet Markup, and MGML, Minimal Generalized Markup Language. It is said as its three letters. A document is kept in a file ending in .xml, though most of the XML in the world is in files that end in something else. xmllint, the command here, comes with libxml2, the parser Daniel Veillard wrote in C for the GNOME desktop, and --xpath has it print what an XPath expression picks out, here the text inside greeting",
     "SGML": "Standard Generalized Markup Language. Generalized Markup Language was IBM's GML, and those three letters were first the initials of its makers, Goldfarb, Mosher and Lorie; Goldfarb has said he made up the term markup language to fit them. Markup is the printer's word for the instructions an editor wrote on a manuscript for the compositor, and it is generalized because the marks say what a thing is and leave how it is set to whoever prints it. It is said as its four letters. A document is kept in a file ending in .sgml or .sgm. onsgmls, the command here, is the parser of OpenSP, which carries on SP, the SGML system James Clark wrote in C++ in the 1990s, and the o is there to keep it apart from Clark's own nsgmls. It prints no page, only what it found, a line for each thing: an opening bracket where an element starts, a hyphen before text, a closing bracket where the element ends, and a C on the last line if the document conforms",
-    "GML": "Generalized Markup Language, and before that its three makers: Goldfarb, Mosher and Lorie. Goldfarb has said that he made up the term markup language so that the initials would come out so. Markup is the printer's word for the instructions an editor wrote on a manuscript for the compositor, and generalized because these marks give no instructions, only the names of things. It is said as its three letters. Under TSO a document is kept in a data set, here HELLO.TEXT, and under CMS in a file whose second name is SCRIPT. SCRIPT, the command, is the formatter of the Document Composition Facility, and the profile it is handed, DSMPROF3, is the file that defines the tags of the starter set as macros, since SCRIPT of itself knows none of them"
+    "GML": "Generalized Markup Language, and before that its three makers: Goldfarb, Mosher and Lorie. Goldfarb has said that he made up the term markup language so that the initials would come out so. Markup is the printer's word for the instructions an editor wrote on a manuscript for the compositor, and generalized because these marks give no instructions, only the names of things. It is said as its three letters. Under TSO a document is kept in a data set, here HELLO.TEXT, and under CMS in a file whose second name is SCRIPT. SCRIPT, the command, is the formatter of the Document Composition Facility, and the profile it is handed, DSMPROF3, is the file that defines the tags of the starter set as macros, since SCRIPT of itself knows none of them",
+    "Befunge": "a slip of the fingers: Curtis Coleman typed befunge for before at four in the morning on a bulletin board chat, and Pressey kept the word. Funge, cut out of it, has become the name for the whole family, and the standard of 1998 is Funge-98. A program is kept in a file ending in .bf or .befunge. bef, the command here, is the interpreter Pressey wrote in C, which is still given out as the reference for Befunge-93"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2574,7 +2581,8 @@ c 'orld';</code></pre>
     "DocBook": "declarative, and not a program: XML, which says what each part of a document is and nothing about what to do. It has no variables, no sums, no test and no loop of its own, and what is shown here is the nearest thing to each. An entity, which XML gives every language written in it, is a name declared at the top of the file that stands for some text wherever it is written between an ampersand and a semicolon, so that is the variable, the joining and, since nothing can be handed to it, all there is of a function. An entity may also stand for a whole file, and that is how a name asked for by the shell is got in: xmllint --noent puts the file in its place before pandoc sees it. orderedlist numbers its items when the pages are made, which is the counting, and simplelist is a list of bare things with no paragraphs in them. The choice is made by profiling. Any element may carry a condition, or an os, an arch or an audience, and profile.xsl, one of the DocBook stylesheets, drops every element whose condition is not the one asked for before the pages are made, which is how one file comes to hold the manual for Linux and the manual for Windows. Nothing puts words in capitals, since how words look is not its business, and the way to raise the voice is emphasis with the role of strong, which the stylesheets set in bold. Nothing multiplies, but inlineequation holds a sum to be set as mathematics, the 42 being typed by whoever knows it. Nothing says how long a piece of text is, but screen can be told how many characters wide its widest line is, and it is the writer who counts eleven. A phrase with nothing in it is the nearest thing to nothing",
     "XML": "declarative, and not a program: a tree of named elements, written out as text, that says what something is made of and nothing about what to do with it. It has no variables, no sums, no test and no loop of its own, and what is shown here is the nearest thing to each. An attribute, a name with a value, is as near as it comes to a variable, and a list is an element with others of one kind inside it, in the order they were written. A DTD says what an element may hold, and its content model is the only place a number of times can be stated: a name once for once, a question mark after it for once or not at all, a star for any number and a plus for at least one, so three hellos are asked for by writing the name three times. An entity is a name that stands for some text wherever it is written between an ampersand and a semicolon, which is all there is of a function, since nothing can be handed to it. An entity may also stand for a whole file, and that is how a name asked for by the shell is got in; the same door has let in enough mischief, under the name of XXE, that most parsers now keep it shut unless told otherwise, as xmllint is here by --noent. The choice is made in a DTD kept in a file of its own, where a section headed INCLUDE is read and one headed IGNORE is passed over, and where the first declaration of an entity is the one that counts. Nothing puts words in capitals, so they are typed that way. Nothing multiplies, and the only numbers XML does anything with are those of characters: &#42; is character 42, the asterisk. Nothing says how long a piece of text is, and it is XPath, a separate small language for pointing into a document, that counts the eleven. A CDATA section holds text in which nothing is taken for markup, and it joins on to the text beside it without a seam. An element with nothing in it may be written as one tag with a slash at the end, the one piece of punctuation XML has that SGML did not",
     "SGML": "declarative, and not a program: a document and the grammar it must keep to, with nothing that says what to do with either. It has no variables, no sums, no test and no loop of its own, and what is shown here is the nearest thing to each. An attribute is as near as it comes to a variable, and a DTD may give it a type: if n is declared a NUMBER the parser will refuse anything but digits, and the 10 needs no quotes. The content model of an element is the only place a number of times can be stated, a name once for once, a question mark after it for once or not at all, a star for any number and a plus for at least one, so three hellos are asked for by writing the name three times. A list is an element with others inside it, and where the end tag of an item has been declared omissible, each item ends where the next begins. An entity is a name that stands for some text wherever it is written between an ampersand and a semicolon, which is all there is of a function, since nothing can be handed to it; one entity may be written inside another, which is the joining, and one may stand for a whole file, which is how a name asked for by the shell is got in. The choice is made by marked sections: a stretch of the document headed INCLUDE is read and one headed IGNORE is passed over, and the heading may itself be an entity, set at the top of the file, so that one manuscript can hold the manual for two models of an aircraft. Nothing puts words in capitals, so they are typed that way; only names are folded to capitals, which is why onsgmls reports GREETING. Nothing multiplies, and the only numbers it does anything with are those of characters: &#42; is character 42, the asterisk. Nothing says how long a piece of text is, and the eleven is counted by the writer and kept in an attribute. An element declared EMPTY has a start tag and nothing else, not even an end, which is the nearest thing to nothing",
-    "GML": "declarative, and not a program, as far as the tags go: they say what a thing is and no more. But each tag is a macro of SCRIPT underneath, and a line that begins with a full stop and not a colon is a control word of SCRIPT, which anyone writing GML may use and which is where everything else here comes from. .se sets a symbol, and the symbol is read back by writing its name between an ampersand and a full stop. It will do sums, so the 42 is worked out and not typed. .if tests two things, with .th and .el for what to do in each case. .dm defines a macro, which is then a control word like any other, and &* in its body is whatever was written after it. .up puts a line in capitals, and &L' before a symbol gives the length of what it holds. .rv stops and reads a symbol's value from the terminal, a thing few formatters will do. There is no loop but one made of labels and .go inside a macro, and it is the numbered list that does the counting here, as it would in any manual. Lines are filled, so two symbols on a line are joined with a space, and a symbol set to a pair of quotes with nothing between them is the nearest thing to nothing"
+    "GML": "declarative, and not a program, as far as the tags go: they say what a thing is and no more. But each tag is a macro of SCRIPT underneath, and a line that begins with a full stop and not a colon is a control word of SCRIPT, which anyone writing GML may use and which is where everything else here comes from. .se sets a symbol, and the symbol is read back by writing its name between an ampersand and a full stop. It will do sums, so the 42 is worked out and not typed. .if tests two things, with .th and .el for what to do in each case. .dm defines a macro, which is then a control word like any other, and &* in its body is whatever was written after it. .up puts a line in capitals, and &L' before a symbol gives the length of what it holds. .rv stops and reads a symbol's value from the terminal, a thing few formatters will do. There is no loop but one made of labels and .go inside a macro, and it is the numbered list that does the counting here, as it would in any manual. Lines are filled, so two symbols on a line are joined with a space, and a symbol set to a pair of quotes with nothing between them is the nearest thing to nothing",
+    "Befunge": "untyped and interpreted, a stack language with one type, the whole number, and a character is only a number printed another way. Popping an empty stack gives nought and no error, which is the nearest thing to nothing and is how the printing loop knows the string is over. There are no variables, but g reads the cell at a given column and row and p writes one, so the grid is the memory as well as the program, and a number is kept here by putting it at the start of the second row; what is put where the pointer will pass is run as an instruction, and so a program can rewrite itself. A cell the pointer never crosses does nothing, so a comment is anything out of its way, here whatever follows the @. There are no functions either: the nearest is a stretch of the grid the pointer is sent through, and the greeting here goes down and comes back along the second row leftwards, where the hello can for once be typed forwards. A loop is a track that joins up with itself, a list is some numbers left on the stack, and two strings are joined by pushing one after the other. Nothing gives the length of a string or its capitals, so the one is counted off a character at a time, and the other made by taking 32 from every character above the grave accent, which is number 96 and sits just under the small letters. ~ reads one character from the keyboard and & a number"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2776,7 +2784,8 @@ c 'orld';</code></pre>
     "AsciiDoc": ["DocBook"],
     "XML": ["HTML", "SGML"],
     "SGML": ["Scribe", "GML"],
-    "GML": ["RUNOFF"]
+    "GML": ["RUNOFF"],
+    "Befunge": ["Forth"]
   };
   var comments = {
     "Python": "# like this", "JavaScript": "// like this", "C": "/* like this */", "Go": "// like this",
@@ -2961,7 +2970,8 @@ c 'orld';</code></pre>
     "DocBook": "<!-- like this -->",
     "XML": "<!-- like this -->",
     "SGML": "<!-- like this -->",
-    "GML": ".* like this"
+    "GML": ".* like this",
+    "Befunge": "@ like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3186,7 +3196,8 @@ c 'orld';</code></pre>
     "DocBook": "<orderedlist>\n  <listitem><para>hello</para></listitem>\n  <listitem><para>hello</para></listitem>\n  <listitem><para>hello</para></listitem>\n</orderedlist>",
     "XML": "<!ELEMENT greetings (hello, hello, hello)>",
     "SGML": "<!ELEMENT greetings - - (hello, hello, hello)>",
-    "GML": ":ol.\n:li.hello\n:li.hello\n:li.hello\n:eol."
+    "GML": ":ol.\n:li.hello\n:li.hello\n:li.hello\n:eol.",
+    "Befunge": "1>:.1+:4-v\n ^       _@"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3411,7 +3422,8 @@ c 'orld';</code></pre>
     "DocBook": "<!DOCTYPE article [\n  <!ENTITY greet \"hello\">\n]>\n\n<para>&greet; world</para>",
     "XML": "<!DOCTYPE greeting [\n  <!ENTITY greet \"hello\">\n]>\n\n<greeting>&greet; world</greeting>",
     "SGML": "<!DOCTYPE greeting [\n  <!ELEMENT greeting - O (#PCDATA)>\n  <!ENTITY greet \"hello\">\n]>\n<greeting>&greet; world",
-    "GML": ".dm greet /hello &*/\n.greet world"
+    "GML": ".dm greet /hello &*/\n.greet world",
+    "Befunge": "\"dlrow\"  v\nv\"hello \"<\n>:#,_@"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3636,7 +3648,8 @@ c 'orld';</code></pre>
     "DocBook": "<!ENTITY n \"10\">",
     "XML": "<count n=\"10\"/>",
     "SGML": "<count n=10>",
-    "GML": ".se n = 10"
+    "GML": ".se n = 10",
+    "Befunge": "55+01p"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -3861,7 +3874,8 @@ c 'orld';</code></pre>
     "DocBook": "<simplelist>\n  <member>1</member>\n  <member>2</member>\n  <member>3</member>\n</simplelist>",
     "XML": "<list>\n  <item>1</item>\n  <item>2</item>\n  <item>3</item>\n</list>",
     "SGML": "<list>\n<item>1\n<item>2\n<item>3\n</list>",
-    "GML": ":ul.\n:li.1\n:li.2\n:li.3\n:eul."
+    "GML": ":ul.\n:li.1\n:li.2\n:li.3\n:eul.",
+    "Befunge": "123"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4086,7 +4100,8 @@ c 'orld';</code></pre>
     "DocBook": "<!-- xsltproc --stringparam profile.condition big profile.xsl hello.xml -->\n<para condition=\"big\">big</para>\n<para condition=\"small\">small</para>",
     "XML": "<!-- in size.dtd; whoever reads it has first set big to INCLUDE or IGNORE -->\n<![%big;[\n  <!ENTITY size \"big\">\n]]>\n<!ENTITY size \"small\">",
     "SGML": "<!ENTITY % big \"INCLUDE\">\n<!ENTITY % small \"IGNORE\">\n\n<size><![ %big; [big]]><![ %small; [small]]></size>",
-    "GML": ".se n = 10\n.if &n gt 5\n.th big\n.el small"
+    "GML": ".se n = 10\n.if &n gt 5\n.th big\n.el small",
+    "Befunge": "55+9`#v_\"llams\">:#,_@\n      >\"gib\"   ^"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4311,7 +4326,8 @@ c 'orld';</code></pre>
     "DocBook": "<emphasis role=\"strong\">hello world</emphasis>",
     "XML": "<greeting>HELLO WORLD</greeting>",
     "SGML": "<greeting>HELLO WORLD</>",
-    "GML": ".up hello world"
+    "GML": ".up hello world",
+    "Befunge": "\"dlrow olleh\">         :#v_@\n             ^,-**84`\"`\":<"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4536,7 +4552,8 @@ c 'orld';</code></pre>
     "DocBook": "<inlineequation>\n  <mathphrase>6 × 7 = 42</mathphrase>\n</inlineequation>",
     "XML": "<sum>6 &#42; 7 = 42</sum>",
     "SGML": "<sum>6 &#42; 7 = 42</sum>",
-    "GML": ".se x = 6 * 7\n&x."
+    "GML": ".se x = 6 * 7\n&x.",
+    "Befunge": "67*.@"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -4761,7 +4778,8 @@ c 'orld';</code></pre>
     "DocBook": "<screen width=\"11\">hello world</screen>",
     "XML": "<!-- xmllint --xpath \"string-length(/greeting)\" hello.xml -->\n<greeting>hello world</greeting>",
     "SGML": "<!ATTLIST greeting length NUMBER #IMPLIED>\n\n<greeting length=11>hello world</greeting>",
-    "GML": ".se a = 'hello world'\n&L'&a."
+    "GML": ".se a = 'hello world'\n&L'&a.",
+    "Befunge": "0\"dlrow olleh\"0>\\#v_.@\n               ^+1<"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -4986,7 +5004,8 @@ c 'orld';</code></pre>
     "DocBook": "<!-- read name; echo \"$name\" > who.txt; xmllint --noent ask.xml | pandoc -f docbook -t plain -->\n<!DOCTYPE article [\n  <!ENTITY who SYSTEM \"who.txt\">\n]>\n\n<para>hello &who;</para>",
     "XML": "<!-- read name; echo \"$name\" > who.txt; xmllint --noent ask.xml -->\n<!DOCTYPE greeting [\n  <!ENTITY who SYSTEM \"who.txt\">\n]>\n\n<greeting>hello &who;</greeting>",
     "SGML": "<!-- read name; echo \"$name\" > who.txt; onsgmls ask.sgml -->\n<!DOCTYPE greeting [\n  <!ELEMENT greeting - O (#PCDATA)>\n  <!ENTITY who SYSTEM \"who.txt\">\n]>\n<greeting>hello &who;",
-    "GML": ".rv name\nhello &name."
+    "GML": ".rv name\nhello &name.",
+    "Befunge": "\" olleh\">:#,_>~:55+-#v_@\n             ^      ,<"
   };
   var nones = {
     "Python": "None",
@@ -5211,7 +5230,8 @@ c 'orld';</code></pre>
     "DocBook": "<phrase/>",
     "XML": "<nothing/>",
     "SGML": "<!ELEMENT nothing - O EMPTY>\n\n<nothing>",
-    "GML": ".se none = ''"
+    "GML": ".se none = ''",
+    "Befunge": "0"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -5436,7 +5456,8 @@ c 'orld';</code></pre>
     "DocBook": "<!DOCTYPE article [\n  <!ENTITY a \"hello\">\n  <!ENTITY b \"world\">\n]>\n\n<para>&a; &b;</para>",
     "XML": "<greeting>hello <![CDATA[world]]></greeting>",
     "SGML": "<!ENTITY a \"hello\">\n<!ENTITY b \"&a; world\">\n\n<greeting>&b;",
-    "GML": ".se a = 'hello'\n.se b = 'world'\n&a. &b."
+    "GML": ".se a = 'hello'\n.se b = 'world'\n&a. &b.",
+    "Befunge": "\"dlrow\"\" olleh\">:#,_@"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -5624,7 +5645,8 @@ c 'orld';</code></pre>
     "DocBook": "DocBook",
     "XML": "XML",
     "SGML": "Standard_Generalized_Markup_Language",
-    "GML": "IBM_Generalized_Markup_Language"
+    "GML": "IBM_Generalized_Markup_Language",
+    "Befunge": "Befunge"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -6221,8 +6243,13 @@ c 'orld';</code></pre>
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
+  // where the greeting sits in a line: Befunge pushes it backwards, so look for it that way round too
+  function greeting(text) {
+    var at = text.indexOf("hello world");
+    return at < 0 ? text.indexOf("dlrow olleh") : at;
+  }
   function render(text, n) {
-    var from = text.indexOf("hello world");
+    var from = greeting(text);
     var to = from + 11;
     var str = document.createElement("span");
     str.className = "str";
@@ -6590,10 +6617,10 @@ c 'orld';</code></pre>
       var table = whats[what][2];
       snippet.textContent = "";
       if (table) { snippet.textContent = table[line[0]]; return; }
-      var at = line[1].indexOf("hello world");
+      var at = greeting(line[1]);
       var str = document.createElement("span");
       str.className = "str";
-      str.textContent = "hello world";
+      str.textContent = line[1].substr(at, 11);
       snippet.appendChild(document.createTextNode(line[1].slice(0, at)));
       snippet.appendChild(str);
       snippet.appendChild(document.createTextNode(line[1].slice(at + 11)));
