@@ -6379,9 +6379,14 @@ c 'orld';</code></pre>
     var last = Math.max.apply(null, all);
     var stack = {};
     var at = {};
+    // the plot is as tall as its fullest year, so no column of dots climbs out over the facts above
+    var most = {};
+    all.forEach(function (year) { most[year] = (most[year] || 0) + 1; });
+    var tall = Math.max(38, Math.max.apply(null, Object.keys(most).map(function (year) { return most[year]; })) * 8 + 6);
+    plot.style.height = tall + "px";
     var ns = "http://www.w3.org/2000/svg";
     var arcs = document.createElementNS(ns, "svg");
-    arcs.setAttribute("viewBox", "0 0 100 38");
+    arcs.setAttribute("viewBox", "0 0 100 " + tall);
     arcs.setAttribute("preserveAspectRatio", "none");
     plot.appendChild(arcs);
     listed.forEach(function (line) {
@@ -6394,7 +6399,7 @@ c 'orld';</code></pre>
       a.title = name + " \u00b7 " + year;
       a.style.left = (year - first) / (last - first) * 100 + "%";
       a.style.bottom = stack[year] * 8 - 4 + "px";
-      at[name] = [(year - first) / (last - first) * 100, 39 - stack[year] * 8];
+      at[name] = [(year - first) / (last - first) * 100, tall + 1 - stack[year] * 8];
       a.addEventListener("click", function (e) { e.preventDefault(); go(index(name), false, true); });
       a.addEventListener("mouseenter", function () { label(name); });
       a.addEventListener("mouseleave", function () { label(shown >= 0 ? lines[shown][0] : ""); });
