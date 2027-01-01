@@ -939,7 +939,8 @@ c 'orld';</code></pre>
     ["Xtend", "println(\"hello world\")"],
     ["Mirah", "puts \"hello world\""],
     ["Frege", "main = println \"hello world\""],
-    ["Kawa", "(display \"hello world\")"]
+    ["Kawa", "(display \"hello world\")"],
+    ["Golo", "println(\"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1067,7 +1068,8 @@ c 'orld';</code></pre>
     "Cobra": "class Hello\n    def main\n        print 'hello world'",
     "Genie": "init\n    print \"hello world\"",
     "Xtend": "class Hello {\n    def static void main(String[] args) {\n        println(\"hello world\")\n    }\n}",
-    "Frege": "module Hello where\n\nmain = println \"hello world\""
+    "Frege": "module Hello where\n\nmain = println \"hello world\"",
+    "Golo": "module hello\n\nfunction main = |args| {\n  println(\"hello world\")\n}"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1330,7 +1332,8 @@ c 'orld';</code></pre>
     "Xtend": "# put Hello.xtend in a Maven project that uses the xtend-maven-plugin, then: mvn compile exec:java -Dexec.mainClass=Hello",
     "Mirah": "mirah hello.mirah",
     "Frege": "java -jar fregec.jar hello.fr && java -cp fregec.jar:. Hello",
-    "Kawa": "kawa hello.scm"
+    "Kawa": "kawa hello.scm",
+    "Golo": "golo golo --files hello.golo"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1548,7 +1551,8 @@ c 'orld';</code></pre>
     "Xtend": 2011,
     "Mirah": 2008,
     "Frege": 2011,
-    "Kawa": 1996
+    "Kawa": 1996,
+    "Golo": 2012
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1874,7 +1878,8 @@ c 'orld';</code></pre>
     "Xtend": "Sven Efftinge and Sebastian Zarnekow, at itemis, a software firm in Kiel in Germany. They were building Xtext, a tool for making languages and the editors that go with them, wanted something better than Java for writing the code generators such languages need, and used Xtext to make it. It came out in June 2011 as a part of Xtext 2.0 and was set up as a language in its own right the year after, under the Eclipse Foundation. Efftinge went on to found TypeFox and then Gitpod",
     "Mirah": "Charles Oliver Nutter, who leads JRuby, the Ruby that runs on the Java virtual machine. JRuby's insides are written in Java, and he wanted to write them in something that looked like Ruby and cost nothing to run, so in 2008 he began a small language he called Duby. Ryan Brown of Google joined him and wrote much of what followed, a new parser among it, and in 2010 it was renamed Mirah",
     "Frege": "Ingo Wechsung, a programmer in Germany, who wanted Haskell on the Java virtual machine and made it in his own time. The first compiler was written in Java, the second in Frege as far as the first could take it, and the third, which compiles itself, is the one he put out for everyone in 2011. Dierk König, who teaches at a university in Switzerland, took it up, spoke for it at Java conferences and wrote a good deal about it",
-    "Kawa": "Per Bothner, at Cygnus Support in California, a firm that sold help with free software. In 1996, when the Java virtual machine was a year old, he started from a small interpreter of the same name that R. Alexander Milowski had written, and rewrote it as a compiler. It became a part of the GNU project, and Bothner has kept it ever since"
+    "Kawa": "Per Bothner, at Cygnus Support in California, a firm that sold help with free software. In 1996, when the Java virtual machine was a year old, he started from a small interpreter of the same name that R. Alexander Milowski had written, and rewrote it as a compiler. It became a part of the GNU project, and Bothner has kept it ever since",
+    "Golo": "Julien Ponge, who teaches and does research at INSA Lyon, an engineering school in France, with students and colleagues at its CITI laboratory. Java 7 had just given the virtual machine invokedynamic, an instruction made for languages that decide what to call as the program runs, and he wanted a small language built on it from the start that a student could read through. Work began in 2012 and it was shown to everyone in March 2013. It went to the Eclipse Foundation in 2015, and Yannick Loiseau and Philippe Charri\u00e8re did much of what came after"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2137,7 +2142,8 @@ c 'orld';</code></pre>
     "Xtend": "Java said in fewer words, by a compiler whose output is Java. An Xtend class is turned into Java source that a person could have written and can read, not into bytecode, so it goes wherever Java source goes. Everything is an expression, if and switch and try among them, and val and var work out a type for themselves. Any method can be called as though it belonged to its first argument, which is the extension the name speaks of. A lambda goes between square brackets, as in [x | x + 1], a method marked dispatch is chosen by the types its arguments turn out to have as the program runs, and a template between triple quotes takes a value between guillemets, as in '''hello «name»''', and keeps its indentation straight. A method lives in a class, as the full program shows",
     "Mirah": "Ruby's way of writing, with def and end and blocks and no semicolons, put over Java's types and Java's classes and nothing else. There is no library that comes with it: a string is a java.lang.String and a list is a java.util.List, and what the compiler makes needs nothing but the Java virtual machine to run, so a Mirah class costs what the same class in Java would. The compiler works out the types of locals, and only the arguments of a method have to be given theirs, after a colon. What look like Ruby's own methods are macros, which rewrite the code as it is compiled: puts is one, and becomes a call to System.out.println",
     "Frege": "Haskell for the Java virtual machine: lazy, purely functional, with type classes and types the compiler works out for itself, and close enough to Haskell 2010 that a good deal of Haskell needs little changing. It differs where Java presses on it. A string is a java.lang.String and not a list of characters, a Java class or method is brought in with a native declaration that gives it a type, and that type has to say whether the method is pure, changes what it is given or reaches the outside world, so Java's side effects cannot slip in unmarked. A field of a record is reached with a dot, as in person.name. The compiler makes Java source, and a Java compiler does the rest",
-    "Kawa": "Scheme on the Java virtual machine, and among the first languages other than Java to be put there. It does not interpret: each function is compiled to bytecode, whether it comes from a file or is typed at the prompt, so it runs about as fast as Java does. A type may be written after a name and two colons, as in x ::int, and where types are given the compiler uses them to leave out the checks a dynamic language pays for. A colon reaches into Java, so that (str:length) calls a method and (java.util.Date) makes an object, and #!null is Java's null. It follows the R7RS standard, with whole continuations the one large thing left short"
+    "Kawa": "Scheme on the Java virtual machine, and among the first languages other than Java to be put there. It does not interpret: each function is compiled to bytecode, whether it comes from a file or is typed at the prompt, so it runs about as fast as Java does. A type may be written after a name and two colons, as in x ::int, and where types are given the compiler uses them to leave out the checks a dynamic language pays for. A colon reaches into Java, so that (str:length) calls a method and (java.util.Date) makes an object, and #!null is Java's null. It follows the R7RS standard, with whole continuations the one large thing left short",
+    "Golo": "a small dynamic language for the Java virtual machine, made to try out invokedynamic and to be taken apart by people learning how such a language is built. Nearly every call in it goes through that one instruction, so the machine can speed up dynamic code much as it does Java's. A function is a value written between bars, as in |x| -> x + 1. A method is called with a colon, as in name: length(), and ?: steps past a value that is missing. There are no classes: data is kept in structs and unions, and an augmentation adds methods to a type that is already there, java.lang.String among them. A function can be wrapped by a decorator, as in Python. A file is a module, and the program starts at its main function, as the full program shows"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2400,7 +2406,8 @@ c 'orld';</code></pre>
     "Xtend": "the code generators of languages made with Xtext, which is what it was made for, and a good part of Xtext itself; for a while some wrote Android apps and Google Web Toolkit pages in it, since what comes out is plain Java. Then Java got lambdas of its own in 2014 and Kotlin arrived, and most of its reason went with them. Its keepers now say it is in maintenance, and point new projects to Java",
     "Mirah": "few places. Dubious, a small web framework for Google App Engine, was written in it, since a program that brought no runtime started quickly there, and Pindah was a tool for writing Android apps in it for the same reason. The compiler, first written in Ruby, was later rewritten in Mirah itself. It never reached a version 1.0, and little has been done to it since the middle of the 2010s",
     "Frege": "few places, and those mostly where someone wanted Haskell's purity and had to stay on Java's machine. Its own compiler and library are the largest program in it. There is a REPL, one that runs in a browser, a plugin for Eclipse, and FregeFX for drawing windows with JavaFX, and Dierk König used it for years to teach functional programming. Eta, a later Haskell for the same machine, drew some of its audience away, and work on it has been slow since the end of the 2010s",
-    "Kawa": "MIT App Inventor, where the blocks a beginner snaps together to make an Android app are turned into Kawa and compiled by it, so that millions of small apps have passed through it unseen. Its compiler has carried other languages too: Qexo, an XQuery, and JEmacs, an Emacs with its Lisp, were both built on it. Elsewhere it is used to script large Java programs from the inside"
+    "Kawa": "MIT App Inventor, where the blocks a beginner snaps together to make an Android app are turned into Kawa and compiled by it, so that millions of small apps have passed through it unseen. Its compiler has carried other languages too: Qexo, an XQuery, and JEmacs, an Emacs with its Lisp, were both built on it. Elsewhere it is used to script large Java programs from the inside",
+    "Golo": "classrooms and research, which is what it was made for: students at INSA Lyon have used it to study how a language is put together, and papers on invokedynamic and on dynamic languages have been written around it. Philippe Charri\u00e8re used it to script small devices and web servers and wrote a good deal about doing so. It was never meant for large programs, and few have been written in it. The Eclipse Foundation has since put the project in its archive"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2663,7 +2670,8 @@ c 'orld';</code></pre>
     "Xtend": "extend, spelled the way its family spells things: Xtext, Xpand, Xbase. The name was handed down from an older and smaller Xtend, a companion to the Xpand template language used for adding methods to types that were already there, and for a time the new one was called Xtend2 to tell them apart. Its files end in .xtend",
     "Mirah": "mirah, the Javanese word for ruby, so that the name holds both Ruby and Java. It was Duby for its first two years. The tools are named from it: mirah runs a file and mirahc compiles one to class files. Its files end in .mirah",
     "Frege": "Gottlob Frege, the German logician who in 1879 set out the first full notation for logic, with quantifiers and functions of several arguments in it, and whose work Bertrand Russell found a paradox in. He also had the idea that a function of two arguments can be had from functions of one, which is now called currying after someone else. Its files end in .fr",
-    "Kawa": "kawa, the Polish word for coffee, which was Milowski's choice and a play on Java. The command is kawa, which gives a prompt when it is handed no file. Its files end in .scm, as other Scheme files do"
+    "Kawa": "kawa, the Polish word for coffee, which was Milowski's choice and a play on Java. The command is kawa, which gives a prompt when it is handed no file. Its files end in .scm, as other Scheme files do",
+    "Golo": "golo, a name its makers have not said much about. Under the Eclipse Foundation it is Eclipse Golo. One command, golo, does everything, each job under a word of its own: golo golo runs a file, golo compile makes class files, golo new starts a project. Its files end in .golo"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2926,7 +2934,8 @@ c 'orld';</code></pre>
     "Xtend": "statically typed, with Java's own type system, generics and all, and the types of locals, lambdas and results inferred. It has classes, interfaces, extension methods, lambdas, operator overloading, multiple dispatch and active annotations, which are pieces of code that take part in the compiling. A checked exception need not be declared or caught. The compiler makes Java source, a Java compiler takes that to bytecode for the Java virtual machine, and memory is kept by its garbage collector. There is no command of its own for running a file: the compiler comes as a plugin for Eclipse, Maven or Gradle",
     "Mirah": "statically typed, with Java's type system, the types of locals inferred and the types of a method's arguments declared. It has classes, interfaces, closures, macros and string interpolation, and it has no runtime library of its own, only Java's. It is compiled to bytecode for the Java virtual machine, and memory is kept by its garbage collector. mirah hello.mirah compiles the file in memory and runs it",
     "Frege": "statically and strongly typed, with Hindley-Milner inference, type classes and higher-rank types; purely functional and lazy, with side effects kept in the IO and ST monads. It is compiled to Java source, which a Java compiler takes to bytecode for the Java virtual machine, and memory is kept by its garbage collector. The compiler is a jar: java -jar fregec.jar hello.fr makes Hello.class, and java runs it with the same jar on its class path",
-    "Kawa": "dynamically typed, with types that may be declared where speed or a Java method calls for them. It has first-class functions, hygienic macros, tail calls when asked for, classes that are Java classes, and numbers that run from small integers through exact fractions to quantities with units. It is compiled to bytecode for the Java virtual machine, in memory or to class files, and memory is kept by its garbage collector. kawa hello.scm compiles the file and runs it"
+    "Kawa": "dynamically typed, with types that may be declared where speed or a Java method calls for them. It has first-class functions, hygienic macros, tail calls when asked for, classes that are Java classes, and numbers that run from small integers through exact fractions to quantities with units. It is compiled to bytecode for the Java virtual machine, in memory or to class files, and memory is kept by its garbage collector. kawa hello.scm compiles the file and runs it",
+    "Golo": "dynamically typed, with no types written anywhere. It has closures, structs, unions, augmentations, decorators, macros, pattern-like match expressions, and collections written as list[1, 2, 3] or map[[\"a\", 1]]. It is compiled to bytecode for the Java virtual machine, where it can call any Java class and memory is kept by the garbage collector. golo golo --files hello.golo compiles the file in memory and runs it"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -3024,6 +3033,7 @@ c 'orld';</code></pre>
     "Mirah": ["Ruby", "Java", "Boo"],
     "Frege": ["Haskell", "Java"],
     "Kawa": ["Scheme", "Lisp", "Java"],
+    "Golo": ["Java", "Python"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3378,7 +3388,8 @@ c 'orld';</code></pre>
     "Xtend": "// like this",
     "Mirah": "# like this",
     "Frege": "-- like this",
-    "Kawa": "; like this"
+    "Kawa": "; like this",
+    "Golo": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3641,7 +3652,8 @@ c 'orld';</code></pre>
     "Xtend": "for (i : 1..3) {\n    println(i)\n}",
     "Mirah": "i = 1\nwhile i <= 3\n  puts i\n  i += 1\nend",
     "Frege": "main = mapM_ println [1..3]",
-    "Kawa": "(do ((i 1 (+ i 1))) ((> i 3)) (display i) (newline))"
+    "Kawa": "(do ((i 1 (+ i 1))) ((> i 3)) (display i) (newline))",
+    "Golo": "foreach i in range(1, 4) {\n  println(i)\n}"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3904,7 +3916,8 @@ c 'orld';</code></pre>
     "Xtend": "def greet(String name) {\n    println('''hello «name»''')\n}",
     "Mirah": "def greet(name:String)\n  puts \"hello #{name}\"\nend",
     "Frege": "greet name = println (\"hello \" ++ name)",
-    "Kawa": "(define (greet name ::String)\n  (display (string-append \"hello \" name))\n  (newline))"
+    "Kawa": "(define (greet name ::String)\n  (display (string-append \"hello \" name))\n  (newline))",
+    "Golo": "function greet = |name| {\n  println(\"hello \" + name)\n}"
   };
   var keeps = {
     "Python": "n = 10",
@@ -4167,7 +4180,8 @@ c 'orld';</code></pre>
     "Xtend": "val n = 10",
     "Mirah": "n = 10",
     "Frege": "n = 10",
-    "Kawa": "(define n 10)"
+    "Kawa": "(define n 10)",
+    "Golo": "let n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4430,7 +4444,8 @@ c 'orld';</code></pre>
     "Xtend": "val xs = #[1, 2, 3]",
     "Mirah": "xs = [1, 2, 3]",
     "Frege": "xs = [1, 2, 3]",
-    "Kawa": "(define xs (list 1 2 3))"
+    "Kawa": "(define xs (list 1 2 3))",
+    "Golo": "let xs = list[1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4693,7 +4708,8 @@ c 'orld';</code></pre>
     "Xtend": "println(if (n > 9) \"big\" else \"small\")",
     "Mirah": "if n > 9\n  puts \"big\"\nelse\n  puts \"small\"\nend",
     "Frege": "println (if n > 9 then \"big\" else \"small\")",
-    "Kawa": "(display (if (> n 9) \"big\" \"small\"))"
+    "Kawa": "(display (if (> n 9) \"big\" \"small\"))",
+    "Golo": "println(match {\n  when n > 9 then \"big\"\n  otherwise \"small\"\n})"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4956,7 +4972,8 @@ c 'orld';</code></pre>
     "Xtend": "println(\"hello world\".toUpperCase)",
     "Mirah": "puts \"hello world\".toUpperCase",
     "Frege": "main = println (\"hello world\".toUpperCase)",
-    "Kawa": "(display (string-upcase \"hello world\"))"
+    "Kawa": "(display (string-upcase \"hello world\"))",
+    "Golo": "println(\"hello world\": toUpperCase())"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -5219,7 +5236,8 @@ c 'orld';</code></pre>
     "Xtend": "println(6 * 7)",
     "Mirah": "puts 6 * 7",
     "Frege": "main = println (6 * 7)",
-    "Kawa": "(display (* 6 7))"
+    "Kawa": "(display (* 6 7))",
+    "Golo": "println(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5482,7 +5500,8 @@ c 'orld';</code></pre>
     "Xtend": "println(\"hello world\".length)",
     "Mirah": "puts \"hello world\".length",
     "Frege": "main = println (\"hello world\".length)",
-    "Kawa": "(display (string-length \"hello world\"))"
+    "Kawa": "(display (string-length \"hello world\"))",
+    "Golo": "println(\"hello world\": length())"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5745,7 +5764,8 @@ c 'orld';</code></pre>
     "Xtend": "println(\"hello \" + System.console.readLine)",
     "Mirah": "puts \"hello \" + System.console.readLine",
     "Frege": "main = getLine >>= println . (\"hello \" ++)",
-    "Kawa": "(display (string-append \"hello \" (read-line)))"
+    "Kawa": "(display (string-append \"hello \" (read-line)))",
+    "Golo": "println(\"hello \" + readln())"
   };
   var nones = {
     "Python": "None",
@@ -6008,7 +6028,8 @@ c 'orld';</code></pre>
     "Xtend": "null",
     "Mirah": "nil",
     "Frege": "Nothing",
-    "Kawa": "#!null"
+    "Kawa": "#!null",
+    "Golo": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -6271,7 +6292,8 @@ c 'orld';</code></pre>
     "Xtend": "println(\"hello \" + \"world\")",
     "Mirah": "puts \"hello \" + \"world\"",
     "Frege": "main = println (\"hello \" ++ \"world\")",
-    "Kawa": "(display (string-append \"hello \" \"world\"))"
+    "Kawa": "(display (string-append \"hello \" \"world\"))",
+    "Golo": "println(\"hello \" + \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6497,7 +6519,8 @@ c 'orld';</code></pre>
     "Xtend": "Xtend",
     "Mirah": "Mirah_(programming_language)",
     "Frege": "Frege_(programming_language)",
-    "Kawa": "Kawa_(Scheme_implementation)"
+    "Kawa": "Kawa_(Scheme_implementation)",
+    "Golo": "https://golo-lang.org/"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
