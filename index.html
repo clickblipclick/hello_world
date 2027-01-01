@@ -6240,14 +6240,28 @@ c 'orld';</code></pre>
     el.title = "the dimmed parts are written the same in both \u00b7 what " + name + " writes differently stands out";
   }
   // how alike two lines of code are, from 0 to 1, by the pairs of neighbouring characters they share
+  // each line's pairs are worked out once, as numbers in order, and two lines are compared by walking
+  // down both lists together: every language is compared with every other before the page first settles,
+  // and counting the pairs afresh each time held the page up for seconds
+  var pairsOf = {};
+  function pairs(text) {
+    var list = pairsOf[text];
+    if (list) return list;
+    list = new Uint32Array(Math.max(text.length - 1, 0));
+    for (var k = 0; k < list.length; k++) list[k] = text.charCodeAt(k) * 65536 + text.charCodeAt(k + 1);
+    list.sort();
+    return pairsOf[text] = list;
+  }
   function alike(a, b) {
     if (a === b) return 1;
-    var pairs = {};
-    var both = 0;
-    var k;
-    for (k = 0; k < a.length - 1; k++) pairs[a.substr(k, 2)] = (pairs[a.substr(k, 2)] || 0) + 1;
-    for (k = 0; k < b.length - 1; k++) if (pairs[b.substr(k, 2)] > 0) { pairs[b.substr(k, 2)]--; both++; }
-    return 2 * both / (Math.max(a.length - 1, 0) + Math.max(b.length - 1, 0) || 1);
+    var p = pairs(a), q = pairs(b);
+    var both = 0, x = 0, y = 0;
+    while (x < p.length && y < q.length) {
+      if (p[x] === q[y]) { both++; x++; y++; }
+      else if (p[x] < q[y]) x++;
+      else y++;
+    }
+    return 2 * both / (p.length + q.length || 1);
   }
   // the other language whose hello world and twelve examples are written most like this one's
   var nears = {};
