@@ -930,7 +930,8 @@ c 'orld';</code></pre>
     ["Joy", "\"hello world\\n\" putchars."],
     ["BQN", "\u2022Out \"hello world\""],
     ["Apex", "System.debug('hello world');"],
-    ["Fantom", "echo(\"hello world\")"]
+    ["Fantom", "echo(\"hello world\")"],
+    ["Boo", "print \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1308,7 +1309,8 @@ c 'orld';</code></pre>
     "Joy": "joy hello.joy",
     "BQN": "bqn hello.bqn",
     "Apex": "sf apex run --file hello.apex",
-    "Fantom": "fan hello.fan"
+    "Fantom": "fan hello.fan",
+    "Boo": "booi hello.boo"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1517,7 +1519,8 @@ c 'orld';</code></pre>
     "Joy": 2001,
     "BQN": 2020,
     "Apex": 2007,
-    "Fantom": 2005
+    "Fantom": 2005,
+    "Boo": 2003
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1834,7 +1837,8 @@ c 'orld';</code></pre>
     "Joy": "Manfred von Thun, a lecturer in philosophy at La Trobe University in Melbourne, who worked on it through the 1990s and set it out in a long run of papers on his page at the university. He wrote it first in Pascal, then in Prolog and in Lisp; the interpreter in C that most people have used dates from 2001, and John Cowan added a good deal to it soon after",
     "BQN": "Marshall Lochbaum, an American programmer who had written a good deal in J, designed an array language of his own called I, and then worked for three years at Dyalog, the English firm whose APL is the one most used. He left in 2020 and put out BQN that year, with its compiler written in BQN and run at first on JavaScript. The interpreter most people use now is CBQN, written in C by a programmer known as dzaima",
     "Apex": "Salesforce, the San Francisco firm that rents out software for keeping track of customers over the web. It showed the language at its Dreamforce conference in October 2006 and opened it to its customers in the course of 2007, so that they could write rules of their own and have them run on Salesforce's machines, beside the records those rules were about",
-    "Fantom": "Brian Frank and Andy Frank, brothers and programmers in Richmond, Virginia, who began it in 2005 after years of writing Java for building controls at Tridium, and wanted one language for the Java virtual machine and for .NET alike. They opened it to everyone in 2008 under the name Fan, and renamed it Fantom in November 2009, because a search for Fan turned up everything but the language"
+    "Fantom": "Brian Frank and Andy Frank, brothers and programmers in Richmond, Virginia, who began it in 2005 after years of writing Java for building controls at Tridium, and wanted one language for the Java virtual machine and for .NET alike. They opened it to everyone in 2008 under the name Fan, and renamed it Fantom in November 2009, because a search for Fan turned up everything but the language",
+    "Boo": "Rodrigo Barreto de Oliveira, a programmer in Brazil, who began it in 2003. He liked the .NET framework and liked Python, and found that none of the languages .NET offered let him write the one in the manner of the other, so he wrote his own, and set out his reasons in a short paper, the boo Manifesto. He later went to work at Unity, the maker of the game engine, which had taken the language up"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2088,7 +2092,8 @@ c 'orld';</code></pre>
     "Joy": "a functional language with no variables and no named arguments. A program is a row of functions, each taking the stack that the one before it left, so that setting two programs side by side composes them; John Backus had asked for programming without variables in 1977, and this is one answer. Code is passed about as a quotation, a program in square brackets that sits on the stack as a list until a combinator such as ifte, map or step runs it, and being a list it can be taken apart and built like one. Here the string is pushed, putchars writes it without its quotes, and the full stop ends the program",
     "BQN": "APL thought through again from the start, by someone who knew where it had gone awkward. The spelling of a name says what it is: one that begins with a capital is a function, one in small letters is a value, so a line can be read without knowing what its names hold, and a function can be passed about like any other value. A list is written in angle brackets or with the tie \u203f between its items, counting starts at nought, arithmetic works on characters, and a block in braces is a function that remembers where it was made. Names that begin with \u2022 belong to the system: \u2022Out writes a string and ends the line",
     "Apex": "Java cut down to live inside someone else's database. A program is never run on a machine of your own: it is sent to Salesforce, compiled there and run there, on servers that a great many customers share, so each run is held to governor limits, a hundred queries and a hundred and fifty changes to the records among them, and one that goes over is stopped and undone. A query is written straight into the code between square brackets and hands back a list of records, a trigger is a block that runs whenever a record of some kind is saved, and nothing can be put into production until tests have run three quarters of its lines",
-    "Fantom": "an object-oriented language made to run on more than one machine that is not its own: the same code goes to the Java virtual machine and to JavaScript in the browser, and for some years went to .NET as well, so it brings a standard library of its own, a small and tidy one, to use in place of whichever lies underneath. A type is nullable only if it is written with a question mark, := declares a variable and works out its type, a closure is written between braces after a call, and a list, a map, a range and a web address each have a literal. Threads share nothing that can be changed; they pass messages between actors. A call with a dot is checked by the compiler, and one with an arrow, ->, is looked up as the program runs. Here echo writes a line, and a class with a static main is what a script must hold"
+    "Fantom": "an object-oriented language made to run on more than one machine that is not its own: the same code goes to the Java virtual machine and to JavaScript in the browser, and for some years went to .NET as well, so it brings a standard library of its own, a small and tidy one, to use in place of whichever lies underneath. A type is nullable only if it is written with a question mark, := declares a variable and works out its type, a closure is written between braces after a call, and a list, a map, a range and a web address each have a literal. Threads share nothing that can be changed; they pass messages between actors. A call with a dot is checked by the compiler, and one with an arrow, ->, is looked up as the program runs. Here echo writes a line, and a class with a static main is what a script must hold",
+    "Boo": "Python's way of writing, with a colon and an indented block and no braces, brought to .NET and given static types. The compiler works out most types for itself, so a program reads much as a script does, but a mistake in a name or a type is caught before it runs; where that gets in the way, a thing can be declared a duck, and is then looked up as the program runs. The compiler is a pipeline of steps that a program may add to, and a macro is a piece of Boo that rewrites the code it is handed as it is compiled. print is such a macro, which is why it needs no brackets here"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2342,7 +2347,8 @@ c 'orld';</code></pre>
     "Joy": "papers more than programs: its maker's essays on its algebra, and on recursion done with combinators and no names, are still read, and the concatenative languages that came after, Factor and Cat among them, took their quotations and combinators from it",
     "BQN": "puzzles more than payrolls: Advent of Code each December, code golf, and the notebooks of people who think in arrays. Its pages on how to sort, search and pick out values from an array quickly, and the code in CBQN that does it, are read by people who build other array languages",
     "Apex": "every Salesforce installation of any size: the triggers that check an order or a sales lead as it is saved, the classes behind Visualforce pages and Lightning components, the jobs that work through millions of records overnight in batches, and the packages that other firms sell on AppExchange",
-    "Fantom": "buildings more than websites: its makers' company, SkyFoundry, wrote SkySpark in it, software that sifts the readings from the meters, boilers and air handlers of large buildings for signs of waste, and the Haystack tools for naming such readings are written in it too. Outside that trade it has a small and loyal following"
+    "Fantom": "buildings more than websites: its makers' company, SkyFoundry, wrote SkySpark in it, software that sifts the readings from the meters, boilers and air handlers of large buildings for signs of waste, and the Haystack tools for naming such readings are written in it too. Outside that trade it has a small and loyal following",
+    "Boo": "older Unity games more than anywhere else: the engine took scripts in three languages, C#, UnityScript and Boo, and the UnityScript compiler was itself written in Boo. Few studios chose it, Unity stopped documenting it in 2014 and later let it go, and it is kept up now by a small number of volunteers"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2596,7 +2602,8 @@ c 'orld';</code></pre>
     "Joy": "nothing that its maker seems to have explained in print. Its files end in .joy",
     "BQN": "APL with each letter moved one along, which ought to have come to BQM; its maker miscounted the last one, and let the N stand when he noticed. He offers Big Questions Notation for those who want it to mean something, and allows that it may be said bacon. Its files end in .bqn",
     "Apex": "the apex, the topmost point of a thing; it was announced as Apex Code. It is no relation of Oracle's APEX, which is short for Application Express. A class is kept in a file ending in .cls and a trigger in one ending in .trigger",
-    "Fantom": "fan, a nod to the part of Richmond, Virginia called the Fan, where its makers worked, stretched to Fantom so that a search could find it. Its files still end in .fan, and the command is still fan"
+    "Fantom": "fan, a nod to the part of Richmond, Virginia called the Fan, where its makers worked, stretched to Fantom so that a search could find it. Its files still end in .fan, and the command is still fan",
+    "Boo": "boo, written small by its maker. The tools are named from it: booc compiles, booi runs a file as it stands, and booish is the shell for trying a line at a time. Its files end in .boo"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2850,7 +2857,8 @@ c 'orld';</code></pre>
     "Joy": "dynamically typed, functional but for reading and writing, and run by an interpreter written in C, with a garbage collector to keep memory. There is no environment of names and values, only a stack: DEFINE gives a name to a program, never to a place that can be changed. joy hello.joy reads the file, runs each program in it as its full stop is reached, and stops",
     "BQN": "dynamically typed, and compiled to bytecode by a compiler written in BQN itself, which a virtual machine then runs; CBQN, the virtual machine in C, keeps memory by counting references, and packs lists of small numbers and of characters tightly, so that working on a whole array at once is fast. A value is a number, a character, a function, a modifier, a namespace or an array of any of these",
     "Apex": "statically and strongly typed, with classes, interfaces and single inheritance in the manner of Java, and lists, sets and maps that say what they hold; capital letters and small ones are the same, and a string goes between single quotes. It is compiled when it is saved and run on Salesforce's servers, where memory is collected for it and each run is one transaction in the database, kept whole or undone whole",
-    "Fantom": "statically typed for the most part, with a dynamic call to hand when the types get in the way, and no generics of the user's own: only lists, maps and functions say what they hold. There are classes, single inheritance and mixins, and fields whose getters and setters come without being written. The compiler, which is written in Fantom, makes a pod of its own bytecode, fcode, and that is turned into Java bytecode as it is loaded, or into JavaScript ahead of time; memory is kept by the garbage collector of the machine underneath. fan hello.fan compiles the script in memory and runs its main"
+    "Fantom": "statically typed for the most part, with a dynamic call to hand when the types get in the way, and no generics of the user's own: only lists, maps and functions say what they hold. There are classes, single inheritance and mixins, and fields whose getters and setters come without being written. The compiler, which is written in Fantom, makes a pod of its own bytecode, fcode, and that is turned into Java bytecode as it is loaded, or into JavaScript ahead of time; memory is kept by the garbage collector of the machine underneath. fan hello.fan compiles the script in memory and runs its main",
+    "Boo": "statically typed, with the types inferred, and a duck type for asking that one value be left unchecked until the program runs. It has classes, single inheritance, interfaces, closures, generators and first-class functions, and it is compiled to the bytecode of .NET, where it can use any library written for C# and be used from C# in turn; memory is kept by .NET's garbage collector. booi hello.boo compiles the file in memory and runs it"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2939,6 +2947,7 @@ c 'orld';</code></pre>
     "BQN": ["APL", "J", "K"],
     "Apex": ["Java", "SQL"],
     "Fantom": ["Java", "C#", "Ruby", "Erlang"],
+    "Boo": ["Python", "C#", "Ruby"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3284,7 +3293,8 @@ c 'orld';</code></pre>
     "Joy": "(* like this *)",
     "BQN": "# like this",
     "Apex": "// like this",
-    "Fantom": "// like this"
+    "Fantom": "// like this",
+    "Boo": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3538,7 +3548,8 @@ c 'orld';</code></pre>
     "Joy": "1 [3 <=] [dup put '\\n putch succ] while pop.",
     "BQN": "\u2022Show\u00a8 1+\u21953",
     "Apex": "for (Integer i = 1; i <= 3; i++) {\n  System.debug(i);\n}",
-    "Fantom": "(1..3).each |i| { echo(i) }"
+    "Fantom": "(1..3).each |i| { echo(i) }",
+    "Boo": "for i in range(1, 4):\n    print i"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3792,7 +3803,8 @@ c 'orld';</code></pre>
     "Joy": "DEFINE greet == \"hello \" putchars putchars '\\n putch.",
     "BQN": "Greet \u2190 \u2022Out \"hello \"\u22b8\u223e",
     "Apex": "void greet(String name) {\n  System.debug('hello ' + name);\n}",
-    "Fantom": "static Void greet(Str name)\n{\n  echo(\"hello $name\")\n}"
+    "Fantom": "static Void greet(Str name)\n{\n  echo(\"hello $name\")\n}",
+    "Boo": "def greet(name as string):\n    print \"hello ${name}\""
   };
   var keeps = {
     "Python": "n = 10",
@@ -4046,7 +4058,8 @@ c 'orld';</code></pre>
     "Joy": "DEFINE n == 10.",
     "BQN": "n \u2190 10",
     "Apex": "Integer n = 10;",
-    "Fantom": "n := 10"
+    "Fantom": "n := 10",
+    "Boo": "n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4300,7 +4313,8 @@ c 'orld';</code></pre>
     "Joy": "DEFINE xs == [1 2 3].",
     "BQN": "xs \u2190 1\u203f2\u203f3",
     "Apex": "List<Integer> xs = new List<Integer>{1, 2, 3};",
-    "Fantom": "xs := [1, 2, 3]"
+    "Fantom": "xs := [1, 2, 3]",
+    "Boo": "xs = [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4554,7 +4568,8 @@ c 'orld';</code></pre>
     "Joy": "[n 9 >] [\"big\"] [\"small\"] ifte putchars.",
     "BQN": "\u2022Out (n>9)\u2291\"small\"\u203f\"big\"",
     "Apex": "System.debug(n > 9 ? 'big' : 'small');",
-    "Fantom": "echo(n > 9 ? \"big\" : \"small\")"
+    "Fantom": "echo(n > 9 ? \"big\" : \"small\")",
+    "Boo": "print(\"big\" if n > 9 else \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4808,7 +4823,8 @@ c 'orld';</code></pre>
     "Joy": "\"hello world\" [['a >=] [32 -] [] ifte] map putchars.",
     "BQN": "\u2022Out -\u27dc(32\u00d71=\"a{\"\u22b8\u234b) \"hello world\"",
     "Apex": "System.debug('hello world'.toUpperCase());",
-    "Fantom": "echo(\"hello world\".upper)"
+    "Fantom": "echo(\"hello world\".upper)",
+    "Boo": "print \"hello world\".ToUpper()"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -5062,7 +5078,8 @@ c 'orld';</code></pre>
     "Joy": "6 7 * put.",
     "BQN": "\u2022Show 6\u00d77",
     "Apex": "System.debug(6 * 7);",
-    "Fantom": "echo(6 * 7)"
+    "Fantom": "echo(6 * 7)",
+    "Boo": "print 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5316,7 +5333,8 @@ c 'orld';</code></pre>
     "Joy": "\"hello world\" size put.",
     "BQN": "\u2022Show \u2260\"hello world\"",
     "Apex": "System.debug('hello world'.length());",
-    "Fantom": "echo(\"hello world\".size)"
+    "Fantom": "echo(\"hello world\".size)",
+    "Boo": "print \"hello world\".Length"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5570,7 +5588,8 @@ c 'orld';</code></pre>
     "Joy": "\"hello \" putchars stdin fgets putchars pop.",
     "BQN": "\u2022Out \"hello \"\u223e\u2022GetLine @",
     "Apex": "System.debug('hello ' + UserInfo.getFirstName());",
-    "Fantom": "echo(\"hello \" + Env.cur.in.readLine)"
+    "Fantom": "echo(\"hello \" + Env.cur.in.readLine)",
+    "Boo": "print \"hello \" + System.Console.ReadLine()"
   };
   var nones = {
     "Python": "None",
@@ -5824,7 +5843,8 @@ c 'orld';</code></pre>
     "Joy": "[]",
     "BQN": "@",
     "Apex": "null",
-    "Fantom": "null"
+    "Fantom": "null",
+    "Boo": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -6078,7 +6098,8 @@ c 'orld';</code></pre>
     "Joy": "\"hello \" \"world\" concat putchars.",
     "BQN": "\u2022Out \"hello \"\u223e\"world\"",
     "Apex": "System.debug('hello ' + 'world');",
-    "Fantom": "echo(\"hello \" + \"world\")"
+    "Fantom": "echo(\"hello \" + \"world\")",
+    "Boo": "print \"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6295,7 +6316,8 @@ c 'orld';</code></pre>
     "Joy": "Joy_(programming_language)",
     "BQN": "https://mlochbaum.github.io/BQN/",
     "Apex": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/",
-    "Fantom": "https://fantom.org/"
+    "Fantom": "https://fantom.org/",
+    "Boo": "Boo_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
