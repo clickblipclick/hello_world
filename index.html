@@ -929,7 +929,8 @@ c 'orld';</code></pre>
     ["Grain", "print(\"hello world\")"],
     ["Joy", "\"hello world\\n\" putchars."],
     ["BQN", "\u2022Out \"hello world\""],
-    ["Apex", "System.debug('hello world');"]
+    ["Apex", "System.debug('hello world');"],
+    ["Fantom", "echo(\"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1052,7 +1053,8 @@ c 'orld';</code></pre>
     "C3": "import std::io;\n\nfn void main()\n{\n\tio::printn(\"hello world\");\n}",
     "Dafny": "method Main() {\n  print \"hello world\\n\";\n}",
     "Unison": "main : '{IO, Exception} ()\nmain _ = printLine \"hello world\"",
-    "Grain": "module Hello\n\nprint(\"hello world\")"
+    "Grain": "module Hello\n\nprint(\"hello world\")",
+    "Fantom": "class Hello\n{\n  static Void main()\n  {\n    echo(\"hello world\")\n  }\n}"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1305,7 +1307,8 @@ c 'orld';</code></pre>
     "Grain": "grain hello.gr",
     "Joy": "joy hello.joy",
     "BQN": "bqn hello.bqn",
-    "Apex": "sf apex run --file hello.apex"
+    "Apex": "sf apex run --file hello.apex",
+    "Fantom": "fan hello.fan"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1513,7 +1516,8 @@ c 'orld';</code></pre>
     "Grain": 2017,
     "Joy": 2001,
     "BQN": 2020,
-    "Apex": 2007
+    "Apex": 2007,
+    "Fantom": 2005
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1829,7 +1833,8 @@ c 'orld';</code></pre>
     "Grain": "Philip Blair and Oscar Spencer, two programmers who in 2017 wanted a high-level language that was easy to use and made from the start for WebAssembly, which every browser had come to run that same year. It began as a project of their own and has stayed one, kept by them and a small band of contributors; Spencer has spoken for it since, at the WebAssembly Summit of 2021 among other places",
     "Joy": "Manfred von Thun, a lecturer in philosophy at La Trobe University in Melbourne, who worked on it through the 1990s and set it out in a long run of papers on his page at the university. He wrote it first in Pascal, then in Prolog and in Lisp; the interpreter in C that most people have used dates from 2001, and John Cowan added a good deal to it soon after",
     "BQN": "Marshall Lochbaum, an American programmer who had written a good deal in J, designed an array language of his own called I, and then worked for three years at Dyalog, the English firm whose APL is the one most used. He left in 2020 and put out BQN that year, with its compiler written in BQN and run at first on JavaScript. The interpreter most people use now is CBQN, written in C by a programmer known as dzaima",
-    "Apex": "Salesforce, the San Francisco firm that rents out software for keeping track of customers over the web. It showed the language at its Dreamforce conference in October 2006 and opened it to its customers in the course of 2007, so that they could write rules of their own and have them run on Salesforce's machines, beside the records those rules were about"
+    "Apex": "Salesforce, the San Francisco firm that rents out software for keeping track of customers over the web. It showed the language at its Dreamforce conference in October 2006 and opened it to its customers in the course of 2007, so that they could write rules of their own and have them run on Salesforce's machines, beside the records those rules were about",
+    "Fantom": "Brian Frank and Andy Frank, brothers and programmers in Richmond, Virginia, who began it in 2005 after years of writing Java for building controls at Tridium, and wanted one language for the Java virtual machine and for .NET alike. They opened it to everyone in 2008 under the name Fan, and renamed it Fantom in November 2009, because a search for Fan turned up everything but the language"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2082,7 +2087,8 @@ c 'orld';</code></pre>
     "Grain": "a language made for WebAssembly and nothing else: where C, Rust and Go were fitted to it afterwards, Grain has no other target. It means to bring what the ML family found out, inferred types, pattern matching and functions passed about like any other value, to people who have never written OCaml, so it wears JavaScript's braces and arrows, and lets a binding be changed if it is declared with let mut. A file opens by naming its module, and print, which takes a value of any type, is there without being asked for",
     "Joy": "a functional language with no variables and no named arguments. A program is a row of functions, each taking the stack that the one before it left, so that setting two programs side by side composes them; John Backus had asked for programming without variables in 1977, and this is one answer. Code is passed about as a quotation, a program in square brackets that sits on the stack as a list until a combinator such as ifte, map or step runs it, and being a list it can be taken apart and built like one. Here the string is pushed, putchars writes it without its quotes, and the full stop ends the program",
     "BQN": "APL thought through again from the start, by someone who knew where it had gone awkward. The spelling of a name says what it is: one that begins with a capital is a function, one in small letters is a value, so a line can be read without knowing what its names hold, and a function can be passed about like any other value. A list is written in angle brackets or with the tie \u203f between its items, counting starts at nought, arithmetic works on characters, and a block in braces is a function that remembers where it was made. Names that begin with \u2022 belong to the system: \u2022Out writes a string and ends the line",
-    "Apex": "Java cut down to live inside someone else's database. A program is never run on a machine of your own: it is sent to Salesforce, compiled there and run there, on servers that a great many customers share, so each run is held to governor limits, a hundred queries and a hundred and fifty changes to the records among them, and one that goes over is stopped and undone. A query is written straight into the code between square brackets and hands back a list of records, a trigger is a block that runs whenever a record of some kind is saved, and nothing can be put into production until tests have run three quarters of its lines"
+    "Apex": "Java cut down to live inside someone else's database. A program is never run on a machine of your own: it is sent to Salesforce, compiled there and run there, on servers that a great many customers share, so each run is held to governor limits, a hundred queries and a hundred and fifty changes to the records among them, and one that goes over is stopped and undone. A query is written straight into the code between square brackets and hands back a list of records, a trigger is a block that runs whenever a record of some kind is saved, and nothing can be put into production until tests have run three quarters of its lines",
+    "Fantom": "an object-oriented language made to run on more than one machine that is not its own: the same code goes to the Java virtual machine and to JavaScript in the browser, and for some years went to .NET as well, so it brings a standard library of its own, a small and tidy one, to use in place of whichever lies underneath. A type is nullable only if it is written with a question mark, := declares a variable and works out its type, a closure is written between braces after a call, and a list, a map, a range and a web address each have a literal. Threads share nothing that can be changed; they pass messages between actors. A call with a dot is checked by the compiler, and one with an arrow, ->, is looked up as the program runs. Here echo writes a line, and a class with a static main is what a script must hold"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2335,7 +2341,8 @@ c 'orld';</code></pre>
     "Grain": "small programs that run wherever WebAssembly does, in the browser, on servers and at the edge of the network, and the experiments of people who want to write for WebAssembly without writing C or Rust; nine years on it is still short of version 1.0",
     "Joy": "papers more than programs: its maker's essays on its algebra, and on recursion done with combinators and no names, are still read, and the concatenative languages that came after, Factor and Cat among them, took their quotations and combinators from it",
     "BQN": "puzzles more than payrolls: Advent of Code each December, code golf, and the notebooks of people who think in arrays. Its pages on how to sort, search and pick out values from an array quickly, and the code in CBQN that does it, are read by people who build other array languages",
-    "Apex": "every Salesforce installation of any size: the triggers that check an order or a sales lead as it is saved, the classes behind Visualforce pages and Lightning components, the jobs that work through millions of records overnight in batches, and the packages that other firms sell on AppExchange"
+    "Apex": "every Salesforce installation of any size: the triggers that check an order or a sales lead as it is saved, the classes behind Visualforce pages and Lightning components, the jobs that work through millions of records overnight in batches, and the packages that other firms sell on AppExchange",
+    "Fantom": "buildings more than websites: its makers' company, SkyFoundry, wrote SkySpark in it, software that sifts the readings from the meters, boilers and air handlers of large buildings for signs of waste, and the Haystack tools for naming such readings are written in it too. Outside that trade it has a small and loyal following"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2588,7 +2595,8 @@ c 'orld';</code></pre>
     "Grain": "nothing that its makers seem to have explained in print, though its mark is an ear of wheat and the tool greets its user with one. Its files end in .gr",
     "Joy": "nothing that its maker seems to have explained in print. Its files end in .joy",
     "BQN": "APL with each letter moved one along, which ought to have come to BQM; its maker miscounted the last one, and let the N stand when he noticed. He offers Big Questions Notation for those who want it to mean something, and allows that it may be said bacon. Its files end in .bqn",
-    "Apex": "the apex, the topmost point of a thing; it was announced as Apex Code. It is no relation of Oracle's APEX, which is short for Application Express. A class is kept in a file ending in .cls and a trigger in one ending in .trigger"
+    "Apex": "the apex, the topmost point of a thing; it was announced as Apex Code. It is no relation of Oracle's APEX, which is short for Application Express. A class is kept in a file ending in .cls and a trigger in one ending in .trigger",
+    "Fantom": "fan, a nod to the part of Richmond, Virginia called the Fan, where its makers worked, stretched to Fantom so that a search could find it. Its files still end in .fan, and the command is still fan"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2841,7 +2849,8 @@ c 'orld';</code></pre>
     "Grain": "statically typed with the types inferred, strictly evaluated, with no null but an Option that is Some or None, and one Number type that is by turns a whole number, a fraction, a float and a number of any size. The compiler is written in OCaml and Reason and makes a .wasm file by way of Binaryen; the grain command compiles hello.gr to hello.wasm, leaves it beside the file and runs it on Node.js through WASI. Memory is kept by counting references",
     "Joy": "dynamically typed, functional but for reading and writing, and run by an interpreter written in C, with a garbage collector to keep memory. There is no environment of names and values, only a stack: DEFINE gives a name to a program, never to a place that can be changed. joy hello.joy reads the file, runs each program in it as its full stop is reached, and stops",
     "BQN": "dynamically typed, and compiled to bytecode by a compiler written in BQN itself, which a virtual machine then runs; CBQN, the virtual machine in C, keeps memory by counting references, and packs lists of small numbers and of characters tightly, so that working on a whole array at once is fast. A value is a number, a character, a function, a modifier, a namespace or an array of any of these",
-    "Apex": "statically and strongly typed, with classes, interfaces and single inheritance in the manner of Java, and lists, sets and maps that say what they hold; capital letters and small ones are the same, and a string goes between single quotes. It is compiled when it is saved and run on Salesforce's servers, where memory is collected for it and each run is one transaction in the database, kept whole or undone whole"
+    "Apex": "statically and strongly typed, with classes, interfaces and single inheritance in the manner of Java, and lists, sets and maps that say what they hold; capital letters and small ones are the same, and a string goes between single quotes. It is compiled when it is saved and run on Salesforce's servers, where memory is collected for it and each run is one transaction in the database, kept whole or undone whole",
+    "Fantom": "statically typed for the most part, with a dynamic call to hand when the types get in the way, and no generics of the user's own: only lists, maps and functions say what they hold. There are classes, single inheritance and mixins, and fields whose getters and setters come without being written. The compiler, which is written in Fantom, makes a pod of its own bytecode, fcode, and that is turned into Java bytecode as it is loaded, or into JavaScript ahead of time; memory is kept by the garbage collector of the machine underneath. fan hello.fan compiles the script in memory and runs its main"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2929,6 +2938,7 @@ c 'orld';</code></pre>
     "Joy": ["Scheme", "Forth"],
     "BQN": ["APL", "J", "K"],
     "Apex": ["Java", "SQL"],
+    "Fantom": ["Java", "C#", "Ruby", "Erlang"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3273,7 +3283,8 @@ c 'orld';</code></pre>
     "Grain": "// like this",
     "Joy": "(* like this *)",
     "BQN": "# like this",
-    "Apex": "// like this"
+    "Apex": "// like this",
+    "Fantom": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3526,7 +3537,8 @@ c 'orld';</code></pre>
     "Grain": "for (let mut i = 1; i <= 3; i += 1) {\n  print(i)\n}",
     "Joy": "1 [3 <=] [dup put '\\n putch succ] while pop.",
     "BQN": "\u2022Show\u00a8 1+\u21953",
-    "Apex": "for (Integer i = 1; i <= 3; i++) {\n  System.debug(i);\n}"
+    "Apex": "for (Integer i = 1; i <= 3; i++) {\n  System.debug(i);\n}",
+    "Fantom": "(1..3).each |i| { echo(i) }"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3779,7 +3791,8 @@ c 'orld';</code></pre>
     "Grain": "let greet = name => print(\"hello \" ++ name)",
     "Joy": "DEFINE greet == \"hello \" putchars putchars '\\n putch.",
     "BQN": "Greet \u2190 \u2022Out \"hello \"\u22b8\u223e",
-    "Apex": "void greet(String name) {\n  System.debug('hello ' + name);\n}"
+    "Apex": "void greet(String name) {\n  System.debug('hello ' + name);\n}",
+    "Fantom": "static Void greet(Str name)\n{\n  echo(\"hello $name\")\n}"
   };
   var keeps = {
     "Python": "n = 10",
@@ -4032,7 +4045,8 @@ c 'orld';</code></pre>
     "Grain": "let n = 10",
     "Joy": "DEFINE n == 10.",
     "BQN": "n \u2190 10",
-    "Apex": "Integer n = 10;"
+    "Apex": "Integer n = 10;",
+    "Fantom": "n := 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4285,7 +4299,8 @@ c 'orld';</code></pre>
     "Grain": "let xs = [1, 2, 3]",
     "Joy": "DEFINE xs == [1 2 3].",
     "BQN": "xs \u2190 1\u203f2\u203f3",
-    "Apex": "List<Integer> xs = new List<Integer>{1, 2, 3};"
+    "Apex": "List<Integer> xs = new List<Integer>{1, 2, 3};",
+    "Fantom": "xs := [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4538,7 +4553,8 @@ c 'orld';</code></pre>
     "Grain": "print(if (n > 9) \"big\" else \"small\")",
     "Joy": "[n 9 >] [\"big\"] [\"small\"] ifte putchars.",
     "BQN": "\u2022Out (n>9)\u2291\"small\"\u203f\"big\"",
-    "Apex": "System.debug(n > 9 ? 'big' : 'small');"
+    "Apex": "System.debug(n > 9 ? 'big' : 'small');",
+    "Fantom": "echo(n > 9 ? \"big\" : \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4791,7 +4807,8 @@ c 'orld';</code></pre>
     "Grain": "from \"string\" include String\nprint(String.toAsciiUppercase(\"hello world\"))",
     "Joy": "\"hello world\" [['a >=] [32 -] [] ifte] map putchars.",
     "BQN": "\u2022Out -\u27dc(32\u00d71=\"a{\"\u22b8\u234b) \"hello world\"",
-    "Apex": "System.debug('hello world'.toUpperCase());"
+    "Apex": "System.debug('hello world'.toUpperCase());",
+    "Fantom": "echo(\"hello world\".upper)"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -5044,7 +5061,8 @@ c 'orld';</code></pre>
     "Grain": "print(6 * 7)",
     "Joy": "6 7 * put.",
     "BQN": "\u2022Show 6\u00d77",
-    "Apex": "System.debug(6 * 7);"
+    "Apex": "System.debug(6 * 7);",
+    "Fantom": "echo(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5297,7 +5315,8 @@ c 'orld';</code></pre>
     "Grain": "from \"string\" include String\nprint(String.length(\"hello world\"))",
     "Joy": "\"hello world\" size put.",
     "BQN": "\u2022Show \u2260\"hello world\"",
-    "Apex": "System.debug('hello world'.length());"
+    "Apex": "System.debug('hello world'.length());",
+    "Fantom": "echo(\"hello world\".size)"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5550,7 +5569,8 @@ c 'orld';</code></pre>
     "Grain": "from \"wasi/file\" include File\nfrom \"bytes\" include Bytes\nfrom \"string\" include String\n\nmatch (File.fdRead(File.stdin, 80)) {\n  Ok((bytes, _)) => print(\"hello \" ++ String.trim(Bytes.toString(bytes))),\n  Err(_) => void,\n}",
     "Joy": "\"hello \" putchars stdin fgets putchars pop.",
     "BQN": "\u2022Out \"hello \"\u223e\u2022GetLine @",
-    "Apex": "System.debug('hello ' + UserInfo.getFirstName());"
+    "Apex": "System.debug('hello ' + UserInfo.getFirstName());",
+    "Fantom": "echo(\"hello \" + Env.cur.in.readLine)"
   };
   var nones = {
     "Python": "None",
@@ -5803,7 +5823,8 @@ c 'orld';</code></pre>
     "Grain": "None",
     "Joy": "[]",
     "BQN": "@",
-    "Apex": "null"
+    "Apex": "null",
+    "Fantom": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -6056,7 +6077,8 @@ c 'orld';</code></pre>
     "Grain": "print(\"hello \" ++ \"world\")",
     "Joy": "\"hello \" \"world\" concat putchars.",
     "BQN": "\u2022Out \"hello \"\u223e\"world\"",
-    "Apex": "System.debug('hello ' + 'world');"
+    "Apex": "System.debug('hello ' + 'world');",
+    "Fantom": "echo(\"hello \" + \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6272,7 +6294,8 @@ c 'orld';</code></pre>
     "Grain": "https://grain-lang.org/",
     "Joy": "Joy_(programming_language)",
     "BQN": "https://mlochbaum.github.io/BQN/",
-    "Apex": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/"
+    "Apex": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/",
+    "Fantom": "https://fantom.org/"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
