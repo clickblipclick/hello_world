@@ -923,7 +923,8 @@ c 'orld';</code></pre>
     ["Hare", "fmt::println(\"hello world\")!;"],
     ["Mojo", "print(\"hello world\")"],
     ["Coconut", "\"hello world\" |> print"],
-    ["C3", "io::printn(\"hello world\");"]
+    ["C3", "io::printn(\"hello world\");"],
+    ["Dafny", "print \"hello world\\n\";"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1043,7 +1044,8 @@ c 'orld';</code></pre>
     "Hare": "use fmt;\n\nexport fn main() void = {\n\tfmt::println(\"hello world\")!;\n};",
     "Mojo": "def main():\n    print(\"hello world\")",
     "Coconut": "\"hello world\" |> print",
-    "C3": "import std::io;\n\nfn void main()\n{\n\tio::printn(\"hello world\");\n}"
+    "C3": "import std::io;\n\nfn void main()\n{\n\tio::printn(\"hello world\");\n}",
+    "Dafny": "method Main() {\n  print \"hello world\\n\";\n}"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1290,7 +1292,8 @@ c 'orld';</code></pre>
     "Hare": "hare run hello.ha",
     "Mojo": "mojo hello.mojo",
     "Coconut": "coconut --run hello.coco",
-    "C3": "c3c compile-run hello.c3"
+    "C3": "c3c compile-run hello.c3",
+    "Dafny": "dafny run hello.dfy"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1492,7 +1495,8 @@ c 'orld';</code></pre>
     "Hare": 2022,
     "Mojo": 2023,
     "Coconut": 2016,
-    "C3": 2019
+    "C3": 2019,
+    "Dafny": 2009
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1802,7 +1806,8 @@ c 'orld';</code></pre>
     "Hare": "Drew DeVault, the American programmer who founded SourceHut and first wrote the Sway window manager, with a few dozen others, Ember Sawady and Bor Grošelj Simić among them. It was worked on out of sight for more than two years, its name kept back, and shown to the public in April 2022",
     "Mojo": "Chris Lattner, who had made LLVM and Swift, and the people of Modular, the company he founded in 2022 with Tim Davis, who had worked beside him at Google. They were building an engine to run machine learning models and did not mean to make a language at all, but found that no language they had would let them write the whole of it in one. It was shown in May 2023, and its standard library was opened to everyone in March 2024",
     "Coconut": "Evan Hubinger, who began it while he was an undergraduate at Harvey Mudd College in California, brought out version 1.0 in 2016 and has kept it up ever since. He went on to do research on the safety of artificial intelligence",
-    "C3": "Christoffer Lernö, a Swedish programmer. He had been sending changes to C2, a remaking of C that Bas van den Berg began in the Netherlands around 2012, and in 2019 he started a compiler of his own to try out ideas that did not fit there; it turned into a language of its own, with many contributors. Version 0.5 came out in 2023, and 1.0 has not been reached"
+    "C3": "Christoffer Lernö, a Swedish programmer. He had been sending changes to C2, a remaking of C that Bas van den Berg began in the Netherlands around 2012, and in 2019 he started a compiler of his own to try out ideas that did not fit there; it turned into a language of its own, with many contributors. Version 0.5 came out in 2023, and 1.0 has not been reached",
+    "Dafny": "K. Rustan M. Leino, at Microsoft Research in Redmond, Washington, who had spent more than a decade on tools that check programs, ESC/Java and Spec# among them, and began this one in 2008 as a language made from the start to be proved. Since 2017 he has worked at Amazon Web Services, where most of the people who keep it now are"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2049,7 +2054,8 @@ c 'orld';</code></pre>
     "Hare": "a small systems language meant to do C's work and to last as long as C has: a specification of a few dozen pages, a compiler that can be read in an afternoon, and a promise that once it reaches 1.0 it will stop changing. It keeps C's pointers and C's way of managing memory by hand, and adds slices that know their length, tagged unions, modules, and errors that cannot be ignored: the ! after a call says that the program is to stop if the call fails. It has no generics and no macros, on purpose, and it runs on Linux and the BSDs and is not meant to run on Windows or macOS",
     "Mojo": "a language that starts from Python's look and means to be as fast as C, made so that the people who work on machine learning need not write the easy half of a program in Python and the hard half in C++ or CUDA. It keeps Python's indentation, its def and its print, and adds what a compiler needs: types that are declared, structs laid out in memory as they are written, and Rust's way of saying who owns a value and who is only borrowing it. It is built on MLIR, a sequel to LLVM that Lattner began at Google, so that one program can be aimed at processors and graphics cards alike, and it can load Python's own libraries and call them",
     "Coconut": "a functional language laid over Python. Nearly every Python 3 program is a Coconut program as it stands, and Coconut adds what a programmer who has come from Haskell misses there: pipes, pattern matching, partial application, the composing of functions, lazy lists, algebraic data types and recursion that does not run out of stack. The |> is the pipe, as in F#: it hands the value on its left to the function on its right, so that a line reads in the order things happen. The compiler turns all of it into plain Python, which can be made to run on any Python from 2.6 up",
-    "C3": "an evolution of C and not a break from it: a C programmer can read it at once, and it calls C's functions and is called by them with nothing in between. It takes away header files and the preprocessor and puts modules in their place, as the :: shows, which says that printn comes from the module io. It adds slices that know their length, defer, macros that are checked by the compiler, generic modules, contracts written in comments, and optionals, values that hold either a result or a fault, so that an error is neither an exception nor a number to be forgotten. printn prints and ends the line; print alone does not"
+    "C3": "an evolution of C and not a break from it: a C programmer can read it at once, and it calls C's functions and is called by them with nothing in between. It takes away header files and the preprocessor and puts modules in their place, as the :: shows, which says that printn comes from the module io. It adds slices that know their length, defer, macros that are checked by the compiler, generic modules, contracts written in comments, and optionals, values that hold either a result or a fault, so that an error is neither an exception nor a number to be forgotten. printn prints and ends the line; print alone does not",
+    "Dafny": "a language in which a program is proved right before it is run. Beside the code goes what the code is meant to do: requires says what a method may assume, ensures says what it promises, and a loop carries an invariant, something true every time round. The verifier turns all of it into questions of logic and hands them to Z3, a solver by Leonardo de Moura and Nikolaj Bjørner, and a program that might divide by nought, read past the end of a sequence or break its promise is turned away with the line at fault, often as it is typed. Nothing in this line needs proving, so it passes at once; print is a statement and not a function, takes its things with commas between them, and adds no new line of its own"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2296,7 +2302,8 @@ c 'orld';</code></pre>
     "Hare": "its own compiler and standard library, and the programs of the people who make it: Helios, a microkernel, and Himitsu, which keeps passwords and keys",
     "Mojo": "MAX, Modular's engine for running machine learning models, whose kernels are written in it, and the experiments of people who want Python's look at the speed of C",
     "Coconut": "the scripts and notebooks of Python programmers who want to write in Haskell's way without giving up Python's libraries, all of which can be imported as they stand; it comes with a kernel for Jupyter and a checker hooked up to mypy",
-    "C3": "its own standard library, and the games, small tools and experiments of people who like C and want a little more from it; whole programs of C can be moved over a file at a time, since the two link together as they stand"
+    "C3": "its own standard library, and the games, small tools and experiments of people who like C and want a little more from it; whole programs of C can be moved over a file at a time, since the two link together as they stand",
+    "Dafny": "courses on program verification at universities around the world; IronFleet, the Microsoft Research project of 2015 that proved distributed systems correct down to the code that runs; and Amazon Web Services, where the AWS Encryption SDK for .NET is written in it and the Cedar policy language was first modelled in it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2543,7 +2550,8 @@ c 'orld';</code></pre>
     "Hare": "the animal, which is drawn on its logo; its files end in .ha",
     "Mojo": "the word for a magic charm, for the powers it was meant to give to Python. Its files end in .mojo, or in 🔥, the fire emoji, which is allowed as well",
     "Coconut": "the coconuts in Monty Python and the Holy Grail, which King Arthur's servant knocks together in place of a horse, since Python is named after the same troupe. Its files end in .coco",
-    "C3": "C2, the language it grew out of, which was named as the one after C; it is said see three. Its files end in .c3, and the compiler is c3c"
+    "C3": "C2, the language it grew out of, which was named as the one after C; it is said see three. Its files end in .c3, and the compiler is c3c",
+    "Dafny": "nothing that its maker seems to have explained in print; it is said like the name Daphne. Its files end in .dfy"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2790,7 +2798,8 @@ c 'orld';</code></pre>
     "Hare": "statically typed, and compiled ahead of time to machine code through QBE, a small back end that is after most of the speed of LLVM in a small fraction of the code, with memory managed by hand",
     "Mojo": "statically typed, and compiled to machine code through MLIR and LLVM, ahead of time or at the moment of running, with memory freed by rules of ownership, as in Rust, and not by a garbage collector",
     "Coconut": "dynamically typed, as Python is, and compiled to Python source rather than run itself: --run compiles hello.coco to hello.py, leaves it beside the file and runs it with the ordinary interpreter, so a program is as fast as the Python it became",
-    "C3": "statically typed, and compiled ahead of time to machine code through LLVM by a compiler written in C, with memory managed by hand, helped by a pool of temporary memory that is emptied all at once"
+    "C3": "statically typed, and compiled ahead of time to machine code through LLVM by a compiler written in C, with memory managed by hand, helped by a pool of temporary memory that is emptied all at once",
+    "Dafny": "statically typed, and verified before it is compiled: the checking is done by way of Boogie, a language made for verifiers, and the Z3 solver. What can be proved but need not be run, called ghost code, is then thrown away, and the rest is compiled to C#, which is what dafny run uses unless told otherwise, or to Java, JavaScript, Go or Python, whose garbage collector looks after memory. Integers are as big as they need to be, and a method must be shown to finish unless it says it may not"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2872,6 +2881,7 @@ c 'orld';</code></pre>
     "Mojo": ["Python", "Rust", "Swift", "C++", "Zig"],
     "Coconut": ["Python", "Haskell", "F#"],
     "C3": ["C"],
+    "Dafny": ["C#", "Java"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3210,7 +3220,8 @@ c 'orld';</code></pre>
     "Hare": "// like this",
     "Mojo": "# like this",
     "Coconut": "# like this",
-    "C3": "// like this"
+    "C3": "// like this",
+    "Dafny": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3457,7 +3468,8 @@ c 'orld';</code></pre>
     "Hare": "for (let i = 1; i <= 3; i += 1) fmt::println(i)!;",
     "Mojo": "for i in range(1, 4): print(i)",
     "Coconut": "range(1, 4) |> map$(print) |> consume",
-    "C3": "for (int i = 1; i <= 3; i++) io::printn(i);"
+    "C3": "for (int i = 1; i <= 3; i++) io::printn(i);",
+    "Dafny": "for i := 1 to 4 { print i, \"\\n\"; }"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3704,7 +3716,8 @@ c 'orld';</code></pre>
     "Hare": "fn greet(name: str) void = fmt::printfln(\"hello {}\", name)!;",
     "Mojo": "def greet(name: String): print(\"hello\", name)",
     "Coconut": "def greet(name) = print(\"hello\", name)",
-    "C3": "fn void greet(String name) => io::printfn(\"hello %s\", name);"
+    "C3": "fn void greet(String name) => io::printfn(\"hello %s\", name);",
+    "Dafny": "method Greet(name: string) { print \"hello \", name, \"\\n\"; }"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3951,7 +3964,8 @@ c 'orld';</code></pre>
     "Hare": "const n = 10;",
     "Mojo": "var n = 10",
     "Coconut": "n = 10",
-    "C3": "int n = 10;"
+    "C3": "int n = 10;",
+    "Dafny": "var n := 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4198,7 +4212,8 @@ c 'orld';</code></pre>
     "Hare": "let xs = [1, 2, 3];",
     "Mojo": "var xs = [1, 2, 3]",
     "Coconut": "xs = [1, 2, 3]",
-    "C3": "int[3] xs = { 1, 2, 3 };"
+    "C3": "int[3] xs = { 1, 2, 3 };",
+    "Dafny": "var xs := [1, 2, 3];"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4445,7 +4460,8 @@ c 'orld';</code></pre>
     "Hare": "fmt::println(if (n > 9) \"big\" else \"small\")!;",
     "Mojo": "print(\"big\" if n > 9 else \"small\")",
     "Coconut": "print(\"big\" if n > 9 else \"small\")",
-    "C3": "io::printn(n > 9 ? \"big\" : \"small\");"
+    "C3": "io::printn(n > 9 ? \"big\" : \"small\");",
+    "Dafny": "print if n > 9 then \"big\\n\" else \"small\\n\";"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4692,7 +4708,8 @@ c 'orld';</code></pre>
     "Hare": "fmt::println(ascii::strupper(\"hello world\")!)!;",
     "Mojo": "print(\"hello world\".upper())",
     "Coconut": "\"hello world\" |> .upper() |> print",
-    "C3": "io::printn(\"hello world\".to_upper_tcopy());"
+    "C3": "io::printn(\"hello world\".to_upper_tcopy());",
+    "Dafny": "var s := \"hello world\";\nprint seq(|s|, i requires 0 <= i < |s| => if 'a' <= s[i] <= 'z' then s[i] - 'a' + 'A' else s[i]), \"\\n\";"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4939,7 +4956,8 @@ c 'orld';</code></pre>
     "Hare": "fmt::println(6 * 7)!;",
     "Mojo": "print(6 * 7)",
     "Coconut": "6 * 7 |> print",
-    "C3": "io::printn(6 * 7);"
+    "C3": "io::printn(6 * 7);",
+    "Dafny": "print 6 * 7, \"\\n\";"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5186,7 +5204,8 @@ c 'orld';</code></pre>
     "Hare": "fmt::println(len(\"hello world\"))!;",
     "Mojo": "print(len(\"hello world\"))",
     "Coconut": "\"hello world\" |> len |> print",
-    "C3": "io::printn(\"hello world\".len);"
+    "C3": "io::printn(\"hello world\".len);",
+    "Dafny": "print |\"hello world\"|, \"\\n\";"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5433,7 +5452,8 @@ c 'orld';</code></pre>
     "Hare": "const name = bufio::read_line(os::stdin)! as []u8; fmt::printfln(\"hello {}\", strings::fromutf8(name)!)!;",
     "Mojo": "print(\"hello\", input())",
     "Coconut": "input() |> (\"hello \" + .) |> print",
-    "C3": "io::printfn(\"hello %s\", io::treadline()!!);"
+    "C3": "io::printfn(\"hello %s\", io::treadline()!!);",
+    "Dafny": "// dafny run hello.dfy Ada\nmethod Main(args: seq<string>) {\n  if |args| > 1 { print \"hello \", args[1], \"\\n\"; }\n}"
   };
   var nones = {
     "Python": "None",
@@ -5680,7 +5700,8 @@ c 'orld';</code></pre>
     "Hare": "void",
     "Mojo": "None",
     "Coconut": "None",
-    "C3": "null"
+    "C3": "null",
+    "Dafny": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -5927,7 +5948,8 @@ c 'orld';</code></pre>
     "Hare": "fmt::println(strings::concat(\"hello \", \"world\")!)!;",
     "Mojo": "print(\"hello \" + \"world\")",
     "Coconut": "\"hello \" + \"world\" |> print",
-    "C3": "io::printn(\"hello \" +++ \"world\");"
+    "C3": "io::printn(\"hello \" +++ \"world\");",
+    "Dafny": "print \"hello \" + \"world\", \"\\n\";"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6137,7 +6159,8 @@ c 'orld';</code></pre>
     "Hare": "https://harelang.org/",
     "Mojo": "Mojo_(programming_language)",
     "Coconut": "https://coconut-lang.org/",
-    "C3": "https://c3-lang.org/"
+    "C3": "https://c3-lang.org/",
+    "Dafny": "Dafny"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
