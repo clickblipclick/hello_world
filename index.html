@@ -934,7 +934,8 @@ c 'orld';</code></pre>
     ["Boo", "print \"hello world\""],
     ["Nemerle", "System.Console.WriteLine(\"hello world\");"],
     ["Cobra", "print 'hello world'"],
-    ["Genie", "print \"hello world\""]
+    ["Genie", "print \"hello world\""],
+    ["Gosu", "print(\"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1318,7 +1319,8 @@ c 'orld';</code></pre>
     "Boo": "booi hello.boo",
     "Nemerle": "ncc hello.n -o hello.exe && mono hello.exe",
     "Cobra": "cobra hello.cobra",
-    "Genie": "vala hello.gs"
+    "Genie": "vala hello.gs",
+    "Gosu": "gosu hello.gsp"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1531,7 +1533,8 @@ c 'orld';</code></pre>
     "Boo": 2003,
     "Nemerle": 2003,
     "Cobra": 2006,
-    "Genie": 2008
+    "Genie": 2008,
+    "Gosu": 2002
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1852,7 +1855,8 @@ c 'orld';</code></pre>
     "Boo": "Rodrigo Barreto de Oliveira, a programmer in Brazil, who began it in 2003. He liked the .NET framework and liked Python, and found that none of the languages .NET offered let him write the one in the manner of the other, so he wrote his own, and set out his reasons in a short paper, the boo Manifesto. He later went to work at Unity, the maker of the game engine, which had taken the language up",
     "Nemerle": "Kamil Skalski, Michał Moskal, Leszek Pacholski and Paweł Olszta, at the University of Wrocław in Poland, who began it in 2003. They wanted the functional programming they knew from ML in a language that a C# programmer could read at sight and that used .NET's libraries as they stood. When the first authors moved on, a group of Russian programmers took up the work and brought out version 1.0 in 2011, and in 2012 JetBrains hired several of them",
     "Cobra": "Charles Esterbrook, a programmer who goes by Chuck and was known before for Webware, a set of tools for building websites in Python. He began it in 2006, wanting Python's clean way of writing together with the checking and speed of C# and the contracts of Eiffel, and gave it out as open source in 2008. It was largely one man's work, and new releases stopped coming some years later",
-    "Genie": "Jamie McCracken, a programmer known before for Tracker, the file search of the GNOME desktop. He began it in 2008, two years after Vala. He liked what Vala did, a high language that turns into plain C, and wanted fewer braces and semicolons to type while doing it. He wrote no compiler of his own: he added a second parser to Vala's, and the GNOME project has kept it there since"
+    "Genie": "Jamie McCracken, a programmer known before for Tracker, the file search of the GNOME desktop. He began it in 2008, two years after Vala. He liked what Vala did, a high language that turns into plain C, and wanted fewer braces and semicolons to type while doing it. He wrote no compiler of his own: he added a second parser to Vala's, and the GNOME project has kept it there since",
+    "Gosu": "Scott McKinney and the programmers around him at Guidewire Software, a California firm that sells software to insurance companies. It began in 2002 as GScript, a small language for writing the rules inside Guidewire's products, and grew year by year into a whole language. Guidewire renamed it Gosu and gave it to everyone in November 2010, and it is open source. McKinney went on to Manifold, which brings several of its ideas to Java itself"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2110,7 +2114,8 @@ c 'orld';</code></pre>
     "Boo": "Python's way of writing, with a colon and an indented block and no braces, brought to .NET and given static types. The compiler works out most types for itself, so a program reads much as a script does, but a mistake in a name or a type is caught before it runs; where that gets in the way, a thing can be declared a duck, and is then looked up as the program runs. The compiler is a pipeline of steps that a program may add to, and a macro is a piece of Boo that rewrites the code it is handed as it is compiled. print is such a macro, which is why it needs no brackets here",
     "Nemerle": "C# on the outside and ML within. A class and a method are written much as C# writes them, but inside a method def names a value that cannot change and needs no type, mutable names one that can, and a function may be defined inside another. A variant is a type with several named forms, and match takes a value apart by its form. Most of what looks built in is a macro, a piece of Nemerle that the compiler runs to rewrite the code it is handed: if, while and foreach are macros in the standard library, and so is the $ before a string that puts values into it. A file may hold bare statements, as it does here",
     "Cobra": "Python's look on .NET, with the habits of careful programming built into the language. A method can say what it requires before it runs and what it ensures when it is done, a class can state what must always hold of it, and the tests for a piece of code are written in a test block right beside it. Nothing may be nil unless its type ends in a question mark, and the compiler will not let such a value be used until it has been checked. Blocks are set off by indenting alone, without even Python's colon, and a string in single quotes takes a value in square brackets, as in 'hello [name]'",
-    "Genie": "Vala in Python's clothes. A block is set off by indenting, with tabs unless the file opens with a line such as [indent=4] to say how many spaces make a step, and a line ends where it ends, with no semicolon. A program starts in a block called init, a function begins with def and puts a type after its name and a colon, and the types of collections are spelled in words, as array of int, list of string and dict of string, int. print adds the end of the line for itself. Beneath that everything is Vala's: the same classes, signals and properties, and the same plain C built on GObject coming out of the compiler"
+    "Genie": "Vala in Python's clothes. A block is set off by indenting, with tabs unless the file opens with a line such as [indent=4] to say how many spaces make a step, and a line ends where it ends, with no semicolon. A program starts in a block called init, a function begins with def and puts a type after its name and a colon, and the types of collections are spelled in words, as array of int, list of string and dict of string, int. print adds the end of the line for itself. Beneath that everything is Vala's: the same classes, signals and properties, and the same plain C built on GObject coming out of the compiler",
+    "Gosu": "Java with the ceremony taken out and one large idea put in. The idea is the open type system: a type need not come from a class someone wrote, since a type loader can make types out of an XML schema, a properties file or a table in a database, and the compiler checks code against them as it would against any class, with nothing generated first. An enhancement adds methods to a type that is already there, String and the Java collections among them. A getter and a setter are used as a property, a block is a function written after a backslash, as in \\ x -> x + 1, and ?. steps past a value that is missing. A file ending in .gsp is a program of bare statements, as it is here"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2368,7 +2373,8 @@ c 'orld';</code></pre>
     "Boo": "older Unity games more than anywhere else: the engine took scripts in three languages, C#, UnityScript and Boo, and the UnityScript compiler was itself written in Boo. Few studios chose it, Unity stopped documenting it in 2014 and later let it go, and it is kept up now by a small number of volunteers",
     "Nemerle": "few places, and most of them in Russia, where the programmers' forum RSDN took it up and carried the compiler on; part of that site was written in it. Its ideas went further than it did: the people JetBrains hired from it went on to Nitra, a tool for making languages and their editors, and macros of its kind can be seen in several later languages",
     "Cobra": "few places: it had a small and loyal following and no large product was built on it. Its ideas have done better than it did. Types that must say so before they can hold nothing came to Kotlin and Swift, and to C# itself in 2019, and tests kept beside the code they test are the ordinary way in Rust and D",
-    "Genie": "few places: small programs for GNOME and GTK, and GNOME's own guide to the language. Nearly everyone who uses the compiler writes Vala. Since a Genie file and a Vala file can be compiled together into one program, and each can use classes written in the other, a project loses nothing by holding both"
+    "Genie": "few places: small programs for GNOME and GTK, and GNOME's own guide to the language. Nearly everyone who uses the compiler writes Vala. Since a Genie file and a Vala file can be compiled together into one program, and each can use classes written in the other, a project loses nothing by holding both",
+    "Gosu": "insurance, and little else. Guidewire's PolicyCenter, ClaimCenter and BillingCenter are written largely in it, and so are the rules that each insurer adds to them to say what a policy covers and how a claim is paid, so a good many of the world's car and house insurers run on it. Outside that trade few have met it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2626,7 +2632,8 @@ c 'orld';</code></pre>
     "Boo": "boo, written small by its maker. The tools are named from it: booc compiles, booi runs a file as it stands, and booish is the shell for trying a line at a time. Its files end in .boo",
     "Nemerle": "Nemmerle, the Archmage of Roke in Ursula K. Le Guin's A Wizard of Earthsea, who gives his life to mend what the hero's pride has let loose, with one m dropped. The compiler is ncc, and its files end in .n",
     "Cobra": "the snake, though its maker has not said why; it suits a language that took so much from Python. The compiler is called cobra as well, and its files end in .cobra",
-    "Genie": "the genie of the lamp, it seems, though its maker left no account of the choice. There is no genie command: the compiler is Vala's valac, which tells the two languages apart by how a file's name ends, and Genie's ends in .gs"
+    "Genie": "the genie of the lamp, it seems, though its maker left no account of the choice. There is no genie command: the compiler is Vala's valac, which tells the two languages apart by how a file's name ends, and Genie's ends in .gs",
+    "Gosu": "gosu, it seems, a Korean word for a person of great skill that players of computer games made known abroad, though Guidewire has not made much of the reason. Before 2010 it was GScript. A class is kept in a file ending in .gs, an enhancement in .gsx, a program in .gsp and a template in .gst"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2884,7 +2891,8 @@ c 'orld';</code></pre>
     "Boo": "statically typed, with the types inferred, and a duck type for asking that one value be left unchecked until the program runs. It has classes, single inheritance, interfaces, closures, generators and first-class functions, and it is compiled to the bytecode of .NET, where it can use any library written for C# and be used from C# in turn; memory is kept by .NET's garbage collector. booi hello.boo compiles the file in memory and runs it",
     "Nemerle": "statically typed, with the types inside a method inferred and those of its parameters and result written out. It has classes and interfaces as C# has, with variants, pattern matching, tuples, closures and macros beside them, and it is compiled to the bytecode of .NET, where it can use any library written for C# and be used from C# in turn; memory is kept by .NET's garbage collector. The compiler is written in Nemerle. ncc makes an .exe, which mono runs where Windows is not there to",
     "Cobra": "statically typed by default, with the types of locals inferred, and a dynamic type for values to be looked up as the program runs. It has classes, interfaces, generics, closures, list comprehensions and generators, with contracts, unit tests and nil checking in the language itself. The compiler, which is written in Cobra, turns a program into C# and hands that to the C# compiler, so it ends as the bytecode of .NET and can use any library written for C#; memory is kept by .NET's garbage collector. cobra hello.cobra compiles the file and runs it",
-    "Genie": "statically typed, with var to let the compiler work out a local's type. It has classes, interfaces, generics, closures, signals and properties, all of them GObject's, and memory is managed by counting references, with no garbage collector. The Vala compiler turns it into C and a C compiler takes that to machine code, so it can call any C library and be called from C. vala hello.gs compiles the file and runs it"
+    "Genie": "statically typed, with var to let the compiler work out a local's type. It has classes, interfaces, generics, closures, signals and properties, all of them GObject's, and memory is managed by counting references, with no garbage collector. The Vala compiler turns it into C and a C compiler takes that to machine code, so it can call any C library and be called from C. vala hello.gs compiles the file and runs it",
+    "Gosu": "statically typed, with the types of locals inferred. It has classes, interfaces, enhancements, properties, blocks and generics, and its generics still know at run time what they hold, which Java's do not. It is compiled to bytecode for the Java virtual machine, where it can use any Java library and memory is kept by the garbage collector. gosu hello.gsp compiles the program in memory and runs it"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2977,6 +2985,7 @@ c 'orld';</code></pre>
     "Nemerle": ["C#", "ML", "Lisp"],
     "Cobra": ["Python", "C#", "Eiffel", "Objective-C"],
     "Genie": ["Vala", "Python", "Boo", "D", "Delphi"],
+    "Gosu": ["Java", "C#", "JavaScript"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3326,7 +3335,8 @@ c 'orld';</code></pre>
     "Boo": "# like this",
     "Nemerle": "// like this",
     "Cobra": "# like this",
-    "Genie": "// like this"
+    "Genie": "// like this",
+    "Gosu": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3584,7 +3594,8 @@ c 'orld';</code></pre>
     "Boo": "for i in range(1, 4):\n    print i",
     "Nemerle": "foreach (i in $[1 .. 3])\n  System.Console.WriteLine(i);",
     "Cobra": "for i in 1 : 4\n    print i",
-    "Genie": "for var i = 1 to 3\n    print \"%d\", i"
+    "Genie": "for var i = 1 to 3\n    print \"%d\", i",
+    "Gosu": "for (i in 1..3) {\n  print(i)\n}"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3842,7 +3853,8 @@ c 'orld';</code></pre>
     "Boo": "def greet(name as string):\n    print \"hello ${name}\"",
     "Nemerle": "def greet(name)\n{\n  System.Console.WriteLine($\"hello $name\")\n}",
     "Cobra": "def greet(name as String)\n    print 'hello [name]'",
-    "Genie": "def greet(name: string)\n    print \"hello %s\", name"
+    "Genie": "def greet(name: string)\n    print \"hello %s\", name",
+    "Gosu": "function greet(name : String) {\n  print(\"hello ${name}\")\n}"
   };
   var keeps = {
     "Python": "n = 10",
@@ -4100,7 +4112,8 @@ c 'orld';</code></pre>
     "Boo": "n = 10",
     "Nemerle": "def n = 10;",
     "Cobra": "n = 10",
-    "Genie": "var n = 10"
+    "Genie": "var n = 10",
+    "Gosu": "var n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4358,7 +4371,8 @@ c 'orld';</code></pre>
     "Boo": "xs = [1, 2, 3]",
     "Nemerle": "def xs = [1, 2, 3];",
     "Cobra": "xs = [1, 2, 3]",
-    "Genie": "xs: array of int = {1, 2, 3}"
+    "Genie": "xs: array of int = {1, 2, 3}",
+    "Gosu": "var xs = {1, 2, 3}"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4616,7 +4630,8 @@ c 'orld';</code></pre>
     "Boo": "print(\"big\" if n > 9 else \"small\")",
     "Nemerle": "System.Console.WriteLine(if (n > 9) \"big\" else \"small\");",
     "Cobra": "print if(n > 9, 'big', 'small')",
-    "Genie": "if n > 9\n    print \"big\"\nelse\n    print \"small\""
+    "Genie": "if n > 9\n    print \"big\"\nelse\n    print \"small\"",
+    "Gosu": "print(n > 9 ? \"big\" : \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4874,7 +4889,8 @@ c 'orld';</code></pre>
     "Boo": "print \"hello world\".ToUpper()",
     "Nemerle": "System.Console.WriteLine(\"hello world\".ToUpper());",
     "Cobra": "print 'hello world'.toUpper",
-    "Genie": "print \"hello world\".up()"
+    "Genie": "print \"hello world\".up()",
+    "Gosu": "print(\"hello world\".toUpperCase())"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -5132,7 +5148,8 @@ c 'orld';</code></pre>
     "Boo": "print 6 * 7",
     "Nemerle": "System.Console.WriteLine(6 * 7);",
     "Cobra": "print 6 * 7",
-    "Genie": "print \"%d\", 6 * 7"
+    "Genie": "print \"%d\", 6 * 7",
+    "Gosu": "print(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5390,7 +5407,8 @@ c 'orld';</code></pre>
     "Boo": "print \"hello world\".Length",
     "Nemerle": "System.Console.WriteLine(\"hello world\".Length);",
     "Cobra": "print 'hello world'.length",
-    "Genie": "print \"%d\", \"hello world\".length"
+    "Genie": "print \"%d\", \"hello world\".length",
+    "Gosu": "print(\"hello world\".length())"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5648,7 +5666,8 @@ c 'orld';</code></pre>
     "Boo": "print \"hello \" + System.Console.ReadLine()",
     "Nemerle": "System.Console.WriteLine(\"hello \" + System.Console.ReadLine());",
     "Cobra": "print 'hello [Console.readLine]'",
-    "Genie": "print \"hello %s\", stdin.read_line()"
+    "Genie": "print \"hello %s\", stdin.read_line()",
+    "Gosu": "print(\"hello \" + System.console().readLine())"
   };
   var nones = {
     "Python": "None",
@@ -5906,7 +5925,8 @@ c 'orld';</code></pre>
     "Boo": "null",
     "Nemerle": "null",
     "Cobra": "nil",
-    "Genie": "null"
+    "Genie": "null",
+    "Gosu": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -6164,7 +6184,8 @@ c 'orld';</code></pre>
     "Boo": "print \"hello \" + \"world\"",
     "Nemerle": "System.Console.WriteLine(\"hello \" + \"world\");",
     "Cobra": "print 'hello ' + 'world'",
-    "Genie": "print \"hello \" + \"world\""
+    "Genie": "print \"hello \" + \"world\"",
+    "Gosu": "print(\"hello \" + \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6385,7 +6406,8 @@ c 'orld';</code></pre>
     "Boo": "Boo_(programming_language)",
     "Nemerle": "Nemerle",
     "Cobra": "Cobra_(programming_language)",
-    "Genie": "Genie_(programming_language)"
+    "Genie": "Genie_(programming_language)",
+    "Gosu": "Gosu_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
