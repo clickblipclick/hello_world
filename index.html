@@ -920,7 +920,8 @@ c 'orld';</code></pre>
     ["6502 assembly", ".msg equs \"hello world\", 13", "6502-assembly"],
     ["Z80 assembly", "msg: db \"hello world\", 13", "z80-assembly"],
     ["68000 assembly", "msg: dc.b \"hello world\",13,10,0", "68000-assembly"],
-    ["Hare", "fmt::println(\"hello world\")!;"]
+    ["Hare", "fmt::println(\"hello world\")!;"],
+    ["Mojo", "print(\"hello world\")"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1037,7 +1038,8 @@ c 'orld';</code></pre>
     "6502 assembly": "osasci = &FFE3\n\norg &2000\n\n.start\n    ldx #0\n.next\n    lda msg,x\n    jsr osasci\n    inx\n    cmp #13\n    bne next\n    rts\n\n.msg equs \"hello world\", 13\n.end\n\nsave \"hello\", start, end",
     "Z80 assembly": "chanopen equ 5633\nprstring equ 8252\n\norg 32768\n\nstart:\n    ld a, 2\n    call chanopen\n    ld de, msg\n    ld bc, 12\n    call prstring\n    ret\n\nmsg: db \"hello world\", 13\n\nend start",
     "68000 assembly": "cnecin equ 8\ncconws equ 9\n\nstart:\n    pea msg\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    move.w #cnecin,-(sp)\n    trap #1\n    addq.l #2,sp\n    clr.w -(sp)\n    trap #1\n\nmsg: dc.b \"hello world\",13,10,0",
-    "Hare": "use fmt;\n\nexport fn main() void = {\n\tfmt::println(\"hello world\")!;\n};"
+    "Hare": "use fmt;\n\nexport fn main() void = {\n\tfmt::println(\"hello world\")!;\n};",
+    "Mojo": "def main():\n    print(\"hello world\")"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1281,7 +1283,8 @@ c 'orld';</code></pre>
     "6502 assembly": "beebasm -i hello.asm -do hello.ssd -boot hello",
     "Z80 assembly": "pasmo --tapbas hello.asm hello.tap",
     "68000 assembly": "vasmm68k_mot -Ftos hello.s -o hello.tos",
-    "Hare": "hare run hello.ha"
+    "Hare": "hare run hello.ha",
+    "Mojo": "mojo hello.mojo"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1480,7 +1483,8 @@ c 'orld';</code></pre>
     "6502 assembly": 1975,
     "Z80 assembly": 1976,
     "68000 assembly": 1979,
-    "Hare": 2022
+    "Hare": 2022,
+    "Mojo": 2023
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1787,7 +1791,8 @@ c 'orld';</code></pre>
     "6502 assembly": "Chuck Peddle and the engineers who followed him to MOS Technology, a small chip maker near Valley Forge in Pennsylvania. Peddle had helped to sell the 6800 at Motorola and kept hearing that a processor at some $300 was too dear to build anything ordinary around. Motorola would not make a cheaper one, so in August 1974 he left, and seven of its engineers went with him, Bill Mensch among them. A year later they had a chip of about 3,500 transistors, drawn out by hand, and in September 1975 they sold it at the Wescon trade show in San Francisco, out of a hotel suite because selling on the show floor was not allowed, for $25, when Motorola's chip and Intel's 8080 were $179 each. Steve Wozniak bought one there and built the Apple I around it. Commodore bought the firm in 1976. Mensch left in 1978 to found the Western Design Center, which still sells the chip. What assembles the lines here is BeebAsm, written by Rich Talbot-Watkins in 2007 to run on an ordinary computer and to take the same lines that the BBC Micro's own BASIC took between square brackets",
     "Z80 assembly": "Zilog, the company that Federico Faggin and Ralph Ungermann founded in California when they left Intel late in 1974, with money from the oil company Exxon. Faggin had led the making of Intel's 4004, the first microprocessor, and of the 8080, and Masatoshi Shima, who had worked out much of the logic of both, came over from Intel to join them in 1975. The plan was a chip that would run every program written for the 8080 as it stood and be easier to build a computer around: one power supply of five volts where the 8080 wanted three, fewer chips needed beside it, more registers and a good many more instructions. It went on sale in July 1976. Zilog did not take Intel's names for the instructions and wrote its own, so that where Intel had MOV, MVI, LDA, STA, LXI and others, Zilog has the one word ld. The original chip was made for forty-eight years: Zilog took the last orders for it in June 2024, and faster descendants of it are still sold. What assembles the lines here is Pasmo, written by Julián Albo to run on an ordinary computer and to make files for the old ones",
     "68000 assembly": "Motorola, in Austin, Texas, by a team under Tom Gunter. The firm's 6800 of 1974 had been outsold by the cheaper 6502 and Z80, and in 1976 it began a project called MACSS, for Motorola Advanced Computer System on Silicon, to make a chip that would leap over them rather than catch them up. It was settled early that the new chip would not run the 6800's programs at all, which left the team free to put something like a minicomputer on one piece of silicon, with the PDP-11 much in mind: its registers hold thirty-two bits, when those of Intel's 8086, a year older, hold sixteen. Nick Tredennick worked out the logic that steps it through each instruction. It was announced in September 1979 and on sale the next year. Motorola handed its chips to a new firm, Freescale, in 2004, and NXP bought Freescale in 2015. What assembles the lines here is vasm, by Volker Barthelmann and Frank Wille, which runs on an ordinary computer and makes files for the old ones",
-    "Hare": "Drew DeVault, the American programmer who founded SourceHut and first wrote the Sway window manager, with a few dozen others, Ember Sawady and Bor Grošelj Simić among them. It was worked on out of sight for more than two years, its name kept back, and shown to the public in April 2022"
+    "Hare": "Drew DeVault, the American programmer who founded SourceHut and first wrote the Sway window manager, with a few dozen others, Ember Sawady and Bor Grošelj Simić among them. It was worked on out of sight for more than two years, its name kept back, and shown to the public in April 2022",
+    "Mojo": "Chris Lattner, who had made LLVM and Swift, and the people of Modular, the company he founded in 2022 with Tim Davis, who had worked beside him at Google. They were building an engine to run machine learning models and did not mean to make a language at all, but found that no language they had would let them write the whole of it in one. It was shown in May 2023, and its standard library was opened to everyone in March 2024"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2031,7 +2036,8 @@ c 'orld';</code></pre>
     "6502 assembly": "the instructions of the chip inside the first home computers, written one to a line, with names in place of numbers. It is the same kind of thing as x86, ARM, RISC-V and MIPS assembly, and the line prints nothing. equs lays the eleven characters of the greeting into the program, with a byte of 13 after them, a carriage return, which is how the end of them will be found, and msg is a label for the place where they start. Here the chip is the one in a BBC Micro. The full program fetches the bytes one at a time into A, the register where all the work is done, with X counting along them, and for each one says jsr, jump to subroutine, to the address &FFE3. No operating system is asked, as Linux is on the newer chips: at that address in the machine's read-only memory is a routine called OSASCI, which puts the character in A on the screen and makes a 13 into a new line. When the byte just written was the 13, rts goes back to whoever started the program, which is the machine's own prompt. org says where in memory the program is to sit, and save which bytes of it to file and under what name",
     "Z80 assembly": "the instructions of the chip in the ZX Spectrum and half the small computers of its day, written one to a line, with names in place of numbers. It is the same kind of thing as x86, ARM, RISC-V, MIPS and 6502 assembly, and the line prints nothing. db, define bytes, lays the eleven characters of the greeting into the program, with a byte of 13 after them, which a Spectrum takes as the Enter key and a new line, and msg is a label for the place where they start. Here the machine is a ZX Spectrum. No operating system is asked, as Linux is on the newer chips: the full program calls two routines in the machine's read-only memory, by the addresses its owners learned from books that took the ROM apart. The one at 5633, with 2 in the register A, opens the main part of the screen to write on; without it the words may land on the bottom two lines, where the machine keeps its own messages. The one at 8252 prints the characters that start where DE points, as many of them as BC says, which is twelve. ret goes back to whoever started the program, which is BASIC. org says where in memory the program is to sit, 32768 being halfway up, and end start says where it is to be entered",
     "68000 assembly": "the instructions of the chip in the first Macintosh, the Amiga and the Atari ST, written one to a line, with names in place of numbers. It is the same kind of thing as x86, ARM, RISC-V, MIPS, 6502 and Z80 assembly, and the line prints nothing. dc.b, define constant bytes, lays the eleven characters of the greeting into the program, then 13 and 10, a carriage return and a line feed, which together make a new line, and then a byte of 0, which is how the end of them will be found; msg is a label for the place where they start. Here the machine is an Atari ST. The full program asks three things of GEMDOS, the part of the machine's operating system that looks after files and the keyboard, and asks the way a function is called in C: what is wanted goes on the stack, then the number of the request, and trap #1 hands over. pea, push effective address, pushes the place where the greeting is, and 9 is the request to write a string; addq then takes the six bytes off the stack again. Request 8 waits for a key, since the desktop would otherwise wipe the screen before anyone had read it, and request 0 ends the program. The numbers are those of MS-DOS, which GEMDOS was made to resemble: there too, 9 writes a string",
-    "Hare": "a small systems language meant to do C's work and to last as long as C has: a specification of a few dozen pages, a compiler that can be read in an afternoon, and a promise that once it reaches 1.0 it will stop changing. It keeps C's pointers and C's way of managing memory by hand, and adds slices that know their length, tagged unions, modules, and errors that cannot be ignored: the ! after a call says that the program is to stop if the call fails. It has no generics and no macros, on purpose, and it runs on Linux and the BSDs and is not meant to run on Windows or macOS"
+    "Hare": "a small systems language meant to do C's work and to last as long as C has: a specification of a few dozen pages, a compiler that can be read in an afternoon, and a promise that once it reaches 1.0 it will stop changing. It keeps C's pointers and C's way of managing memory by hand, and adds slices that know their length, tagged unions, modules, and errors that cannot be ignored: the ! after a call says that the program is to stop if the call fails. It has no generics and no macros, on purpose, and it runs on Linux and the BSDs and is not meant to run on Windows or macOS",
+    "Mojo": "a language that starts from Python's look and means to be as fast as C, made so that the people who work on machine learning need not write the easy half of a program in Python and the hard half in C++ or CUDA. It keeps Python's indentation, its def and its print, and adds what a compiler needs: types that are declared, structs laid out in memory as they are written, and Rust's way of saying who owns a value and who is only borrowing it. It is built on MLIR, a sequel to LLVM that Lattner began at Google, so that one program can be aimed at processors and graphics cards alike, and it can load Python's own libraries and call them"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2275,7 +2281,8 @@ c 'orld';</code></pre>
     "6502 assembly": "the home computers and games consoles of the 1970s and 1980s, a good half of them. The Apple I and the Apple II ran on it, and so did the Commodore PET and VIC-20, the Atari 400 and 800 and the BBC Micro; the Commodore 64, the Atari 2600 and the Nintendo Entertainment System ran on close copies of it with other numbers. On machines with so little memory, anything that had to be quick was written like this, by hand: Elite, which David Braben and Ian Bell fitted into a BBC Micro in 1984, is some twenty kilobytes of it. More than a million and a half BBC Micros were sold, most British schools had one, and its BASIC had an assembler built in, so a good many children met these instructions at twelve. The chip is still made, in a low-power form, and goes into toys, instruments and medical devices. It is written now for old machines and for new games on them, and by people who wire one up on a breadboard to see how a computer works. The lines that scroll across the Terminator's view in the film of 1984 are these instructions, from a listing for the Apple II, and the robot Bender in Futurama has a 6502 for a brain",
     "Z80 assembly": "the home computers of the late 1970s and the 1980s, the half of them that did not have a 6502. The TRS-80 of 1977 ran on it, and so did Sinclair's ZX80, ZX81 and ZX Spectrum, the Amstrad CPC and every MSX machine. So did the business computers that ran CP/M, such as the Osborne 1 and the Kaypro, on which WordStar and dBase made their names. Pac-Man's arcade cabinet of 1980 has one, the ColecoVision and the Sega Master System were built on it, the Mega Drive kept one to play its sound, and the chip in the Game Boy is a close relation. More than five million Spectrums were sold, and since the machine came with nothing faster than BASIC, its games were written like this, by hand, often by teenagers in their bedrooms: Matthew Smith was one of them when he wrote Manic Miner in 1983. Texas Instruments' graphing calculators, the TI-83 and TI-84, have run on it since the 1990s, so that it is written still by pupils who would rather make a game than attend to the lesson, and by people making new games for the old machines",
     "68000 assembly": "the computers that first had windows and a mouse. Sun's first workstation of 1982 ran on it, and so did Apple's Lisa in 1983 and the Macintosh in 1984, the Atari ST and the Commodore Amiga in 1985, and Apple's LaserWriter the same year, a printer with more power in it than the Macintosh it was plugged into. Sega built the Mega Drive on it in 1988, and Sonic the Hedgehog is written like this, by hand; so are the games of the Neo Geo and of Capcom's arcade boards, Street Fighter II among them. The Atari ST came with MIDI sockets on its side and so found its way into recording studios, where Cubase first appeared on it in 1989. The first Palm Pilots ran on a form of the chip, and so do Texas Instruments' TI-89 and TI-92 calculators. On the ST and the Amiga it was written through the late 1980s and the 1990s by teenagers making demos, short programs that did with picture and sound what the machine was not supposed to be able to do, and it is written still for those machines and for new games on the Mega Drive",
-    "Hare": "its own compiler and standard library, and the programs of the people who make it: Helios, a microkernel, and Himitsu, which keeps passwords and keys"
+    "Hare": "its own compiler and standard library, and the programs of the people who make it: Helios, a microkernel, and Himitsu, which keeps passwords and keys",
+    "Mojo": "MAX, Modular's engine for running machine learning models, whose kernels are written in it, and the experiments of people who want Python's look at the speed of C"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2519,7 +2526,8 @@ c 'orld';</code></pre>
     "6502 assembly": "nothing: it is a number from the catalogue of MOS Technology, said sixty-five oh two. The firm's numbers were chosen to sit near Motorola's 6800. The 6501 came with it and fitted the 6800's socket; Motorola went to court, the 6501 was withdrawn, and the 6502, whose pins were different, went on alone. MOS is metal oxide semiconductor, the way the chips were made. The BBC Micro's operating system is also called the MOS, for Machine Operating System, and has nothing to do with the firm. The file ends in .asm. beebasm does not make a program to run on the computer it was typed on: -do has it make the image of a floppy disc, hello.ssd, with the bytes filed on it under the name hello, and -boot adds a file called !Boot that says *RUN hello. The image goes into the drive of a BBC Micro, or of a program that pretends to be one, such as B-em, BeebEm or jsbeeb, which runs in a browser, and holding Shift and pressing Break starts it. The BBC Micro was made by Acorn Computers of Cambridge, and it was Acorn that went on to design the ARM",
     "Z80 assembly": "Zilog, whose Z it is, and Intel's 8080, which it was made to take the place of. It is said zed eighty in Britain and zee eighty in America. Zilog itself is said to stand for the last word, Z, in integrated logic. The file ends in .asm. pasmo does not make a program to run on the computer it was typed on: --tapbas has it make hello.tap, the image of a cassette tape, with a few lines of BASIC at the front of it that load the bytes that follow and start them. A real Spectrum loaded its programs from an ordinary cassette recorder, as some minutes of screeching, when LOAD \"\" was typed. The image is opened in a program that pretends to be a Spectrum, such as Fuse, or JSSpeccy, which runs in a browser. The ZX Spectrum was made by Sinclair Research of Cambridge and went on sale in April 1982 at £125, about a third of the price of the BBC Micro, which Acorn was making across the same town",
     "68000 assembly": "the 6800, Motorola's chip of 1974, with a nought more on the end; it is said sixty-eight thousand, or sixty-eight K, and is often said to have about that many transistors in it. The file ends in .s. vasmm68k_mot is vasm as built for this chip, the m68k, and for Motorola's way of writing its instructions. It does not make a program to run on the computer it was typed on: -Ftos has it make one in the form that an Atari ST loads, and the name ends in .tos so that the machine's desktop will give it a plain screen to write text on. It is opened with a double click on a real ST, or in a program that pretends to be one, such as Hatari. ST stands for sixteen/thirty-two, the width of the wires that carry data to the chip and the width of its registers. Its operating system is TOS, which is said to stand for the operating system. The machine was made by Atari Corporation, which Jack Tramiel bought in 1984, months after leaving Commodore, the firm he had founded, and it went on sale in the summer of 1985, ahead of Commodore's Amiga",
-    "Hare": "the animal, which is drawn on its logo; its files end in .ha"
+    "Hare": "the animal, which is drawn on its logo; its files end in .ha",
+    "Mojo": "the word for a magic charm, for the powers it was meant to give to Python. Its files end in .mojo, or in 🔥, the fire emoji, which is allowed as well"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2763,7 +2771,8 @@ c 'orld';</code></pre>
     "6502 assembly": "untyped, and assembled rather than compiled: one line makes one instruction, of one, two or three bytes. There are fifty-six instructions and three registers of eight bits each, so none holds more than 255. A, the accumulator, is where sums are done, and X and Y count and point; lda, ldx and ldy load them, sta, stx and sty store them, and txa copies X into A. A # means the number itself and its absence means the byte at that address, so lda #13 loads 13 and lda msg loads the first byte of the greeting. An & begins a number in sixteens, in the BBC Micro's way; most other assemblers for the chip write a $. msg,x is the byte X places past msg, which is how every string here is walked along, and it reaches no further than 255 bytes. An address needs sixteen bits and no register has them, so to follow one that is only known when the program runs, it is stored in two bytes in the first 256 of memory, called the zero page, and reached with brackets: lda (who),y is the byte Y places past wherever those two bytes point. On a BBC Micro the bytes from &70 to &8F are left free for this. There is no if and no loop. cmp compares A with a number and sets some flags, and a branch looks at them: beq and bne go if the two were equal or not, bcs if A was at least as big, bcc if it was smaller, and bpl while a count has not fallen below zero. A branch can go at most 127 bytes forward or 128 back. inx, iny and dex move a register by one. adc, the only instruction that adds, adds the carry flag in as well, so clc clears it first, and sbc subtracts properly only when it is set. Nothing multiplies or divides. jsr puts the way back on the stack, which is 256 bytes at a fixed place, and rts takes it off again; pha and pla put A there and fetch it back. A label is a name after a full stop. equs lays down the bytes of a string, equb single bytes, equw an address as two bytes with the low one first, and skip sets bytes aside. n = 10 gives a number a name and takes up no room. A comment runs from a backslash, or a semicolon, to the end of the line. There are no strings and no lists: a string is bytes at a label that run until a 13, and a list of three is three bytes in a row. The examples all sit inside the full program, just before .end, and are reached with jsr. To count, 48 is added to the number to make the character for its digit. To pick, X starts at 0, where big begins, and is moved on by 4 to where small begins unless n is at least 10. To shout, every byte that is 97 or more, which is every small letter, has the bit worth 32 cleared with and #&DF, and that is all that separates a small letter from its capital. To multiply, six is added seven times, and to print the answer ten is taken away for as long as it can be, with X keeping count from 48, so that it is already the character for the tens. To measure, the bytes are counted in Y up to the 13 and the count is left there. To greet, the address of the name comes in X and Y, low half and high half, the way the machine's own routines take one. To ask, the routine at &FFF1, OSWORD, is called with 0 in A and the address of five bytes in X and Y: where to put the line, how long it may be, and the lowest and highest characters to accept. It lets the line be typed and corrected and puts a 13 after it, and since the name is set aside straight after hello and a space, the lot is printed as one string. To join, both halves are six bytes long, so one loop, with X running from 5 down to 0, copies a byte of each. Nothing is 0. All of this runs on a BBC Micro only; an Apple II or a Commodore 64 has the same chip and keeps its routine for writing a character elsewhere, at &FDED and &FFD2",
     "Z80 assembly": "untyped, and assembled rather than compiled: one line makes one instruction, of one to four bytes. There are 158 kinds of instruction, the 8080's 78 among them. The registers are of eight bits: A, where sums and comparisons are done, and B, C, D, E, H and L, which also work in pairs as BC, DE and HL to hold sixteen bits, enough for any address in the machine. That is the great difference from the 6502, which has to keep its addresses in memory. There are two more registers for addresses, IX and IY, and a whole second set of the main ones that exx swaps in. ld loads, and is the only word for moving anything: ld a, 13 puts the number 13 in A, ld de, msg puts the address of the greeting in DE, ld a, (hl) fetches the byte that HL points at, and ld (hl), a stores A there. Brackets always mean the byte at an address. Numbers here are in tens, the way Spectrum owners knew the addresses in their ROM; one in sixteens is written with a # before it or an h after. There is no if and no loop. cp compares A with a number and sets some flags, and a jump looks at them: jr z and jr nz go if the two were equal or not, jr nc if A was at least as big and jr c if it was smaller. jr reaches at most 127 bytes forward or 128 back, and jp goes anywhere. djnz takes one from B and jumps unless that has brought it to nothing, which is a loop in two bytes. A return can depend on a flag as well, so ret z goes back only if the two were equal. inc and dec move a register by one, add a and sub add to A and take away from it, and nothing multiplies or divides. xor a is the short way to make A nothing, and or a looks at whether it is. res 5, a clears the bit of A worth 32. call puts the way back on the stack and ret takes it off again; push and pop put a pair of registers there and fetch them back. rst 16 is a call in one byte to the address 16, where the Spectrum keeps its routine for writing the character in A. That routine hands back B, C, D, E, H and L as it found them, and not A. ldir copies bytes, as many as BC says, from where HL points to where DE points, and leaves both pointing past the end. A label is a name before a colon. db lays down bytes, ds sets some aside, and equ gives a number a name and takes up no room. A comment runs from a semicolon to the end of the line. There are no strings and no lists: a string is bytes at a label, with its length kept elsewhere or a 13 to end it, and a list of three is three bytes in a row. The examples all sit inside the full program, just before end start, and are reached with call. To count, B runs from 3 down to 1 and is taken from 52, which leaves the characters for 1, 2 and 3. To greet, the address of the name comes in DE and its length in BC, as the routine at 8252 wants them, and they wait on the stack while hello is printed. To pick, DE and BC are set for big, and set again for small unless n is at least 10. To shout, every byte that is 97 or more, which is every small letter, has the bit worth 32 cleared, and that is all that separates a small letter from its capital. To multiply, six is added seven times; djnz leaves B at nothing, so once the answer is copied into C the pair BC holds it, and the routine at 6683, which the ROM uses to print the line numbers of BASIC, prints it. To measure, the bytes are counted in B up to the 13 and the count is left there. To ask, the program watches the byte at 23560, where the Spectrum, fifty times a second, leaves the code of the last key pressed: it sets it to nothing, waits until it is something, stores that and prints it, and stops at Enter. The name is set aside straight after hello and a space, and C has counted its letters on top of those six, so the lot is printed as one string. Nothing can be rubbed out, and nothing stops a name longer than the 32 bytes set aside for it. To join, ldir copies the six bytes of one half and then the six of the other, DE having been left where the second must go. Nothing is 0. All of this runs on a ZX Spectrum only; an Amstrad CPC or an MSX has the same chip and keeps its routine for writing a character elsewhere, at #BB5A and #00A2",
     "68000 assembly": "untyped, and assembled rather than compiled: one line makes one instruction, of two to ten bytes and always an even number of them. There are fifty-six kinds of instruction. There are eight data registers, d0 to d7, for sums, and eight address registers, a0 to a7, for pointing, each of thirty-two bits; a7 is the stack and may be written sp. An address uses twenty-four of the bits, enough for sixteen megabytes, when the 6502 and the Z80 reach sixty-four kilobytes. Most instructions end in .b, .w or .l, to say whether they work on a byte, a word of two bytes or a long of four, and they read from left to right: move.w d3,d0 copies d3 into d0. A # means the number itself and a bare name means what is in memory at that place. Brackets around an address register mean what it points at; (a0)+ moves the register on afterwards and -(sp) moves it back first, which is how anything is pushed on the stack. -1(a0) is the byte before the one a0 points at, and (a3,d0.w) is the byte d0 places past a3. moveq fills a whole register with a small number, addq adds a number from 1 to 8, clr makes something nothing, lea loads an address into a register and pea pushes one. There is no if and no loop. cmp compares two things and sets some flags, and a branch looks at them: beq and bne go if the two were equal or not, bge if the second was at least as big as the first, blo if it was lower. move sets the flags as well, so a branch straight after one knows whether what was moved was nothing. dbra takes one from a register and goes back unless that has taken it below zero, so it goes round once more than the number it began with. mulu multiplies, which neither the 6502 nor the Z80 can do, and divu divides, leaving the answer in the low half of the register and the remainder in the high half; swap changes the halves over. bclr #5 clears the bit worth 32. bsr puts the way back on the stack and rts takes it off again. A label is a name before a colon. dc.b lays down bytes, ds.b sets some aside, and equ gives a number a name and takes up no room. A comment runs from a semicolon to the end of the line. No space may follow a comma: the assembler, like Motorola's own, takes the first space after an instruction as the end of it and the rest of the line as a comment. An instruction must start at an even address; at an odd one the chip gives up with an address error, which an ST shows as a row of three bombs across the screen. So even is written after any bytes that might leave things odd. A number of more than one byte is stored big end first, the other way round from Intel's. GEMDOS may change d0, d1, d2, a0, a1 and a2 and hands the rest back as it found them, so whatever must last across a trap is kept in d3 or a3. There are no strings and no lists: a string is bytes at a label that run until a 0, and a list of three is three bytes in a row. The examples all sit inside the full program, just before msg, and are reached with bsr. To count, the digit to be written is a short string of its own in memory; one is added to its first byte each time round, and dbra, starting from 2, goes round three times. To greet, the address of the name comes in a3. To pick, a3 is set for big, and set again for small unless n is at least 10. To shout, every byte that is 97 or more, which is every small letter, has the bit worth 32 cleared where it lies, and that is all that separates a small letter from its capital; then the whole greeting is written. To multiply, mulu does it, and divu by ten parts the tens from the units, each of which is added to a 0 waiting in answer. To measure, the bytes are counted in d0 up to the 13 and the count is left there. To ask, request 10 reads a line, which can be rubbed out while it is typed: the first byte of buf says how many characters there is room for, GEMDOS writes in the second how many came, and a 0 is put after the last of them. To join, six bytes of one half are copied, and then the other half up to and including its 0. Nothing is 0. All of this runs on an Atari ST only; an Amiga or a Macintosh has the same chip and asks its own operating system in quite another way",
-    "Hare": "statically typed, and compiled ahead of time to machine code through QBE, a small back end that is after most of the speed of LLVM in a small fraction of the code, with memory managed by hand"
+    "Hare": "statically typed, and compiled ahead of time to machine code through QBE, a small back end that is after most of the speed of LLVM in a small fraction of the code, with memory managed by hand",
+    "Mojo": "statically typed, and compiled to machine code through MLIR and LLVM, ahead of time or at the moment of running, with memory freed by rules of ownership, as in Rust, and not by a garbage collector"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2842,6 +2851,7 @@ c 'orld';</code></pre>
     "Haxe": ["ActionScript", "JavaScript", "OCaml", "Java"],
     "Odin": ["Pascal", "C", "Go", "Oberon"],
     "Hare": ["C"],
+    "Mojo": ["Python", "Rust", "Swift", "C++", "Zig"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3177,7 +3187,8 @@ c 'orld';</code></pre>
     "6502 assembly": "\\ like this",
     "Z80 assembly": "; like this",
     "68000 assembly": "; like this",
-    "Hare": "// like this"
+    "Hare": "// like this",
+    "Mojo": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3421,7 +3432,8 @@ c 'orld';</code></pre>
     "6502 assembly": ".count\n    ldx #1\n.again\n    txa\n    clc\n    adc #48\n    jsr osasci\n    lda #13\n    jsr osasci\n    inx\n    cpx #4\n    bne again\n    rts",
     "Z80 assembly": "count:\n    ld b, 3\nagain:\n    ld a, 52\n    sub b\n    rst 16\n    ld a, 13\n    rst 16\n    djnz again\n    ret",
     "68000 assembly": "digit: dc.b \"0\",13,10,0\n\ncount:\n    moveq #2,d3\nagain:\n    addq.b #1,digit\n    pea digit\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    dbra d3,again\n    rts",
-    "Hare": "for (let i = 1; i <= 3; i += 1) fmt::println(i)!;"
+    "Hare": "for (let i = 1; i <= 3; i += 1) fmt::println(i)!;",
+    "Mojo": "for i in range(1, 4): print(i)"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3665,7 +3677,8 @@ c 'orld';</code></pre>
     "6502 assembly": "who = &70\n\n.hello equs \"hello \"\n\n.greet\n    stx who\n    sty who+1\n    ldx #0\n.each\n    lda hello,x\n    jsr osasci\n    inx\n    cpx #6\n    bne each\n    ldy #0\n.rest\n    lda (who),y\n    jsr osasci\n    iny\n    cmp #13\n    bne rest\n    rts",
     "Z80 assembly": "hello: db \"hello \"\n\ngreet:\n    push de\n    push bc\n    ld de, hello\n    ld bc, 6\n    call prstring\n    pop bc\n    pop de\n    call prstring\n    ret",
     "68000 assembly": "hello: dc.b \"hello \",0\n    even\n\ngreet:\n    pea hello\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    pea (a3)\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
-    "Hare": "fn greet(name: str) void = fmt::printfln(\"hello {}\", name)!;"
+    "Hare": "fn greet(name: str) void = fmt::printfln(\"hello {}\", name)!;",
+    "Mojo": "def greet(name: String): print(\"hello\", name)"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3909,7 +3922,8 @@ c 'orld';</code></pre>
     "6502 assembly": "n = 10",
     "Z80 assembly": "n equ 10",
     "68000 assembly": "n equ 10",
-    "Hare": "const n = 10;"
+    "Hare": "const n = 10;",
+    "Mojo": "var n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4153,7 +4167,8 @@ c 'orld';</code></pre>
     "6502 assembly": ".xs equb 1, 2, 3",
     "Z80 assembly": "xs: db 1, 2, 3",
     "68000 assembly": "xs: dc.b 1,2,3",
-    "Hare": "let xs = [1, 2, 3];"
+    "Hare": "let xs = [1, 2, 3];",
+    "Mojo": "var xs = [1, 2, 3]"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4397,7 +4412,8 @@ c 'orld';</code></pre>
     "6502 assembly": ".big equs \"big\", 13\n.small equs \"small\", 13\n\n.pick\n    ldx #0\n    lda #n\n    cmp #10\n    bcs say\n    ldx #4\n.say\n    lda big,x\n    jsr osasci\n    inx\n    cmp #13\n    bne say\n    rts",
     "Z80 assembly": "big: db \"big\", 13\nsmall: db \"small\", 13\n\npick:\n    ld de, big\n    ld bc, 4\n    ld a, n\n    cp 10\n    jr nc, say\n    ld de, small\n    ld bc, 6\nsay:\n    call prstring\n    ret",
     "68000 assembly": "big: dc.b \"big\",13,10,0\nsmall: dc.b \"small\",13,10,0\n\npick:\n    lea big,a3\n    moveq #n,d0\n    cmp.w #10,d0\n    bge say\n    lea small,a3\nsay:\n    pea (a3)\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
-    "Hare": "fmt::println(if (n > 9) \"big\" else \"small\")!;"
+    "Hare": "fmt::println(if (n > 9) \"big\" else \"small\")!;",
+    "Mojo": "print(\"big\" if n > 9 else \"small\")"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4641,7 +4657,8 @@ c 'orld';</code></pre>
     "6502 assembly": ".shout\n    ldx #0\n.letter\n    lda msg,x\n    cmp #97\n    bcc plain\n    and #&DF\n    sta msg,x\n.plain\n    jsr osasci\n    inx\n    cmp #13\n    bne letter\n    rts",
     "Z80 assembly": "shout:\n    ld hl, msg\n    ld b, 12\nletter:\n    ld a, (hl)\n    cp 97\n    jr c, plain\n    res 5, a\nplain:\n    rst 16\n    inc hl\n    djnz letter\n    ret",
     "68000 assembly": "shout:\n    lea msg,a0\nletter:\n    move.b (a0)+,d0\n    beq done\n    cmp.b #97,d0\n    blo letter\n    bclr #5,-1(a0)\n    bra letter\ndone:\n    pea msg\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
-    "Hare": "fmt::println(ascii::strupper(\"hello world\")!)!;"
+    "Hare": "fmt::println(ascii::strupper(\"hello world\")!)!;",
+    "Mojo": "print(\"hello world\".upper())"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4885,7 +4902,8 @@ c 'orld';</code></pre>
     "6502 assembly": ".sum\n    lda #0\n    ldx #7\n.add\n    clc\n    adc #6\n    dex\n    bne add\n    ldx #48\n.tens\n    cmp #10\n    bcc units\n    sbc #10\n    inx\n    bne tens\n.units\n    pha\n    txa\n    jsr osasci\n    pla\n    clc\n    adc #48\n    jsr osasci\n    lda #13\n    jsr osasci\n    rts",
     "Z80 assembly": "outnum equ 6683\n\nsum:\n    xor a\n    ld b, 7\nmore:\n    add a, 6\n    djnz more\n    ld c, a\n    call outnum\n    ld a, 13\n    rst 16\n    ret",
     "68000 assembly": "answer: dc.b \"00\",13,10,0\n    even\n\nsum:\n    moveq #6,d0\n    mulu #7,d0\n    divu #10,d0\n    add.b d0,answer\n    swap d0\n    add.b d0,answer+1\n    pea answer\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
-    "Hare": "fmt::println(6 * 7)!;"
+    "Hare": "fmt::println(6 * 7)!;",
+    "Mojo": "print(6 * 7)"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5129,7 +5147,8 @@ c 'orld';</code></pre>
     "6502 assembly": ".size\n    ldy #0\n.on\n    lda msg,y\n    cmp #13\n    beq counted\n    iny\n    bne on\n.counted\n    rts",
     "Z80 assembly": "size:\n    ld hl, msg\n    ld b, 0\non:\n    ld a, (hl)\n    cp 13\n    ret z\n    inc hl\n    inc b\n    jr on",
     "68000 assembly": "size:\n    lea msg,a0\n    moveq #-1,d0\non:\n    addq.l #1,d0\n    cmp.b #13,(a0)+\n    bne on\n    rts",
-    "Hare": "fmt::println(len(\"hello world\"))!;"
+    "Hare": "fmt::println(len(\"hello world\"))!;",
+    "Mojo": "print(len(\"hello world\"))"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5373,7 +5392,8 @@ c 'orld';</code></pre>
     "6502 assembly": "osword = &FFF1\n\n.line equs \"hello \"\n.name skip 80\n.block\n    equw name\n    equb 79, 32, 126\n\n.ask\n    lda #0\n    ldx #lo(block)\n    ldy #hi(block)\n    jsr osword\n    ldx #0\n.out\n    lda line,x\n    jsr osasci\n    inx\n    cmp #13\n    bne out\n    rts",
     "Z80 assembly": "lastk equ 23560\n\nline: db \"hello \"\nname: ds 32\n\nask:\n    ld hl, name\n    ld bc, 6\nkey:\n    xor a\n    ld (lastk), a\nwait:\n    ld a, (lastk)\n    or a\n    jr z, wait\n    ld (hl), a\n    rst 16\n    ld a, (hl)\n    inc hl\n    inc c\n    cp 13\n    jr nz, key\n    ld de, line\n    call prstring\n    ret",
     "68000 assembly": "cconrs equ 10\n\nbuf: dc.b 30,0\nname: ds.b 32\nreply: dc.b 13,10,\"hello \",0\n    even\n\nask:\n    pea buf\n    move.w #cconrs,-(sp)\n    trap #1\n    addq.l #6,sp\n    moveq #0,d0\n    move.b buf+1,d0\n    lea name,a3\n    clr.b (a3,d0.w)\n    pea reply\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    pea (a3)\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
-    "Hare": "const name = bufio::read_line(os::stdin)! as []u8; fmt::printfln(\"hello {}\", strings::fromutf8(name)!)!;"
+    "Hare": "const name = bufio::read_line(os::stdin)! as []u8; fmt::printfln(\"hello {}\", strings::fromutf8(name)!)!;",
+    "Mojo": "print(\"hello\", input())"
   };
   var nones = {
     "Python": "None",
@@ -5617,7 +5637,8 @@ c 'orld';</code></pre>
     "6502 assembly": "0",
     "Z80 assembly": "0",
     "68000 assembly": "0",
-    "Hare": "void"
+    "Hare": "void",
+    "Mojo": "None"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -5861,7 +5882,8 @@ c 'orld';</code></pre>
     "6502 assembly": ".left equs \"hello \"\n.right equs \"world\", 13\n.both skip 12\n\n.join\n    ldx #5\n.first\n    lda left,x\n    sta both,x\n    lda right,x\n    sta both+6,x\n    dex\n    bpl first\n    ldx #0\n.show\n    lda both,x\n    jsr osasci\n    inx\n    cmp #13\n    bne show\n    rts",
     "Z80 assembly": "left: db \"hello \"\nright: db \"world\", 13\nboth: ds 12\n\njoin:\n    ld hl, left\n    ld de, both\n    ld bc, 6\n    ldir\n    ld hl, right\n    ld bc, 6\n    ldir\n    ld de, both\n    ld bc, 12\n    call prstring\n    ret",
     "68000 assembly": "left: dc.b \"hello \"\nright: dc.b \"world\",13,10,0\nboth: ds.b 14\n\njoin:\n    lea left,a0\n    lea both,a1\n    moveq #5,d0\nfirst:\n    move.b (a0)+,(a1)+\n    dbra d0,first\n    lea right,a0\nsecond:\n    move.b (a0)+,(a1)+\n    bne second\n    pea both\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
-    "Hare": "fmt::println(strings::concat(\"hello \", \"world\")!)!;"
+    "Hare": "fmt::println(strings::concat(\"hello \", \"world\")!)!;",
+    "Mojo": "print(\"hello \" + \"world\")"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6068,7 +6090,8 @@ c 'orld';</code></pre>
     "6502 assembly": "MOS_Technology_6502",
     "Z80 assembly": "Zilog_Z80",
     "68000 assembly": "Motorola_68000",
-    "Hare": "https://harelang.org/"
+    "Hare": "https://harelang.org/",
+    "Mojo": "Mojo_(programming_language)"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
