@@ -922,7 +922,8 @@ c 'orld';</code></pre>
     ["68000 assembly", "msg: dc.b \"hello world\",13,10,0", "68000-assembly"],
     ["Hare", "fmt::println(\"hello world\")!;"],
     ["Mojo", "print(\"hello world\")"],
-    ["Coconut", "\"hello world\" |> print"]
+    ["Coconut", "\"hello world\" |> print"],
+    ["C3", "io::printn(\"hello world\");"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1041,7 +1042,8 @@ c 'orld';</code></pre>
     "68000 assembly": "cnecin equ 8\ncconws equ 9\n\nstart:\n    pea msg\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    move.w #cnecin,-(sp)\n    trap #1\n    addq.l #2,sp\n    clr.w -(sp)\n    trap #1\n\nmsg: dc.b \"hello world\",13,10,0",
     "Hare": "use fmt;\n\nexport fn main() void = {\n\tfmt::println(\"hello world\")!;\n};",
     "Mojo": "def main():\n    print(\"hello world\")",
-    "Coconut": "\"hello world\" |> print"
+    "Coconut": "\"hello world\" |> print",
+    "C3": "import std::io;\n\nfn void main()\n{\n\tio::printn(\"hello world\");\n}"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1287,7 +1289,8 @@ c 'orld';</code></pre>
     "68000 assembly": "vasmm68k_mot -Ftos hello.s -o hello.tos",
     "Hare": "hare run hello.ha",
     "Mojo": "mojo hello.mojo",
-    "Coconut": "coconut --run hello.coco"
+    "Coconut": "coconut --run hello.coco",
+    "C3": "c3c compile-run hello.c3"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1488,7 +1491,8 @@ c 'orld';</code></pre>
     "68000 assembly": 1979,
     "Hare": 2022,
     "Mojo": 2023,
-    "Coconut": 2016
+    "Coconut": 2016,
+    "C3": 2019
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1797,7 +1801,8 @@ c 'orld';</code></pre>
     "68000 assembly": "Motorola, in Austin, Texas, by a team under Tom Gunter. The firm's 6800 of 1974 had been outsold by the cheaper 6502 and Z80, and in 1976 it began a project called MACSS, for Motorola Advanced Computer System on Silicon, to make a chip that would leap over them rather than catch them up. It was settled early that the new chip would not run the 6800's programs at all, which left the team free to put something like a minicomputer on one piece of silicon, with the PDP-11 much in mind: its registers hold thirty-two bits, when those of Intel's 8086, a year older, hold sixteen. Nick Tredennick worked out the logic that steps it through each instruction. It was announced in September 1979 and on sale the next year. Motorola handed its chips to a new firm, Freescale, in 2004, and NXP bought Freescale in 2015. What assembles the lines here is vasm, by Volker Barthelmann and Frank Wille, which runs on an ordinary computer and makes files for the old ones",
     "Hare": "Drew DeVault, the American programmer who founded SourceHut and first wrote the Sway window manager, with a few dozen others, Ember Sawady and Bor Grošelj Simić among them. It was worked on out of sight for more than two years, its name kept back, and shown to the public in April 2022",
     "Mojo": "Chris Lattner, who had made LLVM and Swift, and the people of Modular, the company he founded in 2022 with Tim Davis, who had worked beside him at Google. They were building an engine to run machine learning models and did not mean to make a language at all, but found that no language they had would let them write the whole of it in one. It was shown in May 2023, and its standard library was opened to everyone in March 2024",
-    "Coconut": "Evan Hubinger, who began it while he was an undergraduate at Harvey Mudd College in California, brought out version 1.0 in 2016 and has kept it up ever since. He went on to do research on the safety of artificial intelligence"
+    "Coconut": "Evan Hubinger, who began it while he was an undergraduate at Harvey Mudd College in California, brought out version 1.0 in 2016 and has kept it up ever since. He went on to do research on the safety of artificial intelligence",
+    "C3": "Christoffer Lernö, a Swedish programmer. He had been sending changes to C2, a remaking of C that Bas van den Berg began in the Netherlands around 2012, and in 2019 he started a compiler of his own to try out ideas that did not fit there; it turned into a language of its own, with many contributors. Version 0.5 came out in 2023, and 1.0 has not been reached"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2043,7 +2048,8 @@ c 'orld';</code></pre>
     "68000 assembly": "the instructions of the chip in the first Macintosh, the Amiga and the Atari ST, written one to a line, with names in place of numbers. It is the same kind of thing as x86, ARM, RISC-V, MIPS, 6502 and Z80 assembly, and the line prints nothing. dc.b, define constant bytes, lays the eleven characters of the greeting into the program, then 13 and 10, a carriage return and a line feed, which together make a new line, and then a byte of 0, which is how the end of them will be found; msg is a label for the place where they start. Here the machine is an Atari ST. The full program asks three things of GEMDOS, the part of the machine's operating system that looks after files and the keyboard, and asks the way a function is called in C: what is wanted goes on the stack, then the number of the request, and trap #1 hands over. pea, push effective address, pushes the place where the greeting is, and 9 is the request to write a string; addq then takes the six bytes off the stack again. Request 8 waits for a key, since the desktop would otherwise wipe the screen before anyone had read it, and request 0 ends the program. The numbers are those of MS-DOS, which GEMDOS was made to resemble: there too, 9 writes a string",
     "Hare": "a small systems language meant to do C's work and to last as long as C has: a specification of a few dozen pages, a compiler that can be read in an afternoon, and a promise that once it reaches 1.0 it will stop changing. It keeps C's pointers and C's way of managing memory by hand, and adds slices that know their length, tagged unions, modules, and errors that cannot be ignored: the ! after a call says that the program is to stop if the call fails. It has no generics and no macros, on purpose, and it runs on Linux and the BSDs and is not meant to run on Windows or macOS",
     "Mojo": "a language that starts from Python's look and means to be as fast as C, made so that the people who work on machine learning need not write the easy half of a program in Python and the hard half in C++ or CUDA. It keeps Python's indentation, its def and its print, and adds what a compiler needs: types that are declared, structs laid out in memory as they are written, and Rust's way of saying who owns a value and who is only borrowing it. It is built on MLIR, a sequel to LLVM that Lattner began at Google, so that one program can be aimed at processors and graphics cards alike, and it can load Python's own libraries and call them",
-    "Coconut": "a functional language laid over Python. Nearly every Python 3 program is a Coconut program as it stands, and Coconut adds what a programmer who has come from Haskell misses there: pipes, pattern matching, partial application, the composing of functions, lazy lists, algebraic data types and recursion that does not run out of stack. The |> is the pipe, as in F#: it hands the value on its left to the function on its right, so that a line reads in the order things happen. The compiler turns all of it into plain Python, which can be made to run on any Python from 2.6 up"
+    "Coconut": "a functional language laid over Python. Nearly every Python 3 program is a Coconut program as it stands, and Coconut adds what a programmer who has come from Haskell misses there: pipes, pattern matching, partial application, the composing of functions, lazy lists, algebraic data types and recursion that does not run out of stack. The |> is the pipe, as in F#: it hands the value on its left to the function on its right, so that a line reads in the order things happen. The compiler turns all of it into plain Python, which can be made to run on any Python from 2.6 up",
+    "C3": "an evolution of C and not a break from it: a C programmer can read it at once, and it calls C's functions and is called by them with nothing in between. It takes away header files and the preprocessor and puts modules in their place, as the :: shows, which says that printn comes from the module io. It adds slices that know their length, defer, macros that are checked by the compiler, generic modules, contracts written in comments, and optionals, values that hold either a result or a fault, so that an error is neither an exception nor a number to be forgotten. printn prints and ends the line; print alone does not"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2289,7 +2295,8 @@ c 'orld';</code></pre>
     "68000 assembly": "the computers that first had windows and a mouse. Sun's first workstation of 1982 ran on it, and so did Apple's Lisa in 1983 and the Macintosh in 1984, the Atari ST and the Commodore Amiga in 1985, and Apple's LaserWriter the same year, a printer with more power in it than the Macintosh it was plugged into. Sega built the Mega Drive on it in 1988, and Sonic the Hedgehog is written like this, by hand; so are the games of the Neo Geo and of Capcom's arcade boards, Street Fighter II among them. The Atari ST came with MIDI sockets on its side and so found its way into recording studios, where Cubase first appeared on it in 1989. The first Palm Pilots ran on a form of the chip, and so do Texas Instruments' TI-89 and TI-92 calculators. On the ST and the Amiga it was written through the late 1980s and the 1990s by teenagers making demos, short programs that did with picture and sound what the machine was not supposed to be able to do, and it is written still for those machines and for new games on the Mega Drive",
     "Hare": "its own compiler and standard library, and the programs of the people who make it: Helios, a microkernel, and Himitsu, which keeps passwords and keys",
     "Mojo": "MAX, Modular's engine for running machine learning models, whose kernels are written in it, and the experiments of people who want Python's look at the speed of C",
-    "Coconut": "the scripts and notebooks of Python programmers who want to write in Haskell's way without giving up Python's libraries, all of which can be imported as they stand; it comes with a kernel for Jupyter and a checker hooked up to mypy"
+    "Coconut": "the scripts and notebooks of Python programmers who want to write in Haskell's way without giving up Python's libraries, all of which can be imported as they stand; it comes with a kernel for Jupyter and a checker hooked up to mypy",
+    "C3": "its own standard library, and the games, small tools and experiments of people who like C and want a little more from it; whole programs of C can be moved over a file at a time, since the two link together as they stand"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2535,7 +2542,8 @@ c 'orld';</code></pre>
     "68000 assembly": "the 6800, Motorola's chip of 1974, with a nought more on the end; it is said sixty-eight thousand, or sixty-eight K, and is often said to have about that many transistors in it. The file ends in .s. vasmm68k_mot is vasm as built for this chip, the m68k, and for Motorola's way of writing its instructions. It does not make a program to run on the computer it was typed on: -Ftos has it make one in the form that an Atari ST loads, and the name ends in .tos so that the machine's desktop will give it a plain screen to write text on. It is opened with a double click on a real ST, or in a program that pretends to be one, such as Hatari. ST stands for sixteen/thirty-two, the width of the wires that carry data to the chip and the width of its registers. Its operating system is TOS, which is said to stand for the operating system. The machine was made by Atari Corporation, which Jack Tramiel bought in 1984, months after leaving Commodore, the firm he had founded, and it went on sale in the summer of 1985, ahead of Commodore's Amiga",
     "Hare": "the animal, which is drawn on its logo; its files end in .ha",
     "Mojo": "the word for a magic charm, for the powers it was meant to give to Python. Its files end in .mojo, or in 🔥, the fire emoji, which is allowed as well",
-    "Coconut": "the coconuts in Monty Python and the Holy Grail, which King Arthur's servant knocks together in place of a horse, since Python is named after the same troupe. Its files end in .coco"
+    "Coconut": "the coconuts in Monty Python and the Holy Grail, which King Arthur's servant knocks together in place of a horse, since Python is named after the same troupe. Its files end in .coco",
+    "C3": "C2, the language it grew out of, which was named as the one after C; it is said see three. Its files end in .c3, and the compiler is c3c"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2781,7 +2789,8 @@ c 'orld';</code></pre>
     "68000 assembly": "untyped, and assembled rather than compiled: one line makes one instruction, of two to ten bytes and always an even number of them. There are fifty-six kinds of instruction. There are eight data registers, d0 to d7, for sums, and eight address registers, a0 to a7, for pointing, each of thirty-two bits; a7 is the stack and may be written sp. An address uses twenty-four of the bits, enough for sixteen megabytes, when the 6502 and the Z80 reach sixty-four kilobytes. Most instructions end in .b, .w or .l, to say whether they work on a byte, a word of two bytes or a long of four, and they read from left to right: move.w d3,d0 copies d3 into d0. A # means the number itself and a bare name means what is in memory at that place. Brackets around an address register mean what it points at; (a0)+ moves the register on afterwards and -(sp) moves it back first, which is how anything is pushed on the stack. -1(a0) is the byte before the one a0 points at, and (a3,d0.w) is the byte d0 places past a3. moveq fills a whole register with a small number, addq adds a number from 1 to 8, clr makes something nothing, lea loads an address into a register and pea pushes one. There is no if and no loop. cmp compares two things and sets some flags, and a branch looks at them: beq and bne go if the two were equal or not, bge if the second was at least as big as the first, blo if it was lower. move sets the flags as well, so a branch straight after one knows whether what was moved was nothing. dbra takes one from a register and goes back unless that has taken it below zero, so it goes round once more than the number it began with. mulu multiplies, which neither the 6502 nor the Z80 can do, and divu divides, leaving the answer in the low half of the register and the remainder in the high half; swap changes the halves over. bclr #5 clears the bit worth 32. bsr puts the way back on the stack and rts takes it off again. A label is a name before a colon. dc.b lays down bytes, ds.b sets some aside, and equ gives a number a name and takes up no room. A comment runs from a semicolon to the end of the line. No space may follow a comma: the assembler, like Motorola's own, takes the first space after an instruction as the end of it and the rest of the line as a comment. An instruction must start at an even address; at an odd one the chip gives up with an address error, which an ST shows as a row of three bombs across the screen. So even is written after any bytes that might leave things odd. A number of more than one byte is stored big end first, the other way round from Intel's. GEMDOS may change d0, d1, d2, a0, a1 and a2 and hands the rest back as it found them, so whatever must last across a trap is kept in d3 or a3. There are no strings and no lists: a string is bytes at a label that run until a 0, and a list of three is three bytes in a row. The examples all sit inside the full program, just before msg, and are reached with bsr. To count, the digit to be written is a short string of its own in memory; one is added to its first byte each time round, and dbra, starting from 2, goes round three times. To greet, the address of the name comes in a3. To pick, a3 is set for big, and set again for small unless n is at least 10. To shout, every byte that is 97 or more, which is every small letter, has the bit worth 32 cleared where it lies, and that is all that separates a small letter from its capital; then the whole greeting is written. To multiply, mulu does it, and divu by ten parts the tens from the units, each of which is added to a 0 waiting in answer. To measure, the bytes are counted in d0 up to the 13 and the count is left there. To ask, request 10 reads a line, which can be rubbed out while it is typed: the first byte of buf says how many characters there is room for, GEMDOS writes in the second how many came, and a 0 is put after the last of them. To join, six bytes of one half are copied, and then the other half up to and including its 0. Nothing is 0. All of this runs on an Atari ST only; an Amiga or a Macintosh has the same chip and asks its own operating system in quite another way",
     "Hare": "statically typed, and compiled ahead of time to machine code through QBE, a small back end that is after most of the speed of LLVM in a small fraction of the code, with memory managed by hand",
     "Mojo": "statically typed, and compiled to machine code through MLIR and LLVM, ahead of time or at the moment of running, with memory freed by rules of ownership, as in Rust, and not by a garbage collector",
-    "Coconut": "dynamically typed, as Python is, and compiled to Python source rather than run itself: --run compiles hello.coco to hello.py, leaves it beside the file and runs it with the ordinary interpreter, so a program is as fast as the Python it became"
+    "Coconut": "dynamically typed, as Python is, and compiled to Python source rather than run itself: --run compiles hello.coco to hello.py, leaves it beside the file and runs it with the ordinary interpreter, so a program is as fast as the Python it became",
+    "C3": "statically typed, and compiled ahead of time to machine code through LLVM by a compiler written in C, with memory managed by hand, helped by a pool of temporary memory that is emptied all at once"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -2862,6 +2871,7 @@ c 'orld';</code></pre>
     "Hare": ["C"],
     "Mojo": ["Python", "Rust", "Swift", "C++", "Zig"],
     "Coconut": ["Python", "Haskell", "F#"],
+    "C3": ["C"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3199,7 +3209,8 @@ c 'orld';</code></pre>
     "68000 assembly": "; like this",
     "Hare": "// like this",
     "Mojo": "# like this",
-    "Coconut": "# like this"
+    "Coconut": "# like this",
+    "C3": "// like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3445,7 +3456,8 @@ c 'orld';</code></pre>
     "68000 assembly": "digit: dc.b \"0\",13,10,0\n\ncount:\n    moveq #2,d3\nagain:\n    addq.b #1,digit\n    pea digit\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    dbra d3,again\n    rts",
     "Hare": "for (let i = 1; i <= 3; i += 1) fmt::println(i)!;",
     "Mojo": "for i in range(1, 4): print(i)",
-    "Coconut": "range(1, 4) |> map$(print) |> consume"
+    "Coconut": "range(1, 4) |> map$(print) |> consume",
+    "C3": "for (int i = 1; i <= 3; i++) io::printn(i);"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3691,7 +3703,8 @@ c 'orld';</code></pre>
     "68000 assembly": "hello: dc.b \"hello \",0\n    even\n\ngreet:\n    pea hello\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    pea (a3)\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
     "Hare": "fn greet(name: str) void = fmt::printfln(\"hello {}\", name)!;",
     "Mojo": "def greet(name: String): print(\"hello\", name)",
-    "Coconut": "def greet(name) = print(\"hello\", name)"
+    "Coconut": "def greet(name) = print(\"hello\", name)",
+    "C3": "fn void greet(String name) => io::printfn(\"hello %s\", name);"
   };
   var keeps = {
     "Python": "n = 10",
@@ -3937,7 +3950,8 @@ c 'orld';</code></pre>
     "68000 assembly": "n equ 10",
     "Hare": "const n = 10;",
     "Mojo": "var n = 10",
-    "Coconut": "n = 10"
+    "Coconut": "n = 10",
+    "C3": "int n = 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4183,7 +4197,8 @@ c 'orld';</code></pre>
     "68000 assembly": "xs: dc.b 1,2,3",
     "Hare": "let xs = [1, 2, 3];",
     "Mojo": "var xs = [1, 2, 3]",
-    "Coconut": "xs = [1, 2, 3]"
+    "Coconut": "xs = [1, 2, 3]",
+    "C3": "int[3] xs = { 1, 2, 3 };"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4429,7 +4444,8 @@ c 'orld';</code></pre>
     "68000 assembly": "big: dc.b \"big\",13,10,0\nsmall: dc.b \"small\",13,10,0\n\npick:\n    lea big,a3\n    moveq #n,d0\n    cmp.w #10,d0\n    bge say\n    lea small,a3\nsay:\n    pea (a3)\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
     "Hare": "fmt::println(if (n > 9) \"big\" else \"small\")!;",
     "Mojo": "print(\"big\" if n > 9 else \"small\")",
-    "Coconut": "print(\"big\" if n > 9 else \"small\")"
+    "Coconut": "print(\"big\" if n > 9 else \"small\")",
+    "C3": "io::printn(n > 9 ? \"big\" : \"small\");"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -4675,7 +4691,8 @@ c 'orld';</code></pre>
     "68000 assembly": "shout:\n    lea msg,a0\nletter:\n    move.b (a0)+,d0\n    beq done\n    cmp.b #97,d0\n    blo letter\n    bclr #5,-1(a0)\n    bra letter\ndone:\n    pea msg\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
     "Hare": "fmt::println(ascii::strupper(\"hello world\")!)!;",
     "Mojo": "print(\"hello world\".upper())",
-    "Coconut": "\"hello world\" |> .upper() |> print"
+    "Coconut": "\"hello world\" |> .upper() |> print",
+    "C3": "io::printn(\"hello world\".to_upper_tcopy());"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -4921,7 +4938,8 @@ c 'orld';</code></pre>
     "68000 assembly": "answer: dc.b \"00\",13,10,0\n    even\n\nsum:\n    moveq #6,d0\n    mulu #7,d0\n    divu #10,d0\n    add.b d0,answer\n    swap d0\n    add.b d0,answer+1\n    pea answer\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
     "Hare": "fmt::println(6 * 7)!;",
     "Mojo": "print(6 * 7)",
-    "Coconut": "6 * 7 |> print"
+    "Coconut": "6 * 7 |> print",
+    "C3": "io::printn(6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5167,7 +5185,8 @@ c 'orld';</code></pre>
     "68000 assembly": "size:\n    lea msg,a0\n    moveq #-1,d0\non:\n    addq.l #1,d0\n    cmp.b #13,(a0)+\n    bne on\n    rts",
     "Hare": "fmt::println(len(\"hello world\"))!;",
     "Mojo": "print(len(\"hello world\"))",
-    "Coconut": "\"hello world\" |> len |> print"
+    "Coconut": "\"hello world\" |> len |> print",
+    "C3": "io::printn(\"hello world\".len);"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5413,7 +5432,8 @@ c 'orld';</code></pre>
     "68000 assembly": "cconrs equ 10\n\nbuf: dc.b 30,0\nname: ds.b 32\nreply: dc.b 13,10,\"hello \",0\n    even\n\nask:\n    pea buf\n    move.w #cconrs,-(sp)\n    trap #1\n    addq.l #6,sp\n    moveq #0,d0\n    move.b buf+1,d0\n    lea name,a3\n    clr.b (a3,d0.w)\n    pea reply\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    pea (a3)\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
     "Hare": "const name = bufio::read_line(os::stdin)! as []u8; fmt::printfln(\"hello {}\", strings::fromutf8(name)!)!;",
     "Mojo": "print(\"hello\", input())",
-    "Coconut": "input() |> (\"hello \" + .) |> print"
+    "Coconut": "input() |> (\"hello \" + .) |> print",
+    "C3": "io::printfn(\"hello %s\", io::treadline()!!);"
   };
   var nones = {
     "Python": "None",
@@ -5659,7 +5679,8 @@ c 'orld';</code></pre>
     "68000 assembly": "0",
     "Hare": "void",
     "Mojo": "None",
-    "Coconut": "None"
+    "Coconut": "None",
+    "C3": "null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -5905,7 +5926,8 @@ c 'orld';</code></pre>
     "68000 assembly": "left: dc.b \"hello \"\nright: dc.b \"world\",13,10,0\nboth: ds.b 14\n\njoin:\n    lea left,a0\n    lea both,a1\n    moveq #5,d0\nfirst:\n    move.b (a0)+,(a1)+\n    dbra d0,first\n    lea right,a0\nsecond:\n    move.b (a0)+,(a1)+\n    bne second\n    pea both\n    move.w #cconws,-(sp)\n    trap #1\n    addq.l #6,sp\n    rts",
     "Hare": "fmt::println(strings::concat(\"hello \", \"world\")!)!;",
     "Mojo": "print(\"hello \" + \"world\")",
-    "Coconut": "\"hello \" + \"world\" |> print"
+    "Coconut": "\"hello \" + \"world\" |> print",
+    "C3": "io::printn(\"hello \" +++ \"world\");"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6114,7 +6136,8 @@ c 'orld';</code></pre>
     "68000 assembly": "Motorola_68000",
     "Hare": "https://harelang.org/",
     "Mojo": "Mojo_(programming_language)",
-    "Coconut": "https://coconut-lang.org/"
+    "Coconut": "https://coconut-lang.org/",
+    "C3": "https://c3-lang.org/"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
