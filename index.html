@@ -947,7 +947,8 @@ c 'orld';</code></pre>
     ["FreeBASIC", "Print \"hello world\""],
     ["PureBasic", "PrintN(\"hello world\")"],
     ["Blitz BASIC", "Print \"hello world\""],
-    ["AMOS", "Print \"hello world\""]
+    ["AMOS", "Print \"hello world\""],
+    ["BBC BASIC", "PRINT \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1349,7 +1350,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "fbc hello.bas && ./hello",
     "PureBasic": "pbcompiler hello.pb",
     "Blitz BASIC": "blitzcc hello.bb",
-    "AMOS": "# load hello.amos in the AMOS editor on an Amiga and press F1"
+    "AMOS": "# load hello.amos in the AMOS editor on an Amiga and press F1",
+    "BBC BASIC": "sbrandy -quit hello.bas"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1575,7 +1577,8 @@ c 'orld';</code></pre>
     "FreeBASIC": 2004,
     "PureBasic": 1998,
     "Blitz BASIC": 1990,
-    "AMOS": 1990
+    "AMOS": 1990,
+    "BBC BASIC": 1981
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1909,7 +1912,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "Andre Victor, a Brazilian programmer known as v1ctor among the people who still wrote QuickBASIC. Microsoft had left that language behind with DOS, and in 2004 he began a free compiler that would take its programs and build them for the machines of the day. He wrote the first of it in Visual Basic for DOS, and within the year the compiler was written in FreeBASIC and compiling itself. Others joined him early, and a small group of volunteers has kept it since he stepped back",
     "PureBasic": "Frédéric Laboureur, a French programmer known to its users as Fred. He had been writing for the Amiga in Blitz Basic and ran up against what it could do, and in 1998 he put out a compiler of his own for that machine. A version for Windows followed in 2000, and ones for Linux and the Mac after it. He sells it through his company, Fantaisie Software, where a handful of people work on it with him",
     "Blitz BASIC": "Mark Sibly, a New Zealand programmer. He wrote the first Blitz BASIC for the Amiga, and it was put on sale in 1990 by Memory and Storage Technology, an Australian firm. Blitz Basic 2 followed in 1993 from Acid Software, the New Zealand games house he wrote for. In 2000 he began again on the PC under a company of his own in Auckland, Blitz Research, with Blitz Basic and then Blitz3D, BlitzPlus and BlitzMax. The Monkey languages came after them from 2011, and in 2014 and 2015 he gave the source of all three away. He died in 2024",
-    "AMOS": "François Lionet, a French programmer. With Constantin Sotiropoulos he had written STOS, a BASIC for making games on the Atari ST, which Mandarin Software brought out in Britain in 1988. AMOS was the same idea done again for the Amiga, and Mandarin, an arm of the magazine publisher Europress, put it on sale in 1990. A compiler followed in 1991, a cut-down Easy AMOS for beginners in 1992 and AMOS Professional the same year. Lionet went on to found Clickteam with Yves Lamoureux and to make Klik & Play, in which a game is put together without typing, and the source of AMOS was later given away"
+    "AMOS": "François Lionet, a French programmer. With Constantin Sotiropoulos he had written STOS, a BASIC for making games on the Atari ST, which Mandarin Software brought out in Britain in 1988. AMOS was the same idea done again for the Amiga, and Mandarin, an arm of the magazine publisher Europress, put it on sale in 1990. A compiler followed in 1991, a cut-down Easy AMOS for beginners in 1992 and AMOS Professional the same year. Lionet went on to found Clickteam with Yves Lamoureux and to make Klik & Play, in which a game is put together without typing, and the source of AMOS was later given away",
+    "BBC BASIC": "Sophie Wilson, a British computer scientist at Acorn Computers in Cambridge. She had written the BASIC of the Acorn Atom, and when the BBC chose Acorn's next machine in 1981 for its Computer Literacy Project she wrote a new one to the broadcaster's specification, fitted into a ROM of 16 kilobytes. She went on to design the instruction set of the ARM processor, and in 1987 wrote BBC BASIC V for the Archimedes, the first computer built around it. Richard Russell, a BBC engineer who had helped draw up the specification, carried the language to the Z80 and the IBM PC, and later wrote BBC BASIC for Windows and BBC BASIC for SDL 2.0, which he still keeps"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2180,7 +2184,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "QuickBASIC carried forward and then let grow. Print, Dim, For and Next are as they were, a line needs no number and no semicolon, and capital and small letters are the same. In its own dialect every variable must be declared and a function says what it hands back. To the old language it adds what C has: pointers, unsigned and 64-bit numbers, a preprocessor, assembly written in among the lines, and later types with methods, operators given new meanings, namespaces and inheritance. Three dialects are chosen on the command line, fb for the language as it now is, qb for old programs and fblite for something between. The program begins at the top of the file with no main to write",
     "PureBasic": "a BASIC kept small and close to the machine. A block is closed by a word of its own, EndIf, EndProcedure, Next, and a colon puts two statements on one line. A type is a letter after a dot, so name.s is a string, n.i an integer and x.f a float, and a variable left bare is an integer. A constant begins with # and a pointer with *. Assembly can be written in among the lines. What makes it more than a small language is what comes with it: well over a thousand commands for windows and buttons, drawing, sound, networks, databases and 3D, all there without a library to fetch. Text is not written until a console has been opened, which is what the full program shows",
     "Blitz BASIC": "a BASIC made for writing games, and quick ones. Print, For and Next are as in any BASIC, a line needs no number, and a semicolon begins a comment. A name ends in a sign that says what it holds, $ for a string and # for a number with a fraction, and a bare name is a whole number. The Amiga version could push the operating system aside and take the whole machine, which it called Blitz mode, and it had commands for the machine's sprites, its blitter and its copper. The PC versions put pictures, sound, the keyboard and the joystick a command away, and Blitz3D did the same for a 3D world, so that a cube could be made, lit and turned in a dozen lines. A record is a Type with Fields, and every one made with New goes on a list that For Each walks",
-    "AMOS": "a BASIC for making games on the Amiga without first learning the machine. A line needs no number, a colon puts two statements on one line, and an apostrophe at the start of a line begins a comment. The editor tidies what is typed, so a keyword comes out with a capital letter and a name all in capitals whatever the programmer wrote. A name ending in $ holds a string, one ending in # a number with a fraction, and a bare name a whole number. A procedure takes what it is given in square brackets and ends with End Proc. What it was bought for is the rest: several hundred commands for sprites, for bobs, which are pictures drawn by the blitter, for screens that scroll and slide over one another, for music and sampled sound, and a second small language inside it, AMAL, that moves things about the screen while the BASIC gets on with something else"
+    "AMOS": "a BASIC for making games on the Amiga without first learning the machine. A line needs no number, a colon puts two statements on one line, and an apostrophe at the start of a line begins a comment. The editor tidies what is typed, so a keyword comes out with a capital letter and a name all in capitals whatever the programmer wrote. A name ending in $ holds a string, one ending in # a number with a fraction, and a bare name a whole number. A procedure takes what it is given in square brackets and ends with End Proc. What it was bought for is the rest: several hundred commands for sprites, for bobs, which are pictures drawn by the blitter, for screens that scroll and slide over one another, for music and sampled sound, and a second small language inside it, AMAL, that moves things about the screen while the BASIC gets on with something else",
+    "BBC BASIC": "a BASIC with structure, at a time when most home computers had none. A procedure has a name, takes what it is given and keeps variables of its own with LOCAL, so a program can be built from DEF PROC and DEF FN in place of GOSUB and a line number. REPEAT and UNTIL make a loop, and BBC BASIC V added WHILE, CASE and an IF that runs over several lines. Keywords are in capitals, and a name may be as long as the programmer likes. A name ending in % holds a whole number, one ending in $ a string, and a bare name a number with a fraction. ? and ! read and write memory directly, and assembly can be written between square brackets in the middle of a program, for the 6502 at first and for ARM after. On the BBC Micro every line carried a number, and the later versions let them go, as the examples here do"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2451,7 +2456,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "games and small tools by hobbyists, most of them people who learned on QBasic and wanted to go on in a language they knew. Its graphics library draws with the old SCREEN, PSET and LINE in a window on a modern machine, so a program from 1990 can often be built with little changed. It ships with headers for a great many C libraries, among them SDL, OpenGL, GTK and the Windows API, and can call them directly. The compiler is its own largest program",
     "PureBasic": "small Windows tools, utilities and games, mostly by people working alone. A program it builds is one file of machine code, often only a few kilobytes, that needs nothing installed beside it, and that is much of why it is chosen. The same source can be built for Windows, Linux and the Mac with the windows of each. Its own editor and debugger are written in it",
     "Blitz BASIC": "games, which is what it was sold for. Acid Software's Skidmarks and Super Skidmarks on the Amiga were written in Blitz Basic 2, and so was Total Wormage, the entry Andy Davidson sent to a magazine competition, which Team17 took up and published in 1995 as Worms. On the PC, Platypus, a shooting game made of modelling clay, was written in it, and SCP: Containment Breach, a horror game of 2012, in Blitz3D. A good many people who later made games for a living wrote their first one in it",
-    "AMOS": "games, a few of them sold in shops and a great many given away. Scorched Tanks, Jetstrike and Valhalla and the Lord of Infinity, an adventure that spoke its lines aloud, were written in it. Most of what was made went out on the public domain and licenceware disks of the early 1990s and on the cover disks of Amiga magazines, which printed lessons in it month after month. Teachers wrote classroom programs in it, and for many people who had an Amiga at home it was the first language they wrote anything in"
+    "AMOS": "games, a few of them sold in shops and a great many given away. Scorched Tanks, Jetstrike and Valhalla and the Lord of Infinity, an adventure that spoke its lines aloud, were written in it. Most of what was made went out on the public domain and licenceware disks of the early 1990s and on the cover disks of Amiga magazines, which printed lessons in it month after month. Teachers wrote classroom programs in it, and for many people who had an Amiga at home it was the first language they wrote anything in",
+    "BBC BASIC": "the programs of British schools in the 1980s, where the BBC Micro stood in most classrooms. Granny's Garden, the adventure a generation of children met there, was written in it, and so were thousands of programs typed in from magazines and the listings that went with the BBC's television series. Sophie Wilson wrote the first simulator of the ARM instruction set in it, on a BBC Micro, before any chip had been made. On RISC OS whole desktop applications have been written in it, since it comes in the ROM of the machine and is fast for an interpreter"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2722,7 +2728,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "free and BASIC run together. It is free in both senses: the compiler is under the GNU General Public License, and the library that goes into every program it builds is under terms that let the program be sold. The command is fbc, a program ends in .bas and a header in .bi",
     "PureBasic": "pure and BASIC run together. It is sold, not given away, and the licence is bought once: every later version has been free to those who hold one. The compiler's command is pbcompiler, a program ends in .pb and a file to be included in .pbi. A sibling, SpiderBasic, turns much the same language into JavaScript for the browser",
     "Blitz BASIC": "blitz, the German word for lightning, a fitting name for a compiler sold on its speed, and a near neighbour of blit, the copying of a picture on to the screen that games of the time were built on. The spelling changed with the version: Blitz BASIC, Blitz Basic 2, BlitzBasic, and then Blitz3D, BlitzPlus and BlitzMax. On the PC a program ends in .bb and the compiler is blitzcc",
-    "AMOS": "amos, a name made to sit beside STOS, its elder on the Atari ST, with the Amiga's first letters where the ST's had been. It is always written in capitals. The versions were AMOS, which its users came to call AMOS the Creator after the words on the box, Easy AMOS and AMOS Professional. A program is kept as tokens, not as text, in a file ending in .AMOS"
+    "AMOS": "amos, a name made to sit beside STOS, its elder on the Atari ST, with the Amiga's first letters where the ST's had been. It is always written in capitals. The versions were AMOS, which its users came to call AMOS the Creator after the words on the box, Easy AMOS and AMOS Professional. A program is kept as tokens, not as text, in a file ending in .AMOS",
+    "BBC BASIC": "the British Broadcasting Corporation, which wanted a computer to go with its television series The Computer Programme and put its name to the machine and to the BASIC inside it. The versions are numbered in Roman numerals, from BASIC I in the first machines to BASIC V and VI on the Archimedes. Brandy, a free interpreter for the same language, is named for Basic V. A program is kept as tokens, though the later interpreters will also load one as plain text, in a file ending in .bbc or .bas"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2993,7 +3000,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "statically typed, with the types written out, and strings that grow as needed and are freed for the programmer, though memory asked for by hand must be given back by hand. It is compiled ahead of time to machine code for Windows, Linux and DOS. The compiler first wrote assembly for the GNU assembler and can now write C for GCC instead, which is how it reaches processors other than Intel's. fbc hello.bas makes a program called hello, and ./hello runs it",
     "PureBasic": "statically typed, with the type given by a suffix or taken to be an integer, and with no garbage collector: strings are looked after for the programmer, and memory asked for by hand is given back by hand. It is compiled ahead of time to machine code. For years the compiler wrote assembly for the flat assembler, and since version 6 it can write C instead, which took it to ARM. pbcompiler hello.pb builds the program and runs it at once",
     "Blitz BASIC": "statically typed, with the type read off the sign at the end of a name, and no garbage collector until BlitzMax: a string is looked after for the programmer, and a record made with New stays until it is removed with Delete. It is compiled to machine code, for the 68000 on the Amiga and for Intel's processors on Windows, and the examples here are in the PC dialect of Blitz3D and BlitzPlus. blitzcc hello.bb compiles the file and runs it at once",
-    "AMOS": "typed by the name of the variable, with $ marking a string and # a number with a fraction, and with the strings looked after for the programmer. It is interpreted: the editor turns each line into tokens as it is typed, and F1 runs the program from there. The AMOS Compiler, sold apart from it, turns a program into 68000 machine code that runs without AMOS on the disk. There is no command line to it at all, and the program prints on a screen of its own, not in a shell window"
+    "AMOS": "typed by the name of the variable, with $ marking a string and # a number with a fraction, and with the strings looked after for the programmer. It is interpreted: the editor turns each line into tokens as it is typed, and F1 runs the program from there. The AMOS Compiler, sold apart from it, turns a program into 68000 machine code that runs without AMOS on the disk. There is no command line to it at all, and the program prints on a screen of its own, not in a shell window",
+    "BBC BASIC": "typed by the name of the variable, with % marking a whole number and $ a string, and with the strings looked after for the programmer. It is interpreted, and known for doing so quickly: each keyword is kept as a single token, and the whole-number variables A% to Z% have fixed places in memory. On the BBC Micro a program was typed at the prompt and started with RUN. sbrandy -quit hello.bas runs the file in Matrix Brandy, a free interpreter for BBC BASIC V and VI, and leaves when it is done"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -3099,6 +3107,7 @@ c 'orld';</code></pre>
     "PureBasic": ["BASIC", "Blitz BASIC"],
     "Blitz BASIC": ["BASIC"],
     "AMOS": ["BASIC"],
+    "BBC BASIC": ["BASIC"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3461,7 +3470,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "' like this",
     "PureBasic": "; like this",
     "Blitz BASIC": "; like this",
-    "AMOS": "' like this"
+    "AMOS": "' like this",
+    "BBC BASIC": "REM like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3732,7 +3742,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "For i As Integer = 1 To 3\n  Print i\nNext",
     "PureBasic": "For i = 1 To 3\n  PrintN(Str(i))\nNext",
     "Blitz BASIC": "For i = 1 To 3\n  Print i\nNext",
-    "AMOS": "For I=1 To 3\n  Print I\nNext I"
+    "AMOS": "For I=1 To 3\n  Print I\nNext I",
+    "BBC BASIC": "FOR I% = 1 TO 3\n  PRINT I%\nNEXT"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -4003,7 +4014,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "Sub greet(who As String)\n  Print \"hello \" & who\nEnd Sub",
     "PureBasic": "Procedure greet(name.s)\n  PrintN(\"hello \" + name)\nEndProcedure",
     "Blitz BASIC": "Function greet(name$)\n  Print \"hello \" + name$\nEnd Function",
-    "AMOS": "Procedure GREET[NAME$]\n  Print \"hello \"+NAME$\nEnd Proc"
+    "AMOS": "Procedure GREET[NAME$]\n  Print \"hello \"+NAME$\nEnd Proc",
+    "BBC BASIC": "DEF PROCgreet(name$)\n  PRINT \"hello \";name$\nENDPROC"
   };
   var keeps = {
     "Python": "n = 10",
@@ -4274,7 +4286,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "Dim n As Integer = 10",
     "PureBasic": "n = 10",
     "Blitz BASIC": "n = 10",
-    "AMOS": "N=10"
+    "AMOS": "N=10",
+    "BBC BASIC": "n% = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4545,7 +4558,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "Dim xs(0 To 2) As Integer = {1, 2, 3}",
     "PureBasic": "Dim xs(2)\nxs(0) = 1 : xs(1) = 2 : xs(2) = 3",
     "Blitz BASIC": "Dim xs(2)\nxs(0) = 1 : xs(1) = 2 : xs(2) = 3",
-    "AMOS": "Dim XS(2)\nXS(0)=1 : XS(1)=2 : XS(2)=3"
+    "AMOS": "Dim XS(2)\nXS(0)=1 : XS(1)=2 : XS(2)=3",
+    "BBC BASIC": "DIM xs%(2)\nxs%(0) = 1 : xs%(1) = 2 : xs%(2) = 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4816,7 +4830,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "If n > 9 Then Print \"big\" Else Print \"small\"",
     "PureBasic": "If n > 9\n  PrintN(\"big\")\nElse\n  PrintN(\"small\")\nEndIf",
     "Blitz BASIC": "If n > 9 Then Print \"big\" Else Print \"small\"",
-    "AMOS": "If N>9 Then Print \"big\" Else Print \"small\""
+    "AMOS": "If N>9 Then Print \"big\" Else Print \"small\"",
+    "BBC BASIC": "IF n% > 9 THEN PRINT \"big\" ELSE PRINT \"small\""
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -5087,7 +5102,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "Print UCase(\"hello world\")",
     "PureBasic": "PrintN(UCase(\"hello world\"))",
     "Blitz BASIC": "Print Upper$(\"hello world\")",
-    "AMOS": "Print Upper$(\"hello world\")"
+    "AMOS": "Print Upper$(\"hello world\")",
+    "BBC BASIC": "A$ = \"hello world\"\nFOR I% = 1 TO LEN A$\n  C% = ASC MID$(A$, I%)\n  IF C% > 96 AND C% < 123 THEN C% = C% - 32\n  VDU C%\nNEXT\nPRINT"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -5358,7 +5374,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "Print 6 * 7",
     "PureBasic": "PrintN(Str(6 * 7))",
     "Blitz BASIC": "Print 6 * 7",
-    "AMOS": "Print 6*7"
+    "AMOS": "Print 6*7",
+    "BBC BASIC": "PRINT 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5629,7 +5646,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "Print Len(\"hello world\")",
     "PureBasic": "PrintN(Str(Len(\"hello world\")))",
     "Blitz BASIC": "Print Len(\"hello world\")",
-    "AMOS": "Print Len(\"hello world\")"
+    "AMOS": "Print Len(\"hello world\")",
+    "BBC BASIC": "PRINT LEN \"hello world\""
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5900,7 +5918,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "Dim who As String\nLine Input who\nPrint \"hello \" & who",
     "PureBasic": "PrintN(\"hello \" + Input())",
     "Blitz BASIC": "Print \"hello \" + Input$()",
-    "AMOS": "Input NAME$\nPrint \"hello \"+NAME$"
+    "AMOS": "Input NAME$\nPrint \"hello \"+NAME$",
+    "BBC BASIC": "INPUT name$\nPRINT \"hello \";name$"
   };
   var nones = {
     "Python": "None",
@@ -6171,7 +6190,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "0",
     "PureBasic": "#Null",
     "Blitz BASIC": "Null",
-    "AMOS": "\"\""
+    "AMOS": "\"\"",
+    "BBC BASIC": "\"\""
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -6442,7 +6462,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "Print \"hello \" & \"world\"",
     "PureBasic": "PrintN(\"hello \" + \"world\")",
     "Blitz BASIC": "Print \"hello \" + \"world\"",
-    "AMOS": "Print \"hello \"+\"world\""
+    "AMOS": "Print \"hello \"+\"world\"",
+    "BBC BASIC": "PRINT \"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6676,7 +6697,8 @@ c 'orld';</code></pre>
     "FreeBASIC": "FreeBASIC",
     "PureBasic": "PureBasic",
     "Blitz BASIC": "Blitz_BASIC",
-    "AMOS": "AMOS_(programming_language)"
+    "AMOS": "AMOS_(programming_language)",
+    "BBC BASIC": "BBC_BASIC"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
