@@ -942,7 +942,8 @@ c 'orld';</code></pre>
     ["Kawa", "(display \"hello world\")"],
     ["Golo", "println(\"hello world\")"],
     ["BeanShell", "print(\"hello world\");"],
-    ["Ring", "see \"hello world\""]
+    ["Ring", "see \"hello world\""],
+    ["Seed7", "writeln(\"hello world\");"]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1071,7 +1072,8 @@ c 'orld';</code></pre>
     "Genie": "init\n    print \"hello world\"",
     "Xtend": "class Hello {\n    def static void main(String[] args) {\n        println(\"hello world\")\n    }\n}",
     "Frege": "module Hello where\n\nmain = println \"hello world\"",
-    "Golo": "module hello\n\nfunction main = |args| {\n  println(\"hello world\")\n}"
+    "Golo": "module hello\n\nfunction main = |args| {\n  println(\"hello world\")\n}",
+    "Seed7": "$ include \"seed7_05.s7i\";\n\nconst proc: main is func\n  begin\n    writeln(\"hello world\");\n  end func;"
   };
   var runs = {
     "Python": "python3 hello.py",
@@ -1337,7 +1339,8 @@ c 'orld';</code></pre>
     "Kawa": "kawa hello.scm",
     "Golo": "golo golo --files hello.golo",
     "BeanShell": "java bsh.Interpreter hello.bsh",
-    "Ring": "ring hello.ring"
+    "Ring": "ring hello.ring",
+    "Seed7": "s7 hello.sd7"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1558,7 +1561,8 @@ c 'orld';</code></pre>
     "Kawa": 1996,
     "Golo": 2012,
     "BeanShell": 1999,
-    "Ring": 2016
+    "Ring": 2016,
+    "Seed7": 2005
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1887,7 +1891,8 @@ c 'orld';</code></pre>
     "Kawa": "Per Bothner, at Cygnus Support in California, a firm that sold help with free software. In 1996, when the Java virtual machine was a year old, he started from a small interpreter of the same name that R. Alexander Milowski had written, and rewrote it as a compiler. It became a part of the GNU project, and Bothner has kept it ever since",
     "Golo": "Julien Ponge, who teaches and does research at INSA Lyon, an engineering school in France, with students and colleagues at its CITI laboratory. Java 7 had just given the virtual machine invokedynamic, an instruction made for languages that decide what to call as the program runs, and he wanted a small language built on it from the start that a student could read through. Work began in 2012 and it was shown to everyone in March 2013. It went to the Eclipse Foundation in 2015, and Yannick Loiseau and Philippe Charri\u00e8re did much of what came after",
     "BeanShell": "Pat Niemeyer, a programmer in St. Louis who also wrote Learning Java, a book many people learned the language from. In the late 1990s Java had just been given reflection, the means for a running program to look inside its own classes, and he saw that an interpreter for Java could be built on it in very little code. He gave it away as free software and kept it himself for years. In 2005 it was put forward as JSR 274 to become a standard part of Java, and the vote passed, but the work was never finished. Others have kept it since",
-    "Ring": "Mahmoud Samir Fayed, who had spent years on PWCT, Programming Without Coding Technology, a tool in which a program is put together from steps chosen on the screen and is never typed. He made a small language called Supernova in 2009, and in September 2013 he began on Ring, wanting a language small and bendable enough to write the next PWCT in. The first version came out on 25 January 2016 as free software, and a group of the people who use it have added to it since"
+    "Ring": "Mahmoud Samir Fayed, who had spent years on PWCT, Programming Without Coding Technology, a tool in which a program is put together from steps chosen on the screen and is never typed. He made a small language called Supernova in 2009, and in September 2013 he began on Ring, wanting a language small and bendable enough to write the next PWCT in. The first version came out on 25 January 2016 as free software, and a group of the people who use it have added to it since",
+    "Seed7": "Thomas Mertes, an Austrian programmer. He set out an extensible language called MASTER in his diploma thesis in 1984 and his doctoral thesis in 1986, both at the Vienna University of Technology, and began an interpreter for it in 1989. The work went on for years beside his job, and in 2005 he gave it to everyone as free software under the name Seed7. He has written nearly all of it himself and still puts out new versions"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2153,7 +2158,8 @@ c 'orld';</code></pre>
     "Kawa": "Scheme on the Java virtual machine, and among the first languages other than Java to be put there. It does not interpret: each function is compiled to bytecode, whether it comes from a file or is typed at the prompt, so it runs about as fast as Java does. A type may be written after a name and two colons, as in x ::int, and where types are given the compiler uses them to leave out the checks a dynamic language pays for. A colon reaches into Java, so that (str:length) calls a method and (java.util.Date) makes an object, and #!null is Java's null. It follows the R7RS standard, with whole continuations the one large thing left short",
     "Golo": "a small dynamic language for the Java virtual machine, made to try out invokedynamic and to be taken apart by people learning how such a language is built. Nearly every call in it goes through that one instruction, so the machine can speed up dynamic code much as it does Java's. A function is a value written between bars, as in |x| -> x + 1. A method is called with a colon, as in name: length(), and ?: steps past a value that is missing. There are no classes: data is kept in structs and unions, and an augmentation adds methods to a type that is already there, java.lang.String among them. A function can be wrapped by a decorator, as in Python. A file is a module, and the program starts at its main function, as the full program shows",
     "BeanShell": "Java that is run a line at a time, with no compiling and no class to wrap things in. Ordinary Java statements work as they are, and then the rules are loosened: a name needs no type, so n = 10 is enough, and a function can stand on its own outside any class. A name that was never set is void, which is not the same as null. A function that ends in return this hands back its own variables and inner functions as an object, which is how things are built without classes, much as in JavaScript. Such an object can stand in for a Java interface, so a few lines of script can answer a button. The whole interpreter is one small jar that sits inside another program",
-    "Ring": "a small language made to be put inside other programs and to have little languages of one's own made in it. see writes and give reads. A statement needs no semicolon and no line of its own, so several can sit on one line with only spaces between them. A block may be closed three ways, with ok and next, with end, or with braces, and the keywords themselves can be given other names, so a program can be written in another tongue. A list counts from 1. The program begins at the top of the file with no main to write, and its functions come after the code that calls them. Braces after an object open it, so that the names inside are its own, which is how the little languages are made"
+    "Ring": "a small language made to be put inside other programs and to have little languages of one's own made in it. see writes and give reads. A statement needs no semicolon and no line of its own, so several can sit on one line with only spaces between them. A block may be closed three ways, with ok and next, with end, or with braces, and the keywords themselves can be given other names, so a program can be written in another tongue. A list counts from 1. The program begins at the top of the file with no main to write, and its functions come after the code that calls them. Braces after an object open it, so that the names inside are its own, which is how the little languages are made",
+    "Seed7": "a language in the line of Pascal and Ada in which the statements are not built in. for, while and if are set out in a library, each with its syntax and its meaning, and a programmer can add a statement or an operator of their own the same way. That is why a program begins by including seed7_05.s7i, which holds the language as it was fixed in 2005. Everything is declared alike: const proc: main is func says that main is a constant whose type is proc and whose value is a function. A block is closed by end and the word that opened it, end func or end for. A type is a value while the program is compiled, so a function can take one and hand one back, and that is how templates are made. The full program shows the include and main"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2419,7 +2425,8 @@ c 'orld';</code></pre>
     "Kawa": "MIT App Inventor, where the blocks a beginner snaps together to make an Android app are turned into Kawa and compiled by it, so that millions of small apps have passed through it unseen. Its compiler has carried other languages too: Qexo, an XQuery, and JEmacs, an Emacs with its Lisp, were both built on it. Elsewhere it is used to script large Java programs from the inside",
     "Golo": "classrooms and research, which is what it was made for: students at INSA Lyon have used it to study how a language is put together, and papers on invokedynamic and on dynamic languages have been written around it. Philippe Charri\u00e8re used it to script small devices and web servers and wrote a good deal about doing so. It was never meant for large programs, and few have been written in it. The Eclipse Foundation has since put the project in its archive",
     "BeanShell": "other programs, as the language they are scripted in. jEdit, a programmer's editor, has its macros written in it, and Apache JMeter lets a tester put a piece of it in the middle of a load test. OpenOffice and LibreOffice take it for macros, ImageJ for working on pictures, and Apache Ant for steps in a build. Java debuggers and application servers have used it as the prompt where a line is tried out. Since Java got a prompt of its own, jshell, in 2017, and Groovy did the same work with more to it, fewer new programs pick it up",
-    "Ring": "PWCT 2, the new version of its maker's visual programming tool, which is written in it and is what it was made for. Its own tools are written in it too: an editor, Ring Notepad, and a designer for laying out windows, both built on Qt. It comes with libraries for windows, games, web pages and databases, and most of what has been written in it is small programs and games by the people learning it. In February 2018 it came 45th on the TIOBE index of languages people search for, its first time in the top fifty, and it has been lower since"
+    "Ring": "PWCT 2, the new version of its maker's visual programming tool, which is written in it and is what it was made for. Its own tools are written in it too: an editor, Ring Notepad, and a designer for laying out windows, both built on Qt. It comes with libraries for windows, games, web pages and databases, and most of what has been written in it is small programs and games by the people learning it. In February 2018 it came 45th on the TIOBE index of languages people search for, its first time in the top fifty, and it has been lower since",
+    "Seed7": "its own tools first. The compiler, s7c, is written in it and turns a program into C. With it come several hundred programs and libraries by the same hand: bas7, which runs old BASIC programs, make7, a make, a small web server called Comanche, a file manager for FTP, and games such as Panic, Planets and Mahjong. The libraries read pictures, archives and databases and speak the protocols of the web without calling on outside code. Few programs of note have been written in it by anyone else"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2685,7 +2692,8 @@ c 'orld';</code></pre>
     "Kawa": "kawa, the Polish word for coffee, which was Milowski's choice and a play on Java. The command is kawa, which gives a prompt when it is handed no file. Its files end in .scm, as other Scheme files do",
     "Golo": "golo, a name its makers have not said much about. Under the Eclipse Foundation it is Eclipse Golo. One command, golo, does everything, each job under a word of its own: golo golo runs a file, golo compile makes class files, golo new starts a project. Its files end in .golo",
     "BeanShell": "bean shell, a shell for JavaBeans, which were the parts Java programs were to be snapped together from when it was made. It is written bsh for short, and that is the name of its Java package. There is no command of its own unless one is set up: the interpreter is a Java class, bsh.Interpreter, started by java. Its files end in .bsh",
-    "Ring": "ring, the plain English word. The command that runs it is ring, and its files end in .ring. The names of what is built on it begin the same way: RingQt for windows and RingAllegro for games"
+    "Ring": "ring, the plain English word. The command that runs it is ring, and its files end in .ring. The names of what is built on it begin the same way: RingQt for windows and RingAllegro for games",
+    "Seed7": "seed7, a name the project does not much explain. It was MASTER in the theses and HAL while the interpreter was first being written. The interpreter is s7 and the compiler s7c. A program ends in .sd7 and a library in .s7i, for Seed7 include"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2951,7 +2959,8 @@ c 'orld';</code></pre>
     "Kawa": "dynamically typed, with types that may be declared where speed or a Java method calls for them. It has first-class functions, hygienic macros, tail calls when asked for, classes that are Java classes, and numbers that run from small integers through exact fractions to quantities with units. It is compiled to bytecode for the Java virtual machine, in memory or to class files, and memory is kept by its garbage collector. kawa hello.scm compiles the file and runs it",
     "Golo": "dynamically typed, with no types written anywhere. It has closures, structs, unions, augmentations, decorators, macros, pattern-like match expressions, and collections written as list[1, 2, 3] or map[[\"a\", 1]]. It is compiled to bytecode for the Java virtual machine, where it can call any Java class and memory is kept by the garbage collector. golo golo --files hello.golo compiles the file in memory and runs it",
     "BeanShell": "dynamically typed where no type is written and checked as Java would where one is, so int n = 10 and n = 10 may sit side by side. It has Java's statements and operators, loose functions, closures made from a function's own scope, scripted objects, and any Java class by its name, with java.util, java.io and a few more packages imported from the start. It is interpreted straight from the text by a program that runs on the Java virtual machine, and memory is kept by its garbage collector. java bsh.Interpreter hello.bsh runs the file",
-    "Ring": "dynamically typed, with numbers, strings, lists and objects, and a value changed from number to string or back where the two meet, the first one deciding which. It has functions, classes with inheritance, packages, lists that hold anything, and no difference between capital and small letters in a name. It is compiled to bytecode for a small virtual machine of its own, written in C, and the memory is looked after for the programmer. ring hello.ring compiles the file in memory and runs it"
+    "Ring": "dynamically typed, with numbers, strings, lists and objects, and a value changed from number to string or back where the two meet, the first one deciding which. It has functions, classes with inheritance, packages, lists that hold anything, and no difference between capital and small letters in a name. It is compiled to bytecode for a small virtual machine of its own, written in C, and the memory is looked after for the programmer. ring hello.ring compiles the file in memory and runs it",
+    "Seed7": "statically and strictly typed, with every type written out and nothing converted unless the program asks. It has functions and operators that share a name and are told apart by their types, interfaces with the choice of function made as the program runs, exceptions, integers of any size, and arrays, sets and hashes. There is no garbage collector in the usual sense: a value is freed when the variable that holds it goes away. s7 hello.sd7 interprets the file, and s7c hello compiles it by way of C to machine code"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -3052,6 +3061,7 @@ c 'orld';</code></pre>
     "Golo": ["Java", "Python"],
     "BeanShell": ["Java", "JavaScript", "Perl"],
     "Ring": ["Lua", "Python", "Ruby", "C", "C#", "BASIC"],
+    "Seed7": ["Pascal", "Modula-2", "Ada", "ALGOL 68", "C", "C++", "Java"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3409,7 +3419,8 @@ c 'orld';</code></pre>
     "Kawa": "; like this",
     "Golo": "# like this",
     "BeanShell": "// like this",
-    "Ring": "# like this"
+    "Ring": "# like this",
+    "Seed7": "# like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3675,7 +3686,8 @@ c 'orld';</code></pre>
     "Kawa": "(do ((i 1 (+ i 1))) ((> i 3)) (display i) (newline))",
     "Golo": "foreach i in range(1, 4) {\n  println(i)\n}",
     "BeanShell": "for (i = 1; i <= 3; i++) {\n  print(i);\n}",
-    "Ring": "for i = 1 to 3\n    see \"\" + i + nl\nnext"
+    "Ring": "for i = 1 to 3\n    see \"\" + i + nl\nnext",
+    "Seed7": "for i range 1 to 3 do\n  writeln(i);\nend for;"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3941,7 +3953,8 @@ c 'orld';</code></pre>
     "Kawa": "(define (greet name ::String)\n  (display (string-append \"hello \" name))\n  (newline))",
     "Golo": "function greet = |name| {\n  println(\"hello \" + name)\n}",
     "BeanShell": "greet(name) {\n  print(\"hello \" + name);\n}",
-    "Ring": "func greet name\n    see \"hello \" + name + nl"
+    "Ring": "func greet name\n    see \"hello \" + name + nl",
+    "Seed7": "const proc: greet (in string: name) is func\n  begin\n    writeln(\"hello \" & name);\n  end func;"
   };
   var keeps = {
     "Python": "n = 10",
@@ -4207,7 +4220,8 @@ c 'orld';</code></pre>
     "Kawa": "(define n 10)",
     "Golo": "let n = 10",
     "BeanShell": "n = 10;",
-    "Ring": "n = 10"
+    "Ring": "n = 10",
+    "Seed7": "var integer: n is 10;"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4473,7 +4487,8 @@ c 'orld';</code></pre>
     "Kawa": "(define xs (list 1 2 3))",
     "Golo": "let xs = list[1, 2, 3]",
     "BeanShell": "xs = new int[] {1, 2, 3};",
-    "Ring": "xs = [1, 2, 3]"
+    "Ring": "xs = [1, 2, 3]",
+    "Seed7": "var array integer: xs is [] (1, 2, 3);"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4739,7 +4754,8 @@ c 'orld';</code></pre>
     "Kawa": "(display (if (> n 9) \"big\" \"small\"))",
     "Golo": "println(match {\n  when n > 9 then \"big\"\n  otherwise \"small\"\n})",
     "BeanShell": "print(n > 9 ? \"big\" : \"small\");",
-    "Ring": "if n > 9 see \"big\" else see \"small\" ok"
+    "Ring": "if n > 9 see \"big\" else see \"small\" ok",
+    "Seed7": "if n > 9 then\n  writeln(\"big\");\nelse\n  writeln(\"small\");\nend if;"
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -5005,7 +5021,8 @@ c 'orld';</code></pre>
     "Kawa": "(display (string-upcase \"hello world\"))",
     "Golo": "println(\"hello world\": toUpperCase())",
     "BeanShell": "print(\"hello world\".toUpperCase());",
-    "Ring": "see upper(\"hello world\")"
+    "Ring": "see upper(\"hello world\")",
+    "Seed7": "writeln(upper(\"hello world\"));"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -5271,7 +5288,8 @@ c 'orld';</code></pre>
     "Kawa": "(display (* 6 7))",
     "Golo": "println(6 * 7)",
     "BeanShell": "print(6 * 7);",
-    "Ring": "see 6 * 7"
+    "Ring": "see 6 * 7",
+    "Seed7": "writeln(6 * 7);"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5537,7 +5555,8 @@ c 'orld';</code></pre>
     "Kawa": "(display (string-length \"hello world\"))",
     "Golo": "println(\"hello world\": length())",
     "BeanShell": "print(\"hello world\".length());",
-    "Ring": "see len(\"hello world\")"
+    "Ring": "see len(\"hello world\")",
+    "Seed7": "writeln(length(\"hello world\"));"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5803,7 +5822,8 @@ c 'orld';</code></pre>
     "Kawa": "(display (string-append \"hello \" (read-line)))",
     "Golo": "println(\"hello \" + readln())",
     "BeanShell": "in = new BufferedReader(new InputStreamReader(System.in));\nprint(\"hello \" + in.readLine());",
-    "Ring": "give name\nsee \"hello \" + name"
+    "Ring": "give name\nsee \"hello \" + name",
+    "Seed7": "writeln(\"hello \" & getln(IN));"
   };
   var nones = {
     "Python": "None",
@@ -6069,7 +6089,8 @@ c 'orld';</code></pre>
     "Kawa": "#!null",
     "Golo": "null",
     "BeanShell": "null",
-    "Ring": "NULL"
+    "Ring": "NULL",
+    "Seed7": "NIL"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -6335,7 +6356,8 @@ c 'orld';</code></pre>
     "Kawa": "(display (string-append \"hello \" \"world\"))",
     "Golo": "println(\"hello \" + \"world\")",
     "BeanShell": "print(\"hello \" + \"world\");",
-    "Ring": "see \"hello \" + \"world\""
+    "Ring": "see \"hello \" + \"world\"",
+    "Seed7": "writeln(\"hello \" & \"world\");"
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6564,7 +6586,8 @@ c 'orld';</code></pre>
     "Kawa": "Kawa_(Scheme_implementation)",
     "Golo": "https://golo-lang.org/",
     "BeanShell": "BeanShell",
-    "Ring": "Ring_(programming_language)"
+    "Ring": "Ring_(programming_language)",
+    "Seed7": "Seed7"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
