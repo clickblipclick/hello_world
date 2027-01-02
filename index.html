@@ -7622,10 +7622,11 @@ c 'orld';</code></pre>
     return ((k % lines.length) + lines.length) % lines.length;
   }
   var hashVersus = "";
-  function slug(k) { return lines[k][2] || lines[k][0].toLowerCase(); }
+  function slug(k) { return lines[k][2] || lines[k][0].toLowerCase().replace(/ /g, "-"); }
   function fromHash() {
     // a link can name a second language to set beside the first, as in #python-vs-ruby
-    var h = decodeURIComponent(location.hash.slice(1)).toLowerCase().split("-vs-");
+    // a space is read as a hyphen, so links made when a name kept its spaces still work
+    var h = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/ /g, "-").split("-vs-");
     hashVersus = "";
     for (var k = 0; h[1] && k < lines.length; k++) if (slug(k) === h[1]) hashVersus = lines[k][0];
     for (k = 0; h[0] && k < lines.length; k++) if (slug(k) === h[0]) return k;
