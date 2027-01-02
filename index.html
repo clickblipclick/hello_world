@@ -945,7 +945,8 @@ c 'orld';</code></pre>
     ["Ring", "see \"hello world\""],
     ["Seed7", "writeln(\"hello world\");"],
     ["FreeBASIC", "Print \"hello world\""],
-    ["PureBasic", "PrintN(\"hello world\")"]
+    ["PureBasic", "PrintN(\"hello world\")"],
+    ["Blitz BASIC", "Print \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1345,7 +1346,8 @@ c 'orld';</code></pre>
     "Ring": "ring hello.ring",
     "Seed7": "s7 hello.sd7",
     "FreeBASIC": "fbc hello.bas && ./hello",
-    "PureBasic": "pbcompiler hello.pb"
+    "PureBasic": "pbcompiler hello.pb",
+    "Blitz BASIC": "blitzcc hello.bb"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1569,7 +1571,8 @@ c 'orld';</code></pre>
     "Ring": 2016,
     "Seed7": 2005,
     "FreeBASIC": 2004,
-    "PureBasic": 1998
+    "PureBasic": 1998,
+    "Blitz BASIC": 1990
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1901,7 +1904,8 @@ c 'orld';</code></pre>
     "Ring": "Mahmoud Samir Fayed, who had spent years on PWCT, Programming Without Coding Technology, a tool in which a program is put together from steps chosen on the screen and is never typed. He made a small language called Supernova in 2009, and in September 2013 he began on Ring, wanting a language small and bendable enough to write the next PWCT in. The first version came out on 25 January 2016 as free software, and a group of the people who use it have added to it since",
     "Seed7": "Thomas Mertes, an Austrian programmer. He set out an extensible language called MASTER in his diploma thesis in 1984 and his doctoral thesis in 1986, both at the Vienna University of Technology, and began an interpreter for it in 1989. The work went on for years beside his job, and in 2005 he gave it to everyone as free software under the name Seed7. He has written nearly all of it himself and still puts out new versions",
     "FreeBASIC": "Andre Victor, a Brazilian programmer known as v1ctor among the people who still wrote QuickBASIC. Microsoft had left that language behind with DOS, and in 2004 he began a free compiler that would take its programs and build them for the machines of the day. He wrote the first of it in Visual Basic for DOS, and within the year the compiler was written in FreeBASIC and compiling itself. Others joined him early, and a small group of volunteers has kept it since he stepped back",
-    "PureBasic": "Frédéric Laboureur, a French programmer known to its users as Fred. He had been writing for the Amiga in Blitz Basic and ran up against what it could do, and in 1998 he put out a compiler of his own for that machine. A version for Windows followed in 2000, and ones for Linux and the Mac after it. He sells it through his company, Fantaisie Software, where a handful of people work on it with him"
+    "PureBasic": "Frédéric Laboureur, a French programmer known to its users as Fred. He had been writing for the Amiga in Blitz Basic and ran up against what it could do, and in 1998 he put out a compiler of his own for that machine. A version for Windows followed in 2000, and ones for Linux and the Mac after it. He sells it through his company, Fantaisie Software, where a handful of people work on it with him",
+    "Blitz BASIC": "Mark Sibly, a New Zealand programmer. He wrote the first Blitz BASIC for the Amiga, and it was put on sale in 1990 by Memory and Storage Technology, an Australian firm. Blitz Basic 2 followed in 1993 from Acid Software, the New Zealand games house he wrote for. In 2000 he began again on the PC under a company of his own in Auckland, Blitz Research, with Blitz Basic and then Blitz3D, BlitzPlus and BlitzMax. The Monkey languages came after them from 2011, and in 2014 and 2015 he gave the source of all three away. He died in 2024"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2170,7 +2174,8 @@ c 'orld';</code></pre>
     "Ring": "a small language made to be put inside other programs and to have little languages of one's own made in it. see writes and give reads. A statement needs no semicolon and no line of its own, so several can sit on one line with only spaces between them. A block may be closed three ways, with ok and next, with end, or with braces, and the keywords themselves can be given other names, so a program can be written in another tongue. A list counts from 1. The program begins at the top of the file with no main to write, and its functions come after the code that calls them. Braces after an object open it, so that the names inside are its own, which is how the little languages are made",
     "Seed7": "a language in the line of Pascal and Ada in which the statements are not built in. for, while and if are set out in a library, each with its syntax and its meaning, and a programmer can add a statement or an operator of their own the same way. That is why a program begins by including seed7_05.s7i, which holds the language as it was fixed in 2005. Everything is declared alike: const proc: main is func says that main is a constant whose type is proc and whose value is a function. A block is closed by end and the word that opened it, end func or end for. A type is a value while the program is compiled, so a function can take one and hand one back, and that is how templates are made. The full program shows the include and main",
     "FreeBASIC": "QuickBASIC carried forward and then let grow. Print, Dim, For and Next are as they were, a line needs no number and no semicolon, and capital and small letters are the same. In its own dialect every variable must be declared and a function says what it hands back. To the old language it adds what C has: pointers, unsigned and 64-bit numbers, a preprocessor, assembly written in among the lines, and later types with methods, operators given new meanings, namespaces and inheritance. Three dialects are chosen on the command line, fb for the language as it now is, qb for old programs and fblite for something between. The program begins at the top of the file with no main to write",
-    "PureBasic": "a BASIC kept small and close to the machine. A block is closed by a word of its own, EndIf, EndProcedure, Next, and a colon puts two statements on one line. A type is a letter after a dot, so name.s is a string, n.i an integer and x.f a float, and a variable left bare is an integer. A constant begins with # and a pointer with *. Assembly can be written in among the lines. What makes it more than a small language is what comes with it: well over a thousand commands for windows and buttons, drawing, sound, networks, databases and 3D, all there without a library to fetch. Text is not written until a console has been opened, which is what the full program shows"
+    "PureBasic": "a BASIC kept small and close to the machine. A block is closed by a word of its own, EndIf, EndProcedure, Next, and a colon puts two statements on one line. A type is a letter after a dot, so name.s is a string, n.i an integer and x.f a float, and a variable left bare is an integer. A constant begins with # and a pointer with *. Assembly can be written in among the lines. What makes it more than a small language is what comes with it: well over a thousand commands for windows and buttons, drawing, sound, networks, databases and 3D, all there without a library to fetch. Text is not written until a console has been opened, which is what the full program shows",
+    "Blitz BASIC": "a BASIC made for writing games, and quick ones. Print, For and Next are as in any BASIC, a line needs no number, and a semicolon begins a comment. A name ends in a sign that says what it holds, $ for a string and # for a number with a fraction, and a bare name is a whole number. The Amiga version could push the operating system aside and take the whole machine, which it called Blitz mode, and it had commands for the machine's sprites, its blitter and its copper. The PC versions put pictures, sound, the keyboard and the joystick a command away, and Blitz3D did the same for a 3D world, so that a cube could be made, lit and turned in a dozen lines. A record is a Type with Fields, and every one made with New goes on a list that For Each walks"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2439,7 +2444,8 @@ c 'orld';</code></pre>
     "Ring": "PWCT 2, the new version of its maker's visual programming tool, which is written in it and is what it was made for. Its own tools are written in it too: an editor, Ring Notepad, and a designer for laying out windows, both built on Qt. It comes with libraries for windows, games, web pages and databases, and most of what has been written in it is small programs and games by the people learning it. In February 2018 it came 45th on the TIOBE index of languages people search for, its first time in the top fifty, and it has been lower since",
     "Seed7": "its own tools first. The compiler, s7c, is written in it and turns a program into C. With it come several hundred programs and libraries by the same hand: bas7, which runs old BASIC programs, make7, a make, a small web server called Comanche, a file manager for FTP, and games such as Panic, Planets and Mahjong. The libraries read pictures, archives and databases and speak the protocols of the web without calling on outside code. Few programs of note have been written in it by anyone else",
     "FreeBASIC": "games and small tools by hobbyists, most of them people who learned on QBasic and wanted to go on in a language they knew. Its graphics library draws with the old SCREEN, PSET and LINE in a window on a modern machine, so a program from 1990 can often be built with little changed. It ships with headers for a great many C libraries, among them SDL, OpenGL, GTK and the Windows API, and can call them directly. The compiler is its own largest program",
-    "PureBasic": "small Windows tools, utilities and games, mostly by people working alone. A program it builds is one file of machine code, often only a few kilobytes, that needs nothing installed beside it, and that is much of why it is chosen. The same source can be built for Windows, Linux and the Mac with the windows of each. Its own editor and debugger are written in it"
+    "PureBasic": "small Windows tools, utilities and games, mostly by people working alone. A program it builds is one file of machine code, often only a few kilobytes, that needs nothing installed beside it, and that is much of why it is chosen. The same source can be built for Windows, Linux and the Mac with the windows of each. Its own editor and debugger are written in it",
+    "Blitz BASIC": "games, which is what it was sold for. Acid Software's Skidmarks and Super Skidmarks on the Amiga were written in Blitz Basic 2, and so was Total Wormage, the entry Andy Davidson sent to a magazine competition, which Team17 took up and published in 1995 as Worms. On the PC, Platypus, a shooting game made of modelling clay, was written in it, and SCP: Containment Breach, a horror game of 2012, in Blitz3D. A good many people who later made games for a living wrote their first one in it"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2708,7 +2714,8 @@ c 'orld';</code></pre>
     "Ring": "ring, the plain English word. The command that runs it is ring, and its files end in .ring. The names of what is built on it begin the same way: RingQt for windows and RingAllegro for games",
     "Seed7": "seed7, a name the project does not much explain. It was MASTER in the theses and HAL while the interpreter was first being written. The interpreter is s7 and the compiler s7c. A program ends in .sd7 and a library in .s7i, for Seed7 include",
     "FreeBASIC": "free and BASIC run together. It is free in both senses: the compiler is under the GNU General Public License, and the library that goes into every program it builds is under terms that let the program be sold. The command is fbc, a program ends in .bas and a header in .bi",
-    "PureBasic": "pure and BASIC run together. It is sold, not given away, and the licence is bought once: every later version has been free to those who hold one. The compiler's command is pbcompiler, a program ends in .pb and a file to be included in .pbi. A sibling, SpiderBasic, turns much the same language into JavaScript for the browser"
+    "PureBasic": "pure and BASIC run together. It is sold, not given away, and the licence is bought once: every later version has been free to those who hold one. The compiler's command is pbcompiler, a program ends in .pb and a file to be included in .pbi. A sibling, SpiderBasic, turns much the same language into JavaScript for the browser",
+    "Blitz BASIC": "blitz, the German word for lightning, a fitting name for a compiler sold on its speed, and a near neighbour of blit, the copying of a picture on to the screen that games of the time were built on. The spelling changed with the version: Blitz BASIC, Blitz Basic 2, BlitzBasic, and then Blitz3D, BlitzPlus and BlitzMax. On the PC a program ends in .bb and the compiler is blitzcc"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -2977,7 +2984,8 @@ c 'orld';</code></pre>
     "Ring": "dynamically typed, with numbers, strings, lists and objects, and a value changed from number to string or back where the two meet, the first one deciding which. It has functions, classes with inheritance, packages, lists that hold anything, and no difference between capital and small letters in a name. It is compiled to bytecode for a small virtual machine of its own, written in C, and the memory is looked after for the programmer. ring hello.ring compiles the file in memory and runs it",
     "Seed7": "statically and strictly typed, with every type written out and nothing converted unless the program asks. It has functions and operators that share a name and are told apart by their types, interfaces with the choice of function made as the program runs, exceptions, integers of any size, and arrays, sets and hashes. There is no garbage collector in the usual sense: a value is freed when the variable that holds it goes away. s7 hello.sd7 interprets the file, and s7c hello compiles it by way of C to machine code",
     "FreeBASIC": "statically typed, with the types written out, and strings that grow as needed and are freed for the programmer, though memory asked for by hand must be given back by hand. It is compiled ahead of time to machine code for Windows, Linux and DOS. The compiler first wrote assembly for the GNU assembler and can now write C for GCC instead, which is how it reaches processors other than Intel's. fbc hello.bas makes a program called hello, and ./hello runs it",
-    "PureBasic": "statically typed, with the type given by a suffix or taken to be an integer, and with no garbage collector: strings are looked after for the programmer, and memory asked for by hand is given back by hand. It is compiled ahead of time to machine code. For years the compiler wrote assembly for the flat assembler, and since version 6 it can write C instead, which took it to ARM. pbcompiler hello.pb builds the program and runs it at once"
+    "PureBasic": "statically typed, with the type given by a suffix or taken to be an integer, and with no garbage collector: strings are looked after for the programmer, and memory asked for by hand is given back by hand. It is compiled ahead of time to machine code. For years the compiler wrote assembly for the flat assembler, and since version 6 it can write C instead, which took it to ARM. pbcompiler hello.pb builds the program and runs it at once",
+    "Blitz BASIC": "statically typed, with the type read off the sign at the end of a name, and no garbage collector until BlitzMax: a string is looked after for the programmer, and a record made with New stays until it is removed with Delete. It is compiled to machine code, for the 68000 on the Amiga and for Intel's processors on Windows, and the examples here are in the PC dialect of Blitz3D and BlitzPlus. blitzcc hello.bb compiles the file and runs it at once"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -3080,7 +3088,8 @@ c 'orld';</code></pre>
     "Ring": ["Lua", "Python", "Ruby", "C", "C#", "BASIC"],
     "Seed7": ["Pascal", "Modula-2", "Ada", "ALGOL 68", "C", "C++", "Java"],
     "FreeBASIC": ["BASIC", "C"],
-    "PureBasic": ["BASIC"],
+    "PureBasic": ["BASIC", "Blitz BASIC"],
+    "Blitz BASIC": ["BASIC"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3441,7 +3450,8 @@ c 'orld';</code></pre>
     "Ring": "# like this",
     "Seed7": "# like this",
     "FreeBASIC": "' like this",
-    "PureBasic": "; like this"
+    "PureBasic": "; like this",
+    "Blitz BASIC": "; like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3710,7 +3720,8 @@ c 'orld';</code></pre>
     "Ring": "for i = 1 to 3\n    see \"\" + i + nl\nnext",
     "Seed7": "for i range 1 to 3 do\n  writeln(i);\nend for;",
     "FreeBASIC": "For i As Integer = 1 To 3\n  Print i\nNext",
-    "PureBasic": "For i = 1 To 3\n  PrintN(Str(i))\nNext"
+    "PureBasic": "For i = 1 To 3\n  PrintN(Str(i))\nNext",
+    "Blitz BASIC": "For i = 1 To 3\n  Print i\nNext"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -3979,7 +3990,8 @@ c 'orld';</code></pre>
     "Ring": "func greet name\n    see \"hello \" + name + nl",
     "Seed7": "const proc: greet (in string: name) is func\n  begin\n    writeln(\"hello \" & name);\n  end func;",
     "FreeBASIC": "Sub greet(who As String)\n  Print \"hello \" & who\nEnd Sub",
-    "PureBasic": "Procedure greet(name.s)\n  PrintN(\"hello \" + name)\nEndProcedure"
+    "PureBasic": "Procedure greet(name.s)\n  PrintN(\"hello \" + name)\nEndProcedure",
+    "Blitz BASIC": "Function greet(name$)\n  Print \"hello \" + name$\nEnd Function"
   };
   var keeps = {
     "Python": "n = 10",
@@ -4248,7 +4260,8 @@ c 'orld';</code></pre>
     "Ring": "n = 10",
     "Seed7": "var integer: n is 10;",
     "FreeBASIC": "Dim n As Integer = 10",
-    "PureBasic": "n = 10"
+    "PureBasic": "n = 10",
+    "Blitz BASIC": "n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4517,7 +4530,8 @@ c 'orld';</code></pre>
     "Ring": "xs = [1, 2, 3]",
     "Seed7": "var array integer: xs is [] (1, 2, 3);",
     "FreeBASIC": "Dim xs(0 To 2) As Integer = {1, 2, 3}",
-    "PureBasic": "Dim xs(2)\nxs(0) = 1 : xs(1) = 2 : xs(2) = 3"
+    "PureBasic": "Dim xs(2)\nxs(0) = 1 : xs(1) = 2 : xs(2) = 3",
+    "Blitz BASIC": "Dim xs(2)\nxs(0) = 1 : xs(1) = 2 : xs(2) = 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4786,7 +4800,8 @@ c 'orld';</code></pre>
     "Ring": "if n > 9 see \"big\" else see \"small\" ok",
     "Seed7": "if n > 9 then\n  writeln(\"big\");\nelse\n  writeln(\"small\");\nend if;",
     "FreeBASIC": "If n > 9 Then Print \"big\" Else Print \"small\"",
-    "PureBasic": "If n > 9\n  PrintN(\"big\")\nElse\n  PrintN(\"small\")\nEndIf"
+    "PureBasic": "If n > 9\n  PrintN(\"big\")\nElse\n  PrintN(\"small\")\nEndIf",
+    "Blitz BASIC": "If n > 9 Then Print \"big\" Else Print \"small\""
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -5055,7 +5070,8 @@ c 'orld';</code></pre>
     "Ring": "see upper(\"hello world\")",
     "Seed7": "writeln(upper(\"hello world\"));",
     "FreeBASIC": "Print UCase(\"hello world\")",
-    "PureBasic": "PrintN(UCase(\"hello world\"))"
+    "PureBasic": "PrintN(UCase(\"hello world\"))",
+    "Blitz BASIC": "Print Upper$(\"hello world\")"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -5324,7 +5340,8 @@ c 'orld';</code></pre>
     "Ring": "see 6 * 7",
     "Seed7": "writeln(6 * 7);",
     "FreeBASIC": "Print 6 * 7",
-    "PureBasic": "PrintN(Str(6 * 7))"
+    "PureBasic": "PrintN(Str(6 * 7))",
+    "Blitz BASIC": "Print 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5593,7 +5610,8 @@ c 'orld';</code></pre>
     "Ring": "see len(\"hello world\")",
     "Seed7": "writeln(length(\"hello world\"));",
     "FreeBASIC": "Print Len(\"hello world\")",
-    "PureBasic": "PrintN(Str(Len(\"hello world\")))"
+    "PureBasic": "PrintN(Str(Len(\"hello world\")))",
+    "Blitz BASIC": "Print Len(\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -5862,7 +5880,8 @@ c 'orld';</code></pre>
     "Ring": "give name\nsee \"hello \" + name",
     "Seed7": "writeln(\"hello \" & getln(IN));",
     "FreeBASIC": "Dim who As String\nLine Input who\nPrint \"hello \" & who",
-    "PureBasic": "PrintN(\"hello \" + Input())"
+    "PureBasic": "PrintN(\"hello \" + Input())",
+    "Blitz BASIC": "Print \"hello \" + Input$()"
   };
   var nones = {
     "Python": "None",
@@ -6131,7 +6150,8 @@ c 'orld';</code></pre>
     "Ring": "NULL",
     "Seed7": "NIL",
     "FreeBASIC": "0",
-    "PureBasic": "#Null"
+    "PureBasic": "#Null",
+    "Blitz BASIC": "Null"
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -6400,7 +6420,8 @@ c 'orld';</code></pre>
     "Ring": "see \"hello \" + \"world\"",
     "Seed7": "writeln(\"hello \" & \"world\");",
     "FreeBASIC": "Print \"hello \" & \"world\"",
-    "PureBasic": "PrintN(\"hello \" + \"world\")"
+    "PureBasic": "PrintN(\"hello \" + \"world\")",
+    "Blitz BASIC": "Print \"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6632,7 +6653,8 @@ c 'orld';</code></pre>
     "Ring": "Ring_(programming_language)",
     "Seed7": "Seed7",
     "FreeBASIC": "FreeBASIC",
-    "PureBasic": "PureBasic"
+    "PureBasic": "PureBasic",
+    "Blitz BASIC": "Blitz_BASIC"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
