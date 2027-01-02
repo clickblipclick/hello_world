@@ -953,7 +953,8 @@ c 'orld';</code></pre>
     ["GW-BASIC", "10 PRINT \"hello world\""],
     ["True BASIC", "PRINT \"hello world\""],
     ["Small Basic", "TextWindow.WriteLine(\"hello world\")"],
-    ["Sinclair BASIC", "10 PRINT \"hello world\""]
+    ["Sinclair BASIC", "10 PRINT \"hello world\""],
+    ["Commodore BASIC", "10 print \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1362,7 +1363,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "gwbasic hello.bas",
     "True BASIC": "# open hello.tru in True BASIC and choose Run from the Run menu",
     "Small Basic": "# open hello.sb in Small Basic and press F5",
-    "Sinclair BASIC": "zmakebas -a 10 hello.bas"
+    "Sinclair BASIC": "zmakebas -a 10 hello.bas",
+    "Commodore BASIC": "petcat -w2 -o out.prg -- hello.bas"
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1594,7 +1596,8 @@ c 'orld';</code></pre>
     "GW-BASIC": 1983,
     "True BASIC": 1985,
     "Small Basic": 2008,
-    "Sinclair BASIC": 1980
+    "Sinclair BASIC": 1980,
+    "Commodore BASIC": 1977
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1934,7 +1937,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "Microsoft, which in 1981 had written the BASIC of the IBM PC. Part of that BASIC sat in a ROM that only IBM's machines had, so when Compaq and others began to build compatibles, Microsoft made one that was whole on the disk and needed no ROM. It came out in 1983 with Compaq's MS-DOS, and after that it went out with the MS-DOS of most PC compatibles. Version 3.23, in 1988, was the last, and in 1991 QBasic took its place in MS-DOS 5. In May 2020 Microsoft published the 8088 assembly source of the 1983 version under the MIT licence, to be read and not changed",
     "True BASIC": "John Kemeny and Thomas Kurtz, the two Dartmouth professors who had made BASIC in 1964. By the early 1980s it was in nearly every small computer, cut down to fit a few kilobytes and different on each machine, and they did not care for what it had become; they called those versions Street BASIC. In 1983, with colleagues from Dartmouth, they set up a company in Hanover, New Hampshire, to put out the language as they thought it ought to be, and True BASIC went on sale in 1985 for the IBM PC, with the Macintosh, the Amiga and the Atari ST after it. The same year they set out their case in a book, Back to BASIC. Kemeny died in 1992 and Kurtz in 2024",
     "Small Basic": "Vijaye Raji, an engineer at Microsoft. In 2006 the writer David Brin complained in Salon, in an article called Why Johnny Can't Code, that he could find no computer on which his son could type in the BASIC programs printed in his maths books, since the machines no longer came with one. Raji read it and began a small BASIC in his own time, and Microsoft put the first version out in October 2008 as a free download. Version 1.0 followed in July 2011 and 1.2, the last for the desktop, in 2015. In 2019 Microsoft brought out Small Basic Online, which runs in a web browser, and published its source under the MIT licence",
-    "Sinclair BASIC": "John Grant of Nine Tiles, a small software firm in Cambridge, and after him Steve Vickers. Clive Sinclair wanted a computer that could be sold for under a hundred pounds, and in 1979 his company asked Nine Tiles for a BASIC that would fit in four kilobytes of ROM, which was all the price allowed. Grant wrote it, with whole numbers only, and the ZX80 went on sale with it early in 1980 at £99.95, or £79.95 as a kit to solder together. Vickers, a mathematician who joined Nine Tiles that January, wrote most of the eight kilobytes of the ZX81's BASIC in 1981, which brought in numbers with fractions, and then the sixteen of the ZX Spectrum's in 1982, with colour and sound. He wrote the manuals for both as well, and left that year to make the Jupiter Ace, a small computer that spoke Forth instead"
+    "Sinclair BASIC": "John Grant of Nine Tiles, a small software firm in Cambridge, and after him Steve Vickers. Clive Sinclair wanted a computer that could be sold for under a hundred pounds, and in 1979 his company asked Nine Tiles for a BASIC that would fit in four kilobytes of ROM, which was all the price allowed. Grant wrote it, with whole numbers only, and the ZX80 went on sale with it early in 1980 at £99.95, or £79.95 as a kit to solder together. Vickers, a mathematician who joined Nine Tiles that January, wrote most of the eight kilobytes of the ZX81's BASIC in 1981, which brought in numbers with fractions, and then the sixteen of the ZX Spectrum's in 1982, with colour and sound. He wrote the manuals for both as well, and left that year to make the Jupiter Ace, a small computer that spoke Forth instead",
+    "Commodore BASIC": "Microsoft, and Commodore after it. In 1976 Bill Gates and Ric Weiland wrote Microsoft's BASIC over again for the 6502, the cheap chip that the new small computers were being built around. Commodore, which owned the firm that made the chip, wanted a BASIC for the PET, the computer it showed in January 1977 and began to send out that autumn. Its head, Jack Tramiel, would not pay by the machine, and Microsoft took a single payment instead, usually given as $25,000, for as many copies as Commodore cared to make. Commodore's own programmers carried it on from there. Version 2 went into the VIC-20 and then, in 1982, into the Commodore 64; version 4, for the later PETs, learned to talk to a disk drive; and 3.5 on the Plus/4 in 1984 and 7.0 on the Commodore 128 in 1985 at last had words for pictures and sound"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2211,7 +2215,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "the BASIC of the first home computers, grown to fill a PC. Every line of a program starts with a number, which says where it goes and gives GOTO and GOSUB a place to aim at, and a line typed without one is carried out at once. LIST shows the program, RUN starts it, RENUM numbers it afresh and AUTO types the numbers for you. There are no procedures, only GOSUB and a function of one line made with DEF FN, and WHILE and WEND are the one loop beside FOR. A name ending in % holds a whole number, ! and # numbers with a fraction and $ a string. SCREEN, LINE, CIRCLE and PAINT draw, and PLAY takes a tune written out as letters. Along the bottom of the screen the ten function keys are listed, each with the command it types",
     "True BASIC": "BASIC as the people who made it meant it to be by the 1980s. A line needs no number, and GOTO is there but seldom wanted: DO and LOOP, SELECT CASE and an IF that runs over several lines do its work. A program is built from SUB and DEF, each with variables of its own, and they can be kept in libraries and modules apart from it. There are two kinds of value, a number and a string, and a string's name ends in $. Every assignment starts with LET, and the last line of every program is END. MAT works on a whole array at once, so that MAT C = A * B multiplies two matrices. Pictures are drawn in coordinates the program chooses with SET WINDOW, so they come out the same on any screen. An exclamation mark begins a comment and & joins two strings",
     "Small Basic": "a BASIC cut down until a beginner can hold all of it. There are fourteen keywords: If, Then, Else, ElseIf and EndIf, For, To, Step and EndFor, While and EndWhile, Sub and EndSub, and Goto. Everything else is done by asking an object, so that TextWindow writes and reads, GraphicsWindow draws, Math works things out and Turtle steers a turtle about the screen as Logo does. A variable is never declared, has no type and can be seen from every part of the program. A Sub takes nothing and gives nothing back, so what it needs is left for it in variables. An array is any variable with something in square brackets after it, a number or a piece of text. Capital and small letters are the same, and an apostrophe begins a comment",
-    "Sinclair BASIC": "the BASIC of Sinclair's computers, shown here as the ZX Spectrum has it. A keyword is not spelled out but entered with one press: when the cursor shows a K a keyword is due, and the P key gives PRINT whole. Each one is kept in memory as a single byte. A line is checked as it is entered, and one with a mistake in it is not let into the program; a flashing question mark shows where the trouble is. Every assignment begins with LET, and GO TO and GO SUB are two words each. A number's name can be as long as is wanted, spaces and all, but a string's is one letter and a $. There is no LEFT$ or MID$: a$(2 TO 5) cuts the piece out of a string. IF has a THEN and no ELSE. INK and PAPER set the colours, PLOT, DRAW and CIRCLE make pictures and BEEP plays a note. Arrays count from 1, and REM begins a comment"
+    "Sinclair BASIC": "the BASIC of Sinclair's computers, shown here as the ZX Spectrum has it. A keyword is not spelled out but entered with one press: when the cursor shows a K a keyword is due, and the P key gives PRINT whole. Each one is kept in memory as a single byte. A line is checked as it is entered, and one with a mistake in it is not let into the program; a flashing question mark shows where the trouble is. Every assignment begins with LET, and GO TO and GO SUB are two words each. A number's name can be as long as is wanted, spaces and all, but a string's is one letter and a $. There is no LEFT$ or MID$: a$(2 TO 5) cuts the piece out of a string. IF has a THEN and no ELSE. INK and PAPER set the colours, PLOT, DRAW and CIRCLE make pictures and BEEP plays a note. Arrays count from 1, and REM begins a comment",
+    "Commodore BASIC": "the BASIC of Commodore's computers, shown here as the Commodore 64 has it. It is written in small letters here because that is how petcat wants it; the machine itself shows capitals, and gives small letters only after Shift and the Commodore key are pressed together or CHR$(14) is printed. Every line of a program starts with a number, and a line typed without one is carried out at once. Only the first two letters of a variable's name count, so TOTAL and TOP are one variable. LET may be left out, and so may most of the spaces. A keyword is kept as a single byte, and a question mark may be typed for PRINT. IF has a THEN and no ELSE, and DEF FN makes a function of numbers only. This version has no words for colour, pictures or sound: POKE puts a number straight into the memory where the machine keeps such things, and POKE 53280,0 turns the border black. To change a line, move the cursor up to it on the screen, type over it and press Return"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2488,7 +2493,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "the first programs of a great many people who met a PC in the 1980s, since it was already on the disk. Magazines and books printed listings to type in, games and household accounts and little tools, and small businesses ran on programs written in it by whoever was at hand. Schools taught it through the decade, and in parts of South Asia for many years after. Programs written for IBM's BASICA ran in it unchanged, which is what it was made for",
     "True BASIC": "teaching, which is what it was made for. Kemeny and Kurtz wrote textbooks around it, and it was taken up in college courses in mathematics, physics and engineering, where students who were not going to be programmers needed to make a computer work something out. The first editions of Gould and Tobochnik's An Introduction to Computer Simulation Methods, a standard physics text, gave all their programs in it. A program written on one kind of machine ran unchanged on the others, which few languages on small computers could say at the time",
     "Small Basic": "the first programs of children and other beginners, at home, in school computer clubs and in the lessons Microsoft wrote to go with it. As a name is typed the editor lists what could come next and says beside the list what each thing does. Publish sends a program to Microsoft's server and gives back a short code, which anyone can type into Import to fetch it and change it. Graduate turns a program into Visual Basic, for the day its writer wants more than fourteen keywords",
-    "Sinclair BASIC": "the first programs of a great many people in Britain in the 1980s. The Spectrum sold more than five million, and magazines such as Sinclair User, Your Sinclair and Crash printed listings for their readers to type in. Programs were kept on audio cassettes, put there with SAVE and fetched back with LOAD \"\" and a few minutes of screeching. Many of the people who built the British games industry began here and moved on to machine code for speed, leaving a few lines of BASIC at the front of the tape to load it. In America it went out in the Timex Sinclair machines, and in Russia and eastern Europe in copies of the Spectrum built by the dozen"
+    "Sinclair BASIC": "the first programs of a great many people in Britain in the 1980s. The Spectrum sold more than five million, and magazines such as Sinclair User, Your Sinclair and Crash printed listings for their readers to type in. Programs were kept on audio cassettes, put there with SAVE and fetched back with LOAD \"\" and a few minutes of screeching. Many of the people who built the British games industry began here and moved on to machine code for speed, leaving a few lines of BASIC at the front of the tape to load it. In America it went out in the Timex Sinclair machines, and in Russia and eastern Europe in copies of the Spectrum built by the dozen",
+    "Commodore BASIC": "the first programs of millions of people, since the Commodore 64 sold more than any other single model of computer, twelve million at the least. It was there the moment the machine was switched on, under the words 38911 BASIC BYTES FREE. Magazines such as Compute!'s Gazette, RUN and Ahoy! printed listings to type in. It also did the work of an operating system: LOAD \"$\",8 and then LIST shows what is on a disk, and LOAD \"*\",8,1 starts the first thing on it, which is how most games were begun. One line of it, 10 PRINT CHR$(205.5+RND(1)); : GOTO 10, fills the screen with a maze that never ends, and in 2012 ten authors gave it a whole book"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2765,7 +2771,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "no one is sure. Gee-Whiz is the reading most often given, for a BASIC with more in it than the ones before. Others say the letters stand for Greg Whitten, who set the standards for Microsoft's BASIC compilers, or for graphics and windows. Whitten has said that Bill Gates chose the name, and that he does not know whether it was meant for him. The command is GWBASIC, without the hyphen. A program ends in .BAS, and is saved as tokens unless ,A is put after SAVE",
     "True BASIC": "true and BASIC, a claim as much as a name: this was the real thing, from the people who made it, set against the versions that had gone out under the name without them. BASIC itself stands for Beginner's All-purpose Symbolic Instruction Code. It follows the American standard for Full BASIC, which was published in 1987 by a committee Kurtz chaired. A program ends in .tru",
     "Small Basic": "small and BASIC, for a BASIC with as little in it as would do. BASIC itself stands for Beginner's All-purpose Symbolic Instruction Code, but here it is spelled as an ordinary word, with small letters after the B. In full it is Microsoft Small Basic. It has nothing to do with SmallBASIC, written as one word, an older free interpreter that began on the Palm. A program ends in .sb",
-    "Sinclair BASIC": "Sinclair, for Clive Sinclair, whose company sold the machines, though the BASIC was written for him by Nine Tiles. It had no name of its own at first: the manuals called it BASIC and nothing more, and the ZX80's came to be known as 4K BASIC and the ZX81's as 8K BASIC, after the size of the ROM each sat in. BASIC itself stands for Beginner's All-purpose Symbolic Instruction Code. A program has no ending to its file name, since it is not kept in a file: it goes on to the tape under a name of up to ten letters"
+    "Sinclair BASIC": "Sinclair, for Clive Sinclair, whose company sold the machines, though the BASIC was written for him by Nine Tiles. It had no name of its own at first: the manuals called it BASIC and nothing more, and the ZX80's came to be known as 4K BASIC and the ZX81's as 8K BASIC, after the size of the ROM each sat in. BASIC itself stands for Beginner's All-purpose Symbolic Instruction Code. A program has no ending to its file name, since it is not kept in a file: it goes on to the tape under a name of up to ten letters",
+    "Commodore BASIC": "Commodore, the company that sold the machines, which Jack Tramiel began in Toronto in the 1950s to mend and sell typewriters. The story he told is that he wanted a military rank for it and found General and Admiral already taken. It is also called PET BASIC, after the first machine it ran on, and on the Commodore 64 it announces itself as COMMODORE 64 BASIC V2. Microsoft's name is nowhere on the screen, but on a PET with version 2, WAIT 6502,1 writes MICROSOFT! there, which Bill Gates hid in it. BASIC itself stands for Beginner's All-purpose Symbolic Instruction Code. A program kept in a file on a machine of today ends in .prg"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -3042,7 +3049,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "typed by the name of the variable, with % marking a whole number, $ a string and a bare name a number with a fraction, and with the strings looked after for the programmer. It is interpreted: each line is turned into tokens as it is entered and read back from them as the program runs, and nothing is compiled. Microsoft sold a separate BASIC compiler for programs that had to go faster. gwbasic hello.bas, typed at the DOS prompt, loads the file and runs it, and leaves the Ok prompt waiting afterwards unless the program ends with SYSTEM",
     "True BASIC": "typed by the name of the variable, with only numbers and strings and the $ at the end of a name to tell them apart, and with the strings looked after for the programmer. It is compiled, not to machine code but to a compact code of its own, which a small interpreter written for each machine then runs; that is how one program came to run alike on the PC, the Macintosh and the rest. The compiler reads the whole program before any of it runs, so a mistake in the last line is found before the first is carried out. Run, in the Run menu or typed as a command, compiles the program in the editor and starts it",
     "Small Basic": "dynamically typed, with one kind of value that serves as a number or as text according to what is done with it, so that + adds two numbers and joins anything else. It is compiled: pressing F5 or the Run button turns the program into an .exe for .NET, put beside the .sb file with the library it needs, and starts it. Every variable is global and none is declared, so a name typed wrongly is simply a new, empty variable, though the editor warns of one that is read and never given a value",
-    "Sinclair BASIC": "typed by the name of the variable, with $ marking a string and any other name a number, and with the strings looked after for the programmer. On the ZX80 a number was whole; on the ZX81 and the Spectrum every number is kept in five bytes and can have a fraction. There is no true or false: a comparison gives 1 or 0. It is interpreted, from the tokens the keys put in, and nothing is compiled. A line typed with a number goes into the program, RUN starts it from the lowest, and a line without one is carried out at once. On a machine of today zmakebas turns a program typed as plain text into the image of a tape, which an emulator loads"
+    "Sinclair BASIC": "typed by the name of the variable, with $ marking a string and any other name a number, and with the strings looked after for the programmer. On the ZX80 a number was whole; on the ZX81 and the Spectrum every number is kept in five bytes and can have a fraction. There is no true or false: a comparison gives 1 or 0. It is interpreted, from the tokens the keys put in, and nothing is compiled. A line typed with a number goes into the program, RUN starts it from the lowest, and a line without one is carried out at once. On a machine of today zmakebas turns a program typed as plain text into the image of a tape, which an emulator loads",
+    "Commodore BASIC": "typed by the name of the variable, with % marking a whole number, $ a string and a bare name a number with a fraction, kept in five bytes. The strings are looked after for the programmer, and a program with a great many of them can stop for seconds or minutes while the space is tidied. There is no true or false: a comparison gives -1 or 0. It is interpreted: each line is turned into tokens as it is entered and read back from them as the program runs, and nothing is compiled. On a machine of today petcat, which comes with the emulator VICE, turns a program typed as plain text into the tokens, -w2 asking for those of version 2, and x64sc out.prg starts a Commodore 64 that loads the program and runs it"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -3154,6 +3162,7 @@ c 'orld';</code></pre>
     "True BASIC": ["BASIC"],
     "Small Basic": ["BASIC", "QuickBASIC", "Visual Basic", "Logo"],
     "Sinclair BASIC": ["BASIC"],
+    "Commodore BASIC": ["BASIC"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3522,7 +3531,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 REM like this",
     "True BASIC": "! like this",
     "Small Basic": "' like this",
-    "Sinclair BASIC": "10 REM like this"
+    "Sinclair BASIC": "10 REM like this",
+    "Commodore BASIC": "10 rem like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3799,7 +3809,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 FOR I = 1 TO 3\n20 PRINT I\n30 NEXT I",
     "True BASIC": "FOR i = 1 TO 3\n  PRINT i\nNEXT i",
     "Small Basic": "For i = 1 To 3\n  TextWindow.WriteLine(i)\nEndFor",
-    "Sinclair BASIC": "10 FOR i = 1 TO 3\n20 PRINT i\n30 NEXT i"
+    "Sinclair BASIC": "10 FOR i = 1 TO 3\n20 PRINT i\n30 NEXT i",
+    "Commodore BASIC": "10 for i = 1 to 3\n20 print i\n30 next i"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -4076,7 +4087,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 DEF FNGREET$(N$) = \"hello \" + N$",
     "True BASIC": "SUB greet(who$)\n  PRINT \"hello \"; who$\nEND SUB",
     "Small Basic": "Sub Greet\n  TextWindow.WriteLine(\"hello \" + who)\nEndSub",
-    "Sinclair BASIC": "10 DEF FN g$(n$) = \"hello \" + n$"
+    "Sinclair BASIC": "10 DEF FN g$(n$) = \"hello \" + n$",
+    "Commodore BASIC": "100 print \"hello \"; n$\n110 return"
   };
   var keeps = {
     "Python": "n = 10",
@@ -4353,7 +4365,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 N% = 10",
     "True BASIC": "LET n = 10",
     "Small Basic": "n = 10",
-    "Sinclair BASIC": "10 LET n = 10"
+    "Sinclair BASIC": "10 LET n = 10",
+    "Commodore BASIC": "10 n = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4630,7 +4643,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 DIM XS%(2)\n20 XS%(0) = 1: XS%(1) = 2: XS%(2) = 3",
     "True BASIC": "DIM xs(3)\nMAT READ xs\nDATA 1, 2, 3",
     "Small Basic": "xs[1] = 1\nxs[2] = 2\nxs[3] = 3",
-    "Sinclair BASIC": "10 DIM x(3)\n20 FOR i = 1 TO 3\n30 READ x(i)\n40 NEXT i\n50 DATA 1, 2, 3"
+    "Sinclair BASIC": "10 DIM x(3)\n20 FOR i = 1 TO 3\n30 READ x(i)\n40 NEXT i\n50 DATA 1, 2, 3",
+    "Commodore BASIC": "10 dim x(2)\n20 x(0) = 1: x(1) = 2: x(2) = 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4907,7 +4921,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 IF N% > 9 THEN PRINT \"big\" ELSE PRINT \"small\"",
     "True BASIC": "IF n > 9 THEN PRINT \"big\" ELSE PRINT \"small\"",
     "Small Basic": "If n > 9 Then\n  TextWindow.WriteLine(\"big\")\nElse\n  TextWindow.WriteLine(\"small\")\nEndIf",
-    "Sinclair BASIC": "10 IF n > 9 THEN PRINT \"big\"\n20 IF n <= 9 THEN PRINT \"small\""
+    "Sinclair BASIC": "10 IF n > 9 THEN PRINT \"big\"\n20 IF n <= 9 THEN PRINT \"small\"",
+    "Commodore BASIC": "10 if n > 9 then print \"big\"\n20 if n <= 9 then print \"small\""
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -5184,7 +5199,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 A$ = \"hello world\"\n20 FOR I = 1 TO LEN(A$)\n30 C = ASC(MID$(A$, I, 1))\n40 IF C > 96 AND C < 123 THEN C = C - 32\n50 PRINT CHR$(C);\n60 NEXT I\n70 PRINT",
     "True BASIC": "PRINT UCASE$(\"hello world\")",
     "Small Basic": "TextWindow.WriteLine(Text.ConvertToUpperCase(\"hello world\"))",
-    "Sinclair BASIC": "10 LET a$ = \"hello world\"\n20 FOR i = 1 TO LEN a$\n30 LET c = CODE a$(i)\n40 IF c > 96 AND c < 123 THEN LET c = c - 32\n50 PRINT CHR$ c;\n60 NEXT i\n70 PRINT"
+    "Sinclair BASIC": "10 LET a$ = \"hello world\"\n20 FOR i = 1 TO LEN a$\n30 LET c = CODE a$(i)\n40 IF c > 96 AND c < 123 THEN LET c = c - 32\n50 PRINT CHR$ c;\n60 NEXT i\n70 PRINT",
+    "Commodore BASIC": "10 print chr$(14);\n20 a$ = \"hello world\"\n30 for i = 1 to len(a$)\n40 c = asc(mid$(a$, i, 1))\n50 if c > 64 and c < 91 then c = c + 128\n60 print chr$(c);\n70 next i\n80 print"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -5461,7 +5477,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 PRINT 6 * 7",
     "True BASIC": "PRINT 6 * 7",
     "Small Basic": "TextWindow.WriteLine(6 * 7)",
-    "Sinclair BASIC": "10 PRINT 6 * 7"
+    "Sinclair BASIC": "10 PRINT 6 * 7",
+    "Commodore BASIC": "10 print 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5738,7 +5755,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 PRINT LEN(\"hello world\")",
     "True BASIC": "PRINT LEN(\"hello world\")",
     "Small Basic": "TextWindow.WriteLine(Text.GetLength(\"hello world\"))",
-    "Sinclair BASIC": "10 PRINT LEN \"hello world\""
+    "Sinclair BASIC": "10 PRINT LEN \"hello world\"",
+    "Commodore BASIC": "10 print len(\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -6015,7 +6033,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 LINE INPUT N$\n20 PRINT \"hello \"; N$",
     "True BASIC": "LINE INPUT who$\nPRINT \"hello \"; who$",
     "Small Basic": "who = TextWindow.Read()\nTextWindow.WriteLine(\"hello \" + who)",
-    "Sinclair BASIC": "10 INPUT n$\n20 PRINT \"hello \"; n$"
+    "Sinclair BASIC": "10 INPUT n$\n20 PRINT \"hello \"; n$",
+    "Commodore BASIC": "10 input n$\n20 print \"hello \"; n$"
   };
   var nones = {
     "Python": "None",
@@ -6292,7 +6311,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "\"\"",
     "True BASIC": "\"\"",
     "Small Basic": "\"\"",
-    "Sinclair BASIC": "\"\""
+    "Sinclair BASIC": "\"\"",
+    "Commodore BASIC": "\"\""
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -6569,7 +6589,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "10 PRINT \"hello \" + \"world\"",
     "True BASIC": "PRINT \"hello \" & \"world\"",
     "Small Basic": "TextWindow.WriteLine(\"hello \" + \"world\")",
-    "Sinclair BASIC": "10 PRINT \"hello \" + \"world\""
+    "Sinclair BASIC": "10 PRINT \"hello \" + \"world\"",
+    "Commodore BASIC": "10 print \"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6809,7 +6830,8 @@ c 'orld';</code></pre>
     "GW-BASIC": "GW-BASIC",
     "True BASIC": "True_BASIC",
     "Small Basic": "Microsoft_Small_Basic",
-    "Sinclair BASIC": "Sinclair_BASIC"
+    "Sinclair BASIC": "Sinclair_BASIC",
+    "Commodore BASIC": "Commodore_BASIC"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -7321,6 +7343,7 @@ c 'orld';</code></pre>
     "6502 assembly": "hello.ssd, the image of a floppy disc; a BBC Micro started with it in the drive, by holding Shift and pressing Break, says hello world",
     "Z80 assembly": "hello.tap, the image of a cassette tape; a ZX Spectrum that loads it, with LOAD \"\", writes hello world on its screen",
     "Sinclair BASIC": "out.tap, the image of a cassette tape; a ZX Spectrum that loads it, with LOAD \"\", writes hello world at the top of its screen and, below, 0 OK, 10:1",
+    "Commodore BASIC": "out.prg, a program as a Commodore 64 keeps it on a disk; a Commodore 64 that loads it and is told to RUN writes HELLO WORLD, in the capitals it starts up with, and READY. below",
     "68000 assembly": "hello.tos, a program for the Atari ST; opened from its desktop, it writes hello world on an empty screen and waits for a key",
     "Apex": "the debug log that Salesforce sends back, with USER_DEBUG [1]|DEBUG|hello world on a line of its own among the notes of what the platform did and how near the run came to its limits"
   };
