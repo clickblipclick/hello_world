@@ -957,7 +957,8 @@ c 'orld';</code></pre>
     ["Commodore BASIC", "10 print \"hello world\""],
     ["Applesoft BASIC", "10 PRINT \"hello world\""],
     ["Atari BASIC", "10 PRINT \"hello world\""],
-    ["Locomotive BASIC", "10 PRINT \"hello world\""]
+    ["Locomotive BASIC", "10 PRINT \"hello world\""],
+    ["MSX BASIC", "10 PRINT \"hello world\""]
   ];
   var programs = {
     "C": '#include <stdio.h>\n\nint main(void) {\n    puts("hello world");\n    return 0;\n}',
@@ -1370,7 +1371,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "petcat -w2 -o out.prg -- hello.bas",
     "Applesoft BASIC": "a2kit tokenize -a 2049 -t atxt < hello.bas > hello.atok",
     "Atari BASIC": "# in the Atari800 emulator, type ENTER \"H:HELLO.LST\" and then RUN",
-    "Locomotive BASIC": "iDSK hello.dsk -n -i hello.bas -t 0"
+    "Locomotive BASIC": "iDSK hello.dsk -n -i hello.bas -t 0",
+    "MSX BASIC": "openmsx -machine Philips_NMS_8250 -diska . # then type RUN \"HELLO.BAS\""
   };
   var years = {
     "Python": 1991, "JavaScript": 1995, "C": 1972, "Go": 2009, "Rust": 2012, "Ruby": 1995,
@@ -1606,7 +1608,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": 1977,
     "Applesoft BASIC": 1977,
     "Atari BASIC": 1979,
-    "Locomotive BASIC": 1984
+    "Locomotive BASIC": 1984,
+    "MSX BASIC": 1983
   };
   var times = {
     1957: "Sputnik, the first satellite, went into orbit",
@@ -1950,7 +1953,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "Microsoft, and Commodore after it. In 1976 Bill Gates and Ric Weiland wrote Microsoft's BASIC over again for the 6502, the cheap chip that the new small computers were being built around. Commodore, which owned the firm that made the chip, wanted a BASIC for the PET, the computer it showed in January 1977 and began to send out that autumn. Its head, Jack Tramiel, would not pay by the machine, and Microsoft took a single payment instead, usually given as $25,000, for as many copies as Commodore cared to make. Commodore's own programmers carried it on from there. Version 2 went into the VIC-20 and then, in 1982, into the Commodore 64; version 4, for the later PETs, learned to talk to a disk drive; and 3.5 on the Plus/4 in 1984 and 7.0 on the Commodore 128 in 1985 at last had words for pictures and sound",
     "Applesoft BASIC": "Microsoft, and Apple after it. The Apple II of 1977 came with a BASIC that Steve Wozniak had written out by hand, quick and small but with whole numbers only, and the people who bought the machine for sums and for business wanted fractions. Wozniak's own version with them was not finished, so that year Apple took Microsoft's BASIC for the 6502 instead, for a single payment usually given as $21,000 for eight years. Randy Wigginton at Apple fitted it to the machine and gave it words for the Apple's pictures. It came first on a cassette, then in 1978 as Applesoft II, and in 1979 it went into the ROM of the Apple II Plus, and of every Apple II after that as far as the IIGS. When the eight years ran out in 1985 Apple had sold its millions of machines with it in, and Microsoft's price for going on is said to have been MacBASIC, a BASIC of Apple's own for the Macintosh that was all but done and was never sold",
     "Atari BASIC": "Shepardson Microsystems, a small firm in Cupertino, California, for Atari. Atari had bought Microsoft's BASIC for the 6502 to go with the 400 and 800, the computers it meant to show in January 1979, but it would not go into the 8 kilobytes of a cartridge however its programmers cut at it. In October 1978 Atari went to Shepardson, where Paul Laughton had just written the disk system of the Apple II, and the firm offered to write a new BASIC from nothing in place of shrinking the old one. Laughton and Kathleen O'Brien wrote most of it, and it was handed over at the end of December, months before the contract said it had to be. It went out with the machines in 1979, and from 1983 it was built into them. Bill Wilkinson, who worked on it there, began Optimized Systems Software in 1981, which bought the rights from Shepardson and sold quicker and fuller BASICs for the Atari, BASIC A+, BASIC XL and BASIC XE",
-    "Locomotive BASIC": "Locomotive Software, a small firm in Dorking, Surrey, that Richard Clayton and Chris Hall began in 1983. Alan Sugar's Amstrad, which sold cheap hi-fi, wanted a home computer for 1984 that came all in one piece, with its own screen and cassette deck and a single plug. The first attempt at it, around a 6502, came to nothing, and the engineers called in to rescue it brought in Locomotive, which had a BASIC for the Z80 partly written already, begun for Acorn's Z80 add-on to the BBC Micro. The machine was changed to a Z80 to suit, and the BASIC was made ready for it in about three months. The CPC 464 was shown in April 1984 with BASIC 1.0 in its ROM, and the CPC 664 and 6128 of 1985 had BASIC 1.1. Locomotive went on to write LocoScript, the word processor of Amstrad's PCW, and Mallard BASIC, the same language for CP/M"
+    "Locomotive BASIC": "Locomotive Software, a small firm in Dorking, Surrey, that Richard Clayton and Chris Hall began in 1983. Alan Sugar's Amstrad, which sold cheap hi-fi, wanted a home computer for 1984 that came all in one piece, with its own screen and cassette deck and a single plug. The first attempt at it, around a 6502, came to nothing, and the engineers called in to rescue it brought in Locomotive, which had a BASIC for the Z80 partly written already, begun for Acorn's Z80 add-on to the BBC Micro. The machine was changed to a Z80 to suit, and the BASIC was made ready for it in about three months. The CPC 464 was shown in April 1984 with BASIC 1.0 in its ROM, and the CPC 664 and 6128 of 1985 had BASIC 1.1. Locomotive went on to write LocoScript, the word processor of Amstrad's PCW, and Mallard BASIC, the same language for CP/M",
+    "MSX BASIC": "Microsoft, for the MSX standard, which Kazuhiko Nishi drew up. Nishi had founded ASCII, a publisher of computer magazines in Tokyo, and was also the head of Microsoft's business in the Far East. Japan's home computers of the early 1980s could not run one another's programs, and in June 1983 he and Bill Gates announced a single design that any firm could build: a Z80, chips for pictures and sound that could be bought off the shelf, a slot for cartridges, and a BASIC from Microsoft in the ROM. Sony, Matsushita, Toshiba, Yamaha, Sanyo, Canon and Philips were among those that built it, and the first machines were in Japanese shops that autumn. The BASIC was Microsoft's own of the time with words added for the new chips. Version 2 came with MSX2 in 1985, with more colours and eighty letters to the line, version 3 with MSX2+ in 1988, and version 4 with the turbo R in 1990, which only Panasonic made. Microsoft and ASCII had parted in 1986, and ASCII carried the standard on"
   };
   var abouts = {
     "Python": "the everyday language of data science, scripting and teaching",
@@ -2231,7 +2235,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "the BASIC of Commodore's computers, shown here as the Commodore 64 has it. It is written in small letters here because that is how petcat wants it; the machine itself shows capitals, and gives small letters only after Shift and the Commodore key are pressed together or CHR$(14) is printed. Every line of a program starts with a number, and a line typed without one is carried out at once. Only the first two letters of a variable's name count, so TOTAL and TOP are one variable. LET may be left out, and so may most of the spaces. A keyword is kept as a single byte, and a question mark may be typed for PRINT. IF has a THEN and no ELSE, and DEF FN makes a function of numbers only. This version has no words for colour, pictures or sound: POKE puts a number straight into the memory where the machine keeps such things, and POKE 53280,0 turns the border black. To change a line, move the cursor up to it on the screen, type over it and press Return",
     "Applesoft BASIC": "the BASIC of the Apple II, which waits for a line after a ] where Wozniak's older BASIC shows a >. Its words are written in capitals because the first Apple IIs had no small letters at all; from the IIe of 1983 small letters can go inside quotation marks and after REM, but a keyword typed small is still an error. Every line of a program starts with a number, and a line typed without one is carried out at once. Only the first two letters of a variable's name count, so TOTAL and TOP are one variable. LET may be left out, and so may most of the spaces, which LIST puts back in its own way. A question mark may be typed for PRINT. IF has a THEN and no ELSE, and DEF FN makes a function of numbers only. HOME clears the screen and HTAB and VTAB place the cursor on it. GR gives a picture of coloured blocks, forty across, and HGR a finer one, 280 dots across, on which HPLOT draws lines. There is no word for sound: X = PEEK(-16336) makes the speaker click once. Arrays count from 0, and REM begins a comment",
     "Atari BASIC": "the BASIC of Atari's 8-bit computers, and one of the few of its day that did not come from Microsoft. Every line of a program starts with a number, and a line typed without one is carried out at once. A line is checked the moment Return is pressed, and one that is wrong comes back with ERROR and the place where the reading stopped picked out in reversed colours. Other mistakes are answered with a number and no words, ERROR- 9 for an array that was never given its size. A name may be as long as the programmer likes and every letter of it counts, but the keywords must be in capitals. A keyword may be cut short with a full stop, so that L. is LIST and a question mark is PRINT. A string has to be given its greatest length with DIM before it is used, and there are no arrays of strings. IF has a THEN and no ELSE, and there is no DEF FN. GOTO and GOSUB will take a sum where the number of a line should be. GRAPHICS picks one of the screen's modes, PLOT and DRAWTO draw on it, and SOUND plays a note in one of four voices. Arrays count from 0, and REM begins a comment",
-    "Locomotive BASIC": "the BASIC of the Amstrad CPC, and one of the fullest and quickest that a home computer of its day came with. Every line of a program starts with a number, and a line typed without one is carried out at once. Keywords may be typed in small letters, and LIST shows them back in capitals. A name may be up to forty letters long and all of them count. IF has THEN and ELSE, WHILE and WEND make a loop, and DEF FN makes a function of numbers or of strings, though there are no procedures with names. AFTER and EVERY set one of four timers, so that EVERY 50 GOSUB 100 breaks off once a second to run the lines at 100 and then carries on. MODE picks twenty, forty or eighty letters to the line, INK, PEN and PAPER choose from twenty-seven colours, WINDOW makes up to eight panes of text on the screen, and SOUND plays three voices shaped by ENV and ENT. A mistake is answered in words, as in Syntax error in 10, and the line is put up to be mended. A command that begins with an upright bar, such as |TAPE or |CPM, is handed on to the machine's other ROMs. Arrays count from 0, and REM or an apostrophe begins a comment"
+    "Locomotive BASIC": "the BASIC of the Amstrad CPC, and one of the fullest and quickest that a home computer of its day came with. Every line of a program starts with a number, and a line typed without one is carried out at once. Keywords may be typed in small letters, and LIST shows them back in capitals. A name may be up to forty letters long and all of them count. IF has THEN and ELSE, WHILE and WEND make a loop, and DEF FN makes a function of numbers or of strings, though there are no procedures with names. AFTER and EVERY set one of four timers, so that EVERY 50 GOSUB 100 breaks off once a second to run the lines at 100 and then carries on. MODE picks twenty, forty or eighty letters to the line, INK, PEN and PAPER choose from twenty-seven colours, WINDOW makes up to eight panes of text on the screen, and SOUND plays three voices shaped by ENV and ENT. A mistake is answered in words, as in Syntax error in 10, and the line is put up to be mended. A command that begins with an upright bar, such as |TAPE or |CPM, is handed on to the machine's other ROMs. Arrays count from 0, and REM or an apostrophe begins a comment",
+    "MSX BASIC": "the BASIC in the ROM of every MSX computer, and close kin to GW-BASIC, which Microsoft brought out the same year. Every line of a program starts with a number, and a line typed without one is carried out at once. Keywords may be typed in small letters, and LIST shows them back in capitals. Only the first two letters of a variable's name count, so TOTAL and TOP are one variable. IF has THEN and ELSE, and DEF FN makes a function of one line, of numbers or of strings, but there is no WHILE: FOR is the only loop. SCREEN picks one of two ways of showing text or two of drawing, COLOR sets the ink, the paper and the border, and LINE, CIRCLE, PAINT and DRAW make pictures. SPRITE$ gives a sprite its shape, PUT SPRITE sets it on the screen, and ON SPRITE GOSUB names the lines to run when two of them touch. PLAY takes a tune written out as letters for each of three voices. ON INTERVAL GOSUB breaks off at a steady beat to run some lines and then carries on, and ON KEY and ON STRIG do the same for a function key or the button of a joystick. CALL, or an underscore, hands a command on to whatever cartridge knows it. A mistake is answered in words, as in Syntax error in 10. Arrays count from 0, and REM or an apostrophe begins a comment"
   };
   var founds = {
     "Python": "Instagram, Dropbox and most machine learning research",
@@ -2512,7 +2517,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "the first programs of millions of people, since the Commodore 64 sold more than any other single model of computer, twelve million at the least. It was there the moment the machine was switched on, under the words 38911 BASIC BYTES FREE. Magazines such as Compute!'s Gazette, RUN and Ahoy! printed listings to type in. It also did the work of an operating system: LOAD \"$\",8 and then LIST shows what is on a disk, and LOAD \"*\",8,1 starts the first thing on it, which is how most games were begun. One line of it, 10 PRINT CHR$(205.5+RND(1)); : GOTO 10, fills the screen with a maze that never ends, and in 2012 ten authors gave it a whole book",
     "Applesoft BASIC": "the first programs of a great many people in America, since the Apple II was the computer its schools bought in the 1980s. The Oregon Trail as children met it on the Apple II in 1980 was written in it, and so was Akalabeth, the game Richard Garriott sold in plastic bags before he made Ultima. Magazines such as Nibble and Softalk printed listings to type in, and Beagle Bros ran contests for the best program of two lines. It worked the disk drive too: a program gives an order to the disk system by printing it after CHR$(4), as in PRINT CHR$(4);\"CATALOG\". A disk is made ready with INIT and the name of the program that is to run each time the machine starts from it, and the manual's name for that program, which nearly everyone kept, was HELLO",
     "Atari BASIC": "the first programs of the people who had an Atari 400 or 800, and the XL and XE machines after them. It came as a cartridge with the first computers, and from the 600XL of 1983 it was inside: the machine starts in it, under the word READY on a blue screen, and holding the Option key while switching on puts it away, as a good many games asked. Magazines such as ANTIC, A.N.A.L.O.G. Computing and Compute! printed listings to type in. It was known for being slow, since it does its sums in decimal and hunts for a line from the top of the program each time it is sent to one. The second revision, built into the first XL machines, had a fault that could freeze the computer as a program was changed, and for years Atari sold the third, which mended it, as a cartridge to put right the BASIC already in the machine",
-    "Locomotive BASIC": "the first programs of the people who had an Amstrad CPC, of which about three million were sold, a great many of them in France, Spain and in Germany, where it carried the name Schneider. It is there when the machine is switched on, in yellow letters on a blue screen, under the words BASIC 1.0 and Ready. Magazines such as Amstrad Action and Amstrad Computer User in Britain and Amstrad Cent Pour Cent in France printed listings to type in. It did the work of an operating system too: CAT lists what is on a tape or a disc, and RUN\"DISC was what a good many games asked to be started with. A line already on the screen can be copied into a new one by holding Shift, moving a second cursor to it and pressing the COPY key"
+    "Locomotive BASIC": "the first programs of the people who had an Amstrad CPC, of which about three million were sold, a great many of them in France, Spain and in Germany, where it carried the name Schneider. It is there when the machine is switched on, in yellow letters on a blue screen, under the words BASIC 1.0 and Ready. Magazines such as Amstrad Action and Amstrad Computer User in Britain and Amstrad Cent Pour Cent in France printed listings to type in. It did the work of an operating system too: CAT lists what is on a tape or a disc, and RUN\"DISC was what a good many games asked to be started with. A line already on the screen can be copied into a new one by holding Shift, moving a second cursor to it and pressing the COPY key",
+    "MSX BASIC": "the first programs of the people who had an MSX. It sold best in Japan, and well in the Netherlands, Spain, Brazil, South Korea and the Arab countries, where the Sakhr machines had a BASIC that could be written in Arabic, and the Soviet Union bought Yamaha's by the classroom for its schools. It hardly reached America, and in Britain it came too late. It is there when the machine is switched on, in white letters on a blue screen, under the words MSX BASIC version 1.0 and a count of the bytes free, with Ok below and the words the function keys type along the bottom: color, auto, goto, list and run. Magazines such as MSX Magazine and MSX-FAN in Japan and MSX Computer Magazine in the Netherlands printed listings to type in. The games the machine is remembered for, Konami's above all, came on cartridges and were written in machine code, but BASIC was where their players began"
   };
   var names = {
     "Python": "Monty Python's Flying Circus, not the snake",
@@ -2793,7 +2799,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "Commodore, the company that sold the machines, which Jack Tramiel began in Toronto in the 1950s to mend and sell typewriters. The story he told is that he wanted a military rank for it and found General and Admiral already taken. It is also called PET BASIC, after the first machine it ran on, and on the Commodore 64 it announces itself as COMMODORE 64 BASIC V2. Microsoft's name is nowhere on the screen, but on a PET with version 2, WAIT 6502,1 writes MICROSOFT! there, which Bill Gates hid in it. BASIC itself stands for Beginner's All-purpose Symbolic Instruction Code. A program kept in a file on a machine of today ends in .prg",
     "Applesoft BASIC": "Apple and Microsoft, the second half of whose name it takes: Microsoft wrote it and Apple sold it. Wozniak's older BASIC came to be called Integer BASIC to tell the two apart, and on a disk the order FP, for floating point, fetches Applesoft and INT the other. Microsoft's name does not come up on the screen. BASIC itself stands for Beginner's All-purpose Symbolic Instruction Code. On an Apple's disk a program has no ending to its name, only an A beside it in the catalog; on a machine of today the text of one is usually kept in a file ending in .bas",
     "Atari BASIC": "Atari, the company that sold the machines, which Nolan Bushnell and Ted Dabney began in California in 1972 to make video games. The word is from the Japanese game of go, where it warns that a stone is about to be taken, much as check does in chess. On the cartridge it is called BASIC Computing Language, and the three revisions go by the letters A, B and C. BASIC itself stands for Beginner's All-purpose Symbolic Instruction Code. A program saved as tokens usually goes in a file ending in .bas, and one written out as text with LIST in a file ending in .lst",
-    "Locomotive BASIC": "Locomotive Software, the firm that wrote it. The machine itself says only BASIC 1.0 or BASIC 1.1, and Amstrad's manuals call it AMSTRAD BASIC. Its sister for CP/M, Mallard BASIC, keeps up the railway: Mallard is the engine that set the record for steam in 1938, at 126 miles an hour, and the name was a promise of speed. BASIC itself stands for Beginner's All-purpose Symbolic Instruction Code. A program is kept in a file ending in .BAS"
+    "Locomotive BASIC": "Locomotive Software, the firm that wrote it. The machine itself says only BASIC 1.0 or BASIC 1.1, and Amstrad's manuals call it AMSTRAD BASIC. Its sister for CP/M, Mallard BASIC, keeps up the railway: Mallard is the engine that set the record for steam in 1938, at 126 miles an hour, and the name was a promise of speed. BASIC itself stands for Beginner's All-purpose Symbolic Instruction Code. A program is kept in a file ending in .BAS",
+    "MSX BASIC": "MSX, the standard it was written for. What the letters stand for has never been settled. Microsoft Extended is the reading most often given, since it was Microsoft's BASIC with more in it; Nishi has said Machines with Software Exchangeability, and he has also said that the M and the S were for Matsushita and Sony, the two firms he most needed to win over. The machine itself says MSX BASIC and the number of the version. BASIC stands for Beginner's All-purpose Symbolic Instruction Code. A program is kept in a file ending in .BAS"
   };
   var kinds = {
     "Python": "dynamically typed, and run by an interpreter",
@@ -3074,7 +3081,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "typed by the name of the variable, with % marking a whole number, $ a string and a bare name a number with a fraction, kept in five bytes. The strings are looked after for the programmer, and a program with a great many of them can stop for seconds or minutes while the space is tidied. There is no true or false: a comparison gives -1 or 0. It is interpreted: each line is turned into tokens as it is entered and read back from them as the program runs, and nothing is compiled. On a machine of today petcat, which comes with the emulator VICE, turns a program typed as plain text into the tokens, -w2 asking for those of version 2, and x64sc out.prg starts a Commodore 64 that loads the program and runs it",
     "Applesoft BASIC": "typed by the name of the variable, with % marking a whole number, $ a string and a bare name a number with a fraction, kept in five bytes. The strings are looked after for the programmer, and a program with a great many of them can stop for a long while as the space is tidied. There is no true or false: a comparison gives 1 or 0. It is interpreted: each line is turned into tokens as it is entered, a byte to a keyword, and read back from them as the program runs, and nothing is compiled. On a machine of today a2kit, a set of tools for the Apple II written in Rust, turns a program typed as plain text into the tokens; -t atxt says that the text is Applesoft, and -a 2049 that the program will sit where an Apple II keeps one, from byte 2049 of its memory. a2kit put then sets the tokens on the image of a disk, for an emulator to start from",
     "Atari BASIC": "typed by the name of the variable, and there are only two kinds: a name ending in $ is a string, and a bare name a number with a fraction, kept in six bytes as decimal digits, so that 0.1 is exactly 0.1. There are no whole-number variables. A string keeps the room that DIM gave it, so nothing has to be tidied and a program never stops to do it. There is no true or false: a comparison gives 1 or 0. It is interpreted: each line is turned wholly into tokens as it is entered, the numbers and the names of the variables along with the keywords, and read back from them as the program runs, and nothing is compiled. SAVE and LOAD keep a program as tokens, and LIST and ENTER as the text that was typed. Atari800, a free emulator, can show a folder of today's machine to the Atari as the device H:, and ENTER \"H:HELLO.LST\" reads the program from it a line at a time, as if it were being typed",
-    "Locomotive BASIC": "typed by the name of the variable, with % marking a whole number from -32768 to 32767, ! a number with a fraction, kept in five bytes, and $ a string of up to 255 characters; a bare name is a number with a fraction unless DEFINT has said otherwise. The strings are looked after for the programmer. There is no true or false: a comparison gives -1 or 0. It is interpreted: each line is turned into tokens as it is entered and read back from them as the program runs, and nothing is compiled. SAVE keeps a program as tokens, or as the text that was typed if ,A is put after the name, and LOAD and RUN take either. On a machine of today iDSK makes the image of a disc: -n begins a new one, -i puts a file on it and -t 0 says that the file is plain text. An emulator given the disc and told RUN\"HELLO then runs the program"
+    "Locomotive BASIC": "typed by the name of the variable, with % marking a whole number from -32768 to 32767, ! a number with a fraction, kept in five bytes, and $ a string of up to 255 characters; a bare name is a number with a fraction unless DEFINT has said otherwise. The strings are looked after for the programmer. There is no true or false: a comparison gives -1 or 0. It is interpreted: each line is turned into tokens as it is entered and read back from them as the program runs, and nothing is compiled. SAVE keeps a program as tokens, or as the text that was typed if ,A is put after the name, and LOAD and RUN take either. On a machine of today iDSK makes the image of a disc: -n begins a new one, -i puts a file on it and -t 0 says that the file is plain text. An emulator given the disc and told RUN\"HELLO then runs the program",
+    "MSX BASIC": "typed by the name of the variable, with % marking a whole number from -32768 to 32767, ! a number with a fraction held to six digits, # one held to fourteen, and $ a string of up to 255 characters; a bare name is a number of fourteen digits unless DEFINT has said otherwise. Numbers with a fraction are kept as decimal digits, so that 0.1 is exactly 0.1. The strings are looked after for the programmer, though there is room for only 200 characters of them in all until CLEAR asks for more. There is no true or false: a comparison gives -1 or 0. It is interpreted: each line is turned into tokens as it is entered and read back from them as the program runs, and nothing is compiled. SAVE keeps a program as tokens, or as the text that was typed if ,A is put after the name, and LOAD and RUN take either; CSAVE and CLOAD do the same with a cassette. On a machine of today openMSX, a free emulator, can show a folder as though it were a disk, -diska naming it, and a program kept there as plain text, each line ended the way DOS ends it, is run with RUN\"HELLO.BAS\". The emulator has to be given a copy of the ROM of the machine it plays, here a Philips NMS 8250"
   };
   var parents = {
     "Python": ["C", "C++", "Haskell", "Lisp", "Perl", "Icon", "CLU", "Modula-3", "Dylan", "ABC", "ALGOL 68"],
@@ -3190,6 +3198,7 @@ c 'orld';</code></pre>
     "Applesoft BASIC": ["BASIC"],
     "Atari BASIC": ["BASIC"],
     "Locomotive BASIC": ["BASIC"],
+    "MSX BASIC": ["BASIC", "GW-BASIC"],
     "Idris": ["Haskell", "ML", "Clean", "Agda"],
     "Emacs Lisp": ["Lisp"],
     "Elm": ["Haskell", "ML", "OCaml", "F#"],
@@ -3562,7 +3571,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "10 rem like this",
     "Applesoft BASIC": "10 REM like this",
     "Atari BASIC": "10 REM like this",
-    "Locomotive BASIC": "10 REM like this"
+    "Locomotive BASIC": "10 REM like this",
+    "MSX BASIC": "10 REM like this"
   };
   var loops = {
     "Python": 'for i in range(1, 4): print(i)',
@@ -3843,7 +3853,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "10 for i = 1 to 3\n20 print i\n30 next i",
     "Applesoft BASIC": "10 FOR I = 1 TO 3\n20 PRINT I\n30 NEXT I",
     "Atari BASIC": "10 FOR I = 1 TO 3\n20 PRINT I\n30 NEXT I",
-    "Locomotive BASIC": "10 FOR i = 1 TO 3\n20 PRINT i\n30 NEXT i"
+    "Locomotive BASIC": "10 FOR i = 1 TO 3\n20 PRINT i\n30 NEXT i",
+    "MSX BASIC": "10 FOR I = 1 TO 3\n20 PRINT I\n30 NEXT I"
   };
   var greets = {
     "Python": 'def greet(name): print("hello", name)',
@@ -4124,7 +4135,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "100 print \"hello \"; n$\n110 return",
     "Applesoft BASIC": "100 PRINT \"hello \"; N$\n110 RETURN",
     "Atari BASIC": "100 PRINT \"hello \"; N$\n110 RETURN",
-    "Locomotive BASIC": "10 DEF FNg$(n$) = \"hello \" + n$"
+    "Locomotive BASIC": "10 DEF FNg$(n$) = \"hello \" + n$",
+    "MSX BASIC": "10 DEF FNG$(N$) = \"hello \" + N$"
   };
   var keeps = {
     "Python": "n = 10",
@@ -4405,7 +4417,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "10 n = 10",
     "Applesoft BASIC": "10 N = 10",
     "Atari BASIC": "10 N = 10",
-    "Locomotive BASIC": "10 n = 10"
+    "Locomotive BASIC": "10 n = 10",
+    "MSX BASIC": "10 N = 10"
   };
   var lists = {
     "Python": "xs = [1, 2, 3]",
@@ -4686,7 +4699,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "10 dim x(2)\n20 x(0) = 1: x(1) = 2: x(2) = 3",
     "Applesoft BASIC": "10 DIM X(2)\n20 X(0) = 1: X(1) = 2: X(2) = 3",
     "Atari BASIC": "10 DIM X(2)\n20 X(0) = 1: X(1) = 2: X(2) = 3",
-    "Locomotive BASIC": "10 DIM x(2)\n20 x(0) = 1: x(1) = 2: x(2) = 3"
+    "Locomotive BASIC": "10 DIM x(2)\n20 x(0) = 1: x(1) = 2: x(2) = 3",
+    "MSX BASIC": "10 DIM X(2)\n20 X(0) = 1: X(1) = 2: X(2) = 3"
   };
   var picks = {
     "Python": 'print("big" if n > 9 else "small")',
@@ -4967,7 +4981,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "10 if n > 9 then print \"big\"\n20 if n <= 9 then print \"small\"",
     "Applesoft BASIC": "10 IF N > 9 THEN PRINT \"big\"\n20 IF N <= 9 THEN PRINT \"small\"",
     "Atari BASIC": "10 IF N > 9 THEN PRINT \"big\"\n20 IF N <= 9 THEN PRINT \"small\"",
-    "Locomotive BASIC": "10 IF n > 9 THEN PRINT \"big\" ELSE PRINT \"small\""
+    "Locomotive BASIC": "10 IF n > 9 THEN PRINT \"big\" ELSE PRINT \"small\"",
+    "MSX BASIC": "10 IF N > 9 THEN PRINT \"big\" ELSE PRINT \"small\""
   };
   var shouts = {
     "Python": "print(\"hello world\".upper())",
@@ -5248,7 +5263,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "10 print chr$(14);\n20 a$ = \"hello world\"\n30 for i = 1 to len(a$)\n40 c = asc(mid$(a$, i, 1))\n50 if c > 64 and c < 91 then c = c + 128\n60 print chr$(c);\n70 next i\n80 print",
     "Applesoft BASIC": "10 A$ = \"hello world\"\n20 FOR I = 1 TO LEN(A$)\n30 C = ASC(MID$(A$, I, 1))\n40 IF C > 96 AND C < 123 THEN C = C - 32\n50 PRINT CHR$(C);\n60 NEXT I\n70 PRINT",
     "Atari BASIC": "10 DIM A$(11)\n20 A$ = \"hello world\"\n30 FOR I = 1 TO LEN(A$)\n40 C = ASC(A$(I))\n50 IF C > 96 AND C < 123 THEN C = C - 32\n60 PRINT CHR$(C);\n70 NEXT I\n80 PRINT",
-    "Locomotive BASIC": "10 PRINT UPPER$(\"hello world\")"
+    "Locomotive BASIC": "10 PRINT UPPER$(\"hello world\")",
+    "MSX BASIC": "10 A$ = \"hello world\"\n20 FOR I = 1 TO LEN(A$)\n30 C = ASC(MID$(A$, I, 1))\n40 IF C > 96 AND C < 123 THEN C = C - 32\n50 PRINT CHR$(C);\n60 NEXT I\n70 PRINT"
   };
   var sums = {
     "Python": "print(6 * 7)",
@@ -5529,7 +5545,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "10 print 6 * 7",
     "Applesoft BASIC": "10 PRINT 6 * 7",
     "Atari BASIC": "10 PRINT 6 * 7",
-    "Locomotive BASIC": "10 PRINT 6 * 7"
+    "Locomotive BASIC": "10 PRINT 6 * 7",
+    "MSX BASIC": "10 PRINT 6 * 7"
   };
   var counts = {
     "Python": "print(len(\"hello world\"))",
@@ -5810,7 +5827,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "10 print len(\"hello world\")",
     "Applesoft BASIC": "10 PRINT LEN(\"hello world\")",
     "Atari BASIC": "10 PRINT LEN(\"hello world\")",
-    "Locomotive BASIC": "10 PRINT LEN(\"hello world\")"
+    "Locomotive BASIC": "10 PRINT LEN(\"hello world\")",
+    "MSX BASIC": "10 PRINT LEN(\"hello world\")"
   };
   var asks = {
     "Python": "print(\"hello\", input())",
@@ -6091,7 +6109,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "10 input n$\n20 print \"hello \"; n$",
     "Applesoft BASIC": "10 INPUT N$\n20 PRINT \"hello \"; N$",
     "Atari BASIC": "10 DIM N$(40)\n20 INPUT N$\n30 PRINT \"hello \"; N$",
-    "Locomotive BASIC": "10 INPUT n$\n20 PRINT \"hello \"; n$"
+    "Locomotive BASIC": "10 INPUT n$\n20 PRINT \"hello \"; n$",
+    "MSX BASIC": "10 INPUT N$\n20 PRINT \"hello \"; N$"
   };
   var nones = {
     "Python": "None",
@@ -6372,7 +6391,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "\"\"",
     "Applesoft BASIC": "\"\"",
     "Atari BASIC": "\"\"",
-    "Locomotive BASIC": "\"\""
+    "Locomotive BASIC": "\"\"",
+    "MSX BASIC": "\"\""
   };
   var joins = {
     "Python": "print(\"hello \" + \"world\")",
@@ -6653,7 +6673,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "10 print \"hello \" + \"world\"",
     "Applesoft BASIC": "10 PRINT \"hello \" + \"world\"",
     "Atari BASIC": "10 DIM A$(11)\n20 A$ = \"hello \"\n30 A$(LEN(A$) + 1) = \"world\"\n40 PRINT A$",
-    "Locomotive BASIC": "10 PRINT \"hello \" + \"world\""
+    "Locomotive BASIC": "10 PRINT \"hello \" + \"world\"",
+    "MSX BASIC": "10 PRINT \"hello \" + \"world\""
   };
   var wikis = {
     "Python": "Python_(programming_language)", "JavaScript": "JavaScript", "C": "C_(programming_language)",
@@ -6897,7 +6918,8 @@ c 'orld';</code></pre>
     "Commodore BASIC": "Commodore_BASIC",
     "Applesoft BASIC": "Applesoft_BASIC",
     "Atari BASIC": "Atari_BASIC",
-    "Locomotive BASIC": "Locomotive_BASIC"
+    "Locomotive BASIC": "Locomotive_BASIC",
+    "MSX BASIC": "MSX_BASIC"
   };
   var by = document.getElementById("by");
   var about = document.getElementById("about");
@@ -7413,6 +7435,7 @@ c 'orld';</code></pre>
     "Applesoft BASIC": "hello.atok, the program as an Apple II keeps it in memory; an Apple IIe that is given it and told to RUN writes hello world, and a ] below to show it is ready for more",
     "Atari BASIC": "hello world in pale letters on the blue screen of an Atari 800, under the lines that were typed, and READY below to show it is waiting for more",
     "Locomotive BASIC": "hello.dsk, the image of a 3-inch disc; an Amstrad CPC 6128 with it in the drive, told RUN\"HELLO, writes hello world in yellow on its blue screen, and Ready below",
+    "MSX BASIC": "hello world in white on the blue screen of a Philips NMS 8250, an MSX2, under the order that was typed, and Ok below to show it is waiting for more",
     "68000 assembly": "hello.tos, a program for the Atari ST; opened from its desktop, it writes hello world on an empty screen and waits for a key",
     "Apex": "the debug log that Salesforce sends back, with USER_DEBUG [1]|DEBUG|hello world on a line of its own among the notes of what the platform did and how near the run came to its limits"
   };
